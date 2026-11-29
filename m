@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976905;
-	b=pA0rXdvx7n4HzMyixCFIJx+78ASZoxA6fCfI37YYWrzSwnKxsKuCW2o66+4t0/nQdxyJ
-	 3Y5VCSNKaeD8NN+xnFO2sWxiiyCMToEHpDmhoJBIuqFy7mfnp1w/anu6u9HlcSe56Ep47
-	 iQ+0anAUNLjcEXea/aAvKgfZ4Q0YeeHf1qh3QNOQ61JpDpJVvjCGo3SZ4MvplhJqn6pdS
-	 H6y0R6M+oCCfKxs2RC1WtiwvmFn3neqoc8yAApJiKd2M/Spvkdo2FNN20VNIsr5no1SoT
-	 NEPCJCeOkP/yV2t5kGiZ14TA9qThW1/sIaupfg+ZfZ9+9bWkgSDFlnecWPNMdeaEZVg==
+	t=1795976942;
+	b=H0tZBeO4iiwwUQcZHrO5Jvc/SuBFplCnQPOCHY01Y5Mg1vgPrJW2ZYlxmq9sF6fItdRD
+	 s6G0cQfBUghjdoHjIMUDMj6AKc+UdxsUdmlPoXJ32osGomqf07ACoIEuH/aG+gQS6p/PS
+	 HTXK/6LJxZPhyZW6N4nV0Hi2buMuEhb+XAPKPLS9lCSAooqD2LlfqLM05qK+iLaFqk35e
+	 YZgmcux80g4ApGsDhyUaZcnjnlUQqAHnTTJZch0hKb/jkxNfmlYTQT55aMPI2mk5bPTDG
+	 xQscQIhSBIUpBlv9dT9rogpCXd06skU2+7ZEJvPrAgRNlRyKhlPcYbKlyJtLX2vAJNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976942;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=XmraEJ96UzFvDZ12Z/gnolckVuX78wIGYEFzJaIeVak=;
-	b=hnNWakrvVcvEtM9JnpIPC2KzX9D8takveOZuYu5N1mQiSsgKlhiXdL++McLm0zuMElRK
-	 wdoF7v8nZA4voUuP5HBzm/Op9yfMv2xRImCXWl+NjU+0Qhb8NiGTWyZjIsv91J+KmnzwE
-	 2r36rmlAQdBHrfXSo2DIpnjklqo4zSLWeOvRCRDDHZVfldndRlRw5abYLvE8bHZnHCLmH
-	 8aQyamCkprcSu/DMkKycNdHL/v3JPyjKnlD5d5OI9OP7YTtknLYNvorkf1xDQCNmjxc3p
-	 FNNVLP2/M9OXqj8kEnVVxj9SpZNpOSdP55qjrof0soRkoEcs2CrRpU1YwrK4gBjPY/w==
+	bh=3h7u79xX+G1qiw6bMM9rb079bll7MQ8tqiYwSXj3KJA=;
+	b=dsrPdribWggoCs9L3Y3Y5QC7fuqcnvdEBmByLIOkao44B264o+o1NM9XsGaCB7tpP4kx
+	 dHqJMdcJKunb6hhGh245g19qY/aMftGy9idVRFHkNx2Ogz2aTiF2v867XHqFyBD0U6EAj
+	 hKVCc1/tSgdFweOZq/LKOzpoVCGQCGd5Ehu7qMY/71DPf548RKzw6dqpMamOrUbA309nv
+	 anrM47p19rzSC30sntNtjNCrQSVASbA+OCvos9MSGD8yxGFpQqtw4rjIIPLtaVjY75LH+
+	 43wDI/1PwuuGj9cDgVDCiKbRnJBKXYy5qPd2aNmz45tOAUI2nCjRmq/4yi5Y0s+akxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=LUbvVQdf;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JGPrYYNG;
+	arc=none smtp.remote-ip=35.155.198.111
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C785C606A31C;
-	Sun, 29 Nov 2026 18:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C785C606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32315606A32A;
+	Sun, 29 Nov 2026 18:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32315606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=LUbvVQdf
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JGPrYYNG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795976904; x=1827512904;
+  t=1795976942; x=1827512942;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=XmraEJ96UzFvDZ12Z/gnolckVuX78wIGYEFzJaIeVak=;
-  b=LUbvVQdfge0Z8ehDa28YU7EFyMHG8LK7tSVxVQGwHAdYciYZcaVZ+kH3
-   N6zctInZh2rhFkYGkdvztr1abSkEiTgRjtGzM9KGntzAW73Yt60I7gfgx
-   4sBTGdkAVw4iIOdW40/fRQjVTkg9Q4FzUGJbaiq9cY8rx1opMdxbxJvEs
-   9+ZR7RDujVkvAIYEyp1wtRmFd92B65X2dQolG82GZgms+gDyln4kFIzaF
-   kUn6K9pGdTTYVuE52kmOSFJ1YmcasBwZzcst5mRjMv5d6SWb0y/ADUgSf
-   0rEAVwr4rKUYkcOqjRhllPVHNIjgBBOjlQolKjdAdHv42jOv4BLHp2bv3
-   g==;
-X-CSE-ConnectionGUID: Uu2TTFVoTpaObeaM9DSlcw==
-X-CSE-MsgGUID: DOxXjvSHTkKwskiWJmcSdg==
+  bh=3h7u79xX+G1qiw6bMM9rb079bll7MQ8tqiYwSXj3KJA=;
+  b=JGPrYYNGCIbEUSYS2hsbAVLz0EbQLC7bcnQBSfe2rn1EFoGrQq2AQ678
+   EiXWwVpY91cCH7nx0bwJ05tks0Ty2MMaTKyesEfqNr797IB2auGP1VDJu
+   DGyB6oSxAS04c5B1caa4eyxMQ/kNEpKKVKX+GLLg+kF8I/d3nkYwyRgME
+   XnMSjYHIKXoKja/7b7AK8F31Qd/N8ZHaotOpKiZhoSVeC8k9dE9vKZRmH
+   NFOeDyD/Ewji8ypOIm0aOGTOpc7qB1czZps63EIrIDOcEob/PnbGhvF6t
+   6Dx9Dyr79SFzAiayUg3iMnnQvtEQ9qLtWCEHubF9oJ7AkmLdCcDGYwdGW
+   Q==;
+X-CSE-ConnectionGUID: L1abw1YgQgCuW0Fh6JSEpQ==
+X-CSE-MsgGUID: QnYjnD02SnSy/oNS1INGng==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35472752"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:24 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:1566]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
- id 9ec7271f-9cdd-4f96-9da4-f2024df9c668; Sun, 29 Nov 2026 18:28:24 +0000 (UTC)
-X-Farcaster-Flow-ID: 9ec7271f-9cdd-4f96-9da4-f2024df9c668
+   d="scan'208";a="35329001"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:59 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:27385]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.30.201:2525] with esmtp (Farcaster)
+ id 8529ab13-8acb-4295-b672-b011bae5fd75; Sun, 29 Nov 2026 18:28:59 +0000 (UTC)
+X-Farcaster-Flow-ID: 8529ab13-8acb-4295-b672-b011bae5fd75
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:28:23 +0000
+ Sun, 29 Nov 2026 18:28:58 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:28:20 +0000
+ Sun, 29 Nov 2026 18:28:55 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 11/23] nitro_enclaves: Let the region tracking arrays fall back to vmalloc
-Date: Sun, 29 Nov 2026 18:21:40 +0000
-Message-ID: <8bd01873bdb62e68e1193a176f58a7c1e8263f75.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 12/23] nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+Date: Sun, 29 Nov 2026 18:21:41 +0000
+Message-ID: <abb7d710c1531069e632e09d556f0ef220434a4d.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -96,85 +96,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-NE_SET_USER_MEMORY_REGION allocates two tracking arrays that grow with
-the region, and for a large region kzalloc_objs() fails with a WARN.
-Neither needs physically contiguous memory, so allocate both with
-kvzalloc_objs(), with __GFP_NOWARN since a region can push even
-kvmalloc() past its limit.
+A write to ne_cpus checks that no enclave exists, drops
+enclaves_list_mutex and then replaces the CPU pool, so an NE_CREATE_VM
+in between gets an enclave whose release writes into the freed pool.
+Hold the mutex across the check and take the pool out of the driver's
+view before dropping it, and take it and ne_devs.lock killable, as the
+ioctls do. An NE_CREATE_VM that runs while the pool is being replaced
+then sees no pool and is refused, instead of caching the one that is
+going away. The CPUs of the old and the new pool change state only once
+the locks drop: remove_cpu() and add_cpu() take device_hotplug_lock,
+which ACPI hotplug holds around the probe and remove callbacks that
+take ne_devs.lock for writing.
 
-Fixes: 7dc9d4309fdb ("nitro_enclaves: Add logic for setting an enclave memory region")
-Cc: stable@vger.kernel.org
+Fixes: 9c8eb50fe9e2 ("nitro_enclaves: Add logic for terminating an enclave")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+v1 -> v2:
+
+  - Drop the driver locks before onlining or offlining CPUs (Sashiko)
+  - Refuse an NE_CREATE_VM that races a replace instead of blocking it
+
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 89 ++++++++++++++---------
+ 1 file changed, 55 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 5cf51995cf9a3..3d2817455ee25 100644
+index 3d2817455ee25..38fbc09cf6076 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -986,15 +986,17 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+@@ -137,37 +137,6 @@ struct ne_phys_contig_mem_regions {
+ 	struct range  *regions;
+ };
  
- 	max_nr_pages = mem_region.memory_size / NE_MIN_MEM_REGION_SIZE;
+-/**
+- * ne_check_enclaves_created() - Verify if at least one enclave has been created.
+- * @void:	No parameters provided.
+- *
+- * Context: Process context.
+- * Return:
+- * * True if at least one enclave is created.
+- * * False otherwise.
+- */
+-static bool ne_check_enclaves_created(void)
+-{
+-	struct ne_pci_dev *ne_pci_dev = NULL;
+-	bool ret = false;
+-
+-	down_read(&ne_devs.lock);
+-
+-	ne_pci_dev = ne_devs.ne_pci_dev;
+-	if (ne_pci_dev) {
+-		mutex_lock(&ne_pci_dev->enclaves_list_mutex);
+-
+-		if (!list_empty(&ne_pci_dev->enclaves_list))
+-			ret = true;
+-
+-		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+-	}
+-
+-	up_read(&ne_devs.lock);
+-
+-	return ret;
+-}
+-
+ /**
+  * ne_free_core_slots() - Free an array of cpumasks that holds the threads of
+  *			  full CPU cores.
+@@ -483,18 +452,61 @@ static void ne_teardown_cpu_pool(void)
+ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ {
+ 	char error_val[] = "";
++	struct ne_pci_dev *ne_pci_dev = NULL;
++	cpumask_var_t *threads_per_core = NULL;
++	unsigned int nr_cores = 0;
+ 	int rc = -EINVAL;
  
--	ne_mem_region->pages = kzalloc_objs(*ne_mem_region->pages, max_nr_pages);
-+	ne_mem_region->pages = kvzalloc_objs(*ne_mem_region->pages, max_nr_pages,
-+					     GFP_KERNEL | __GFP_NOWARN);
- 	if (!ne_mem_region->pages) {
- 		rc = -ENOMEM;
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return -EPERM;
  
- 		goto free_mem_region;
+-	if (ne_check_enclaves_created()) {
++	rc = down_read_killable(&ne_devs.lock);
++	if (rc)
++		return rc;
++
++	ne_pci_dev = ne_devs.ne_pci_dev;
++
++	/*
++	 * Keep the enclave list from gaining an entry while the pool is being
++	 * replaced, so that no enclave ends up holding a core count that
++	 * describes a pool that is already gone. The list lives in the PCI
++	 * device, which is not bound yet when this runs for a value given on
++	 * the kernel command line; nothing can create an enclave then either.
++	 */
++	if (ne_pci_dev) {
++		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++		if (rc)
++			goto unlock_devs;
++	}
++
++	if (ne_pci_dev && !list_empty(&ne_pci_dev->enclaves_list)) {
+ 		pr_err("%s: The CPU pool is used by enclave(s)\n", ne_misc_dev.name);
+ 
+-		return -EPERM;
++		rc = -EPERM;
++
++		goto unlock;
  	}
  
--	phys_contig_mem_regions.regions = kzalloc_objs(*phys_contig_mem_regions.regions,
--						       max_nr_pages);
-+	phys_contig_mem_regions.regions = kvzalloc_objs(*phys_contig_mem_regions.regions,
-+							max_nr_pages,
-+							GFP_KERNEL | __GFP_NOWARN);
- 	if (!phys_contig_mem_regions.regions) {
- 		rc = -ENOMEM;
+-	ne_teardown_cpu_pool();
++	/*
++	 * Take the pool out of the driver's view while the enclave list is
++	 * still locked, so an enclave created once the locks drop sees no pool
++	 * instead of the one that is going away. The CPUs change state only
++	 * after the locks drop: remove_cpu() and add_cpu() take
++	 * device_hotplug_lock, which ACPI hotplug holds around the probe and
++	 * remove callbacks, and those take ne_devs.lock.
++	 */
++	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
++
++	if (ne_pci_dev)
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++
++	up_read(&ne_devs.lock);
++
++	if (threads_per_core) {
++		ne_online_core_slots(threads_per_core, nr_cores);
++
++		ne_free_core_slots(threads_per_core, nr_cores);
++	}
  
-@@ -1084,7 +1086,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 			dev_err_ratelimited(ne_misc_dev.this_device,
- 					    "Error in slot add mem [rc=%d]\n", rc);
- 
--			kfree(phys_contig_mem_regions.regions);
-+			kvfree(phys_contig_mem_regions.regions);
- 
- 			/*
- 			 * Exit here without put pages as memory regions may
-@@ -1097,7 +1099,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 		ne_enclave->nr_mem_regions++;
+ 	rc = ne_setup_cpu_pool(val);
+ 	if (rc < 0) {
+@@ -517,6 +529,15 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
  	}
- 
--	kfree(phys_contig_mem_regions.regions);
-+	kvfree(phys_contig_mem_regions.regions);
  
  	return 0;
++
++unlock:
++	if (ne_pci_dev)
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++
++unlock_devs:
++	up_read(&ne_devs.lock);
++
++	return rc;
+ }
  
-@@ -1105,8 +1107,8 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 	for (i = 0; i < ne_mem_region->nr_pages; i++)
- 		put_page(ne_mem_region->pages[i]);
- free_mem_region:
--	kfree(phys_contig_mem_regions.regions);
--	kfree(ne_mem_region->pages);
-+	kvfree(phys_contig_mem_regions.regions);
-+	kvfree(ne_mem_region->pages);
- 	kfree(ne_mem_region);
- 
- 	return rc;
-@@ -1496,7 +1498,7 @@ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_encla
- 		for (i = 0; i < ne_mem_region->nr_pages; i++)
- 			put_page(ne_mem_region->pages[i]);
- 
--		kfree(ne_mem_region->pages);
-+		kvfree(ne_mem_region->pages);
- 
- 		kfree(ne_mem_region);
- 	}
+ /**
 -- 
 2.47.1
 
