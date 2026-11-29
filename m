@@ -1,135 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.55.182.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946687;
-	b=Fc0xvaDdupQZceE5pyhuCjqfHjY9eFmHi6BDYkpYLwGW47tZoZKaOgdBB8JItSUS64b7
-	 2JQv5VayrUkywmXP9cf4PPBTWDaar3ByUG/z/YqEgkvP+gWlm4aA4/gB/kesKkHO1mS5B
-	 7b2NhktUaXnj1ZODSAiMHHoPNB1GS3f07q059wKIlWGjGoWd6kKLZLZyc4OZ6Cbc53uHN
-	 80WhfTdp/v9b8uLrotYmuAsTn8JRe8bdZYgSvm2czyRZ5Xv3B1rpC14BBxFybPZTSokGF
-	 poemkseJk/nbkkVLRRoPbGpFLGklkpMimrTUYargOaAiau7nnHlKGQo8qf/3nBtIM8w==
+	t=1795949334;
+	b=C8O+07wiT5L9zZ6fYFnkADnOGXnQNrsfBuzxlRKD/3clC3+JLL2dR7TWpIEFdo83Bd3K
+	 LhWDRRypURgqnv0zBfAtvwZ0pXnr97HF23diMbF0DYNxrrEQToiyiJ4m4SCpBAv9lcCLT
+	 UOFb4+eNfCwn4tuTae7j7mK1e8IH598hP9jCDZybUjTlPWKjdr15GldGdrSOOrYRg8nVx
+	 8nTc3TsiexR4DgzsahQ7R5ucT1aK5Pk+0Q67gd28DYxArDdC3za1WeNdRmdR3oY7UZ4qW
+	 1Jm+TLBEVEZ1HXj2qKyXlO2EY/WTORSolnnLPQfDoIXtNWX93lYG2jKCvUqLNUJ1AkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946687;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1JHCpF0wmCvmD5xBxyBQBJRhN6JTKE0/iqBI+kMc/eY=;
-	b=h9YePbl2H2rqkeBDkKnj0UQADuKHLRzUiSGzcq3sLsyi1D6a7TTEqAfLnlrcKm+FyHmH
-	 4aUex54bsRg0dCIwV2CAeWsCtffk1UkzEXiubzynilyMfKvmPg2Q/7nQC1XEa3OMWdiM/
-	 w0AKe0FSa8nBtsz6QXIoiYkPk8iCdaxGPm2cReTKFK4OyxX4bRYfBmRrpyxlrLE9Vnb4b
-	 pWnDq4Ul8ZZ6VHmpqYhLOhCNb8X7RYV1HGrR0HUmsZgP4asIzQfqtfr+h4QfCyTmbNWD+
-	 +0Vpztw2XR+VinuxTZxge0xOPA0LQ1v1lbz2gu2UKZzyxqZnb+BAMGLWW+VXY5yN7lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795949334;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:In-Reply-To:References:Message-Id;
+	bh=G6JHF/xRCZV5Wr9pYQCuNzMTAJnlLelH5RVkMZdD4vQ=;
+	b=q/7H5d9om/S5jAn1cjwzZBWgs/BwwiDogfwca+x8a/HMD9remKATVEIXIjeQ1zVovVv9
+	 6+J5n7XeQC/mLIsK5veIBCGTP7lWq+Ofg2QnYvGlmUy/f2vsug5P+OjYmDjnMt+622Pqq
+	 J+sC8rg343zoP3m70KATxvxtAG4h8eGV1CEPVC3CvQlOMwBXDCoCYrOQrABT0qh8djkIt
+	 sL6giOjoRlmWQq7RpJ4l8gtI5mVTMZZsVk2YB7m81LnT0IDsSFdwuQ9hHr2wPsJ0h9Ms+
+	 azk4Ul7aOASdDHj7Tf4c+FwgkZlZU85MGKkTEipa+Tv0+y4mr+41ZjvIMiTPAYQG1gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=mN+f+5sO;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tZGQrODT;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=docomonet.jp;
+	spf=pass smtp.mailfrom=docomonet.jp;
+	dkim=pass header.d=docomonet.jp header.i=@docomonet.jp header.a=rsa-sha256 header.s=20240125 header.b=Cn4asTMz;
+	arc=none smtp.remote-ip=180.55.182.99
+Received: from ocn-ckd-mts-122c34.ocn.ad.jp (ocn-ckd-mts-122c34.ocn.ad.jp [180.55.182.99])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FA0606A323
-	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 10:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FA0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243A3606A31C
+	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 10:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 243A3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=docomonet.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docomonet.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=mN+f+5sO;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tZGQrODT
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id F1FDD14002E9
-	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 05:04:45 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Sun, 29 Nov 2026 05:04:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1795946685; x=1796033085; bh=1JHCpF0wmCvmD5xBxyBQBJRhN6JTKE0/
-	iqBI+kMc/eY=; b=mN+f+5sOzpaMDoUvBscVAW5HrRnFuJ0OEQcFNSvjPSIiqolQ
-	gMenTrvlfKH+fYQ1v6SGbbHliTNLtv/Ea7vGs6CkMP2IVp0eCaTC07PMAo8U2ucA
-	2dw/wnvNcACrHoAIweR0THPqqfSCWxbUIQMbrL2GFlfU+F4vYroGRaebOyey5xeU
-	+Bw/YqNgRwnxWyqN2TGJ1gCJp7YEF4qm54oSsN0MeXd/x+ngiS+t+751o7mOKrrx
-	Lp+aLw7M7H7kHgT7xE9i07jPNqr6lFNnRDL6Ws54cBHtPV2fW1YZA2nwh+26ixeB
-	09ShyhHmUA8O6zbGvlLRuysDXxsnNOC9ltGYeQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795946685; x=
-	1796033085; bh=1JHCpF0wmCvmD5xBxyBQBJRhN6JTKE0/iqBI+kMc/eY=; b=t
-	ZGQrODT5hePrW72xkbuPwGuYihLe/eJn/18RBgRRV1KTW3BNsrzMfaw6KmFT8ouM
-	KeuMUoCyy3UTf6j2M73Y4YsGrkl7T69yN9wo/E1mG6V0Ksa/RVHSHDGMZfnxyMPf
-	x4tB/pub3/SSO7l7w+t0gALMu8Fn2YDz5QLLFeXwFvcybLU5bmmKK/vAIqiWnfDJ
-	aMDnNlxB1LL9LHKyrO/2GUplDIB7aaMW9RrEukCgvxAkWxnWqDeeqt7CPpBf+VsK
-	ZazNbwFfQw61txRQ6dAGIT64KO028fvg5NtnpsiG764tGG8Kti0PkFMwB+hgqEvk
-	T6Bz7r5S4EbnV6VRKS/Zw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795946685; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm2:rsa-sha256:FCmmd91hRS11POBVhU5RT/M2N0O+liCBotz823fIWjrmRq6
-	4i30U9iXdDGBJGDP39eE5UXAWGqxEBq7Ct80l3jmv7M16+E3LaDuQQh/tgceyDl2
-	4VeMR+Uwd5EH4vPLSidsD4GwvuWpmCEUvIy13VoutIcTMV0lyTSt7KhwBO9e9U9o
-	bqQixqXbgwtEwPoh5jk0qglkriuPfOokKrAiR3Q3glGyGzbaAUuNde+wIaeh0OLp
-	h0lWfMM3xFFR9HXtXtkQsfJLInME4gF6fYLOxNN/KQQuuEdBnTWhSM0vNuGPu7p0
-	EHOc91gPl1TJ8/mglWDYXEgNB9CKUc7lOi10HWw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:uN2LKgRcjdGn9KjD+mUXa/V0U99Dfr2Zt3By89vwTSo=:1JHCpF0wmCvmD5xBxyBQBJRhN6JTKE0/iqBI+kMc/eY=;
-X-ME-Sender: <xms:u_gLa1Ab0Hb1_pHfpNiAnYNZWi-Twh0MzOllJB-Su0OS08fW4pYCPQ>
-    <xme:u_gLa8QcDrrdwPkLRF_2JKSBkJFajGEya8ChVZukNIc-VQBAC5Ns8xJWdYcDlXyHy
-    hz1aACO7Sj8A7PcdJFL3l53QL8XgZmKzAN7pXCHD_Ioqy6AgRdYWqEf>
-X-ME-Received: <xmr:u_gLa_R2Ka2elfoTipIyn0FpbZ8jKxYFkAoC4u2b7EpOp_RkphEtjAn8GG_5r_jOYf828BZN>
-X-ME-Proxy-Cause: dmFkZTEHM+rnMrhx1aPg1rsUFeAqSdTUz68VfzCEtfm6GvON9516IkStZTf4ndOL+XiyUR
-    3Tnvpt3qWmEY9u7GbHT/oMqs915101BFoSFYNrn4gBX69GGy7YzmFUgkuH0UvVh3CCRHtf
-    LAWcZ6sVPqjCZUDohSwY/ATuW8yK9UzNMqA6QeBIGfJ+wEqgoiKoyog4Vo1v32bHlacn7M
-    OJ49O3HhtWvTMqpp4x1DahS5bCeG1Q9TQqW57e4JZNXUNCGSwiTlvQhTo907R1EIoSeuGI
-    VKKCfpFb+GO3RH1Bxp7PiPRfFB2898AzW6A+nznntsJQxyNb4C/tTErAXnYzPtHz1cqKgW
-    JMR4+5Pbfu7aOhmZI2gFJhQgAJ1b6A/Ym+yHkSCSvnGq7s+jjxM6qCO8EYV2jONWpLK892
-    5FAaPoVPy+wBdcdL6Rqb0JLYpuHxl6DyOvxejeGzLs2XBP/4zY9FLGlJ3LwJ9nV8v7cyPl
-    5CSRpW9fLtRv1XNX2uyj1ymz4MGNi+pOOFf6P58aLDzS6fTakJgTXbcupTUAEQ9sKHGTfC
-    Yyz0L6dEMYEg8LFmpwdzmP7P+iYdY3sWvkh6cp39v2ZS8bCt0TfhIvpXMROgzOKAJ/nG2g
-    86PXWhjnEhSrVeM86vqjFCQAcbMhC6L5+Dq3jEyqyWSTg4MhUEbA+mhCRDFw
-X-ME-Proxy: <xmx:u_gLayJ1kZ7GoglyeCMCZJql1VAYq0kEFwQ7uZrgMcZltQKw_M4kNA>
-    <xmx:u_gLa-EqOkbAjcHfqbkJyazt3S8EbqC_6GeX2XQSKfmyRnsjSEoAKw>
-    <xmx:u_gLa3QerdJCarUb-_lfBcomYfxbT8rMOvc-kTMfY6nL8W-lyNl-uw>
-    <xmx:u_gLa_U4qP0P5KXjwiGMLFVqNZ6LQ2UY6tL8DQFa4dyfntDjW9grKA>
-    <xmx:vfgLa2Shtg9W649EkTUpBT73eqkmpmn5-a6AtS0FJiT7PUg0iFRcHa8X>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 05:04:38 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Jagan Teki <jagan@amarulasolutions.com>,
-	Lucas Tanure <tanure@linux.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
-Date: Sun, 29 Nov 2026 23:04:36 +1300
-Message-ID: <20261129100436.290926-1-gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
-References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=docomonet.jp header.i=@docomonet.jp header.a=rsa-sha256 header.s=20240125 header.b=Cn4asTMz
+Received: from ocn-spm-mts-105c1.ocn.ad.jp (ocn-spm-mts-105c1.ocn.ad.jp [153.128.190.234])
+	by ocn-ckd-mts-122c34.ocn.ad.jp (Postfix) with ESMTP id CC81B2C000BD1;
+	Sun, 29 Nov 2026 19:48:44 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=docomonet.jp;
+	s=20240125; t=1795949324;
+	bh=y9IG+SXkTb272tXemjcW58MlQe8rFyEXWwm4XBDOOis=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Cn4asTMzdoN4l0GNVHPrWzpLxDrnjC8WUQiDUsJ7VkSuHz7/rWXKGifdkTuks1ULj
+	 OfY93HUwzSNTwWz9mLk4wtNbdII9RtAYtX/98L+eX+JBNQxN060qVqIiDCoywc/bT5
+	 j4yT9iSFjDphDeoOPPS6r8LtWMiCQq9GzK9ty7b4=
+Received: from ocn-vc-mts-109c1.ocn.ad.jp ([153.149.236.232])
+ by ocn-spm-mts-105c1 with ngmta
+ id 9990b1cd-18ec7e653ff9ec30; Sun, 29 Nov 2026 19:48:44 +0900
+Received: from ocn-sdpx-mts-111c1.ocn.ad.jp ([153.128.117.205])
+ by ocn-vc-mts-109c1 with ngmta
+ id 8a552321-18ec7e65015136b4; Sun, 29 Nov 2026 19:48:43 +0900
+Received: from docomonet.jp (p3688129-ipoe.ipoe.ocn.ne.jp [153.238.101.128])
+	by ocn-sdpx-mts-111c1.ocn.ad.jp (Postfix) with ESMTPA;
+	Sun, 29 Nov 2026 19:48:43 +0900 (JST)
+From: "Shigeaki Asai" <y-asai.0816@docomonet.jp>
+To: Young-Jun Hong <nirvanah@nirvanahyj.com>
+Cc: Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] iommu/io-pgtable-arm: use inner shareable for Mali LPAE on a non-coherent GPU
+Date: Sun, 29 Nov 2026 19:48:43 +0900
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -139,58 +71,32 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Mailer: HidemaruMail 7.47 (WinNT,A00)
+In-Reply-To: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com> <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+Message-Id: <6DD7FEF33C53392F3006A@docomonet.jp>
 
-Hi Francesco,
 
-I am seeing the same behavior on RK3576 with my EDK2 port
-(edk2-rk3576, https://github.com/gahingwoo/edk2-rk3576). When booting
-Armbian 7.3.4-edge (with rockchipdrm built in) on a TaishanPi 3M, the
-firmware hands over control while Esmart0 on VP0 is still scanning out
-the HDMI framebuffer at 0xff190000. Shortly after the VOP binds, when
-it is first enabled, the kernel logs:
+On 11/6/26 14:41, Young-Jun Hong wrote:
+> io-pgtable marks every ARM_MALI_LPAE PTE outer shareable (SH = 2).
 
- rk_iommu 27d07e00.iommu: Enable stall request timed out, status: 0x00040b
- rk_iommu 27d07e00.iommu: Enable stall request timed out, status: 0x00001d
- rockchip-drm display-subsystem: [drm] *ERROR* POST_BUF_EMPTY irq err at vp0
+Tested on an ODROID-XU4 (Exynos 5422, Mali-T628 r0p1),
+kernel 7.3.4, LibreELEC with Kodi.
 
-This happened in 2 out of 3 HDMI boots where the VOP managed to bind.
-The 0x40b status matches your 0x30b (just with bus ID 0x10), meaning
-paging is enabled with an active page fault. On a DSI boot before my
-fix, the same pair of timeouts came on every DRM enable, and later a
-BUS_ERROR.
+With this patch, the board ran for about 4 hours without freezes or
+errors. H.264 1080p60 (over 10 minutes) played three times and HEVC
+1080p30 (over 8 minutes) once, without any panfrost errors.
 
-To work around this on the DSI path, I added a quirk at
-ExitBootServices when booting Linux: it turns off the window, puts the
-VP into standby, and waits for DSP_HOLD_VALID. Essentially, it is your
-experiment implemented in the firmware. Across 32 DSI Linux boots since
-that change, I haven't seen a single rk_iommu error. Take that with a
-grain of salt, though, as most of those runs only captured partial
-serial logs. The HDMI path still hands over a live window for now, and
-I plan to quiesce it the same way.
+Without this patch, the Kodi GUI never appeared after the splash
+screen, and the following messages were logged repeatedly:
+[   25.284080] panfrost 11800000.gpu: AS_ACTIVE bit stuck
+[   25.295125] panfrost 11800000.gpu: gpu soft reset timed out, attempting hard reset
+...
 
-Regarding my IOMMU patch from Nov 23 [1]: that originated from an
-RK3576 NPU issue, where one bank kept paging after a core reset while
-the other didn't, causing the all-banks guards to skip the stall and
-breaking the force reset. You're right that it doesn't help here when
-both banks are paging.
+Tested-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
 
-One data point from the OS side: my Windows display driver takes over
-the live window without tearing it down first. It avoids faulting by
-identity-mapping the firmware framebuffer in the VOP IOMMU right before
-enabling paging. Getting that seamless handover on Linux would need
-something like get_resv_regions in rockchip-iommu, so that
-iommu-addresses on the framebuffer node is honored. Quiescing in
-firmware works today without kernel changes, at the cost of blanking
-the screen until KMS sets a mode.
+(I used Claude (AI) to help read the logs and to check my English.)
 
-A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
-none of these faults across 16 boots in September (7.3.0-rc3-next). I
-suspect clk_disable_unused gates the VOP clocks before the module gets
-a chance to load, though I haven't verified that yet.
 
-Thanks,
-Jiaxing
-
-[1] https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
