@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977080;
-	b=yxyLNxWCpZcHFcsKzslee+G5F+h/WIZXOFKygIu0CNSpSvdZYn0ffrh/YcLEHyMzpuAP
-	 mATmQu1paIV5Gl9E0fOvIZShBFTCtKS0Y7EB6k1FGTpdQTb1s0g8A5+gWVuUzOcd5DECR
-	 J1HCQCu7KYrPGt8zrc3T+lBfKTULo7SgBT3G9vE2oXnFdamDt5d5M1znXzMkVdj6wLH9A
-	 sD5FR399ZcQXmJDd1rqO75TUYyhrgaNGyY9gKdZgtK4aEj0TwlQxz7cy7Zz9sDn0MiHbV
-	 a3w47sqQsgO1IAeMQrkni76p7lELm+zK5akHDFvf1P3RVmuqDJ1R3K61I/xRakSpDBg==
+	t=1795977116;
+	b=Sc+YK9LV4zkkbRe1o62U4OeAsmlFNwfRnT+s3Aot0iOXtOU3PSQFWimzyyTmfXV/l9ex
+	 H3uzJXLWfhyNh3HCl0i4LvPu5lpCV/JS1qEJ7XsnGtE1HWaqnVnqpTqvzVRZMZdykW6tN
+	 paOaSksWfSLwtHbNkl1FFo7fWrKAMAls0qMCGatDlKyuWqkNgH1HTajXKoEfcX72LDkSm
+	 1Hpa063olQW3XRDjTYuFWsOFidm8McXYDjiwP7NXpsEiube8VvOA00+8/ab7/KBH4RRHp
+	 3k0VLMUsSSRWfHysgkQzfHmTbnlGIGVLIsw/qyTXx8mFZAEOVm2spr/V0k+fVPRyN7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977116;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=nGcqRNHRVoB1miAQvS/loVxdRBzmrhCEtr5bezjxy2o=;
-	b=K2GvWOYcG9ErATn/oZu/FgmGZ9tzpDj9ppRc3XV+tyCJ1ZiV49Nhb5qikeKsvHRnlYBS
-	 NrCJTv7p8XAI6eMKBfQyp987CGuG7LWKLR471ZZDf6XFy7MRULWo/gPHw7BSDZDYvF6UK
-	 nU+VLh9evNoXmTA/KDODOytIXkz9v8r/OUBHZV/eLMGe2swlm6yb8kMX4hyCOxe3tp15D
-	 q0VeJpCXISevSmay7g/R/HFP50ZYdvVem4DwNI+ppYDCU1eZY1Wi4HCJJpymnREt2RQeq
-	 8iPQ8otsPh3zndkQCqpffJKok5J0u2/j0yBsMFdpj0hIwgB5WtNQ9NFDxBkPh2zmGVQ==
+	bh=m/OF5VeTGfxR5uGLT/SEZdBtCRLLSOeOqkz/1Lww750=;
+	b=VbTVuQVLYqqovO501hdEfXsgWsOWwm5SAQrn0uLhg9XRhyjXehZ5LVNkv7VDZbHocGkG
+	 MqgN0svZd2gH1WA3zWEwwIaRNgZLoDdYrPLXIGyX14bpPhJOQbMmGTefzdrLP/2TxLcjB
+	 K/0DVwL1G4wkrQ0SbFQWqVzU6siI+pKCT4Q7iPGCpBLpOzaCVuSCf+x3ikEOFc7khiQ+Q
+	 vvYp3GIw3bz4TeUAibWRVgQR6JDQr/j6rPvNPZQZgzKRVzawAIpfc33CEzatvf9HJlCvE
+	 +kDYwSYW1ym9TeclIS0AQTDrm0RiccEiudMvIXiURk+3yM19VmIdB7f5Eaq6JITCmtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ghzfDWx7;
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QLMoWwFv;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0694606A31C;
-	Sun, 29 Nov 2026 18:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0694606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8023606A323;
+	Sun, 29 Nov 2026 18:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8023606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ghzfDWx7
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QLMoWwFv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977079; x=1827513079;
+  t=1795977115; x=1827513115;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=nGcqRNHRVoB1miAQvS/loVxdRBzmrhCEtr5bezjxy2o=;
-  b=ghzfDWx7bbnOHMN0Fam+V8irxhMvGRIwiwe0+P5XeOcE5TOvVrZrr6or
-   GSP+wbDE5EfEr5iyx8l5Q5hxso0dmeNS+Q2yqMBX9gfLKC9TTOL/fQfi9
-   PMlc1dXvP/kg9/3U+veSZzhEpHdeSweEd0Jq8zcvZTZkaYsErGYs8gi7+
-   MAIWsubAntYr0buYbHYAmaEzjmab99OQXixRvaPLhYOWmhZ+AP4VOp2DJ
-   0Lx+YhY26rYlRGcRyggayN1aspon5/EMlE1H3d2loBJBiTvf3zhawSk7G
-   Iupe0S1F6Fu5ucR7h8dZHvozboCWCubAGlE5XQTtQLJ59qV6vgmI10okC
-   Q==;
-X-CSE-ConnectionGUID: lm6vUzx2SiaopT2UPCJhrA==
-X-CSE-MsgGUID: nqsfri/oSomCY0nG/tzedA==
+  bh=m/OF5VeTGfxR5uGLT/SEZdBtCRLLSOeOqkz/1Lww750=;
+  b=QLMoWwFvppw3I4TyZ9Rcat39u244ZIq/GylWNqQxmmIwaEG7LPxC6daN
+   lvz2VY7cDaojudMdGcSPJ1Z/mdIZgGFnqaxSF9Nxqj0ZGPbj+DPbVrUgv
+   18PmrCSBtnJ8sHkKewLRCxLvpJVR3AaBSYQ7DvBrc0De4G9RojKa0N/Tx
+   PaJe2XHYS4EefCTTSo3T6059aZoxURUJVgVhDCE+xxs6/gb9MgleG5J+q
+   lctRqzopFumxWSr2pxvx3WTXmm7I5iLoufYMyVb9My5Gex5GHfgQWFYHY
+   2ZMiuUjwCQ9YENZ2JYRQNT+aSEpZ6kvhF8P9IYV23r3Ag90e6xvCsvjjP
+   g==;
+X-CSE-ConnectionGUID: olUIIgHDSmC+vuIC+jMmew==
+X-CSE-MsgGUID: FRSqUxmlT/O0gDJkkrObig==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35245790"
+   d="scan'208";a="35472896"
 Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:31:19 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.48:18227]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
- id beb494c7-0e4c-427a-a4b6-24429eea2f24; Sun, 29 Nov 2026 18:31:19 +0000 (UTC)
-X-Farcaster-Flow-ID: beb494c7-0e4c-427a-a4b6-24429eea2f24
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:31:54 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:2446]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.59.220:2525] with esmtp (Farcaster)
+ id e95769bb-c67e-4f27-93ac-762b3b2fd176; Sun, 29 Nov 2026 18:31:54 +0000 (UTC)
+X-Farcaster-Flow-ID: e95769bb-c67e-4f27-93ac-762b3b2fd176
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:31:19 +0000
+ Sun, 29 Nov 2026 18:31:54 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:31:15 +0000
+ Sun, 29 Nov 2026 18:31:50 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 16/23] nitro_enclaves: Initialise the CPU pool mutex statically
-Date: Sun, 29 Nov 2026 18:21:45 +0000
-Message-ID: <27d7d3ce0b572bb272937ce6a200cde65f414544.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 17/23] nitro_enclaves: Free the CPU pool when driver registration fails
+Date: Sun, 29 Nov 2026 18:21:46 +0000
+Message-ID: <ce662dc6bc6f4733055113edf65f11f48e2316c9.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -96,43 +96,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The ne_cpus setter can run before ne_init(), when the parameter is given
-at boot or to modprobe, and then takes ne_cpu_pool.mutex before
-mutex_init() ran on it. Initialise the mutex in its definition instead.
+When the module loads with a ne_cpus= parameter, the setter builds the
+CPU pool and offlines its CPUs before ne_init() runs. A
+pci_register_driver() failure then unloads the module with the pool
+still allocated and its CPUs offline, and only onlining them by hand
+brings them back.
+
+Tear down the pool when the driver cannot register.
 
 Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index f4a531e705917..308597166b819 100644
+index 308597166b819..f5d723cebb348 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -125,7 +125,9 @@ struct ne_cpu_pool {
- 	int		numa_node;
- };
- 
--static struct ne_cpu_pool ne_cpu_pool;
-+static struct ne_cpu_pool ne_cpu_pool = {
-+	.mutex = __MUTEX_INITIALIZER(ne_cpu_pool.mutex),
-+};
- 
- /**
-  * struct ne_phys_contig_mem_regions - Contiguous physical memory regions.
-@@ -1984,8 +1986,6 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+@@ -1986,7 +1986,13 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  
  static int __init ne_init(void)
  {
--	mutex_init(&ne_cpu_pool.mutex);
--
- 	return pci_register_driver(&ne_pci_driver);
+-	return pci_register_driver(&ne_pci_driver);
++	int rc;
++
++	rc = pci_register_driver(&ne_pci_driver);
++	if (rc < 0)
++		ne_teardown_cpu_pool();
++
++	return rc;
  }
  
+ static void __exit ne_exit(void)
 -- 
 2.47.1
 
