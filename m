@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970424;
-	b=LM79jeliIL02cPlok15+9d+b5szVc6ucH4bkB0Oq3GMqq3a9fFnAbFGcc3jiECQhgKU8
-	 EqXrMTS6q4/g8p71g0xcX689XZHhdpeCl0kEpwYkWz5Jjht9WwQHRFb4IdpW2M5feQfKa
-	 +c9CU2/FQWr5+vleqVAXGLwnoJIYto+z/7QgUul7C7iQWgePfpJOSuVvqgFfWDzpNUOm9
-	 T4ZLKuDccXorH1rNbeS7mMVUgaODhdJmKBnYB3qmp6AtZQpma1kgst+T5ZfLqpX4oT7yH
-	 PBv1Bb+4Bxt3Fw5S09Y47iEk0ghIpMnNpJfBqDkQkqV7DBjDg8boH3x8AVljOZeNEPA==
+	t=1795970846;
+	b=B0nOMFGNZ0gdsGDthdXTSYROcQOc6HxL6T0CiHtTrlRVY5DRKasFjEXkT/WyfkzCpu72
+	 kautKjPxtyWDspqSMHO7yoEp/cdx9EBCwodz/eQozUkX+1mCUkRmA6f2b5ActqYgyglQT
+	 RWx8RMDWgNTwsnIsOVrSTxiMWWUWedn3/e7OmaxDQePXuW1k9yXubx2F6jDG5p5ZaqpLV
+	 HU+2KVflooGKgtmReQ867xgz0HpPONohTGoMA0CVdOXZTLrft0S5BjwT+n6Qg9onioesm
+	 4Pav1l9fe50FdvgfKANCoCS+TuhmdOyDxEf0pxQbcCVc0QPoViasakp5b27c2Imk56g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=FDwglqMz7iJCbpFAIqoDDGQ92oJu7DQwAK5LyXHbs9E=;
-	b=JxXmsvM9Wb0xLibg1Uud8jm36+iMM/DGIwL8QkB0q0uH+rq34ru0abk4kdt3DnKu6zbU
-	 wyesFKqcqPL/70JSk12Q0Bv3y6w1uZUs6O5G7WZKU6w1yIYre1hHNFdmMaon1lH1mHrmD
-	 Dph+PlyHBdy7CfFAoH8YbPiub5sYN2vUcP6SO+RyqDsIo1KMMIeXZ647+xItIPWg8sQZu
-	 xAEvwbc3N05OwqV0Mh3HZ/z94vRL4D8bC0HO70IEPgZoTd4yJ2OPB2CALxJwtoBLVeElJ
-	 B6rZcRgx6kYpI+4W0N8G6hfugA7ryUxUR6QPipElIks04ZPEEK98SDQkfQmzQHPCQmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970846;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=FY5R8JZBo3FQb1Aie9V8YQ63Lqazuv0A2ewDBlRek/U=;
+	b=NBmBi2dskntigCEdaTtaMA3//dzusqzBoTO0unyn7eWgTzhdBKm2K6khZfAJqOxjZKgv
+	 5h2mTyElB9D2y9GJYOIfzbJM4WuB5ZnSODEk+niO2KHNOd8mcxGLUeeAbYwVFHFxEYYLn
+	 +gknhcwBUbbLrwhd1ESQ2GWPc6kG1+vH5PwKw+nr0Azo0MrFeSJTY3xuH+J3IMxu8gEEl
+	 myibEySjpIz+ecONblQe7hizT4/F2QIvOO/a84dcF44F1EjYG4mX+gChFANSnxtBxwq/f
+	 VqaIbu+r/R/FVkoPJZ4Vv0oymzQRoUgJfWxUApA2Wgje24m0AE9J2cmTZKC5oaK0UBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLtJlUkH;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F9YWvNXL;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCF1606A31C
-	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 16:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCF1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF1A606A323;
+	Sun, 29 Nov 2026 16:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF1A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLtJlUkH
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso263546f8f.0
-        for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 08:40:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970422; x=1796575222; darn=lists.linux.dev;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FDwglqMz7iJCbpFAIqoDDGQ92oJu7DQwAK5LyXHbs9E=;
-        b=hLtJlUkH3e4Kf6XJa/VhHJ2ZMwVe0n2CtjcQ7jxnkUGx9wNOkA0WMOL6hHsZut1flO
-         lQRec6oz/tn7CZ3ntDWrMrngM65/76V/z0lGlV8XcfFQBaTCZ4dyIFiU1c7hV02wqWkL
-         Vr4d1Yeltu6vJPRy2/CiNBexflAUM9l5I4GKLyFRQ2/7wox7si9TEOMgoDoisGpAdQwt
-         bNGJbeJEuKvhhopPSDCtM3Cefk2yWF1mmbG8nJHAJZSaGC6nPz7drjCgiwqUPv4IgF3U
-         3Pyw/px3+9g+WE2P7mR5gNeC3O1AIxu/PUghuZvyUpagi5jaSSiuXQ28oCdl8kW2Ftrx
-         +/3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970422; x=1796575222;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FDwglqMz7iJCbpFAIqoDDGQ92oJu7DQwAK5LyXHbs9E=;
-        b=0RoF669kUU5UJiBEGc+2xi8+tLHLzBRVvdwSTgGl0JCmOUKhlVcQzF1QnlKCe8Ib0f
-         wrDafKrZ8KIMJkEesnotY4snusHA6TlYKuVpSSvsThDnDPCAh3tYUH5LXGQ7uixfbNFL
-         ef89JfcRldCCu5R71AafsfmAuqyQWTaXgEQoI7F7g02rhBiZlkH+JQSSwpL1R2wU5TvU
-         MTedqAfYErSfhNqZId9VTfgur8x8mEEes1Hw+glVF+8FZ/JPT1gGQQ43QZDxR2CYxTgw
-         l7b61QQ5sYz09HLZQXCgJgTYwqCmr0aIeuEqnBYVPdGlDLJ8YtJiusyUnCpUjaCPddMG
-         yDAw==
-X-Forwarded-Encrypted: i=1; AL+hErF2tfteWqoCDDIaRRjdSjzLVTalzRLDcFJJjhCryZlAl8IlPSN9OB9rsZVnWgX8ZpSYGFpWNw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+1BsnO1/+1sZ0mopnXn1+2UTSAuhjI6AT2SUD+x4F7BSqadQD5
-	U0E9SJuzimB6cHkRXnMSTBNsc5QFNk47uvnhcm2ukKqElViDN+Yc/lE=
-X-Gm-Gg: AZFdTZfe0oXjv4v2bKsSCyoskIVXyNDFih1OzeJtkykYZR+ZtCiznVvV+nfodM5UEXo
-	YuvV0O6jza2mYE09/RUkss7jSaJKh+jR5OhiBZhvJW6kt47GH9CQ5O3uftDj1W8aEDGcWY7Qxw/
-	iXyJsR0WsEswx+CRJ2dlKW4NSvo2nrYHQs8w+wP09WrC2PIiPNs/Ogu8tS/lVexnkMBnGr8hpF6
-	ibobCBlThYXlH/RLY941asV3iFyjVDeYF+toIHTxU6nnyJY5VTUsW1MW/U8WXpo9xm8pzY0omXU
-	yK4XWH5pRU1VdKFkJ7xmHExvkFtHFsERYndo8fNMBNXb5WO5ujR8YVE3ki5ll3GUUIGSnHcbObV
-	6zfxwj6rmEhSiouXOOKn3mB8WRrMzKNgF79sb4VU+vBvszCUKkB/KenUt6SdCGnepygkDf1+MX0
-	jHk9RNW3BLbIeaQHZ8QejoAyGfR1VCxHh4GH8xKnhBC7PUXM/7y1N3q+Ys2Hfhea4O6o+mxHgNg
-	aVeJBr0AnDNAxwASLRdFMT11yHyjYeXH5IzZCyZ8g28ERlYVwEY1BZaevl+h7A/qcksDWW7Nx2d
-	1Tv5u31lepb0ZBn0w0yqHy1/4FHm3IQ/9W2+e58aOPvyrU8lCmRTbhYM0pbG0ak41+jj9jthWdX
-	3UYPgIlvi4Q==
-X-Received: by 2002:a05:600c:3b8a:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bb8892da25mr610681205e9.22.1795970422394;
-        Sun, 29 Nov 2026 08:40:22 -0800 (PST)
-Received: from smtpclient.apple ([151.47.227.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm883526845e9.7.2026.11.29.08.40.20
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 08:40:21 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F9YWvNXL
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATBpOrI2829161;
+	Sun, 29 Nov 2026 16:47:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=FY5R8JZBo3FQb1Aie
+	9V8YQ63Lqazuv0A2ewDBlRek/U=; b=F9YWvNXLgY/mpGnViE2Lo3wwK4kDqWPHO
+	X8pAk7VTpcQBR3fuaY2Uff39aDqsXo1F/kZiwUQWGBPJi4jYiMH+L3JggsO0gqHi
+	nL9Gj1yTjiKX5nKBSVMZUJVJQsH/bwynHINOGYFgrOrpofZepvhRejt1dQjmem0K
+	cyKefHWUp8WjoZanRygqBdSz0suMGygjLQr7WOD03pBY83TttbPRStCqucu4SF36
+	WJ8ZA5MhUdowGM9uNJPhKMUOr2fANiJCOwnic9F6w2MLzehC1MTwFgkvUrhMmpqS
+	kSOCXuJjX9nclvlLNTbsulOpjzskWS02Az+H1A+0cmPr4Vos9riTA==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsvpqr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 16:47:09 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALxgw3643343;
+	Sun, 29 Nov 2026 16:47:08 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asghuvr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 16:47:08 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6ATGl7q327984396
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 29 Nov 2026 16:47:07 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 54CB658056;
+	Sun, 29 Nov 2026 16:47:07 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 979B25803F;
+	Sun, 29 Nov 2026 16:47:06 +0000 (GMT)
+Received: from li-505aefcc-3230-11b2-a85c-f1e8e6da9e06.ibm.com.com (unknown [9.61.147.237])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 29 Nov 2026 16:47:06 +0000 (GMT)
+From: Cam Miller <cam@linux.ibm.com>
+To: jpb@kernel.org, joro@8bytes.org, will@kernel.org
+Cc: robin.murphy@arm.com, iommu@lists.linux.dev,
+        virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+        schnelle@linux.ibm.com, mjrosato@linux.ibm.com
+Subject: [RFC linux v2 2/3] iommu/virtio: Prevent driver unbind via sysfs
+Date: Sun, 29 Nov 2026 11:47:03 -0500
+Message-ID: <20261129164704.279261-3-cam@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261129164704.279261-1-cam@linux.ibm.com>
+References: <20261129164704.279261-1-cam@linux.ibm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -90,70 +92,68 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-In-Reply-To: <20261129100436.290926-1-gahing@gahingwoo.com>
-Date: Sun, 29 Nov 2026 17:40:09 +0100
-Cc: Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>,
- Heiko Stuebner <heiko@sntech.de>,
- Sandy Huang <hjc@rock-chips.com>,
- Andy Yan <andyshrk@163.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Jagan Teki <jagan@amarulasolutions.com>,
- Lucas Tanure <tanure@linux.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- iommu@lists.linux.dev,
- dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
-References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
- <20261129100436.290926-1-gahing@gahingwoo.com>
-To: Jiaxing Hu <gahing@gahingwoo.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 24DxPzmoGrv1MnYCCvBBE7m2aH63YWO-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfX/g2Kfr35+hdS
+ cc6AQd/TGdhPs904nEUAFX6aXae1YvS+ExgDsy2HtQNs8kp1p0F3poJTA1yU3xvVjdM/qyRKg+g
+ oIbdBTfTBABuza6Hln9m4oS+ODlr0VgSDej0/F1WyHwcdSO85IzlFY4cdYTPVLs/lzSQEHMBUmZ
+ 6+X1E9EUWnP0zxNBmHv1UlpytwCDjA1rNhyk0/3JOpDUDwzJF9FY+GBetr34QncVh3tBxJhZck9
+ HbFKh83OgB8BhlKezuXvkqZ5PtK9W/gOt4EEO0uUImEx7bVAuTg9jjN+1euDsTIpYet1PxNjEqS
+ iSP0wHC01wTnAKyLDrx9y20KeZc+UwUE2PI7fOOzDhWxt8S0DUjrruPJZbO2Bbzkb+lcBScHcXM
+ Gd0fgwMPyBK/L7FyAn4xcgNLTjnb0mdkwv5/ajJkTmg7Sr8xn54M63kNAruGG8s8bYh0t5dORon
+ yAacozov1YvIbe0hU9g==
+X-Proofpoint-GUID: 24DxPzmoGrv1MnYCCvBBE7m2aH63YWO-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfX8tLWg+UBmSvJ
+ AhM//UDpiqA+mNgUAO/Wr4VbnFJ/ioynJJkAWe5IsVflftz0KIwqhTY+JcSeg354klH2o4B8mXe
+ DXczsYVq8Q1g2+4DuZB+STb0kNF1gJo=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0c570d cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=6WNED9Rxp78MK61v1xYA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290066
 
-Hi Jiaxing,
+Set suppress_bind_attrs on the virtio-iommu driver to prevent userspace
+from triggering driver unbind via sysfs.
 
-Thanks, that fills in a lot.
+Unbinding the IOMMU driver from beneath live endpoint devices would
+leave those devices with dangling domain pointers. This would not be a
+recoverable operation.
 
-> A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
-> none of these faults across 16 boots in September (7.3.0-rc3-next). I
-> suspect clk_disable_unused gates the VOP clocks before the module gets
-> a chance to load, though I haven't verified that yet.
+Note that suppress_bind_attrs covers only the driver bind/unbind path,
+not PCI-level device removal triggered via the sysfs remove file.
 
-With rockchipdrm built in, the VOP here binds at 0.23 s, with the two
-stall timeouts, long before the late initcalls that switch off unused
-clocks and power domains (around 2.8 s). So I built plain v7.4-rc4 with
-DRM_ROCKCHIP=m and booted it three times on the ROCK 5B+, changing only
-the command line:
+Fixes: edcd69ab9a32 ("iommu: Add virtio-iommu driver")
+Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
+Signed-off-by: Cam Miller <cam@linux.ibm.com>
+---
+ drivers/iommu/virtio-iommu.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- (nothing added)     no rk_iommu errors
- clk_ignore_unused   no rk_iommu errors
- pd_ignore_unused    two stall timeouts and a page fault at 13 s
+diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+index a08474eeed58..dd10c3e98a3d 100644
+--- a/drivers/iommu/virtio-iommu.c
++++ b/drivers/iommu/virtio-iommu.c
+@@ -1285,7 +1285,10 @@ static struct virtio_device_id id_table[] = {
+ MODULE_DEVICE_TABLE(virtio, id_table);
+ 
+ static struct virtio_driver virtio_iommu_drv = {
+-	.driver.name		= KBUILD_MODNAME,
++	.driver		= {
++		.name		= KBUILD_MODNAME,
++		.suppress_bind_attrs     = true,
++	},
+ 	.id_table		= id_table,
+ 	.feature_table		= features,
+ 	.feature_table_size	= ARRAY_SIZE(features),
+-- 
+2.54.0
 
-In all three the module binds the VOP about 0.5 s after the late
-initcalls, and the bind itself is clean. So with a module it looks like
-the power domain being switched off, not the clocks, is what stops the
-firmware window. One boot each, and all three had
-drm_client_lib.active= set; a built-in kernel with that option still
-shows the timeouts at bind.
-
-I have not seen POST_BUF_EMPTY or a bus error here, only the timeouts,
-plus the page fault line on plain mainline. On mainline the same pair
-comes back once about 13 s into the boot, which may be your "on every
-DRM enable".
-
-Quiescing at ExitBootServices sounds like the practical fix for now,
-and it is probably worth raising with the firmware project for this
-board too. The identity mapping would be nicer, since it keeps the
-picture, but that is the get_resv_regions work in rockchip-iommu, and I
-would rather hear from Robin or Joerg whether they want it done that
-way.
-
-Francesco
