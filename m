@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970846;
-	b=3HVFdNE1qMzyIZeuVp2hNcvdX4ojjILVibc6FevmENPVysxDjs0wYeterqmQYXSC/cCS
-	 IP4UjC3wvXQW6RRu151wgJv2iYvLc+U/TsDdYqnpg7Ridks502mTe7ecyVXMoZGx837ZO
-	 XS3HbJN6PA3ZskSUTh5v3n1ayb/9+pGwdo2IojNdC5W3e+9Q3FOlBz7FJLL9F6j7gtWyQ
-	 93X8yXc/jJjaKAObjyxDPHqw5r86dV4Qq3TSy916Y2mi6nwgM24pcAT3JD/jO0Z152y79
-	 z4Q/r2i80uut0+Hlr9JhI7MqaxFJUL37Zko0b7X+5cAsZdwaUcD3MAtic7H65jfvvNg==
+	t=1795971402;
+	b=TotJKcsj0r+s9fQB25q54h9kXEp5FmYHwEaVVDDlslrIaxT61vfLqRVX0j+d7GQzAgmq
+	 PBLysQXu3affJ5JGL7hEahXoWpnxVNahGbcGnNYk2Y/eV3wj++ZPIms7OAC2TMEXD8wnR
+	 ycaW36mDFzI5cUrjz4EC9MeMd3lHE2zddomH2407IO11iw+ae8H1/jhejfajIcoVpQUdd
+	 ugoViqGiLmvh+TjQdTOg3y/TV57+cgl0++sKQGqEK9y2PxVQAgH+dh/oGde/WS9J8chcJ
+	 7Hf6aNz0i1WEY/SLX/T76GtSOoKizV6NnhFIp4wDjyNJGCQxLvzwBKGkchC/m7AaxOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970846;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1UFlB73vECQaXjejw1Njt2IU+PealPXCtYGiP4rg7iM=;
-	b=4yUWdJeGaf11DeC9v3a2hPH31G8DpgXuA2fgiMQXcTplzBi5DfKZ+tIwKlJUJ/jCveWC
-	 mm/6Js4oGc8vWiF1/h0sGwojUnC0zr/GnvwuZ1ZBNa3RRyoM7Ylg1/ryYIGRHMvN3A+/5
-	 mpziM1n4C95BVbP9we5AIRpHPL7uyylDvTY1Xckso79iDpfGwdH9zTmQ+H8Shoyr3Ra+L
-	 k2YUwn6C3DHFrpmpdsPqOKw1hH9kJ1e/D+Ry7nhW6gVsKXYabhv/7Ho5WTnydRulTMTIQ
-	 Dr5yot+mt0+ffDznOWtMiCmAS5GR7o+8HenV4p4fvwOnTgsfHiCOlOlw8Lmfso6Y5mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971402;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
+	b=UkUj9vKegIuYCVVGlOg/6VzZ/b5ua7yURIyfJVQYrateKU/9rQWAVaIYu+2cbGHFH4R7
+	 W5WRJzny0LcuYXOOWH3rIbeRhZpciqqzzBVEJglaRfG3qopw2nlSEmARIbELiL1OohdrI
+	 6fOumk6eLRoOxnf22vmNY8J+XoOHs4DO9/Z03rsNAg36s4e4PB2rHlxjyYhPctM8Rj9J8
+	 ykOP9HZQ6e7bEmknPiy3vP4LLiqfltOuSfuuZ3jpbgL0fuYBmpEzF/20h8XHjKU+2VlLL
+	 ZAxp9ip4xDEsWwDRE7U3GH7pMI+akJaQxMNCJZD+qtv0bLmz7oAbd8+L4waHzOw/V/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FamFcW+i;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW;
+	arc=none smtp.remote-ip=109.224.244.30
+Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D38606A31C;
-	Sun, 29 Nov 2026 16:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D38606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0581C606A323;
+	Sun, 29 Nov 2026 16:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0581C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FamFcW+i
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATDBZoq2981003;
-	Sun, 29 Nov 2026 16:47:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=1UFlB73vECQaXjejw
-	1Njt2IU+PealPXCtYGiP4rg7iM=; b=FamFcW+iHyLz7FKDJAzmfMoY1vOftyo3V
-	0nQfrydogX71C5fOr43GWUYO1GLFvq0KvtJbyQosA/D0yro/OaGraTDL8LoYuyyw
-	xbYqEYPK1Xf+N+YFgXPMXXpoIyrtsHw4PKDfqvJpFZSFGdRMFh4s86oSZ3VU931c
-	CC3VWRVwSuBahpj5yVjanngfnQpZ4GGmro7lq+GRePtTlAAYYvG0rAgflz3BZKJs
-	Jj43rPsj9pwr2ceklLaLwHyFg0IJ/0dFzLsjKmrEcPG6qBrvNXsx6j6/Rqj/vwPn
-	ROQ3VhBZV/PP8qhlQERgwMXxKzvR27g3T8KKBG0fLaIGGpYnPsE+g==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsvpqq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 16:47:08 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALdYZ3958610;
-	Sun, 29 Nov 2026 16:47:08 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8a9jsx23-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 16:47:08 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6ATGkEff24183396
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 29 Nov 2026 16:46:14 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7A9E758060;
-	Sun, 29 Nov 2026 16:47:06 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B652E5803F;
-	Sun, 29 Nov 2026 16:47:05 +0000 (GMT)
-Received: from li-505aefcc-3230-11b2-a85c-f1e8e6da9e06.ibm.com.com (unknown [9.61.147.237])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sun, 29 Nov 2026 16:47:05 +0000 (GMT)
-From: Cam Miller <cam@linux.ibm.com>
-To: jpb@kernel.org, joro@8bytes.org, will@kernel.org
-Cc: robin.murphy@arm.com, iommu@lists.linux.dev,
-        virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-        schnelle@linux.ibm.com, mjrosato@linux.ibm.com
-Subject: [RFC linux v2 1/3] iommu/virtio: Fix out-of-order teardown in viommu_remove()
-Date: Sun, 29 Nov 2026 11:47:02 -0500
-Message-ID: <20261129164704.279261-2-cam@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129164704.279261-1-cam@linux.ibm.com>
-References: <20261129164704.279261-1-cam@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1795971399; x=1796230599;
+	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Be1S5wGWtwOlRW1I5cJEy7qnduOPCKo/oQ71R4kB9qpU6IdvJpV5x2XrRNMDjslfY
+	 WzwrTUdo+ZZ/uZxLc0TgkyzN8wDl6sJrEqlj0Q/p/khaotTWZVO/DM5wxDnWHm1cvm
+	 3fyUOU/IxhikZhOeHdZSydGQYLcYUDYSh0VL2auDXnvCIPsVsYTxP+SfwKN2k4/AL6
+	 3u2xZpaGZ9ch0JX+BwGcWQUx+k0TT20oof8eeKNd7ibpyTX284nJhHo0NZoV6oNCyz
+	 M+Mq3Xp3cjmjno8HEODGjYHE4xODKHniRSGUbXOX581/QeyyYR0z5o1zqLhMSIM0MW
+	 mJLaxZs+x6PPQ==
+Date: Sun, 29 Nov 2026 16:56:32 +0000
+To: Tobias Laas <tobias.laas@posteo.de>
+From: 70sp <70sp@protonmail.com>
+Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <q2-gzKUAywuOpFe0uOGmqk1m4ShU6YealA4TdH-gm4TU3kdaiWOTiSDo7VeDWL9XQPB7I9LqvA1_1yVUhWNfZTC6I1OrxnNhJ-MhtPgyERY=@protonmail.com>
+In-Reply-To: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <8af3946c0809f007bf0669ec82f701ec@posteo.de>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: 8642df8d1346ddf243d8284041e262de9aa3b2e8
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -93,87 +64,67 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: SjO-jRN-iJ5f1Ap97_Z4Z_Zr_PURklJN
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfX0guiUAPhrx5V
- uGjSZB5NvGNWf3Z29Vy9mUUZzQVBPjeIhXyaUXbc38j/IvbNQ9nv30IeIRzrnEGzB08vHXAyyoy
- DLlvQfv6cy02hfvWaolYN8Z+TfkWD480bKWCRiZlJXbOjz9HgYhWtk9/vwtTJm1XD7w99iX32eL
- Q1oygRZCzUYYfAGwrCAwDhNtn3UyjEr1+SQaWS3/00R2jzR4UFQik9uLCd/fd2z47hteaBtGYa7
- xZm/Sg/yESU+1JiEyJkmzdxe5jCwIeyDlMIyBVC/jFIJHujtdo8iPjfLerNgLlLGS9sFI+TMdJ+
- skcx1gwZBkN1ra/U6Aqty5axB9Npb9IEm+7l2hijUHUAaRaRDGiJjCfOp6YsbJs0Jhi7swGQoS4
- 6N/MVqa4z2AZ15iJ3uIgDUq1Xb6zldpS43cxh/QLan7+lc5OKQ88LH58wwJlP8/nqUx7MzbFXKA
- rqJaCkGJ5CCj8bdHq/g==
-X-Proofpoint-GUID: SjO-jRN-iJ5f1Ap97_Z4Z_Zr_PURklJN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfXyGf8jm+oNyZN
- cG8PuCFxfNVggNX4ll3CIQy2qQSC9RCy9DD1rSN+pISr1pl5JITvtt1WcTNheWpEwX6KNvGKwIZ
- SzwLYaEX1hhoQQX5iyBA3MNJtaBGqFE=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0c570d cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=LnuibQuAgLjWrwTcLYkA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290066
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Fix bug in viommu_remove() by swapping out-of-order IOMMU unregistration and
-sysfs removal steps.
+Hello Tobias,
 
-Other IOMMU drivers all call iommu_device_unregister() before
-iommu_device_sysfs_remove(). Before this change, viommu_remove() had
-incorrectly reversed this ordering, leading to the following kernel
-oops.
+> thanks for the update. I highly appreciate your high standards.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000030
-  ...snip...
-  RIP: 0010:sysfs_remove_link_from_group+0x10/0x40
-  ...snip..
-  Call Trace:
-   <TASK>
-  ...snip...
-   ? sysfs_remove_link_from_group+0x10/0x40
-   iommu_deinit_device+0x2a/0xe0
-   __iommu_group_remove_device+0xb0/0xe0
-   ? __pfx_remove_iommu_group+0x10/0x10
-   remove_iommu_group+0x35/0x60
-   bus_for_each_dev+0x83/0xd0
-   iommu_device_unregister+0x3d/0xb0
-   viommu_remove+0x25/0x60
-   virtio_dev_remove+0x3c/0x90
-  ...snip...
+Thank you.
 
-iommu_device_sysfs_remove() will set iommu->dev = NULL after tearing
-down the corresponding sysfs entry. Then iommu_device_unregister() will
-iterate over every endpoint device attached to the IOMMU and reference
-the null iommu->dev pointer, specifically via call
-sysfs_remove_link_from_group(&iommu->dev->kobj, ...).
+> I see that your patch sets intel_iommu_superpage=3D0 similarly to the
+> sp_off command line parameter on Haswell desktop&mobile, whose
+> datasheets (volume 1) all say: "IGD Intel VT-d engine does not support
+> superpage and BIOS should disable superpage in default Intel VT-d engine
+> when iGFX is enabled." I just wonder whether one can use superpages in
+> the default VT-d engine when the iGFX is disabled. If this was the case,
+> an additional check whether the iGFX is enabled similarly to Bart's
+> patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of
+> volume 2 of the datasheets) would be great.
 
-Fixes: edcd69ab9a32 ("iommu: Add virtio-iommu driver")
-Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
-Signed-off-by: Cam Miller <cam@linux.ibm.com>
----
- drivers/iommu/virtio-iommu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Superpages should theoretically work as expected when the iGPU is disabled.=
+ I haven't tested it though.
 
-diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
-index 587fc13197f1..a08474eeed58 100644
---- a/drivers/iommu/virtio-iommu.c
-+++ b/drivers/iommu/virtio-iommu.c
-@@ -1254,8 +1254,8 @@ static void viommu_remove(struct virtio_device *vdev)
- {
- 	struct viommu_dev *viommu = vdev->priv;
- 
--	iommu_device_sysfs_remove(&viommu->iommu);
- 	iommu_device_unregister(&viommu->iommu);
-+	iommu_device_sysfs_remove(&viommu->iommu);
- 
- 	/* Stop all virtqueues */
- 	virtio_reset_device(vdev);
--- 
-2.54.0
+Bart's patch is more universal than what I sent out in my regression thread=
+, after all, as I already said, I generated that one just to test it. I'd l=
+ike to take a deeper look at possible approaches to this.
 
+> > I think we should wait for confirmation from Tobias and if it's
+> > positive, we can send out the final patch closing both cases.
+>  From what I can tell, the patch is highly likely to fix the issue,
+> because it automatically sets intel_iommu_superpage=3D0 similarly to the
+> sp_off command line parameter that I tested, which resolved the problem.
+> I am afraid I have only limited access to the system at the moment, and
+> other than my question above, I don't want to delay the process, because
+> the patch works correctly on your Haswell system as far as I have
+> understood, and because setting intel_iommu_superpage=3D0 with your patch
+> is the same for all Haswell systems.
+>=20
+> Best regards,
+> Tobias Laas
+
+Since the "intel_iommu=3Don,sp_off" kernel parameter fixed your issue, I ag=
+ree that it is highly likely that the patch will do the same. The only diff=
+erence in the patch are the checks compared to just using the kernel parame=
+ter. I wanted to double check just in case something unbeknownst to us was =
+going on.
+
+I would really like to work on the final patch, but I sadly cannot do so un=
+til Friday. I am not going to have access to the affected machine or enough=
+ time for this until then.
+
+So to conclude, if anybody makes a patch, feel free to send it here and I'l=
+l test it when I can.
+
+It's also possible to use any of the patches that were already sent out her=
+e, but right now I cannot evaluate which one would be the best or how we co=
+uld alter them to make them better.
+
+If Bart or anyone else wants to submit their patch for review, there=
+=E2=80=99s no need to wait for me.
+
+Thanks to everybody.
+
+Best regards,
+=C5=A0imon Posp=C3=ADchal
