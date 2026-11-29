@@ -1,112 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961973;
-	b=w52txaqj+dw62VtATPR6ZrLAPXckMpt5o4wzqqmQDXjX3A1Ev27JwjyoOq5E2jbN58tr
-	 EvyQ8IvtC92ddun2gn+3vJCExRkdTiYC406OO9pf8cEpDbi5Rx4B35ihjD99fBrTi35+I
-	 M1UTrPejeoEjhSGwbxxyU47TJ/8zeWOhLirwFJqh2/RmsvJyXIE9KVQxKDD8HHPcLzdRB
-	 EgwclgmCJmJF8D6XVNpQ+aPZzc9hJ+HOU+Yar2F174qyIEDs5/gxiRhrN82Aaqst+9IMB
-	 o+MpOrTGWpEe2n9JhLJOSse9snSf9x9506Wss0Z9cnGojenEwmn3Y7c+St89yYAi24g==
+	t=1795970424;
+	b=LM79jeliIL02cPlok15+9d+b5szVc6ucH4bkB0Oq3GMqq3a9fFnAbFGcc3jiECQhgKU8
+	 EqXrMTS6q4/g8p71g0xcX689XZHhdpeCl0kEpwYkWz5Jjht9WwQHRFb4IdpW2M5feQfKa
+	 +c9CU2/FQWr5+vleqVAXGLwnoJIYto+z/7QgUul7C7iQWgePfpJOSuVvqgFfWDzpNUOm9
+	 T4ZLKuDccXorH1rNbeS7mMVUgaODhdJmKBnYB3qmp6AtZQpma1kgst+T5ZfLqpX4oT7yH
+	 PBv1Bb+4Bxt3Fw5S09Y47iEk0ghIpMnNpJfBqDkQkqV7DBjDg8boH3x8AVljOZeNEPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961973;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=CQDN2m2viyr7Zk3bM4cZYf1mtDU/IvEib8U7xkza+K8=;
-	b=IRNuP1odQNM6iFk6XIR4EVDG26RdAqppRWi8aGwrqm0A5x8thacUDFuxaWW4iaTD8iRn
-	 8XCoh1TcBPkTzQKCopxq0CvbbGqiAy2JhR/ZS6cAbUYPocKEYyRfNbXbTpCPCSGtK2X6I
-	 esK1y/bMEpmdm/XIRVT4INnrXzZpDZw7Wg2F74ffQ/CZ5zr6+NvI/E4YnjE70EKyQQFU5
-	 ddYxPLkDv7dt1HNPyzxqPu9Tnxc5grFE+2pL21tCa6dGmdo+u0nbUx2tPsbc+sVMY5SWM
-	 STrM/d8BKlkyVsjyum2NUD2d0nRgiashjV+UoRiRTJztQxpB7AGO9Wb+fSo6j0CVFfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970424;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=FDwglqMz7iJCbpFAIqoDDGQ92oJu7DQwAK5LyXHbs9E=;
+	b=JxXmsvM9Wb0xLibg1Uud8jm36+iMM/DGIwL8QkB0q0uH+rq34ru0abk4kdt3DnKu6zbU
+	 wyesFKqcqPL/70JSk12Q0Bv3y6w1uZUs6O5G7WZKU6w1yIYre1hHNFdmMaon1lH1mHrmD
+	 Dph+PlyHBdy7CfFAoH8YbPiub5sYN2vUcP6SO+RyqDsIo1KMMIeXZ647+xItIPWg8sQZu
+	 xAEvwbc3N05OwqV0Mh3HZ/z94vRL4D8bC0HO70IEPgZoTd4yJ2OPB2CALxJwtoBLVeElJ
+	 B6rZcRgx6kYpI+4W0N8G6hfugA7ryUxUR6QPipElIks04ZPEEK98SDQkfQmzQHPCQmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TcK1aDJd;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UktYdlBB;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLtJlUkH;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94620606A327
-	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 14:19:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94620606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCF1606A31C
+	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 16:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCF1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TcK1aDJd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UktYdlBB
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALNTE1885081
-	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 14:19:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	CQDN2m2viyr7Zk3bM4cZYf1mtDU/IvEib8U7xkza+K8=; b=TcK1aDJdqWLEeW+3
-	68cdt2bEwpyUk5uC19Sn/pDu3kKF3h/5GsMHieffg3bHlOS8PSkBGnTAPhOy+Asn
-	RLtVRSvy746FoWpqEZGI86BawN9qGYbU4LH6CyrBbVLF98mFuHt+pN+noDlV6qD6
-	6TfOeVdfeDlZ3MjPq0qzSJkwVn97IscdcsHj8jc0iXiZnrKkgT+ejs3OE6y5Wgvv
-	yzXrS4H92eFsng/Bi0Viz8SsFLnTL1BFUGiCmoNuFGZlAKidpjnHzTutOEYvyhmL
-	arW/lSHmcNjROn1LzipojTmZz5e64G+CXYpex6OgGynTCMt+nvHWf6kkLgZVDXuR
-	lZ7F4Q==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r4jawu1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 14:19:31 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so14039698eec.1
-        for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 06:19:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLtJlUkH
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso263546f8f.0
+        for <iommu@lists.linux.dev>; Sun, 29 Nov 2026 08:40:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1795961971; x=1796566771; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CQDN2m2viyr7Zk3bM4cZYf1mtDU/IvEib8U7xkza+K8=;
-        b=UktYdlBBxr+KHPrEF85KWCGVVumoY20gWoB3i0To+vmy0tF5Wo+EOIab30XKVcqzUO
-         TfGhgsoYT9Jqs4alQGHawjS7w0sLrWEAwV91F86X5+jkFMPsOGYQagXGlY6Byq5sN0mK
-         ugdOO8yZmMT+kWLP35REJS4xBC/d5AENm68Cn8wL/544i062OXg0odKf4REViFbPIXLG
-         4S4hhD8/o1DEqmHm/jaXY/L8iglFOXUCDv6P0WnqvK1j0dqwY4oBApfCkYJAYSL+nd6f
-         MEY+kgFb9e5TkFQD3nVuVACbBlBBXmVW+flMU5llYnawWfOdzMnT1IHFsxqDaEnRj3zO
-         mTGw==
+        d=gmail.com; s=20260707; t=1795970422; x=1796575222; darn=lists.linux.dev;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FDwglqMz7iJCbpFAIqoDDGQ92oJu7DQwAK5LyXHbs9E=;
+        b=hLtJlUkH3e4Kf6XJa/VhHJ2ZMwVe0n2CtjcQ7jxnkUGx9wNOkA0WMOL6hHsZut1flO
+         lQRec6oz/tn7CZ3ntDWrMrngM65/76V/z0lGlV8XcfFQBaTCZ4dyIFiU1c7hV02wqWkL
+         Vr4d1Yeltu6vJPRy2/CiNBexflAUM9l5I4GKLyFRQ2/7wox7si9TEOMgoDoisGpAdQwt
+         bNGJbeJEuKvhhopPSDCtM3Cefk2yWF1mmbG8nJHAJZSaGC6nPz7drjCgiwqUPv4IgF3U
+         3Pyw/px3+9g+WE2P7mR5gNeC3O1AIxu/PUghuZvyUpagi5jaSSiuXQ28oCdl8kW2Ftrx
+         +/3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795961971; x=1796566771;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CQDN2m2viyr7Zk3bM4cZYf1mtDU/IvEib8U7xkza+K8=;
-        b=r0hNLlr9lwBwIi35iDVU9deZ+cVa6sRBK/36A2XoWrm/+Wh1hySXf63o59lO87IprI
-         L0nVzd5+h2D8Zp4RQGngyXw8cXTA7jKDXwyOi38IKxH++fHdjflj+Wtl71bd0Z2cNv+K
-         yCO5ns/I2yVI6snngHLl5LZlHj1HM6+eoH4jVmFl4yTJXkvyhXf0ehplE2MHhEbi6E4d
-         0xwRdHbaiGvYlDo7rQ+GH8fMB/bFXVH+7+Z2qXT3thqJaf0f77GnoDXvqasJ4529nbW4
-         XiKLTeyQ1dXirrQ7f/8RgEJ+FJB4j+wKTqAX6Qk/7x0jDoZQUkrLMsG8KkQ7t0AbTz+b
-         kyjw==
-X-Forwarded-Encrypted: i=1; AL+hErGfnKtgiFb3d5nffdR1jZvxMIZZr0Ju3R74j1FqNQyuM30aMfSCiMxggW9aEci+w8cGT12s2A==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/s/dSvLjLmF3tz0ryf/JeYj+/8WPMymDUwQlHvzh+ot/K5fF7T
-	4b01cPzoWw5MW9ZvSc2BwnLfjldJYAvQtC0jSfr2Xj5tXX8Zxa/fZzo16BzVju46F6oxbKiwqLl
-	OL9pXBfyy7AmTR1B6ul6BcB0UVxW0+GpVQqi7blDkX2Z+3oUBjRZpu3S5YA==
-X-Gm-Gg: AZFdTZeyX7I8DyxG8cg+lai/MJdk+bu/kFFMXj01/1qzt6TxQpBjPAJyJDevfo6Ansy
-	InCERAZpj2QuCEcDpE4FsezJfszS8revKH3fS+V1/xDfH5nwm+oAot7BBqDLwPWDHO7APX1LCoh
-	1sxBK8BKxuBsvxj/ENbTEgZuEfA18ooIzA9AU4VDfXDa4TNyuJKt1RXS386q1u2ByuowdWyaYmR
-	kzLFgBTPMaNL/fOsCLK1CB0efywPU3TvOJt9n7jtv6VjHAKYImIG93N51g97ZFrB0b48oA/XCiD
-	yqK9aQdlquCKwstoyMirhF0LJesYZo72JjJHHBLFHOlbsSuKcPcW07JFwd56yNon1MrxkHBPllm
-	47P7b0wyFccNILn7YeL2j24c4bTl4NvL50T4nUMeus/CDeMGrCSoxobfBxKsR8rJKwQhoCHQyhu
-	pnh3mzI5U=
-X-Received: by 2002:a05:7301:211a:b0:373:5561:8d06 with SMTP id 5a478bee46e88-38570c36e7cmr26930253eec.37.1795961970876;
-        Sun, 29 Nov 2026 06:19:30 -0800 (PST)
-X-Received: by 2002:a05:7301:211a:b0:373:5561:8d06 with SMTP id 5a478bee46e88-38570c36e7cmr26930211eec.37.1795961970165;
-        Sun, 29 Nov 2026 06:19:30 -0800 (PST)
-Received: from [192.168.0.172] ([183.83.136.190])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm102466079eec.26.2026.11.29.06.19.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 06:19:29 -0800 (PST)
-Message-ID: <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-Date: Sun, 29 Nov 2026 19:49:20 +0530
+        d=1e100.net; s=20260707; t=1795970422; x=1796575222;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FDwglqMz7iJCbpFAIqoDDGQ92oJu7DQwAK5LyXHbs9E=;
+        b=0RoF669kUU5UJiBEGc+2xi8+tLHLzBRVvdwSTgGl0JCmOUKhlVcQzF1QnlKCe8Ib0f
+         wrDafKrZ8KIMJkEesnotY4snusHA6TlYKuVpSSvsThDnDPCAh3tYUH5LXGQ7uixfbNFL
+         ef89JfcRldCCu5R71AafsfmAuqyQWTaXgEQoI7F7g02rhBiZlkH+JQSSwpL1R2wU5TvU
+         MTedqAfYErSfhNqZId9VTfgur8x8mEEes1Hw+glVF+8FZ/JPT1gGQQ43QZDxR2CYxTgw
+         l7b61QQ5sYz09HLZQXCgJgTYwqCmr0aIeuEqnBYVPdGlDLJ8YtJiusyUnCpUjaCPddMG
+         yDAw==
+X-Forwarded-Encrypted: i=1; AL+hErF2tfteWqoCDDIaRRjdSjzLVTalzRLDcFJJjhCryZlAl8IlPSN9OB9rsZVnWgX8ZpSYGFpWNw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+1BsnO1/+1sZ0mopnXn1+2UTSAuhjI6AT2SUD+x4F7BSqadQD5
+	U0E9SJuzimB6cHkRXnMSTBNsc5QFNk47uvnhcm2ukKqElViDN+Yc/lE=
+X-Gm-Gg: AZFdTZfe0oXjv4v2bKsSCyoskIVXyNDFih1OzeJtkykYZR+ZtCiznVvV+nfodM5UEXo
+	YuvV0O6jza2mYE09/RUkss7jSaJKh+jR5OhiBZhvJW6kt47GH9CQ5O3uftDj1W8aEDGcWY7Qxw/
+	iXyJsR0WsEswx+CRJ2dlKW4NSvo2nrYHQs8w+wP09WrC2PIiPNs/Ogu8tS/lVexnkMBnGr8hpF6
+	ibobCBlThYXlH/RLY941asV3iFyjVDeYF+toIHTxU6nnyJY5VTUsW1MW/U8WXpo9xm8pzY0omXU
+	yK4XWH5pRU1VdKFkJ7xmHExvkFtHFsERYndo8fNMBNXb5WO5ujR8YVE3ki5ll3GUUIGSnHcbObV
+	6zfxwj6rmEhSiouXOOKn3mB8WRrMzKNgF79sb4VU+vBvszCUKkB/KenUt6SdCGnepygkDf1+MX0
+	jHk9RNW3BLbIeaQHZ8QejoAyGfR1VCxHh4GH8xKnhBC7PUXM/7y1N3q+Ys2Hfhea4O6o+mxHgNg
+	aVeJBr0AnDNAxwASLRdFMT11yHyjYeXH5IzZCyZ8g28ERlYVwEY1BZaevl+h7A/qcksDWW7Nx2d
+	1Tv5u31lepb0ZBn0w0yqHy1/4FHm3IQ/9W2+e58aOPvyrU8lCmRTbhYM0pbG0ak41+jj9jthWdX
+	3UYPgIlvi4Q==
+X-Received: by 2002:a05:600c:3b8a:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bb8892da25mr610681205e9.22.1795970422394;
+        Sun, 29 Nov 2026 08:40:22 -0800 (PST)
+Received: from smtpclient.apple ([151.47.227.74])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm883526845e9.7.2026.11.29.08.40.20
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 29 Nov 2026 08:40:21 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -115,123 +90,70 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Jason Gunthorpe <jgg@nvidia.com>, Bryan O'Donoghue <bod@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Robin Murphy <robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>,
-        Will Deacon <will@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Honglei Huang
- <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
-        Alex Williamson <alex@shazbot.org>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
- <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
- <20261127115849.2780625-2-m.szyprowski@samsung.com>
- <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
- <20261127142912.GK114472@nvidia.com>
- <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
- <20261127172626.GQ114472@nvidia.com>
-Content-Language: en-US
-From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-In-Reply-To: <20261127172626.GQ114472@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <20261129100436.290926-1-gahing@gahingwoo.com>
+Date: Sun, 29 Nov 2026 17:40:09 +0100
+Cc: Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Sandy Huang <hjc@rock-chips.com>,
+ Andy Yan <andyshrk@163.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>,
+ Lucas Tanure <tanure@linux.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: ZtrHUk8xrftjRSXdYG-hzjvMn1RowuML
-X-Proofpoint-GUID: ZtrHUk8xrftjRSXdYG-hzjvMn1RowuML
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX+a8jZgeOz0r8
- g+g0Nh4riqWCnio8b59THLpV9xpf1zeZSXacJ9Q/HsGeEIZ2V4xkd++n++3j/fNFogCKVHjjqHr
- 9gRILagM9Gx9VOgaUNgKWmw7BC55UgijD5Guln51tWJ556Xab13EhR5Akbv4sDZlOgYNwDtrt6w
- EL6W7Wxv1AVAQBmCzoL7NfFJngPt3McoznUDdbLQlYUyTrbu63mn9SL+N6taqC7fv5Z5OXThlCR
- WM1KMNP3sA+lB5A7kYr2hYpE7KkaYUDpV7MlMAaEUYhGGNAo8IdyzCMeXBsV/+meBBUJAHumi88
- b/QXXoqi2wqJ8GWvtwJBk/co8yiL5GUUAWyQX1mt5uEEmwxS4Dvd5ir1MO8ej5zicXmUvCBPsKn
- C+M8qtgAr4SWYSPLPdR5TCXZKPxOgDMcQfDBD7mjyCxET8IS3t1WQQlMa81TPXsww/FzxF8MAow
- wH8QA9SAuYFrgHZNq6A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX6a8BvSORkLqR
- mprtksnL04AwlSHGtnrqbA5mrrH0P2RoApHM+RdY2lvq2GTauUfj2DfR1g3VM+epLL39hJE0bMK
- uWqgh4ZsnThaaEa3CLKT6lhL8PNByGw=
-X-Authority-Analysis: v=2.4 cv=Mdr5KJ/f c=1 sm=1 tr=0 ts=6b0c3473 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=fjV5My6G2CU5Xc20peYewQ==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=47BFAQx4unGWZVW6scUA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290056
+Message-Id: <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <20261129100436.290926-1-gahing@gahingwoo.com>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
+Hi Jiaxing,
 
-On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
-> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
->> On 27/11/2026 14:29, Jason Gunthorpe wrote:
->>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
->>>> The IOVA reservation code compares dma_iova_state::__size directly with
->>>> the requested chunk size. __size is internal to the DMA IOVA API and may
->>>> carry flags in its upper bits, so use the dma_iova_size() accessor
->>>> instead.
->>>
->>> WTF is this even doing?
->>>
->>>       Fix this by reserving the 0-600MB range, below the boundary the
->>>       non-pixel stream cannot address, using dma_iova_try_alloc() so the
->>>       IOMMU-DMA core never hands that range out to a real DMA mapping. This
->>>       reserves only IOVA space, it does not allocate any physical memory.
->>>
->>> That isn't what this API is for, and it isn't how it even works! It is
->>> pure luck that the first call to it happens to take out the lower
->>> address space.
->>>
->>> We even had a long discussion about this driver and this need in
->>> another thread and this is the hack job you guys merged?
->>
->> Have to say I wasn't aware of an objection from you, I don't think I was on
->> that thread.
-> 
-> Nobody ever shared this insane thing with us. Seriously, this isn't
-> even remotely using these APIs for what they are for. Nobody thought
-> "hey this seems like a creative use of APIs, lets ask someone" ?
-> 
+Thanks, that fills in a lot.
 
-Sure, its a miss to add the maintainers of the file which defines the 
-api. Relying on b4 alone was not the right approach. Noted for any 
-future submissions.
+> A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
+> none of these faults across 16 boots in September (7.3.0-rc3-next). I
+> suspect clk_disable_unused gates the VOP clocks before the module gets
+> a chance to load, though I haven't verified that yet.
 
->> It would be possible to reserve this IOVA range in DT so given what you've
->> highlighted I think this and the Iris commit should be reverted and the DT
->> constraint implemented.
-> 
-> That was the other thread, obviously using DT to describe a hardware
-> issue is the correct choice. But there was some problem where they
-> also wanted to split the SID space using DT and then the DT mechansim
-> doesn't work because the whole thing becomes too hacky :\
-> 
+With rockchipdrm built in, the VOP here binds at 0.23 s, with the two
+stall timeouts, long before the late initcalls that switch off unused
+clocks and power domains (around 2.8 s). So I built plain v7.4-rc4 with
+DRM_ROCKCHIP=m and booted it three times on the ROCK 5B+, changing only
+the command line:
 
-We discussed this earlier here[1] and concluded DT as the right place to 
-address this.
-The DT approach is waiting for the series [2] to land, which should take 
-care of the reservation in a definite way.
+ (nothing added)     no rk_iommu errors
+ clk_ignore_unused   no rk_iommu errors
+ pd_ignore_unused    two stall timeouts and a page fault at 13 s
 
-[1] 
-https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
+In all three the module binds the VOP about 0.5 s after the late
+initcalls, and the bind itself is clean. So with a module it looks like
+the power domain being switched off, not the clocks, is what stops the
+firmware window. One boot each, and all three had
+drm_client_lib.active= set; a built-in kernel with that option still
+shows the timeouts at bind.
 
-[2] 
-https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
+I have not seen POST_BUF_EMPTY or a bus error here, only the timeouts,
+plus the page fault line on plain mainline. On mainline the same pair
+comes back once about 13 s into the boot, which may be your "on every
+DRM enable".
 
-Regards,
-Vikash
+Quiescing at ExitBootServices sounds like the practical fix for now,
+and it is probably worth raising with the firmware project for this
+board too. The identity mapping would be nicer, since it keeps the
+picture, but that is the get_resv_regions work in rockchip-iommu, and I
+would rather hear from Robin or Joerg whether they want it done that
+way.
 
-> Jason
-
+Francesco
