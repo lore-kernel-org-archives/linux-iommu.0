@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977150;
-	b=2SeF7tND6oV46JzGQHgZHAS3LadwpVXdcrVL8OgnhFrW+Zp48vdd2+bQloFZrert/qIQ
-	 6KDJuG+rEDO43itHx07RFDEXOEeZ0kkCI+NMDmU1PaHkjlGmWpPd9jExcx17THKb/wvrI
-	 p/1GpTrLaRPEu+P+5u2ThTKG2PgUQ+E55wmc4NeNL51q7CrKULANQKI3/xTZXSVCVFqW+
-	 rC6zuAxv0cR3glAzSObDIofoAPs37h9YDDmai8s+/VNmxgVyjGw8vq7Bbo8TcJURGFYLV
-	 82gJQ+OOvXa41GOhBAazUDaAFAUHz6WI06l+jKJl7EJDAWQBhRtsK4eFf/Go9v4DIgA==
+	t=1795977188;
+	b=gkhJjbh1kWENmF5WkbYLd6SHmImaAfM1fbgwbmCF/r1izPd6YrnIUSGqVZ6XXT/yFAvo
+	 In+BJEDPG+JKmvL/3eR0nmfBcLF4ng7Nq6+Nrnu4DXlD2zZhhwFwDFA6W7535A7sQFTIp
+	 kgCOnROOaJ4Da45aJWxLHjV/LOkgtiwsMZJwBiABHsW8deag6N/dTeQStbjjY473sAks9
+	 9Qt0d2rKN8zHu9ZcxUgLM2UZoRAXZ0vvJQlyUGoKkGjVjEgLCeSkjPhfs7NSJNFXhQp3F
+	 LI4xUMol8Gl5GDfhdMJAf87zrRykBH8c5sJz/be1JgiSO/213wnOYnLmNHH/VYk2uxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977188;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=H3jzCwVUR0Vp3ffCDLtoGBEJLuUzzlXOvoN4wq3dnbQ=;
-	b=aKRp6Fj7/1qO84JndoVbVF5fi3z7dh8Yw9VHNsIvH9N1GauGeosCD1miHTm9YwyvRx3E
-	 lfj/467YUyo6W2Ge1wPPQxM21nXOi5ina3nfeafzFcLo9TLpKHJ8RNq2E2VhEGAc9ibHx
-	 CCyd0/fS2T/ECofB73pD4HQvDgkMmJ8sH034DlrPXdf5W2by1p327vz1Fk0ZrCiHj4dhq
-	 MWt7FDLndDEC1sEIdu3JQQ3t4Z8eI4uwdt1TEGFGGCMGRr1EDxdubhgZ5IDQBc0p9mqZr
-	 iM/sftg9oUvC7PFAKWQn8swk/+OdmUyQpFBYhmiVCCJ/Zj5WwiuSS0mHpwPyXdVC/Yg==
+	bh=UVjGlFjUY6ZQIbzE4AWGQ0rW1+s+FAnF3V5bb/c2kz8=;
+	b=0LuPla2MdL3kpVcEr0o5Xx/ilt4CDkky4tolTEE38aVNsjonCRcKglgKQKjKabzsI2zt
+	 QHL345mgio8IBuslF2GVYqqMyiLSSQxpKZYnY6LjYE3RtfgfURrCyjZ5wizWLsODAEE7d
+	 FIMLPoH2zmaDx5dbvKkOakWQyfHCGj09Za1/0K8H3ywpEEnpotHMsOv4UWjn93KaBbtKF
+	 cElZVjCaAUcezJVNWPFiMcNiVHcwDWKS8oJDOSL4kz2CffvM5Dh04QaP6OhJMJMEXjD0q
+	 uX6EmNR084Hfa7wGgaDSwm3XUQ3IUbFFCtzEAyTA59ueazjNYvdaMvUsoEl3sURZmkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="rB70/AJt";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZZGycnAl;
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA6F606A323;
-	Sun, 29 Nov 2026 18:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA6F606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F83A606A31C;
+	Sun, 29 Nov 2026 18:33:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F83A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rB70/AJt
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZZGycnAl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977149; x=1827513149;
+  t=1795977187; x=1827513187;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=H3jzCwVUR0Vp3ffCDLtoGBEJLuUzzlXOvoN4wq3dnbQ=;
-  b=rB70/AJtYB8R3CeegSHc16Q1r9JsIZuUdW7DrsjtzGKvcv8mIk4IDviO
-   scx7Q/DH0oMDE418nu9LO++6oSH3F0DBlz92jmtoQP2T4Tug+cAvRC3ii
-   3NqSlESeVSLoHmsoJYqHLieBwyIGl+uaWsVpHZdbP4V1K8yxnmOuGv84m
-   Mra+J6p0JnUXmjtFAJomiFhmUUDQu6QRm3+wkFngKOPavSioPMQZSDAvN
-   j1Ys4D8jIgdq+suFUKHoobLo66nZvUYsVK7msRir2FLSR8tXkS1S5JDuv
-   Ge9erNV1mGBZx/pl9DeFWDl7Jz+QEowQ8CfE8ukZfNg2TO8lRGh20c2OW
-   w==;
-X-CSE-ConnectionGUID: XleY3PTvS0SweX1Y4EVd5Q==
-X-CSE-MsgGUID: xiZLFb6bTm6uPwrfANOL1w==
+  bh=UVjGlFjUY6ZQIbzE4AWGQ0rW1+s+FAnF3V5bb/c2kz8=;
+  b=ZZGycnAlENfeTAB/lkEEEIXGni92HvkbwPIbW8KPO4J0yCAfX9FooFoq
+   tWYpyINlNR8cHRp7ZpEpBzalW8BroeO8RcjR9vvtoTLVYka4xa3ARS5W/
+   fPBPydZtsJtEa9CP5yQB89T0nPFqMR1/iN8AJrIWRJfnlOw8sbw/56N3r
+   qaMmhQNfOUrzyB90BXiIcZbZkvY4Zl9I81tL0OvLtBp6XjpmusMRf2qPr
+   hJu2qVNx3wU2isfaB5/oYQcrWDHIxUHyP1DHk3WpmikVbJ0+QjnIYre/H
+   QweUMKTmmgdyoBpDS8F1FQC2pLsJVVFkQjwzWbEFBqgXP8VeDVFytudYH
+   Q==;
+X-CSE-ConnectionGUID: ylu3/mAAR6+7vBrdw2obMQ==
+X-CSE-MsgGUID: O3675knIQlGWqsp8dgMDEg==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35472944"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:32:29 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:17818]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.9.125:2525] with esmtp (Farcaster)
- id d5acba9c-6047-4ea3-b68f-fd759c9df1dd; Sun, 29 Nov 2026 18:32:29 +0000 (UTC)
-X-Farcaster-Flow-ID: d5acba9c-6047-4ea3-b68f-fd759c9df1dd
+   d="scan'208";a="35441298"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:33:04 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:28600]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
+ id fff8b27d-3970-43d0-891d-ef7de2fbc42b; Sun, 29 Nov 2026 18:33:04 +0000 (UTC)
+X-Farcaster-Flow-ID: fff8b27d-3970-43d0-891d-ef7de2fbc42b
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:32:28 +0000
+ Sun, 29 Nov 2026 18:33:03 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:32:25 +0000
+ Sun, 29 Nov 2026 18:33:00 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 18/23] nitro_enclaves: Free the CPU pool that ne_exit() does not see
-Date: Sun, 29 Nov 2026 18:21:47 +0000
-Message-ID: <123ac5d978ee6892bc0a1e658edaad13159c1565.1795965039.git.graf@amazon.com>
+Subject: [PATCH v2 19/23] nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+Date: Sun, 29 Nov 2026 18:21:48 +0000
+Message-ID: <d770219a7418f734c5e5d091b8a33cedc3e14f19.1795965039.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -96,76 +96,158 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-When the kernel command line carries nitro_enclaves.ne_cpus=, modprobe
-passes that value to the module ahead of its own arguments. A
-"modprobe nitro_enclaves ne_cpus=banana" then builds the pool from the
-command line value and offlines its CPUs. The second value fails to
-parse, which keeps that pool and aborts the load. ne_exit() does not run
-for a failed load, so the pool stays allocated with its CPUs offline.
-Every later modprobe fails with "CPU 2 is offline, has to be online to
-get its metadata" until someone onlines the CPUs by hand. Any other load
-failure after a pool was built ends the same way.
+An admin who passes nitro_enclaves.ne_cpus= to a kernel with the driver
+built in gets no CPU pool, and this not very informative error message:
 
-rmmod can leave a pool behind too. A write to the ne_cpus parameter
-takes no reference on the module, so ne_exit() can tear down the pool
-while the write is still offlining the CPUs of a new one. The write then
-publishes its pool after the module tore down the old one.
+  Booting kernel: `2-5' invalid for parameter `nitro_enclaves.ne_cpus'
 
-The module loader calls the free callback of every parameter when a load
-fails at or after the point where it parses the arguments. It also calls
-it on unload, after removing the parameter files, which waits for any
-write in progress and refuses new ones. Tear down the pool there.
+The parameter setter runs from parse_args() in start_kernel(), before
+the page allocator and the secondary CPUs are up. Building a pool needs
+both.
+
+Keep a value that arrives while system_state is SYSTEM_BOOTING in
+ne_cpus, note its parameter in ne_cpus_kp, and build the pool from it in
+ne_init(), which runs once both are up. The pool building moves into
+ne_replace_cpu_pool() for that. That way a valid list on the command
+line gets its pool, and an invalid one reports why. A list that ne_init()
+rejects is cleared out of ne_cpus, so the parameter does not keep naming
+a pool that was never built.
 
 Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+v1 -> v2:
+
+  - Clear ne_cpus when ne_init() rejects the boot-time list (Sashiko)
+
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 67 +++++++++++++++++++++--
+ 1 file changed, 62 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index f5d723cebb348..232bdc651f833 100644
+index 232bdc651f833..ed7af30f69afa 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -86,10 +86,12 @@ struct ne_devs ne_devs = {
-  * a kernel parameter e.g. if multiple sysfs files needed.
+@@ -14,6 +14,7 @@
+ #include <linux/device.h>
+ #include <linux/file.h>
+ #include <linux/hugetlb.h>
++#include <linux/kernel.h>
+ #include <linux/limits.h>
+ #include <linux/list.h>
+ #include <linux/miscdevice.h>
+@@ -104,6 +105,13 @@ module_param_cb(ne_cpus, &ne_cpu_pool_ops, &ne_cpus_arg, 0644);
+ /* https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html#cpu-lists */
+ MODULE_PARM_DESC(ne_cpus, "<cpu-list> - CPU pool used for Nitro Enclaves");
+ 
++/*
++ * The parameter a value from the kernel command line is kept in until ne_init()
++ * builds its pool. Nothing else writes ne_cpus, so it is set whenever ne_cpus
++ * holds a value, and no sysfs write can reach the setter before ne_init() runs.
++ */
++static const struct kernel_param *ne_cpus_kp;
++
+ /**
+  * struct ne_cpu_pool - CPU pool used for Nitro Enclaves.
+  * @avail_threads_per_core:	Available full CPU cores to be dedicated to
+@@ -450,7 +458,7 @@ static void ne_snapshot_cpu_pool(struct cpumask *cpu_pool)
+ }
+ 
+ /**
+- * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel parameter.
++ * ne_replace_cpu_pool() - Replace the NE CPU pool with the one a CPU list names.
+  * @val:	NE CPU pool string value.
+  * @kp :	NE kernel parameter associated with the NE CPU pool.
+  *
+@@ -459,7 +467,7 @@ static void ne_snapshot_cpu_pool(struct cpumask *cpu_pool)
+  * * 0 on success.
+  * * Negative return value on failure.
   */
- static int ne_set_kernel_param(const char *val, const struct kernel_param *kp);
-+static void ne_free_kernel_param(void *arg);
+-static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
++static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
+ {
+ 	char error_val[] = "";
+ 	cpumask_var_t cpu_pool;
+@@ -469,9 +477,6 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 	unsigned int nr_cores = 0;
+ 	int rc = -EINVAL;
  
- static const struct kernel_param_ops ne_cpu_pool_ops = {
- 	.get	= param_get_string,
- 	.set	= ne_set_kernel_param,
-+	.free	= ne_free_kernel_param,
- };
+-	if (!capable(CAP_SYS_ADMIN))
+-		return -EPERM;
+-
+ 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
+ 		return -ENOMEM;
  
- static char ne_cpus[NE_CPUS_SIZE];
-@@ -591,6 +593,23 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+@@ -593,6 +598,39 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
  	return rc;
  }
  
 +/**
-+ * ne_free_kernel_param() - Tear down the NE CPU pool when the module goes away.
-+ * @arg:	The NE kernel parameter argument, unused.
++ * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel parameter.
++ * @val:	NE CPU pool string value.
++ * @kp :	NE kernel parameter associated with the NE CPU pool.
 + *
-+ * The module loader calls this when a load fails at or after argument
-+ * parsing, and on unload once the parameter files are gone, so no write to
-+ * the parameter can still be running. ne_exit() does not run for a failed
-+ * load and can run while a write is still building a pool, so tear the pool
-+ * down here too.
-+ *
-+ * Context: Process context. No driver lock may be held.
++ * Context: Process context.
++ * Return:
++ * * 0 on success.
++ * * Negative return value on failure.
 + */
-+static void ne_free_kernel_param(void *arg)
++static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
 +{
-+	ne_teardown_cpu_pool();
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++
++	/*
++	 * A value on the kernel command line reaches this from the parse_args()
++	 * call in start_kernel(), which runs before mm_core_init() has brought
++	 * up the allocator a cpumask comes from and long before smp_init() has
++	 * brought online the CPUs a pool is built out of. Keep the value and
++	 * leave the pool to ne_init(), which runs from do_basic_setup() with
++	 * both of those behind it. A value from modprobe or from sysfs arrives
++	 * with the system already up and is applied here.
++	 */
++	if (system_state == SYSTEM_BOOTING) {
++		ne_cpus_kp = kp;
++
++		return param_set_copystring(val, kp);
++	}
++
++	return ne_replace_cpu_pool(val, kp);
 +}
 +
  /**
-  * ne_donated_cpu() - Check if the provided CPU is already used by the enclave.
-  * @ne_enclave :	Private data associated with the current enclave.
+  * ne_free_kernel_param() - Tear down the NE CPU pool when the module goes away.
+  * @arg:	The NE kernel parameter argument, unused.
+@@ -2005,8 +2043,27 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 
+ static int __init ne_init(void)
+ {
++	static char cpu_list[NE_CPUS_SIZE] __initdata;
+ 	int rc;
+ 
++	/*
++	 * Build the pool of a CPU list that came from the kernel command line,
++	 * which the setter only kept. The value is taken out of the parameter
++	 * string first, because building the pool writes that string. A list
++	 * the build rejects is taken out of the parameter too, so ne_cpus does
++	 * not name a pool that was never built.
++	 */
++	if (ne_cpus_kp && ne_cpus[0]) {
++		memcpy(cpu_list, ne_cpus, sizeof(cpu_list));
++
++		if (ne_replace_cpu_pool(cpu_list, ne_cpus_kp) < 0) {
++			param_set_copystring("", ne_cpus_kp);
++
++			pr_err("%s: No CPU pool from nitro_enclaves.ne_cpus=%s\n",
++			       ne_misc_dev.name, cpu_list);
++		}
++	}
++
+ 	rc = pci_register_driver(&ne_pci_driver);
+ 	if (rc < 0)
+ 		ne_teardown_cpu_pool();
 -- 
 2.47.1
 
