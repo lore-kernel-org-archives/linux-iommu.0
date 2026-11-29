@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976835;
-	b=R3pZmtPWrsxrXQj4dJdi8RtgJ8bjHLETXpwQiX0tsTRp+147vEjCvwks6asx8yMQTE+A
-	 6KzIiVAtHARP0ewNr/u6llVSHWjQwb45rgM3HxTrkiMhQLuz2glZWm+eUkAFeSbNM76kA
-	 oJxwnIsESfZFXBVAWKxMrRhrqniUXE7dsGG6IN18nWL3oXPl+QKql6GsLguIvfiSlO5BU
-	 0pxH1jB7mAXTvyXukwPq6DjQp7IMntqY0dpWJWtwW3hsUVDK5i3v+2pni4AgCshX5RPog
-	 7UB1kPjvxENOLZb70JO8z59aiZ5gGCHfOR2xK+JWOVeR6MmLobqrnYJWcH8KyAtKIQw==
+	t=1795976872;
+	b=Nv6yMO+2OosQrYidFK/hExjDuJ3eGA4sM/MpBzr1xzJKW6Kw+CA5/s9ZWvsfiOpoOQWO
+	 CiFsYOnxh/y4EXxwHEVN23qJ0sQJtZZBnIUpbJFpixUIYazOhY+A6MqbbVCul2QGFdmcu
+	 ipdJgA0UX9+kcSJpwwtbJTbiAuT0ZHEa6iPOHUOL4MZ3UfDgORRhIicYkA2zHy8N+h4rr
+	 GaMLos/5ecviGV+BT5yewqpBdYz/oUBeieviLTTepHFHYIRyXgSWhIGPA9mSFi7mnjfnK
+	 XH00+mofgn2GLFJ69ijzgluVX4uO0iBUZVHL6tgPtd45SwuAs7Ug+cClTWmquCjoDhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976872;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=s2DPRmtXz7Z6doNg+oU8iXohKznu+QZr9saXZem8E+g=;
-	b=oqQpYYXBRuU9Lm7ecsiTL8xnkAqIMy5MF8aPTw+6BoezWUlMj5wUqejTALgqXh2vjttK
-	 0rQ3ORm+mZknSCLhy6P0gXF6YMYnduo1eMfT90LK7jUhpTWH3qlnJd5EwtAcaAUSrBErT
-	 uaFAzWmStwnks7KAKVrTBplGmYjc11BTRudUit+mp1GdOH6SljB5uUjk6+ln0Jh0lgkHT
-	 9h3SSiz1XBVz78xVrpLQmmM1UrZ2ehTLx8GpBNjo5ef7xwHQfVk2lskodAcR0iAIDq59m
-	 /vgrCQYmPiiIS5EL4UFW+mQAGzrl5t5tZKdXCkQEoGbTio/wh6KHJAgg5gZKXiyR1pw==
+	bh=QsENTMfw+XgoRJeBI1z5fv7kQ6H+mdNeY8b7GqWB3Wk=;
+	b=Yee3vpjliutOHsTo3g8T5urYR0NzRisOGlTmyK0N/0o2j3wHbhQ7jbZYXLMKv0nhSDPQ
+	 aDmW4OiK/Mw2pB9iWf8V1y7y5b/MWebE1VGHs+0H5yTiFdNeotCTnXhrkONITSJm5Buc+
+	 QmQ6gv8kG0aLAsw2rpl6upQMY/m801CEYAFXNiFTTYBHRq8i1C7/ksQtDKHOkrPaBQKa3
+	 5X3Aa5GHhh/FMYiQwREDHpOXRYyAwvx5twtJpz5JzUlaXdcxS8YMeBAzIlPcwTmcAgt1u
+	 TY3s4tMjN1ThdP/HqkN2lkwTNgQfl8ckHmlfz8LCv1tYMrD315c2QdDNaDL63MheC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=bznaxNDK;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=q9E1HJS6;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80CD606A323;
-	Sun, 29 Nov 2026 18:27:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A80CD606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BFD606A31C;
+	Sun, 29 Nov 2026 18:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09BFD606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=bznaxNDK
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=q9E1HJS6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795976834; x=1827512834;
+  t=1795976872; x=1827512872;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=s2DPRmtXz7Z6doNg+oU8iXohKznu+QZr9saXZem8E+g=;
-  b=bznaxNDK3osbozMQosUq2cyjqXbfP5OnUZFcXDBlSJ+omqydIzCczYln
-   EvZI/s0aNqSemaU9wkK4Gv07sSsNV4ggtaVHuxrjAP//K96oA1G68WAX/
-   x9K/08TgHF/CvTY/l80zuGP8UnDY5ID4qp2NWyim8Cy7Q74UMpdAg0395
-   CuhSvGXcRhWdoqLUnHfHpyZbXidZ3IrCPAUkZkssZJYsiA0vCQ5rbKYZv
-   eB0BbBMlrnA7HWTKJhPSfipfc3zJC6rCWCBIeDwCaLmr+lhOD2JG46kRY
-   l7wGixpNsv8AwV8k02z02CZLeGEN3LShchw7GGaN0WGmUmu8Rkq2LekJA
+  bh=QsENTMfw+XgoRJeBI1z5fv7kQ6H+mdNeY8b7GqWB3Wk=;
+  b=q9E1HJS6W+QNbqB5cUZ8cEqDLPN04cChGLpXkM5vk8sI1tdwoen+caS+
+   tJK0+3uPUfFigiDL9ZN+g9NvCkEOF6Lw+mP27+tEv6jxxzcMGODfhM4xm
+   RaDmCn9Kh9FSxaJl157r4IV+kO9JbhNVicUqMDs4X8lVgm0hykJKlAYgf
+   u6S0WijVu/uE5Fh8IOeEzH8tdZvxz7DXv9tjNTNjNfv3eGG6LdfnyzaZh
+   sJA1yQZEvx2GC+gdef7PNy2Gij6OXTJ+h3NIkx83zzweBEwY64MFwT4O6
+   u5ia8ujnrU852qvGutboDR6oMZTZr5yu1exo1EWvWqoaWg2x2Wy+Fno1t
    w==;
-X-CSE-ConnectionGUID: a+uOwK20RYufJ7Qty/s6Bw==
-X-CSE-MsgGUID: +BKjhJKISGGxN3NXRxWSWw==
+X-CSE-ConnectionGUID: 8636HtZxQDCfaCLguzNTFg==
+X-CSE-MsgGUID: mVdnIRieR06EoGvGpnKOkw==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="34939926"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:27:14 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:29322]
+   d="scan'208";a="35140062"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:27:49 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:31640]
  by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
- id b19bdbd8-5dc0-43c2-aac1-9d8ce6f38c08; Sun, 29 Nov 2026 18:27:14 +0000 (UTC)
-X-Farcaster-Flow-ID: b19bdbd8-5dc0-43c2-aac1-9d8ce6f38c08
+ id 8e510dc5-35f0-41f9-935d-4343a9480796; Sun, 29 Nov 2026 18:27:49 +0000 (UTC)
+X-Farcaster-Flow-ID: 8e510dc5-35f0-41f9-935d-4343a9480796
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:27:13 +0000
+ Sun, 29 Nov 2026 18:27:48 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:27:10 +0000
+ Sun, 29 Nov 2026 18:27:45 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 09/23] nitro_enclaves: Online and offline pool CPUs with no pool lock held
-Date: Sun, 29 Nov 2026 18:21:38 +0000
-Message-ID: <f9fafd0af3caa71170b19cb857448359d9148f30.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 10/23] nitro_enclaves: Wait for file operations before unbinding the PCI device
+Date: Sun, 29 Nov 2026 18:21:39 +0000
+Message-ID: <260f73b637234ef5b7fcc0bd0cbc1d47183e39ec.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -96,271 +96,374 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-remove_cpu() and add_cpu() take device_hotplug_lock, and the driver
-calls both with the CPU pool mutex held. ACPI hotplug holds
-device_hotplug_lock around a device's probe and remove callbacks, and
-enclave creation takes the pool mutex with the enclave list mutex held.
-In preparation to make remove wait for the driver's file operations,
-rework pool setup and teardown so that no CPU changes state under the
-pool mutex: a remove that waits on a lock an ioctl holds, while the
-ioctl waits for the pool mutex and a pool change waits for
-device_hotplug_lock, would deadlock.
+User space may hold enclave fds and /dev/nitro_enclaves fds across a
+sysfs unbind or a hot-unplug of the NE PCI device. Their ioctls and
+their release then use ne_devs.ne_pci_dev and ne_misc_dev.this_device
+after ne_pci_remove() freed both, or oops on the NULL pointer it
+leaves behind.
 
-Build a new pool in local memory, offline its CPUs with no locks held,
-and publish the finished pool as the last step. Tear a pool down by
-taking it out of the driver's view first, and online its CPUs once no
-reader can see them. The pool mutex then only guards the switch of the
-pool fields, so a reader sees the whole pool or none of it. Two pool
-changes cannot interleave: the kernel holds the parameter lock across
-the ne_cpus setter.
+Add ne_devs.lock, a rw_semaphore that probe and remove hold for writing
+and the file operations hold for reading, so that remove waits for the
+ones in flight. A release or a remove can hold it for minutes while the
+device frees a slot, so the ioctls take it with down_read_killable().
+Remove then marks every enclave detached, which wakes its poll like an
+out-of-band event, and an ioctl on a detached enclave, or on the misc
+device while no device is bound, fails with -ENODEV. A detached enclave
+keeps its memory and CPUs on release, because the device that could
+confirm that they are free is gone.
 
+A second NE PCI function would overwrite ne_devs.ne_pci_dev at probe, so
+refuse it with -EBUSY.
+
+Kiro, an AI coding assistant, found this while checking device removal
+with enclave fds still open.
+
+Fixes: 38907e124088 ("nitro_enclaves: Add logic for creating an enclave VM")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 148 ++++++++++++++--------
- 1 file changed, 98 insertions(+), 50 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 93 +++++++++++++++++++----
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  8 ++
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 62 +++++++++++++++
+ 3 files changed, 148 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 45ed6c3d89fdb..049ea089d0cb4 100644
+index 049ea089d0cb4..5cf51995cf9a3 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -163,6 +163,75 @@ static bool ne_check_enclaves_created(void)
+@@ -78,6 +78,7 @@ static struct miscdevice ne_misc_dev = {
+ 
+ struct ne_devs ne_devs = {
+ 	.ne_misc_dev	= &ne_misc_dev,
++	.lock		= __RWSEM_INITIALIZER(ne_devs.lock),
+ };
+ 
+ /*
+@@ -147,18 +148,22 @@ struct ne_phys_contig_mem_regions {
+  */
+ static bool ne_check_enclaves_created(void)
+ {
+-	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
++	struct ne_pci_dev *ne_pci_dev = NULL;
+ 	bool ret = false;
+ 
+-	if (!ne_pci_dev)
+-		return ret;
++	down_read(&ne_devs.lock);
+ 
+-	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
++	ne_pci_dev = ne_devs.ne_pci_dev;
++	if (ne_pci_dev) {
++		mutex_lock(&ne_pci_dev->enclaves_list_mutex);
+ 
+-	if (!list_empty(&ne_pci_dev->enclaves_list))
+-		ret = true;
++		if (!list_empty(&ne_pci_dev->enclaves_list))
++			ret = true;
+ 
+-	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++	}
++
++	up_read(&ne_devs.lock);
+ 
  	return ret;
  }
+@@ -1181,17 +1186,18 @@ static int ne_start_enclave_ioctl(struct ne_enclave *ne_enclave,
+ }
  
-+/**
-+ * ne_free_core_slots() - Free an array of cpumasks that holds the threads of
-+ *			  full CPU cores.
-+ * @threads_per_core:	The array with one cpumask per full CPU core.
-+ * @nr_cores:		The size of the array.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_free_core_slots(cpumask_var_t *threads_per_core, unsigned int nr_cores)
-+{
-+	unsigned int i = 0;
-+
-+	if (!threads_per_core)
-+		return;
-+
-+	for (i = 0; i < nr_cores; i++)
-+		free_cpumask_var(threads_per_core[i]);
-+
-+	kfree(threads_per_core);
-+}
-+
-+/**
-+ * ne_online_core_slots() - Online the CPUs of an array of full CPU cores.
-+ * @threads_per_core:	The array with one cpumask per full CPU core.
-+ * @nr_cores:		The size of the array.
-+ *
-+ * Context: Process context. No driver lock may be held: add_cpu() takes
-+ *	    device_hotplug_lock.
-+ */
-+static void ne_online_core_slots(cpumask_var_t *threads_per_core, unsigned int nr_cores)
-+{
-+	unsigned int cpu = 0;
-+	unsigned int i = 0;
-+	int rc = -EINVAL;
-+
-+	for (i = 0; i < nr_cores; i++)
-+		for_each_cpu(cpu, threads_per_core[i]) {
-+			rc = add_cpu(cpu);
-+			if (rc != 0)
-+				pr_err("%s: CPU %d is not onlined [rc=%d]\n",
-+				       ne_misc_dev.name, cpu, rc);
-+		}
-+}
-+
-+/**
-+ * ne_detach_cpu_pool() - Take the CPU pool out of the driver's view.
-+ * @threads_per_core:	Returns the array with one cpumask per core of the pool.
-+ * @nr_cores:		Returns the size of the array.
-+ *
-+ * The caller owns the returned array: it onlines the CPUs and frees the array
-+ * once no reader can see the pool anymore.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *nr_cores)
-+{
-+	mutex_lock(&ne_cpu_pool.mutex);
-+
-+	*threads_per_core = ne_cpu_pool.avail_threads_per_core;
-+	*nr_cores = ne_cpu_pool.nr_parent_vm_cores;
-+
-+	ne_cpu_pool.avail_threads_per_core = NULL;
-+	ne_cpu_pool.nr_parent_vm_cores = 0;
-+	ne_cpu_pool.nr_threads_per_core = 0;
-+	ne_cpu_pool.numa_node = -1;
-+
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+}
-+
  /**
-  * ne_setup_cpu_pool() - Set the NE CPU pool after handling sanity checks such
-  *			 as not sharing CPU cores with the primary / parent VM
-@@ -171,7 +240,9 @@ static bool ne_check_enclaves_created(void)
-  *			 pool after the checks passed.
-  * @ne_cpu_list:	The CPU list used for setting NE CPU pool.
+- * ne_enclave_ioctl() - Ioctl function provided by the enclave file.
++ * ne_enclave_do_ioctl() - Ioctl function provided by the enclave file.
+  * @file:	File associated with this ioctl function.
+  * @cmd:	The command that is set for the ioctl call.
+  * @arg:	The argument that is provided for the ioctl call.
   *
 - * Context: Process context.
-+ * Context: Process context. No driver lock may be held: remove_cpu() and
-+ *	    add_cpu() take device_hotplug_lock. The pool mutex only guards the
-+ *	    publish of the finished pool.
++ * Context: Process context. This function is called with ne_devs.lock held
++ *	    for reading, on an enclave that is not detached.
   * Return:
   * * 0 on success.
   * * Negative return value on failure.
-@@ -183,14 +254,15 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	cpumask_var_t cpu_pool;
- 	unsigned int cpu_sibling = 0;
- 	unsigned int i = 0;
-+	unsigned int nr_parent_vm_cores = 0;
-+	unsigned int nr_threads_per_core = 0;
- 	int numa_node = -1;
- 	int rc = -EINVAL;
-+	cpumask_var_t *threads_per_core = NULL;
+  */
+-static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++static long ne_enclave_do_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ {
+ 	struct ne_enclave *ne_enclave = file->private_data;
  
- 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
- 		return -ENOMEM;
+@@ -1438,6 +1444,36 @@ static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long
+ 	return 0;
+ }
  
--	mutex_lock(&ne_cpu_pool.mutex);
--
- 	rc = cpulist_parse(ne_cpu_list, cpu_pool);
- 	if (rc < 0) {
- 		pr_err("%s: Error in cpulist parse [rc=%d]\n", ne_misc_dev.name, rc);
-@@ -290,20 +362,19 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	/* Calculate the number of threads from a full CPU core. */
- 	cpu = cpumask_any(cpu_pool);
- 	for_each_cpu(cpu_sibling, topology_sibling_cpumask(cpu))
--		ne_cpu_pool.nr_threads_per_core++;
-+		nr_threads_per_core++;
- 
--	ne_cpu_pool.nr_parent_vm_cores = nr_cpu_ids / ne_cpu_pool.nr_threads_per_core;
-+	nr_parent_vm_cores = nr_cpu_ids / nr_threads_per_core;
- 
--	ne_cpu_pool.avail_threads_per_core = kzalloc_objs(*ne_cpu_pool.avail_threads_per_core,
--							  ne_cpu_pool.nr_parent_vm_cores);
--	if (!ne_cpu_pool.avail_threads_per_core) {
-+	threads_per_core = kzalloc_objs(*threads_per_core, nr_parent_vm_cores);
-+	if (!threads_per_core) {
- 		rc = -ENOMEM;
- 
- 		goto free_pool_cpumask;
- 	}
- 
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
--		if (!zalloc_cpumask_var(&ne_cpu_pool.avail_threads_per_core[i], GFP_KERNEL)) {
-+	for (i = 0; i < nr_parent_vm_cores; i++)
-+		if (!zalloc_cpumask_var(&threads_per_core[i], GFP_KERNEL)) {
- 			rc = -ENOMEM;
- 
- 			goto free_cores_cpumask;
-@@ -315,16 +386,16 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	 */
- 	for_each_cpu(cpu, cpu_pool) {
- 		core_id = topology_core_id(cpu);
--		if (core_id < 0 || core_id >= ne_cpu_pool.nr_parent_vm_cores) {
-+		if (core_id < 0 || core_id >= nr_parent_vm_cores) {
- 			pr_err("%s: Invalid core id  %d for CPU %d\n",
- 			       ne_misc_dev.name, core_id, cpu);
- 
- 			rc = -EINVAL;
- 
--			goto clear_cpumask;
-+			goto free_cores_cpumask;
- 		}
- 
--		cpumask_set_cpu(cpu, ne_cpu_pool.avail_threads_per_core[core_id]);
-+		cpumask_set_cpu(cpu, threads_per_core[core_id]);
- 	}
- 
- 	/*
-@@ -349,6 +420,11 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 	free_cpumask_var(cpu_pool);
- 
-+	mutex_lock(&ne_cpu_pool.mutex);
++/**
++ * ne_enclave_ioctl() - Ioctl function provided by the enclave file.
++ * @file:	File associated with this ioctl function.
++ * @cmd:	The command that is set for the ioctl call.
++ * @arg:	The argument that is provided for the ioctl call.
++ *
++ * Context: Process context.
++ * Return:
++ * * 0 on success.
++ * * Negative return value on failure.
++ */
++static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++{
++	struct ne_enclave *ne_enclave = file->private_data;
++	long rc;
 +
-+	ne_cpu_pool.avail_threads_per_core = threads_per_core;
-+	ne_cpu_pool.nr_parent_vm_cores = nr_parent_vm_cores;
-+	ne_cpu_pool.nr_threads_per_core = nr_threads_per_core;
- 	ne_cpu_pool.numa_node = numa_node;
++	rc = down_read_killable(&ne_devs.lock);
++	if (rc)
++		return rc;
++
++	if (ne_enclave->detached)
++		rc = -ENODEV;
++	else
++		rc = ne_enclave_do_ioctl(file, cmd, arg);
++
++	up_read(&ne_devs.lock);
++
++	return rc;
++}
++
+ /**
+  * ne_enclave_remove_all_mem_region_entries() - Remove all memory region entries
+  *						from the enclave data structure.
+@@ -1590,7 +1626,7 @@ static void ne_enclave_free(struct ne_enclave *ne_enclave)
+ static int ne_enclave_release(struct inode *inode, struct file *file)
+ {
+ 	struct ne_enclave *ne_enclave = file->private_data;
+-	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
++	struct ne_pci_dev *ne_pci_dev = NULL;
+ 	int rc;
  
- 	mutex_unlock(&ne_cpu_pool.mutex);
-@@ -358,19 +434,10 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- online_cpus:
- 	for_each_cpu(cpu, cpu_pool)
- 		add_cpu(cpu);
--clear_cpumask:
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
--		cpumask_clear(ne_cpu_pool.avail_threads_per_core[i]);
- free_cores_cpumask:
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
--		free_cpumask_var(ne_cpu_pool.avail_threads_per_core[i]);
--	kfree(ne_cpu_pool.avail_threads_per_core);
-+	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
- free_pool_cpumask:
- 	free_cpumask_var(cpu_pool);
--	ne_cpu_pool.nr_parent_vm_cores = 0;
--	ne_cpu_pool.nr_threads_per_core = 0;
--	ne_cpu_pool.numa_node = -1;
--	mutex_unlock(&ne_cpu_pool.mutex);
+ 	if (!ne_enclave)
+@@ -1603,6 +1639,21 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
+ 	if (!ne_enclave->slot_uid)
+ 		return 0;
  
++	down_read(&ne_devs.lock);
++
++	/*
++	 * The device the enclave was created on is gone, and with it the only
++	 * party that can confirm that the slot no longer uses its memory and
++	 * its CPUs, so the enclave keeps both.
++	 */
++	if (ne_enclave->detached) {
++		rc = -ENODEV;
++
++		goto unlock_devs;
++	}
++
++	ne_pci_dev = ne_devs.ne_pci_dev;
++
+ 	/*
+ 	 * Acquire the enclave list mutex before the enclave mutex
+ 	 * in order to avoid deadlocks with @ref ne_event_work_handler.
+@@ -1625,6 +1676,9 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
+ 
+ 	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+ 
++unlock_devs:
++	up_read(&ne_devs.lock);
++
  	return rc;
  }
-@@ -380,41 +447,22 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
-  *			    CPU pool.
-  * @void:	No parameters provided.
-  *
-- * Context: Process context.
-+ * Context: Process context. No driver lock may be held: add_cpu() takes
-+ *	    device_hotplug_lock.
-  */
- static void ne_teardown_cpu_pool(void)
+ 
+@@ -1822,16 +1876,25 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  {
--	unsigned int cpu = 0;
--	unsigned int i = 0;
--	int rc = -EINVAL;
-+	cpumask_var_t *threads_per_core = NULL;
-+	unsigned int nr_cores = 0;
+ 	switch (cmd) {
+ 	case NE_CREATE_VM: {
+-		struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
++		struct ne_pci_dev *ne_pci_dev = NULL;
+ 		u64 __user *slot_uid = (void __user *)arg;
+ 		int rc;
  
--	mutex_lock(&ne_cpu_pool.mutex);
--
--	if (!ne_cpu_pool.nr_parent_vm_cores) {
--		mutex_unlock(&ne_cpu_pool.mutex);
-+	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
+-		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++		rc = down_read_killable(&ne_devs.lock);
+ 		if (rc)
+ 			return rc;
  
-+	if (!threads_per_core)
- 		return;
--	}
+-		rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
+-		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++		rc = -ENODEV;
++		ne_pci_dev = ne_devs.ne_pci_dev;
++		if (ne_pci_dev) {
++			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++			if (!rc) {
++				rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
++				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++			}
++		}
++
++		up_read(&ne_devs.lock);
  
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++) {
--		for_each_cpu(cpu, ne_cpu_pool.avail_threads_per_core[i]) {
--			rc = add_cpu(cpu);
--			if (rc != 0)
--				pr_err("%s: CPU %d is not onlined [rc=%d]\n",
--				       ne_misc_dev.name, cpu, rc);
--		}
--
--		cpumask_clear(ne_cpu_pool.avail_threads_per_core[i]);
-+	ne_online_core_slots(threads_per_core, nr_cores);
+ 		return rc;
+ 	}
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+index 2a4d2224babac..4031d5d23eb00 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+@@ -12,6 +12,7 @@
+ #include <linux/mm.h>
+ #include <linux/mutex.h>
+ #include <linux/pci.h>
++#include <linux/rwsem.h>
+ #include <linux/wait.h>
  
--		free_cpumask_var(ne_cpu_pool.avail_threads_per_core[i]);
--	}
--
--	kfree(ne_cpu_pool.avail_threads_per_core);
--	ne_cpu_pool.nr_parent_vm_cores = 0;
--	ne_cpu_pool.nr_threads_per_core = 0;
--	ne_cpu_pool.numa_node = -1;
--
--	mutex_unlock(&ne_cpu_pool.mutex);
-+	ne_free_core_slots(threads_per_core, nr_cores);
+ #include "ne_pci_dev.h"
+@@ -35,6 +36,8 @@ struct ne_mem_region {
+ /**
+  * struct ne_enclave - Per-enclave data used for enclave lifetime management.
+  * @enclave_info_mutex :	Mutex for accessing this internal state.
++ * @detached:			The NE PCI device the enclave was created on is
++ *				gone. Written with ne_devs.lock held for writing.
+  * @enclave_list_entry :	Entry in the list of created enclaves.
+  * @eventq:			Wait queue used for out-of-band event notifications
+  *				triggered from the PCI device event handler to
+@@ -63,6 +66,7 @@ struct ne_mem_region {
+  */
+ struct ne_enclave {
+ 	struct mutex		enclave_info_mutex;
++	bool			detached;
+ 	struct list_head	enclave_list_entry;
+ 	wait_queue_head_t	eventq;
+ 	bool			has_event;
+@@ -97,10 +101,14 @@ enum ne_state {
+  * struct ne_devs - Data structure to keep refs to the NE misc and PCI devices.
+  * @ne_misc_dev:	Nitro Enclaves misc device.
+  * @ne_pci_dev :	Nitro Enclaves PCI device.
++ * @lock:	Held for writing while the NE PCI device binds or unbinds, and for
++ *		reading by the file operations that reach it or log through the
++ *		misc device, which goes away with it.
+  */
+ struct ne_devs {
+ 	struct miscdevice	*ne_misc_dev;
+ 	struct ne_pci_dev	*ne_pci_dev;
++	struct rw_semaphore	lock;
+ };
+ 
+ /* Nitro Enclaves (NE) data structure for keeping refs to the NE misc and PCI devices. */
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index d2c430d10758f..cd8e934e968c3 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -574,6 +574,38 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
+ 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
+ }
+ 
++/**
++ * ne_pci_dev_detach_enclaves() - Cut the enclaves off the NE PCI device that
++ *				  goes away.
++ * @ne_pci_dev:	Private data associated with the PCI device.
++ *
++ * Context: Process context. This function is called with ne_devs.lock held
++ *	    for writing.
++ */
++static void ne_pci_dev_detach_enclaves(struct ne_pci_dev *ne_pci_dev)
++{
++	struct ne_enclave *ne_enclave = NULL;
++	struct ne_enclave *ne_enclave_tmp = NULL;
++
++	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
++
++	list_for_each_entry_safe(ne_enclave, ne_enclave_tmp,
++				 &ne_pci_dev->enclaves_list, enclave_list_entry) {
++		list_del(&ne_enclave->enclave_list_entry);
++
++		mutex_lock(&ne_enclave->enclave_info_mutex);
++
++		ne_enclave->detached = true;
++		ne_enclave->has_event = true;
++
++		wake_up_interruptible(&ne_enclave->eventq);
++
++		mutex_unlock(&ne_enclave->enclave_info_mutex);
++	}
++
++	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++}
++
+ /**
+  * ne_pci_probe() - Probe function for the NE PCI device.
+  * @pdev:	PCI device to match with the NE PCI driver.
+@@ -643,6 +675,20 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto teardown_msix;
+ 	}
+ 
++	down_write(&ne_devs.lock);
++
++	/*
++	 * The driver keeps a single device in ne_devs, and the enclaves and the
++	 * misc device belong to it.
++	 */
++	if (ne_devs.ne_pci_dev) {
++		dev_err(&pdev->dev, "Another NE PCI device is bound already\n");
++
++		rc = -EBUSY;
++
++		goto unlock_ne_devs;
++	}
++
+ 	ne_devs.ne_pci_dev = ne_pci_dev;
+ 
+ 	rc = misc_register(ne_devs.ne_misc_dev);
+@@ -652,10 +698,14 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto disable_ne_pci_dev;
+ 	}
+ 
++	up_write(&ne_devs.lock);
++
+ 	return 0;
+ 
+ disable_ne_pci_dev:
+ 	ne_devs.ne_pci_dev = NULL;
++unlock_ne_devs:
++	up_write(&ne_devs.lock);
+ 	ne_pci_dev_disable(pdev);
+ teardown_msix:
+ 	ne_teardown_msix(pdev);
+@@ -682,6 +732,10 @@ static void ne_pci_remove(struct pci_dev *pdev)
+ {
+ 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
+ 
++	down_write(&ne_devs.lock);
++
++	ne_pci_dev_detach_enclaves(ne_pci_dev);
++
+ 	misc_deregister(ne_devs.ne_misc_dev);
+ 
+ 	ne_devs.ne_pci_dev = NULL;
+@@ -699,6 +753,8 @@ static void ne_pci_remove(struct pci_dev *pdev)
+ 	pci_disable_device(pdev);
+ 
+ 	kfree(ne_pci_dev);
++
++	up_write(&ne_devs.lock);
  }
  
  /**
+@@ -714,6 +770,10 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
+ 	if (!ne_pci_dev)
+ 		return;
+ 
++	down_write(&ne_devs.lock);
++
++	ne_pci_dev_detach_enclaves(ne_pci_dev);
++
+ 	misc_deregister(ne_devs.ne_misc_dev);
+ 
+ 	ne_devs.ne_pci_dev = NULL;
+@@ -731,6 +791,8 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
+ 	pci_disable_device(pdev);
+ 
+ 	kfree(ne_pci_dev);
++
++	up_write(&ne_devs.lock);
+ }
+ 
+ /*
 -- 
 2.47.1
 
