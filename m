@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057249;
-	b=QDUy46PK56X5EgT4FiA0NJrjWZKaalCYYn8L5ElD2jxPpNXlK71ZZ4mtwdrtbycAzq+u
-	 poRcA8bnLlOalKcRvmHBFVjJ7/BD7+ovv/v8st7sBOX+yUlkuwvrM+s9sTj3YdsGpuX0A
-	 c9gpVGdHviaYdrRuBoGCZFu0ccnqulrNBgGrZLUJvmeSfwxqzzCkGPyGszwHqUXjPI2So
-	 Uylz0ccCa315+SF0nrqlLitzisxHEbpri6sbmP0Nx2OhyvOIxcICu2zlv4Vg+S3lhgWKG
-	 v5T9h6OeSg/VtRntshv1IqS8jRksVmCXqf5CJLXIJlBz7AHKltootGjEyOm2Y2hp+OQ==
+	t=1796058191;
+	b=UAk3w42pwTKbNe/Qe0gKrzIsblrqcvLCItiWHaUn0PDiFBNUjhISl6aS3BZITNsAgC+/
+	 rLZ5UmQn1PbZ/2Yl03m5d/iaPoA4qf2KkdC3dqIyVdGhxXqH11TykRB76fdJSLiqsM8Qg
+	 Smur6Avf+GCVoYxfWG7yy+/MAbhjk6lX/tDODTzcVd/s9MBfYiOVcZUz5NUKL8iYLOWJ4
+	 eLJioJ57rB/wBduMspPx1ahGy4YXLvSq81gKT1S2qV664qealKLBbbw6ixqFRjPW6cIRh
+	 0TI69CB5thxFaChPskoV6TkblQqpmFyJxynlzsrDnGpJbDZbkEBk9j+GJCI32USADoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=aCO+bJmr8j0UEAL0LkY9dP5BwV3nX4wHMPiE/H5tDkM=;
-	b=IjWIPav7J3CIdVpif67t+e3MI+02eYl2HiJ2PN140u12BcSrf55GrbopAGF4JxEGTJEx
-	 cpfPSzEzfOFjZDH0UH/9EgV5TSPFv+1XFf9iIy6GMh5Mh+DwS78C2HUq8UBt2Lzce+gzJ
-	 KO9blgsIc+R+blJhDTqwui/KvxU4wrBXy0C1HcTTkAk41PTVK3pj7vWtNlLAWES7c87DI
-	 7L9pvjB3EMBTfJXiLA4QrqNmaPQIf/4u6ua+N/C3btIYbVkAelJsYH9yF7o0PQ1WF1/Dp
-	 hHxV+vR5/j2YA2pDx438GoEP8CrXBUJh9/79LSipZD8eZVQ3TOg+wuGX+vxzoT60bqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058191;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=MC7PHNi667dQIEey5zMl0upNfTsvDmZJJre1UG3Yrcs=;
+	b=egP7jA2yyYFBDL4IrBg+WjEC0OL34LzKKklEYwZC32RS+//Gmj+Mnn+AvqiUI7ecOkOO
+	 Qq/lWpVK0d/j95yLnot9u+cYuaQFPOPVR7A/zMuEfoSbGt0sOlVb/QhPMBKhXH8WgBAdO
+	 MJQ58xehGkdXQWz6zt2YIXNAvl94ecWhsf2mMydpcdbPt2M1a9dTyUT55pJmgSVBr2SV+
+	 1J9EUps8zXbQ6AKJSdtb9dCd76gD8ltoqQ8xqEX4O5yhZAqdgKOf1kDqMJu68OMWXJlym
+	 ANXByKv8tKmTpujsnNehKcxTkoMgKZTPvh9f0zjKpCx2BYAk+g5m6lbLUrjP93Utfog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E0j00oYq;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F629606A33F
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 16:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F629606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=KZOaJ+12;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1877606A320
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 17:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1877606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E0j00oYq
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c505ee61160so1000622466b.0
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:47:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796057248; x=1796662048; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aCO+bJmr8j0UEAL0LkY9dP5BwV3nX4wHMPiE/H5tDkM=;
-        b=E0j00oYqOtfEW4XCI+IAODopmkXc7aomJF9TRTLzQZZjK5Pui5IDYXjr21/8HpGIQU
-         7XifeFYKhJ3r+AEdq1RbvdGUUUxA1RQG/r6ssGpc4nLtAcvph4ya+F/UWqEPMcyldIa8
-         FGklT0py/bBddbMAVMbcXj877XUNd7Dsr49YoSrlmpO9ekvBU+SQ7nGaKd1VHoABTCgJ
-         CSbEUL0pVQJmGN7m1Aq8gAeNZr9N41kiGc2wSo0CEVQ1Nd5I5mAB/ifffthZH4qp9YSs
-         1LZoRqE5NGOAZG1vMUa/w8ugmyi4P8l75Nl7fDsMhtLlUpl4LiiXkvJRtac3XpDcuFrY
-         eBnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057248; x=1796662048;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aCO+bJmr8j0UEAL0LkY9dP5BwV3nX4wHMPiE/H5tDkM=;
-        b=N/G2lBEEc/C52l2owwPOkkwh5smVeE/l7iyzbHmDZ8U8WYiRO7grrA+xe0jSteHn9O
-         xkRO3jKjLuxzfwevy3QaE0DXkQNgXhwHwFLpgmm8G2uBy7B0cFMCYnmylesXQkjjnpu5
-         91V7xArOnGaelvkUQOSvyyoQzeOBxBWTUA98/Qu4VqoqmuxkCFc5feGyii86N7EvKWAm
-         iarKFTUTgiVSi7tybZvQ/bXheGRZBMS/qzwSTfonXPpt0Mt8Y1NigjPKQfi4a9nHvMyb
-         Hf5NGrVBZqphZ34BgqC0jIFIhMl5idycPlc3R4ccA3truWqOPUZ+VSkLob59YhGrV6Ak
-         pF/g==
-X-Gm-Message-State: APuU4Z+7+WirHbV5yzFEvE8bRZkRbSRib9OxF00ZbOnHCRHmtqrQps6y
-	s9o9Sa2f/aXfuruIF5oO5n6GVVbXst1euMmpP7EHnIv7Lvc8djJNh/0pRIYqk6ZimlRTWfnYWZO
-	bWA3NMQ+NJS+oA5j+QqcNG89BDNe6e1V94i7vtJO0PodQu0Mga/ysk6NkHUUpwH5DymACR+31fI
-	nagFCcDuXcU2JkDC86uFGfVG/PMLlIKEfBj/mLGSWfiTTv5A==
-X-Received: from ejry3.prod.google.com ([2002:a17:906:68c3:b0:c2e:6db9:ce02])
- (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:9283:b0:c51:b3bf:14da with SMTP id a640c23a62f3a-c51b3bf1f93mr1381977366b.39.1796057247587;
- Mon, 30 Nov 2026 08:47:27 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:46:28 +0000
-In-Reply-To: <20261130164628.3170884-1-smostafa@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=KZOaJ+12
+Received: from [192.168.166.159] (unknown [4.194.122.144])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 0BCD120B7166;
+	Mon, 30 Nov 2026 09:02:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0BCD120B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796058182;
+	bh=MC7PHNi667dQIEey5zMl0upNfTsvDmZJJre1UG3Yrcs=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=KZOaJ+12SIOu/1x8iqL4koSSbjmHm/MkHQ2B41/VBmxhv1NZqKbkbM6CK28ErHdoP
+	 H/zM96F6b6qKUk50yTnGdl8dq9wbcZfT7oqEsHoyUFvtazlBkzgRU4B8q5hJy/Jtau
+	 TNKtSFvFdmSbwYalO6+wzisHEolPFa2ClbOdyP+U=
+Message-ID: <e0151b45-88b8-46b6-931c-15db5d2112c7@linux.microsoft.com>
+Date: Mon, 30 Nov 2026 09:03:02 -0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -77,55 +52,78 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130164628.3170884-1-smostafa@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130164628.3170884-3-smostafa@google.com>
-Subject: [PATCH 2/2] iommu: debug-pagealloc: Fix mappings starting at phys 0
-From: Mostafa Saleh <smostafa@google.com>
-To: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
-	Mostafa Saleh <smostafa@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+Subject: Re: [PATCH] MAINTAINERS: Add dedicated entry for Hyper-V IOMMU
+To: Yu Zhang <zhangyu1@linux.microsoft.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ easwar.hariharan@linux.microsoft.com, Robin Murphy <robin.murphy@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Jacob Pan <jacob.pan@linux.microsoft.com>,
+ Tianyu Lan <Tianyu.Lan@microsoft.com>, Mukesh R
+ <mrathor@linux.microsoft.com>, Thara Gopinath
+ <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Dexuan Cui <decui@microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>, iommu@lists.linux.dev,
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125074331.25190-1-zhangyu1@linux.microsoft.com>
+Content-Language: en-US
+In-Reply-To: <20261125074331.25190-1-zhangyu1@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-__iommu_debug_map() warns and counts nothing when phys is 0, but unmap
-only skips the page that iommu_iova_to_phys() reports as 0 and
-decrements the others,
-Unmapping a multi-page mapping that starts at physical address 0
-therefore underflows every other page.
+On 11/24/2026 23:43, Yu Zhang wrote:
+> Changes under drivers/iommu/hyperv/ are merged through the IOMMU
+> subsystem tree, while MAINTAINERS currently lists the directory under
+> "Hyper-V/Azure CORE AND DRIVERS" pointing to the Hyper-V tree.
+> 
+> Move drivers/iommu/hyperv/ into a dedicated "HYPER-V IOMMU DRIVER"
+> entry pointing to the IOMMU tree, with Yu Zhang as maintainer and Jacob
+> Pan, Easwar Hariharan, and Tianyu Lan as reviewers. Keep
+> linux-hyperv@vger.kernel.org on the mailing list entries so the Hyper-V
+> community stays copied on patches.
+> 
+> Suggested-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> Signed-off-by: Yu Zhang <zhangyu1@linux.microsoft.com>
+> ---
+> Easwar, Tianyu: please let me know if you have any other thoughts or
+> suggestions.
+> 
+> Wei, Haiyang, Dexuan: feel free to chime in if you have any feedback on
+> moving drivers/iommu/hyperv/ out of the Hyper-V core section.
+> 
+>  MAINTAINERS | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 44540a1eb2b8..dcdc73e9ce6d 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12448,6 +12448,17 @@ L:	linux-media@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/media/i2c/hi847.c
+>  
+> +HYPER-V IOMMU DRIVER
+> +M:	Yu Zhang <zhangyu1@linux.microsoft.com>
+> +R:	Jacob Pan <jacob.pan@linux.microsoft.com>
+> +R:	Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+> +R:	Tianyu Lan <Tianyu.Lan@microsoft.com>
+> +L:	iommu@lists.linux.dev
+> +L:	linux-hyperv@vger.kernel.org
+> +S:	Supported
+> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
+> +F:	drivers/iommu/hyperv/
+> +
+>  Hyper-V/Azure CORE AND DRIVERS
+>  M:	Haiyang Zhang <haiyangz@microsoft.com>
+>  M:	Wei Liu <wei.liu@kernel.org>
+> @@ -12470,7 +12481,6 @@ F:	drivers/clocksource/hyperv_timer.c
+>  F:	drivers/hid/hid-hyperv.c
+>  F:	drivers/hv/
+>  F:	drivers/input/serio/hyperv-keyboard.c
+> -F:	drivers/iommu/hyperv/
+>  F:	drivers/net/ethernet/microsoft/
+>  F:	drivers/net/hyperv/
+>  F:	drivers/pci/controller/pci-hyperv-intf.c
 
-Physical address 0 is a valid target. Drop the warning and skip only
-that page, as unmap does.
-
-Fixes: 7e84593795b3 ("iommu: debug-pagealloc: Track IOMMU pages")
-Signed-off-by: Mostafa Saleh <smostafa@google.com>
----
- drivers/iommu/iommu-debug-pagealloc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-debug-pagealloc.c
-index fb6e06d42102..24397eecd6cc 100644
---- a/drivers/iommu/iommu-debug-pagealloc.c
-+++ b/drivers/iommu/iommu-debug-pagealloc.c
-@@ -102,11 +102,16 @@ void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t siz
- 	phys_addr_t end;
- 	size_t page_size = iommu_debug_page_size(domain);
- 
--	if (WARN_ON(!phys || check_add_overflow(phys, size, &end)))
-+	if (WARN_ON(check_add_overflow(phys, size, &end)))
- 		return;
- 
--	for (off = 0 ; off < size ; off += page_size)
-+	for (off = 0 ; off < size ; off += page_size) {
-+		/* Unmap cannot tell PA 0 from an unmapped IOVA */
-+		if (!(phys + off))
-+			continue;
-+
- 		iommu_debug_inc_page(phys + off);
-+	}
- }
- 
- static void __iommu_debug_update_iova(struct iommu_domain *domain,
--- 
-2.56.1.839.g22a8290db9-goog
-
+Acked-by: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
