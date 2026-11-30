@@ -1,97 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035951;
-	b=Xe2DwQmegx5zNcQyPid3hpDWWmUz0xsjhxnW7fpt934FGzz/Y5q47a+R5bP+Cm8/0/ih
-	 SM/twboGjoDaRZhf7+XLi4ksyut8HN/XrCDRzlZcUPjYdmZZgp+FJL6QHiuHudyuoa5HG
-	 TX909oGFh/jVTvg/iF7aHYd4QJ7WvSssVdlTO9BJcXHNzSPbKA+eWlvJF/WcjkqGeo210
-	 jTIlFqKQ6T149yqlnpfTKMoFySho7kTwcwGbpU7YiqVQm8zBSroR+PaHIjHeIWLty4kRC
-	 zQI7vOFgT8UZA1UjyQbUP6s3g936VX0tOMghhUnh6TPi+RUcqg+HDVC6BmRyt0cLaJQ==
+	t=1796037224;
+	b=ewDVHvzTtwuRhhmpRV7dzHTvsTV9Q5b2oXu08vSemVpF2JoUPbJuyQAaWLGnOkluQwzO
+	 cMVQTRfqTCnjRvAlRRbBkxjIBT+9aK67Lb5CfNhZTaE9j6wUBfEdLO2/DuWhogBYWyZ/m
+	 MTt98FCDzxNc/g+DuElmRzFSNFhB4y5ArUb75Q9KYiv3cO/nX4CvDNaWynaZ1MnRgB218
+	 m1wRIAFw0E4nIbbWdBt9uPKBTQyJh/w2+Lc54Ckzv77NIPV6emdYx654/4MvfYBCSdzpM
+	 nSwsvkox4tGrK1+4XplkuQ8352ButzCMKAfRjuma/S0ga/+qYih/ZXya5gayLmPB6Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
-	b=i3mz/SxHtJnfPNTnVSa28Mr+T6s0v7wBKz2EfaZMTQ4xnng6B1kHSu0L1e4GO5HCqeMZ
-	 YJfC2LrGBmOVDf/wWOJkstdKvf3ZenNC013vas1OQfIMtRBWKMXIH6SQJ3bX6FoznUCJv
-	 nWWRuTuducz6kTwQCy4hghC5LW5x1kf6vDyWq3csIZrUy7Hxv9MelYcMf4SELhCCeWnjJ
-	 JCSpIqQsVoVJROC+fhfqkeRx1W9H4ZoGldl6Sg6zdcByzZ8T7D4GpCMXIwfh4LfUlW8aE
-	 MgabetWMC4lWzYm2WURfBb8kpFrDTgZ1YeiZGwZVxT9prBxbXgVRTWOeYsnfCBM16Wg==
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=Zz5icKJdSOg7K3/EAQbeXYNq8TynY/a0+TrFc4xiUZc=;
+	b=PZZaUeworRpNcQZpOCqno6Yk9VmJSNEvKs9C8w5oyR34ZP+/Pb0loPJmZuvAdqUMUso8
+	 /HqzvF1YT2dRHUT1TR4ZNHoOGxAXLYTR9vnX4U2Ekp+zQ3XV1zMn79e1XN1p+2IJ6RgAn
+	 V3SqijL0DB7QdZZDsZP+LIE4S4WIcseMPH3/FI2ylyb9hHY9FQQJJAyrnLTvGjjv6r1WS
+	 Fw374Vwwz9knImJ4u1sXxFqKBAvhWFzj4SUuZaWCD4kN34Yq0dD5/m0sR/79maplHwyoe
+	 04NP5zZTRYm+vIz7PG6fyvsQYcT8V9lYVInBOi3v8fAE6+QDekl2UtRJxyX68xHG87w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZCvSfF0;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOOrUx4W;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8258E606A325
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 10:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8258E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1A0606A325
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 11:13:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1A0606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LZCvSfF0
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so100038265e9.3
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 02:52:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOOrUx4W
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8015559f8f.0
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 03:13:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796035949; x=1796640749; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
-        b=LZCvSfF00J88kdCAz8JDHZmJ2iSpAo72Ev1jvdGi8cPlwiPI07Nh7kuuwzt5TDe3d6
-         cqEDi5zD2qUqqSUWR98dVmkp1Ia2ak+GclMFC024KxvuTbllThV+a5VLyygVFNs2ZFKf
-         FvSyLAN+DRjL/y1VYrIvn/WV6fnJ/Wu6DCD7GiQj1MB+6R63mmpOi5qw7ti1aNxNsHzZ
-         6c94V6nweUDnGYmRD5vVfZavsHv55TUt0exKhynBFsd7/38MKxt5uaQftDdyKN2UlDFg
-         CaB9hzwXfCkNtDZvJuB9maWFd6XGAFwQ87jZxIWkFeoU0ApSJDRhlJAlQNltopjr70kj
-         PoxA==
+        d=gmail.com; s=20260707; t=1796037222; x=1796642022; darn=lists.linux.dev;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Zz5icKJdSOg7K3/EAQbeXYNq8TynY/a0+TrFc4xiUZc=;
+        b=IOOrUx4WbKuAeqx0A/428wYD318Ffeq9lHRe6DUwXSCG+w6zDXLVHsOxHwRLVgROS5
+         lZpLyxzZkeHrVJa29tCJu7cKX3CnDWHhIHPe9NoUyMuZu6kk7J4W+eRdAnmx8Mk3X4a2
+         SWheALVVkiKo6uKdnp6SxDJvtWr1xK1Kg3QGZqR1NLeKv03OqGfC/uvOy6kV4OVerROy
+         HWnotnZnW0GzHets9DIVoghL1pCK1pWDatfHgEITaG3WkX3yMp++pEj6yyIkT38A6c+n
+         LTitAWwFfCbGgj6mPcWUknbpwQ/u9pD+I+Fj6I0tXFQmD0pYvWFjqJZ0tInB3FpR3eFj
+         ZB+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035949; x=1796640749;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
-        b=LxBHyWjNqWpCQT6bnt34pop+HYl60giBXTtg6+pd7lUgzIWt8JhdAHlAlF8L8C4qnh
-         wSU6h0MO7jBHdhu7dstyVz8bqoXTKp+muLewZn+cTT+5XUW/vzSZCK0y8logBztQKB9y
-         YG+XTKXFit9E5b6b9B5L9RWwUxBamWp7bw/gEPdDlL75wECTqy7+PGq7eYZ2jj92yVFx
-         gWLQwkg9fFsJ0Y+xOBcawsWtKcfL25S2jDiLVMnIF6rJ9TIfxVkBc7eYhTiCkbclq681
-         RMMWLvQ1pQASoTyhgaekAk/jF7LYf4dconO7VAn3l7jgQn4iB6dHGXe2SKfevElzgbIl
-         +65g==
-X-Forwarded-Encrypted: i=1; AL+hErFvZX0dfJcP0CZyO1QzGcKznHhtdTxKNZlPX1kV3rbczzuE7lyOkcu9Miqd/aS/0oZtK/XNZg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9n1ezw5ntcOIu6GNiFK0oeJzmKKmZx4N/TZp/hCj7BrCsX0Zq5
-	dms7Z54rMiMFFyIEmANccMkne/3qcokwBYdX+/mvDtCQraUnYSk+NbAj
-X-Gm-Gg: AZFdTZfFktErBwEfN2Qnvm8Ug++J5eV2Rt3Xfaq1meTCazdbpA3O6ba1223IJLb5/Ss
-	6e/qNY5fcrKaH60y+cxnTndRy+/x5lvaIZJi8NDFofruk7L4hfgx5AiyymdlMQz+ijL+S1HrJr4
-	iE7QFFvusoCFIWqw2QTDgBeTRFJFq4xQKYRbCi7t7uA1RPi0aTaT8OBkv5CrW9dx3l5Mm0nVA4s
-	Te62zIBwcjQo/fc32pXqGVExoL93FvLMY9W4Q0jO32L92sFt/Jk8+NcSm9yLXTqwQtE0DIEBeYw
-	urhkl7uzYF/FGQAD91mCyQKZnBpRIswr5SIu7iA4yg1S6jQy2N9z0tA1xV8nTst+E5stpDruVOI
-	mQm2C8ijipRM7wtYjVi3xj/fZ9TSIhGePTk9agoa5BrKpTjM8vvxEsC11xli2WuLvHo90n+tFXm
-	x6yu2XJtiPzXJKj1jQIX7uihr7f4M7niLAOwfDiGuKyNP6TnhY6RPUMZHHyWeS+270Obj2lyc4F
-	PhANRqOFujKL1ExE4AGRODY9Y3cmu4cB8yTCGJgx8HZp42C4QDftbvRvC2hX/Knoo6XeOy4FUxN
-	fVb4Ny0aT9I7OCx4fiLVLpnwLBbj+r6KjXmsMGJB/vRVPjU=
-X-Received: by 2002:a05:600c:8b2b:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbc0b76e34mr100822885e9.2.1796035949395;
-        Mon, 30 Nov 2026 02:52:29 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1270000735e9.13.2026.11.30.02.52.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:52:28 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Sven Peter <sven@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v2] iommu/apple-dart: Properly check the error
-Date: Mon, 30 Nov 2026 11:04:16 +0000
-Message-ID: <20261130110418.3531-1-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796037222; x=1796642022;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zz5icKJdSOg7K3/EAQbeXYNq8TynY/a0+TrFc4xiUZc=;
+        b=QPJtQigtEcGqeSJy8FWyBVbM4MUi5N1FunlU8qfuZb5XhCmvTlXDR6tWvrj7Tuinv4
+         bI01xqweJQ4UKbxVLHlwEkJ+pdWwpKp2onqSdMipRZF2GliqnLjPlZPG2nA8T0Q4X7Z9
+         kYcuea646LurncNk9D8+UR7FNfj4BsmvCw6QFDsmdjWK48s5B6b7s9x7R2YI9Vf+lx95
+         qfLNBJmnba5xsKxT/5w6kLtZcGtfZSD0DZv+/3UGNlf8SRHqv+7ssgkXWhMC+qwVnYvm
+         ikaYU+NOJQv72atX6xfLyCKzjd+JyxHAConsIG/Io/O0RtV9F4GzOX4RXdjb1sXJ1OQ+
+         pYLg==
+X-Forwarded-Encrypted: i=1; AL+hErHE0gp4CpmE1oM5b/PGo+1weK+mN8/Mfu3X4/uqriPe+3A79j+d1c/2j2ZSESLRjKIGr7Sk5w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/8uYOQgXAZsU12wvjpclVWDNNQXRrr5AphnLNhdO3gsaUT49us
+	uWdXqDQc37U30ZxIbY6OYQTBgwt3qo4P6VpfeWVeYzSZv5em+H0LDIw=
+X-Gm-Gg: AZFdTZce6b5FrviaMUho3WUlmVI+iqQOAQIR5lbnM0dfU0Dg9vc6FJGxJ+hUY63/BXS
+	UuEpnbClpyh7aeB1jmB5dD0dVt/KuZErOHEJTkqXiXMKSOKnEQiSe9Cxq6NQeoF9+tezJFbZxhr
+	iJgz5HZBIEMUUO1aNFM+Qsa4HCWhbuTOwbddt4OSoMVZDX7BgeyFCtsfzHwNuGM6AIVP/N9CVmS
+	SFDK+lHgxnnTVnBbjR/uQwLtXvdDaZ4tArqE2VAEeEI9KAyNzG4nPnvMMIbnX38y2RvKoY4DRGB
+	6V0EqVg0Q6tJVj0j9pXeLikMMZ6hZpML5ahvfrIbXr4oCB3VIGqUiQdvhJs0yN/v558PFwJWGVQ
+	VMNweD5FXgpUbQLr1gRbahl/eqn9eu+RO3L4ZIdE+m8kqO7WNdNtAAlWytCCCUlJlrEVkRyMgt/
+	OfJ05Fu4smxczxPWiXdCEUB+ZKtir8s9IjRqhs9dGfmsbxAwSfJaDls9ynieoYpY8ZKSk5G25Cc
+	loCSXsHfBo4GEGGRvQtxK+ByLBcuQgdwVMXs2KXUWudUQv9zBCZY4//oaKypnBvZMtS04gVILjR
+	nf1PxmO6Jvs6KkcyHODcXGucKzYCX+V+vjvJ2ItFA3J2XJ9YLpOXPlFAl2kKfobNR0UnNgqEO2d
+	YfYeZNA==
+X-Received: by 2002:a05:6000:1a8f:b0:499:978:251a with SMTP id ffacd0b85a97d-4abb5db73d6mr67750701f8f.54.1796037222011;
+        Mon, 30 Nov 2026 03:13:42 -0800 (PST)
+Received: from smtpclient.apple ([151.35.252.201])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm70131340f8f.59.2026.11.30.03.13.39
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 03:13:41 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -100,53 +90,98 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <20261130020431.487169-1-gahing@gahingwoo.com>
+Date: Mon, 30 Nov 2026 12:13:29 +0100
+Cc: Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Sandy Huang <hjc@rock-chips.com>,
+ Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>,
+ Lucas Tanure <tanure@linux.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <9FA73405-B940-488F-8070-8243C3FC012A@gmail.com>
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <20261129100436.290926-1-gahing@gahingwoo.com>
+ <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+ <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
+ <20261130020431.487169-1-gahing@gahingwoo.com>
+To: Jiaxing Hu <gahing@gahingwoo.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-The apple_dart_device_group() function expects pci_device_group()
-(or generic_device_group() for a non-PCI device) to return NULL on
-failure. However, both of them return an error pointer instead of
-NULL. The error pointer then is immediately dereferenced by the
-iommu_group_get_iommudata() function.
+Hi Chaoyi, Jiaxing,
 
-Check for an error pointer instead of NULL and return the error.
-Small related change: the kmemdup() error path relied on res
-holding ERR_PTR(-ENOMEM), so set it there explicitly, as the
-function does in other places.
+Chaoyi wrote:
+> Why not just use iommu_map() to establish a 1:1 mapping?
 
-Fixes: f0b636804c7c ("iommu/dart: Clear sid2group entry when a group is freed")
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
+I tried that on the ROCK 5B+ with v7.4-rc4. It gets rid of the errors
+here, but it takes two mappings.
 
-v1 -> v2:
-- Return -ENOMEM again when kmemdup() fails; v1 returned the group
-  after dropping its reference.
+The stall timeouts at 0.23 s come before the DRM driver has a domain.
+The VOP is in the default DMA domain by then. So there are two changes:
 
- drivers/iommu/apple-dart.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+1. rockchip-iommu: .get_resv_regions = iommu_dma_get_resv_regions, so
+   the core maps into the default domain a reserved-memory region that
+   the VOP points at with memory-region and that names the VOP in
+   iommu-addresses;
+2. rockchip_drm_init_iommu(): map the same direct regions 1:1 in the
+   DRM domain and reserve them in the drm_mm, before the first attach.
 
-diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
-index d8302128b465..779be265acbe 100644
---- a/drivers/iommu/apple-dart.c
-+++ b/drivers/iommu/apple-dart.c
-@@ -981,9 +981,10 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
- #endif
- 		group = generic_device_group(dev);
- 
--	res = ERR_PTR(-ENOMEM);
--	if (!group)
-+	if (IS_ERR(group)) {
-+		res = group;
- 		goto out;
-+	}
- 
- 	group_master_cfg = iommu_group_get_iommudata(group);
- 	if (group_master_cfg) {
-@@ -1001,6 +1002,7 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
- 					   GFP_KERNEL);
- 		if (!group_master_cfg) {
- 			iommu_group_put(group);
-+			res = ERR_PTR(-ENOMEM);
- 			goto out;
- 		}
- 
+To test them I added a node for the EDK2 buffer to the board DTS by
+hand (0xe6810000, 2560x1440x4). Boots with rk_iommu errors:
+
+                             fbdev client off   fbdev client on
+ plain v7.4-rc4              10 of 10           -
+ 1+2, node removed           7 of 8             -
+ 1 only, node                0 of 2             2 of 2
+ 1+2, node                   0 of 6             0 of 2
+
+"Client off" is drm_client_lib.active=, where the first modeset is the
+compositor's. With the client on and only patch 1, the timeouts at
+0.23 s are gone, but the VOP faults on the firmware buffer at the fbdev
+modeset, 0.39 to 0.40 s:
+
+ rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810400 of type read
+
+and again at 14 to 15 s, together with the two timeouts. So the second
+mapping is needed, and the window is still being read long after the
+first modeset. I have not looked at why patch 1 alone is enough with
+the client off, and I do not know why one of the eight boots without
+the node was clean. With the node and both patches the picture stayed
+on the TV through the boot, with no black screen.
+
+Jiaxing wrote:
+> On EFI boots the address would have to come from screen_info
+
+As far as I can tell there is none to read on this board. It boots
+EDK2, then GRUB with a DTB loaded by GRUB, and no efifb or simpledrm
+comes up, with the TV on or off. I have not found out why. So here the
+node would have to be written by the firmware, and I only know the
+address for this one mode.
+
+> the 1:1 mapping has to outlive the initial modeset
+
+I keep it until the domain is freed.
+
+Still open: the VOP bindings do not allow memory-region; with
+IOMMU_DMA=n (32-bit ARM) both changes do nothing; and only the first
+VOP is asked for its regions, which is wrong for RK3399. If this is the
+direction you want, I can fix those and send the two as an RFC with a
+binding patch. I have not tested with the clk sync_state series.
+
+The two patches were written with Claude (Anthropic). I ran the boots
+above on my board and checked the logs quoted here.
+
+Francesco
