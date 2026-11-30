@@ -1,47 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001010;
-	b=HtJYx8/TtYWy+oj+C0Hs77mKEDSL/ORK+pRCGF6rPILDFuqOJuFoq/lJ/Ezhh6JxLKpY
-	 hdfGFBp8lpSZDppmq49sXE7Na9BL3ofRrYCfX0fc3bKN5yJgiRlB4QIhDRNfiWGm3+Zqr
-	 lXqLn2/c67esJPpAh/dng7x2fIK4IID11wLAZ4OUa+NB654PYdoypzjEBwAFiCijXk7di
-	 8jk3IeCWq+UTEx78vAnQwKjcI5ZZqt90z/0Xd7itNmJj0tCtKCTpce2HqBccNJr2/jiKr
-	 8LMuwVB5OVxQSn2qAhPG1RE0cM8UBMeQt3diwYTFEKxBGBXFf2grrZMWCctZVQoUrTQ==
+	t=1796003353;
+	b=hN5k60qSO3kwC/5d3gnIQwCSc4cFfmEv4S2MWowxl3wcsroE+Ql1a1ArzYPsGiYQPszY
+	 MGUsBumEM9xLq5iaaOI53kCFKVO7hNkFmFiWLTXBOpL+T/FtY3aTtLB2d5Eg1oqahESxv
+	 V/7nqo5IEdziUtsEI5m0v0EwLa0YRWkHuTuBiIs7y3e6kWeYXE/Xm5oJzZhUiwWtObvLs
+	 eF0JkLsKSQAvVzIglAkqyupznEFJ4hezNF/xQ5gIJwFaW2GdYLUxLCF5mEQ/ebIxrVqff
+	 cuoUxEF+BDjshzW+OW7+7hKfQYQGH3oQC1NM5P8X11s9csbyQfe9EdEwpp2Q66rTXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001010;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7tLgjNTW6TIdQGCui4RMuFRv3Ud8OmRz/izeX77eo4E=;
-	b=hJky1JRJi08V0JfxgDOqXi0pRuhcw0w8ZfiKjPxuXPg2Bn056xErHCKj5wKqGyeIFAa3
-	 ylD9PUwCwnde6/tjQeOH+qtj3V3UicMI7XPcfFRPeHpd51f+lYde4Wfg62KdhqB+tzPpb
-	 7l8ytZFc9KcSd9kMuDcgD2zn692CNiN+8Jrww3CWvQB1E845ZsN0qgg07usGqwEdXoMm5
-	 9mj/jPpHTggncMcxdIJyzcV6x6DoBB1gJL71OUI59py+r6aoT81w1gfRJq102h+UX8Fo9
-	 /zLj9rvV67LNhKN4CvbK+tyBoGcMe7QeXptBylUDb9VTmVZJYeiHH9RwSbMWowb+uZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003353;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Y5YeLQW6sQ1eut82i7RoVyOopuSEgRMJLsV/DiX99Uk=;
+	b=LasjhT+CJTWWxKWqVPSu1qtyA8sBT55coX60tryuQp8iJ0qJVSDFDnsAEC2mLNshz0Oi
+	 sr6y+GT7rd6xG51ELCxc//P+rs96fBSdtjQD56gxFqH4a9z1w18nG+PC+knzYymdMo93q
+	 cWk6R87rO5H+UrQbtPVZkpAD32CI77OQr4qEFFM1jHHbXRULqayL2PjaU5MOyaEHF/AjM
+	 DyBWZpS5nkpF8dj6imh8WjAL2vrLjExqzY2ZtQlvfH6BAn4RxIQkFRsgVL0/jxlBxv4Tx
+	 BEmShKN+MAbFRrEakc3QeMrN6JVZOoyIHUCgQFoHGWXRr1raCs5ouXF/DClnEkTSqPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI1NOrp0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WU68Buyg;
+	arc=none smtp.remote-ip=103.209.128.144
+Received: from mail-m128144.netease.com (mail-m128144.netease.com [103.209.128.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE92606A325;
-	Mon, 30 Nov 2026 01:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D9F606A325
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 01:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D9F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI1NOrp0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163561F000C1;
-	Mon, 30 Nov 2026 01:10:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001009;
-	bh=7tLgjNTW6TIdQGCui4RMuFRv3Ud8OmRz/izeX77eo4E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lI1NOrp0TCrsVgFWA+ocdYivG6HyHbTJgEq6fK/hRQoOP/6HAvkR9DR60zWsWO2FT
-	 dtS8OGiluZ/fcgsFwXrXajD0LGOBAPI/2dVdiQyG2Y+fyibcVLjNONP8WtqKK+gNgm
-	 UI8hLNYFZ2HECxDeXm8CgPOZAIICNfWSczbEkdsNvWM5WQTN+cX3XGkjwMEKwrF+ut
-	 vChP9Y8dNUOteVY69EeG34/04sMryrNavwUsNBpLWPflJVnfzni1s1J3GksDwV0HPb
-	 ibSHJ0/MNMrJ3DBE1UoRKgZJL3FF2xhoI7wbiIr0TE/RYsefl4OH0DuVgAkQjNNvaF
-	 Urwu/bNEaJrBQ==
-Message-ID: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-Date: Mon, 30 Nov 2026 01:10:03 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WU68Buyg
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566c69bf2;
+	Mon, 30 Nov 2026 09:49:00 +0800 (GMT+08:00)
+Message-ID: <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
+Date: Mon, 30 Nov 2026 09:48:47 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -52,179 +49,88 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
- Robin Murphy <robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Leon Romanovsky <leon@kernel.org>,
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Honglei Huang
- <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
- Alex Williamson <alex@shazbot.org>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
- <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
- <20261127115849.2780625-2-m.szyprowski@samsung.com>
- <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
- <20261127142912.GK114472@nvidia.com>
- <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
- <20261127172626.GQ114472@nvidia.com>
- <jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
- <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>,
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <20261129100436.290926-1-gahing@gahingwoo.com>
+ <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa22a241fd303a7kunm7261fa97131dd6d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTENJVkIfTh1MGhpIH0gYTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=WU68BuygVuuKZf6FkxZrmw57Wr59VfBv+U1ikhHkgX+O0kFrGoNxuQDsZ0bxihryngY28HLkZn51eDReLA71SzXgvNR+eI/NKdUkDxHH0bK832AfUxjds0h1F4d2C6TmP9LI2mjNwXNImnWUoYBp0nugd+8vx0P+c6FJMyFnihg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Y5YeLQW6sQ1eut82i7RoVyOopuSEgRMJLsV/DiX99Uk=;
+	h=date:mime-version:subject:message-id:from;
 
-On 29/11/2026 14:19, Vikash Garodia wrote:
+Hi,
+
+On 11/30/2026 12:40 AM, Francesco Saverio Pavone wrote:
+> Hi Jiaxing,
 > 
-> On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
->> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
->>> On 27/11/2026 14:29, Jason Gunthorpe wrote:
->>>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
->>>>> The IOVA reservation code compares dma_iova_state::__size directly with
->>>>> the requested chunk size. __size is internal to the DMA IOVA API and may
->>>>> carry flags in its upper bits, so use the dma_iova_size() accessor
->>>>> instead.
->>>>
->>>> WTF is this even doing?
->>>>
->>>>        Fix this by reserving the 0-600MB range, below the boundary the
->>>>        non-pixel stream cannot address, using dma_iova_try_alloc() so the
->>>>        IOMMU-DMA core never hands that range out to a real DMA mapping. This
->>>>        reserves only IOVA space, it does not allocate any physical memory.
->>>>
->>>> That isn't what this API is for, and it isn't how it even works! It is
->>>> pure luck that the first call to it happens to take out the lower
->>>> address space.
->>>>
->>>> We even had a long discussion about this driver and this need in
->>>> another thread and this is the hack job you guys merged?
->>>
->>> Have to say I wasn't aware of an objection from you, I don't think I was on
->>> that thread.
->>
->> Nobody ever shared this insane thing with us. Seriously, this isn't
->> even remotely using these APIs for what they are for. Nobody thought
->> "hey this seems like a creative use of APIs, lets ask someone" ?
->>
+> Thanks, that fills in a lot.
 > 
-> Sure, its a miss to add the maintainers of the file which defines the
-> api. Relying on b4 alone was not the right approach. Noted for any
-> future submissions.
+>> A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
+>> none of these faults across 16 boots in September (7.3.0-rc3-next). I
+>> suspect clk_disable_unused gates the VOP clocks before the module gets
+>> a chance to load, though I haven't verified that yet.
 > 
->>> It would be possible to reserve this IOVA range in DT so given what you've
->>> highlighted I think this and the Iris commit should be reverted and the DT
->>> constraint implemented.
->>
->> That was the other thread, obviously using DT to describe a hardware
->> issue is the correct choice. But there was some problem where they
->> also wanted to split the SID space using DT and then the DT mechansim
->> doesn't work because the whole thing becomes too hacky :\
->>
+> With rockchipdrm built in, the VOP here binds at 0.23 s, with the two
+> stall timeouts, long before the late initcalls that switch off unused
+> clocks and power domains (around 2.8 s). So I built plain v7.4-rc4 with
+> DRM_ROCKCHIP=m and booted it three times on the ROCK 5B+, changing only
+> the command line:
 > 
-> We discussed this earlier here[1] and concluded DT as the right place to
-> address this.
-> The DT approach is waiting for the series [2] to land, which should take
-> care of the reservation in a definite way.
+>  (nothing added)     no rk_iommu errors
+>  clk_ignore_unused   no rk_iommu errors
+>  pd_ignore_unused    two stall timeouts and a page fault at 13 s
+
+For clk_ignore_unused and pd_ignore_unused, see this series:
+
+https://lore.kernel.org/linux-clk/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
+
 > 
-> [1]
-> https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
+> In all three the module binds the VOP about 0.5 s after the late
+> initcalls, and the bind itself is clean. So with a module it looks like
+> the power domain being switched off, not the clocks, is what stops the
+> firmware window. One boot each, and all three had
+> drm_client_lib.active= set; a built-in kernel with that option still
+> shows the timeouts at bind.
 > 
-> [2]
-> https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
-The other direction is to have venus and iris register their own IOMMU 
-domain and then the address allocator they will provide places the floor 
-at 600MB for the SID.
+> I have not seen POST_BUF_EMPTY or a bus error here, only the timeouts,
+> plus the page fault line on plain mainline. On mainline the same pair
+> comes back once about 13 s into the boot, which may be your "on every
+> DRM enable".
+> 
+> Quiescing at ExitBootServices sounds like the practical fix for now,
+> and it is probably worth raising with the firmware project for this
+> board too. The identity mapping would be nicer, since it keeps the
+> picture, but that is the get_resv_regions work in rockchip-iommu, and I
+> would rather hear from Robin or Joerg whether they want it done that
+> way.
 
-Jason, do you think this is the right approach ?
+This looks more like some kind of hack.
+Why not just use iommu_map() to establish a 1:1 mapping?
 
-drivers/media/platform/nvidia/tegra-vde/
 
-         vde->domain = iommu_paging_domain_alloc(dev);
-         if (IS_ERR(vde->domain)) {
-                 err = PTR_ERR(vde->domain);
-                 vde->domain = NULL;
-                 goto put_group;
-         }
+-- 
+Best, 
+Chaoyi
 
-         err = iova_cache_get();
-         if (err)
-                 goto free_domain;
-
-         order = __ffs(vde->domain->pgsize_bitmap);
-         init_iova_domain(&vde->iova, 1UL << order, 0);
-
-         err = iommu_attach_group(vde->domain, vde->group);
-         if (err)
-                 goto put_iova;
-
-         /*
-          * We're using some static addresses that are not accessible by VDE
-          * to trap invalid memory accesses.
-          */
-         shift = iova_shift(&vde->iova);
-         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
-                             0x70000000 >> shift);
-         if (!iova) {
-                 err = -ENOMEM;
-                 goto detach_group;
-         }
-
-Vikash I can prototype this up it, reverting Vishnu's patch will bring 
-back the reset and the upstream code now relies on dodgy behaviours. If 
-iommu-ranges lands, we can go back to using the default IOMMU domain and 
-drop rolling our own allocations.
-
----
-bod
