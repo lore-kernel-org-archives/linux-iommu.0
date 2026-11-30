@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046438;
-	b=PLXjcI2WFZpzb456dhGWeqWwalVXpyjiLfhFw7PAl1LtexiQcfnEQjMz/qDY69PVOtCw
-	 +e/o5yurEfZcedt3Dk6Q90/kvK9GwmEiHjwibFVDl0PSwvW414YQve0Jhs9MzKSBDuc5N
-	 oZRGVASbtd5Qm/l3RmWCFgBLy3eNBMDh/jSAv52eSNKvFEEi0l5X0jMMtGfe7M+jg85Dv
-	 LZZXcvFj5Nc4knCICXfo/80DQcamv5iKr/eEGnScledJFhfqaGRuypq6Fal7E/RuSEFop
-	 YNe5n/cgdxMZjVzROZWbqC56GP4c0dGT7oy0YpmbKhe/lFlHWJeSaTi5IFPBAl5bUSQ==
+	t=1796048583;
+	b=LYRtJgP/5gEykK5edqsUW2wq+pRjs+AjCoBvPESmE2aN+LnPigcH6wHITlLulQXAuzt8
+	 AaxUo/9hKm9u+ay8WjxxRoq6eAVF5RangAZ+8rBGASjqir4Lu8MYl4wt7NW9pSdMjUI6x
+	 GjhcD8Ba1OIsrOV56IKvb6WCI4bZC9WPuMSKjl6mUr0XfwcGx5fhk4TDjHildCdHDN+Wg
+	 LXYdoYqQzdYdvuEekLPkzBB2QbXS1E/Qufj8euPWrPBrYKxuZ6Tdr6anS4Xc2oQOQXj0K
+	 TpqZwg/qW4fj7qLiQwzFi+N9hUr+jmsNlZ5ePpyMWqg7cPpf2r0mfEbGNJ3JFuuGx5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048583;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-	b=Q6f6UBLK4rGzV0W48O3J6EiUj06ihvM5lkg0uGE3YyO84+MPN2hRMnWcfGm0kkHh1cs8
-	 LxoIDbbGnLtFAUwFfXU+NgFre7ChlcJTwxEEQbJ7QCQFxIf6CURipuqlsJjxjDbBJvo0e
-	 TZFbvnzdOgTJKPGEk/UV5WYt5FmX9U9sm7Bmnwlj48i7+WuXlhz8JTklOG26bhKa3ajqh
-	 wtHcow0MpJokCEVZpjUeJ2b29kx2pUy6mODmKwdly89yV7+Ch1bZGrFVEOM7XVz+M5HqW
-	 mRuD65zNraH8TcLCGYVId8i7/Wu55sm+5ex43InbtUC6jvYDTmbIImrjQUNb1rhl32g==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=eh6VXMoSqMq7CH3QbLANiOHbhSbiiiZv9WvN1NMqPus=;
+	b=ImpdmyiWI4jhTP4KAKcTxfKPNXzzX8QUhj0fwmsg++2NcPkujfqwDxiQuGhinGkh4hxu
+	 xPBW1nnRAFWsP88H+0i/qXTS/6Zf5PUnkbjrHjG95sCGQ71qEWymh6goCLkR03HaEokHl
+	 hbJH8XMI00A43aoh6/YsX1FAeuounhC98w9P3AJoT7ea3bPOvXefqWB+VCpN3XgOUhyu1
+	 fsjeFA8tEtEt27rhJwpXtQOYZjHGrIbkON/zeg1KWS32t3sKnIDRk4+jrVe/w9ZqyetUJ
+	 QcPK4yxOFdpTb0zL9DQd6IKY8iN7JaRJRSBnt8hjsx+ZsFifGxidILpFdknL7GiKcHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYRllOBW;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=heaBFwtv;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC05E606A6B1
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 13:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC05E606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B770F606A31C
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 14:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B770F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYRllOBW
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so7579115f8f.0
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 05:47:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=heaBFwtv
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so228155ad.1
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 06:23:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046436; x=1796651236; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=SYRllOBWyhyvG/PpiORyCMtISvU67WxG//orHXsRYhqp9C1aUHSvBFyJIfK8H3DThf
-         EG+4AUt7ZKj9ST2ktWbcEXGJuoICsxZIpxnWx2szllHbcn0mzt3zrzT+b2ShPBpXW0om
-         KKEKdgih7Fn1F7z+Tr/xNs/0EoRiTUP/2AUpJ+zI2+l1L7ooZT/64EheAB83bsdSf2Yx
-         lMXrhSAEgqliTK1ihEkmZrBLg3XTGncsKb7gjM0/xDh+/Z2d1wbOQlHwClntfxC9f5nC
-         wy8pCwCUvpctv924MFAizEiwSkU8cOMe1gY7VFP6hHJZEV95nOnccCNluL0Ks2QLFlQ9
-         +zNA==
+        d=google.com; s=20260707; t=1796048582; x=1796653382; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eh6VXMoSqMq7CH3QbLANiOHbhSbiiiZv9WvN1NMqPus=;
+        b=heaBFwtvroz4Huw1nTcF92dpj/WxML0rjmNS3Jgm2ZAQpSQ7GQ36hdjDmHIgHl/j3n
+         EzSYVqFAJb1vQQGynE9l9ZpAgXurhDv2PgsxX88LGm1F5yVEOCZPyXNtpXv5V4hVMO9n
+         r2pgwkMsxMAkokjWMBrPdQxGpl1aDwbRl3ojcQBie126iFp0uuFodtWGAGVoKP3ldq93
+         GQMaF5mE1h8WQyBZPVD5tuBEZwx3SHp/x4kz3Cag2XxHMbUTgfM5XI1iyXFgf0I2QBod
+         ofCaaAJZn/xIVW4U11Aopu14TOZPNoXgT1pxO7hW6CI60tC45HMKTXldDCr7jyXFLscI
+         Ggvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046436; x=1796651236;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796048582; x=1796653382;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=L75ha0zOuriTQAYt4aHfWCUk3yPP5RVaefqKu012hu4G0oQ4+kiIcSrPfth/3qMDkP
-         lm0lG8r6zWtMzJB1pRI8DN1FhDEXrUGdeHT2g4b95FriNK6JfW4lisRuLvIchBIbcg4T
-         OTYspXLJtZSYGy9Op00vlSRZcscczyyjMp/g28aJOwqec01GW3FO6bY0OtRKM+MCT223
-         H4NaWQL+HeAhu6KFdu42GiVrbAva/QUcV58ABCcl5mBWb8zC1jHerN/tkCzqwktxJnCc
-         C3bc3CkWTH0R0T8criMkKLjB/6m9oQrrrMeykK0KrvQfGMQZHY/UYWumZUq4SE/3DRYu
-         AyWg==
-X-Forwarded-Encrypted: i=1; AL+hErEZrP9Puf7TKDlFwdwtRYoyYa0hVpZiTQcDpMMI+cUnD3BxvKJRIbMlTG6mEzB/qxUa9HIc9g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z++TvjJU+EZeY2bo7AJGYoy12eAcm2TjLjxgb1v39MOmKCfR6qQ
-	MLPPzlwkNXq0LjWMNthNYxPAD3RmiC16RHloCI3UkAW+xJaFqy39qn+k
-X-Gm-Gg: AZFdTZeHDW3eqRsuO+6avoZkIeIKuWpURFvsW0g/dvONST4eNCT/k7Yqxu4ktNvrNFE
-	zdgF2lytPhSpf//Bhj6QOOYvV4ioN99jCS/Gu7+H/DlyCswzekJ5EBjhkgdjf5Wz8DbtBMMOY7D
-	80EHEbH7ft98y1JgzDlmCa9TrUuyeizej50czST6HpYhUWIug6WExSSOBtxeiPDuEVgdwIyU2NN
-	KMb8SlPSxyD1bPwPj9lY5dlgc27sgR6bEP47Fue09s9C8PUfWR4As7bVVpT6hlxvxphesmTmnHi
-	vnqEI2tOeTxz4axIFouO1g+RcTOzhu4ZxSvPk2CVp9jzpLWPZnKyqXLYXnKgb+/fk0663vGzPgB
-	zOoPHDjM0t7UHc6nqtVmuebZ6/IzsaxcmtY9xBajwUBptoaPUuLWpToRKdj7Y3OS44atifkBlJg
-	boDMF/wgYWVWn2AYqs8HDDFbidwoQPmpvihSeM2KZ9MavDRC87Vr7v0YB2A2LWJ7aZ8lC7VhmGj
-	3jCX82XGfcVtnVO9O7pAggIpiqX5BpTjY5aMPvGms8bc8db02HZ8mB3S1BWLabtiJAKhzDzd4kq
-	z+xgOdy8nP6rrnSyZZRW72xYAQq9v+p5Z8i77Q==
-X-Received: by 2002:a05:6000:200f:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4c35e14011amr11360296f8f.11.1796046435498;
-        Mon, 30 Nov 2026 05:47:15 -0800 (PST)
-Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.47.11
+        bh=eh6VXMoSqMq7CH3QbLANiOHbhSbiiiZv9WvN1NMqPus=;
+        b=hNxOHRIv8Yt7SVXIGxx3OdkztVruafayAkOQdbPZSqWxBOAmGadqLACqkTGDy3IC1d
+         qnzVbCvWDRLZdm3MZA8EOHd9blOzQ2ochGMFVi0nHS8wASAljjm3BbueBVGPHUZKY0d7
+         H7lcdTtqO6Z1CwcdbtrwLdchD8lQ0qN51ces5JoFv9Z7TM+hqAu69aIKd7jWyakTLQ0G
+         s4ALIwgmawbuQ4avwpg8fZaxZRRLvdrDtCT5h1RNIGsgX0U8iLuX0XOmNVVU2OZjKf+m
+         9vhpW66bSH9l7TCv/VCpoUCDoybS6ac5mgBqC4V+oE3BHcIgZUnDkdfBNFo8uSrHNF3V
+         RhhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwz8yNA/6HymZtnkD3b1sRFLYeokx6Phn4Tukj3NTnkpMVEOoPvDsxGcH/GEyJ1OOZ1iPhiA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+QAg+z1Dk1j4HCR/15hfQM5pXdHiUM4oFxFpTLGes1F8SkgJYK
+	tFTYXD8cgsdDs3gj3K+QmRua79TmUgLcJ/ZalvWEYICWPvjm2JvjQE7Tj4UnXJoC6Q==
+X-Gm-Gg: AZFdTZfDfdmO7y3GFTRx2tzgWLQsnQHgtEt61oRZko0dgb7cRzpMv9Ea4ZDCEDLxn5c
+	JqWD9JudWBrB43U/ZTuKEz8gGourNYKOM9lqTv2vJNWU92LPJwiWYQN2LI2kR2F9WH2Np1srkh1
+	4HAffRLhDFQX5tP4iwlDErGodJz3+rjR7rjSKnNiDpm8SjxFnGU6+XY+FFE1yTVD5ezkH4vxDAv
+	GaPzvQwqWhxB8euDBQFteePze+uvkRDZ3G9Z9W4z/JaxwG9+f3US8I/+NuvVNuxnjIZpfeIZek2
+	xj1cssmHpCl4df7tLM59is5LNIcDZ43sfvKIiJ+e/1LvxbwwFO7tjDiA2o4awpaL2D2XkPNsQeR
+	30IRTvH8egb/3JeBCHUQxQoi4JQbt41lJsVQ1tSuuIPyMNp3PX6mJUuOMUdy+ndZufLCUm0LZs8
+	byOPRjGM1HwmLRRPD+cY+giQyNRjy0FsHiTxNxvyuD8Si8kkNJLma/pNygJsJN4zQmwW1pTuyjp
+	HiT8csubQg1tXcKtc1Gct2FX8zrcuYTjHcgElHB9XJ9yh3JMQBfKd+OnlpKOE1wFlYJfEe0uAEC
+	Y0zFaSuz8eTDayjD1yOaPkhDzvPJH52FAa3EdOoKbRkkTLxsdjoTVr8aVovHdmLz78Y=
+X-Received: by 2002:a17:902:e950:b0:2e6:12af:5b04 with SMTP id d9443c01a7336-2f0615b8824mr32121495ad.0.1796048581455;
+        Mon, 30 Nov 2026 06:23:01 -0800 (PST)
+Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm55436680a91.17.2026.11.30.06.22.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:47:14 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:26 +0000
-Subject: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
+        Mon, 30 Nov 2026 06:23:00 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:22:54 +0000
+From: Pranjal Shrivastava <praan@google.com>
+To: Danny Gonzalez <digonzal@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Kevin Tian <kevin.tian@intel.com>, decot@google.com,
+	sheenamo@google.com, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] PCI/ATS: Disable ATS when ACS TB is set upstream
+Message-ID: <aw2Gvmpwj90pM5Rm@google.com>
+References: <20261120002311.394649-1-digonzal@google.com>
+ <20261120002311.394649-3-digonzal@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -92,341 +105,121 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Georgi Djakov <djakov@kernel.org>, 
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=8003;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=0/jzbw28x2fK+F6XkamH+H90ALLhw70vTUFXLk2HSv8=;
- b=uUK72NP6kdzNDcWs8E47i6VsI36v1pOngPh5gzLNU6UW1leL3ljoIKRZpKfzBr9vsxr4nYMXP
- UbGXceDkB0qAH5MWfsTh0mhF/msn+xFczT8AoCoFcR/hYodyFrrP5vm
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120002311.394649-3-digonzal@google.com>
 
-Add the device tree for the Samsung Galaxy XR headset, which is based on
-the Qualcomm Halliday SoC (SXR2250P).
+On Fri, Nov 20, 2026 at 12:23:11AM +0000, Danny Gonzalez wrote:
 
-Supported so far: the PMICs and their regulators, the power and volume
-down keys, USB in high-speed peripheral mode and UFS storage.
+Hi Danny,
 
-The vendor firmware has separate device trees for rev22 and rev25.
-They differ in hardware that is not described here yet: the display
-panels, their supplies and the DMIC drive strength. So the two .dts
-files only set the compatible for now, and the rest is in
-halliday-samsung-xrvst2.dtsi.
+> Enabling ATS allows an endpoint to cache translations and initiate DMA
+> requests with Translated addresses, which an upstream bridge with ACS
+> Translation Blocking (PCI_ACS_TB) set will block as ACS Violations.
+> Because pci_enable_acs() preserves existing PCI_ACS_CTRL bits (e.g., from
+> firmware, a kexec kernel, or "pci=config_acs=") without relaxing them,
+> PCI_ACS_TB may remain set on upstream bridges.
+> 
+> Update pci_ats_supported() to walk upstream bridges and return false if
+> any bridge has PCI_ACS_TB set, leaving the endpoint to use Untranslated
+> addresses. Ignore bridges whose config read fails or returns an error
+> response (PCI_POSSIBLE_ERROR()) so inaccessible bridges are not treated
+> as having PCI_ACS_TB set.
 
-Tested on a headset with board id 24, which gets rev22. The rev25 one
-is not tested on hardware.
+As for this approach, could this be a one-time decision instead of a
+config read on every call? E.g. evaluate the upstream TB state once the
+endpoint is set up for DMA (after its bridges' ACS has been configured)
+and record it in a separate pci_dev flag, like the no_ats bit in David's
+quirk patch [1], rather than touching ats_cap, which is still needed to
+disable and save/restore ATS.
 
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile                  |   2 +
- .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |  12 ++
- .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |  12 ++
- .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     | 215 +++++++++++++++++++++
- 4 files changed, 241 insertions(+)
+I realize that's close to what v2 did from pci_dma_configure(), but
+callers already assume pci_ats_supported() doesn't change:
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..3db0b12bb432 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -26,6 +26,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-hp-elitebook-x-g2q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-lenovo-yoga-slim7x.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-sip-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev22.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev25.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-advantech-som-db5830.dtb
- 
- hamoa-advantech-som-db5830-el2-dtbs	:= hamoa-advantech-som-db5830.dtb x1-el2.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-new file mode 100644
-index 000000000000..5f9b5e29ce84
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-new file mode 100644
-index 000000000000..1996dce79c69
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev25", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-new file mode 100644
-index 000000000000..60a2049e0157
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+#define PMK8550VE_SID 5
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+
-+#include "halliday.dtsi"
-+#include "pm7550.dtsi"
-+#include "pm8550ve.dtsi"
-+#include "pm8550vs.dtsi"
-+#include "pmk8550.dtsi"
-+
-+/delete-node/ &adsp_mem;
-+/delete-node/ &cdsp_mem;
-+/delete-node/ &video_mem;
-+
-+/ {
-+	model = "Samsung Galaxy XR";
-+	chassis-type = "headset";
-+
-+	reserved-memory {
-+		video_mem: video-region@87c00000 {
-+			reg = <0x0 0x87c00000 0x0 0x700000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: adsp-region@88300000 {
-+			reg = <0x0 0x88300000 0x0 0x3400000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: cdsp-region@8b700000 {
-+			reg = <0x0 0x8b700000 0x0 0xf00000>;
-+			no-map;
-+		};
-+
-+		sec_xbl_ramdump_mem: sec-xbl-ramdump-region@a7d00000 {
-+			reg = <0x0 0xa7d00000 0x0 0x300000>;
-+			no-map;
-+		};
-+
-+		uh_heap_mem: uh-heap-region@b0200000 {
-+			reg = <0x0 0xb0200000 0x0 0x40000>;
-+			no-map;
-+		};
-+
-+		uh_guest_mem: uh-guest-region@b1000000 {
-+			reg = <0x0 0xb1000000 0x0 0x1e00000>;
-+			no-map;
-+		};
-+
-+		splash_mem: splash-region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x7e90000>;
-+			no-map;
-+		};
-+
-+		sec_debug_pool_mem: sec-debug-pool-region@800100000 {
-+			reg = <0x8 0x00100000 0x0 0xff000>;
-+			no-map;
-+		};
-+
-+		sec_debug_log_mem: sec-debug-log-region@8001ff000 {
-+			reg = <0x8 0x001ff000 0x0 0x901000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm7550-rpmh-regulators";
-+		qcom,pmic-id = "b";
-+
-+		vreg_l1b_0p912: ldo1 {
-+			regulator-name = "vreg_l1b_0p912";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3b_1p2: ldo3 {
-+			regulator-name = "vreg_l3b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10b_1p8: ldo10 {
-+			regulator-name = "vreg_l10b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13b_2p504: ldo13 {
-+			regulator-name = "vreg_l13b_2p504";
-+			regulator-min-microvolt = <2504000>;
-+			regulator-max-microvolt = <2504000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15b_3p072: ldo15 {
-+			regulator-name = "vreg_l15b_3p072";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "d";
-+
-+		vreg_l1d_0p88: ldo1 {
-+			regulator-name = "vreg_l1d_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-3 {
-+		compatible = "qcom,pm8550ve-rpmh-regulators";
-+		qcom,pmic-id = "f";
-+
-+		vreg_l2f_0p88: ldo2 {
-+			regulator-name = "vreg_l2f_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&gcc {
-+	vdda-refgen-0p9-supply = <&vreg_l2f_0p88>;
-+	vdda-refgen-1p2-supply = <&vreg_l2c_1p2>;
-+};
-+
-+&pm8550vs_c {
-+	status = "okay";
-+};
-+
-+&pm8550vs_d {
-+	status = "okay";
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32764>;
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 224 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l13b_2p504>;
-+	vcc-max-microamp = <1300000>;
-+	vccq-supply = <&vreg_l3b_1p2>;
-+	vccq-max-microamp = <1200000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l2f_0p88>;
-+	vdda-pll-supply = <&vreg_l2c_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	dr_mode = "peripheral";
-+	maximum-speed = "high-speed";
-+	qcom,select-utmi-as-pipe-clk;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l1d_0p88>;
-+	vdda18-supply = <&vreg_l10b_1p8>;
-+	vdda33-supply = <&vreg_l15b_3p072>;
-+
-+	status = "okay";
-+};
-+
-+&xo_board {
-+	clock-frequency = <76800000>;
-+};
+ - arm-smmu-v3 sizes master->build_invs from it at probe but re-checks
+   it on every attach, so a false -> true flip (which ignoring read
+   errors now allows) makes arm_smmu_master_build_invs() hit
+   WARN_ON(num_invs >= max_invs) and the attach fails.
 
--- 
-2.55.0
+ - vt-d, AMD and arm-smmu-v3 decide to use ATS before they enable it,
+   and WARN_ON(pci_enable_ats()) on the assumption that it can't fail.
+   pci_enable_ats() re-checks pci_ats_supported(), so a true -> false
+   flip in between trips those WARNs. My WARN_ON in pci_prepare_ats() 
+   makes the same assumption [2]
 
+> Tested by booting a machine with an endpoint advertising the ATS Capability
+> behind a Root Port with PCI_ACS_TB set; verified ATS is disabled and the
+> system boots cleanly.
+> 
+> Signed-off-by: Danny Gonzalez <digonzal@google.com>
+> ---
+> 
+> v3:
+>  - Move the upstream ACS TB check back into pci_ats_supported(),
+>    dropping pci_ats_check_acs() and changes to pci-driver.c and pci.h
+>  - Read PCI_ACS_CTRL directly and check the return value and
+>    PCI_POSSIBLE_ERROR() so inaccessible bridges are not treated as
+>    having PCI_ACS_TB set
+>  - Remove the pci_warn_once() logging and separate helper function
+> 
+> v2 (based on sashiko review):
+>  - Move the upstream ACS TB check from pci_ats_supported() into
+>    pci_ats_check_acs() called after pci_enable_acs()
+>  - Use pci_acs_enabled() instead of reading PCI_ACS_CTRL directly
+> 
+>  drivers/pci/ats.c | 19 +++++++++++++++++++
+>  1 file changed, 19 insertions(+)
+> 
+> diff --git a/drivers/pci/ats.c b/drivers/pci/ats.c
+> index 9cb23780093d..e3c78a575800 100644
+> --- a/drivers/pci/ats.c
+> +++ b/drivers/pci/ats.c
+> @@ -40,12 +40,31 @@ void pci_ats_init(struct pci_dev *dev)
+>   */
+>  bool pci_ats_supported(struct pci_dev *dev)
+>  {
+> +	struct pci_dev *bridge;
+> +
+>  	if (!dev->ats_cap || dev->untrusted)
+>  		return false;
+>  
+>  	if (dev->is_virtfn)
+>  		return pci_ats_supported(pci_physfn(dev));
+>  
+> +	/* Do not allow ATS if any upstream bridge blocks translation */
+> +	for (bridge = pci_upstream_bridge(dev); bridge;
+> +	     bridge = pci_upstream_bridge(bridge)) {
+
+IIRC, Leon's patch [3] has a similar walk for P2P routes in p2pdma.c
+(see pci_p2pdma_path_blocks_translation()) which also handles the Intel
+SPT/UPT root ports' nonstandard ACS Control that a plain 
+acs_cap + PCI_ACS_CTRL read misses. I think we could lift out the common
+logic and use it at both places?
+
+> +		u16 ctrl;
+> +		int ret;
+> +
+> +		if (!bridge->acs_cap)
+> +			continue;
+> +		ret = pci_read_config_word(bridge,
+> +					   bridge->acs_cap + PCI_ACS_CTRL,
+> +					   &ctrl);
+> +		if (ret || PCI_POSSIBLE_ERROR(ctrl))
+> +			continue;
+> +		if (ctrl & PCI_ACS_TB)
+> +			return false;
+> +	}
+> +
+>  	return true;
+>  }
+>  EXPORT_SYMBOL_GPL(pci_ats_supported);
+> -- 
+> 2.56.1.708.g77570a6a1d-goog
+> 
+
+Thanks,
+Praan
+
+[1] https://lore.kernel.org/all/20261110003353.1824793-1-dmatlack@google.com/
+[2] https://lore.kernel.org/all/20261001233338.918408-2-praan@google.com/
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/commit/?h=next&id=9469bccaa3526dc3896cd59d4f25093fa1ae9a65
