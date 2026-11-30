@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037224;
-	b=ewDVHvzTtwuRhhmpRV7dzHTvsTV9Q5b2oXu08vSemVpF2JoUPbJuyQAaWLGnOkluQwzO
-	 cMVQTRfqTCnjRvAlRRbBkxjIBT+9aK67Lb5CfNhZTaE9j6wUBfEdLO2/DuWhogBYWyZ/m
-	 MTt98FCDzxNc/g+DuElmRzFSNFhB4y5ArUb75Q9KYiv3cO/nX4CvDNaWynaZ1MnRgB218
-	 m1wRIAFw0E4nIbbWdBt9uPKBTQyJh/w2+Lc54Ckzv77NIPV6emdYx654/4MvfYBCSdzpM
-	 nSwsvkox4tGrK1+4XplkuQ8352ButzCMKAfRjuma/S0ga/+qYih/ZXya5gayLmPB6Eg==
+	t=1796037518;
+	b=VAGe2O1y9VPh1p8rg4mH2B9633SBynKIA6xDtZBSbyyke57D4wI+bkOPzwJAnWFz0GsV
+	 1tPc8gfIVq43ASMafjSseOsGwc8LJe1PyxASRnjEWKNCUmGstyb2aTczbR0XIChdOjiVq
+	 6OpDFL29FpN6p5cYfs1EzGDxbEkOo7xJ2M225hIeYPo2GWLHY3xiUsvTX8szDxRpf5Ked
+	 WpVtsgayGiOXboyW+usEBUJiEg4tPf8xwKRWx3nCWW3aJC03ShXJFcBNpQuJSHPz3XBUs
+	 2ExVdntieLBKSKId6ac55idHEFSs2wvP7sw+kXd2nmOMhdU9Wla7v18BsoJ0KBVs2hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=Zz5icKJdSOg7K3/EAQbeXYNq8TynY/a0+TrFc4xiUZc=;
-	b=PZZaUeworRpNcQZpOCqno6Yk9VmJSNEvKs9C8w5oyR34ZP+/Pb0loPJmZuvAdqUMUso8
-	 /HqzvF1YT2dRHUT1TR4ZNHoOGxAXLYTR9vnX4U2Ekp+zQ3XV1zMn79e1XN1p+2IJ6RgAn
-	 V3SqijL0DB7QdZZDsZP+LIE4S4WIcseMPH3/FI2ylyb9hHY9FQQJJAyrnLTvGjjv6r1WS
-	 Fw374Vwwz9knImJ4u1sXxFqKBAvhWFzj4SUuZaWCD4kN34Yq0dD5/m0sR/79maplHwyoe
-	 04NP5zZTRYm+vIz7PG6fyvsQYcT8V9lYVInBOi3v8fAE6+QDekl2UtRJxyX68xHG87w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037518;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SKenraa3wLivpOOXZB6Jlbfe19dP2chpGauWn57RDPo=;
+	b=xxlYby+pt48Nk4sKbUhDAUZQSzG7sPrPOol1sEiwpcplNOB/tDUuF1xY32A230EVZqMY
+	 VCe6a5UZ2kKVpURn12FNldC3rIWQNviWQgl1v04uyxiDSCA40uUxA8oofqlRCzTrsdTQ8
+	 m5SUWb8ZywXsQ/WJbjTAJNoBvT3nh+97M5B6dXoUV8HMZC/Nf6VvDEUAdX2uuQzr3IN8X
+	 XIRfX5wygZttY6xqnmkQ4esJsYboCys3ZCTILRpCbxMoDPbEu9EX+Ct5heWlQWuoamkiK
+	 eIzmTy2yxHcCR/Z9IMCGFWwiqqtBFsjtaG5Y/nYo6X4chqHHNmWQctNGfmcPTE+C48g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOOrUx4W;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1A0606A325
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 11:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1A0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kiY6uA5y;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DFC98606A320
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 11:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC98606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOOrUx4W
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8015559f8f.0
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 03:13:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796037222; x=1796642022; darn=lists.linux.dev;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Zz5icKJdSOg7K3/EAQbeXYNq8TynY/a0+TrFc4xiUZc=;
-        b=IOOrUx4WbKuAeqx0A/428wYD318Ffeq9lHRe6DUwXSCG+w6zDXLVHsOxHwRLVgROS5
-         lZpLyxzZkeHrVJa29tCJu7cKX3CnDWHhIHPe9NoUyMuZu6kk7J4W+eRdAnmx8Mk3X4a2
-         SWheALVVkiKo6uKdnp6SxDJvtWr1xK1Kg3QGZqR1NLeKv03OqGfC/uvOy6kV4OVerROy
-         HWnotnZnW0GzHets9DIVoghL1pCK1pWDatfHgEITaG3WkX3yMp++pEj6yyIkT38A6c+n
-         LTitAWwFfCbGgj6mPcWUknbpwQ/u9pD+I+Fj6I0tXFQmD0pYvWFjqJZ0tInB3FpR3eFj
-         ZB+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037222; x=1796642022;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zz5icKJdSOg7K3/EAQbeXYNq8TynY/a0+TrFc4xiUZc=;
-        b=QPJtQigtEcGqeSJy8FWyBVbM4MUi5N1FunlU8qfuZb5XhCmvTlXDR6tWvrj7Tuinv4
-         bI01xqweJQ4UKbxVLHlwEkJ+pdWwpKp2onqSdMipRZF2GliqnLjPlZPG2nA8T0Q4X7Z9
-         kYcuea646LurncNk9D8+UR7FNfj4BsmvCw6QFDsmdjWK48s5B6b7s9x7R2YI9Vf+lx95
-         qfLNBJmnba5xsKxT/5w6kLtZcGtfZSD0DZv+/3UGNlf8SRHqv+7ssgkXWhMC+qwVnYvm
-         ikaYU+NOJQv72atX6xfLyCKzjd+JyxHAConsIG/Io/O0RtV9F4GzOX4RXdjb1sXJ1OQ+
-         pYLg==
-X-Forwarded-Encrypted: i=1; AL+hErHE0gp4CpmE1oM5b/PGo+1weK+mN8/Mfu3X4/uqriPe+3A79j+d1c/2j2ZSESLRjKIGr7Sk5w==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/8uYOQgXAZsU12wvjpclVWDNNQXRrr5AphnLNhdO3gsaUT49us
-	uWdXqDQc37U30ZxIbY6OYQTBgwt3qo4P6VpfeWVeYzSZv5em+H0LDIw=
-X-Gm-Gg: AZFdTZce6b5FrviaMUho3WUlmVI+iqQOAQIR5lbnM0dfU0Dg9vc6FJGxJ+hUY63/BXS
-	UuEpnbClpyh7aeB1jmB5dD0dVt/KuZErOHEJTkqXiXMKSOKnEQiSe9Cxq6NQeoF9+tezJFbZxhr
-	iJgz5HZBIEMUUO1aNFM+Qsa4HCWhbuTOwbddt4OSoMVZDX7BgeyFCtsfzHwNuGM6AIVP/N9CVmS
-	SFDK+lHgxnnTVnBbjR/uQwLtXvdDaZ4tArqE2VAEeEI9KAyNzG4nPnvMMIbnX38y2RvKoY4DRGB
-	6V0EqVg0Q6tJVj0j9pXeLikMMZ6hZpML5ahvfrIbXr4oCB3VIGqUiQdvhJs0yN/v558PFwJWGVQ
-	VMNweD5FXgpUbQLr1gRbahl/eqn9eu+RO3L4ZIdE+m8kqO7WNdNtAAlWytCCCUlJlrEVkRyMgt/
-	OfJ05Fu4smxczxPWiXdCEUB+ZKtir8s9IjRqhs9dGfmsbxAwSfJaDls9ynieoYpY8ZKSk5G25Cc
-	loCSXsHfBo4GEGGRvQtxK+ByLBcuQgdwVMXs2KXUWudUQv9zBCZY4//oaKypnBvZMtS04gVILjR
-	nf1PxmO6Jvs6KkcyHODcXGucKzYCX+V+vjvJ2ItFA3J2XJ9YLpOXPlFAl2kKfobNR0UnNgqEO2d
-	YfYeZNA==
-X-Received: by 2002:a05:6000:1a8f:b0:499:978:251a with SMTP id ffacd0b85a97d-4abb5db73d6mr67750701f8f.54.1796037222011;
-        Mon, 30 Nov 2026 03:13:42 -0800 (PST)
-Received: from smtpclient.apple ([151.35.252.201])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm70131340f8f.59.2026.11.30.03.13.39
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 03:13:41 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kiY6uA5y
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5E81C1570;
+	Mon, 30 Nov 2026 03:18:34 -0800 (PST)
+Received: from [10.57.72.109] (unknown [10.57.72.109])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9593B3F86F;
+	Mon, 30 Nov 2026 03:18:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796037517; bh=cZh6xxMHCS5lUD7l0TmiuCkUmPDV7jNiWrfxwulL8wI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=kiY6uA5yiuHwHl9lMsz1iVuEKEgI+wjJngsEQZaKFoUOKlxZ3bhB4ps9V2xdER9PP
+	 AJczvi3twZJxLVzi56AFSAsJCrfonsNRAelYbAbRsKx0Qe01/H8xFZcQVx8po7Fws/
+	 zHJRFWfk9P+JNidOVbeclom5Z0BroI4gsf8dZVwU=
+Message-ID: <300b1db6-ff8a-4033-ad19-31b0e249059b@arm.com>
+Date: Mon, 30 Nov 2026 11:18:28 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -90,98 +52,110 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-In-Reply-To: <20261130020431.487169-1-gahing@gahingwoo.com>
-Date: Mon, 30 Nov 2026 12:13:29 +0100
-Cc: Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>,
- Heiko Stuebner <heiko@sntech.de>,
- Sandy Huang <hjc@rock-chips.com>,
- Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Jagan Teki <jagan@amarulasolutions.com>,
- Lucas Tanure <tanure@linux.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- iommu@lists.linux.dev,
- dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG?] PCI: dwc: iMSI-RX target address appears unreserved in
+ endpoint IOMMU IOVA domains
+To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+Cc: linux-pci@vger.kernel.org, iommu@lists.linux.dev
+References: <179594957382.39737.12984183923146564234@gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <179594957382.39737.12984183923146564234@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <9FA73405-B940-488F-8070-8243C3FC012A@gmail.com>
-References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
- <20261129100436.290926-1-gahing@gahingwoo.com>
- <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
- <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
- <20261130020431.487169-1-gahing@gahingwoo.com>
-To: Jiaxing Hu <gahing@gahingwoo.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Chaoyi, Jiaxing,
+On 2026-11-29 10:52 am, Felipe Infante de Castro wrote:
+> Hi all,
+> 
+> During a source audit of DesignWare PCIe host MSI handling on Linux
+> v7.3.6 (drivers/pci/controller/dwc/pcie-designware-host.c and
+> drivers/iommu/dma-iommu.c), we found a potential IOVA/MSI address
+> collision when a DWC host uses its integrated MSI receiver (iMSI-RX)
+> with downstream PCI endpoints behind a translating IOMMU.
+> 
+> No hardware collision has been observed yet (our test platform currently
+> boots at EL1 without an external PCIe IOMMU), so this is a source-audit
+> report seeking confirmation and guidance on the right fix.
 
-Chaoyi wrote:
-> Why not just use iommu_map() to establish a 1:1 mapping?
+Yes, we don't support MSI doorbells being upstream of IOMMU translation. 
+It's not a hardware topology that makes much sense in general, as it 
+significantly breaks isolation and any hope of safe interrupt 
+virtualisation. For Arm-based systems, any BSA-compliant system must 
+implement a GIC ITS if it wants to support PCIe MSIs, so we'd usually 
+expect that to be used instead of the integrated widget.
 
-I tried that on the ROCK 5B+ with v7.4-rc4. It gets rid of the errors
-here, but it takes two mappings.
+Thanks,
+Robin.
 
-The stall timeouts at 0.23 s come before the DRM driver has a domain.
-The VOP is in the default DMA domain by then. So there are two changes:
+> 
+> Summary of the issue:
+> 
+> When pp->use_imsi_rx is true (no msi-map, msi-parent, or custom
+> ops->msi_init), dw_pcie_msi_host_init() chooses a PCI-visible MSI target
+> address pp->msi_data and programs it into PCIE_MSI_ADDR_LO/HI:
+> 
+>    1. 32-bit cfg0_base branch (pcie-designware-host.c:370-373):
+>       pp->msi_data = pp->cfg0_base (from platform reg "config", not from
+>       host-bridge ranges).
+>    2. Above-4-GiB cfg0_base branch (pcie-designware-host.c:375-390):
+>       dmam_alloc_coherent(dev, sizeof(u64), &pp->msi_data, GFP_KERNEL),
+>       trying a 32-bit coherent mask first.
+> 
+> Per the DesignWare PCIe databook note in dw_pcie_msi_host_init()
+> (r6.21a s3.10.2.3), any incoming PCIe Memory Write TLP targeting
+> MSI_CTRL_ADDR is terminated internally by the iMSI-RX module and never
+> reaches the AXI bus / IOMMU.
+> 
+> When a downstream PCI endpoint attaches to a translating IOMMU domain
+> (IOMMU_DOMAIN_DMA / IOMMU_DOMAIN_DMA_FQ), iommu_dma_init_domain() calls
+> iova_reserve_iommu_regions() (drivers/iommu/dma-iommu.c:553-583):
+> 
+>    - iova_reserve_pci_windows() reserves only host-bridge IORESOURCE_MEM
+>      windows (from ranges) and gaps outside bridge->dma_ranges. Neither
+>      pp->cfg0_base nor a dmam_alloc_coherent() address lies in
+>      bridge->windows.
+>    - Neither pcie-designware-host.c, arm_smmu_get_resv_regions(), nor
+>      viommu_get_resv_regions() registers an IOMMU_RESV_RESERVED region
+>      for pp->msi_data.
+>    - Under iommu_dma_alloc_iova(), PCI devices with pci_32bit_workaround
+>      allocate top-down from 0xffff_ffff first, even with a 64-bit DMA
+>      mask.
+> 
+> On a concrete layout we examined (Snapdragon X Elite USB4 tunnelled PCIe
+> root pcie@1c28000 with "config" at 0x4_0010_0000 and ranges at
+> [0x4000_0000, 0x4fff_ffff] and [0x4_1000_0000, 0x4_ffff_ffff]),
+> dmam_alloc_coherent() on the controller platform device (no iommus
+> property of its own, no dma-ranges) allocates a 32-bit RAM address in
+> [0x8080_0000, 0xffff_ffff] -- squarely inside the unreserved
+> [0x5000_0000, 0xffff_ffff] top-down 32-bit IOVA pool handed to
+> downstream endpoints. Any endpoint DMA write to that IOVA risks being
+> swallowed by iMSI-RX as a spurious MSI instead of reaching the SMMU.
+> 
+> Candidate fix direction:
+> 
+> Record the active PCI-visible MSI target (pp->msi_data) on struct
+> pci_host_bridge when pp->use_imsi_rx is enabled in
+> dw_pcie_msi_host_init(), and expose a PAGE_SIZE-aligned
+> IOMMU_RESV_RESERVED region for it in iommu_dma_get_resv_regions()
+> (drivers/iommu/dma-iommu.c:462). That would cover cold discovery,
+> hot-add, rebind, both 32-bit cfg0_base and coherent-allocation paths,
+> and all IOMMU drivers using iommu_dma_get_resv_regions() (arm-smmu-v3,
+> virtio-iommu, etc.), while surfacing the reservation in
+> /sys/kernel/iommu_groups/*/reserved_regions.
+> 
+> Full audit notes:
+> https://github.com/fidecastro/surface-laptop-7-15in-facts/blob/main/upstream-reports/linux-pci-dwc-imsi-rx-iova.md
+> 
+> Does this look like a real gap in DWC iMSI-RX + dma-iommu, and would a
+> patch along the pci_host_bridge + iommu_dma_get_resv_regions() lines be
+> the right direction?
+> 
+> Best regards,
+> Felipe Infante de Castro
+> 
+> Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
 
-1. rockchip-iommu: .get_resv_regions = iommu_dma_get_resv_regions, so
-   the core maps into the default domain a reserved-memory region that
-   the VOP points at with memory-region and that names the VOP in
-   iommu-addresses;
-2. rockchip_drm_init_iommu(): map the same direct regions 1:1 in the
-   DRM domain and reserve them in the drm_mm, before the first attach.
-
-To test them I added a node for the EDK2 buffer to the board DTS by
-hand (0xe6810000, 2560x1440x4). Boots with rk_iommu errors:
-
-                             fbdev client off   fbdev client on
- plain v7.4-rc4              10 of 10           -
- 1+2, node removed           7 of 8             -
- 1 only, node                0 of 2             2 of 2
- 1+2, node                   0 of 6             0 of 2
-
-"Client off" is drm_client_lib.active=, where the first modeset is the
-compositor's. With the client on and only patch 1, the timeouts at
-0.23 s are gone, but the VOP faults on the firmware buffer at the fbdev
-modeset, 0.39 to 0.40 s:
-
- rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810400 of type read
-
-and again at 14 to 15 s, together with the two timeouts. So the second
-mapping is needed, and the window is still being read long after the
-first modeset. I have not looked at why patch 1 alone is enough with
-the client off, and I do not know why one of the eight boots without
-the node was clean. With the node and both patches the picture stayed
-on the TV through the boot, with no black screen.
-
-Jiaxing wrote:
-> On EFI boots the address would have to come from screen_info
-
-As far as I can tell there is none to read on this board. It boots
-EDK2, then GRUB with a DTB loaded by GRUB, and no efifb or simpledrm
-comes up, with the TV on or off. I have not found out why. So here the
-node would have to be written by the firmware, and I only know the
-address for this one mode.
-
-> the 1:1 mapping has to outlive the initial modeset
-
-I keep it until the domain is freed.
-
-Still open: the VOP bindings do not allow memory-region; with
-IOMMU_DMA=n (32-bit ARM) both changes do nothing; and only the first
-VOP is asked for its regions, which is wrong for RK3399. If this is the
-direction you want, I can fix those and send the two as an RFC with a
-binding patch. I have not tested with the clk sync_state series.
-
-The two patches were written with Claude (Anthropic). I ran the boots
-above on my board and checked the logs quoted here.
-
-Francesco
