@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010020;
-	b=uxoHS5J/po9f1qNlObNpRGTwn2aIXRVCrGYsAJlOyy0HiNMrwj45k8NHgR/hX+WgeQ3/
-	 43/MnfOGgmfs5yblZtik6utiPzAiGWgkPAzi2T3RxaalK72vQhL87dv+UWH1YRJQTQEUP
-	 oVe3knbtAS65k9NfeLaEUK8CinB8Je3egsMvxdRBMsA1CwJbxFBc2pZZCS5jlkwEG+Xv5
-	 aONwZ1jmAfTY0hiFFEgsH5eET6kViH3LdP1HLPk0nqZuH30gL1VC33EjdMZImBaWc3HTM
-	 evj7g2n7vOFMRJpIJdCEkZtgFPAQ0KDqU4wZVjRvnzQ74nkhiQEmYQ8x9vxzIDrqYqQ==
+	t=1796010028;
+	b=zm/ZmMVdP8ujoM3yS9VfxxdM3KOrWHjbaVUNr/0DSWc/GKdHK1QcvkGsK0enXg1ZZ/bN
+	 fXtnA4vAb3Poy1BObXsuIJpWfnogi8fL7Ra6+xNKQPikErqNuQVPSlwTcqRncpdj0za8h
+	 ngRDl1kbr2JHCotoZxVc/5XQwEnvKy6VNynwgqEmZCwoRL88Iwe0NE5+dGTS1GWAvKXRP
+	 y5Fk8lGhg7EdphLHXbBkp8EjQoRvgbCKHuYrvUDYquJH5CQXFenICv/hE9j7XDbHps7kP
+	 JmDBpDlKuPhfSzIG/n5aEcH07yuolHwMQ4LwseY1cbDzyoe7awyIwvHZ4YkQb6io4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010028;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pvGpIcMhwaVLWxVxwuwoC3g/rQs4DmAlzLPX6wJlYEs=;
-	b=jDvk5Q9JqNW7zXiUxBPGfXLu1T97PWQ0IbLrjEvjvyw0fMYdwb3l11ZSRkacSYP3PU3X
-	 +jWNNtzrVtGfNkG7HJXu/Msmunp6sgb/HJE55hRGyPdDQ6A5GxcpQ7CriXjgEjUVPKtDX
-	 6s1x/XaDDWbtRul5UMpZ9lslkbKBB+7SWnby2bPDuB8q6ExH+WQRcDA8zYiJig3BYF1/f
-	 Qz7j65DdrYmWhOO43T94YP3LBGpXCpklXQhjATMYu6UTx5LZOC8I0M+T2nR5pdhIZvGCg
-	 GNb+1XicqSNuMuiHxSwAg6FZnn0qGUOgIuni06gt8u5xe/0I3mXCocMvzMDIVMqNR1g==
+	bh=tr9GkDYtYy57kgbcP8L4YyxEEkTAoY0QE7m4YNvIfaA=;
+	b=rLmVsEWB/6B+pjSiIibld1wWXxpK2w4IZ1+RmHDaDB5fwm9PcqVVurZgUT2E57bj8dme
+	 2v8JOmTGWHO/bRW3E3Bv4rfa2JKN52DCtoezmCJSd4oNjcRsrhnbf/AGrcAAgrF0d/vEg
+	 gYFgLpqp9epHb2KrhLWo6ptv77oyxm7+gB/qvFSLIWjLkGrWpg4pKugJW9IIQLyfXII7v
+	 gw5F/g7UE4n/vO916JoCDYIoFNnDNzcbRA91AWzohVmfS+aOb0YmFiRzbxB35XJfdGM9G
+	 /DFcB3v/b0aceryMGkISfviccmg9IhQPQ6sjK8c/jzzEeSh1ivJ6VZ97aaD+leolgxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="L/RTzYob";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biPZBH6M;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4F6606A33E;
-	Mon, 30 Nov 2026 03:40:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D4F6606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4756C606A32D;
+	Mon, 30 Nov 2026 03:40:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4756C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L/RTzYob
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biPZBH6M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796010019; x=1827546019;
+  t=1796010028; x=1827546028;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Aon2YNJBaygF14scYZm3iUXRBTRwfwXFe8k9bb4/T2A=;
-  b=L/RTzYobDPAe8Y0AMxR+Fwcf1EtLQtRmHtLr43vTed9aSMgp8M0caveQ
-   0h/rlNbmbSJC0p6klpoPIFvsiIxQyPaS34smPTqBbbZoO7R4qIn6sBvLe
-   2CEqJB7db5TbFy5bqnV1F6mJaYmHNwUvIv5stiiNHL6F10yRAOh32Ic5g
-   GvBEbLoMlmKgOykh6cj+wOBdTqXs6zEj3VFf8NIU4MSJqBQk8UBw8Yn5G
-   oW/Mri6/xkDQjEDIpoX3tq+JIyzuxGpXIz3KjESjYz6uEJZ42Z1lz6hOF
-   dpm3Rd2sQeD0oogmQPtvUL6xNrE+XsphUs9U20v1d+ERvGzgdS22dVxZh
-   w==;
-X-CSE-ConnectionGUID: xGu5/mOtSPGQkfYw/82X6g==
-X-CSE-MsgGUID: SPerIOlzS3mrwn9Nnli11w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848225"
+  bh=TXmnpGqPq3cJUs7XPjmxUnEexeW0EcDT1EilZmiwrPg=;
+  b=biPZBH6McGQz7MFISVgjJTa79a/JvKi6WBJCPWOEVnsqiXyT6pvatB/v
+   ncdsrJwNh8d9vAxjCWyN/s6paJNAVVal0unRGz7lZB2/ihEhL9Isj+AmV
+   ftcs+NYzt7NTn/namt0CDsKt9bFVN5g0P3+ZcwxELrBZfVOtks0wT6dnQ
+   KnzBHFJgcmTNrJ2liSxT+rXTN+oU0wVg5dmswIO6tgE5skykYgm+72PDO
+   Krjkf7NaGS+MJ32RG5fj3KXEnQV5M7iorP4FqAcWLP64/rUgocusU1mw9
+   FBXzH4cJKgDtweg26PyZJ2WaW0SahUjTQ/AzmuQ8k97MoiTVzj/9cg0wN
+   g==;
+X-CSE-ConnectionGUID: YjBgja9VTxulL1RlaId7Mg==
+X-CSE-MsgGUID: EGANdlKdQweLMY9yR2KB+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848249"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4848225"
+   d="scan'208";a="4848249"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:40:18 -0800
-X-CSE-ConnectionGUID: 64PfqGuQT8uaFQcyyDWV6A==
-X-CSE-MsgGUID: xUVofXLjQ62wEZXnoKr5Jg==
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:40:27 -0800
+X-CSE-ConnectionGUID: cs3XxufqR7unruh8lxTR6A==
+X-CSE-MsgGUID: Resk3fOFSXefZEkZHNoiiA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12950980"
+   d="scan'208";a="12950999"
 Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:40:10 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:40:19 -0800
 From: Kris Pan <kris.pan@intel.com>
 To: tglx@kernel.org,
 	maz@kernel.org
@@ -104,9 +104,9 @@ Cc: mingo@redhat.com,
 	radu@rendec.net,
 	linux-kernel@vger.kernel.org,
 	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 01/10] genirq: Add IRQCHIP_AFFINITY_FILTERABLE flag
-Date: Mon, 30 Nov 2026 11:36:59 +0800
-Message-ID: <20261130033709.2704805-2-kris.pan@intel.com>
+Subject: [RFC PATCH 02/10] sched/isolation: Add runtime isolation helpers
+Date: Mon, 30 Nov 2026 11:37:00 +0800
+Message-ID: <20261130033709.2704805-3-kris.pan@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
 References: <20261130033709.2704805-1-kris.pan@intel.com>
@@ -121,81 +121,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Runtime IRQ isolation needs to program a mask which differs from
-irq_common_data.affinity for unmanaged interrupts: it is either the
-request with runtime-isolated CPUs subtracted, or a relocation to
-housekeeping CPUs when an automatic placement loses every online
-target.  Legacy irqchips which derive mask/unmask or routing state
-directly from the requested affinity cannot tolerate that divergence.
+cpuset isolated partitions update HK_TYPE_DOMAIN at runtime.
+HK_TYPE_DOMAIN_BOOT still reflects only boot-time isolcpus=domain
+CPUs, so the difference is exactly the set isolated at runtime.
 
-Define IRQCHIP_AFFINITY_FILTERABLE for delivery irqchips which can
-safely accept a filtered or relocated mask, and
-IRQCHIP_AFFINITY_PASSTHROUGH for the forwarding levels above them
-which only hand the mask to their parent.  The core requires every
-level which implements .irq_set_affinity to be one of the two, so an
-unmarked domain keeps filtering off instead of inheriting it from a
-parent.  Expose both flags in debugfs.  No irqchip opts in yet.
+Expose housekeeping_runtime_isolated(), a scratch-free CPU test and a
+runtime-only intersection helper in <linux/sched/isolation.h>.  The
+helpers read the existing housekeeping masks under RCU and do not
+change boot-time IRQ semantics.  RCU_LOCKDEP_WARN() catches a caller
+which forgets the RCU read lock when CONFIG_PROVE_RCU is enabled.
 
 Signed-off-by: Kris Pan <kris.pan@intel.com>
 ---
- include/linux/irq.h  | 23 +++++++++++++++++++++++
- kernel/irq/debugfs.c |  2 ++
- 2 files changed, 25 insertions(+)
+ include/linux/sched/isolation.h | 32 ++++++++++++++++++++++++++++++++
+ kernel/sched/isolation.c        | 31 +++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
 
-diff --git a/include/linux/irq.h b/include/linux/irq.h
-index f485369b1b4f7..d47ebe8ec3708 100644
---- a/include/linux/irq.h
-+++ b/include/linux/irq.h
-@@ -569,6 +569,27 @@ struct irq_chip {
-  * IRQCHIP_AFFINITY_PRE_STARTUP:      Default affinity update before startup
-  * IRQCHIP_IMMUTABLE:		      Don't ever change anything in this chip
-  * IRQCHIP_MOVE_DEFERRED:	      Move the interrupt in actual interrupt context
-+ * IRQCHIP_AFFINITY_FILTERABLE:       Delivery chip accepts a filtered or
-+ *                                    relocated affinity mask instead of the
-+ *                                    requested one.  Set it on the level
-+ *                                    which programs the delivery target; the
-+ *                                    core walks the parent chain and requires
-+ *                                    every level which implements
-+ *                                    .irq_set_affinity to be FILTERABLE or
-+ *                                    PASSTHROUGH.  A chip which derives
-+ *                                    routing from irq_common_data.affinity
-+ *                                    must not opt in.  The opt-in also covers
-+ *                                    the initial placement: the activation
-+ *                                    path must respect the runtime isolation
-+ *                                    filter before the first affinity request
-+ *                                    runs.
-+ * IRQCHIP_AFFINITY_PASSTHROUGH:      Forwarding level above a filterable
-+ *                                    delivery chip.  The chip only hands the
-+ *                                    mask to its parent and derives no state
-+ *                                    from it, so it accepts a filtered mask.
-+ *                                    An unmarked level which implements
-+ *                                    .irq_set_affinity disables filtering for
-+ *                                    the whole chain.
-  */
- enum {
- 	IRQCHIP_SET_TYPE_MASKED			= (1 <<  0),
-@@ -584,6 +605,8 @@ enum {
- 	IRQCHIP_AFFINITY_PRE_STARTUP		= (1 << 10),
- 	IRQCHIP_IMMUTABLE			= (1 << 11),
- 	IRQCHIP_MOVE_DEFERRED			= (1 << 12),
-+	IRQCHIP_AFFINITY_FILTERABLE		= (1 << 13),
-+	IRQCHIP_AFFINITY_PASSTHROUGH		= (1 << 14),
- };
+diff --git a/include/linux/sched/isolation.h b/include/linux/sched/isolation.h
+index ae5109450ac92..cec4e051dfab9 100644
+--- a/include/linux/sched/isolation.h
++++ b/include/linux/sched/isolation.h
+@@ -77,6 +77,38 @@ static inline void housekeeping_set_cpu(int cpu, enum hk_type type) { }
+ static inline void housekeeping_init(void) { }
+ #endif /* CONFIG_CPU_ISOLATION */
  
- #include <linux/irqdesc.h>
-diff --git a/kernel/irq/debugfs.c b/kernel/irq/debugfs.c
-index 5c5ebaee35f2c..3bdc5a388ea5f 100644
---- a/kernel/irq/debugfs.c
-+++ b/kernel/irq/debugfs.c
-@@ -54,6 +54,8 @@ static const struct irq_bit_descr irqchip_flags[] = {
- 	BIT_MASK_DESCR(IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND),
- 	BIT_MASK_DESCR(IRQCHIP_IMMUTABLE),
- 	BIT_MASK_DESCR(IRQCHIP_MOVE_DEFERRED),
-+	BIT_MASK_DESCR(IRQCHIP_AFFINITY_FILTERABLE),
-+	BIT_MASK_DESCR(IRQCHIP_AFFINITY_PASSTHROUGH),
- };
++#ifdef CONFIG_CPU_ISOLATION
++/*
++ * Runtime-only isolated CPUs.
++ *
++ * DOMAIN_BOOT excludes boot-time isolcpus=domain CPUs and DOMAIN further
++ * excludes runtime cpuset isolated CPUs.  The difference is therefore the
++ * runtime PRS_ISOLATED set, without changing boot IRQ semantics.
++ *
++ * All three helpers below must be called under RCU read lock.
++ */
++void housekeeping_runtime_isolated(struct cpumask *out);
++bool housekeeping_runtime_isolated_cpu(unsigned int cpu);
++bool housekeeping_runtime_isolated_intersects(const struct cpumask *mask);
++
++#else
++static inline void housekeeping_runtime_isolated(struct cpumask *out)
++{
++	cpumask_clear(out);
++}
++
++static inline bool housekeeping_runtime_isolated_cpu(unsigned int cpu)
++{
++	return false;
++}
++
++static inline bool
++housekeeping_runtime_isolated_intersects(const struct cpumask *mask)
++{
++	return false;
++}
++#endif /* CONFIG_CPU_ISOLATION */
++
+ static inline bool housekeeping_cpu(int cpu, enum hk_type type)
+ {
+ #ifdef CONFIG_CPU_ISOLATION
+diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+index c0c8b8862cbdc..418579766a364 100644
+--- a/kernel/sched/isolation.c
++++ b/kernel/sched/isolation.c
+@@ -131,6 +131,37 @@ void __init housekeeping_set_cpu(int cpu, enum hk_type type)
+ 		cpumask_set_cpu(cpu, housekeeping_cpumask_dereference(type));
+ }
  
- static void
++void housekeeping_runtime_isolated(struct cpumask *out)
++{
++	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
++			 "runtime isolation mask needs RCU read lock");
++	cpumask_andnot(out, housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT),
++		       housekeeping_cpumask(HK_TYPE_DOMAIN));
++}
++
++bool housekeeping_runtime_isolated_cpu(unsigned int cpu)
++{
++	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
++			 "runtime isolation CPU test needs RCU read lock");
++	return cpumask_test_cpu(cpu, housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT)) &&
++	       !cpumask_test_cpu(cpu, housekeeping_cpumask(HK_TYPE_DOMAIN));
++}
++
++bool housekeeping_runtime_isolated_intersects(const struct cpumask *mask)
++{
++	const struct cpumask *boot = housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT);
++	const struct cpumask *dom = housekeeping_cpumask(HK_TYPE_DOMAIN);
++	unsigned int cpu;
++
++	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
++			 "runtime isolation intersection needs RCU read lock");
++	for_each_cpu_and(cpu, mask, boot) {
++		if (!cpumask_test_cpu(cpu, dom))
++			return true;
++	}
++	return false;
++}
++
+ int housekeeping_update(struct cpumask *isol_mask)
+ {
+ 	struct cpumask *trial, *old = NULL;
 -- 
 2.43.0
 
