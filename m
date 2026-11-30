@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057248;
-	b=rYgL/4ae6EJek9dXXlwFn6cSHj+IpO4VzH2aNL9UmO1tuyomv1p2SzRgDcGo52dgSHOo
-	 1PWigvAKOGvWoK+7JtC69TVINIZH4kyBYO2NmHamZWz/alvlg/FQucp40CapGSsobT1XH
-	 s49Dn+LYKL7zc/Px2GwYTWTpyrXLZlj96ESWr6z2u8AyN+S2QaHmYs0E0/ddytxUFhxIk
-	 qQssymVgiiZdiYtgwvKylaQN8M1mHXbFUALMsIXP7YwOcbzwVmg59mi6O+lB+PW5aHxWw
-	 boPQHViJJ7s+ZKiypJCRKi0pMjuBEAgm159eqrPboZYHagfJfIlYqlNz9AMkB+LIIWw==
+	t=1796057249;
+	b=QDUy46PK56X5EgT4FiA0NJrjWZKaalCYYn8L5ElD2jxPpNXlK71ZZ4mtwdrtbycAzq+u
+	 poRcA8bnLlOalKcRvmHBFVjJ7/BD7+ovv/v8st7sBOX+yUlkuwvrM+s9sTj3YdsGpuX0A
+	 c9gpVGdHviaYdrRuBoGCZFu0ccnqulrNBgGrZLUJvmeSfwxqzzCkGPyGszwHqUXjPI2So
+	 Uylz0ccCa315+SF0nrqlLitzisxHEbpri6sbmP0Nx2OhyvOIxcICu2zlv4Vg+S3lhgWKG
+	 v5T9h6OeSg/VtRntshv1IqS8jRksVmCXqf5CJLXIJlBz7AHKltootGjEyOm2Y2hp+OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=WdPj+K1UsckR120qdiO7XklWg41uzunlz5rCIX6jKtc=;
-	b=pLiArYnh3jZlRCMtNtf8yDyPP7lfhnMlwheOncInq/OWeUPEHvgvzuz8OLlHHabfQBXV
-	 +tfwv4hpnGQO5LMrKRwaY5PFMBOx46CPVjnDD2ZZye5oqTRQ1OnZ9AFtwRxAeLbnOkqCf
-	 TJPAeSsEJFPi7Q4CL8qvohPyGkIQlM/Nd24WjK4tY2VYcqk8lZqdnT+aTOOrVWSE8AbpH
-	 +iwfIlibfayS4mZvRnAyPCRmHG+5c0odxKGJzkV8cv02o5D+1+ux3w+7lDdxqurpSh5jn
-	 5ImXYzBvWXyV0oJPySpZbknC7hrZVv5rlb7FDYrV0CgxxwRgKJrHg7KqqiynkrIhXDg==
+	bh=aCO+bJmr8j0UEAL0LkY9dP5BwV3nX4wHMPiE/H5tDkM=;
+	b=IjWIPav7J3CIdVpif67t+e3MI+02eYl2HiJ2PN140u12BcSrf55GrbopAGF4JxEGTJEx
+	 cpfPSzEzfOFjZDH0UH/9EgV5TSPFv+1XFf9iIy6GMh5Mh+DwS78C2HUq8UBt2Lzce+gzJ
+	 KO9blgsIc+R+blJhDTqwui/KvxU4wrBXy0C1HcTTkAk41PTVK3pj7vWtNlLAWES7c87DI
+	 7L9pvjB3EMBTfJXiLA4QrqNmaPQIf/4u6ua+N/C3btIYbVkAelJsYH9yF7o0PQ1WF1/Dp
+	 hHxV+vR5/j2YA2pDx438GoEP8CrXBUJh9/79LSipZD8eZVQ3TOg+wuGX+vxzoT60bqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dGELKopr;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E0j00oYq;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61319606A32F
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 16:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61319606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F629606A33F
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 16:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F629606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dGELKopr
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb66fc3aa6so88236015e9.2
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:47:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E0j00oYq
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c505ee61160so1000622466b.0
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:47:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796057247; x=1796662047; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796057248; x=1796662048; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WdPj+K1UsckR120qdiO7XklWg41uzunlz5rCIX6jKtc=;
-        b=dGELKoprkCF69YQIx0K32ukPdSyn/Nxg3/h23x1z5lh4AiM7CvlYnN634ACKggBk7r
-         LXFGbld8H4GnR8csx1Xg4/OG+KIyJnvAohRYW67UACX7cONNrOiPyHCICpr8np2v5dk/
-         UQHOSRTbKC1PsI7fGHj3dja/uVabGLR3dDj03fDDKaXez+AWt0SWPyT9lMtB9FIPIn7j
-         K+xKAF1fy3xfGRCSvaKS99CeWG2T7kZAU/mlNolvzCNEIZt22SD8saM2G47Gea0LSMBM
-         loME4y3XdW+3Hm4sgk/pGcfwP+5FTG2YYzvSjrnVF3CaEw+g/RsmcfH1rVp1NGC543Ue
-         U+SA==
+        bh=aCO+bJmr8j0UEAL0LkY9dP5BwV3nX4wHMPiE/H5tDkM=;
+        b=E0j00oYqOtfEW4XCI+IAODopmkXc7aomJF9TRTLzQZZjK5Pui5IDYXjr21/8HpGIQU
+         7XifeFYKhJ3r+AEdq1RbvdGUUUxA1RQG/r6ssGpc4nLtAcvph4ya+F/UWqEPMcyldIa8
+         FGklT0py/bBddbMAVMbcXj877XUNd7Dsr49YoSrlmpO9ekvBU+SQ7nGaKd1VHoABTCgJ
+         CSbEUL0pVQJmGN7m1Aq8gAeNZr9N41kiGc2wSo0CEVQ1Nd5I5mAB/ifffthZH4qp9YSs
+         1LZoRqE5NGOAZG1vMUa/w8ugmyi4P8l75Nl7fDsMhtLlUpl4LiiXkvJRtac3XpDcuFrY
+         eBnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057247; x=1796662047;
+        d=1e100.net; s=20260707; t=1796057248; x=1796662048;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WdPj+K1UsckR120qdiO7XklWg41uzunlz5rCIX6jKtc=;
-        b=ojRBZFUDD19reDm6GZIZsJrSUb0FOHtPvNE2X78scya7ZFx5WEvgZP4qvKoO7CEuuk
-         cV+nWX09GL2ilW2DvQumfvWVSPMY4ojz6w+fr8ZnOm+PF9DTYhFtvH3J1vmvGa5ddo55
-         iHwMULhdru5B0Aayrb/lLzUT2Ky9K0/H+ycfPh5fpIn5ZCNKREIlHSnTstiLypQRQ0bF
-         Fqrn+U3BdH3RhElAPqU2/jUU3Kiz4FwtZDDUsX4NzsdvbpefzKt6QjsuenmEsdjKSm2x
-         rXEG7cANg5DMMD29QemQ3jAHS5t6vWUwalV5BMGjK9MpObbxPkW90GtAZHCEt4YAvWVw
-         XzZQ==
-X-Gm-Message-State: APuU4Z/dm9SQBNB86ePWt6WFbC2cLYf5TIdEz+0rM4+ATVk8jL5uDBnr
-	rBidXiB6DQomFiuYZMcGy2MvdUvNmKSmGabBRt3td4ki4dMkpvtQ3GIIWrdI0adoirMfRfDZ8yi
-	UOPiCc9rYozH1V5z1UIzqh4guysFCWLWHHt5PdAZ+e7rk3nrTdenljdmxcHeU3qqRZ02QhFRxLn
-	HeUapYVf5UA8Anw26oe9nJy/7/nHxEOM9vL5yMDNb4MsFg+w==
-X-Received: from wmfo3.prod.google.com ([2002:a05:600c:2e03:b0:4a2:8ef:a5af])
+        bh=aCO+bJmr8j0UEAL0LkY9dP5BwV3nX4wHMPiE/H5tDkM=;
+        b=N/G2lBEEc/C52l2owwPOkkwh5smVeE/l7iyzbHmDZ8U8WYiRO7grrA+xe0jSteHn9O
+         xkRO3jKjLuxzfwevy3QaE0DXkQNgXhwHwFLpgmm8G2uBy7B0cFMCYnmylesXQkjjnpu5
+         91V7xArOnGaelvkUQOSvyyoQzeOBxBWTUA98/Qu4VqoqmuxkCFc5feGyii86N7EvKWAm
+         iarKFTUTgiVSi7tybZvQ/bXheGRZBMS/qzwSTfonXPpt0Mt8Y1NigjPKQfi4a9nHvMyb
+         Hf5NGrVBZqphZ34BgqC0jIFIhMl5idycPlc3R4ccA3truWqOPUZ+VSkLob59YhGrV6Ak
+         pF/g==
+X-Gm-Message-State: APuU4Z+7+WirHbV5yzFEvE8bRZkRbSRib9OxF00ZbOnHCRHmtqrQps6y
+	s9o9Sa2f/aXfuruIF5oO5n6GVVbXst1euMmpP7EHnIv7Lvc8djJNh/0pRIYqk6ZimlRTWfnYWZO
+	bWA3NMQ+NJS+oA5j+QqcNG89BDNe6e1V94i7vtJO0PodQu0Mga/ysk6NkHUUpwH5DymACR+31fI
+	nagFCcDuXcU2JkDC86uFGfVG/PMLlIKEfBj/mLGSWfiTTv5A==
+X-Received: from ejry3.prod.google.com ([2002:a17:906:68c3:b0:c2e:6db9:ce02])
  (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:6748:b0:4ba:761:97a1 with SMTP id 5b1f17b1804b1-4bb888251bfmr652655435e9.14.1796057246552;
- Mon, 30 Nov 2026 08:47:26 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:46:27 +0000
+ 2002:a17:907:9283:b0:c51:b3bf:14da with SMTP id a640c23a62f3a-c51b3bf1f93mr1381977366b.39.1796057247587;
+ Mon, 30 Nov 2026 08:47:27 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:46:28 +0000
 In-Reply-To: <20261130164628.3170884-1-smostafa@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -80,45 +80,52 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130164628.3170884-1-smostafa@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130164628.3170884-2-smostafa@google.com>
-Subject: [PATCH 1/2] iommu: debug-pagealloc: Check map overflow in a phys_addr_t
+Message-ID: <20261130164628.3170884-3-smostafa@google.com>
+Subject: [PATCH 2/2] iommu: debug-pagealloc: Fix mappings starting at phys 0
 From: Mostafa Saleh <smostafa@google.com>
 To: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
 Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
 	Mostafa Saleh <smostafa@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-__iommu_debug_map() checks phys + size for overflow into a size_t.
-On a 32-bit kernel with a 64-bit phys_addr_t (as ARM_LPAE) this would
-reprot an overflow for every mapping that ends at or above 4 GiB.
-The mapping warns and is not counted, and its unmap then underflows
-the page refcounts.
+__iommu_debug_map() warns and counts nothing when phys is 0, but unmap
+only skips the page that iommu_iova_to_phys() reports as 0 and
+decrements the others,
+Unmapping a multi-page mapping that starts at physical address 0
+therefore underflows every other page.
 
-Do the check in a phys_addr_t.
-
-Reported by the Sashiko review of an unrelated series.
+Physical address 0 is a valid target. Drop the warning and skip only
+that page, as unmap does.
 
 Fixes: 7e84593795b3 ("iommu: debug-pagealloc: Track IOMMU pages")
-Link: https://sashiko.dev/#/patchset/20261111185931.94882-1-griffoul%40gmail.com
 Signed-off-by: Mostafa Saleh <smostafa@google.com>
 ---
- drivers/iommu/iommu-debug-pagealloc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/iommu/iommu-debug-pagealloc.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-debug-pagealloc.c
-index 80164df5bab1..fb6e06d42102 100644
+index fb6e06d42102..24397eecd6cc 100644
 --- a/drivers/iommu/iommu-debug-pagealloc.c
 +++ b/drivers/iommu/iommu-debug-pagealloc.c
-@@ -98,7 +98,8 @@ void __iommu_debug_check_unmapped(const struct page *page, int numpages)
- 
- void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t size)
- {
--	size_t off, end;
-+	size_t off;
-+	phys_addr_t end;
+@@ -102,11 +102,16 @@ void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t siz
+ 	phys_addr_t end;
  	size_t page_size = iommu_debug_page_size(domain);
  
- 	if (WARN_ON(!phys || check_add_overflow(phys, size, &end)))
+-	if (WARN_ON(!phys || check_add_overflow(phys, size, &end)))
++	if (WARN_ON(check_add_overflow(phys, size, &end)))
+ 		return;
+ 
+-	for (off = 0 ; off < size ; off += page_size)
++	for (off = 0 ; off < size ; off += page_size) {
++		/* Unmap cannot tell PA 0 from an unmapped IOVA */
++		if (!(phys + off))
++			continue;
++
+ 		iommu_debug_inc_page(phys + off);
++	}
+ }
+ 
+ static void __iommu_debug_update_iova(struct iommu_domain *domain,
 -- 
 2.56.1.839.g22a8290db9-goog
 
