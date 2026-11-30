@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031311;
-	b=in7otUjukHbCzq88QAgVcpLfk8Ei3oNfcpyetJBFHwCQ06Ly7iIuAFdQzCpy7x7G50zr
-	 RZeSVy84wJUAX5Rci3HyG/y0rOWHZAvka+lMr87eGeLQQ+nVRLxDSyjtyCxWeme4LsWNt
-	 G5oR28eapJKho3CTJcMWmOeKlDNtkkdCVLWa8dV6h5IA4QNYVoZ5Zqu0Q26tbWnQQUm26
-	 zuNA+9iRc/GIx4pr4AxhWQvrMGwDklZ+/Lm/pJ8y1dD8XAronMK1pZcr2cVkTk9389T3c
-	 fb2fMZxvplZacn4NK7OSlMOrJnaOE29KjdC6vwDo0wgFfuUp20vKynt8P0qslH+setw==
+	t=1796031952;
+	b=rvj/9aoEI2q012s9v015jReUhDiU4KjpGhwsgeJwKycvLHX4vxwGJry/Bz7d90Zaaybg
+	 r9zezlcDqQ+inKHFREjJO8WfXk/n6Xl1vujIxS8oLSMLq77IX5AWcdRs4gIS3MZBaPCpP
+	 4ozTUxtb+KEKm86xz/iIhUr1B4eLs/G9u/UQHImrMMXPzC/0UvApd7hwIkzoZg2eVYFuc
+	 kDwNEmWfMkvUCEl1okyDq9dIXkBLwBrYYCrTeecmKtG31/UmDM1A+fc8FZsQd2qWAlsUE
+	 i/rhKy6+Fh9IlEicCmRIJgC7uu3KNLmkfF7JkFiecCMUuynZK7gmCiVVaf+VDxEoGWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031952;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DzVHcBuqiswrVOxUsphkqzmEoDIxZbKa0qwaT3dsD6c=;
-	b=o8YRBRu5wnC6tq3WKhvsvd54GUos8JDR2oRaUoUI4XEDJ3jVGDRW4fftr1pNnl0tX3il
-	 fc6PLuFJ5GGGDGcRvy3bpSQKRiGLUDkM/1SqExKVR9nxkGPoJsoiJEj1C4EHCSkMyDt0z
-	 7PbxotfffPQ4jP1yF2Mm2408eD+LCIBH9wz60AW6b0r8YqtFpgaViQ8IJzrkNtNGGpGxv
-	 STEuLcBr1EObmhMCQAHzLHidxzC6DUAmUKJNVqEbUnz8ACCH+smmnnonG3GKZWOiWqHms
-	 5fk7M6+yNHSbf/5MItNNgVkECGsh+9NYoCn5GcgjIlb/4zaw6sCEihRihXIfaD3wvZA==
+	bh=lHuXjtnGIwA8Zzr3bT7RPQh03xIe4TvMRJ0gk9Qtcas=;
+	b=z+JnTH7ZLvH8ytXAQ/mGXezEazj+EWbvio/pFOBUC5ihXiGOY2ui3b8RjbKpQ0pqw7f2
+	 Fmp7E+hbPHHKjf+M7z2PpBuzNVpg5GoUiTmdlvoUqTVg6GLSPotpzTEelM2egFnfTk7DU
+	 72aOJi906EjYDMGqT0BRUyCvaBSfcnvryEt2m2w5DqUrpAg1LM2DTKWye32CLRI9/q0TR
+	 amZ9R1C9luyIveNabRLsRl8tpmfAhWFWarJLRZdkQ1O/txAfDN/hzqA3hKViFmsaQZxVR
+	 hVIJjMLeao7Liq7kf509cQBGTdNhhDoLUd8fhP7BrArr6i3YW9/vse2u6WPGRIT0bEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=8bytes.org;
 	spf=pass smtp.mailfrom=8bytes.org;
 	arc=none smtp.remote-ip=85.214.250.239
 Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A86AA606A33B;
-	Mon, 30 Nov 2026 09:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86AA606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 277D1606A331
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 09:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 277D1606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
 Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 2D2A224282A;
-	Mon, 30 Nov 2026 10:35:09 +0100 (CET)
-Date: Mon, 30 Nov 2026 10:35:08 +0100
-From: "Joerg Roedel (AMD)" <joro@8bytes.org>
-To: Elkin Cruz <elkin@google.com>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH] iommu/sysfs: Clear iommu->dev on error in
- iommu_device_sysfs_add()
-Message-ID: <aw1DPLJK9ikLwXji@8bytes.org>
-References: <20261125222455.1445007-1-elkin@google.com>
+	by mail.8bytes.org (Postfix) with ESMTPSA id EB20D24568E;
+	Mon, 30 Nov 2026 10:45:50 +0100 (CET)
+Date: Mon, 30 Nov 2026 10:45:49 +0100
+From: Joerg Roedel <joro@8bytes.org>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Sam Protsenko <semen.protsenko@linaro.org>, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iommu/exynos: Disable runtime PM on registration failure
+Message-ID: <aw1FxPIs2NKk_4S0@8bytes.org>
+References: <20261126045203.62181-1-zhiqizhangg@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,10 +55,6 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125222455.1445007-1-elkin@google.com>
-
-On Wed, Nov 25, 2026 at 10:24:55PM +0000, Elkin Cruz wrote:
->  drivers/iommu/iommu-sysfs.c | 4 ++++
->  1 file changed, 4 insertions(+)
+In-Reply-To: <20261126045203.62181-1-zhiqizhangg@gmail.com>
 
 Applied, thanks.
