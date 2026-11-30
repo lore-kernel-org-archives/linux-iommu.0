@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037518;
-	b=VAGe2O1y9VPh1p8rg4mH2B9633SBynKIA6xDtZBSbyyke57D4wI+bkOPzwJAnWFz0GsV
-	 1tPc8gfIVq43ASMafjSseOsGwc8LJe1PyxASRnjEWKNCUmGstyb2aTczbR0XIChdOjiVq
-	 6OpDFL29FpN6p5cYfs1EzGDxbEkOo7xJ2M225hIeYPo2GWLHY3xiUsvTX8szDxRpf5Ked
-	 WpVtsgayGiOXboyW+usEBUJiEg4tPf8xwKRWx3nCWW3aJC03ShXJFcBNpQuJSHPz3XBUs
-	 2ExVdntieLBKSKId6ac55idHEFSs2wvP7sw+kXd2nmOMhdU9Wla7v18BsoJ0KBVs2hw==
+	t=1796038360;
+	b=dc8aIGX92lk3m4CCAFRiNnsqDqu7P12jrqsZAJn4zfAWpiyNNoOdfaemFWYcpON9vEmg
+	 Ie2ixTkQvHAHmCnwwM2wKwS5535iqVS73f3oAlT5XAehJCULazhsdEDmS8MMTYwLg++dU
+	 P1sCoKR9Qn6nprYZC4OEscOnLCeteWVunqmUDQRpU+PPuDtyk1XBMySfh6dFBpVhUkqg3
+	 OUeSFK7tKxW3tFlXhiQ4thk3COl4jeXxPxSVUSkapwufHgL3Um/zJU+Azza3FEwFCYzHZ
+	 QiBrwDvkuQognY52gerU/kZFHJtC7PRmzuPbreyAcNOWRUb06iXCJvbZ3oH2GNPZzeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037518;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=SKenraa3wLivpOOXZB6Jlbfe19dP2chpGauWn57RDPo=;
-	b=xxlYby+pt48Nk4sKbUhDAUZQSzG7sPrPOol1sEiwpcplNOB/tDUuF1xY32A230EVZqMY
-	 VCe6a5UZ2kKVpURn12FNldC3rIWQNviWQgl1v04uyxiDSCA40uUxA8oofqlRCzTrsdTQ8
-	 m5SUWb8ZywXsQ/WJbjTAJNoBvT3nh+97M5B6dXoUV8HMZC/Nf6VvDEUAdX2uuQzr3IN8X
-	 XIRfX5wygZttY6xqnmkQ4esJsYboCys3ZCTILRpCbxMoDPbEu9EX+Ct5heWlQWuoamkiK
-	 eIzmTy2yxHcCR/Z9IMCGFWwiqqtBFsjtaG5Y/nYo6X4chqHHNmWQctNGfmcPTE+C48g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038360;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QA6ADo8TOPTVS6NEX6T4MaOJm4gErTFpvU5P0zNFLeg=;
+	b=0K6orwjlTa8RL45Rhy2grmiVxXGtdrzEkck7Rp0EOH0C0ZkP0+z87ohnS1BL/sciyHaS
+	 kiaZbP5a7peU5Ith8xWwhMtcDOJMH8ALc9W6XgWmheIKzva3gfBlxZnbLwZdlsTTs5PNj
+	 fY+rjCqD9Qfa7vANvxX2JTMDXDrTuWSMfJbp74YtbZbCe4S0iUa5GIcdDPfQhDJ7Vp0Po
+	 8wEKXcRxcJlCgGuzsqrpToaWlIVQPlMhzpBokNG8fqzKlxAs/6E6jxSpAg7cpFkVjWFqV
+	 plH6R/82lr7SReXN94jgHERGQhgOJSV3/Z5C8x6wHi+cJsVuCk3P22o/S2OWeXT2Ctg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kiY6uA5y;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DFC98606A320
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 11:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC98606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvtzjGTH;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFC2606A33B
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 11:32:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFC2606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kiY6uA5y
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5E81C1570;
-	Mon, 30 Nov 2026 03:18:34 -0800 (PST)
-Received: from [10.57.72.109] (unknown [10.57.72.109])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9593B3F86F;
-	Mon, 30 Nov 2026 03:18:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796037517; bh=cZh6xxMHCS5lUD7l0TmiuCkUmPDV7jNiWrfxwulL8wI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kiY6uA5yiuHwHl9lMsz1iVuEKEgI+wjJngsEQZaKFoUOKlxZ3bhB4ps9V2xdER9PP
-	 AJczvi3twZJxLVzi56AFSAsJCrfonsNRAelYbAbRsKx0Qe01/H8xFZcQVx8po7Fws/
-	 zHJRFWfk9P+JNidOVbeclom5Z0BroI4gsf8dZVwU=
-Message-ID: <300b1db6-ff8a-4033-ad19-31b0e249059b@arm.com>
-Date: Mon, 30 Nov 2026 11:18:28 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvtzjGTH
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f04f61282dso47835335ad.1
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 03:32:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796038359; x=1796643159; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QA6ADo8TOPTVS6NEX6T4MaOJm4gErTFpvU5P0zNFLeg=;
+        b=mvtzjGTHfrtjzvV8Lr3rJJK9/42dlpBWqjYJQRT1rsmg2fE6a5G7iG4DUyje62Zr7B
+         2a10YvvUC6edbRfFrL/8xI9YoYIoZa6Jk+RbaS9+roSPyQ9w5XbiN0L/gXSvHwQFHGk8
+         mBQmr+FZ23oRlQ0rx2KnsqqkqRaDpaZUtJr8Ti3grLOImxWwsXDkO7egqy3Fesxv7+3r
+         tSiIbTqI1eS4C014wmL6OW2WIRY1vv7cgEjhjqwcBjH6wq6DwM7Pirm9SCP1wdT7mpra
+         eZRmzcKaj8Kat2mqPtA6m9FMAsepORKM/N6BNcx4IYSH3dbAE25t+dC8rL1PQ4QGcQBB
+         CjGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796038359; x=1796643159;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QA6ADo8TOPTVS6NEX6T4MaOJm4gErTFpvU5P0zNFLeg=;
+        b=CgwgL5HGqGjC9njyKAPDAWVMUBn1iSIl0o0KhW+Xa4cG0dkNKGDVxjmK4kvdqGLqtK
+         sVh+CpHOT/NK5rNa6f2CSLnY+el3FLPyxwH0a0PpCskg1bKVert1r2CfiG57tXwbZuN0
+         94++sMyi5UJuYxvQKfzTYAIG9AxAJJr59mGmVGim2ZbbRU85xfLuKAEtyZ1ADucYdfPu
+         jzyeYF0AaFguR54qzsOWHwdiQS7vTjtvrIH4GFX13ZqXhxNloNS12C+q2EfaESOCVOvO
+         A0XD4PpvCzSYruiDuElIwLVfikKXSwuNJ7825TSvfsH8EBiOqRtV+9O0MlLXCcRby1g+
+         XU3w==
+X-Gm-Message-State: APuU4Z8ut6VRTgRrgHGy0LGUKrWMlajGdlLFNT2aUXX2FYigERDUjMF9
+	lSP1wpAfOqbnZUXTXo97P2lCA7MtrPtvyEcRk0lndH50KCWoqD87F/e/
+X-Gm-Gg: AZFdTZdQSAlSQJEXyj1t2RbYOTEI1ulCXVGR0hFpLDwU6NsM6c/fEA7GmY6XH600HAA
+	dXb23pkn5ZR/ACB8q61wToIQVtTSLzysQ11ONxAFt848+S2tyQV+RLWPWFvmbMszMlxWSSrlGMV
+	KqFMF0tqTIICzHgvhRYhm6gem8RlfG478DJYxpxBkwopxLTxV9Xg64daNOLSd5vRjCcL+KbIHT8
+	+nUmtZ9NM/Ncjn7h2awvXMt3VzSmmFbY3IdBpaAozf625EssFYwWcZfKGyZM3wOo+kjxxuWOxtB
+	CkNxafBQ1HrRISVRJpQVJI4NaBeWMUP0cUp7T4zNmIqCVvT/HAC2Za0jbYjCfbFpvX1PZ6wTWAW
+	v9+uj/2W+XYgdeu+d2hVHnLA7/7lYQkLE7kfWbZZsHs6JH30GhFur/tSVCUat4nyMPF+UJhWzwI
+	h5xbsdvOFVMUJSSB7kQ6Ss9WZyVPuw1VkLeQp4L+aDL1xnSx9WAZoopX5ZML+2rrw5gCfoCW7V/
+	QDvXpX0+MykUAUEL61LYhwExG9A1BfiVdU7uDYMfBIe/6LnlkPG1cjKeNXW67nMywkex6A/35ms
+	BAUVE62IQtKuzoWmppJgCp+hrTDEDv8pKKjGOxs8v+VeBSpOJN5P0a2ng7lRlJK4evNH9CV3
+X-Received: by 2002:a17:903:2984:b0:2ef:f656:2db8 with SMTP id d9443c01a7336-2f03f1a49ccmr342588925ad.30.1796038358494;
+        Mon, 30 Nov 2026 03:32:38 -0800 (PST)
+Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1f2csm165018705ad.22.2026.11.30.03.32.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 03:32:38 -0800 (PST)
+From: Peng Hao <flyingpenghao@gmail.com>
+X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
+To: jgg@ziepe.ca,
+	kevin.tian@intel.com
+Cc: iommu@lists.linux.dev
+Subject: [PATCH 1/2] iommufd: Move pinned_vm with the pages in IOMMU_IOAS_CHANGE_PROCESS
+Date: Mon, 30 Nov 2026 19:32:31 +0800
+Message-ID: <20261130113232.10091-1-flyingpeng@tencent.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,109 +94,58 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG?] PCI: dwc: iMSI-RX target address appears unreserved in
- endpoint IOMMU IOVA domains
-To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>
-Cc: linux-pci@vger.kernel.org, iommu@lists.linux.dev
-References: <179594957382.39737.12984183923146564234@gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <179594957382.39737.12984183923146564234@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-29 10:52 am, Felipe Infante de Castro wrote:
-> Hi all,
-> 
-> During a source audit of DesignWare PCIe host MSI handling on Linux
-> v7.3.6 (drivers/pci/controller/dwc/pcie-designware-host.c and
-> drivers/iommu/dma-iommu.c), we found a potential IOVA/MSI address
-> collision when a DWC host uses its integrated MSI receiver (iMSI-RX)
-> with downstream PCI endpoints behind a translating IOMMU.
-> 
-> No hardware collision has been observed yet (our test platform currently
-> boots at EL1 without an external PCIe IOMMU), so this is a source-audit
-> report seeking confirmation and guidance on the right fix.
+iopt_pages_update_pinned() adjusts pages->source_mm->pinned_vm for every
+accounting mode, including IOPT_PAGES_ACCOUNT_NONE, which is the mode
+used when the mapping process has CAP_IPC_LOCK. Only the RLIMIT_MEMLOCK
+charge is skipped for that mode.
 
-Yes, we don't support MSI doorbells being upstream of IOMMU translation. 
-It's not a hardware topology that makes much sense in general, as it 
-significantly breaks isolation and any hope of safe interrupt 
-virtualisation. For Arm-based systems, any BSA-compliant system must 
-implement a GIC ITS if it wants to support PCIe MSIs, so we'd usually 
-expect that to be used instead of the integrated widget.
+IOMMU_IOAS_CHANGE_PROCESS does not take that into account.
+need_charge_update() returns false for IOPT_PAGES_ACCOUNT_NONE, so the
+pinned pages are neither added to the new mm nor removed from the old
+one, yet change_mm() still switches pages->source_mm to the new mm. The
+old mm keeps the pages in pinned_vm forever, and when the new process
+later unmaps them, they are subtracted from an mm that never had them.
 
-Thanks,
-Robin.
+With CONFIG_IOMMUFD_TEST, a process that keeps CAP_IPC_LOCK maps 16
+pages of a memfd with IOMMU_IOAS_MAP_FILE, forks, and the child issues
+IOMMU_IOAS_CHANGE_PROCESS and then IOMMU_IOAS_UNMAP:
 
-> 
-> Summary of the issue:
-> 
-> When pp->use_imsi_rx is true (no msi-map, msi-parent, or custom
-> ops->msi_init), dw_pcie_msi_host_init() chooses a PCI-visible MSI target
-> address pp->msi_data and programs it into PCIE_MSI_ADDR_LO/HI:
-> 
->    1. 32-bit cfg0_base branch (pcie-designware-host.c:370-373):
->       pp->msi_data = pp->cfg0_base (from platform reg "config", not from
->       host-bridge ranges).
->    2. Above-4-GiB cfg0_base branch (pcie-designware-host.c:375-390):
->       dmam_alloc_coherent(dev, sizeof(u64), &pp->msi_data, GFP_KERNEL),
->       trying a 32-bit coherent mask first.
-> 
-> Per the DesignWare PCIe databook note in dw_pcie_msi_host_init()
-> (r6.21a s3.10.2.3), any incoming PCIe Memory Write TLP targeting
-> MSI_CTRL_ADDR is terminated internally by the iMSI-RX module and never
-> reaches the AXI bus / IOMMU.
-> 
-> When a downstream PCI endpoint attaches to a translating IOMMU domain
-> (IOMMU_DOMAIN_DMA / IOMMU_DOMAIN_DMA_FQ), iommu_dma_init_domain() calls
-> iova_reserve_iommu_regions() (drivers/iommu/dma-iommu.c:553-583):
-> 
->    - iova_reserve_pci_windows() reserves only host-bridge IORESOURCE_MEM
->      windows (from ranges) and gaps outside bridge->dma_ranges. Neither
->      pp->cfg0_base nor a dmam_alloc_coherent() address lies in
->      bridge->windows.
->    - Neither pcie-designware-host.c, arm_smmu_get_resv_regions(), nor
->      viommu_get_resv_regions() registers an IOMMU_RESV_RESERVED region
->      for pp->msi_data.
->    - Under iommu_dma_alloc_iova(), PCI devices with pci_32bit_workaround
->      allocate top-down from 0xffff_ffff first, even with a 64-bit DMA
->      mask.
-> 
-> On a concrete layout we examined (Snapdragon X Elite USB4 tunnelled PCIe
-> root pcie@1c28000 with "config" at 0x4_0010_0000 and ranges at
-> [0x4000_0000, 0x4fff_ffff] and [0x4_1000_0000, 0x4_ffff_ffff]),
-> dmam_alloc_coherent() on the controller platform device (no iommus
-> property of its own, no dma-ranges) allocates a 32-bit RAM address in
-> [0x8080_0000, 0xffff_ffff] -- squarely inside the unreserved
-> [0x5000_0000, 0xffff_ffff] top-down 32-bit IOVA pool handed to
-> downstream endpoints. Any endpoint DMA write to that IOVA risks being
-> swallowed by iMSI-RX as a spurious MSI instead of reaching the SMMU.
-> 
-> Candidate fix direction:
-> 
-> Record the active PCI-visible MSI target (pp->msi_data) on struct
-> pci_host_bridge when pp->use_imsi_rx is enabled in
-> dw_pcie_msi_host_init(), and expose a PAGE_SIZE-aligned
-> IOMMU_RESV_RESERVED region for it in iommu_dma_get_resv_regions()
-> (drivers/iommu/dma-iommu.c:462). That would cover cold discovery,
-> hot-add, rebind, both 32-bit cfg0_base and coherent-allocation paths,
-> and all IOMMU drivers using iommu_dma_get_resv_regions() (arm-smmu-v3,
-> virtio-iommu, etc.), while surfacing the reservation in
-> /sys/kernel/iommu_groups/*/reserved_regions.
-> 
-> Full audit notes:
-> https://github.com/fidecastro/surface-laptop-7-15in-facts/blob/main/upstream-reports/linux-pci-dwc-imsi-rx-iova.md
-> 
-> Does this look like a real gap in DWC iMSI-RX + dma-iommu, and would a
-> patch along the pci_host_bridge + iommu_dma_get_resv_regions() lines be
-> the right direction?
-> 
-> Best regards,
-> Felipe Infante de Castro
-> 
-> Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+  after map:            parent VmPin 64 kB
+  after CHANGE_PROCESS: parent VmPin 64 kB, child VmPin 0 kB
+  after child unmap:    parent VmPin 64 kB, child VmPin 9223372036854775807 kB
+
+and the parent still shows 64 kB after closing the iommufd.
+
+The change_process selftest doesn't catch this because its fixture drops
+CAP_IPC_LOCK, so the account_none variant actually runs in
+IOPT_PAGES_ACCOUNT_USER mode.
+
+Treat IOPT_PAGES_ACCOUNT_NONE like IOPT_PAGES_ACCOUNT_MM: the pinned
+count needs to move whenever the mm changes. charge_current() and the
+uncharge already handle this mode by only updating pinned_vm.
+
+Fixes: 829ed626499c ("iommufd: Add IOMMU_IOAS_CHANGE_PROCESS")
+Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+---
+ drivers/iommu/iommufd/ioas.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/iommufd/ioas.c b/drivers/iommu/iommufd/ioas.c
+index 8fb5271a9506..b873128fd48b 100644
+--- a/drivers/iommu/iommufd/ioas.c
++++ b/drivers/iommu/iommufd/ioas.c
+@@ -479,8 +479,8 @@ static bool need_charge_update(struct iopt_pages *pages)
+ {
+ 	switch (pages->account_mode) {
+ 	case IOPT_PAGES_ACCOUNT_NONE:
+-		return false;
+ 	case IOPT_PAGES_ACCOUNT_MM:
++		/* Both modes account in mm->pinned_vm. */
+ 		return pages->source_mm != current->mm;
+ 	case IOPT_PAGES_ACCOUNT_USER:
+ 		/*
+-- 
+2.43.7
 
