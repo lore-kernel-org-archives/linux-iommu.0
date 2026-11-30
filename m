@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054949;
-	b=DuY1QiSilRqPZy3mZTu8at5iGHFogEPnsWWGF2hUay3d/MLe3Tkya43z7NDojLQReMKB
-	 a90T2oZELXXevr82ZfT3ztPWal3z4SypeIm5HBipOnt6SfwAbOIZRFFkr6iT5tPkikBGV
-	 teZ7EaVv5Sad/6SmYAtUumTvZtkq4dZB5YGxNvaavsacePDAuOP0kLeX0IyEZhKARciRY
-	 Q9QxowsaWaip/r6exsxShwCCwVx/Si1pwK1nwMHBhCjsBbFgdnSgz+EDh0S1Oj8jueXoF
-	 N3vhYuS1Fsk9hCBvpYuppKNWXeFvdTSnVeJ+rjRv1neftCYdzgnZWavCPYTYavAQ/vA==
+	t=1796057248;
+	b=FJg2CPa5BAkVFkOLh+u10+rn+MqJWQVKqHcmNLrtIbHbqzNf6A3JIlRk/b3prObEqbtb
+	 qhqgtSgrQ5uS99ELZ3WmbVutV1GNKXCiPiIJidNPXNPPWdPCmboPfIyjYZvRnZZkZpIld
+	 DESQJ8sd4fgBInqqvP1nScAdiStvjoouuG+vsAw4KXgYY4kmeDnVwh9NgnVSUAOSLp1hm
+	 iYqth2w9jhL6YBrnCPcRn4Wzh8YcjObl9IE0TQXdTBIF/ujcq3uFTr57/lFL8oVrrPrtq
+	 s5l8REqBjRzzc+tFd19r2DXAA8ul2D6NldykkyNU+YDvWNbbZmhmxZOP+SPlK0033PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057248;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-	b=5Zw2rNcp/iasfd979WSyec648naOFSqfrOqDW0CXj7Ub2dMX5tLHWnz8pHq24dc7DPyq
-	 rxl4FrW+mgVCtAO1fYrzfR2/9j+jIuh3xlBFlvVPRp78uHnjVwJFKDbHaMT57ylQD5RNs
-	 6+BvUhGZGmm6Jt4ji87qGwp6X5FqMSS1LPAo8kim28JdkCiUf+0Nazw22CMZT2GQLE2vH
-	 UTFVFAgdr5JTSEAfsfupwMfgGd0S64sK7bYySr0Vrjtk9TWgeD1C4fTp3swcLtcHPOcyq
-	 NOJyvU/iJUY7JOEaElkcN2fuf2JL07L5x7N/CQ5q+VBSWk54hXVeM5kvDssM9701nUA==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=UNS1fVoP5EU0UfOsDBhJJF5yBNG4cfuTy6qCOdwzv3g=;
+	b=14R6g4kIlLlv12/5Q9JnSMn4DDO7cR14dR5LM/GgUAq42Kz/SF/ZdirzLd02UDmKfFZ3
+	 WSlpep/dgSv/AwoGkigF1lq7SMk7U5U3LzdJ1h5jjHlTA4fNzYX1BWAdaPeGG1T24jiDF
+	 JPHuPzQSFEaCB+4jJCAzTNyU3MtGuxrLtXalwBqLW4JFwa+7ha3Q/vPYMoL2r89/a+9B7
+	 YjNUoenGQIt191cIRlibHWgqgFw3QQwvnMUsa+24tbV0ypIFOyeviMaJ/iU3Sgid3gsxl
+	 yW+qrv2YAqGXmbIxyt8zCjDyg/Wz2J/UW53AZHKHyJqd3LL2hWn7yk41Yn+qXBAaYoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AWYiQOMp;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cab5YYBA;
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C38606A32A
-	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 16:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C38606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAEA606A325
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 16:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAEA606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AWYiQOMp
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c50657eaef0so894243066b.3
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:09:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cab5YYBA
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso77844575e9.3
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:47:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054948; x=1796659748; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-        b=AWYiQOMpuCSp+4fzZPYA/nFFfTD7JiYZOT1n7z4vMQ5dOAQWA21vijZ4B+NcH3bI1O
-         2HtgQxcruEGuoewds7YdlklDlNozaRXMPRURRN4YQXZqc0Bbofm1NtRTRol7KlyZPqvv
-         QuK1Zw8gIKW5ZxmBpzyyEI2+o6LTU6PcC1VcXWFDCY3W30paBIHUK3cepeVHdfqVkxZ6
-         3W1Las4wsY/gPSDbtLu15mxnqyle6UGSYuQkwu7aKaaaQc8smJMj/2FtZK4r5IE75D3S
-         7K8vEKrNgRJMZw2Mv49hb16lkkEwP60AEa4J2A2Z2H6bAeFBAmLtRxH9KkXOuStxHKwO
-         7Bpg==
+        d=google.com; s=20260707; t=1796057246; x=1796662046; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UNS1fVoP5EU0UfOsDBhJJF5yBNG4cfuTy6qCOdwzv3g=;
+        b=Cab5YYBAV4kYvee9V9nNmCaHrY9VPMCgA0CNr4z7TyCroKhTjHZS0To/2Jd/JXEZsF
+         bouWih/rQtd1/mWkNhQQKy4EDIwFWz0AVALTr7u4BwvlGwrhIXZ2gV6oXTImEV+QoPqA
+         QuSY71yTP4p6CyjMpPFZsfds4C64HZQIc0s2PUc1P6oZCTTZW558BH75Lp3PQ0qQf3ol
+         QLtb9bfcZNDOdagnXU7ZZQ6edS+mf/bFxFuewGyL0lvFtC4lAxE3NMxkSQAyfDpbyuUL
+         uR3KFY+MI169gA3F9PtsNjovmM0XiMEzbP3H1ZhDV+Cr48Vu0wY2LfgnLtAqIQ3pee+v
+         c7MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054948; x=1796659748;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-        b=ByHljfLhLrX5Xk7kr5xaQxARV7rVjQRHAtxFl6JJTMTPzopm/8CBqB5axdHMtGcbiL
-         PvXxYOlspjyiA1zw2DYq6JsGWaR8HIFr0Bs0B3SCZW+NCDbeupB5GYgu9qjHgLg0iRv/
-         CaWo5QfS2+RrfDsHfmfmpk9yu6d0b3d9XWIWoH2XqsVbX5ibWHHD3hSz8juJF7MleIfo
-         j2tEmTdwJbq1tQVypqHfpt6wXpBUBN9EOE6n7c/+rcnOmD6n3FNKQ6IDYtNkXP22IvjE
-         q89a8x0DGUMlxZdZAoJKj5HFZ5y9/R31BxntJxXUlFq/etf98l47Wy08cq+li7SrR8BU
-         i3Iw==
-X-Forwarded-Encrypted: i=1; AL+hErH3Z5xPPPvTz8n7fpJed3Vf2mDW0zCgh9BcRMITomVGZUu7O+8RyOtr/J7KVe1bU724fAYsww==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8Ae9+KM0KCRvBUSi/ydbajLHB2t0chvsoDc1SevFXSCRjcxqkU
-	JIkNXTcNAXe08d7mBWNxsNtb5OLvjSVHN6eCu27P+Ls8IVOeufh877C34DWVaLBvuqGGTkPV26N
-	+jKHE5iNGQ0PaGO85wQ==
-X-Received: from ejzr19.prod.google.com ([2002:a17:906:c293:b0:c3f:8199:7182])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2165728166b.31.1796054947137;
- Mon, 30 Nov 2026 08:09:07 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:09:06 +0000
-In-Reply-To: <2vxzh5h3wjv8.fsf@kernel.org>
+        d=1e100.net; s=20260707; t=1796057246; x=1796662046;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UNS1fVoP5EU0UfOsDBhJJF5yBNG4cfuTy6qCOdwzv3g=;
+        b=Z/eYj+qQieUcVpPdMfMDjDTHt/c3+br3ua4k1mtwhQXXAGgmkYj/wjmwutaQbT1oN7
+         d+4oQp5Bcxt4xdPUMy9fNfaqG6CejGkHMqto7BGR+3lpTo6bMpnPPon0/Go+XwVV42dR
+         GehvlYLIKj84+ohmO+YGe67auzgiNG1XgbRroEs2TvMtu9QYyanp8p3DNmX1s//IOiCu
+         iGl06PJOuRetGtT2gyviooq4KLHS34p4k/A2AmKmuEOa7e9ogdEVGLxZMRz7Rv+lbb8q
+         wS7FzFacdCzX9xilUcYo1pCid531kOOXOA03b9uc/Sl1ASH4ZD6HhTyJ3PNi2OeeM82k
+         4VRA==
+X-Gm-Message-State: APuU4Z8VESt9/quMvZlqG2rOahzizN3+llNQMengh0TYSPjumSVuHZq1
+	J93UWgkq8xjupqeA1/R3nT8gkVn4DWXfy4fSa0K+lksSXya9//Xv9GVgIaIjsu4c9qxGhwF+asU
+	pB6dSu+ssAujtgj6gqtTEqtdTsouWSMg9oUZKmx0MS/TdYu3R7eB4eWpYDXjTeZTIqcPx/+2V+b
+	yvuKaXxkAoijr2mfCGYg8Dteh1g2lx45FkWV5RvafdrjxFMQ==
+X-Received: from wrnx9.prod.google.com ([2002:adf:ec09:0:b0:4a1:10fa:87ba])
+ (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:3ba5:b0:4b0:a307:46f8 with SMTP id 5b1f17b1804b1-4bb8880f29bmr751333915e9.10.1796057245490;
+ Mon, 30 Nov 2026 08:47:25 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:46:26 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -78,152 +76,29 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-8-tarunsahu@google.com>
- <2vxzh5h3wjv8.fsf@kernel.org>
-Message-ID: <9huzpkvmmhct.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 07/19] kho: vmalloc: Add the feature header
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130164628.3170884-1-smostafa@google.com>
+Subject: [PATCH 0/2] iommu: debug-pagealloc: Small fixes for corner cases
+From: Mostafa Saleh <smostafa@google.com>
+To: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
+	Mostafa Saleh <smostafa@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Pratyush Yadav <pratyush@kernel.org> writes:
+Two small fixes for iommu-debug-pagealloc, one for 32 bit kernels with
+64 bit addresses and the other for a corner case with physical address
+of 0.
+The first one flagged by Sashiko in
+https://sashiko.dev/#/patchset/20261111185931.94882-1-griffoul%40gmail.com
+The second one was found by AI while reviewing the first change.
 
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
->
->> Register struct kho_vmalloc with the KHO serialization feature header
->> mechanism to allow future additive fields or feature extensions without
->> breaking live update ABI compatibility.
->>
->> Add DECLARE_KHO_SER(kho_vmalloc, 16, 0, 0) to register the 16-byte
->> structure with 0 required and 0 optional features. Update function
->> prototypes in include/linux/kexec_handover.h to take
->> DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr) parameters, documenting which
->> registered structure the feature header belongs to while enforcing
->> compile-time type verification.
->>
->> In kho_preserve_vmalloc(), initialize the feature header with
->> kho_ser_init() and access the payload fields via kho_ser_payload().
->> In kho_restore_vmalloc(), validate incoming required features with
->> kho_ser_validate() and access payload fields via kho_ser_payload().
->> In kho_unpreserve_vmalloc(), access payload fields via kho_ser_payload().
->> The chunk page format and traversal remain unchanged.
->>
->> Update memfd_luo and test_kho to pass typed feature header pointers
->> and use kho_ser_size() for allocation sizing.
->>
->> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
-> [...]
->> diff --git a/include/linux/kho/abi/memfd.h b/include/linux/kho/abi/memfd.h
->> index 7b49dd6d7e2a..b0597c438973 100644
->> --- a/include/linux/kho/abi/memfd.h
->> +++ b/include/linux/kho/abi/memfd.h
->> @@ -80,9 +80,9 @@ static_assert(!IS_ENABLED(CONFIG_64BIT) ||
->>   * @seals:     The seals present on the memfd. The seals are uABI so it is safe
->>   *             to directly use them in the ABI.
->>   * @flags:     Flags for the file. Unused flag bits must be set to 0.
->> - * @nr_folios: Number of folios in the folios array.
->> - * @folios:    Pointer to KHO vmalloc descriptor for the array of
->> - *             struct memfd_luo_folio_ser.
->> + * @nr_folios:   Number of folios in the folios array.
->> + * @folios_fhdr: Pointer to KHO vmalloc descriptor for the array of
->> + *               struct memfd_luo_folio_ser.
->>   */
->>  struct memfd_luo_ser {
->>  	u64 pos;
->> @@ -90,7 +90,7 @@ struct memfd_luo_ser {
->>  	u32 seals;
->>  	u32 flags;
->>  	u64 nr_folios;
->> -	DECLARE_KHOSER_PTR(folios, struct kho_vmalloc *);
->> +	DECLARE_KHOSER_PTR(folios_fhdr, DECLARE_KHO_SER_HDR(kho_vmalloc, *));
->
-> This doesn't _only_ point to the feature header. It points to the
-> vmalloc buffer of of folios, conceptually. So it should be called
-> "folios". Reading folios_fhdr everywhere is super confusing and hard to
-> read. Users of KHO vmalloc should be pointing to the KHO malloc
-> serialization structure, not to its headers or so on.
->
-> The feature header is an implementation detail of kho_vmalloc (same for
-> others). It should not be visible to its callers.
+Mostafa Saleh (2):
+  iommu: debug-pagealloc: Check map overflow in a phys_addr_t
+  iommu: debug-pagealloc: Fix mappings starting at phys 0
 
+ drivers/iommu/iommu-debug-pagealloc.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Sounds good to me.
->
->>  };
->>  
->>  static_assert(sizeof(struct memfd_luo_ser) == 40);
->> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
->> index 641a3b4c88fb..6e428df717cc 100644
->> --- a/kernel/liveupdate/kexec_handover.c
->> +++ b/kernel/liveupdate/kexec_handover.c
->> @@ -1378,20 +1378,20 @@ static void kho_vmalloc_unpreserve_chunk(struct kho_vmalloc_chunk *chunk,
->>  /**
->>   * kho_preserve_vmalloc - preserve memory allocated with vmalloc() across kexec
->>   * @ptr: pointer to the area in vmalloc address space
->> - * @preservation: placeholder for preservation metadata
->> + * @fhdr:         placeholder for preservation metadata
->>   *
->>   * Instructs KHO to preserve the area in vmalloc address space at @ptr. The
->>   * physical pages mapped at @ptr will be preserved and on successful return
->> - * @preservation will hold the physical address of a structure that describes
->> - * the preservation.
->> + * @fhdr will hold the preservation metadata.
->>   *
->>   * NOTE: The memory allocated with vmalloc_node() variants cannot be reliably
->>   * restored on the same node
->>   *
->>   * Return: 0 on success, error code on failure
->>   */
->> -int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
->> +int kho_preserve_vmalloc(void *ptr, DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr))
->>  {
->> +	struct kho_vmalloc *vmalloc_ser;
->>  	struct kho_vmalloc_chunk *chunk;
->>  	struct vm_struct *vm = find_vm_area(ptr);
->>  	unsigned int order, flags, nr_contig_pages;
->> @@ -1404,13 +1404,18 @@ int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
->>  	if (vm->flags & ~KHO_VMALLOC_SUPPORTED_FLAGS)
->>  		return -EOPNOTSUPP;
->>  
->> +	kho_ser_init(fhdr, kho_vmalloc);
->> +
->> +	vmalloc_ser = kho_ser_payload(fhdr, kho_vmalloc);
->> +
->>  	flags = vmalloc_flags_to_kho(vm->flags);
->>  	order = get_vm_area_page_order(vm);
->> +	vmalloc_ser->order = order;
->
-> Nit: Why is this moving around? Seems like a stray change.
->
-> Also, renaming preservation to vmalloc_ser adds a lot of noise to your
-> diff. Perhaps keep it as-is for now?
+-- 
+2.56.1.839.g22a8290db9-goog
 
-I tried to make it clear that each structure is serialized individually.
-like every *_ser comes with a hdr.
-
->>  
->>  	chunk = new_vmalloc_chunk(NULL);
->>  	if (!chunk)
->>  		return -ENOMEM;
->> -	KHOSER_STORE_PTR(preservation->first, chunk);
->> +	KHOSER_STORE_PTR(vmalloc_ser->first, chunk);
->>  
->>  	nr_contig_pages = (1 << order);
->>  	for (int i = 0; i < vm->nr_pages; i += nr_contig_pages) {
-> [...]
->
-> -- 
-> Regards,
-> Pratyush Yadav
