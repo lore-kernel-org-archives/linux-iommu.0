@@ -1,67 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022972;
-	b=vgpxDsTRjYOH0XFIrh5kZoqXin897QdnxZ80LyaVXI43fpWcZUIMuuDpeqfQbb9bKtWU
-	 LJNjGUnBCE08BRxFNEMAPg1FWdemKg+UY8kCJGFoQIeIvqjj97wkQT9toF1ltUXmEpTkn
-	 ijjMKCZenI03i32+Gcl6QqPzjb5PSR6wIWpujOLnzskWpg97b29NpGAcoUv2hICJaopah
-	 LjbIeKf2e+5U0vMTT/DJNds7Ec9FCp1CekXu1vFu0LGDgAYNBwuI7A1k6MaeRzRV8l2Er
-	 mXo5pkD4WbM24e0krBcrGfkHSr17BfRQY/G10NcvCC+3VHcXGdMSzZV7EVJ8gTURR5Q==
+	t=1796028018;
+	b=34qK3n1oQRwICijxJ8dBwCJUR7s8PxLpoANiufy2W/+8ObzYyvDbFuU6Xyi+sFiA0TVW
+	 3NidZvr2PpCm93rQiZ3/Qx31RnarMMseSvzBYcidEI3qgdGPce7dt7Fq9UhQZVWLCSD8h
+	 gRHu2Dm02Tgx37R8suYM4oG8BXYS8wIMdeKjMrgqsGkqs+c5in9SHpr4OAIGbUMrYvXYT
+	 v8VDUlZp+2b1jCT03eTAofbc9fIaoCrJ/RJjlMw0r1RflAiZUEp65zictDdMjp0xeHolG
+	 LDbwhsPT7YyCRwYH6PZPbLWd50KpDyIz4bOd2OHZWFtNKDx4xA212s1ZQyZp3e6n7Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022972;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z1CvIlQ55BBEOufUhefNYk5yikq5dVV5Wk9qSjk+grs=;
-	b=5Vmas2bIydRNch2MXPlkX8WataDUXcq22KE8TdFqUEarCQneUszh+oQ4UL+4EL1vp7QW
-	 Gw+gryyoAUz8aZiMnt6fALvUcf5nVTR039JXdVyjxMPmEFTIwezhDlF25f7utpwSJia9+
-	 LJfM519WK00SuI+gn4ND6AAU1W0TpCxpjGTkus+r46ceXuqWGw6jGyG4b7K0gGhQOqioy
-	 AhTKK98Khghg5ZLFC6vf8OjnzJMHlx2+8fZeoJ73xWtxbPntNqaHOiMkt42dWmJWu1OiW
-	 H8ePOFJHqUcsOBxJ6G8tO+vV6acqwBM0EJ73Gpionicx0GIcd3hLI0a8+6Jj1hhqa+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028018;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=;
+	b=Xc0OjFjJmikWzQO4sgVEu899w3qrDHx58oOQH8WpESVZXskryk1AKTYZBqVigaTKB7dQ
+	 k/lv9/HThfp6dtHjuUTP2xL/E0OGg0Mgl3evTU9FYaMIBDJyTWfatYvak+nGMc+zgthp2
+	 rPuRPLo9E6F7mS+2aPcQxWy/yb3OIuvCteqsI3YPsMJwv0JxxCgHgoWSYte8GvVISbu9z
+	 VY2SIqS2d8cG7FvLvJeKv47NwfT0D+AmDaRMZ3zCxOeM7r5U2MD4UR0oi1EKrWcoCAxXL
+	 D/L9DYC96oHWK8PrEj5pREOTsY9M2TeSGhHHon5U/vkuXuxewHiEwZMt9P404uoESRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmtrgqO0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bQOlEoy2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RE3Sb8ha;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B47606A31C;
-	Mon, 30 Nov 2026 07:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA88606A336
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA88606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmtrgqO0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BCE1F00897;
-	Mon, 30 Nov 2026 07:16:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022971;
-	bh=Z1CvIlQ55BBEOufUhefNYk5yikq5dVV5Wk9qSjk+grs=;
-	h=From:To:Cc:Subject:Date;
-	b=cmtrgqO0OQpX58LIQx3UzikjJZR1H6IIRguYmpBt32jSAUkPogBef3XFLHQDOZYaq
-	 VuPtAKMd8idew34lhzG7TEV9Iv20ovfiNNd1M6bKKh7aVny7KTKOMIcNI2a9wWtLo0
-	 HE29gWRN4Ii0wXWvPRJemlIE/8DMaesH4h432LJi4x+3DY9zAKYnTPhEQTbFWpu6WZ
-	 broCWBTnKzWsdM8aHT5074EY/aMrvzNaGiam71aXQIOiEo84+LfAweayg5jHTY3vTk
-	 +ZMsP6sgTi3RmgifqMhW8nEXFPlXeyLIn0LDUdG4WjWTNbSc6zUOwJmqtr8lpQn+S2
-	 HpFBSxMdWKikg==
-From: Peter Chen <peter.chen@kernel.org>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Jack Pham <jack.pham@oss.qualcomm.com>,
-	Udipto Goswami <udipto.goswami@oss.qualcomm.com>,
-	Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Peter Chen <peter.chen@oss.qualcomm.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] iommu: Hold group references across bus_iommu_probe()
-Date: Sun, 29 Nov 2026 23:16:06 -0800
-Message-ID: <20261130071606.290149-1-peter.chen@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bQOlEoy2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RE3Sb8ha
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GhdX787200
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:40:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=; b=bQOlEoy2klWIOKsd
+	bVVRjwvL9Xeew0KgEznX86oo3m6sjG0MejDlMvdmGV3q9/uBwF1rQXeaAfsjyiZu
+	q1LWyN/Lk7ZbzsvoAT9ljOp5JjK8xtFF70CpZdU4+gXcffWD4ZvqK0t5OUfZ4xH6
+	sjbaKDoE/NLpE0rpy+PM1olMpf+vDaT/LwEBOJxDfhmKvfM1TgEQNkLC8AwhE+fZ
+	boMh50AzhFxCmitovUaoJhntPQl30WPQYrnB+jCWpixpxOGC+Fs34Edicu1GU7mz
+	rPqOHkfIudy/VWRzBbKj3rhWxoF+HayXOAuUlgMBxQN4843LY2rgapj6A0qnYwyJ
+	xx+mcA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89d9dj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 08:40:16 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d3ad11f50so14244881cf.0
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 00:40:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796028015; x=1796632815; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=;
+        b=RE3Sb8ha3nfzxlHnir9c1DK8N8smbgz29HAx+97OOkCsnkuPaQHVr6smyB8a0YxiIV
+         vZ544kBRaUY3+1iO741zyjquRPpGFiecm3/TEEroKEPvbsPj6Et5mB7wn09e1ONFnnB2
+         kytIsDPQbQ2p4b1XkjYeBdsuTeqwaSg2PNzBClovCLAuZJbanCXVfilbsTIHv3ERb2aY
+         q+xHj0we7UgAnsYSpKkWMEoWdFJrqR/SZv7c1VrirHZrQLf62Zf3qIRu0kFkPqphJ7HU
+         FLpPMVlQ/Oe9ypxky0NkX9vlxvOcY5paKAq4NWcQ0kDqsSreHvwGWdBVL4UitS9hAtEz
+         v6Kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028015; x=1796632815;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=;
+        b=C+PhBFkxSP8/jDBVZrSulV6+z7XheyKecpsOGIgAv33IjRnjhN/zp5JxqPc7Pxn8LQ
+         j9udj44vO2xHAu7IfAjQWFguW+gigzQvfARPdt6k/Zsz/lEzvZgJolSytx9LGNSmM7jG
+         hP8N1rhfZ6Ywd+3cIUBzhd2TCk/p+nbU0byl+AkphV2d2Jp7hCQ/hOMaEvCgE06NVwOv
+         XrYOX4GomyE1eRDUhxMIpTB3+chxtHs4gITRyIvtJrLvEbqSptCjaRAaVQhbtrUjuksX
+         zFGQym6noiIY1jy5C4NX0HcmVNlXRiFMfNm++tOGosnmzvv8S7fwHIaQupfFjn6kXHNR
+         3eLw==
+X-Forwarded-Encrypted: i=1; AL+hErHYiBfnDtO7SEIklo3RjzIo23qCrAPSPb7hc1B0eoTpa3u33ggjjebwKNMDgyETzYHC7YIGfQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9EgCF6SMKwuojrBtx+tk3b47yJoXt+0saajruhbgcmOClTinRz
+	5cUpMNmDR229rxqFosSfQ7p0X6nJH7bwDzE+Wze7ptx9m5W4dQuhXrN5ZJaNXPPO8wox4HZOJzS
+	hqLz9w46Wq0Fv474cSN9gc9whGisW3Dwcg9Ow7XwBVOaahfqodD3u2UZvIQ==
+X-Gm-Gg: AZFdTZeiu3Ax50gkpvjEjQN/Tg/b3U/At634h7PhHcPtRJIFIznZoymbTdOGPuIKc5h
+	Osh8AK7cjpB9qhqugKmp4636NOY0dT+4xKSusj6rle6ZKI08vULpJsy6LrkZpiUBDGSSjZauImQ
+	IZO/sv0xjabGRaePk6oGGLAWRS93Ugmi+RKq1HL9ZUeDAWerAQslPmiWdz2oryWqkP5MhYtDOTE
+	9NO6kcuOpsIv2iwkvULgppvv4qEGqtM7SeqHZvbGK6xtFLwRCWmFRCL1BBDE8Z0OtB8MfzJO0Rl
+	vbrA0WoRT5nmoPfw3o7Z4nRTlxw33RZ4YYcIzhobu/X8YNAwGORaOJxMwN0C3B4+wuaEqVtE+Up
+	3gwFTTuSC3/3w9z5PmXLqIesq9gC9++74H9nwhEuvrmNnH6/o+Ft/5jW2l8SsfFaVSvbiG4M=
+X-Received: by 2002:a05:622a:ea04:20b0:55d:3211:e2e5 with SMTP id d75a77b69052e-55d76740b19mr580978711cf.0.1796028015278;
+        Mon, 30 Nov 2026 00:40:15 -0800 (PST)
+X-Received: by 2002:a05:622a:ea04:20b0:55d:3211:e2e5 with SMTP id d75a77b69052e-55d76740b19mr580978291cf.0.1796028014776;
+        Mon, 30 Nov 2026 00:40:14 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b00117dsm1129622166b.80.2026.11.30.00.40.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:40:14 -0800 (PST)
+Message-ID: <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 09:40:08 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -71,204 +115,104 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
+        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com>
+ <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com>
+ <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com>
+ <20261127231445.3623202-1-lightofmysoul@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261127231445.3623202-1-lightofmysoul@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: Mp-4ctgsaK5kqvAhN3_HPh8pHQgN5zpV
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX1JmyfMGa2q95
+ PwORzxuHTs5LrQETTqP9vgOE/MSDgRu+gfPYTdNyymFSODEILCX8h82P8ldmvcw7Wjelz/PpYKy
+ VD+kf19qQKhDKsFNYPeU107HazRyARM=
+X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d3670 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=s1-vNi7zKW0dCdZMMZgA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX13h7ZiPdPwzp
+ /HkLIaTTt6FShFl+46og0Zl71pWpIQj0mX+v1GdE03wzzNQO/OwR6A5zbJq8HCDkaRlnLpV99iA
+ 5qyCNr2MqVrC2igi7W0uXE5MJN1HaFt7YzdiqPu0AEYZ6mFe9fVsbOktFwrBrYxHAGpDsBk7QUW
+ 2s7Wydl1MkaQ9umCMcBfMrooBB7FjfoiEajbkBsJxt5ebfR0qOYBqxg2s8k8ert3V1NLRtwG4wH
+ npiW7vR7ohI9W88QI8E3dOYD1OYe2p0nXLxmaLerJZYRoy8s98RwNIiCtNSNXiQGPRa8SHjN6JL
+ eNP9WOhu/Ji6SiG8HAY+BvPT7sbfuiQa9luR/ydgZTJKaVglY5wwmn9dufkNnCP4eGnmroiSlmo
+ H3Uk8gpa+HY30BgsDkSn32zr1weNG49ktQn9dT4unHckHFZVrpfzR2DeAdu6SAF2XZPS+d7+TvE
+ RGHRAW4bmlIJul3gbCg==
+X-Proofpoint-GUID: Mp-4ctgsaK5kqvAhN3_HPh8pHQgN5zpV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300034
 
-From: Peter Chen <peter.chen@oss.qualcomm.com>
+On 11/28/26 12:14 AM, Stanislav Aleksandrov wrote:
+> On Fri, Nov 27, 2026 at 02:58:40PM +0100, Konrad Dybcio wrote:
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> 
+> Thanks for the review.
+> 
+> I've implemented support for almost all of the hardware in my
+> local branch and I have found that the headset exists in multiple
+> revisions.
+> 
+> So, I'd like to make a split:
+> 
+> rename: halliday-samsung-xrvst2.dts -> halliday-samsung-xrvst2.dtsi
+> add: halliday-samsung-xrvst2-rev22.dts
+> add: halliday-samsung-xrvst2-rev25.dts
+> 
+> The .dts files will initially contain only compatibles.
+> The real differences between the revisions are the DMIC drive
+> strength, the display panels and their supply voltage, so the files
+> will be 'empty' until I send my sound and display series.
+> 
+> Is it OK if I send the split in a v4, or is it better
+> to do it in a follow-up?
 
-bus_iommu_probe() collects the groups that are linked through
-group->entry, but the list does not hold a reference on them. Only the
-member devices do. A device of such a group may be released while the
-bus walk is still in progress. If the last iommu_group_put() then frees
-the group while it is still linked on the list, the second loop of
-bus_iommu_probe() walks and unlinks freed memory.
+Do we know if all of these revisions shipped in production?
 
-This is the "iommu_bus_notifier() being triggered during
-bus_iommu_probe()" case that commit da33e87bd2bf ("iommu: Handle yet
-another race around registration") left open.
-
-It was hit with a downstream Qualcomm device driver. The core is
-a child node of the glue node, and the child references the SMMU:
-
-	parent@ax00000 {			/* glue */
-		...
-		child@ax00000 {		/* core */
-			compatible = "xxx,xxx";
-			iommus = <&apps_smmu 0x40 0x0>;
-		};
-	};
-
-The parent populates the child, and if the child is not bound yet, it
-depopulates it again, the same as upstream dwc3_imx8mp_probe() does.
-The child's probe defers because the SMMU has not registered yet. At
-the same time the SMMU driver probes from the deferred probe work and
-registers, and its bus walk picks up the child that is about to be
-removed:
-
-  glue                                SMMU (deferred_probe_work)
-  of_platform_populate()
-    device_add(T)
-    T's probe -> -EPROBE_DEFER
-                                      iommu_device_register()
-                                        bus_iommu_probe()
-                                          __iommu_probe_device(T)
-                                            allocates group X,
-                                            queues X on group_list
-  of_platform_depopulate()
-    platform_device_unregister(T)
-      iommu_bus_notifier()
-        __iommu_group_remove_device(T)
-          iommu_group_put(X) -> kfree(X)
-                                        list_del_init(&X->entry)
-                                          <- use-after-free
-
-The kernel dump is like below:
-  list_del corruption. next->prev should be ffffff8064a984e8,
-                       but was 0000000000000000. (next=ffffff8064a9a6e8)
-  kernel BUG at lib/list_debug.c:67!
-  Call trace:
-   __list_del_entry_valid_or_report+0x148/0x14c (P)
-   iommu_device_register+0x1d8/0x268
-   arm_smmu_device_probe+0x588/0x624 [arm_smmu]
-   platform_probe+0x74/0xb8
-   ...
-   deferred_probe_work_func+0xa4/0xf4
-
-where next points at ->entry (offset 232) of a freed kmalloc-512 object,
-the released iommu_group of the depopulated device. That was seen
-on an Android 6.18-based kernel, but the code involved is unchanged in
-mainline.
-
-Take a group reference when a group is added to the list, and drop it
-once bus_iommu_probe() is done with the group. With the group kept
-alive, a group that has lost all of its devices in the meantime can
-simply be skipped: there is nothing left to attach a default domain to.
-
-Also drain the list on the error paths. Returning early used to leave
-the remaining groups linked to the dead on-stack list head, so
-list_empty(&group->entry) stays false for them and a later
-bus_iommu_probe() would never queue them for default domain setup again.
-
-Fixes: 41df6dcc0a3f ("iommu: Keep a list of allocated groups in __iommu_probe_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peter Chen <peter.chen@oss.qualcomm.com>
----
-Changes in v3:
-- Describe the real-world scenario (glue driver populating and
-  depopulating a child whose probe defers on the SMMU) in the commit
-  message. (Jason)
-- Add a comment in iommu_group_list_put() explaining why group->entry
-  is reset under group->mutex. (Jason)
-- v2: https://lore.kernel.org/all/20261112110747.1903321-1-peter.chen@oss.qualcomm.com/
-
-Changes in v2:
-- Replace the step list with a race diagram in the commit message.
-- Add Cc: stable.
-- Rebase on v7.4-rc1, no code change.
-- Delete the LLM Assisted-by tag.
-- v1: https://lore.kernel.org/all/20260929070737.3798358-1-peter.chen@oss.qualcomm.com/
----
- drivers/iommu/iommu.c | 46 +++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 42 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..b2e50b2c1cbe 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -682,10 +682,14 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
- 		/*
- 		 * With a group_list argument we defer the default_domain setup
- 		 * to the caller by providing a de-duplicated list of groups
--		 * that need further setup.
-+		 * that need further setup. The list holds a reference on each
-+		 * group, as its devices may be released before the caller
-+		 * gets to it.
- 		 */
--		if (list_empty(&group->entry))
-+		if (list_empty(&group->entry)) {
-+			iommu_group_ref_get(group);
- 			list_add_tail(&group->entry, group_list);
-+		}
- 	}
- 
- 	if (group->default_domain)
-@@ -1951,6 +1955,23 @@ static void iommu_group_do_probe_finalize(struct device *dev)
- 		ops->probe_finalize(dev);
- }
- 
-+static void iommu_group_list_put(struct list_head *group_list)
-+{
-+	struct iommu_group *group, *next;
-+
-+	/*
-+	 * group->entry being empty is the de-dup flag tested and set by
-+	 * __iommu_probe_device() under group->mutex, and bus_iommu_probe()
-+	 * may run concurrently for other IOMMU instances.
-+	 */
-+	list_for_each_entry_safe(group, next, group_list, entry) {
-+		mutex_lock(&group->mutex);
-+		list_del_init(&group->entry);
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+	}
-+}
-+
- static int bus_iommu_probe(const struct bus_type *bus)
- {
- 	struct iommu_group *group, *next;
-@@ -1959,7 +1980,7 @@ static int bus_iommu_probe(const struct bus_type *bus)
- 
- 	ret = bus_for_each_dev(bus, NULL, &group_list, probe_iommu_group);
- 	if (ret)
--		return ret;
-+		goto err_put_groups;
- 
- 	list_for_each_entry_safe(group, next, &group_list, entry) {
- 		struct group_device *gdev;
-@@ -1969,6 +1990,16 @@ static int bus_iommu_probe(const struct bus_type *bus)
- 		/* Remove item from the list */
- 		list_del_init(&group->entry);
- 
-+		/*
-+		 * The bus notifier may have released every device of the group
-+		 * since it was added to the list; there is nothing to set up.
-+		 */
-+		if (list_empty(&group->devices)) {
-+			mutex_unlock(&group->mutex);
-+			iommu_group_put(group);
-+			continue;
-+		}
-+
- 		/*
- 		 * We go to the trouble of deferred default domain creation so
- 		 * that the cross-group default domain type and the setup of the
-@@ -1977,7 +2008,8 @@ static int bus_iommu_probe(const struct bus_type *bus)
- 		ret = iommu_setup_default_domain(group, 0);
- 		if (ret) {
- 			mutex_unlock(&group->mutex);
--			return ret;
-+			iommu_group_put(group);
-+			goto err_put_groups;
- 		}
- 		for_each_group_device(group, gdev)
- 			iommu_setup_dma_ops(gdev->dev, group->default_domain);
-@@ -1991,9 +2023,15 @@ static int bus_iommu_probe(const struct bus_type *bus)
- 		 */
- 		for_each_group_device(group, gdev)
- 			iommu_group_do_probe_finalize(gdev->dev);
-+
-+		iommu_group_put(group);
- 	}
- 
- 	return 0;
-+
-+err_put_groups:
-+	iommu_group_list_put(&group_list);
-+	return ret;
- }
- 
- /**
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
--- 
-2.43.0
-
+Konrad
