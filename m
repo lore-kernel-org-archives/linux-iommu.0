@@ -1,149 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138730;
-	b=BEIvpG1mkl4PYp9Ja1hZVoboAi3FTxlBSmRjoOw9UhBzVE3+HvCjxfFD91UNNFDAblUZ
-	 jNERA8jGkJVR8ylWClYEYP7tI46xOpAkrQmnCIq0cevORluvDi2//r31cdHQJk07H3gHp
-	 5023J6SaAHLs+XVpraCbM9bvjhrnqHEMkiuzALHhcas4NBJpdu1iY+2r5s56RcfzIkgZ3
-	 Mdv/nTuNiRyyn70UJ0CBbwnp/dBvDt7BJecd4iA3Z6g4mebYgQ9avhF4pBd5k8SzZTJws
-	 5HNfFWmGE/ZgcRVZnuqh83/XkEFjfrkJtPQ7uDvRDw7LpNw7rPOrCdhs3abosTMi+wQ==
+	t=1796138844;
+	b=uHVDp03c2Lb+o2Cb+ftpYcpTxOCTWglQaPYxgfQan/6fAYVHUt6GQeoTpfGZtkzHCCR5
+	 QKS1YZQJGXA1Cx6++/Fd0920VJa5wnGlUmkNrROpwWCzrHv7Cf7T+ZCTda5QdhqSKnfw4
+	 tzNnaQY8IrBgfeiBrHetEYGjY91Tx5J02SL8Hvdi+1jVlE+R6l5Xkb8suGFLY19MThobC
+	 7A64S0PWBJHjKDFcutfYRa2v2yG2ARPDB5HiPozKKU3cCeucAWSXKe+Wxv9IDgNaV0RPh
+	 HhWQDTzWZRSSSl6ot+pJNWMmowrrpj52aOdrSmBM1PB077bm5ulYuQRaHkVffWDSm8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138730;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5qOwTnbi3p5z+1W0QlFPO69v4Q8Gq+doCqi3hPHyhK4=;
-	b=OokKuKNvQJAbbiOe0JvncggIbwq1K0/WmKUTNBXWeQ/+2jqwAkpwVa2klUS+TwCwrKSu
-	 Y6t53mRPDhSMcEwQ5Y0sxGDt9t/zlBa5QtJw1Y0R4YTPvP1ChucdFL1Da/CSwW8ao9LTg
-	 k4bUGOxzt0/Os4vxIxNg75Zoqmg8AjVU+wNOxKESDAvjsflzbHreUtbWP6w5QuwZ+LZNg
-	 dSP6GMw0T5onrIXsqVuUrMUvsimJuNe/buWEyYrF349k11jLRPiHhu4Wjdr792GydER7q
-	 jNFEGFkfKZAvPza/41W6KgXmXirsrMoh+IdpuOv37dcHeBlsLLrmK0uDDA4ldYn610A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138844;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=lpTOyWuoLAqpT8mJSE1JegeZMRbjuycRibG45HkE68c=;
+	b=BdSMJZr/oRCQ4ZnEic5faLd0H3A3iwEOw2rO11zogjbIDRzP97QAGhHTBLJRJdhG7EYF
+	 s0TejaVQ6GftsW25vjdAj94rVo0f5w5b0T28dvD68kcxlwdq+FASi6xzF36rXo62D2cq7
+	 okRoGBjbjCXLELxP57XFuMX5wvBDkMXkh+YGY9U6TgZ8xCJS6TCEJ6YW3Sk5yC9UX6des
+	 oM6CACjOW/mlMlLeH6Y3LNqm8nVYAHxhTElw1oQn2TMrYxX1L17T94U/9BmPSYR6N9fkX
+	 PD65TEx1JmwihQR9zkMSsWV4KpgM4wSF2S8ylKqEBG47XBgEtAS38mUZjklqwYAJQ0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d+vpJxcd;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dmarc=pass header.from=ahmedabdelfattah.dev;
+	spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev;
+	dkim=pass header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=jKhy3Sjz;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=bk7+wmsQ;
+	arc=none smtp.remote-ip=54.240.48.64
+Received: from a48-64.smtp-out.amazonses.com (a48-64.smtp-out.amazonses.com [54.240.48.64])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BCF606A325
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 15:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BCF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99A7606A325
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 15:27:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A99A7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ahmedabdelfattah.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d+vpJxcd
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94961d90b79so1182468985a.3
-        for <iommu@lists.linux.dev>; Tue, 01 Dec 2026 07:25:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796138729; x=1796743529; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5qOwTnbi3p5z+1W0QlFPO69v4Q8Gq+doCqi3hPHyhK4=;
-        b=d+vpJxcd/FPji+9wD71vSvtjzIjqTwj4foH5l8wn8PydlnVZNfGul7IMrwcyhL0A7i
-         5DD+Zu2A6Ug4eyExZ2IaclMvoZXtJHkh9OqSbWCipirAIiWb342o0OyzkOMKoH1t815/
-         qQc34jKzUMtUQhrQ2ueh9c+ohJTJViorMwfqc+zQ92XX7TsVu72F0KGDZrNdTBpgCZhQ
-         VqG1W5FFy5JY6WPTjb+m+exe/B8fLDr21UzzaTUFL+HV0kCh3gZ5Q39zeJs1113uTpnw
-         g4vlZl7AIT2svRf73ypHZvXtavpBAxEyMTK7viIqEBmLnmElSAqi9Za6BV7+BQ6M7Jui
-         UOCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138729; x=1796743529;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5qOwTnbi3p5z+1W0QlFPO69v4Q8Gq+doCqi3hPHyhK4=;
-        b=mz9Cs0cA85QoxSfhvamzj5RBrrmIIBAdqbW1ex6bRAGdunbysfHxHJz5/jWb5gN9TE
-         +YGQsPloJf0KEZ+GOiOZebeUVLJ94WMt0TvdKU2Y5VH9MYFDDVgCrmkmF63MBYeUGztp
-         3O6eD8is8b3oJvGzFZweM7zHuxnjNBPxfGZ2VwRsqRT3gVN6659urZDSz321ziX/7nl2
-         ZSDO4cdcyWSFm4uG/uHbmedfLBDdoo/ki2mgTrsa6myU7YC6PiRG60J81tk7TMlZvdNA
-         lSzQTZcJuEHGo4eSUu+LCDB67+5nF1ihx/i0UHYrR6WnSNMBpPCybPPETaTKEjI421UL
-         tm7w==
-X-Forwarded-Encrypted: i=1; AL+hErFHDrRyK57QFpoYmlEfkd4OzCdrLvdW50CS1Oq+UucP5P9ZIlm+gSAZkd9enVMw348ix+FLIw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z91SmUrkQbhApxdxMTxrrSq0cwqrqEOinBfZnezvfk1vGXYpXfN
-	tkHWxbE9CvENIerOwOczXL3AlVpD4u9ggyrXM/S9m0RlwP3C5QC+0WodcJ7K75hroNE=
-X-Gm-Gg: AZFdTZfcAsH67uOxdz2wDqaPvRSmXN2SmAIYE4i3Ch6Gd9Z98y/zeewk/rLj762dVFv
-	ujQOHahkPILpD7rnahVBAYnEg+84nQTsUYoMH95cWaugC2sxl8LLLJSPCYVWAb+6Z2cbip4+wzG
-	jVYrCA9Xehlv+pcS67lWHSdS58tqSaxOp21hFsMaYSr6pLxL9aGf+sx/HRBuwY7ybZztfeYaM3h
-	MNTIlIIv2A73UUWMD5B3zTCvA0ynEXHBI3PVWuREov402b5Pt8viqnn9XJqD0VfxtMslQQKjBqh
-	0aIjX/RqXlEahj3asZ4sgi41LZzV+q2W4dVAQMn+aWToBJ8iai2dZSBZZjCaiOjzbKYAZ5lIckl
-	BWBhJlCzvnD7clY66V8fWydnRyHDWkGIcVLhAk1y0Uh7hOuurfuuSR2RzNcxhmmr7g5oJrPY/9z
-	9DTNxd12karm3zJfMXazz2A9u+Nrq3BBP+qFWjHF2VQJ7IpnOMxQouSISao2jgvr1isy18u6N2A
-	ImxkKNDadjWA8CBA1bnpVx288o2pXuoeHNJxVMJ0pWqCKwhZpjOGm0aHjOkkFy3bE+3t0lfxSxg
-	4AHj
-X-Received: by 2002:a05:620a:1312:b0:949:7acd:3c47 with SMTP id af79cd13be357-949ba69d1bbmr6634159385a.0.1796138728868;
-        Tue, 01 Dec 2026 07:25:28 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb35005dsm2847982985a.11.2026.12.01.07.25.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:25:28 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYPjT-000000012kI-2U8T;
-	Tue, 01 Dec 2026 11:25:27 -0400
-Date: Tue, 1 Dec 2026 11:25:27 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Brian Starkey <Brian.Starkey@arm.com>,
-	John Stultz <jstultz@google.com>,
-	Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-Message-ID: <20261201152527.GI1856591@ziepe.ca>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-5-aneesh.kumar@kernel.org>
- <awQd81MwZqi55gf8@arm.com>
- <yq5aa4mybbmv.fsf@kernel.org>
- <20261124134621.GI9566@ziepe.ca>
- <awhVoDXluqpncgcd@arm.com>
- <yq5ao6b83o6y.fsf@kernel.org>
- <20261201132156.GC1856591@ziepe.ca>
- <yq5a5wxd5an6.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=jKhy3Sjz;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=bk7+wmsQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=ahmedabdelfattah.dev; t=1796138837;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=lpTOyWuoLAqpT8mJSE1JegeZMRbjuycRibG45HkE68c=;
+	b=jKhy3SjzgHwgwGfKNz1Wuhw4b3KnJWngxNnYzJ3IwJCIh1DKan/cb1NDmeLJM4es
+	s9mB4fzuyIghh8CwH6Ing24HzqbbpJxXuj2jRTRMsr5kTkvTvFsk+JzDLy3XzMG2cpv
+	2YE12q0x2Hl4Y5lDn+hCtN2hN2WF9h1Z+leFrLw4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796138837;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=lpTOyWuoLAqpT8mJSE1JegeZMRbjuycRibG45HkE68c=;
+	b=bk7+wmsQQ37dmiLdL12tzmwIGnckhJ92ALI0dzHaSjglAlT/1Ci/gJCIjgi+ah7C
+	gNDLixIexf2LPqbsyIXQEeO/jcjvIW/ENoypG4x+pfbRcVJ8ypU2cPwocBg9sggR51i
+	LN6ig7//VzF/XqBsYtAC/uFgl82i46una1fg5Ev8=
+In-Reply-To:
+ <20261109-iommu-vtd-sm-bridge-alias-v1-1-76704f658dc3@ahmedabdelfattah.dev>
+References:
+ <20261109-iommu-vtd-sm-bridge-alias-v1-1-76704f658dc3@ahmedabdelfattah.dev>
+From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+To: Lu Baolu <baolu.lu@linux.intel.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>
+Cc: David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, 
+	Kevin Tian <kevin.tian@intel.com>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/vt-d: Set up scalable mode context entries for
+ DMA aliases
+Message-ID: <010001a23237a5a4-49acd4c9-6364-4bb2-9399-86acf089e022-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Tue, 1 Dec 2026 15:27:17 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -153,34 +74,19 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a5wxd5an6.fsf@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.uCKvsN4fow5iTxhgdfCiLkD52dLS8e5zeZeNIHIyObThYgWj6io55JEpA9Lr59BibvMHOQwybONW0pi/CZ0koY1A1i17AG2yWEV8SeTaUDUkRN5zlcaoQEhviEafOoOqtPZhQs319GE3nsx7+JZeBdmAUyq6td6+kg0Qy2oXHvo=:1.us-east-1.pAEstvQcjyhQNKGKcgSlzI7SVR8ZSG5wSmKwiz/A8Dg=:AmazonSES
+X-SES-Outgoing: 2026.12.01-54.240.48.64
 
-On Tue, Dec 01, 2026 at 08:08:21PM +0530, Aneesh Kumar K.V wrote:
+On Mon, Nov 09, 2026 at 03:20:52PM +0200, Ahmed Abdelfattah wrote:
+> In scalable mode, devices behind a PCIe-to-PCI bridge can't do DMA at
+> all. Their requests carry the bridge's alias requester ID, and the
+> context entry for that ID is never written, so every request faults:
 
-> Yes, the allocation size is a power-of-two multiple of the sharing
-> granule, since the sharing granule is itself a power-of-two multiple of
-> PAGE_SIZE. However, is that the clearest way to document it? The code
-> does:
-> 
-> 	cc_shared_round_size(len, &size);
-> 	order = get_order(size);
-> 	page = alloc_pages(gfp, order);
-> 
-> Would it be clearer to describe the returned alignment in terms of
-> PAGE_SIZE and the resulting order?
+Gentle ping. The check in pci_pasid_table_setup() is still there in
+v7.4-rc5 and in linux-next, and the patch still applies to both as is.
 
-The API is "The alocation is aligned to the request size".
+Is there anything you would like me to change?
 
-You can mention it is over allocated to fit the platform's
-shared/private granule so is very ineffecitient for small allocations.
-
-> The ITS code already sizes its requests assuming that the allocator
-> returns memory aligned to the allocation size. Since the new allocator
-> preserves that guarantee, I thought those requests would continue to
-> meet the ITS alignment requirements.
-
-Sounds great
-
-Jason
+Thanks,
+Ahmed
