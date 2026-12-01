@@ -1,116 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796078707;
-	b=ooKpu5x+D+21ooZNMfP66N4+MHfPGR2wElM0bwYHeM7fnLDooxzlI48cfkIR6nRNKjfg
-	 6iTZsp5eh0p0qjHhMb18fBforn4TVmFcu244CQXr3+HYOUJCZEwdcHqEgV5DND/srqA0O
-	 i4Q1C1YBfO5L8EZQvsLDCkhqnxVbQYYfDlquZlvQLlDAR2/H//TPN/tpNbA47blqukOLp
-	 FGZgAGfEwpxZH3MGrtEXcf0fOCyeiV4eGZZoUbiNfctt5lMO6YldXHaBUWlsAronZ9iOf
-	 rAP6Srzhay+nLyEvuSiKdcKl+F+BZx5M3043ubI2nNIsFWb68ow8lpkFHSGrGHPPe/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078707;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HR8nKCFftd7vFOl9Elh3JY0GNmXCathn4exK3VcO7Mc=;
-	b=38/1IqaiF/6wzMtYKNAmS19Tgiccrk7zxdy6mY0rzX31L8B8VnaZfFU6FdWPZVyB9sbg
-	 1D5sGc7BwsUrFhUo4qQrxMNnI5jCgwcbAeOB700fhyjmPsTsM1CbZf/VXZbT718k1GGuV
-	 xs4A8rgWPng1aJ49+4N4j7IjsS1Snv5hzzximc6snGrU28W/17UkwihCN+4MoUb0N2ivq
-	 GJLbBn47bFpHgOXDA6M1pZed5Qds+m9GRUPG4qr/BW0U+Qe9BnyPsI98LX7ol7QBbI09C
-	 8kSywnU5qG9jpCQx8aTDqkDEFeiS+Y53zqTiHTTpBDErlAZKWGnXy60bjffIrJYbnuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HEqBVi1H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.40
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010040.outbound.protection.outlook.com [52.101.56.40])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=8.221.36.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796089704;
+	b=Zd/1OV2jz8og6ULraN50tca5ROMiTauj5ZJRWAW/r0LVCzAOPTtioaABhApM3Zy3DTzH
+	 B6tQcfNJKg9L0JhjjgljoZcYTve35tzVFdJAGBi7Df8pJG5U7OpWGHQm5mysVagpb4qqD
+	 nTfGGwlFQR+MOk92e/GIHHITDdlIF8arIra2JcpDsBp5a6//qy8GRgrcYTvCkGmJrpxSH
+	 b9yyBbXG1bgsGqPVQq8YW511wlWMuPwB4v0l0pXHCdgmzqpJbyYP5WxjrbfiG7Tx2DQmS
+	 O2KF1JZ9SPuP3jMqPra+fh9RqtKN9cyrXPzeSq6YyU39K5UcgtQm0ctXtHgrxDd4tQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089704;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Ja8nFbDex7cTNieKA7vZh6L/1V0zfUUv5QDQvF8ccv4=;
+	b=QrRYcrpJOFPtePDaLleZ0VjDA+BB74PvW1R2nx0nMs+rqnHaNMTKXad7gpr++L1PQ2ZC
+	 b38uhxoL3eA4Rra8+0ZehQmxq5o5Ga30GK4NH/TyNf1QLyWi4makQrJkGZDaCRRXA5w68
+	 rPb9VBgkokJBNuRwssf0G5RKYA/KrmkVZ8t6YFgqp5P+iXq17R5JMjlfyR8ZTX0BXzagW
+	 S9EgIiD6BkG3pGu8yEIGb9wtTsJtpsJUMY8ZLvvo5loRsOC/knfiufhvUarc2EQOmGwgn
+	 fkgggOgQjpRVhtnWzk1HMGTi8W/IUw4QeO0fSGtrx5H4euHZQAXWMYICeFBupvtVOGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="L/cgjIP2";
+	arc=none smtp.remote-ip=8.221.36.198
+Received: from mail-m822136198.xmail.ntesmail.com (mail-m822136198.xmail.ntesmail.com [8.221.36.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B69606A320;
-	Mon, 30 Nov 2026 22:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B69606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6965F606A31A
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 01:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6965F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HEqBVi1H
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gJ6J997wGP5Y1ILRkCgR+OOOw+zuJlQIT0/etc5+fjIvJyg6cf1uwls8PPHUh2oKxKJl/Z+2H57Uvd6Hb3MdlBWuBeWcsdei1aYh9mrv4QpZj0eQ/szZPLRYxUDkvKWApdLmdk6z/U/g9UCOz77XKraNCjtw4bLmZQgxpQePrcP1lvZAuQpFNn4Lum8vhWlr30yU1/x751z++PI8Brdj8eE0SSm0xAXWKhN7Tfh8xfjxyBOQ4NuPitdiSg86smcKlhNXfVBqbgl7TpduYR0VbiRpy8JONM4qV2dU86OsWGdQ3Xykjk5nQU2s9k0U+63BpqTRhXrHowxfYTaX+ppscQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HR8nKCFftd7vFOl9Elh3JY0GNmXCathn4exK3VcO7Mc=;
- b=tBfNnnciftMqpyQSHMxVoGwxBmwS6gUL5SEgVTecr9RxywYfKuZWJUyAGBTMqBZHBdmMwOMdEfPCCUdG+TD/bLUvyevdN63JKmIY8FqmpRQHnbvnhas5TmNygVawTWpXMzHLJghH9vdc3oqK1en2Ct0Ma+FETyGbzTKO/2tmBFf+G6XSuPSUjFuVWlDD2IdkJnDbZ5dUW6tv0vu50uKKJq2DwjKirG9biqqj/8VHuGsNVfsqxw1gVH/11NdBsLZkhmsyRIS0Pf8hGZnCgAtJB1XJt/Ej+FVgsMEKQEWa+6QDs2rOg8FhtUtdaqSrWkMr/tey76a9qT7966tHtDpZKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.233) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HR8nKCFftd7vFOl9Elh3JY0GNmXCathn4exK3VcO7Mc=;
- b=HEqBVi1Hv3yvAEkaXUtXk/HpFkzDWYyA1oDq21XQj9voEGYAzRjieqGdi4J9SpnAj+DtrJQK5ZvIkjsyLrFVBjQqyvtpTmlWeNxr3yNO7d6D/NjG8tqyxpP5/FRWR1L7oAPXydCVVOppdM0cCnIkNa3r1RE5tkbkXRhibP1N+RtEq7M3hlYfRhxAXAZTR0YOvhxnG2nl53GRCpejS7Y0mgIjXcQQj0aB7KbWIgEa7hfhZ+Ju7H2BscvOAR/QeqcK2JoGL7QjKqdEI2GlxMjHK6C4Ym5JMpQJvhmToSDEjPY93jz9qeS0D6DzUj7/KY5lASnVqjLQiEu1GiaXYz9zeA==
-Received: from CH0PR03CA0267.namprd03.prod.outlook.com (2603:10b6:610:e5::32)
- by MN2PR12MB4207.namprd12.prod.outlook.com (2603:10b6:208:1d9::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 22:45:02 +0000
-Received: from DM3PEPF000265BF.namprd03.prod.outlook.com
- (2603:10b6:610:e5:cafe::4e) by CH0PR03CA0267.outlook.office365.com
- (2603:10b6:610:e5::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 22:45:02 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.233) by
- DM3PEPF000265BF.mail.protection.outlook.com (10.167.23.180) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 22:45:00 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
- (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 14:44:33 -0800
-Received: from drhqmail203.nvidia.com (10.126.190.182) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:44:33 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.182)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 14:44:31 -0800
-Date: Mon, 30 Nov 2026 14:44:29 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, Robin Murphy <robin.murphy@arm.com>,
-	Will Deacon <will@kernel.org>, David Matlack <dmatlack@google.com>, "John
- Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
-	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
- Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v3 05/13] iommupt/kunit: Skip test configs without
- supported features
-Message-ID: <aw38TWmjLf6MzZO3@nvidia.com>
-References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <5-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=L/cgjIP2
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56972792c;
+	Tue, 1 Dec 2026 09:48:09 +0800 (GMT+08:00)
+Message-ID: <d8fb719b-c30f-45cb-9f20-4dece304d8ff@rock-chips.com>
+Date: Tue, 1 Dec 2026 09:47:54 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -120,45 +48,113 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <5-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265BF:EE_|MN2PR12MB4207:EE_
-X-MS-Office365-Filtering-Correlation-Id: b38db505-4366-4e25-782e-08df4f339116
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|7416014|376014|23010399003|82310400026|10067099003|56012099006|261026121527099003|261022075727099003|261021135927099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	OsinrDI9uVnXEcFFRk9R7s5oDVxzz+s/DSbE/UgNCLdJyMfw1vXvc4eeoKiS+pByv9guwZNhAFu1PX8JIBNOHsu2wKv6TNhfU4R/I5lecvnOXBJ8amDicMW4LLk+m9oor3VYMuGMWnKJfdXXkvGbUipoWWYHCkyg7w087WaFsmibBC9+ls1j/a5IQzYc2Y1DhSuzvOYDGAZyOb/GGLTN3/HGDnq/0a/4Fo2/fK0dDZn9hgiitgU0PaLQEUlDAMKrd0kmt3X3qNkAeA2bNAzWZFiKzY/MIpry2nR+C58mn7nvZ0Kcn9OFmyWUkSdRj+Sw3BWsqmnGVL1YfpTpzWEwZTYV0+tqvFNbqqmt5Yl8Gncu8xp5LGllYchfeb1dzEj4mb4Jnp1CUVEsinM3j5vBRjaGfgO1IUm045iADKp/huGxlu484ftyIP6tS7nT0l5F/Dc/rRd69dLKusA5OedIEV0+4dCOkKyCXGLstyr4eotblkIc5IjObboqTOuUB9BOSbHNdLpsl0XGmpNq4EGrd4KCu/xzVow07I+OX1ZJ67lLQAg8MdC7Fh+FL9RbjH5L0q+GM6gSF2A1NofmDSxMws+O6o/wrd+byOfjPFCjGZktf1EMqlmT0J56jWQdeqXec7H8Z1sMwDCElmqQXWRWWRIUIDgrhlm+sT+/DVEm29zdQzvRjku5h+HWKZfC5kR4
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261021135927099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	+eTJZWvyfL+eu1lWY0+4sa0W3C2Ry2pnEgDMWOt8wBaE1fiLw2M/AbSTewpW+B7sRKkhJg5pF7XL/oEu+mt1zThJ3E2pR/t2F7tmne9e0GA3CDdQvaU0OX8H5ClEK9N+SiqQWYW33Zsm7rhkeDIIguzgIcj+wJK9qb/ruMM/owPS0pDPIMxTPQpSi0WzSfLpR/dsKv25uPbI6fiL7vNOt4zYcbRwD26B02NsyBZHFTK7C9OaPCpyFO6hueGTvaJl0UoV8an5/CamBI94W194AGHqp0xQe2Jr12aZIVhQD8Jgst4SlNXxZAE0HrNpoQxS47D7ciuLYJ3emzedHvieO37izk84M0spDP5r1hGv1RZpruSlVR0XxpfA4+lybYeMIhVevLqfn7TkqAftM1H0JVba4F4A+3ih81UH/G9ufNZh0mq5SEM9InapXoWjH56t
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:45:00.4764
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b38db505-4366-4e25-782e-08df4f339116
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DM3PEPF000265BF.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4207
+User-Agent: Mozilla Thunderbird
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Robin Murphy <robin.murphy@arm.com>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+ Andy Yan <andyshrk@163.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22f49b41f03a7kunm35395d6b1463d36
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR5KVktCSkMeTU9OShpIH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=L/cgjIP2Ge53y+0eZG0/kHBMR6hXRM03r1l/JRDVmfKylUuLeEucJWWY6YNV47/7XK02UaY4qxmLwE2RhxvPCjN9OZuwuwyv88/A5qEbLaq39g06TetGM4qrgzkceD2qyXZkazm3/GpjW2JI7fYazyl9Vv3LZEMVqCCfDPjDRzc=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Ja8nFbDex7cTNieKA7vZh6L/1V0zfUUv5QDQvF8ccv4=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, Nov 15, 2026 at 07:30:35PM -0400, Jason Gunthorpe wrote:
-> Some of the tests configs can test features we don't currently enable,
-> like TTBR1 on ARMv8. Instead of blowing up, skip the test. When
-> CONFIG_DEBUG_GENERIC_PT is set all features are force enabled during
-> the build so everything can be tested. That is the normal mode for the
-> kunit.py runner.
+Hi Robin,
+
+On 11/30/2026 7:40 PM, Robin Murphy wrote:
+> On 2026-11-29 9:38 am, Francesco Saverio Pavone wrote:
+>> Hi,
+>>
+>> On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
+>> v7.4-rc4 logs this around the VOP bind:
+>>
+>>   platform fdd90000.vop: Adding to iommu group 7
+>>   ...
+>>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+>>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
+>>   rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
+>>   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
+>>
+>> Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
+>> and never stalls. The stall lines and a page fault come once more
+>> about 13 s into the boot.
+>>
+>> This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
+>> Robin pointed out that resetting the IOMMU while bootloader framebuffer
+>> traffic is still going through is a problem of its own. Lucas Tanure's
+>> PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
+>>
+>> What I traced here: the firmware leaves one window enabled (Esmart2 on
+>> VP2) and it keeps reading its framebuffer. Paging is first enabled from
+>> the IOMMU's runtime resume, the read faults because that address is not
+>> mapped, and the stall times out. b10d5920cafa acks the stale fault, but
+>> the window is still running and faults again at once. A 7.2-rc5 tree
+>> without that commit logs the same two lines. Jiaxing Hu's patch from
+>> 23 Nov [3] does not change them either: both banks report paging
+>> enabled, so its check does not trigger.
+>>
+>> As an experiment, on a tree with Collabora's rockchip-devel on top, I
+>> disabled that window, put VP2 in standby and waited for it before
+>> letting the IOMMU enable paging. That took 22 and 31 ms in two boots
+>> and the two lines were gone in both. The hack does it from
+>> rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
+>> post it for reference.
+>>
+>> Where should this be handled? The driver has no get_resv_regions, so
+>> iommu-addresses on a firmware framebuffer node would not help today.
+>> The reset that Collabora's tree does in vop2_bind() comes after the
+>> first paging enable: with it the page fault line is gone, the two stall
+>> lines stay. Or is the firmware expected to turn the display
+>> off?
 > 
-> Reviewed-by: Pranjal Shrivastava <praan@google.com>
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
- 
-Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
+> Yes, strictly the boot protocol per Documentation/arch/arm64/booting.rst includes "Quiesce all DMA capable devices [...]". However if you do want to properly support live splash screen handover then someone needs to hook up all the relevant reserved region handling in the IOMMU driver. The difference since 2023 is that we do now have common DT bindings and core infrastructure to allow for doing that in a standard and fairly straightforward way.
+
+I think you mean this series? Thank you, that's very helpful.
+
+https://lore.kernel.org/all/20230120174251.4004100-3-thierry.reding@gmail.com/
+
+
+> 
+> Thanks,
+> Robin.
+> 
+>> One board, one firmware (EDK2 v1.1.1 for the ROCK 5B+). The plain
+>> v7.4-rc4 log is from a single boot; the Collabora-based tree shows the
+>> two stall lines on every boot.
+>>
+>> LLM agents (OpenAI Codex and Hermes) wrote the instrumentation and ran
+>> the boots on my board, and Claude helped write this mail. I went
+>> through the traces quoted here.
+>>
+>> Francesco
+>>
+>> [1] https://lore.kernel.org/all/20230330131746.1475514-2-jagan@amarulasolutions.com/
+>> [2] https://lore.kernel.org/all/20261114133738.52817-1-tanure@linux.com/
+>> [3] https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
+> 
+
+-- 
+Best, 
+Chaoyi
+
