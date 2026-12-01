@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095320;
-	b=aqd6h6sfEksYrUsMe44cmPpKLc9YV7BeRE0BOWjxcGsjm9LgaF6dJkf1NceUh3FtrSFp
-	 2P8pbjTMpIHxKos6ik8scdyE3m2goReN5vudpzgs0yDmYt4T2pdcAlC66qi+nj7XAjdub
-	 o//ay7L6MtgZXmdTR8SQL6xGYh9jLBEs57ljDU9Wzq5GKK3/HmUeM3rtfrS+Eu5+FLok3
-	 5U/GkwFmmhyaq8BHa4QvPrecc1p9gxeYJWo98+MwB+T0iKcnbfKQI5/uxnX7ijR+GpQDk
-	 r2Z0zPy+QpnTAmJUm8PgWp2GK3B3XFRdWNfSH8+Zc3qmZ2eilcG2lzoc+DNai6XErNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095320;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hPd8ssrnl+ANRH3jVUd2MKAD9Kix12Vf6ubbOUiN0/A=;
-	b=D2tmank4fa2NQ7K03ppxNRMtb5/IBLGCSS9P58yZ3Fipwg9TQbSd/6OIZXv2fP4sBUen
-	 MaTaJ/NyuuRJHIS1lI9VGiqcfZkqhXfUA5KS7MCutIAoxs95ZMG2trP1U/29xUzX/lbjz
-	 OGceGiK+wYDsaZKwSzPklsWqV6CVh9UBKJ/BCJr1YWrGA+5v4zpS1bfw+cihRKu7nCqdk
-	 tXEIoQo10DAMuGdlcGxB/MGU1sED8DGK2q2GGb5qBdwY57732ee3VQ/T1S7a7RyyRFQwo
-	 OiVmPduhABxAtLE1DypsJmFsPmWOV+SX80VXLQzQkOg5RMo5E61ZiinNW60UkVfW4mg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxMCtENZ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796097955;
+	b=BR76xozLo3YjBhda2KLoJMCoOAS5XXo30ye8oDUMDDw+o1gKK5eay7a7JLHIGjDV0yXT
+	 jecxocuKp9rdzIyrzLFTSnQipsY8p9YHjKqgRE1Cj2pSAhUMpuUe2faZjbyAgmKm/RG6D
+	 l3ku1l4Vi5Z4lgJqcVlF5qjQnFThi1Viv0Ik4qWs1Z6caVqotK5hLGfRqT14uvHzkD9xM
+	 mfTQVHsqrQ8fzYT4tMqY/SgNSLlNy9VShVYa7tFxkQ9lXN9380YR80UwsOBcDopDSK7Uz
+	 Mk3P7DxWmZ917F/5F+/snSIHicdlTFqeckNU93TugCGeREOb1s4ulWgL9YmAMK0Jvqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097955;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+	b=YqxiQ74RPvLIEwmOnK6dmzq6SHxuvvOO7TTozR6A68ACWjPKLlFwzqC9kPU2AJZmkw9R
+	 9FIXlS0f0oZvhagamUNmh3uZzWlP4dEnRxABi0LFu9B7fN5d1TXmjCF/rwyQ1waYdvmC9
+	 4Mf3fY7fdceq63MRPGeiiG2lzlzgi8N/eRjimAKkLPSifOcNtesJMcfaK8JCDwBHt0orU
+	 OJsIPqDGVnieem9sLZ065YCGRz0R6cjznfnwWWOEiYKasdKovzZtA4q2KboJTnHyyp1Ke
+	 fGCu7mH3yDTT3iwumirNZLOYNqBdg7XBhcrk0p7iZ6oiXBQEffufqrisv9t8gaJy6rw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7W8+fk3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B3B606A320
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 03:21:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B3B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95A8606A31A
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 04:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95A8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxMCtENZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7W8+fk3
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5361e313e63so157554171cf.3
+        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 20:05:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796097954; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V07TVir4msH0r0pqzZ1bxd4TOZiJLm21+KS6fj5NAoceBUTmjcEgxEebECm4TKTsa/
+         euQeRF6laPPvbJihn/PpXv1/K7K+0zEEUQ/sUcd9NbKAQK66nQ95hX2zS2KsqKsYhZO5
+         UznK9Q+Xv/beIVjwZznBK2MwNVEj3HwTlFAQp0/iNfjtS9QC6tnj+Yf9jxdk3dWE8Bnu
+         /jLQG/Gh7whkmDeRZVo39veaPggEE70K1yYYOs6JPwhC15XISyynPADbarAgWkyuQ/SZ
+         sEtIC7g6/8xTf2R+NvJm08gOyVksx7yVXGS1BNoz5Hd2o99zwC/nsLsMea2egP/XZMzO
+         UKrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+        fh=IqeMTBm7mSf7YEmVImlWKL/6L+5GNzuMtbaPU+iVCh0=;
+        b=XrI3EPE9QMgRdglaKSggVOMKw2d/idkrt2vBbp+2tN/8GPxycV3jBMw88xSLv8qMaB
+         v3pGtrJ9yR/iECHaAYVobYx5Q3pulU7VSvM8BkVyWbgbMtIcprTZSjdi7EYcwNah7WAU
+         cCLu0y3NmtohUr4wPcEPOf+8rTj+hUsASBIaXQ1i8nW/SOzuMP3hMQ6ftvMNltRnVRyK
+         RgGMqP1COb2gWtCFSU+pKz9O2xW/jzKzx42ehULVV2HYdZ6PmBAgKm6EH57hnJjX40OJ
+         MDVzBuLpeJNzsEmcobEmspDh6hWOCGmMWGYkb1dMJwyHNhHA6bCXmfALkwL4cuwzUzuf
+         Hq6Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796095320; x=1827631320;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=hPd8ssrnl+ANRH3jVUd2MKAD9Kix12Vf6ubbOUiN0/A=;
-  b=IxMCtENZY4PXY5gErc1wNNXaGHlWp+hmzCsUvEy6Uyli5JS/OyAcPWxn
-   Baezoa9Gh860OqoDt9RsKhahhycUAmrEEl4hDEpYZrYJJ9sCptp0MwdLT
-   vd9v9iPqLpcPRRTJY1+RVv0UU5rpo6v5CxZfXtPxaJ0VOOXIqk8R/pzYJ
-   boY3gjF48+Ows0Woz1hJ6xNhThc7Ey4kPVoM7sRzifV3TgwDCF003eccs
-   yjlHzXUbX2bP8Prq+2gzHaONiZIOAvMMQKtZ6i+V57Qgy76LLH6zgL7x4
-   8KQw1lamQxu7XRYTtGt+IqWUzJbxG0nWiams8WWHA0PQq++GPAa5Ti1EK
-   g==;
-X-CSE-ConnectionGUID: i0FKwo3uR5SZfyjmZ9TbCg==
-X-CSE-MsgGUID: QcPCVQerS9637O7/2wVs7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4954097"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4954097"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 19:21:59 -0800
-X-CSE-ConnectionGUID: C7EABsitSDazzLtWgIjZ3w==
-X-CSE-MsgGUID: 9At7cOBmTcu0H/94DQobsg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13429828"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 19:21:56 -0800
-Message-ID: <65120975-6d15-4e86-878a-a575260752bd@linux.intel.com>
-Date: Tue, 1 Dec 2026 11:21:54 +0800
+        d=gmail.com; s=20260707; t=1796097954; x=1796702754; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+        b=x7W8+fk3ReXVamxQF03jPdgLzOd+AY0iqe1YIcKxb5Cb5LLe7RQHRBA35yOE5LYipC
+         PN3ImD2Bw4hipFZz1C1v5YUD5NaNTusTdoHPabG0CLxGPoh03vi2XMBJQUYxKbDvqZuP
+         T2JvUvEIlVZt/2jFUYVLX6WQT6GzY63AwFhWg3JCxHvlHVaieuOronlJmb3HMU2iK2BQ
+         Kfs6CbHIo2ihTOklYj50KUAI4Vunkuucw8GFFSc7/AaXQM+wGW9up/wk62qRZniMTf2A
+         DaQFMHsksmIxRpeZiiIFyR2Hr5nETXmsektiLMy2aTtsYECSwXbKNYV98tZJl85izJCV
+         yO4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796097954; x=1796702754;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+        b=fX/aCY1x2iii6j5/oAJobfElxDaccci6Bdl+f3ZcrOBLSJ0M4kIDFhgxdj1SoaPTNB
+         zNJIHx7tgK0sgAtGp+pwwmA+67aC1LyYgXKsSUj/lShNcZUCMlhNbwRGl+g/Nb/lCJcN
+         5qiLegdghHDrYT2qBK7VPzbfIDa0lQdkfgGLLuLb6M/ZTvLIwTXzR9cRQaA3F/B43/qF
+         AiHWjMrGQwIkFS0xS9ng9T3Y7yQbEw5yUW0kOL67tZD74uebDuE9vXT3dtEHL5SIUD4e
+         z6pGdI9tr+9xhHs4qkLBgG0TbK7q0WoHBeg3yNoqeZlg7tJjj4lAdCTSNpeCvUidR2T7
+         tmZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFonH0frLbORbWsCi3bbx3KtXxFDx0JsvbWX1PihsqMS3YgVSnnBCvi8D1mZttlYidpWtqkYA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9qH23vVvckXQVuJSNLGlePm7552LTrwgd0SprYqsxud1Mhynz9
+	KyHYXcm5P5X1vFkhUpE7yVMyTKIfVyQhPj0tORA4MRSw4T1Dib4cxXq/qhOueUnqEti9Xu/XpgC
+	pdDdu8AA122nkrN/FzKsIe209euisysc=
+X-Gm-Gg: AZFdTZeuwcEE6MAMJKhwHVoETn5jDpWiFCPpGBGgZzbUkuoJ8v3VfV/XAOdzxEwllSM
+	Pn0AM7FaiPnmttmDwPVqUz8ihFU5nAgEVfh0mceG1edzxF09GjgGFrcPsdWxs7fH+tEJa7e6rEL
+	PF2DSXXh1d/gZcysVoCqU36ni7HqOfebAlwy4L7Wx5vTDohL2vxpU64QJzhGH5AsUFDK4xdJk6W
+	9M34es9mmtatmkpavVpOh+c9jr2ZwwFecsv66Ks1cPE9JdhKOATMXZvp1U4vnC6x7bO4T9MkZHR
+	z9iUQk3Dm2uObNmZbgOm+RQAVZnMKXVWwHIrG7XuVnq4ggjIBi4stZ0gV6Qsh8xbTyLXoWgig5G
+	xKjKaP0wHBgae2HRzxrb6J3W+18GYpixSatSiumxtDsFpRd5gm8sykIiHze1ffVucApsuP13x7n
+	x8UZ3HERIfLGQ64UtD5EaBNMOioeYN78ifoW+DuGI7WJk=
+X-Received: by 2002:ac8:5d09:0:b0:536:8f5a:64a with SMTP id
+ d75a77b69052e-55d76a75b90mr682137301cf.63.1796097953659; Mon, 30 Nov 2026
+ 20:05:53 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,190 +104,88 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- nh-open-source@amazon.com, Anselm Busse <abusse@amazon.com>
-Subject: Re: [PATCH] iommu/vt-d: Validate table addresses in
- dmar_fault_dump_ptes()
-To: Ibrahim Elshahed <lshahed@amazon.de>,
- David Woodhouse <dwmw2@infradead.org>
-References: <20261128121255.66061-1-lshahed@amazon.de>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261128121255.66061-1-lshahed@amazon.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261120-dma_mapping_type_v4-v3-3-c0183a409bdf@nvidia.com>
+ <ad46d60a-189d-4dd5-9ad8-ecfd3c90f9d9@amd.com> <20261123165716.GM179082@ziepe.ca>
+ <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com> <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com> <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com> <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com> <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+In-Reply-To: <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+From: Dave Airlie <airlied@gmail.com>
+Date: Tue, 1 Dec 2026 14:05:40 +1000
+X-Gm-Features: Aa3M54o-bpGWoABen3axD2pNW-sj4XReU30jcIVFfDxKi4ZFUmwsn4f55BVrQiM
+Message-ID: <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Alistair Popple <apopple@nvidia.com>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>, 
+	Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, 
+	chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/28/2026 8:12 PM, Ibrahim Elshahed wrote:
-> From: Anselm Busse <abusse@amazon.com>
-> 
-> dmar_fault_dump_ptes() walks the root entry, context entry, PASID
-> tables and page tables of a device that has just taken a DMA fault.
-> It translates each table address found in those entries with
-> phys_to_virt() and dereferences the result, without checking that the
-> address is backed by memory in the direct map. The walk runs from the
-> DMAR fault interrupt handler.
-> 
-> If an entry is corrupt and points at an address that has no struct
-> page, such as one past the end of RAM, phys_to_virt() returns an
-> unmapped virtual address and the dump faults in the interrupt handler.
-> A recoverable device fault becomes a panic. Pointing a device's
-> context entry past the end of RAM and letting the device DMA gives:
-> 
->    DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
->    DMAR: Dump dmar0 table entries for IOVA 0x100000
->    DMAR: root entry: 0x0000000100e0e001
->    DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
->    BUG: unable to handle page fault for address: ffff9fb940000000
->    #PF: supervisor read access in kernel mode
->    #PF: error_code(0x0000) - not-present page
->    Oops: Oops: 0000 [#1] SMP NOPTI
->    RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
-> 
-> Check each table address with pfn_valid() before dereferencing it and
-> stop the dump with a message when the check fails. Open-code the PASID
-> table lookup instead of using get_pasid_table_from_pde() so the
-> pointer taken from the PASID directory entry gets the same check.
-> 
-> Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
-> Cc: stable@vger.kernel.org
+> The problem is I can't figure out how to build that low level API.
+>
+> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+> the KVM/confidential compute use-cases (I'm less familiar with those). It can
+> only handle creating a DMA mapping for system memory for a specific importing
+> device.
+>
+> So I assume you are talking about some new API. Following Dave's lead lets call
+> that shared_buf_map(). That would need to take some importing device context
+> so that it could dispatch to the correct mapping code and a list of physical
+> locations the exporter needs mapped.
+>
+> At a high level something like:
+>
+> struct dma_addr_list *shared_buf_map(import_context, location_list);
+>
+> Where the import_context is some importer specific struct opaque to the exporter
+> and the location list is a list of either PCIe MMIO or system RAM physical
+> addresses.
+>
+> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+> open-coding their own mapping code, as I think we all agree we don't want that
+> open-coded.
+>
+> Placement selection can be dealt with as a separate topic, so setting that
+> aside means passing in the same location list regardless of importing device.
+> shared_buf_map() then has to dispatch to the correct mapping generation code -
+> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+> importing device/driver specific API.
+>
+> I could see how that could be made to work, but it seems more complex than
+> a dma_buf exporter op that returns a list of physical locations and a helper
+> library that importers call to do the mapping into whatever importer specific
+> context is needed. Instead you would have to add importer specific callbacks
+> that the shared_buf_map code could call along with plumbing the importer context
+> through.
 
-This code is only built with CONFIG_DMAR_DEBUG, which is selected only
-by INTEL_IOMMU_DEBUGFS, and that option is documented as not intended
-for production. The issue was also only reproduced with a test-only
-hook. So I would like to drop the cc-stable tag.
+This is where I got to thinking it might end up, not that we have an
+export function that actually exports anything, but merely advertises
+this provider has an object with this fd and it can export it in these
+ways.
 
-> Signed-off-by: Anselm Busse <abusse@amazon.com>
-> Co-developed-by: Ibrahim Elshahed <lshahed@amazon.de>
-> Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
-> ---
-> Reproduced with a test-only hook that rewrites a device's context
-> entry before the device DMAs. In QEMU (q35, intel-iommu, legacy mode)
-> on iommu/next, a context entry pointing past the end of RAM or at the
-> local APIC oopses without this patch; with it the dump prints "legacy
-> mode page table address is invalid" and the system keeps running.
-> 
->   drivers/iommu/intel/iommu.c | 47 +++++++++++++++++++++++++++++++------
->   1 file changed, 40 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> index 5a2e705a2f2e..2f3122b1f4a3 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -552,6 +552,18 @@ static void free_context_table(struct intel_iommu *iommu)
->   }
->   
->   #ifdef CONFIG_DMAR_DEBUG
-> +/*
-> + * A faulting device's table entries may hold garbage or point outside
-> + * the direct map. Return NULL if @addr cannot be dereferenced.
-> + */
-> +static void *dmar_fault_table_virt(u64 addr)
-> +{
-> +	if (!pfn_valid(PHYS_PFN(addr)))
-> +		return NULL;
+Then on import we'd have to go into the exporter and setup the object
+that gets shared between that specific importer/exporter combination
+and not always have a singular export, but one per import, that I
+suppose could be refcounted per export if lots of importers wanted the
+same thing.
 
-pfn_valid() only tells you that the PFN has a struct page. It doesn't
-guarantee that phys_to_virt() is safe to dereference it.
+Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
 
-If the goal is to never fault while dumping, copy_from_kernel_nofault()
-or get_kernel_nofault() would be more robust. Otherwise, please reword
-the comment to say that addresses without a backing struct page are
-rejected.
-
-> +
-> +	return phys_to_virt(addr);
-> +}
-> +
->   static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
->   			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
->   {
-> @@ -572,7 +584,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
->   		if (level == 1 || dma_pte_superpage(pte))
->   			break;
->   
-> -		parent = phys_to_virt(dma_pte_addr(pte));
-> +		parent = dmar_fault_table_virt(dma_pte_addr(pte));
-> +		if (!parent) {
-> +			pr_info("page table address is invalid at level %d\n",
-> +				level - 1);
-> +			break;
-> +		}
->   		level--;
->   	}
->   }
-> @@ -621,7 +638,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
->   			return;
->   		}
->   		level = agaw_to_level(ctx_entry->hi & 7);
-> -		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
-> +		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
-> +		if (!pgtable) {
-> +			pr_info("legacy mode page table address is invalid\n");
-> +			return;
-> +		}
->   		goto pgtable_walk;
->   	}
->   
-> @@ -631,7 +652,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
->   	}
->   
->   	/* get the pointer to pasid directory entry */
-> -	dir = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
-> +	dir = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
-> +	if (!dir) {
-> +		pr_info("pasid directory table address is invalid\n");
-> +		return;
-> +	}
->   
->   	/* For request-without-pasid, get the pasid from context entry */
->   	if (intel_iommu_sm && pasid == IOMMU_PASID_INVALID)
-> @@ -642,11 +667,15 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
->   	pr_info("pasid dir entry: 0x%016llx\n", pde->val);
->   
->   	/* get the pointer to the pasid table entry */
-> -	entries = get_pasid_table_from_pde(pde);
-> -	if (!entries) {
-> +	if (!pasid_pde_is_present(pde)) {
->   		pr_info("pasid table is not present\n");
->   		return;
->   	}
-
-Root/context/pasid tables are configured during iommu initialization and
-remain static throughout the system's lifecycle. Dereferencing addresses
-from these entries is safe. Otherwise, the driver is already broken,
-that's a more serious bug.
-
-> +	entries = dmar_fault_table_virt(READ_ONCE(pde->val) & PDE_PFN_MASK);
-> +	if (!entries) {
-> +		pr_info("pasid table address is invalid\n");
-> +		return;
-> +	}
->   	index = pasid & PASID_PTE_MASK;
->   	pte = &entries[index];
->   	for (i = 0; i < ARRAY_SIZE(pte->val); i++)
-> @@ -659,10 +688,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
->   
->   	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
->   		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
-> -		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
-> +		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
->   	} else {
->   		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
-> -		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
-> +		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
-> +	}
-> +	if (!pgtable) {
-> +		pr_info("scalable mode page table address is invalid\n");
-> +		return;
->   	}
->   
->   pgtable_walk:
-> 
-> base-commit: 1ec7c5bbcabf9a75ba3b0bc0c0e64134a965abe7
-
-Thanks,
-baolu
-
+Dave.
