@@ -1,86 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124550;
-	b=FeQY2r0axEs77MfJV0hb0167uLixcIV8bybtyxFthNgIGrU+2VLiNcocCxrDgcvFtT55
-	 aUnIJKc4P7rt1noNQ1RhGlHCKbMXfPAW6Sg4FZ5jOKefZwE4AYAZKOiuotJCSSBaYbMh3
-	 aet3OKvCugS4C/9Pe9gOYXNHXDVmFFk3an5c22i1wK1fqXZakrs996u0MM5UHTxJd7TEr
-	 fT8OfoDRKxZH8nkqOUZdk6LsfyyS/eHHNp7ZnACIJDnqUBqHDoUI9berasZDkWnHTY2KT
-	 LXdvLW232IkEOT6Pjj0Ar8OhVkJ/tudMNI4m2G8NoJrBkpix9jZLEabcklGZuuh+SAg==
+	t=1796126174;
+	b=nTEoHqkV26rWeZIMLqp5qvKDH5k2akHBak0FFHgx45dALC8uOtWAxrJnq7oRwsBzmH3I
+	 HqUoG1WlCp0SJ+1GjG5dkoWm2xzpIUa7/lz4NqZB+GFDNpvBH7YzjaUdMqRc9ey06bV1/
+	 rDasDpcNMU2o+rnZBDLJDkhEbmzfxaTKxv9fm2XsxrWG05QlSbAJlR24mbvxpD68MdJLW
+	 YZrkL2XfGlsJUZdJ2qakAHcmWiV/vuTYGhbQvRu1a5CDkA9JZ0qDtS0rJWU3HaTdErdMu
+	 MGpPMGQPrhAEclx9YT39SQXm/Chj6LYgZjF/GOlhcR/hNflaEhsqYagRwzFFOKO+5ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124550;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eHrdQkcXd4SnRaP65wuGQ7ptZn4mcji8EiSWvwZ2Z/M=;
-	b=bnCJE+YNphqg0Ymzox+/VF/rSsoNBu7Cdf1m5oCcGwtg7NcfpF3iuo16dfZOoJpACCfz
-	 f+nDJlY6wBR+JMm+qwz2XDjjQQoPCteE9zznb25dQK4eaeFQGnORwgHdggq6XttQpCTHR
-	 UUW4NSFJLcbPtvUrMsQBIEl7N2LEjLLc5mnJAepUG5PSLy3FAWVb4Oi+I950mG2n8HJGt
-	 xQV4Q2V/DoelZ0A6WTH4+03zGJBLeFMH/oL8iYICNQE1ymHnXv4OvMcrY3OisbEy34mY+
-	 rVIUF9kSUewt3JipL6e6GQaKZnr3aEO3UMLKG31qEQOaG5sJKmM+swhTFoPCTLHb65w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126174;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ROqDglMAm14LZ5zbRvXqRR2yOaFzAkZ/wIwl1bJFU3E=;
+	b=VfKlUjN+p0xrFp9AEbMO2lFyoaxdS6jyWpkUfS1vC83oWG3MXbVDc6bQheT8Pz2/Q5Ei
+	 YMSoya5yqxM/CztVc1pAkWX7s9pe6CPA3CZYyBQkJj97m9KoV14nP1h7Al9GekEjeRrAp
+	 TjymKaLTQh8Kjt9fFEwSsaMZo+YjG1RSIm97J2yGOADiIN5CWaAo7Zk9oAbJoHEkm/i36
+	 BW6T0xF+RVylLltxyjhrJbMGo0TlAgQ5wZ7r8Te8Ah5DOZZdq3j9JiYZXN7prUGFTzA5g
+	 GRVxOYXQv5kHmChILeyWla6dcaIg6zxVSiDjZgYM3fOAAmq7HwByBNuKnGCSBkNKzLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OEX5GcoT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF577606A31A;
-	Tue,  1 Dec 2026 11:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF577606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Z84MTrTl;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68584606A31A
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 11:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68584606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OEX5GcoT
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQG9s827437;
-	Tue, 1 Dec 2026 11:28:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=eHrdQkcXd4SnRaP65wuGQ7pt
-	Zn4mcji8EiSWvwZ2Z/M=; b=OEX5GcoTD+MQv5Zdu6C2bxm76+RgXNBQXMVmgMpw
-	ruQp9sLtluKLhzyMx/EtrseBmNhfVIP/JPRjcQn1qY4b1TJ65O/c5EmRZRLbvQYm
-	zf3gQen9nhJTLFwveOHToVtV6/xh+hiKBO9ogktqZCtBcu+koR7WqA4BYhZPmIN/
-	k2d3h9PfyJ43NPufIDZZaLvpxpodSNT4u3UmSoMqfoiL0FHu44MztDMNdHGaV/e1
-	+A7/GVGLbsvLmIKXOLT7B9BaVQMDCF++FWcmbLDNfmD8Z/ed5fevAiLKYehdR4cO
-	LyIAUBemu/v8leJFv3BpepDDidopOnL5UdeG7bv9kVI+7w==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts1s37-4
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:28:34 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1BGtRL065257;
-	Tue, 1 Dec 2026 11:16:55 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.243.199])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B1BGsYZ065251
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:16:54 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4253010)
-	id F0B3B5FF; Tue,  1 Dec 2026 16:46:53 +0530 (+0530)
-Date: Tue, 1 Dec 2026 16:46:53 +0530
-From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org,
-        iommu@lists.linux.dev, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH RESEND v4 19/20] arm64: dts: qcom: hawi: Add GEM_NOC
- interconnect for adreno SMMU
-Message-ID: <20261201111653.s2pfjakcnmkwpslm@hu-bibekkum-hyd.qualcomm.com>
-References: <20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com>
- <20261120-smmu_interconnect_addition-v4-19-be30526391d9@oss.qualcomm.com>
- <6yjftfrc3e5xsxqpzpab53x745utqey7ivz3hws3l34qmlxdho@jbcmzbhdq4aj>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Z84MTrTl
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 98059497;
+	Tue,  1 Dec 2026 03:56:10 -0800 (PST)
+Received: from [10.57.72.26] (unknown [10.57.72.26])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6692E3F7D8;
+	Tue,  1 Dec 2026 03:56:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796126173; bh=+uwdtW3AoBOMS74pjH8JNUI/zWedPWG3/iA+PBQTtmQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Z84MTrTl1wuVAv8OmT2yYc6yN2VGaPtaNQdUTVOj+fbBXpBlk2auFMlhVpHb1A464
+	 8PSwElZ/xIDvQlftItTrvT+JWDZToVDb67wcNZejP4RXY4yomoL+olmzi/CRJIBmMU
+	 JHK5n5MeKmxKNfhEUYpWxmzF/4Ro1/qMMvGuA3BA=
+Message-ID: <2ea06ad1-779d-47fd-aa7a-20aba129d14e@arm.com>
+Date: Tue, 1 Dec 2026 11:56:00 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -90,58 +53,92 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <6yjftfrc3e5xsxqpzpab53x745utqey7ivz3hws3l34qmlxdho@jbcmzbhdq4aj>
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfXwOmkk0fyWPuE
- QxGi//PyQ2lXzMu+IcMYNMyinHl2+WSGxczV0VBkfbtOGcFel9s30Hf0Ija0ZH+vkhegjkgm8bk
- nEYnH1/k2br6KTVXJyNAZwV5NfsxFz1HJYWZz9oAcsABd99WSBQ/m44EG/PxXHsDwjg3GosmMik
- Rqwb5TWI6eR+RWng+qDtXlM4HzgozOW8HMUtc9Bt1EDwkQyhMKc6rX80XWYBqRApBczSfvX8+NJ
- aBOQW0GUJ6IdOoihUqRJscqZ+Pz4ZVnYhrxNpMeg+HbEH1qLPty9lp2za/0fFFkzOepqVI3kPbI
- upZwR48+N8/lXskd7sxKhUI3FncbZAePVMbDgCtD9bOkzKwEX+72CkMkhXlPvSMwx2u2+ffghTY
- j+bit5sodmSJ/DaGLWbGSPSs3/6M9nUL5VI0FvB0VQTmXeWP4tqS7WfreXqlZJKH3SXA/k2bM24
- kaXY/YQYLuTbxfTU9fg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfX0/a3C/ntkuy9
- wFUACX9DUsEtI69RW9VutGp96Sadk4UCZbObZc/sn+kan/xnTHFBQS2+v/w8+JuozHWGYB3IPsm
- cvQeJX5L9rj+u3MsWSwS0WuhVYsZLEc=
-X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0eaf62 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=y26n0vliR8c25vmWeE8A:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-ORIG-GUID: kTDwbzM4fJ6FKWDxeHsxeDZG6RTAsIlR
-X-Proofpoint-GUID: kTDwbzM4fJ6FKWDxeHsxeDZG6RTAsIlR
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010045
+User-Agent: Mozilla Thunderbird
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+ Andy Yan <andyshrk@163.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
+ <d8fb719b-c30f-45cb-9f20-4dece304d8ff@rock-chips.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <d8fb719b-c30f-45cb-9f20-4dece304d8ff@rock-chips.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Nov 23, Abel Vesa wrote:
->On 26-11-20 19:11:50, Bibek Kumar Patro wrote:
->> On Hawi the Adreno SMMU GPU TCU is a separate hardware block with a
->> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
->> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
->> unvoted during sleep/wakeup transitions, causing intermittent SMMU
->> register access failures.
+On 2026-12-01 1:47 am, Chaoyi Chen wrote:
+> Hi Robin,
+> 
+> On 11/30/2026 7:40 PM, Robin Murphy wrote:
+>> On 2026-11-29 9:38 am, Francesco Saverio Pavone wrote:
+>>> Hi,
+>>>
+>>> On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
+>>> v7.4-rc4 logs this around the VOP bind:
+>>>
+>>>    platform fdd90000.vop: Adding to iommu group 7
+>>>    ...
+>>>    rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+>>>    rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
+>>>    rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
+>>>    rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
+>>>
+>>> Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
+>>> and never stalls. The stall lines and a page fault come once more
+>>> about 13 s into the boot.
+>>>
+>>> This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
+>>> Robin pointed out that resetting the IOMMU while bootloader framebuffer
+>>> traffic is still going through is a problem of its own. Lucas Tanure's
+>>> PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
+>>>
+>>> What I traced here: the firmware leaves one window enabled (Esmart2 on
+>>> VP2) and it keeps reading its framebuffer. Paging is first enabled from
+>>> the IOMMU's runtime resume, the read faults because that address is not
+>>> mapped, and the stall times out. b10d5920cafa acks the stale fault, but
+>>> the window is still running and faults again at once. A 7.2-rc5 tree
+>>> without that commit logs the same two lines. Jiaxing Hu's patch from
+>>> 23 Nov [3] does not change them either: both banks report paging
+>>> enabled, so its check does not trigger.
+>>>
+>>> As an experiment, on a tree with Collabora's rockchip-devel on top, I
+>>> disabled that window, put VP2 in standby and waited for it before
+>>> letting the IOMMU enable paging. That took 22 and 31 ms in two boots
+>>> and the two lines were gone in both. The hack does it from
+>>> rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
+>>> post it for reference.
+>>>
+>>> Where should this be handled? The driver has no get_resv_regions, so
+>>> iommu-addresses on a firmware framebuffer node would not help today.
+>>> The reset that Collabora's tree does in vop2_bind() comes after the
+>>> first paging enable: with it the page fault line is gone, the two stall
+>>> lines stay. Or is the firmware expected to turn the display
+>>> off?
 >>
->> Add the required interconnect to ensure reliable register access.
->>
->> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
->
->BTW, can you please check Eliza SoC as well?
->
+>> Yes, strictly the boot protocol per Documentation/arch/arm64/booting.rst includes "Quiesce all DMA capable devices [...]". However if you do want to properly support live splash screen handover then someone needs to hook up all the relevant reserved region handling in the IOMMU driver. The difference since 2023 is that we do now have common DT bindings and core infrastructure to allow for doing that in a standard and fairly straightforward way.
+> 
+> I think you mean this series? Thank you, that's very helpful.
+> 
+> https://lore.kernel.org/all/20230120174251.4004100-3-thierry.reding@gmail.com/
 
-Ah yes, I see Eliza also would be needing this interconnect field,
-since it's MMU-500 variant. Should I make it a part of same series?
+Yup, that's the one. The common get_resv_regions helper should handle 
+that side of things; what needs a bit of care is the IOMMU driver's own 
+initial probe and reset to make sure that it doesn't inadvertently block 
+reserved region in the period before we get to the default domain setup 
+in iommu_device_register() or a subsequent device_add notifier. With RPM 
+we might also need to do something to prevent suspending the IOMMU until 
+we're properly linked to the RPM state of a reserved-region consumer - 
+I've not thought about that aspect before...
 
-Thanks & regards,
-Bibek
-
->Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Thanks,
+Robin.
