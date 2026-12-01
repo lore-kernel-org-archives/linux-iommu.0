@@ -1,132 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142161;
-	b=2ELEco0Lj6MTDEhE4ruQoWvJ6C4h7E+0oPg02EYPyCF0ZTOdpCsFBjBGZEySJJHbxuYC
-	 F/VHbpg30TNG93chP1+BB3AahyLxWgFU372NiNyrMkILwJSyMJGys0W7A4I7Srjqs8bJJ
-	 2oph3QmfN74cHQUqyh6abjApRI1bg/EdkRmPh8wbm0nofUF0QB6MVG47Nyxaf8Mj1vFqU
-	 JcOj+HNvnXNnHmwiXUJkMh451SwbGTpaDpMqTlge5v/l1VH7hkjkGmXLBuIAoIFH+Raj1
-	 KEwO9mmLrUIssJE3hkCa/BdMgYVlPMtazZDdssQlC+OxLNxsSBggwMu9DFKwB9PSvLA==
+	t=1796143080;
+	b=WD3E6Mud4j2x7lPWMwymbu9k7rGb3QlkW/4Di17/jczrSbM3avEFX/mT62fptUfhtE+s
+	 JXT6gS32czpw1XhTTpbW7vTNOBhbl9TX0RY+1kELq37t+kteydrjSqzPq0ZQ0ousE5HhW
+	 rqXave8Hfmddadc+/MXv8lpH+UVHP7XT0Ae7HiVzoRkA1fiJDs7D3w5KS3KzMKt7dhI1X
+	 +JvUrjNwv+2PbX/I03HDyQaMW7RdchaCobRigHNyWZqnO5RHj+K9Zs/agGyzhS/iuHNSd
+	 d6hauh7I3Te1qbCeNdeLW0Ez1ytL6Xg8AdaAUM4sO6R/H4GKZzcoharZKZAhCa0ac6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-	b=BkTsuXfD9OvUk++DAXJLZKyiumfnX8Y2628b8TNhsbpUMqsCg1zKfcVJ+HFNuB6af8bB
-	 JL4WCvEB5RsrAa21ebCxbHlfrUh9moAEnhmop9luJWI4BvZkFgxY+wwBQg8fYDlbyRjLl
-	 ZlkXOL/4VzxjjNo4BdyOH1R/bq648W49oZyLf+eeR/6NEOxS8Pe82cTBtKs/qsIHYiqLQ
-	 5GEIKYEpY/JArVaNcq8W54r88wPI3dat+XuXU/7LPncDcyuMv38fnf/BQfR1b50exYQ+9
-	 YNmTS2rx0UUI76cQgNtuMtBdpcwj5xGCnxdqU6x5+OPoyGkaa6OETzqi4MnfxBFb98A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143080;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
+	b=Y1IMhtdAIqr6OivSSKewq/oZWTstBfL+FGE7iKgQw81Q/BjEN2eVIRDRydtdfs38wf4j
+	 aDtqlr0yCDonl1RGXwP3W0MgTUV581/QuKUbzduGz+TUzZZKzxg77kuxfdvvnuIVlzM1a
+	 s9UZ71AAj9yk2RJn4t5+iIzQZO+tt44LyijiZIiHT8MvbDh3Hh7SutxTNvp4pnCukZKO6
+	 a2G3d+Iwo1Oxz16jU8/4qIbmNIDnwBqL9XcUdfkFvUrWgWFbCE7djMMRaUowJ8I+4/PSJ
+	 D2buCaXqjdwhJMTsuMqDjpm/FQ3BPapckSxFYcP3cuFwZdbqJ4ALV71Xl8kMSl1A01Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=K+6R51l9;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgjI8Dj2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9982606A692
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 16:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9982606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51A1606A320;
+	Tue,  1 Dec 2026 16:38:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=K+6R51l9
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-536717a4d83so99835051cf.2
-        for <iommu@lists.linux.dev>; Tue, 01 Dec 2026 08:22:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796142160; x=1796746960; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-        b=K+6R51l9LLfJw1kdWBwZ539NuyFs0dXrH15ESVvl3W6vao3l6WHsGRjyfjegKSAsEu
-         28EtLvEZjFdd/kACayFx26FRsQ1uZSQ0Uc6oVjKqfjTD0WNTVn9rW+C4G5Thzo+4PYeL
-         fPLTP0m9ruqn+AdtjY/T9Pv4odwLxaVGmoNerlaXS9MptP69BQkQd6ZraZW4TM2191j3
-         VtXt8Zqb1BbH7nRXlQCYuA1G4Dv26Q9evJn2vaV3P/nJ0TlAVb+MRZnsJ4hvazuF7Ss0
-         MAqkgTwhUOlr4A3qCwn20qb49vKFKXPdgNt7AtIn77pERBQKxd+HEU4fL9iU4FFh7eRN
-         kdsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142160; x=1796746960;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-        b=Kg9qEsaPf2OqoBrrMCfGca0XzbkY3KIrMJCIyBTap8Qyy3rtVnmRm9F/yWl+6i324h
-         1qzQnOBHWyXrgp3U62cFrg+L9HfL8ZMJobv3NTmyvfIb0ZETfgGr/czLYrQw1WfXbCWr
-         5fChXY2do3guJTNHNmAaOoda3+pZYBPR8bZ60j+AFtfnBCkPkWhSvbV6GuYOygBiq4GA
-         7uvU0DcEi5KDYrC9mbpsC4JlnF7CxtgdGwO/7G4LKxuq8KL0+rY1bHJkROt+lsOwWsPf
-         2lLQjOmwJD6JpWJVMEi020ocsgeaHkEPYIW1xK3/oHSPPWq9eCk+jtP+N0bigQvjeb+G
-         gu0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHwyV0o7StpVMpxg+2/nU9GqdIVmF+KiH7BJq5XnLcgfdEsNqOVJ/O3meW20g+F4Qp0AnLAVQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+Vz4L8Ql3JtmZNNivjiwe2zw5mw1u0IeRXtrhJEdaB+e8TsMKi
-	MootOiFhm66jevk3o217C6BlRs3sQz6KDvwmq6o89vcvCnk7s0WzWycuDwufiZg+HsM=
-X-Gm-Gg: AZFdTZfObl1RoM93Jvsa6U6KC4lhf5IE82bK0dY4EoM/z7oRucTyu93ntBxnWHz1tLE
-	4M698fnR0sesgOvNQZJzfgftkCcCmduRQK+bGBryryGxD4P95O3oqyw0p1DE6YqFTrgyBO3OdF3
-	4VvbWX2+4aR7ycH8kaW0EDIsD54UA+jWucMMQquT0lfQEqRf7z+Bz17ZiIjeEiIwu2BO4wzIyTk
-	DaUWel7ME7x1nO56P1Ye8KfKXrlHs3w0M8PALkQKKJDCPAbwBM6zcBSSODgvsnNDPuwxCshgca5
-	sfy4wLDIioRUKpYAelJbreCuT90CvvQIrQ+OJpWAAp0ukrto06FeAi7N8F52f+vtgSQ+HzDManH
-	SwX8OYZpIgzGwrSlXYKqBEieai0Aa6tkLWcXTRtikhSH4OXWWyBoxhZLzdqW5/7D4QUNsecLLMX
-	Y4AGJAEq0yUqSyDEwMG+mhOqGPBM57y2ZmYHaq0BIV9TSlrshKCiWPDxmXltg+xBfFCNZJPB0yA
-	mMKJLhTyaNekolbKnclFhQIT5LaTEMNM17awSA9auAoPfTzH129iAyqnkd9dvkuYF/Bvo/3PfuF
-	f6On18EqGLxmarDxvw5pq+0RGg==
-X-Received: by 2002:ac8:5a46:0:b0:533:2ef6:d98a with SMTP id d75a77b69052e-55d76a518c8mr735735561cf.29.1796142159801;
-        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884c35dsm309236071cf.16.2026.12.01.08.22.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYQco-000000019hR-2jDf;
-	Tue, 01 Dec 2026 12:22:38 -0400
-Date: Tue, 1 Dec 2026 12:22:38 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgjI8Dj2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C6F1F00893;
+	Tue,  1 Dec 2026 16:37:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796143080;
+	bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=XgjI8Dj2xKAKOzeeJynacq1xSC+S8/ntb/h7SdJsk5NHAZ3ynMMbS2wzvc24VZ5o1
+	 +Zil1PNmOZB9c3VkLOMQVgBCJfC0iqHN2PNCmhsjqeiJhbdaTy68ytUy8p7SrNaoam
+	 vZRsgR54ZBxcR4KKXpsEC09dwpsLtE8nDoJmakYJzuKqXbzGKbKODS6qPPkegisg4W
+	 9dOsdB0sHjPuWiqngsc19l98KWN+bJgIduGjBIR1V+TZ7RkVndAEB3paaHh75DKYll
+	 YuUjZnAnYuU69+eDl9GFhn0bie8qKe6xVW+DAsz+vSIF1Q+drB7FcetUD6duPgbZiO
+	 bhqPb+fBJaoow==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
 	Sumit Semwal <sumit.semwal@linaro.org>,
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dongwon Kim <dongwon.kim@intel.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
-	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	linux-nvme@lists.infradead.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
-	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
-	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
-	Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261201162238.GJ1856591@ziepe.ca>
-References: <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Brian Starkey <Brian.Starkey@arm.com>,
+	John Stultz <jstultz@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory transitions
+In-Reply-To: <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-3-aneesh.kumar@kernel.org>
+ <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
+Date: Tue, 01 Dec 2026 22:07:38 +0530
+Message-ID: <yq5apkvl3qjx.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -136,26 +114,51 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+Content-Type: text/plain
 
-On Tue, Dec 01, 2026 at 02:24:49PM +0100, Christian König wrote:
+Dave Hansen <dave.hansen@intel.com> writes:
 
-> First of all a physical address is only what the CPU can see, but
-> there are a lot of use cases where you need to access resources the
-> CPU can't reach. For example hidden device memory or even system
-> memory where the CPU intentionally has no address for because of
-> digital rights management reasons etc... Taking a look at all the
-> use cases I have seen I would say that DMA-buf actually contains
-> more non CPU accessible resources than CPU accessible ones.
+> On 11/16/26 01:11, Aneesh Kumar K.V (Arm) wrote:
+>>  	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+>> -		r = set_memory_decrypted((unsigned long) hvclock_mem,
+>> +		r = set_memory_decrypted((unsigned long)hvclock_mem,
+>>  					 1UL << order);
+>
+> NAK on this specific patch.
+>
+> Good idea, but this needs to be broken out to do fewer things at once.
+>
 
-I think these cases are the private interconnect like "XGMI,
-GDS/GWS/OA, I2C, I2S" you mentioned.
+Are you suggesting that this be split into per-architecture patches?
 
-It is really clear any solution needs something for DMA API users that
-must be phys_addr_t based, and something to negotiate the universe of
-botique interconnects that cannot use the DMA API.
+> The vga changes, for instance, are not explained anywhere.
 
-Jason
+modified    arch/x86/include/asm/vga.h
+@@ -14,7 +14,7 @@
+  *	On the PC, we can just recalculate addresses and then
+  *	access the videoram directly without any black magic.
+  *	To support memory encryption however, we need to access
+- *	the videoram as decrypted memory.
++ *	the videoram as decrypted memory without clearing its contents.
+  */
+ 
+ #define VGA_MAP_MEM(x, s)					\
+@@ -22,7 +22,7 @@
+ 	unsigned long start = (unsigned long)phys_to_virt(x);	\
+ 								\
+ 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
+-		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
++		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
+ 								\
+ 	start;							\
+ })
+
+
+The VGA change is an API substitution intended to preserve the existing
+behavior: set_memory_decrypted_nozero() avoids the newly added memset().
+I have not audited the VGA-specific memory encryption handling in detail.
+
+I had intended the updated comment to explain this, but I can also split
+the patch and add that explanation.
+
+-aneesh
