@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115882;
-	b=LeVv1721pftNirofagEp1h/K0OEb63qKc9qwMUoxmRChruHpxswkn+turNp6gZmOgW76
-	 W1PGutUqWjDdn4dA7DwcArmq5AlY89ODyra+1jOYFB6oBhwU+Qf/Hw5mOKWXAL+0go4jb
-	 OHiyV+a4Zxqt3Z4TCpQM4OOeZlOKlhrnANma0uwZf6PuyiBNz2FajgtwW4aD1m2KU919A
-	 sLbabXmStwOxwQQ2BXBEqe0zkJV4dm4NKWOm7xp/qUR2TWOspm4iBJKKt8n/4Tv03LuJh
-	 T5NbQA1/vRQVDtS57tyGQ/cYG2EgoQC2rDGNHQ3u0dcwV37LrTLYyzDWssOufbJltXQ==
+	t=1796117559;
+	b=V0fIMUw1r+5KjFq6wX39TOafvnbsRGzJQSQVnYlkdeYksa5I1YXEsiglvPWwwudQ0l8I
+	 PI33PaFw29L+egEwOGs+tybper8O24l8pCFmKzGxRfZsk0tGTOJP7nWDMo5IGxTlhTGP2
+	 nlHII5HWCm53+0RDjl6c/aPmPX9T0lu9oNw2Y8o348fUkBNgC44EqklEDY+ZN22033NLo
+	 fN+vpkiqqq7dlrM+jU1WTw0tjhOXae/Nyf4kNm1rCdBQciIX/b/tVzvQe2QO479DZlR7D
+	 Tohw79NmBgPvrm6n/18siyj9htozjUE14QbM8mDGxibC4t+QkC8JDPizC6QE+P1CrZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115882;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=z/Dv15CNV9R/cYnuFgDv5yRYXb9hY1AI4RplqLy73wU=;
-	b=mCk5EWBAEsr3xsB1gPy9E2xbaKwtM+gzg7qLBCOVrXXQ9HrI/qAuu3t+G9D4cT/LhN2y
-	 8ctqgIRT/LJnduA9CsCF8luzmxm78gCq3kd7EkFsmtOlabyfpDf9EeuxgFZN/9086U6ZM
-	 m1vjEOmclZa0tXBXkcohUO8z9UFOPeon9T36/6eSJ5hP0qLkWhXklwHVNLtpmwJtYa4O+
-	 QrSvqlTjuV+TLO8luPWzda0V6PPyNydGnEa1E0IfJ4byHHm7zgOo3CcaS2NQ6Y2VM7SEn
-	 a8XrsEh3YxCCPzezwzVMwrek7Tt9bMfhTs+cz9VO8KbG0Q4uBy5f+0vz3boQalGlLyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117559;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=9Yjv5IiPuXu/F2F5p+XpqNRYrFciQxehRnN1h2e742I=;
+	b=oZXlJOukd/bdea1thIqXLrjm4ojzR4XGmJ/BZW9Ca/L+zvdxy4jGWQsrvsynri6dDC/j
+	 ivxHeH2clun0uWUIwQePEZhgOFfqvDD+CYA/WiDOw4WdK//ue4CWMn5eelavUqLPPTjGR
+	 gxlN5VqP8DpANNal/GRIm/PaZbQrLSwaklH/oii5hY8Z91NWE45ehMtjoVeAk8BbsXA6B
+	 Rdf/JF89VyJ/5vjBpYvh2hp7xuasZL17zToQa7AXI9mR9JQUIeIQYpwWE97wvMdWaQ0UG
+	 x94Wyh1H52i+Mc3cCPN7ewgR2X2X0MeCQNy8prb+vz28qWLU62DUzLOLQfSfVW8LRng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u3IGW3iQ;
-	arc=none smtp.remote-ip=91.218.175.159
-Received: from mta0.migadu.com (out-159.mta0.migadu.com [91.218.175.159])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRhioqk2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9448E606A32A
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 09:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9448E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE6E606A327;
+	Tue,  1 Dec 2026 09:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u3IGW3iQ
-X-Envelope-To: iommu@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=wEdXiNu6rxTQJuY+dieiR9/DxQzF2Xov1dEJSoRPVzY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796115879; v=1; x=1796720679;
- b=u3IGW3iQ0lQSE1Nt/cZyja4s7ARxZ7w/PE5q0HvV+j4BWrU91JoeX/BBWL9o2rJD3Nma39tl
- 82CpVECq/qKUh3VpMzUHHXM9OTSvnUXiQ8CVz+RybQEQbVYu1/2GV/OLV8XpO/6SXakG1FZtQ6R
- kQzaNVkWwNXF7o2Ck6I3H258=
-X-Envelope-To: iommu@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id aedcc49bcf4f893f;
-	Tue, 01 Dec 2026 09:04:39 +0000
-X-Mizu-Trace-ID: aedcc49bcf4f893f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
-Date: Tue, 1 Dec 2026 17:04:25 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRhioqk2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402B91F000C1;
+	Tue,  1 Dec 2026 09:32:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796117558;
+	bh=9Yjv5IiPuXu/F2F5p+XpqNRYrFciQxehRnN1h2e742I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oRhioqk2Gk9fr5ENK1FoCkXSWMHFdp75cZ9anzVngfXXFbnu08td3Tga2rJOnZCjI
+	 OUADANSylZebl27ZqHZA19aIJKZ0SAyMNMPas15hkOA+/5MfOinxr437sx0sHzN1Rm
+	 W3leFdjNBKlpLuBLt1FzfrdVb/58qGP1Gjg0nN858K0SACNKVbTB0FYcsqXHVXB+lj
+	 vBGQcPzt7VYJlmaMgHxPKO5QLfBWe073CGMzsLEQLNZFztudIt8nCo3ZC/5HoHc+YB
+	 5/lSshe/m/XEAUBU65yPNgAW3GE2YHVcUkDkcxQNuIUcEB4v3FeyXyqLPL4jpFSbgk
+	 MYPeLko77GDLQ==
+Date: Tue, 1 Dec 2026 09:32:30 +0000
+From: Will Deacon <will@kernel.org>
+To: Daniel Mentz <danielmentz@google.com>
+Cc: Pranjal Shrivastava <praan@google.com>, iommu@lists.linux.dev,
+	Joerg Roedel <joro@8bytes.org>, Robin Murphy <robin.murphy@arm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Mostafa Saleh <smostafa@google.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Ashish Mhetre <amhetre@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, driver-core@lists.linux.dev
+Subject: Re: [PATCH v11 11/16] iommu/arm-smmu-v3: Add CMDQ_PROD_STOP_FLAG to
+ gate CMDQ submissions
+Message-ID: <aw6ULm-ptsjT38SE@willie-the-truck>
+References: <20260929034510.2023173-1-praan@google.com>
+ <20260929034510.2023173-12-praan@google.com>
+ <asZSQRSYBjbUaaH0@willie-the-truck>
+ <atXTtaxz0z-U-XSJ@google.com>
+ <CAE2F3rDd23TcWELEu0hNZiw+At==HZjZ=4KWGc-KPoZ4YiFxSg@mail.gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -58,63 +71,47 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
- "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-To: Bart Van Assche <bvanassche@acm.org>, Lu Baolu
- <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>
-Cc: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
- <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
- <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
- <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
- <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
- <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
- <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.dev>
-In-Reply-To: <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAE2F3rDd23TcWELEu0hNZiw+At==HZjZ=4KWGc-KPoZ4YiFxSg@mail.gmail.com>
 
-On 11/26/26 07:27, Bart Van Assche wrote:
-> On 11/25/26 2:51 PM, 70sp wrote:
->> as I mentioned in the referenced regression thread I reported, the
->> patch I sent out was basically an example to show that it works for
->> my use case. I wrote that I don't think the patch is ideal (in fact,
->> I think it's an absolutely terrible solution to fix this). This is
->> also the reason, why I just sent it as a snippet of code.
->>
->> Please take a look at the code before the regression started to
->> occur. It was implemented universally. These vibe coded patches are
->> horrible compared to the original code. We are literally making an
->> exemption for a specific CPU in a place where it shouldn't be. The
->> actual correct solution would be to make a patch which works
->> similarly to the pre-regression state.
->>
->> If we are going to merge something that is made by a LLM we should
->> at least make it good. Ideally made by an actual human.
-> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
-> Fixes: tag)
+On Wed, Nov 18, 2026 at 12:27:58PM -0800, Daniel Mentz wrote:
+> On Mon, Oct 19, 2026 at 1:24 AM Pranjal Shrivastava <praan@google.com> wrote:
+> >
+> > On Wed, Oct 07, 2026 at 03:08:01PM +0100, Will Deacon wrote:
+> > > On Tue, Sep 29, 2026 at 03:45:05AM +0000, Pranjal Shrivastava wrote:
+> > > > diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+> > > > index deefb17e31eb..794b258550dd 100644
+> > > > --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+> > > > +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+> > > > @@ -394,6 +394,11 @@ static inline unsigned int arm_smmu_cdtab_l2_idx(unsigned int ssid)
+> > > >  #define CMDQ_ERR_CERROR_ATC_INV_IDX        3
+> > > >
+> > > >  #define CMDQ_PROD_OWNED_FLAG               Q_OVERFLOW_FLAG
+> > > > +#define CMDQ_PROD_STOP_FLAG                (1U << 30)
+> > >
+> > > I'm unsure about this. Bit 30 of the cmdq prod register is RES0, so it's
+> > > plausible that the architecture allocates that bit for something in future.
+> > > For example, if the index field was extended, then I think that would
+> > > cause problems for the driver.
 > 
-> Is a better solution possible than the patch "iommu/vt-d: Disable
-> superpages on Haswell with integrated graphics" I posted here:
-> https://lore.kernel.org/linux-block/ 
-> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf- 
-> TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com/T/ 
-> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
+> Let's cross that bridge when we come to it. I think that for the
+> driver's internal llq.prod, we can deviate from the layout that the
+> architecture defines for SMMU_CMDQ_PROD, and as Pranjal pointed out,
+> we are already doing that. If the architecture eventually consumes the
+> current RES0 bits, we could save them in a separate variable and only
+> overlay them when writing to SMMU_CMDQ_PROD. If the index field is
+> extended, we could artificially limit the index width in this driver
+> or transition to a 64-bit type for llq.prod. Also, it appears unlikely
+> for the index field to be extended beyond 24 bits, because
+> SMMU_CMDQ_CONS allocates bits [30:24] for SMMU_CMDQ_CONS.ERR
 
-I noticed that there is a similar fix here
+No, I'm not comfortable deferring this until later and than having to
+deal with an unholy mess trying to support some new arch feature because
+suspend is getting in the way. We have time to do it properly now.
 
-https://lore.kernel.org/linux-iommu/20260929151832.80069-1-johnathanc@novasilicon.dev/
+I think we can probably just generalise the existing OWNED flag so that
+we go and check some other variable when that is set.
 
-Thanks,
-baolu
+Will
