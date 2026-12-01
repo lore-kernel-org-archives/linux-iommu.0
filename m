@@ -1,147 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131319;
-	b=Mxl5/i5OLfLqiuciXpIABItBbI7nfWokv7C/EfHwWWHAjXvqPlvROnJBOEvr4i9R1HrG
-	 UhNoTnlHeexuXnnIp7oMBN8E6KB4V2kFZtwEXTaA2Rf1+0NeFL/189YVGGmyN9G+eZZ1K
-	 50ilxtxiqxstcuJyv5kOwY7nz4n+Y+oOyERP6YzP/y6TsLsNkLUadzzKeTq7+DLn/RIK5
-	 kaPTJsg4x/HSbxTH5qBs4g6TzxR46dxSoV6MOp9+B0txF5FvyN902O2ZxFRyCUW/ufipM
-	 hnkK0CeCPZ95FLnMeiTuN1lG4+bS3XrmmPSB6f3ETE5iiZ6t5J9UI9/zs3sFaYHv92w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131319;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
-	b=CqJtO4kds9EJNDvmxJmhzp3j6nlBBXidh4vZE0E41nvi+lY3TunWdQNE4QbmYQhEtnG/
-	 /U7kSjBWzoNHoef4c0JcH9/705MH+j8+T8xYfoy5J3vEJfjbIrrOVyf9DqUIjmsJw0OTu
-	 15iNajLUxBH8uSZwEjTZqEnjNXnQputn+qFeKi9Pqd3kRPjuzTjqa1SdblV3uG5lrhU3S
-	 qbgPvqJkn2ImvaMA+UndRkBWnQOq7GsZ9WttJNJ0G6CbPEExabCHoUQC8KD41iHH7+lYd
-	 TnK6hKuqXZ6cFRYDbiKOeYzQnapCfUEmNsEW4GixR5/1MkASupxyW4V4PvyDtOpmkfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=eKLt5fMd;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796131504;
+	b=Pq7PIWvft88pY6M3hve3lIcgyAyly+xqc8lko0IRZBHv2QnKCbgZH41yebcut8h3eSq5
+	 hnasM2PII1agijgnrZTpbYX3IluD2VnihXxQiwsHQs8QLcjkPCqPkPwsbvwW9RRD4wzWv
+	 9BSyqCmAyjYZJkzvrbVx6dKgGZGiWrzFmXeuUUVUpKH63BDNl+HXGkO9mVKcsMBHEuIxI
+	 j6seM+hejm5CADo4jUuU3+2L0Wwed2ZWUrDm+bVfVoAfwds6r6S3SeCCrPIsBZe06IkQx
+	 HMtjLI3H3brfdIb5ZtxzpTR+PvQJo3ljr5ULV/XIRKcyhhSXeXOQcCKOXF2ReFWRZXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131504;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mWErZouFChc9XZzq2VMzsRuW4u8To0f7X1YqeOCC4F4=;
+	b=obdqV/APVQeeJaRSw1AppmqOxqnqOU4UipTFyu6ovGPQFZxf6D1grbV7WNRywhdj9o2K
+	 j/uGb9ivm+8TOARztQXmq+xVx4EZBmeMl9irLEBYGuqbS08HqMq2+60tWKCfXmLWD98z3
+	 zOyqzetF0YasT25p5uU1fJGE8A3ApvfXL2YvspCE7D5FQn07HaHAjAeu4k7eZ7HcZefv3
+	 GthloiVHXIBLzrARRYL363Rkdz/AeD9y7nvQfdl8siEDIRWnpUO/p6Afa0ql4acRiz88s
+	 nBioaQnK8BOvMyeX4uGQhrJiXLMiS8n8pU5TNV+LDR8xdGC9NMAaDLksYaaaGVX5x2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DW7GkfEU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.30
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012030.outbound.protection.outlook.com [40.107.209.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74A9606A325
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 13:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74A9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDE7606A325
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 13:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDE7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=eKLt5fMd
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92157f2e8c1so109709976d6.1
-        for <iommu@lists.linux.dev>; Tue, 01 Dec 2026 05:21:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796131317; x=1796736117; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
-        b=eKLt5fMd4Lus1a2vPytNU3mneYB+EyvsLAlEEp+nT073LfZq2/7V5l0rwWkDcvbsv9
-         MMY9G5eEHTx8OcS3/7mkMmFAWCPtMn9HJHYPKPDJRCC5Q5R6f/Rb8gaJ6/UiPPKiP3md
-         8QqkarPMNvdbq9xmrSjMK2D+POCF+QCIng+c9ytmOUKR9YX7R66JNsu+QIRQ3Yjos665
-         dN1EgXfG3QKBEPJZbFzj3UQYC3Xe/CoZwAe2fbkosV2yYs2sWOoQA6Ig3sFIJ9VAVw8B
-         lyzZuxgRK3U/cB/B5YzNw2wqBSIprHI7gssEfIyBxVwMeJvzCwW9+lDojXywmNSwHTyQ
-         8ErQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131317; x=1796736117;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WZ1mGEbMc/O1mLUq5FLQjGvnyRDcqjliNg3cIZlNtGI=;
-        b=qe1AvGgfJvPZKGMjiv5cAw9ts97q6F96U+0wstdOFQBoow0EUqLhcJyEElzUtZCYnz
-         7itYWsDQlLvsWn5YMe/kbToIWapDNgXCtxKc/KY300mSwa1ooHc+oqRZB+wPhlQZRupe
-         K3wGZ5Woir1aKqz2pTk9NcsyAsC7A4rUvxQ0pE39khyz+Bv7LODOr1Nyw007fzpXS+Xe
-         MrmCjflMPl8S7CU91Nv6YW8KDm4aZzbeSVC32sShehvF5ZUI3V95BHGNkAEONu4Tp4g0
-         UkvfxvDaMUMwyekDYv9dsi+dFXaUU5JeJtziWTP9p9usFXtsoeM4t4qVeRf3grxhXb3t
-         ICPA==
-X-Forwarded-Encrypted: i=1; AL+hErGhpcF9Su5tUd4+by6g1l8slHLF9JJLWiTyvaTN+BtJYHXPOiGjHqWga8oBmFdbza4rQNPXyg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8TeLUe3Gws8km5zilQpey2bsCSM66ni8iDVbrCTgmrcAP1cJhR
-	Tlr1KeScn9TgJgWfqi8iszYzba5zKy5R7C8+EXU/pV4dv4J1FpUVVO6mH73fi4I6bFk=
-X-Gm-Gg: AZFdTZeyQgB4gZTE2mFhEfysn5oZnPy9lEApgbTIBQK9RW31EM20wdRj0p/J3M3NtjM
-	8q26IDdnYqHTJUZ6/omwk+MBIA2t7k+wjrgEo3UEz75ONLsysQfUM0Hx8QXC0ULrkv9MRls0Fvb
-	g9H4Rz2rGzrAvJuTfFtk2MdMv7Dx4581kb2jap1yHN827BEn0I/TxE4lkqlBDtNhoZCcQH9151r
-	Pf8tmD4XjRMqkW71otfedjELK9A6lPLhInXeBBInXvQSeR2RzDrNp7b49TGqRFJPyy8kM6lwzBZ
-	UAct0hV9HhyHEZ5xx77N8D+mLitzLHuT4gwB9hQbove9UK78coWFHCnDC6TrDDGSsrTaRv4fxVn
-	c3fkMantnYqrGHfqxXtJKNPejY7MFmVc3/Kzcf+bo++g9K8edgmLD+1uKGULm+ksZG7IWY8faFH
-	HPSLIK+gt3ArO/N1OwWUMRh4eTSSxnVmztVCOalTOkZvAWxProt01+jUkxfVrgva3m+Bc3fjPhl
-	NG6TMU7XQaQuDjdlNQic16BwpbMw06ZU2B7Km990DLtLJecPdH5YMS9IyrJxbzgNwdziJGnMtX9
-	Nxrf
-X-Received: by 2002:a05:6214:2682:b0:91c:67a7:1373 with SMTP id 6a1803df08f44-92134b89818mr707056536d6.54.1796131317481;
-        Tue, 01 Dec 2026 05:21:57 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d0e35sm323498396d6.20.2026.12.01.05.21.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:21:56 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYNnw-00000000mzp-0ke5;
-	Tue, 01 Dec 2026 09:21:56 -0400
-Date: Tue, 1 Dec 2026 09:21:56 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Brian Starkey <Brian.Starkey@arm.com>,
-	John Stultz <jstultz@google.com>,
-	Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-Message-ID: <20261201132156.GC1856591@ziepe.ca>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-5-aneesh.kumar@kernel.org>
- <awQd81MwZqi55gf8@arm.com>
- <yq5aa4mybbmv.fsf@kernel.org>
- <20261124134621.GI9566@ziepe.ca>
- <awhVoDXluqpncgcd@arm.com>
- <yq5ao6b83o6y.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DW7GkfEU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GnaWiRxc7gk7n67yUtWnnEGT01mn6enDG+tOK0RBbvBzFQmM+J2FGLQOBJGKwWbX2ozJL/3kyxYf58Vpc/PDsX81X1sxcH9cUXt1KgRciLc4ue8OgFbKlRY4J7wzv3lbUKAH7ntIdVN+VAWh1wd6ToQBFuKSLNVBeXRLYIX2hC00NfFY0Hb9sfnXri3HbFvXi0/VZ2SLOPdRxRutFSO05lgjLOp01CnVM9Lvg5i51cyLWSCk1Cd/T7nStebrkFhOeomQ/iWC5y/VzuOvPs5EFV5NimFRzp2hKIZF3CvI8GNsCT8UiS3189WgMumRdtUOEEbCoatmKwlNbPmR6j+RFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mWErZouFChc9XZzq2VMzsRuW4u8To0f7X1YqeOCC4F4=;
+ b=WBuhElki/XoEea3IqF9Dr0wroYhS87vG0gslaOcaq+5KY69FnQdW05OC9kTu+zzgdhIpK5tS6xI66iCA4m+N8grrQB3nSXi/xfQQJEouoBfc07/z6WsAIgTpUSXjucP2T00ayiF5ojv5he3OQA9JxXmpHLSFMEljEwXVoIk3qmM/uh9cWKn0p9LpHuN7adDuKFJypii7oGLSX+PAJyszCw4qTg7G6MrS+BAS7cd2QIR1vyW/RNF2imSL4NmR55+DAf5vsxCs/DuQtug9mHepyV/YX/LV5i5IXoQ5rL7Zy2Q92uGDx4oduhq7HN95CwcL12BEhjvBxtSYuUGiUko16A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mWErZouFChc9XZzq2VMzsRuW4u8To0f7X1YqeOCC4F4=;
+ b=DW7GkfEUEL3LZdtGJCcZmxh8to2jRrN9k+8P8Dl8iVWs4eELeWa9boGFWcn51TO138DidJEAgGtvHWsBoz+ri227io8Sbj+ppQx+YaxINabfElWm3Bph6if1WRHfQNrsRBgEydAxZtoUF+9pn1kJsLNjpQii4xJFwqQiQ0Tgwts=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS8PR12MB712524.namprd12.prod.outlook.com (2603:10b6:8:449::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 13:25:00 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 13:24:59 +0000
+Message-ID: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+Date: Tue, 1 Dec 2026 14:24:49 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Dave Airlie <airlied@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+ Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
+ jhubbard@nvidia.com, chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+References: <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <aw6MunWRlt-_MIke@nvdebian.thelocal>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0365.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f8::8) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -151,60 +127,242 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5ao6b83o6y.fsf@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS8PR12MB712524:EE_
+X-MS-Office365-Filtering-Correlation-Id: 48e3d95c-2025-402c-05a7-08df4fae7fa7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|23010399003|5023799004|11063799006|4143699003|261009223027099003|3023799007|56012099006|10067099003|261102130727099003|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	TualzdGImzjcAAZA4bnhLthJhKA/MVrFHdus+VT62uNXH74DHAGy3rlfOVhaueMz5mbw61vEI4iRkecudmzha/nd7uWOpZuQvQ4RCm6oKUWSXqgPsuSX4eqNf6vlXw6Az9GcMV4c1J7O3MCWFX0Kt9OhnIEnL7iKOWYn8DB7QKQjDaGNouhRaDBTGxMN+6kLPXlF77rHsHMOy+czAgUD5Wfh4XkVkX3fhSzxey9KbroF3VeC05AGg8HRZ4cEfTvv43x3PMKMoGT47UvAhYjgBEr7BwS79FbzI7CkJlZ/YGjwzGhcqmNX2X5wvk/mRW2KcdPtJp28LiVruLfRnbkH8FpDbitjNa5VGTdyXSUAQJJF7EVWdi2OdRPR09BHNWBgrKdrHpe31CkAE4udBkBmNy8+ZuSldkrWu4EcWq1QU6njuVw/ZHYFjM4vLsh45JovKWYeqNZmdUGdwE8u8RqP03QbQkmuG4P+1znbwUEpOJD7s1megyT2BbRf/Ij1dqifqIUMEnNE1SHNM7h96Hk0/P9Bf1L2L6ew5yfF2BzfmSw4Eq9FG0KSMaytWJCuq/Hzb/KNoz9hZbb2nyOuiZH8+qByWQoydYltbVHSPMe5AIwLnxbozQyEd1FHcJnqyGHS
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(5023799004)(11063799006)(4143699003)(261009223027099003)(3023799007)(56012099006)(10067099003)(261102130727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Yi9acUl3QndCMDd2MDNWaEZIeXZPV0JoL3p1ditON2dONHV0OWg1Q21HVlRS?=
+ =?utf-8?B?bGRmdE50aFVhOGtUdlZMMGlpS2MyM0o5eFhOanlBaU16WXNPNms3VENISjRS?=
+ =?utf-8?B?TVdPdllrdlkwaVFGTDV0UmxyNlRZQ3UwOEpPd1B1T0JiSjlCRElZVUNaMDZJ?=
+ =?utf-8?B?OVpMYjZyamlMVndQL2x0SUZyL256dDhWeVhsekl4ZTFmYjJOZFhCcTFhajVs?=
+ =?utf-8?B?R0tOY3dhSHBhbStkMzNJNC82VnlENnR5MzlFQ0Q1ODl2dDVWNFNPSUR1bThP?=
+ =?utf-8?B?d2c3dXI1ZGxBbFlkL1BIRkN0dVhPaEIrSG94R0hVYnZPbXJBSGEzVHVTUGZU?=
+ =?utf-8?B?SDZoTjNLWUZqZllpZ0F1UHp0RTI5MUQ3clN0VEJ4UUR1YUNBeEdTSGFvYmps?=
+ =?utf-8?B?SExqcXF6OGtrdjhUdVAxRFVRRmNEaGZHNEtsMkVORWpYZFp2ZEo4aWgzN1Fl?=
+ =?utf-8?B?WnFFM3V2TGpuMFlnSmpXNFFtcW9yV0ZrR0YxVnl0MFlBRG0zRU15ZUozNlFO?=
+ =?utf-8?B?c09rSDF0NVNvNzF1Z3Btc2hkQ3lLQkhJMlJGTEpaeVovdXBWSGFUZGpWeHBM?=
+ =?utf-8?B?ZlUvTUR5UnZueXFMcE1vZ0gyODV4T1hnQXVCZjB2NWI5ZEFiVDY1VW9tcU1D?=
+ =?utf-8?B?S285RzQxMTlzMlc2Y1I3bUVLTzh4VDNERFNpeXJPeVlHQmIyZmVtUDVicU9S?=
+ =?utf-8?B?eGQzNS9IRUtjd3JaeVR3NmE2V1duV2tPaXpWM0N4SWF4V3pqMnZwVjVXa0lt?=
+ =?utf-8?B?OVlvYkpLOVVPUXFWR0RiaEppT3MxblZNdlpKeEp5cmU3bGNMV0ZBQkFMbjVu?=
+ =?utf-8?B?UU9ITi9Fc2VVaStXOGFIMFVSSXdUcHUvSjlMZkxJMHYvMmV3YUNNa2RpYTkr?=
+ =?utf-8?B?SFhVVmQ0UE1sNzBkMXAydkpxVzE0b2IxWmZPMElZdjBMeHBsekNyMmZMUWdU?=
+ =?utf-8?B?bDZOdUgrR0E4WmZhbTBPbUgxQzRDdXZrTDZrbmdjMjQ0OWRLSWhiQ09aNmd6?=
+ =?utf-8?B?alBwekJYN3N2MmJiVVhRMzRpUTBvVnNRTytzMlNBWkYyeXR2Z3dHSzVjUjRU?=
+ =?utf-8?B?NjE5S3ZPVVpvR05RbTBrME5zbGgyMmMvMlZ6NmZhNm5NTTIzSlA0eC82WnlH?=
+ =?utf-8?B?cGViUTJLQnlhU0pVOEpZV21kWm1mUVc2aVZPc2dDb0c0aTVQZ0xxb2dpd1J5?=
+ =?utf-8?B?RUM3czYrWUkxRVBzSlJtaWN0Y2VsblNabWJjZjhBUXh0aUNjdk91Q0s0Wmxl?=
+ =?utf-8?B?Wnd0R2E2eEpKNU1jeEpFM3lNRUQ2Z2hUNitkSVB1T2dEamIwYzRmT3JZelYy?=
+ =?utf-8?B?bDNaQUFoOW5rcHRLSlh5STR3RmMrQVRGbTZTKzFLUm1DODc1N2kvZ2FudVJi?=
+ =?utf-8?B?S1k2alA1NzhLUUN4L0VTSjhYZDgzZ3hEY2FJMkJxSXY0REJlczlZQkt2YXZ1?=
+ =?utf-8?B?MEd5eGFia0pRTjhFc2p1dTVxL0RBNFQ1alZuY1dOeTd4eHNuSEdKTGs3Uk1J?=
+ =?utf-8?B?SW5CRmRFMFFEUlBZeWZkTUJ2YkpsQlBjbHM3WWRXcjhNSnp4K1M2S1haTzZC?=
+ =?utf-8?B?N2ZFck9welZmM2lvZk5kNWFHNm56ZGVhQ2VCMm56akpNc3dHYlpsREFFaE5T?=
+ =?utf-8?B?dld2VkZQTC9Gd2VhU3Fra3ZGWnp1cE1SYkJZekczbHVXbEZSSWJLZ3JvSUpV?=
+ =?utf-8?B?alZxRS9LYVVxVWlFWGxpWThmeWQzeEp6ODZSRlBDQmt6TzRLaVZYZ1RhRkVN?=
+ =?utf-8?B?cUpYK1dpNnR2MlgzbE5QaDRPRUlVcDZDUzczQm9ZdUNzR3IydlBRckZCRjI5?=
+ =?utf-8?B?S2toTEczeTYwRTFCY2Z0aWVmMUZkVUwvUU0xeG84eWM1SVVtL2RNUWdIVE5G?=
+ =?utf-8?B?ZHlZTGZ1V2FGcnllQWlRQ1NmdWNrVWZaVU5pSWtwN21ZWjl0citFQVZjYVVG?=
+ =?utf-8?B?OGhYK0Y2SWgrdVdsNUNUU2cyOGFsRko5Y0N5ajAveTNxVWxrZDNKYVVtSnEz?=
+ =?utf-8?B?VmdhT056UnRwL1B4Y3R4Vzl1QzhrWHd2MmZEc3ZKSlBNMnc2UndQazFyRWJG?=
+ =?utf-8?B?ZFlWODdmVnNZb3NSTUpLMmZlM2RwNFpPV3BpT01qUmxFN3p3RkZBZG0yQURB?=
+ =?utf-8?B?WGM4T3RmSjlyU1JGWnhZUU1yanVRRFN1YjVlQndxd0wyRnZieER1K2dOL3RW?=
+ =?utf-8?B?U1ZDRnlBWDRndjVCNVowSHdIT3d1R3ROZ2RKblNtMEpkQW5BZXQwU0dJL2tE?=
+ =?utf-8?B?QkREbjhzdlFhRWlNOFl5allhRC9xQzhhT0JtZTZOVUV2ZmxWVTM5bUF3SXVo?=
+ =?utf-8?Q?wKbmeJwWW0AX/R+CMt?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 48e3d95c-2025-402c-05a7-08df4fae7fa7
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:24:59.7912
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lfHwbqTpX6h6k26uiAD1iRmIRY4cUSMUdpDSMVVGnMJJ0x8jr37X74C1Vzsvc8BS
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB712524
 
-On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
-> Catalin Marinas <catalin.marinas@arm.com> writes:
+On 12/1/26 10:33, Alistair Popple wrote:
+> On 2026-12-01 at 19:11 +1100, Christian König <christian.koenig@amd.com> wrote...
+>> On 12/1/26 08:13, Alistair Popple wrote:
+>>> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
+>>>>> The problem is I can't figure out how to build that low level API.
+>>
+>> Seconded.
+>>
+>> I can give you quite a bunch of requirements based on what the high level DMA-buf API and uAPI has on functionality and based on what I have seen on use cases in the wild.
 > 
-> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
-> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
-> >> 
-> >> > Taking Jason's feedback into account, we could have the allocator
-> >> > request compound pages and recover the actual allocation order with
-> >> > compound_order(). That would avoid passing an order to free:
-> >> > 
-> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
-> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
-> >> > void free_cc_shared(void *addr);
-> >> 
-> >> It probably shouldn't be order here, that is hard to use. Just size_t
-> >> len
-> >> 
-> >> And round up internally
-> >
-> > Minor point in favour of keeping the '_pages' naming and order is that
-> > it makes it more obvious what alignment is returned for code that needs
-> > it like the ITS. Otherwise we can just document it, I don't have a
-> > strong opinion either way (only that it's simpler than what was proposed
-> > earlier).
-> >
+> I think a bunch of requirements would be helpful, because they've kind of been
+> scattered across threads at this point and I concluded it was kind of impossible
+> to build given the constraints.
 > 
-> Thanks. I'll keep the byte-based interface for now and document the
-> returned alignment:
-> 
-> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
-> void *alloc_cc_shared(gfp_t gfp, size_t len);
-> void free_cc_shared(void *addr);
-> 
-> This leaves room for a kmalloc-style shared buffer cache in the future,
-> where allocations could come from already-shared backing memory. Callers
-> would request a byte count without needing to know the underlying
-> allocation order.
-> 
-> For now, the implementation will round up the size internally, allocate
-> compound pages, and share the entire allocation. Will add this to the
-> kernel doc?
-> 
->  * Allocate a physically contiguous block of at least @len bytes, rounded
->  * up to the sharing granule and then to a power-of-two number of pages.
->  * The physical base address is aligned to the full allocation size.
->  * The entire allocation is shared and zeroed.
+> In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need is the
+> physical address. That is the vendor agnostic thing below but providing that has
+> been consistently NACKed and I can't see how you can make any low level API work
+> without having the physical address.
 
-It is "power-of-two sharing granule" right?
+Yeah good point, let's start with that one. There are multiple problems with using physical addresses.
 
-And when doing the ITS conversions you'll need to min() to the
-required alignments that Mark explained.
+First of all a physical address is only what the CPU can see, but there are a lot of use cases where you need to access resources the CPU can't reach. For example hidden device memory or even system memory where the CPU intentionally has no address for because of digital rights management reasons etc... Taking a look at all the use cases I have seen I would say that DMA-buf actually contains more non CPU accessible resources than CPU accessible ones.
 
-Jason
+Then especially for PCI a physical address is only halve the information you need. The importer can also need additional info to stitch together the TLP, like SH, snooping bit, atomic access ops etc....
+
+Then there is the reason that we have seen a tremendous amount of cases where importers abused the physical address and/or struct page pointer which was unfortunately accessible through the SGT. To be honest I can't count the number of CVE entries given to such bugs.
+
+There are some use cases for KVM for example which need physical addresses, but to be honest they look like corner cases.
+
+Ideally even the exporter shouldn't work with physically addresses I think. For example even when you have a PCI P2P API which fills in your mapping it should work with PCI BAR, offset and length and and not a physical address into the BAR.
+
+> I know in the past you've suggested passing all the importer context through to
+> the exporter, but that is also a complete non-starter. It lets arbitrary drivers
+> implement the mapping wrong and likely get all the life-times, which belong to
+> the importer, wrong. So until we can solve that I'm not really seeing much of
+> way forward here.
+
+WOW, wait a second. With the exception of the old interface which pins things down the lifetime of the mapping belongs to the exporter and not the importer!
+
+That's one of the reasons why the exporter needs the IOMMU context of the importer for example, otherwise you can't forcefully remove IOMMU mappings without relying on the importer doing that for you.
+
+>> But I can't say either what the low level API needs to look like and one of the major reasons I want DMA-buf separated from that low level API is that it seems like this needs a different field of expertise and responsibilities.
+> 
+> I get it, and I do appreciate the expertise provided here. However if DMA-buf
+> is supposed to be some separate mechanism just for passing pointer types between
+> exporter/importer with some lifetime and location negotiation rules it shouldn't
+> also be seeking to impose constraints on what information those types actually
+> contain. That is none of it's business and is up to what the low level API
+> needs.
+
+I have to admit that's a pretty good argument, but I would say the restriction is on the exporter, importer and which role is using what and not the low level API itself.
+
+> If the low level API needs importer context and physical addresses to do
+> anything useful then so be it.
+
+As long as the low level API is only called by the exporter I have no problem with it taking physical addresses when it is sufficient for the use case.
+
+I just think that we have use cases where the exporter needs to give additional information to the physical address to the IOMMU driver for example.
+
+I need to attend some customer stuff now and will try to answer the rest of the mail later today.
+
+Regards,
+Christian.
+
+>>>>>
+>>>>> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+>>>>> the KVM/confidential compute use-cases (I'm less familiar with those). It can
+>>>>> only handle creating a DMA mapping for system memory for a specific importing
+>>>>> device.
+>>>>>
+>>>>> So I assume you are talking about some new API. Following Dave's lead lets call
+>>>>> that shared_buf_map(). That would need to take some importing device context
+>>>>> so that it could dispatch to the correct mapping code and a list of physical
+>>>>> locations the exporter needs mapped.
+>>>>>
+>>>>> At a high level something like:
+>>>>>
+>>>>> struct dma_addr_list *shared_buf_map(import_context, location_list);
+>>>>>
+>>>>> Where the import_context is some importer specific struct opaque to the exporter
+>>>>> and the location list is a list of either PCIe MMIO or system RAM physical
+>>>>> addresses.
+>>>>>
+>>>>> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+>>>>> open-coding their own mapping code, as I think we all agree we don't want that
+>>>>> open-coded.
+>>>>>
+>>>>> Placement selection can be dealt with as a separate topic, so setting that
+>>>>> aside means passing in the same location list regardless of importing device.
+>>>>> shared_buf_map() then has to dispatch to the correct mapping generation code -
+>>>>> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+>>>>> importing device/driver specific API.
+>>
+>> That sounds totally sane to me, yes.
+> 
+> Ok. The problem is how this shared_buf_map() gets the importer context.
+> 
+> It would be easy enough to make work if an impoter could call eg.
+> shared_buf_map(import_type, attachment) or something like that, but I got the
+> impression from the middle-layer discussion that that would be undesirable and
+> get NACKed because only exporter should call that. So not sure how to actually
+> make that work, unless my impression there is wrong.
+> 
+>>>>>
+>>>>> I could see how that could be made to work, but it seems more complex than
+>>>>> a dma_buf exporter op that returns a list of physical locations and a helper
+>>>>> library that importers call to do the mapping into whatever importer specific
+>>>>> context is needed. Instead you would have to add importer specific callbacks
+>>>>> that the shared_buf_map code could call along with plumbing the importer context
+>>>>> through.
+>>
+>> I've thought about that as well for a while but came to the conclusion that we most likely want some more differentiation here.
+>>
+>> On the one hand we have the vendor agnostic things like PCI P2P, IOMMU, IOVAs, bus addresses, CPU physical addresses etc... which a vendor agnostic API should be dealing with.
+> 
+> Right - I'd like to tackle the vendor agnostic things, as they provide the most
+> value. Vendor specific things have already been hacked up to work in all sorts
+> of horrible ways, which is why I want to fix this so I can at least remove some
+> of the horrid hacks from our code.
+> 
+>> On the other hand we have vendor specific things like XGMI, GDS/GWS/OA, I2C, I2S, doorbells, <just name the strange thing people stuffed into a DMA-buf> which only specific drivers understand.
+>>
+>> The problem is now that those things at least partially overlap, for example a doorbell which is ringed by a PCI P2P write.
+> 
+> I'd argue that a doorbell rung by a PCI P2P write isn't any different than any
+> other PCI P2P access. The data in these buffers doesn't change the type from a
+> buffer sharing perspective, the type of data in these buffers is always up to
+> some other layer (eg. userspace), so I don't see the overlap.
+> 
+>>>>
+>>>> This is where I got to thinking it might end up, not that we have an
+>>>> export function that actually exports anything, but merely advertises
+>>>> this provider has an object with this fd and it can export it in these
+>>>> ways.
+>>>>
+>>>> Then on import we'd have to go into the exporter and setup the object
+>>>> that gets shared between that specific importer/exporter combination
+>>>> and not always have a singular export, but one per import, that I
+>>>> suppose could be refcounted per export if lots of importers wanted the
+>>>> same thing.
+>>
+>> Yes that is a requirement of ROCm as well and we have hacked around such things massively with the KFD and all the rat tail of consequences seen by it.
+> 
+> I should introduce you to RM :-)
+> 
+> Thanks.
+> 
+>  - Alistair
+> 
+>>> That sounds reasonably complex. Do you have a vague plan, ideally in the form
+>>> of data-structures/API definitions, that would help explain what it would look
+>>> like?
+>>>
+>>> For now I have sent a simplified RFC series -
+>>> https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
+>>> bits and implements the rough plan I outlined in
+>>> https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
+>>> sure it addresses everything, but I'd be interested in getting feedback on what
+>>> it gets right and what specifically needs fixing/changing, and how, to satisfy
+>>> the design constraints.
+>>>
+>>> Thanks.
+>>>
+>>>  - Alistair
+>>>
+>>>> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
+>>
+>> I would say that DMA-buf is the high level API which allows importers and exporters to exchange the data structures of the low level API.
+>>
+>> Christian.
+>>
+>>>>
+>>>> Dave.
+>>
+
