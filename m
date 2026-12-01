@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130333;
-	b=qpvVyXQ+udYG55kbTOr2iXn4fptJcSXGkJUv+jE/zsSwG9rRvY8h33IKM+4Et9OVSNuC
-	 JrVJQTpcOHk75FHedFU6H6Ke6KhgkPYSvN7v6OcNj12PdxEETEXzUXSAo25qL4Y4TfmCp
-	 eXoqBuAktIHL24neva3n/v6S2y+IUr/6jimxfeaSleC7Rx5dAuCYm6jQwwNMQJE2N6EQk
-	 7qupO6N01asN2z+MI3da2XRnqDBtvab6EDc1CvznGqVNlinTV/BNOzBhTpIGTy/3LTiBj
-	 CWCDsprfn+jBO1v7K96XnJ1CKtY000Iau09vLi1uC+cyraFvRrAeU36roxFn3bIzIUw==
+	t=1796131213;
+	b=3DV71BaYgmfnkKb2rvrb+lUWSE72AzZR7clp/P+Cndx1TDZI7sJOzQSskz7uR2hUvmnP
+	 9T40ndkuPsxHoAwTq/SsGtE0IpPDQFhegYnTfmJIuB+m9RY5TOhYSqdzwjahk1toe8xP4
+	 TKz22JW7gRO/xKKdiGOEKkw7n9cxfUTifSjPyvekqugZiaWxIFYcuf37uB+ci6UFrJwOq
+	 AJTA56kv2PPyVXUMCoswqubIsxdc5ikX8WDeRP3Al2oTdNfjS61otZpf+sKUEUyipj61Z
+	 fQwPLyPUrld1fBt8e/My+ybP2AjxTUzhvrryWzD2HM+mqQ6jsnGFcRpVMZM7OkriyDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131213;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=71TScS6MKzJ/X8B7nOQjI4yIPmpW3FvF3W7IQ7WRM6Q=;
-	b=XDYeAWuv8IzGRFEQQ9s6FK5ci2LtrZviABrD7AqzagFIIAgZsVQBUDXFDZ6QQtE3aeQ4
-	 lF4LgnI/WP6mG83k2IDwZC3TncwfR6BH62Ihgl2vvLA3yuPqHNNe7m8pxwQ3yzZChVp6O
-	 HAAZFNC6bzcApJG6YeWb2PnEke/NxiC9x0xjqy7GuVJ4Qz1jpejkYSCdEtmrPN7NDg0UV
-	 nZGKYZLOXkTOaWxx3OgdePrNto3eET6t2I1pNu9yCRVScI16Gu4zKHE0zkRNrfrqkYWjf
-	 D6P9ZeK7WxA+/oIW5MonC/A+ajW7+mNEgTLAcBkGNs/6DerblvCcu1ZVdPIFX94h7Pg==
+	bh=I5PJOZcprQ/P22hshjsJ1QOsMFtpOxuLTjMYAl52zoc=;
+	b=4MXUkrFiIbKh/P+lj4zRmZGdsBf9YteCs7Na/+cyWTpUff16IMnVPXM7l0kKNzuWpDRb
+	 BH2Kyhvp2k6KLpH2+LwkDbVAjRWVNBAD6DipA+dK+F3C05/77RzInJy4wEfHaMVmkt0m6
+	 JUeMM5GhBH6sQXcCEM/zBzVKCxKtGraBRsIMLMVtsLhI0x0teTavUVXD/XXTqqzpAIKY8
+	 JAK/zAbQaPnfx8doWGmj+yqBW8w6R/WwL+vWCuidgQGGR5+N77tumeuBZz4cA+1OSZGmr
+	 fDkHM4KS5lop0eWO+wSEf55/12hXC56tH75Z9JYoT70e/pnyXV4r7VQ78IQlvqHcG1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EnqmXstp;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dDZDeQv+;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EF27606A32A
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 13:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF27606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99452606A320
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 13:20:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99452606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EnqmXstp
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dDZDeQv+
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 15310152B;
-	Tue,  1 Dec 2026 05:05:29 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1A6F4152B;
+	Tue,  1 Dec 2026 05:20:09 -0800 (PST)
 Received: from e121345-lin.cambridge.arm.com (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F2E283F7D8;
-	Tue,  1 Dec 2026 05:05:30 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 05A7B3F7D8;
+	Tue,  1 Dec 2026 05:20:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796130331; bh=je/xvSmjFUBTgRvzHEEL/X8WAFP89Gyq5oxn6mhIuWw=;
+	t=1796131211; bh=PFwqVI2gDqItXXnU1J6oOFpXMM81TqYdJsWcoIHBJ/E=;
 	h=From:To:Cc:Subject:Date:From;
-	b=EnqmXstpzrfsGOwFcFZxYca92YxcV/0g4RuS76Ea+zAYiPc4QC5GkqIAuLeLM96eq
-	 05s8/qjEoGgzWui3isROyWPIDI0NtD45GY+vNavkOJZmUeptFtz0N/YMVI/+yp7prW
-	 bNXwEFRQ0eDWrZO63jOmSZpAf+HBI2n3UtN06ryk=
+	b=dDZDeQv+kWZSXl77yEveQ8kdhqYbb4+iTdsybTWVHgRkh2C4M6uniOvwPMH9kAVYM
+	 6L7ehv1r0Ao/jfu4GBIDPL2FxyU07zdaUYxqvcbCECe2S9AfJeI3Vhpm4GolF1BgJn
+	 clyNkAQImZbp7sikW3z8Y2rJKxceF9tehBk4H9b0=
 From: Robin Murphy <robin.murphy@arm.com>
 To: joro@8bytes.org,
 	will@kernel.org
 Cc: heiko@sntech.de,
 	iommu@lists.linux.dev,
 	linux-rockchip@lists.infradead.org
-Subject: [PATCH] iommu/rockchip: Clarify of_xlate
-Date: Tue,  1 Dec 2026 13:05:26 +0000
-Message-ID: <17499732444de0ac3d2b0fa339fcf161fe5efa28.1796130326.git.robin.murphy@arm.com>
+Subject: [PATCH v2] iommu/rockchip: Clarify of_xlate
+Date: Tue,  1 Dec 2026 13:16:03 +0000
+Message-ID: <ff3f2a5137ae91b5519ffef242837cc7a8abf87c.1796130963.git.robin.murphy@arm.com>
 X-Mailer: git-send-email 2.54.0.dirty
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -71,11 +71,16 @@ and add a comment on the general of_xlate flow for clarity.
 
 Signed-off-by: Robin Murphy <robin.murphy@arm.com>
 ---
+
+v2: Rebase for devm_kzalloc_obj conversion - turns out one should really
+pay attention before writing patches on a branch that was left in the
+middle of a rebase from yesterday...
+
  drivers/iommu/rockchip-iommu.c | 8 ++++++--
  1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 21af2f621c76..4520f4fd139d 100644
+index 1fa3110b142a..f7dc97e64e52 100644
 --- a/drivers/iommu/rockchip-iommu.c
 +++ b/drivers/iommu/rockchip-iommu.c
 @@ -1184,7 +1184,13 @@ static int rk_iommu_of_xlate(struct device *dev,
@@ -90,7 +95,7 @@ index 21af2f621c76..4520f4fd139d 100644
  	iommu_dev = of_find_device_by_node(args->np);
 +	platform_device_put(iommu_dev);
  
- 	data = devm_kzalloc(&iommu_dev->dev, sizeof(*data), GFP_KERNEL);
+ 	data = devm_kzalloc_obj(&iommu_dev->dev, *data);
  	if (!data)
 @@ -1193,8 +1199,6 @@ static int rk_iommu_of_xlate(struct device *dev,
  	data->iommu = platform_get_drvdata(iommu_dev);
