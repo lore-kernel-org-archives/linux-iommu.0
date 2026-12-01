@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094937;
-	b=nFoPaNTOGQ/kZtHt0fHy7i/ivve0dX4UoEq5YvaxZrdPsp8v8BVUwQPTlJMNkU/r0exy
-	 0KTTfiVXdHRtqlOcKJ6SjZM4OCY4JGV7TdXEAInQwXDK8BmHTFKTRITqXyCowb8pyOe9I
-	 h4SY9lGXVhcU4VnZcRsR96Xk/GacfDYh6cNL/vr9RNIalAjbnn/4QTx8frYki1r+vpgza
-	 WZHzdDoopUZuyimr9Zx9Ww6zIiPavRbXA8UJDfUQsyqOL97FhpWIy1H4nkeh7T9y44mil
-	 o00GUSNYVkSpQmEIilZxVxGah+XUblEZfMWGlJIJdWx8nWr7eADv5ZVztTh+8oMOsPQ==
+	t=1796095320;
+	b=aqd6h6sfEksYrUsMe44cmPpKLc9YV7BeRE0BOWjxcGsjm9LgaF6dJkf1NceUh3FtrSFp
+	 2P8pbjTMpIHxKos6ik8scdyE3m2goReN5vudpzgs0yDmYt4T2pdcAlC66qi+nj7XAjdub
+	 o//ay7L6MtgZXmdTR8SQL6xGYh9jLBEs57ljDU9Wzq5GKK3/HmUeM3rtfrS+Eu5+FLok3
+	 5U/GkwFmmhyaq8BHa4QvPrecc1p9gxeYJWo98+MwB+T0iKcnbfKQI5/uxnX7ijR+GpQDk
+	 r2Z0zPy+QpnTAmJUm8PgWp2GK3B3XFRdWNfSH8+Zc3qmZ2eilcG2lzoc+DNai6XErNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hJ6nEhLrNfJKTHcm7mRk0fizV0CdFlNbnpstq9jsqok=;
-	b=qB/LIMZOV841o1wtKndgiBOYcpLh9OfiW/ngFEzHiTva1UVXepk10rV8mFp/ME+DO+qr
-	 oizOMNLvmfH3OEvcJuEk5+5FgeqcpHoDukzHv/1ffu+10Dc1d5zs0ZwLaXJWK51GNzl75
-	 09cszZiPnXfAKzyFN3LtBCTtQFOR9YQe8b9wM/XpZihH2VLOaqUAQcx4I2GTR+f5i1HVf
-	 1owPbs8QhzdTc3Go6/KRv+mS3qjRL3HHvcFHIExJL2+KNl9P0agzJnzZrXWAVhVPoy+Kz
-	 +oWGm+OPA+tlQOe9UVsTlBEIDF1z9MA+hdGMky/QUScCJpxQuGdd6Vn4WvQPiYwKeQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095320;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hPd8ssrnl+ANRH3jVUd2MKAD9Kix12Vf6ubbOUiN0/A=;
+	b=D2tmank4fa2NQ7K03ppxNRMtb5/IBLGCSS9P58yZ3Fipwg9TQbSd/6OIZXv2fP4sBUen
+	 MaTaJ/NyuuRJHIS1lI9VGiqcfZkqhXfUA5KS7MCutIAoxs95ZMG2trP1U/29xUzX/lbjz
+	 OGceGiK+wYDsaZKwSzPklsWqV6CVh9UBKJ/BCJr1YWrGA+5v4zpS1bfw+cihRKu7nCqdk
+	 tXEIoQo10DAMuGdlcGxB/MGU1sED8DGK2q2GGb5qBdwY57732ee3VQ/T1S7a7RyyRFQwo
+	 OiVmPduhABxAtLE1DypsJmFsPmWOV+SX80VXLQzQkOg5RMo5E61ZiinNW60UkVfW4mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xcMdyoI1;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxMCtENZ;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6A5606A320
-	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 03:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD6A5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B3B606A320
+	for <iommu@lists.linux.dev>; Tue,  1 Dec 2026 03:21:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B3B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xcMdyoI1
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0aeso1906138a91.1
-        for <iommu@lists.linux.dev>; Mon, 30 Nov 2026 19:15:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxMCtENZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796094936; x=1796699736; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hJ6nEhLrNfJKTHcm7mRk0fizV0CdFlNbnpstq9jsqok=;
-        b=xcMdyoI1Ab4EzKaRUOjfC6ArGh8d8Vs7GP5eWA4Y6nH0otEgH/+KpgnoEkCHDtTprq
-         X1w5B9voB9dd6mONnDXY35haKoinECwpNZkSaeyrvA2PEeO+BZCy8T1Jioxlip0SHOJj
-         dBkAq+7vlhDzIumoC2J41ZDsLtlq1Oi5I/1chMfGFaT032/x/etUBJV9itFD3HfW3qiR
-         l9XvDNRLkpk95/nMxkucG9WGi7qaKQDEgxeFX5rxXR9VOFwfM6RwL8QNO3/L6NwhrFSJ
-         l8ZkewNJ37yYcWqQdTciFuh5MTW7Nq2fo9qgUxwvTJbbCtLyRfppu2Hftbx/Q72H1kth
-         cMMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796094936; x=1796699736;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hJ6nEhLrNfJKTHcm7mRk0fizV0CdFlNbnpstq9jsqok=;
-        b=wRP8pVQUOQsRHKHj+0CLLAOcJgq3SyAVHmF/tWEGHQJMQJGkNd27CfF7XGMCJcbaX+
-         PKxu+JDsayqj1+Om9GdW1GSt0GXWo31S6QfdUlATziEu0Hb4wT5yqDQl6244+PnC6hwU
-         R9QxqteC+GP5+9r1Om/sDqVUqpFSh8irRYTv2tZ4ZUhoYG/R3xZDBjwfxZh8yGLxGbzV
-         KtFk7hdtY6IDhHVbRcHCgbsov8/EufaIRfpmF6IYcSyzk6IjkbfPvi4qKI87IWMlHsjh
-         RJ6JMbuxVRyU/0eYlp1IlriN+FMhTnwm87wx5hVU+gY6A4jvVGObIAAOEGykzStIOP6p
-         1eMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGiBrhRZ1PVxVpl3UCumbyUelM9njA2HMee+jveiXj9DeCBW3w64Pyqqt2ge0iBJml5PU2XIw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z90uSiojr9ZXAY8fD4//Uruo51YQi3hD4jWNquq29wSskxEAz7K
-	fWlWGgyqmh6d+7K+ZHf8TmLatEp3sFlavacEjOYDvWffbaKSxX4zbJ+i
-X-Gm-Gg: AZFdTZflZ/AZG6MQCkeuOkB9uw0KnYNlxCml65tFUtP0ryPev3CnBUJPl2AnnQxsq+y
-	zHzP9ZyFgTgdpqwx8b7l2HwPFHxU5Oc7mVfyEZy6bt7vjemgbTcL9Mt9S3C9XrOPobEhfCwQeQA
-	qpTi1/6rYM2HDw6Ktt/xGmDqKB7olqovfeHXYOjMbcAJxWNyRRWZLI9VJ2fIw+6iAylJRWjCJ/h
-	twVqtpq4IAUFj6AtxXsup4S7K4gXlLBNHaO7UG3GU6iohGFlyfdGUXxX1+P332xAmTL6GH75zSN
-	h0rgeayrebJtb5+6PUbSpkMjjLjrbAePAJaq3PCt4lOi5DB7zv998NpqthS0GWd2dsb1KkrXXRN
-	ePo11SkMD+sDW2AfzEOONVcMzyVAvtdW0fGpdnDtrk4nlV6ATKUxhwW1g41iimWcl37+3MvxMUM
-	WcP0w3V7eRXKV4xasgAerIiSOXgK46vwCWL2C3lxcmIkR4aO/rWfbLNv6mh+PeWjcZ2Ow4eDSBD
-	R1yklW8DCop/pQ/KQSwwG8EepduRzvSYZWWrDakB62/UUWuW2m3CPEdTmoXVgBhOpdjHTJWH3J0
-	XyO6ZSPPEzT8Emklq2wHPu1OkfhNKN1Gls2HtJZfKlkX0IN2EJ5wX+VW
-X-Received: by 2002:a17:90b:2688:b0:3b3:b71e:b2e7 with SMTP id 98e67ed59e1d1-3b41c92a209mr33874208a91.36.1796094935870;
-        Mon, 30 Nov 2026 19:15:35 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm39559765a91.5.2026.11.30.19.15.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:15:34 -0800 (PST)
-Message-ID: <982984d2-11ab-44a1-a91c-09bed3ac2b83@gmail.com>
-Date: Tue, 1 Dec 2026 11:15:20 +0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796095320; x=1827631320;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=hPd8ssrnl+ANRH3jVUd2MKAD9Kix12Vf6ubbOUiN0/A=;
+  b=IxMCtENZY4PXY5gErc1wNNXaGHlWp+hmzCsUvEy6Uyli5JS/OyAcPWxn
+   Baezoa9Gh860OqoDt9RsKhahhycUAmrEEl4hDEpYZrYJJ9sCptp0MwdLT
+   vd9v9iPqLpcPRRTJY1+RVv0UU5rpo6v5CxZfXtPxaJ0VOOXIqk8R/pzYJ
+   boY3gjF48+Ows0Woz1hJ6xNhThc7Ey4kPVoM7sRzifV3TgwDCF003eccs
+   yjlHzXUbX2bP8Prq+2gzHaONiZIOAvMMQKtZ6i+V57Qgy76LLH6zgL7x4
+   8KQw1lamQxu7XRYTtGt+IqWUzJbxG0nWiams8WWHA0PQq++GPAa5Ti1EK
+   g==;
+X-CSE-ConnectionGUID: i0FKwo3uR5SZfyjmZ9TbCg==
+X-CSE-MsgGUID: QcPCVQerS9637O7/2wVs7A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4954097"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4954097"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 19:21:59 -0800
+X-CSE-ConnectionGUID: C7EABsitSDazzLtWgIjZ3w==
+X-CSE-MsgGUID: 9At7cOBmTcu0H/94DQobsg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13429828"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 19:21:56 -0800
+Message-ID: <65120975-6d15-4e86-878a-a575260752bd@linux.intel.com>
+Date: Tue, 1 Dec 2026 11:21:54 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -93,160 +73,189 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 3/8] crash_core: serialize crash header preparation
- against hotplug
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, kexec@lists.infradead.org, linux-mm@kvack.org,
- iommu@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
- rppt@kernel.org, m.szyprowski@samsung.com
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <20261127090723.741253-4-chenwandun1@gmail.com>
- <6448a512-9c1a-441b-a8b8-7bf654e8b2a5@huawei.com>
+Cc: baolu.lu@linux.intel.com, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ nh-open-source@amazon.com, Anselm Busse <abusse@amazon.com>
+Subject: Re: [PATCH] iommu/vt-d: Validate table addresses in
+ dmar_fault_dump_ptes()
+To: Ibrahim Elshahed <lshahed@amazon.de>,
+ David Woodhouse <dwmw2@infradead.org>
+References: <20261128121255.66061-1-lshahed@amazon.de>
 Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <6448a512-9c1a-441b-a8b8-7bf654e8b2a5@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261128121255.66061-1-lshahed@amazon.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
-
-On 11/28/26 10:03, Jinjie Ruan wrote:
+On 11/28/2026 8:12 PM, Ibrahim Elshahed wrote:
+> From: Anselm Busse <abusse@amazon.com>
 > 
+> dmar_fault_dump_ptes() walks the root entry, context entry, PASID
+> tables and page tables of a device that has just taken a DMA fault.
+> It translates each table address found in those entries with
+> phys_to_virt() and dereferences the result, without checking that the
+> address is backed by memory in the direct map. The walk runs from the
+> DMAR fault interrupt handler.
 > 
-> 在 2026/11/27 17:07, Wandun Chen 写道:
->> From: Wandun Chen <chenwandun@lixiang.com>
->>
->> crash_prepare_headers() counts memory ranges before populating the
->> allocated crash_mem array. The weak implementation used by ARM64,
->> RISC-V and LoongArch walks memblock.memory, while x86 performs the
->> same two-pass operation over system RAM resources. Concurrent memory
->> hotplug can change range source between the two walks and make the
->> populate pass overflow cmem->ranges.
->>
->> Take device_hotplug_lock when preparing crash headers during
->> kexec_file_load(). The x86/riscv memory hotplug path already takes
->> device_hotplug_lock, so call __crash_prepare_headers() directly
->> to avoid recursive locking.
->>
->> Sashiko reported this issue in [1].
->>
->> Fixes: 3751e728cef2 ("arm64: kexec_file: add crash dump support")
->> Fixes: 1bcca8620a91 ("LoongArch: Add crash dump support for kexec_file")
->> Fixes: 8acea455fafa ("RISC-V: Support for kexec_file on panic")
->> Fixes: dd5f726076cc ("kexec: support for kexec on panic using new system call")
->> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
->> Link: https://sashiko.dev/#/message/20260806101002.1F84E1F000E9@smtp.kernel.org [1]
->> Acked-by: Baoquan He <baoquan.he@linux.dev>
->> ---
->>  arch/riscv/kernel/crash.c  |  2 +-
->>  arch/x86/kernel/crash.c    |  2 +-
->>  include/linux/crash_core.h |  2 ++
->>  kernel/crash_core.c        | 17 +++++++++++++++--
->>  4 files changed, 19 insertions(+), 4 deletions(-)
->>
->> diff --git a/arch/riscv/kernel/crash.c b/arch/riscv/kernel/crash.c
->> index fe5a4b306aae..ac8df2edf2a7 100644
->> --- a/arch/riscv/kernel/crash.c
->> +++ b/arch/riscv/kernel/crash.c
->> @@ -70,7 +70,7 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
->>  	 * Create the new elfcorehdr reflecting the changes to CPU and/or
->>  	 * memory resources.
->>  	 */
->> -	if (crash_prepare_headers(true, &elfbuf, &elfsz, NULL)) {
->> +	if (__crash_prepare_headers(true, &elfbuf, &elfsz, NULL)) {
->>  		pr_err("unable to create new elfcorehdr");
->>  		goto out;
->>  	}
->> diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
->> index e6f23933a6df..bef008a0cb22 100644
->> --- a/arch/x86/kernel/crash.c
->> +++ b/arch/x86/kernel/crash.c
->> @@ -465,7 +465,7 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
->>  	 * Create the new elfcorehdr reflecting the changes to CPU and/or
->>  	 * memory resources.
->>  	 */
->> -	if (crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, NULL)) {
->> +	if (__crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, NULL)) {
->>  		pr_err("unable to create new elfcorehdr");
->>  		goto out;
->>  	}
->> diff --git a/include/linux/crash_core.h b/include/linux/crash_core.h
->> index bc087124cd78..28e7a81cf263 100644
->> --- a/include/linux/crash_core.h
->> +++ b/include/linux/crash_core.h
->> @@ -61,6 +61,8 @@ extern int crash_prepare_elf64_headers(struct crash_mem *mem, int need_kernel_ma
->>  				       void **addr, unsigned long *sz);
->>  extern int crash_prepare_headers(int need_kernel_map, void **addr,
->>  				 unsigned long *sz, unsigned long *nr_mem_ranges);
->> +int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> +			    unsigned long *nr_mem_ranges);
->>  extern int crash_exclude_core_ranges(struct crash_mem **cmem);
->>  
->>  struct kimage;
->> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
->> index faa0f22dbb41..8a861a946e26 100644
->> --- a/kernel/crash_core.c
->> +++ b/kernel/crash_core.c
->> @@ -16,6 +16,7 @@
->>  #include <linux/mm.h>
->>  #include <linux/cpuhotplug.h>
->>  #include <linux/memblock.h>
->> +#include <linux/device.h>
->>  #include <linux/kmemleak.h>
->>  #include <linux/crash_core.h>
->>  #include <linux/reboot.h>
+> If an entry is corrupt and points at an address that has no struct
+> page, such as one past the end of RAM, phys_to_virt() returns an
+> unmapped virtual address and the dump faults in the interrupt handler.
+> A recoverable device fault becomes a panic. Pointing a device's
+> context entry past the end of RAM and letting the device DMA gives:
 > 
-> The order of the header files is completely messed up now.
+>    DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
+>    DMAR: Dump dmar0 table entries for IOVA 0x100000
+>    DMAR: root entry: 0x0000000100e0e001
+>    DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
+>    BUG: unable to handle page fault for address: ffff9fb940000000
+>    #PF: supervisor read access in kernel mode
+>    #PF: error_code(0x0000) - not-present page
+>    Oops: Oops: 0000 [#1] SMP NOPTI
+>    RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
+> 
+> Check each table address with pfn_valid() before dereferencing it and
+> stop the dump with a message when the check fails. Open-code the PASID
+> table lookup instead of using get_pasid_table_from_pde() so the
+> pointer taken from the PASID directory entry gets the same check.
+> 
+> Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
+> Cc: stable@vger.kernel.org
 
-The include block was already unordered before this patch. To keep the
-fix focused, in v11 I will only place the new <linux/device.h> include
-in a proper position.
+This code is only built with CONFIG_DMAR_DEBUG, which is selected only
+by INTEL_IOMMU_DEBUGFS, and that option is documented as not intended
+for production. The issue was also only reproduced with a test-only
+hook. So I would like to drop the cc-stable tag.
+
+> Signed-off-by: Anselm Busse <abusse@amazon.com>
+> Co-developed-by: Ibrahim Elshahed <lshahed@amazon.de>
+> Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
+> ---
+> Reproduced with a test-only hook that rewrites a device's context
+> entry before the device DMAs. In QEMU (q35, intel-iommu, legacy mode)
+> on iommu/next, a context entry pointing past the end of RAM or at the
+> local APIC oopses without this patch; with it the dump prints "legacy
+> mode page table address is invalid" and the system keeps running.
+> 
+>   drivers/iommu/intel/iommu.c | 47 +++++++++++++++++++++++++++++++------
+>   1 file changed, 40 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..2f3122b1f4a3 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -552,6 +552,18 @@ static void free_context_table(struct intel_iommu *iommu)
+>   }
+>   
+>   #ifdef CONFIG_DMAR_DEBUG
+> +/*
+> + * A faulting device's table entries may hold garbage or point outside
+> + * the direct map. Return NULL if @addr cannot be dereferenced.
+> + */
+> +static void *dmar_fault_table_virt(u64 addr)
+> +{
+> +	if (!pfn_valid(PHYS_PFN(addr)))
+> +		return NULL;
+
+pfn_valid() only tells you that the PFN has a struct page. It doesn't
+guarantee that phys_to_virt() is safe to dereference it.
+
+If the goal is to never fault while dumping, copy_from_kernel_nofault()
+or get_kernel_nofault() would be more robust. Otherwise, please reword
+the comment to say that addresses without a backing struct page are
+rejected.
+
+> +
+> +	return phys_to_virt(addr);
+> +}
+> +
+>   static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+>   			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
+>   {
+> @@ -572,7 +584,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+>   		if (level == 1 || dma_pte_superpage(pte))
+>   			break;
+>   
+> -		parent = phys_to_virt(dma_pte_addr(pte));
+> +		parent = dmar_fault_table_virt(dma_pte_addr(pte));
+> +		if (!parent) {
+> +			pr_info("page table address is invalid at level %d\n",
+> +				level - 1);
+> +			break;
+> +		}
+>   		level--;
+>   	}
+>   }
+> @@ -621,7 +638,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   			return;
+>   		}
+>   		level = agaw_to_level(ctx_entry->hi & 7);
+> -		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +		if (!pgtable) {
+> +			pr_info("legacy mode page table address is invalid\n");
+> +			return;
+> +		}
+>   		goto pgtable_walk;
+>   	}
+>   
+> @@ -631,7 +652,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   	}
+>   
+>   	/* get the pointer to pasid directory entry */
+> -	dir = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +	dir = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +	if (!dir) {
+> +		pr_info("pasid directory table address is invalid\n");
+> +		return;
+> +	}
+>   
+>   	/* For request-without-pasid, get the pasid from context entry */
+>   	if (intel_iommu_sm && pasid == IOMMU_PASID_INVALID)
+> @@ -642,11 +667,15 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   	pr_info("pasid dir entry: 0x%016llx\n", pde->val);
+>   
+>   	/* get the pointer to the pasid table entry */
+> -	entries = get_pasid_table_from_pde(pde);
+> -	if (!entries) {
+> +	if (!pasid_pde_is_present(pde)) {
+>   		pr_info("pasid table is not present\n");
+>   		return;
+>   	}
+
+Root/context/pasid tables are configured during iommu initialization and
+remain static throughout the system's lifecycle. Dereferencing addresses
+from these entries is safe. Otherwise, the driver is already broken,
+that's a more serious bug.
+
+> +	entries = dmar_fault_table_virt(READ_ONCE(pde->val) & PDE_PFN_MASK);
+> +	if (!entries) {
+> +		pr_info("pasid table address is invalid\n");
+> +		return;
+> +	}
+>   	index = pasid & PASID_PTE_MASK;
+>   	pte = &entries[index];
+>   	for (i = 0; i < ARRAY_SIZE(pte->val); i++)
+> @@ -659,10 +688,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   
+>   	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
+>   		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
+> -		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
+> +		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
+>   	} else {
+>   		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
+> -		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
+> +		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
+> +	}
+> +	if (!pgtable) {
+> +		pr_info("scalable mode page table address is invalid\n");
+> +		return;
+>   	}
+>   
+>   pgtable_walk:
+> 
+> base-commit: 1ec7c5bbcabf9a75ba3b0bc0c0e64134a965abe7
 
 Thanks,
-Wandun
-
-> 
->> @@ -344,8 +345,8 @@ int crash_exclude_core_ranges(struct crash_mem **cmem)
->>  	return 0;
->>  }
->>  
->> -int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> -			  unsigned long *nr_mem_ranges)
->> +int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> +			    unsigned long *nr_mem_ranges)
->>  {
->>  	unsigned int max_nr_ranges;
->>  	struct crash_mem *cmem;
->> @@ -382,6 +383,18 @@ int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->>  	return ret;
->>  }
->>  
->> +int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> +			  unsigned long *nr_mem_ranges)
->> +{
->> +	int ret;
->> +
->> +	lock_device_hotplug();
->> +	ret = __crash_prepare_headers(need_kernel_map, addr, sz, nr_mem_ranges);
->> +	unlock_device_hotplug();
->> +
->> +	return ret;
-> 
-> otherwise, LGTM
-> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> 
->> +}
->> +
->>  /**
->>   * crash_exclude_mem_range - exclude a mem range for existing ranges
->>   * @mem: mem->range contains an array of ranges sorted in ascending order
-> 
+baolu
 
