@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224712;
-	b=Aithx7jNTvv6GyHCaI4diTDKRSDwwzKmDAwDyLaqf+ccXC3YXZiFrgps81BgGP8s7UAl
-	 rZOMr33qE2QSxQ/fDWTgiBHMRrE7j0AjWvScM2P1aHmEv+eLpdue0UmwEcFDSV1OxdMZW
-	 i6/wBfPrKhKPTUHaB5rhURJ5su/qbw7QmTOW5ips9VJupQ2+WBo7aCGztFi0OCafRlgJc
-	 2snoZbBRN71wg1kbpaZRppl+CjCM1dkxYOp1WlsUlT4DOWFGY2whU98rxM1BSoAohROT1
-	 aXXHvotJK1AsxNzQ/+8Q//tSxa4ggbTskzAqRnHr9EJ0xSo2kLEyVKJoJDC1Yn16Gxw==
+	t=1796225619;
+	b=VOQ1RskUsO+7mmSByM0UDTGgL80PACFwBCA+VT9125/kbLvDi7LnG9UHP7afdB7UGDaK
+	 LGQ9DbFp7LTSNMZBIPZ3v1sFFMNpvXC3+njFZWqX8X4Ibs5DSBGqT2G59t/LahPpVk4db
+	 jWF0t1fwD9EhPkbUm7UgQbZ4w0XG5jYGZATJ+KEuO8b9mDnXf8D5Rv9+Ux945noIgpltY
+	 EI8ljIBdSGNqBPGpPfhdJhi1iR9ZHqadvw7kriUrZ3hdh5jBm0lEzBeowRv14tRRS+kt9
+	 s54Zws9WUQ0xh6UUYaLJnVTzlpV1yx/Hhc27OmpxNzBzYVXMeUuiU+XMFPMVBCiKCTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Lf8mMnWEm5R1banBpAv5i4++2SMCiIZ02QPZQfoivYg=;
-	b=xOStWubtZ8Vdkcd5ja1OSaGkLGYBlIBxVnmgcad5I8JkkpOQYcbtuvhxL4WJYXol7km6
-	 nY0laKRrukWcWbjOyVBocxtl2433annER6l15vBnQQZWP4bY+xobYDTcHD0ipnr5h1xj6
-	 wMANbzObekLlXsRZP0ajcvq04LZnHJsB3Fv4jJeZr1BM3W+geFvon584XyBqRM9EGGY8M
-	 w7daktqQ9+UWWwKItAa75yCF/4Lgcd/7l1LB3Al6l8USIjYPkJyXqzEJuC99+cQHkpe1H
-	 Dy0jlN8rYjg1PY+ULlVc1wxdGGeMIxjrHoBL/tgk3HkCXIIFS3uWQeqVutO1iy5n26w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sxdNkw0hlWFrhPBFZNxpTCoPqqqTDLS4aG3WapohKrk=;
+	b=c99TZaXLJ8aMi07XgAo9Y0kja+PR4EW/IMFL5BlOyv3mArWVoOjuVw0qbQRt4SQZwDo2
+	 s25NUkS523YSLiCx86i8A4Xz0IKDoegr5d3A1zjj2VhX6K+OoUNn5Wnni7K/mbHRhNbe5
+	 G0KqYlxxagDEJNRiGp5V+geZpxLswb5azNzt/3l6tWiBGOrMgQYaFosHYYXVURG+F/+ds
+	 UgdcFrkBoY+dKkM/XxOz1s8esvKhsgDG8/304N9zKjQkCAyYpp1tHuuooSoQ0uyRDzi45
+	 xsOUSjxfHrDUoY7KXLVHiOnYx0taWOcmeXrgefjFO+vFIvxZ/IVpXsmnC6N9IaLrBQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dama.to;
 	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ver4zP7F;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KBka6jzK;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4D8606A322
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 15:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F4D8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AE2606A337
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 15:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AE2606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ver4zP7F
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a594d313a3so8488920b3a.1
-        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 07:18:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KBka6jzK
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f03920c477so109458425ad.2
+        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 07:33:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796224710; x=1796829510; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Lf8mMnWEm5R1banBpAv5i4++2SMCiIZ02QPZQfoivYg=;
-        b=Ver4zP7FFUFyOHVzUd3AzDPULt9GiJsO6cXtr7m7Hw/tWFPKN2KDatbNHz9YogJTwd
-         5xcBz5OTj5I2C7rVPZm6QR6qV70chhSEG5PGz2nbfEsz1UNCCzg66aRLSJFRP6f1c6gI
-         CA2+JVil9XXX2tmcJsP1+HN4IoZnwENcyEDkpuMlMo3ihlQpwdfF2wca0TyPmU4aGOCm
-         LEsrFlHYfXblitk5Q+T/dmG8ovi3IuDAlg887wjJaE+ucUdt2Gh50i6dFQZAXNKqjgJ7
-         m5BSZq3w9kGnA9b4/JaGtfBOhj/6chI9Q+Ss2LTff2z7V7ZMbBdIE1iLWisTFC5hDKsP
-         8Mgw==
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796225618; x=1796830418; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sxdNkw0hlWFrhPBFZNxpTCoPqqqTDLS4aG3WapohKrk=;
+        b=KBka6jzKBaDZJ9S6vQrczgqFiB2cDODCr9FRfvJljtzJU5td5qV3nsC4mmo8lIObzc
+         mdJbg9YTDHFbDEi+KQF0EQ3fy9YpLfB+oDplfB7oyG8DxSHQkcNvD2ngOTmR0pKd9Ajr
+         xtBR2/iMFPWU5+XGstDbdRysqf1LXqSmS8sOzm7J6cVr6QvQnnlParqAYsysHo4uWmY6
+         nK5gqpzXhg1XNlD2zfnoozZcITtgdb29dxviJHxKsqVxmQon0HyBw6hBsOEZxQrTa2yt
+         6k13Y0rQXeOOCoRIlOBKnVg+G7As/uOOVNKe3W7UW14ZupVpLKCOBK39z/1mfgvoaC8S
+         FV3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224710; x=1796829510;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lf8mMnWEm5R1banBpAv5i4++2SMCiIZ02QPZQfoivYg=;
-        b=SrZPSuI+nWHuh1NJoxiI/ErDmhtUV7NICre1qlefT7YDIsJ+rloSfLU8cMboRtgkZ5
-         Zweju6uz/2j34R0SqULKvJLjChCIRWQA4tyOoYazczB5s1qa/+elghiGGUNDp7XPhOco
-         ttCQC9RC94+ALNcQ1HgHmIbBE9LYQI/INJmEpeTqGowLJyBnojKYxf6gXBJ9ZkDw5A4I
-         djbomT1pc7LDYslVc53iW0b8ULTs94twoq1RpF3lJHvZib20XApeLyuurW0hMGon5lzU
-         xGz3uNV54z+UVtZ5LMeHNaqkM/tKMhu/EbjH7n+jGlKNOhhgejeWPaYvb9p/cmYtSzm5
-         E9RQ==
-X-Forwarded-Encrypted: i=1; AL+hErFg/hhvLxX12RtOcB/AQ6wWNtUmDnXMNaeK4t2VMewntScV6aWp1shbnMEmbh2tQ9aqKo9JrA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+ILJBsguT0unmcEwVecFilpgFPnncXNh91n0JAcCzjjdEnd38Y
-	p57KDTCuWSK791ttJx8ju2Kh2Y3ZhS4UmAoCHN/K0mxsZfh3Wn7hZsY48qE4p6/2yPoleO21sAv
-	L/I8I
-X-Gm-Gg: AZFdTZfSxMJLjisi9uFbbe/RCz7VjcL2Cokm6rM5izDj0ry4uQd0UrPZX5/YvXCOzak
-	pP8zG2Tumj8EH9mert5aQ/PkVcmHNlOesBLBdAoNmv4PI08lJjB9lL7R4SdXeZPlSouJmrOGl6x
-	0tdLGwc2fY1qMix8J0vOTMmjBMaGBcujuV1NA36GFbm5G0ZMNLFBn79zmwqVaqboF4X0ZW5TGxC
-	STYWOTqTXdfIegQKyyL9m99HzdIjlhcCq+xYEgjIAWVhi77++m0OISMR+vArGbvNKsdxHuAk24X
-	+NjYt341VaXp3qyKxuZjzJuwQOSZTQGgk66cHQXYJdRwM2bP3xmPAUXzPJuWHVA0TXm/BHIFsng
-	WeXRzKpSIsCRhTfo0YwBPoNEIEWqnJ4KxCQQHNUwipyP6P66nGBBJPOxN9TymrwFG8keRKWekpH
-	rXFM1Cn5J88MNt2XaZjWlXrcGS02YS33oDi+clPo1gBNpUWBbQt2F5B2Iy+4s7wp/9cu/Vv+q1q
-	NqmCclBrtJpQaNasZmQfoX0ZwDD8VbvzCZt/wXm91W/D5TdZyIRw1dF6F1eLpL04wfY5I/4cxL+
-	8eBMW3eKpZGGcycLV7+/bR6LfWcicqh6vcqswU/wgg==
-X-Received: by 2002:a05:6a00:1c95:b0:89e:a661:ef5e with SMTP id d2e1a72fcca58-8c87d805b41mr40156906b3a.55.1796224710526;
-        Wed, 02 Dec 2026 07:18:30 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:73::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c263sm22146751b3a.11.2026.12.02.07.18.29
+        d=1e100.net; s=20260707; t=1796225618; x=1796830418;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sxdNkw0hlWFrhPBFZNxpTCoPqqqTDLS4aG3WapohKrk=;
+        b=w1GkcPMOWk1dmcus8whaYn74q3RQM7YeMkK81bQJN0V/1tBiG2/4fYOUCIgIZbytJd
+         9pwi3LKeYwPZkSiX3aED2ChoPftvGs/jEcclCfPwdbxgmEFITFy9347ImTdKBnCMPNWk
+         5gQ0jSrIzPf+muWSEbtAAAkpMDIZegeyrWgbv2xRZn9ARYiPvRVrUYOaOYS7NY91Q2EB
+         z02gkFuRk6kucTGRVYy+CDH94rvxIBilMSEmdckiEw/KIQOZxPWTtyAZgEjOwlUs07c0
+         8oF3VgRIsfFlwmJ9zWzkjZh3aiFz7fOx1bFAvRneYsLhPEOH0tYvFU+rOY+Pw86deMTW
+         os7w==
+X-Forwarded-Encrypted: i=1; AL+hErEAh6AjUHrXNsVBeDsqm4LIElfrye2W+9QCrJhxF5wW27e94QvJdIOKKJCB2aShMw/diulisQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+vxoRMBetFjD6nv69iHErvU9wH13PJwn1uSv/iZ1xzBEFoqz2X
+	Zb2IGL4p8OjTLYvl8L72CJX1VBx1jLUM99aMju3AaL33Q1WPACi7IWTXwzsoZ09r5Oo=
+X-Gm-Gg: AZFdTZfD69SYJMYDGX8Udd2+KyWZNT35aNMmRW8k1iqUCnU9IT8mLn2Z5o1UMxfOC3g
+	tw26zPWRYWiutYgW49ZtT8eEaVPqAjXuBb8WV214PKpn9yJxV0Ew8FUc0kUy5cQoXYVaLkoyd0y
+	CjdC+K2ncurBx9FMBdLR8xG364nXYPJu4w7QBvhNebsuK8bKCUE0NIyL6OCq90rrRqzBH0sr8p3
+	6P9dhelJlieEElou5W4WeDETTYHuV0ISzMxRDHqXc5NAHupESGa/LvMqJqZSZhV1gPM/m4YmZmD
+	2AoyzX8yAp7EDNKFy3V2qlP8kMuvjRYQpnY/reDq8jCndXV4dL21XSqXkGPIZ+12sjKgtnq4t+K
+	09xPD0D/tIqCxHDi6SlV+zxQzdX5DPhhDrzeB0Ua6CeS/dHrUpzeWjkYi5TXenIjTFALMFXk8cQ
+	HudHS9vGDoAp3/BKVv0z69hU2GW1tpxGJYc7DQdWsk4q687BT07XM4QMcAJOiUPK0xwXCWMloXL
+	aDrNnCQFGx8TQBPUuhVtsn1tvLy8OmSm2b1GcC6QWmTh9rw7/iJ8PARye3U+Zu7KMk7qhPG29js
+	gwp0EEoNXFjNXwyh0QXrn3U+GIY8PAcvZwNrgjbQj6I=
+X-Received: by 2002:a17:903:1a68:b0:2ed:21fb:e764 with SMTP id d9443c01a7336-2f03f0fdad2mr450224415ad.16.1796225618098;
+        Wed, 02 Dec 2026 07:33:38 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:58::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1a69sm198761275ad.18.2026.12.02.07.33.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:18:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 07:18:28 -0800
+        Wed, 02 Dec 2026 07:33:37 -0800 (PST)
 From: Joe Damato <joe@dama.to>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] iommu/dma: Add helper for coherent devs without
- swiotlb
-Message-ID: <axA2xIjFB42bhYbD@devvm20253.cco0.facebook.com>
-References: <20261106175745.3362057-1-joe@dama.to>
- <20261106175745.3362057-2-joe@dama.to>
- <2ca7331a-68b0-4751-a014-f430782e34ca@arm.com>
+To: Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Joe Damato <joe@dama.to>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] iommu/dma: Skip iova_to_phys() on unmap when unneeded
+Date: Wed,  2 Dec 2026 07:33:24 -0800
+Message-ID: <20261202153325.2819538-1-joe@dama.to>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -100,33 +97,57 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2ca7331a-68b0-4751-a014-f430782e34ca@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 08:30:38PM +0000, Robin Murphy wrote:
-> On 2026-11-06 5:57 pm, Joe Damato wrote:
-> > Factor out some repeated logic which checks if a device is coherent and
-> > if there is a swiotlb.
-> > 
-> > Replace repeated instances of this logic with a call to the helper
-> > instead.
-> 
-> dev_use_swiotlb() itself already contains a frankly confusing number of
-> levels of indirection. I guess I can buy the argument for patch #2, but
-> please just make it the trivial 2-liner that doesn't obfuscate the
-> conditions (and thus correlates even more clearly to those same
-> conditions in the map path) i.e.:
-> 
-> @@ -1280,7 +1280,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
->  {
->  	phys_addr_t phys;
-> -	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
-> +	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
-> +	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
->  		__iommu_dma_unmap(dev, dma_handle, size);
->  		return;
->  	}
+iommu_dma_unmap_phys() looks up the physical address of every mapping
+with iommu_iova_to_phys() before unmapping it.
 
-OK, will do. I'll respin this as a single patch. Thanks a lot for the review,
-I appreciate your time!
+This is unneeded for a coherent device that does not use a swiotlb.
+Skipping this saves a page table walk.
+
+iommu_dma_sync_single_for_cpu() already skips the walk for these
+devices, so do the same in iommu_dma_unmap_phys().
+
+For these devices the WARN_ON(!phys) is no longer reached, so unmapping
+an IOVA that is not mapped no longer warns there. CONFIG_DMA_API_DEBUG
+still catches this class of driver bug.
+
+Signed-off-by: Joe Damato <joe@dama.to>
+---
+v2:
+  - Squash into one patch and drop the helper; open-code the condition
+    as Robin suggested.
+  - Rebase on iommu/core.
+
+v1: https://lore.kernel.org/20261106175745.3362057-1-joe@dama.to/
+
+Measured on prod hosts serving TX heavy network traffic, which unmaps TX
+buffers on completion:
+
+  - Intel Xeon Gold 6138 (Skylake), VT-d: iova_to_phys() on unmap was
+    119-143 ns per TX packet (~0.5% of busy CPU) before, 0 after.
+  - AMD EPYC 9334 (Genoa), AMD IOMMU: ~10 ns per TX packet (~0.1% of busy
+    CPU) before, 0 after.
+
+ drivers/iommu/dma-iommu.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 7c5abb77f4d6..80448fe533bf 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -1256,7 +1256,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
+ {
+ 	phys_addr_t phys;
+ 
+-	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
++	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
++	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
+ 		__iommu_dma_unmap(dev, dma_handle, size);
+ 		return;
+ 	}
+
+base-commit: a0aa8306adbb522f3f2a26393cc1e12a1836f084
+-- 
+2.53.1-Meta
+
