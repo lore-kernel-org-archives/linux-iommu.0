@@ -1,94 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205623;
-	b=0XBtgcaDyItXsFJyGpAlZNyqT95+Pw50heFc2Z1ys5cBNuBdD20kjU3VI7QYulsdXe5U
-	 s/F/gU9WSaBKyFV4Sol0GnZ4otQtiI/qfva/b5BgjKPHLBbjl3PI3Cr98d9NMi6OB6/Il
-	 GQT8qajmaSuLrmvL/aN80/zCPccESgbHGGF6u2GQL86UPgbKkZ0L7A16RVgz/fqxLYT7i
-	 DgSZWyNktCokuDYyJ2a1xK/B775hFokuwKc1biouN6EuGHzlFhouAPKCpnaFQwg2/TlMf
-	 ytVTj3gCmoqqABCQ+Zw0rz9iTeecRad22cLX6kgLdS8n3iEfjuyYXrcDZ64QiJD6a7Q==
+	t=1796205648;
+	b=eiGs6bDPFnfyJzRDVBRkbNjcjXLxVSyfQuiROxJh++0inNHTSk8uEZ/PE0u6Gfg5CRTD
+	 yFhGdlVKQDy1mpRrRwHKvUziS5+5j9iN74JqMTeTojWz9sVAKsi0YiUfMlid20ZR6kIUO
+	 mb3Lz2hEWG0JXiAbIanyaiu9bK0DlHdEj/8GSwMBqR3CZf+TInHVPrXQLntVhImTJx2GN
+	 ARoNqv2J/rlZuCrzuM+y5VwldwFgt371wjv2wOk13IX6i/uCflliiGwiCJmERRWh587gc
+	 9eshw0oxvh0UBJ22SP37y+p/IqqE6Okhgf4U5P7qgYz1Gl21Y3lrjQwC468RN1im5dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205623;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
-	b=AedT++0QRVTVn5k4e415VCCB4aUEzyMNMk+HCxcsNF63gQMFVDSnHIsZAqF59XMVP4F4
-	 2uohdk2tnpO5ksCIb3a7NYGhRhwsOCTPi2doTnBp4l8W226WkNydJE9ke8r2FvyJ9bqCA
-	 dz7wnVaNJP5YCEv2Ou8aQtytBH7T+rar3zYxvt/XVhH9IXhkJ7/1jNFIVlcBNnbjgWO2b
-	 +6ccXNAdwDTqI+RQSEg0AIY+TFuLTVAMi9Eq2WaZzZwGO9L7/iRsJwfujOaWwcVzJQwnV
-	 qc8wB7ZOU56c322/bGJWdwfeTAy8CYMlskuE5kF2ZyL/gFy2iaK0rAL8guvBigBg1ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205648;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
+	b=EG3l3h7lVf18h/C13d77Xi/4YIiih54ipSPukNDz+z0E414lFk6JOUMEfsJHq9QP0rMg
+	 KSX8nD8mjEjvmDm/Z5j771/qMX6jNtdkLNlUCkv3DM5ED+yVUBF0Yhfm+fMkzuzwmyriz
+	 7YQ8EtqLwk0OhBA415xgRrdZ5/F6lfCzrfxcx/g88McoxS4/+ikLfZp+e23+XbcZtCwMC
+	 pVTARbpFRt56xvuk+Rb9yCmMq9QlJ7H6GiQmjrSwxookc/OrGv2hyZk2d9bWAqGYcol4y
+	 yQHmpdqCC94n+JUq1nZAYPQoOkZVyyFT0lFE29OajfLjsJgMy0F2M/gn/ahfMAXHTnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IgXA+bw0;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BC0606A322;
-	Wed,  2 Dec 2026 10:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F7F606A336
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 10:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F7F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABEC1F00A16;
-	Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205622;
-	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lfvoCO5FneJcbA8ppr2bzaqQx3dzqbd2Jbh1JYj/GuYHfGNNHh6HNd1vh11afXtO5
-	 eVSZRvC8Lef+Tlec3ARLth2tZRNcp2JJb5ty+b7RTVgHOKtJjrINtFjs/WVtXfMd29
-	 UrayS2qkwj/7rOizoSPv9aBVfNsH2I1M7uPQa/KlcATXwgkQ6bm1TnnEX46bsqhEoI
-	 XOjhN+o8UNR/rYhvhtnQlNSU5D6vEMfNjNgJXwdzek4DIh3j2zSpmpoaBHTR2Xyg5X
-	 p6hAVswcn4eL6cod8Jvp7A491IfZDSlVHV0f82tqVpJzKJziH41R3A5MV/bNF87TKs
-	 hDEcJfoAmPJgA==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity allocatable
-Date: Wed,  2 Dec 2026 15:24:46 +0530
-Message-ID: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IgXA+bw0
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c50b170ec5aso1094626566b.2
+        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 02:00:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796205646; x=1796810446; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
+        b=IgXA+bw0bQKR1/V8k5EQUGBK8ZdJNViauj12bYH7akJRB8NRE2AegFOhIhM61H4oHA
+         mkciKsmjr6m85H/lZ+JGOu6DGzmpwu3HZX+dkUO9lkDnd+VmjBpeoJup5jC00fkdlxw+
+         TlWD/Djj/EET7nQonbe1ltf8AVTVq90vMeVow4RIpV6Ihk7tPV/l0B4iHkOwflrDjPzf
+         w44+UgVHEDvvWHg5auKWrilEiLiXn6JGKdX73RNGEli4udKDqq9Z5m4eeDtldbxKcITq
+         pEF46th36d9rL0O2/ipOpxe66FZ9rGcr/xk5m5YTZQfyQnoXACiNo+adLUvy6q03mTlO
+         7Z9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205646; x=1796810446;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
+        b=fAWDff7tRZsEId0FNVi4hVUdUI8SxgfZbtC1wtUeS2kRmUjLc73cvEYNAP9FSEQnrN
+         TNzvtxapeivybKyRtDBpFnSFDQG9e5HHP2vxGbuhUTdc3BpkVJbGdKxs3hQz/1t6Ii4j
+         85SCwckrNG6gvt1I5gnHoDL/4uLH1QcO99i8YRtvIxJXywH1idOS9roT3QpWRL8hzw7S
+         b40NnHPkvSBh6jrnwgrIl4pNKw+p0W4fH2wsN8stLWh6F7h9mmL0U3ntfGdr+kV7K/tp
+         cr5nfTh2qdpLhepwWEo3sE6QbDUGcNXAMhZRaQ+uvLTvSie5hh+y/l6x8xyM137VhgEX
+         +wkQ==
+X-Forwarded-Encrypted: i=1; AL+hErF12dvxH9Ys3WzkVyZDrQhZ18aQdRggRbjYskTLz7kgaYP+xbphVZNoh8Z0NZtsRc6JraTVVg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8aPI/5QtjC62oLMVXUBjHvCyAQqu2687r3qGL74daExIAB6v+o
+	o5O+pyZncgZTURX/WjXB0jmhrAqKwwHathhu/CDwvYaTcchAnyf8tg3SpZe01IMGq28Ia/LHkMU
+	OHDWcXobKUEHkLV/SLQ==
+X-Received: from ejde23.prod.google.com ([2002:a17:906:817:b0:c3f:cc01:4b71])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2531560266b.31.1796205645960;
+ Wed, 02 Dec 2026 02:00:45 -0800 (PST)
+Date: Wed, 02 Dec 2026 10:00:45 +0000
+In-Reply-To: <2vxz8q2fwhqj.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -97,179 +77,88 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-19-tarunsahu@google.com>
+ <2vxz8q2fwhqj.fsf@kernel.org>
+Message-ID: <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct memfd_luo_folio_ser
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-CoCo shared memory may need to be allocated and transitioned in units larger
-than the requested object. Before this change, users handled the resulting
-capacity as follows:
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-  User                         Rounded capacity reused
-  dma-buf system heap          no
-  DMA-direct                   no
-  regular GIC tables           no
-  small GIC ITTs               yes, through a gen_pool
-  early SWIOTLB pool           no
-  late SWIOTLB pool            yes
-  persistent dynamic SWIOTLB   no
-  transient dynamic SWIOTLB    no, one mapping only
-  atomic DMA pools             yes, through a gen_pool
-  restricted SWIOTLB pool      no additional padding
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+>
+>> Precede each serialized folio entry in the preserved memfd folio array
+>> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
+>> features can append fields to struct memfd_luo_folio_ser without breaking
+>> compatibility between adjacent kernels.
+>>
+>> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
+>> per entry and initialize each entry feature header in
+>> memfd_luo_preserve_folios(). On the incoming path in
+>> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
+>> entry feature header with kho_ser_validate() and advance between entries
+>> using fhdr->size so entries written with a different feature layout are
+>> traversed accurately.
+>
+> No. The flags in each folio entry is a part of memfd's ABI. These flags
+> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
+> changes, it goes in the memfd_luo_ser flags.
+>
+> Doubling the memory needed to preserve a memfd is not acceptable.
 
-Improve the early and persistent dynamic SWIOTLB pools. They already own
-and transition backing rounded to the shared granule size, and SWIOTLB
-is itself a suballocator. Advertise the rounded extent as slots, size
-the slot metadata to match. This makes the extra capacity available
-without reserving more backing memory.
+Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
+the kho_ser_hdr for collection entries and we will handle any changes to
+their ABI by their parent structure. So for pci_dev_ser changes will be
+handled by pci_ser feature header. and similarly memfd_luo_folio_ser
+changes will be handled by memfd_luo_ser which is aligning with your
+comment above.
 
-Record the rounded capacity for buddy-backed shared transient pools too.
-Keep the original suballocation size for non-blocking shared transient
-pools, which allocate from the atomic DMA pools.
+I want to discuss on this approach, same I raised here [1]
 
-With pool start and end recording the rounded backing extent, use the
-recorded size for memory transitions and freeing without aligning it
-again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
-suballocations are returned using their original size.
+collection entry that are allocated by kho_block can easily be
+deserialized as kho block layer has entry_size that is also handed over
+by previous kernel hence the current kernel can deserialize those
+entries based on entry_size. There are no problem in this. (even
+rollback is safe as well)
 
-Do not attempt the same optimization for dma-buf, DMA-direct or regular
-GIC objects. Those allocations have independent caller-visible sizes and
-lifetimes. Reusing their padding requires a shared-granule suballocator
-with reference counting, per-object mappings and accounting.
+Collection entries that are allocated by kho_vmalloc, are part of an
+array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
+During time of deserialization, kho_restore_vmalloc will just give the
+array of pages (a folio) that should be deserialized in array of
+collection entry which is memfd_luo_folio_ser, direct type cast with +1
+in loop will not work as the size of memfd_luo_folio_ser might differ
+across kernel. So, Like I suggested to have collection entry size in the
+parent structure (folio_ser_entry_size) is acceptable design here?
 
-Note:
-For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
-already multiples of the 256 KiB IO_TLB segment size. Consequently, the
-rounding does not change any runtime values on current CCA systems. It
-instead makes the code express the intended invariant that pool metadata
-describes the complete shared-granule-aligned backing allocation.
+struct memfd_luo_ser {
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
- 1 file changed, 29 insertions(+), 11 deletions(-)
+       ...
+       <kho_vmalloc ptr>
+       u64 folio_ser_entry_size;
+}
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index dbeb600cbf24..2ef9cdda4d7b 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
- 	return DIV_ROUND_UP(val, IO_TLB_SIZE);
- }
- 
-+static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
-+{
-+	unsigned long bytes = nslabs << IO_TLB_SHIFT;
-+
-+	bytes = ALIGN(bytes, cc_shared_granule_size());
-+
-+	return bytes >> IO_TLB_SHIFT;
-+}
-+
- static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
- {
- 	unsigned long i;
-@@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (!mem->nslabs || mem->late_alloc)
- 		return;
- 
--	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
-+	bytes = mem->nslabs << IO_TLB_SHIFT;
- 
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
-@@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
- }
- 
- static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
--		unsigned int flags,
-+		unsigned long *alloc_nslabs, unsigned int flags,
- 		int (*remap)(void *tlb, unsigned long nslabs))
- {
-+	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
-+	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
- 	void *tlb;
--	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
- 
- 	/*
- 	 * By default allocate the bounce buffer memory from low memory, but
-@@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 		return NULL;
- 	}
- 
--	if (remap && remap(tlb, nslabs) < 0) {
-+	if (remap && remap(tlb, aligned_nslabs) < 0) {
- 		memblock_free(tlb, bytes);
- 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
- 		return NULL;
- 	}
- 
-+	*alloc_nslabs = aligned_nslabs;
- 	return tlb;
- }
- 
-@@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- {
- 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
- 	unsigned long nslabs;
-+	unsigned long alloc_nslabs;
- 	unsigned int nareas;
- 	size_t alloc_size;
- 	void *tlb;
-@@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- 		swiotlb_adjust_nareas(num_possible_cpus());
- 
- 	nslabs = default_nslabs;
--	nareas = limit_nareas(default_nareas, nslabs);
--	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
-+	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
-+					     remap)) == NULL) {
- 		if (nslabs <= IO_TLB_MIN_SLABS)
- 			return;
- 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
--		nareas = limit_nareas(nareas, nslabs);
- 	}
- 
-+	nslabs = alloc_nslabs;
-+	nareas = limit_nareas(default_nareas, nslabs);
-+
- 	if (default_nslabs != nslabs) {
- 		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
- 			default_nslabs, nslabs);
-@@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
- 	io_tlb_default_mem.nslabs = 0;
- #endif
- 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
--	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
-+	tbl_size = mem->end - mem->start;
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
- 
- 	if (io_tlb_default_mem.cc_shared) {
-@@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
- 	    dma_free_from_pool(NULL, vaddr, bytes))
- 		return;
- 
--	if (cc_shared)
--		bytes = ALIGN(bytes, cc_shared_granule_size());
--
- 	/* Intentional leak if pages cannot be encrypted again. */
- 	if (!cc_shared ||
- 	    !cc_make_private(vaddr, bytes))
-@@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
- 		tlb_size = nslabs << IO_TLB_SHIFT;
- 	}
- 
-+	/* Account for granule rounding in buddy-backed shared allocations. */
-+	if (mem->cc_shared &&
-+	    (!dev || gfpflags_allow_blocking(gfp))) {
-+		nslabs = swiotlb_align_nslabs(nslabs);
-+		tlb_size = nslabs << IO_TLB_SHIFT;
-+	}
-+
- 	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
- 	pool->slots = (struct io_tlb_slot *)
- 		__get_free_pages(gfp, slot_order);
--- 
-2.43.0
+~Tarun
 
+[1]: https://lore.kernel.org/all/9huzmrrbpb7w.fsf@tarunix.c.googlers.com/
+
+>
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
