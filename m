@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226479;
-	b=hBcscPQJAtnPp2kYy7zkz3ymdqusYjGu8wGUUHMilC3xX6FTbLQsLsOkIc4HXrbyn5ZR
-	 NHeHBeeyfHbKnjDrJh7OVGzgEavECj0be5cMe/xb3om39R5z9apo3Hvy9ClYkI49fI72B
-	 17o6cmodFCNKe/SKci7b9/sT3P3DyNq93hMh2gNrCw1Rs6lQEuvZ2no0oKSl+E7Fmbiia
-	 0n5jSRTyswlt3q2QlhbCsScVG9N8U6T0z1R4KbOrHDTYcpCgUOSZcA2kUGbhJPEr1KlAI
-	 OezW3Jpvq/2MW2/RjJWlnWOHlCEuM1K07K0Z4aUjQ96zCrX4aNDIHfSvPqwLeb8DHZg==
+	t=1796229391;
+	b=MVwNdoPrEJhPUc11YJzOeYPjhWwPuEn7DqHSZ+uijvB1CpjsWMO4uWY6EZf6xMraOV8+
+	 b2CL2V7QFoWgO8Esr5wfFlCx8RqPgvxbgaUh/7lmv3edQGwuAzQmJBIY25kGTAFkfDh3J
+	 yOAOVW6FYr4o1XOrx7a8BLUeBf1ll6benNLYOdI3IBHbanQvUE8uw/bsUPCMAiMJtYMnF
+	 S4/hIhHY2eypPiO4SEQadFudKCZzpoW9lzrMBJbdz02vcQmc+IA7LuiIr0oaQ7YqkClRw
+	 nwOgUco60o/LK81c2jiBsG3s2HHyYtzmBsItF+GDYGqkLKhnyBsmXgce60xQ6PMDpcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229391;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=m7+xJ+TLw0nfHogOVNz1l0bpHdbP7lacd2TPvehS5I0=;
-	b=tQcq8mPXYMVMPjIfs95vyDjkDLX0PEos+H0/QqhloQvgvRTB9IZlAV0FMy2GT3YHgC02
-	 cDYjfO4PqSWQQfKnZy+ijzs3Iz8pfGaUkbKEjZUoGVJxx+sbMinbESQDBcw7lqIk5WiKh
-	 U72OuX65Le+1DVZr/n+5q+UrtTVll+ethJmnHaX7ARBy1JBynlJ2aIlZ8NSwj7Hw7Uatb
-	 +jjIeleCreJ1NCK6ksaYvphqlgpSUpXjNF6HusSS3QUfbX93kSW8a8NuOzfD9vXgibD11
-	 gqvsu+EApKV2O5htWGja/Gl669KIHCDZF21mk0+saANbLuad8Rz/yOh77Ts7AI6LvFg==
+	bh=eiDebSGHAKsvlxHMiK+GPTMLAqnrFUMJFOq212edF2A=;
+	b=GLJrMF9aYNdh9y+0Q597MuAi4jQKn97ev+DsxmwLVT8mn0hwMAfa1+v1pUU6XbnarsTC
+	 FM6sMAZDxKhdzdSU03g6iYqsdZJw1tYS68KeJw+NbTxqtEsF8kAVdjCFl1x6by0DO1ER0
+	 p0mHPehKHuFPKZ4JADNu3fOPWfzHTpTo5552wqb4zr+9aaUgviOWiO0A6yqPIVXOOUAKl
+	 W697U+XUaw7j1IGmxww63VdanbyZ+IBOvibUvygGR4VFQLvnkHz1mOl51hAhvw4+5XsiS
+	 DZzxd+rN/azd+FOBID6PFFudE97DH2OQ5w0/zXuJbQr4kYWXIwtI+T0hJQYOPOXTKQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOWDx7ld;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59957606A327
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 15:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59957606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BEE41606A322
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 16:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE41606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOWDx7ld
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB54B1570;
-	Wed,  2 Dec 2026 07:47:55 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 696C71570;
+	Wed,  2 Dec 2026 08:36:27 -0800 (PST)
 Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25BB83F7D8;
-	Wed,  2 Dec 2026 07:47:54 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 630753F86F;
+	Wed,  2 Dec 2026 08:36:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796226478; bh=PPgOxyglWeEP1P53oMK30oyfIqWsNCm3I6IsH8EIdjI=;
+	t=1796229390; bh=LiW8bo2/+55ee6MWe8FJAJ2BUw/T6+8p2EKy9aqbxN0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=t9EbRfTOZEQo1IMAPkf474eKxJ0/mDzCTyKDRYTgrlus1d2QWppdyfFE/OsakHW2w
-	 uh6pmh30bzX4ph9gH53218D5213gRbyNG9yTEH5AbYD/12v6nXrUQ9cCIqu8PLpNnZ
-	 xa92kOaiRmNt4WaFmTV3VacP8t6Ydi/Ub9bQsDEI=
-Message-ID: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
-Date: Wed, 2 Dec 2026 15:47:52 +0000
+	b=SOWDx7ld8sP0dwBfqalC9zwix19avb18cmolIjtRCLoQXKuDiCNF8kRhsBLAK6o86
+	 bhex8H5QP15UIfcGthLmSSNSNDa6ETu/Gbn/H6fa+LP3e6GI493geifcZu/RCKgbJr
+	 LOYMpIW1qcRrllqnDGciWkOYP6hhXVHX/FzTHoHk=
+Message-ID: <38e90198-68c0-4cb3-959b-4f4c7759a18d@arm.com>
+Date: Wed, 2 Dec 2026 16:36:27 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -54,205 +54,74 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-To: Vincent Donnefort <vdonnefort@google.com>, catalin.marinas@arm.com,
- will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org,
- m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: mark.rutland@arm.com, hch@lst.de, ryan.roberts@arm.com,
- sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org,
- thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com,
- linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
- iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261111110738.872947-1-vdonnefort@google.com>
+Subject: Re: [PATCH v2] iommu/dma: Skip iova_to_phys() on unmap when unneeded
+To: Joe Damato <joe@dama.to>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261202153325.2819538-1-joe@dama.to>
 From: Robin Murphy <robin.murphy@arm.com>
 Content-Language: en-GB
-In-Reply-To: <20261111110738.872947-1-vdonnefort@google.com>
+In-Reply-To: <20261202153325.2819538-1-joe@dama.to>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/11/2026 11:07 am, Vincent Donnefort wrote:
-> This series is a follow-up to the discussion that has started here [1].
+On 02/12/2026 3:33 pm, Joe Damato wrote:
+> iommu_dma_unmap_phys() looks up the physical address of every mapping
+> with iommu_iova_to_phys() before unmapping it.
 > 
-> When memory is lent to the Secure world via FF-A, CPU speculative
-> accesses from NS to the lent pages can still occur as long as it retains
-> a cacheable mapping to it.
+> This is unneeded for a coherent device that does not use a swiotlb.
+> Skipping this saves a page table walk.
 > 
-> Ideally, lent memory would be "no-map" but that would mean giving up
-> MiBs of useful memory, so let's try to do better with the help of a CMA
-> pool.
+> iommu_dma_sync_single_for_cpu() already skips the walk for these
+> devices, so do the same in iommu_dma_unmap_phys().
 > 
-> On arm64, modifying the direct map at runtime is generally restricted
-> because the linear map defaults to block mapping and splitting blocks at
-> runtime may trigger fatal page fault, unless the CPU implements BBML3
-> or the entire direct map was mapped at page granularity from boot.
-> Forcing last-level mappings system-wide incurs a severe penalty we want
-> to avoid. Instead, this series introduces targeted last-level mappings
-> for designated memory regions, along with a generic "lendable-dma-pool"
-> CMA driver to manage unmapping and remapping on lend/reclaim transitions:
+> For these devices the WARN_ON(!phys) is no longer reached, so unmapping
+> an IOVA that is not mapped no longer warns there. CONFIG_DMA_API_DEBUG
+> still catches this class of driver bug.
 
-This has a lot of conceptual overlap with the ongoing CoCo work here:
+Thanks Joe!
 
-https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
+Acked-by: Robin Murphy <robin.murphy@arm.com>
 
-Delegating memory to a Secure TEE should be the exact same thing as 
-delegating memory to a CCA guest in terms of kernel housekeeping - a 
-page goes into a different PAS and we can (and must) no longer touch it, 
-that's that. Shared memory is actually in the same boat too, it's just 
-"delegated" from a guest back to the host, and while the guest does 
-still touch the memory in this case, it's still a change of PAS (from 
-Realm back to NS) with a potentially similar degree of linear map 
-manipulation.
+Although now I've made the mistake of remembering we have the 
+higher-level dma_dev_need_sync() thing as well, and starting to wonder 
+how much that now might effectively cover these conditions both here and 
+for iommu_dma_sync_single*()...
 
-I appreciate that there are still differences, like some TEEs only being 
-prepared to share specific fixed ranges of memory, that justify some new 
-DT bindings and/or other specific discovery mechanisms, but beyond that 
-can we please try to converge on a single common abstraction of memory 
-state, rather than have multiple different implementations of the same 
-thing? Not to mention the potential for conflicts - what happens if a 
-CCA guest wants to interact directly with a TEE and tries to delegate a 
-Realm IPA through this standalone dma-pool mechanism?
-
-To me this still looks suspiciously like all the previous 
-vendor-specific "secure heap" proposals in a trenchcoat...
-
-Thanks,
-Robin.
-
+> Signed-off-by: Joe Damato <joe@dama.to>
+> ---
+> v2:
+>    - Squash into one patch and drop the helper; open-code the condition
+>      as Robin suggested.
+>    - Rebase on iommu/core.
 > 
-> 1. memblock:
->     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
+> v1: https://lore.kernel.org/20261106175745.3362057-1-joe@dama.to/
 > 
-> 2. dma-mapping:
->     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
->       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
->       pages from the direct map and restore them.
+> Measured on prod hosts serving TX heavy network traffic, which unmaps TX
+> buffers on completion:
 > 
-> 3. arm64 direct map support:
->     - Implement the "lendable-dma-pool" hooks.
+>    - Intel Xeon Gold 6138 (Skylake), VT-d: iova_to_phys() on unmap was
+>      119-143 ns per TX packet (~0.5% of busy CPU) before, 0 after.
+>    - AMD EPYC 9334 (Genoa), AMD IOMMU: ~10 ns per TX packet (~0.1% of busy
+>      CPU) before, 0 after.
 > 
-> 4. OP-TEE support:
->     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
->       dma_zap_direct_map() and dma_restore_direct_map().
+>   drivers/iommu/dma-iommu.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> Testing:
-> ========
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 7c5abb77f4d6..80448fe533bf 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1256,7 +1256,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
+>   {
+>   	phys_addr_t phys;
+>   
+> -	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
+> +	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
+> +	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
+>   		__iommu_dma_unmap(dev, dma_handle, size);
+>   		return;
+>   	}
 > 
-> Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
-> under both SMC and FF-A transports [2]
-> 
-> static void dump_direct_map(const char *label)
-> {
-> 	printf("\n=== %s ===\n", label);
-> 	fflush(stdout);
-> 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
-> 	fflush(stdout);
-> }
-> 
-> int main(int argc, char *argv[])
-> {
-> 	int heap_fd;
-> 	int dmabuf_fd;
-> 	struct dma_heap_allocation_data data = { 0 };
-> 	size_t size = 1024 * 1024; /* 1MB */
-> 
-> 	if (argc > 1)
-> 		size = strtoul(argv[1], NULL, 0);
-> 
-> 	dump_direct_map("BEFORE ALLOCATION");
-> 
-> 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
-> 	if (heap_fd < 0) {
-> 		perror("open /dev/dma_heap/protected,secure-video");
-> 		return 1;
-> 	}
-> 
-> 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
-> 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
-> 
-> 	data.len = size;
-> 	data.fd_flags = O_RDWR | O_CLOEXEC;
-> 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
-> 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
-> 		close(heap_fd);
-> 		return 1;
-> 	}
-> 
-> 	dmabuf_fd = data.fd;
-> 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
-> 
-> 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
-> 
-> 	printf("\nReleasing dmabuf_fd...\n");
-> 	close(dmabuf_fd);
-> 	close(heap_fd);
-> 
-> 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
-> 
-> 	return 0;
-> }
-> 
-> [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
-> [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
-> 
-> Changelog:
-> 
-> v3:
->    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
->      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
->    - move conflict check to flag-setting time in memblock_setclr_flag()
->      (Mike)
->    - Rebase onto v7.4-rc1.
-> 
-> v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
->    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
->    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
->    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
->    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
->    - dt-bindings: Document arm,ffa-lend-pool (Rob)
->    - Rework the Optee support with a separate ffa_lend_pool.c file.
->    - use walk_kernel_page_table_range_lockless() for
->      can_set_direct_map_range() to fix folded page table (Sashiko)
->    - Add missing TLB flush in ffa_prepare_lend()
->    - Disable hibernation
->    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
-> 
-> v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
-> 
-> Vincent Donnefort (8):
->    memblock: Introduce MEMBLOCK_PTEMAP
->    arm64: Add support for MEMBLOCK_PTEMAP
->    dma-contiguous: Expose rmem_cma_ops
->    dt-bindings: reserved-memory: Add lendable-dma-pool
->    dma-mapping: Introduce lendable-dma-pool
->    arm64: Introduce direct_map_is_ptemap()
->    arm64: Add support for lendable-dma-pool
->    optee: Add support for lendable-dma-pool
-> 
->   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
->   arch/arm64/Kconfig                            |   1 +
->   arch/arm64/include/asm/set_memory.h           |   6 +
->   arch/arm64/mm/dma-mapping.c                   |  71 +++++
->   arch/arm64/mm/mmu.c                           |  22 +-
->   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
->   drivers/tee/optee/protmem.c                   |  48 +++-
->   include/linux/dma-map-ops.h                   |   9 +
->   include/linux/dma-mapping.h                   |  16 ++
->   include/linux/memblock.h                      |   9 +
->   kernel/dma/Kconfig                            |   3 +
->   kernel/dma/Makefile                           |   1 +
->   kernel/dma/contiguous.c                       |   4 +-
->   kernel/dma/contiguous.h                       |  10 +
->   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
->   mm/memblock.c                                 |  39 ++-
->   16 files changed, 630 insertions(+), 31 deletions(-)
->   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
->   create mode 100644 kernel/dma/contiguous.h
->   create mode 100644 kernel/dma/lendable.c
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> base-commit: a0aa8306adbb522f3f2a26393cc1e12a1836f084
 
