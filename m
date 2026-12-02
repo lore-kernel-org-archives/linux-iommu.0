@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172172;
-	b=s5hXEhf0D9Q4K8WTd+t+b/xtD+Yps9ye6HJ2zpGzc3avYW0AMnUs7enOzkGAczQt1YIM
-	 vDtVnDjTu/pp3UBYVaZdp2hAd0+4koNbLbQA2ZiugiaxoZ9g97y7uHXzy/vo06xYf90NR
-	 p+OP5Z8kd2qxLwA6pgIDOXeVh/kFMa9GOYf/ntbhy9VieqsBo4ZpB3XDedD0Rrq9Net6R
-	 E/Kx/6AvTfhCnO2sI74sF5J3Ig6tabb0Y7jkLbO73zlGRmwF12DBK+8kDGCojgCk+Bd1w
-	 E5eBb6nHgYdVuVZ1c1fR3WTvUOfg8u5y4YoHQ53zLttp2Iiucgjo+HAZCYs92wB80tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172172;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796172467;
+	b=cO8HJzygp6+oNu/vAoOhB3UEaehYH2V4+17AesdGZUDETn51gXKaoP9DNFiglHIjvZjL
+	 yFy+WEWw1Z4rIZOibAWvTrK38b3kI0uPVucdYhKu9UhOWpK9aBbg6neBQoKPpmjSwwl5i
+	 mG89u4pGDI6+AGcG6Q55bporf4QMzKiNQuq8rMY44HuHBt8FUfyezYPzRx+PHY+QuPJnJ
+	 BRg/LpIgAaWd6b8reNw/sNDQcb37VPeQ4kt0rxa/32hbVtvf376MIKvcuM0R5w3eEWgZq
+	 pf6cUbVZFUgcnDX4mk3nRHt6OM7ocZ8/vgDZWMbEJpc4xTPvzNuAqTUYCK0MxmLRQng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
-	b=wJ/by9P59c4qbHPBs/MXehxXIf/XKT3/nHzkR6b5R6XVWkqdNI8sMLaSAuRsj54LoPT4
-	 b0OCikQtfOxngH4KKo15/dD7YSsc8WS02KbVDIxp9FcdpNAZ7TzddGxxgdZc1WzUS4MCn
-	 DIeML9mOrfqk1HWygc3iUZir6w1MOFAzp+oVnIm2X742WFNknzqsqZO/Qv8yEsn+Bkomf
-	 jocXdVMEf30auS+8RKopuvTuK0c7xrAGDQuD9H2u5DYybXObVQvcrej72GWEDOd0ykDNw
-	 tL0WfOlNdM2HgEcEVoc/Gn/ROD3CsRf2dcXT1sl+j2KQmZQrJrjUvgk2P1E0Scq7njw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T69mlhOW;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+	b=nWlNOP5TUNRWRKGe7GL5UVoJ6IW4CRyA+3+JxaaL15aY43d3WqEqquE84uI2JEBCwyMr
+	 arsF2Np89YHkggfnRyBiLdtKwXlgL6Hf1T4AkzGwb8Qlzsta2onuQgJmxI4E4c1vpX2IN
+	 m38PGvRN4WZyW2SrybQBvKIp9OY5A0Wx1T5IsiXaT1IMTKV0JRdEpKAXhN7d8/QVcMoy+
+	 fbnFrtKAsQ8WaYY2zOzg+WuYcx8rlSBz6FRNCBJIqX4bBnSGrTK+rsjTcl8+W7vVvXzD7
+	 Yy3io4naGL9sPZV2l4uPhhJ73I7+TzQxuWp1tG+blolbfUPI9W7FvcbQuAFJl73J+YA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzGDEnyE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FB4606A323
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 00:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FB4606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192E6606A6B1
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 00:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 192E6606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T69mlhOW
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f146d5607aso15065ad.0
-        for <iommu@lists.linux.dev>; Tue, 01 Dec 2026 16:42:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzGDEnyE
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-53664b4860bso133446111cf.1
+        for <iommu@lists.linux.dev>; Tue, 01 Dec 2026 16:47:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796172462; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dmhMVq7iojFb/0hl1bGhbDTr3j/uKHETmKVkUKr8UqahfrVGmkoatgsSnDFTwnDVQS
+         QrZPJIP9TJJ+lZZVrZO8za/gG9SEswUCFG19mS+tHaoHQn9mi38kUw8wHOTwyBz/5+Oe
+         I0pZ2etlbopbi6u9OzrpDvMlhvx3h6ZAP2CGoEcQe/lULEF4FR1vepPWa5y5CONJG8Iu
+         ECnMUVVMH++0yKsSOFfmduwc8Whjr9P8sjhaM0o+BAyRJCPmnLMLRrByGjTApcmbQ6wR
+         klRm3vNF7CCwk2VFlwmc5OvEviqhCZ0MWYsPZAn90agTdLuys42rOCKfn+M9A004XNVS
+         d0IQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+        fh=1lwljIjzxvcADsypKgAnWN11zZ8FEwgk4PvDv6RpWYk=;
+        b=c8GlLMrnKa6DATjlITymxXB9Xq4+VWRay103I5wv3Q7lgLHoF0pKmxQ1DAa6TUAsBX
+         CLcDBEsxcmn8fFzbv88NKd4Z0XXlVs1xj6HpDqoB1rDp2XeUDYQpMqUhmHm3OXK7MISI
+         Slr9f2v6M5p6satgUFg1utGPLON2JxK6eyVTCOltRL9d8XlwaBreDd8gHN3lxVibySuy
+         fyno6+2rY5WNnrf9AJFt9PjM05G+aY+rfuMOo7Vb4i1zXphUcsuMoeeLg/Fskc55JsLK
+         jcjXrBedRO53xSj9rquHeNw8wSJjRK2UAEMvO626GIRgS+fvfBVkZ54kBxU56C/dlZvX
+         aZBw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172171; x=1796776971; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796172462; x=1796777262; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
-        b=T69mlhOWuw36v4V3ulc0lGkBqx7ANN/EwhCx5w4cwAWM/FPR6FF9dHKeegWddJ1SgX
-         09g1mrCYJmpiurOuVnGUVEiv/OhjO663gvs6ePV+i01M0TIlAowWmguM3d6Nd6N2LaJD
-         BaKa8Ph07IMnx4v+YGBaWCRH85myg8PuXGNasFH1w5h+3cPxWFfJOnik2VL82lM3Og3u
-         5h+eeWDK1IZ5WpcFVKyPDEvhXyHvmTYz/nixnWpjKC+KMGPAXCxkwF95dXovi7vUmYLo
-         94EzixOeFDKVkFp/ixgP+ranDBah9a4M+bPZ7TDybuckZGSxvqDcwsVLOEQ0BkSAFPBs
-         fRBQ==
+        bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+        b=OzGDEnyEppLLtOuixFkMl9oin+CMzdsBO4VwyA+n6CN8GDjpi80qCHgY6v+tp+41UO
+         Xa8x1nKVM9bgBDvuDrhGLo9e2cKX9ygQYOawcwjbODhHcs5CFa81M1rkPfJG6kKfy11e
+         I+LWlh3RnXRapziA7jZF2Rxb59UXIbcBpf+bDT5ZgX20GVub2MQK99guyCdSJwT9pwmC
+         jMct5edikys2z3XlCpQjugKZF4TW4ENVvocvZxoY3dnJRCiCqvOO3kn9uTiEDixAuIOi
+         vujAndWEGq1zUS1WAMJ9RkK3D3kI4js/7mbs/F/fDfvXy8ej4uxG7/Mf1nig7B/zzNds
+         bOsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172171; x=1796776971;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796172462; x=1796777262;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
-        b=EM34JYqzXcuS2FqKjSfT0suMfhaw44+urEqZJ2OxQIMQYfuQTr/bOte6+eKXG/FXp1
-         Tp/zVyb5e0E4dBfkRS9Ims1KYJ7qXayrHVvnh103QvS7tAiEzXwXw/h8LcU4WSn1eCd8
-         Od7gwY1rPddB3hWAjQaM7bEgyRDALRFvcE7lpyt2UHEw1LpFTT8kSYEWNJS+JlLKZH5f
-         oYMVFE1J2peLKVA4v8q3pgHI1mG3t5lES99hKGNQ5u6cQdM+CXcEfmwO3IF9MCxX6V+X
-         ZbE0hqCyr26KW4CMBQ121ryWsf5BcWtI5gqlvMK8JbSlG3KxhdQn+0T1ZB1/OvVTiPyr
-         uA6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEtMTAPe92i3ByFQ7X6aE+pZ6BvuPhu/LzIUTJVfzkGcvs1sUajBjHO0mCDPIA7koW7NtbPxQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9L52LqkObcbGrtZyDhqTcMWg5k9ffcwzT7QhCD99In6wvLClA5
-	JJ6eCkFD7PnzqGSYUGVGhS7Sl2cfxmEPm4cshect1wzThgIZMSEfbn5ZpkN8WwIeDg==
-X-Gm-Gg: AZFdTZcGdvY6l+PkYXXjckafwU5EEaMkgqmi+la776DPQsR/xxnrLDMWxnwI+b5PuY0
-	amW4sskW+aD6T8TC0fB30GDZYoQqqTGmMaZjIEhzrUajOFo4pZEt5GcE/46g86AYNPNBGmGc7t9
-	pBWgC3SNvoS/EGO2MQD2KX+MGYOHca5dLo096m4M4fPt4e7T+0nTDZPq67bYF/dXHQgX0RjfZzY
-	QMRpMFh+xuvVMkKzCptBy7bgpVxBs9MJOgAmLChpvAaJBVc9G4vAynzT+8c3q6uvb0mWIlp4BHQ
-	hOyZggPzmTIm3kNTBxQXmuSMsILzs21XUtGt34XZQTN4x5sEyYqdh5EhEJ1YCj6tZvGb0O12isN
-	rZMfmUM+oqd51T0Tp05agTM9kasWZQG9CGqizARZ0O148feVHZKT3THIu6Z2y4Nt2QuXcTDPuvf
-	ZHnuTH3BZHW/5U8uhITueAMyJaMg6k/dZ7KK3m1JO2cWpGW3R2ZnovJVkRRrLx1zsmjLA0tp2+u
-	CynBlVbWVGOxi0E1MH2dc/Um0g7yjvA67CsJS2f7ywvsOexokHhoBcLyPM6SlF4PnkH4nsG/kb9
-	tpkRLiRZdfyuSP94Y4uXxh4XUaHE3cTDoaCCNcFrc0mpA1t3rZgOhF30I66/gcUqs6Wjo5w8GIf
-	85N1LYI2Tu9/RwPrVUm2o
-X-Received: by 2002:a17:902:f705:b0:2e9:5a0b:9f3 with SMTP id d9443c01a7336-2f179e87feamr536635ad.7.1796172170958;
-        Tue, 01 Dec 2026 16:42:50 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d06ee37sm19897733a12.28.2026.12.01.16.42.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 16:42:49 -0800 (PST)
-Date: Wed, 2 Dec 2026 00:42:47 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Tarun Sahu <tarunsahu@google.com>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
-	David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, seanjc@google.com, 
-	jgg@nvidia.com, loganodell@google.com, arnd@arndb.de, dwmw2@infradead.org, 
-	baolu.lu@linux.intel.com, Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, 
-	alex@shazbot.org, gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, kvmarm@lists.linux.dev, 
-	linux-pci@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, 
-	kvm@vger.kernel.org, iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	sagis@google.com, linux-arch@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
- compatibility
-Message-ID: <aw9YIAbHd9zpuRKM@google.com>
-References: <20261110050202.529473-1-tarunsahu@google.com>
- <20261110050202.529473-6-tarunsahu@google.com>
+        bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+        b=yMwW8o/6i94UhGcXznnSu+SM4Ryn4mVqAGKAJOOAn9W4m+G4HYjHJXOnnE3QqtsH2O
+         RI5u9VheoGI3MH7O+Q1VbdX0eEiRn0m/lkpMYeMuNsb82Vl+vdfiGnfpbQbgQ6GDRZ4s
+         iaKxl4p2nEakecUPj2fBoNevOU3V8xB1imDgNhiC3zcRoXh+xkhLb1DIDRIBoCEsm3Kp
+         +JS3ryo/T04QPV4QiILFI118yQT2ASPrjLYjQqjG7fsMnlW2j54VvSQk3SjlzG34mpd1
+         sNd8Ri/5yG9CjM8AOGxxx8iwflWlRcT8POkLyINads6UwXJE29ZJBRDnk6cYtnBy97Ql
+         lZ8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHo1Owz4ARvomeF1jjMSlPbDsTMN5Rbfa4KCe9Tg9mdL7NfExuF677RQvWsXFxMwxGahMapfQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/QFbcFo+T75izSqBOS+R+0XABnuAwRI0HLDBuqaJ9TmyijYSQ3
+	oLqgesZLVX6dm7uu29lTQ4KsngqO/OV6lRxCr2CtnCsyKCBCJny5BBloiRfVwWNmPtDrrnd3nIS
+	KqMw8WrqanwR8OGFfdfYaq8kopsp98ZI=
+X-Gm-Gg: AZFdTZcC8oLtitbwjjymGXUGamVUFQf+B+odkf61I9D2hRrLLPbxPf8iypI537F48Nn
+	jL5TcPkv48iAUJ9EByZQOockEQ0I6bsrdL+t1PCVT28Ys0VughgEzAbjt/l/NTbqp3jC0c6WbqT
+	0T5pD0uN5hQOn0i10LykE2WQ+7MIHSDRxm+y83lTn66AjWHw3rcc2Vzgx4788gLTOL+PUINtd/G
+	2clPFRqDiaqfm/lokGeCWoT2+D6jPbQbcn7SI+oglrKm0NMGu5KBH2AC7B+suYUZlIfZ3bhBum8
+	IxIqfDijBwswKK1sWeGKnSPuNTPqbfF8lLUxVPPHk+v1f5QL5Qr2bmB92/TRCtkEJbZYNvCrjSU
+	mDQ7VdrE4hPd4XOHwLaSf3a6v0bZMYcEWWV5RydJ2o3Zq7c9GlR5IQ3+mhfQRu4vEqSfjyVG738
+	yN3JYoZTcI3ZqywoDluiy09w==
+X-Received: by 2002:ac8:6906:0:b0:551:53f5:7e4f with SMTP id
+ d75a77b69052e-55d76a269eamr645222151cf.22.1796172462067; Tue, 01 Dec 2026
+ 16:47:42 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -108,53 +105,152 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261110050202.529473-6-tarunsahu@google.com>
+References: <awT8prWsj11TBdmP@nvdebian.thelocal> <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com> <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com> <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal> <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal> <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+From: Dave Airlie <airlied@gmail.com>
+Date: Wed, 2 Dec 2026 10:47:28 +1000
+X-Gm-Features: Aa3M54qmUPEoBGH-IsZUx4oBESfv_rPJJ2QJl1jfdsOqORh1OzgdLVC_fx7cFcA
+Message-ID: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>, 
+	Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, 
+	chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 10, 2026 at 05:01:48AM +0000, Tarun Sahu wrote:
->Serialized structures in KHO and Live Update Orchestrator currently rely
->on whole-structure compatibility strings or monolithic version fields to
->validate handed-over state across kexec. Any change to a serialized
->structure, even an optional additive field, requires bumping the
->compatibility string or version number and breaks live update between
->adjacent kernels.
+On Tue, 1 Dec 2026 at 23:25, Christian K=C3=B6nig <christian.koenig@amd.com=
+> wrote:
 >
->Introduce a generic feature header (struct kho_ser_hdr) for serialized
->binary structures in include/linux/kho/abi/feature.h. Each subsystem
->groups the fields of its serialized structure under feature indices,
->starting with index 0 for base fields. When a subsystem adds a new
->capability, it appends new fields to the end of its payload structure
->under a new feature index. Retired fields are kept in place so existing
->field offsets never shift; if the type or format of a field needs to
->change, the existing field and feature are kept intact until retired and
->a new feature index with an appended field of the new type is added.
->Only when a change requires a complete break in the serialized layout or
->semantics that feature flags cannot handle, a new handler or format can
->be introduced with an incremented version number.
+> On 12/1/26 10:33, Alistair Popple wrote:
+> > On 2026-12-01 at 19:11 +1100, Christian K=C3=B6nig <christian.koenig@am=
+d.com> wrote...
+> >> On 12/1/26 08:13, Alistair Popple wrote:
+> >>> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote..=
+.
+> >>>>> The problem is I can't figure out how to build that low level API.
+> >>
+> >> Seconded.
+> >>
+> >> I can give you quite a bunch of requirements based on what the high le=
+vel DMA-buf API and uAPI has on functionality and based on what I have seen=
+ on use cases in the wild.
+> >
+> > I think a bunch of requirements would be helpful, because they've kind =
+of been
+> > scattered across threads at this point and I concluded it was kind of i=
+mpossible
+> > to build given the constraints.
+> >
+> > In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need =
+is the
+> > physical address. That is the vendor agnostic thing below but providing=
+ that has
+> > been consistently NACKed and I can't see how you can make any low level=
+ API work
+> > without having the physical address.
 >
->Each feature belongs to either a required feature space or an optional
->feature space. Both spaces are numbered independently starting from 0.
->In the serialized header, required features occupy the first nr_required
->bits, followed immediately by nr_optional bits for optional features:
+> Yeah good point, let's start with that one. There are multiple problems w=
+ith using physical addresses.
 >
->  struct kho_ser_hdr {
->          __u32 size;
->          __u16 nr_required;
->          __u16 nr_optional;
->          __aligned_u64 flags[];
->  };
+> First of all a physical address is only what the CPU can see, but there a=
+re a lot of use cases where you need to access resources the CPU can't reac=
+h. For example hidden device memory or even system memory where the CPU int=
+entionally has no address for because of digital rights management reasons =
+etc... Taking a look at all the use cases I have seen I would say that DMA-=
+buf actually contains more non CPU accessible resources than CPU accessible=
+ ones.
 >
->A set bit indicates that the feature is present in the payload. The
->truth table for deserialization:
+> Then especially for PCI a physical address is only halve the information =
+you need. The importer can also need additional info to stitch together the=
+ TLP, like SH, snooping bit, atomic access ops etc....
 >
->  Source bit       Target            Action
->  Not set          -                 Accept: feature absent
->  Optional set     unknown or known  Accept: ignore or use the data
+> Then there is the reason that we have seen a tremendous amount of cases w=
+here importers abused the physical address and/or struct page pointer which=
+ was unfortunately accessible through the SGT. To be honest I can't count t=
+he number of CVE entries given to such bugs.
+>
+> There are some use cases for KVM for example which need physical addresse=
+s, but to be honest they look like corner cases.
+>
+> Ideally even the exporter shouldn't work with physically addresses I thin=
+k. For example even when you have a PCI P2P API which fills in your mapping=
+ it should work with PCI BAR, offset and length and and not a physical addr=
+ess into the BAR.
+>
+> > I know in the past you've suggested passing all the importer context th=
+rough to
+> > the exporter, but that is also a complete non-starter. It lets arbitrar=
+y drivers
+> > implement the mapping wrong and likely get all the life-times, which be=
+long to
+> > the importer, wrong. So until we can solve that I'm not really seeing m=
+uch of
+> > way forward here.
+>
+> WOW, wait a second. With the exception of the old interface which pins th=
+ings down the lifetime of the mapping belongs to the exporter and not the i=
+mporter!
 
-A real world example would be really helpful to understand this. What
-does optional mean here? If the bit is unknown to the next kernel, how
-does it decided to ignore it.
+I think this is clearly where the divide is. I'm with Christian here,
+the exporter allocate the resource, then it owns the lifetime of the
+resource. In order for it to have complete ownership of the lifetime
+of the resource it needs the ability to remove the resource from other
+users (i.e. importers). If the exporter wasn't to free some pages, it
+should have all the information necessary to do so but traversing a
+list of places the object has been imported and a method to forcible
+unlink it from that side.
 
-Thanks,
-Sami
+This directly conflicts with Jason's idea that I'm not giving
+exporters the importers iommu_domain. I think we have to break this
+deadlock to move forward.
+
+I think I'm still with Christian though. I think you need to export a
+"dma-buf" with a list of supported both platform and device specific
+types that it can be imported into.
+
+Then the importer has to give the exporter the "dma-buf", the type of
+import and a set of meta-data about the type so the exporter can
+create the mapping and track it, so it can clean it up later no matter
+what the importer does. The exporter owns the lifetime of the object
+and all things created from it. The exporter then gives back to the
+importer a result of per-type meta-data.
+
+for dma-buf the import meta-data is the struct device, the output
+meta-data is a mapped sg for  that device.
+for PCI P2P, import meta-data might be just the PCI address of the
+importer, snooping, atomic access?, maybe we validate it can be
+reached, but then we return PCI BAR + offset/length lists.
+for iommufd, import meta-data is the iommu_domain, the exporter maps,
+and hands back the correct table of addresses
+for UALINK, import meta-data is some ualink handle, and the result is
+some other ualink handle.
+
+The common theme being the exporter has enough information to always
+be able to clean up anything it exported.
+
+If neither side gives on this I think it will continue to be stuck.
+
+Dave.
