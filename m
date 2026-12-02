@@ -1,178 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.33
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796183541;
-	b=itn9jAGRcvJhSBlKb9jKTYdzoVmk3MlhyobJjw7YT2SiaBcz+J4yzLoMjoN1oOgUKdeu
-	 2BPhPpDoPlhlflFpQSL1gm7tbhdtSOxqv8xshPsN3iy4pAm7q6AthEu5064Dd17kkfYC6
-	 TqtYv31JSCdWXobHB7zeyBf5jiodKMo3Ja0MRCy9AfznX/j60AWt6RYo6hu6XIx2FB/tN
-	 KAqbzaT+boiz4Zr0hoOr5sDDjYMSFHHNG2fos9k8pf7WBtxmASqEZuGSZQn/fMkLTJ4Rm
-	 rpP4S30BJBR5hOBbTtFwwf+nMrcgzbbQeSzFSh6pXCPmrkgfEW0CHuZNa8hJ4VLJIdg==
+	t=1796183661;
+	b=g/a3X+MvAXRC0ERbi9JbzBA7nc7HI84eOTLJSHHIzYPoDBieq1tgP+562BCYq19r/QRF
+	 jdwQklNxKpdQrlU7NWnCzHofuy5m8nWDfUx9vy4uikqrzhWRYgDwLJ1W4V58gQaNtAOq+
+	 eLtc/Gjx88iN4LatqUAA1SD01ZAbH0tNeEcyy87u7RGuyObFgFc73rKVNPsxI++Lrn87z
+	 lddSETtbM8vSaZIbmkGbsZlp9RWBH5tlFBPctlN1Mi8Rc9q/ThTqYZM+DPSoKKF0mGxx7
+	 hKf2Ebj9TViwREmJgv937azOjQn/0XmjoN9f0GNJ67muVfmC2PV6y2CDO9sVTh0YIaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183541;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183661;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=jZ76ZgD2NgoMAbdoXPsqHVEX96rvtMpEOzanrYYO32g=;
-	b=PEZrg829000PhG35zy2EXSICm6v25EmjKcw8K4Ij/CRQtF3dN8J9NAMS7mNjpkP3C9kB
-	 hI81JB4bD5IUT/u9xavEiFp7rCwtfRG4Snqst+Xho5BlzWbxqffNROcjcGw3r00SVCqIN
-	 3Hbwh59rSKk8O9lODi6KMe9M/0W0OA/SeL9twgHQxI1yvskv5tpBmKWGWOzuoQllLHl7U
-	 VUswMfDbKvemvpTLVGstu1ynqs4jpzUT+tp0ZENzy5uksi7/08BWjNMb9pvTBg87sgTcC
-	 47mbDCx8TskLDMnvZDzUbhs7raLeGzDOwBPEFi1MGM34n9ODRutj2nDnyDIWSFhgmnw==
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5t0QJv/aTaoGLIW1O9kDEonvL7C1n2vroCGam3BGtMA=;
+	b=vLDxS7ufawOjDCqWq1ArCSs0U6ca4RdVNJ9a3EJJUy8Xe/+niGqHkHAqc2h5iBLELFBC
+	 ya72VCK3UdNDUy9xbnlx7zrRWky/ha//VfeXwRi8NvLNz0jb2dfkQyY2szooQNwqAwlOd
+	 riw+gtVc7j1QikSY2GTVUnjP1a2QJ7DHbxctyooD8jhDxmv/Nlo74VybTqMzZUNjG7cD2
+	 pO9x1omc3SwfFxQme68DLLWqrhAsb0XB6mnz2qbojo28FW7qOJTve0qej/YDEuZgU2pFa
+	 v+jJS4sBiC6KsiJZP39VJaVHlVLA7p2pKN1gxvx6EgJwif1oOsj0LB2LZNMaQBZjYPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="P/SFhE8O";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FAr6S74Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.33
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013033.outbound.protection.outlook.com [40.107.201.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8653B606A330
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 03:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8653B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFA6606A330
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 03:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFFA6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P/SFhE8O
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796183540; x=1827719540;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=jZ76ZgD2NgoMAbdoXPsqHVEX96rvtMpEOzanrYYO32g=;
-  b=P/SFhE8Ob9z9rAtsjfpI02349jSwpapzLYiv5YR7jptszRjf8vYh/skN
-   RiDXdYjKWCIidpakF4ztaskxlpGZRZbrAPh5RzEgpxBkI97syn+HOgPkI
-   lMmhAiYZdsr+f3nvBfoOm9fNUf9fYtC/psuDExNj9MfYxxUb0UVEoslgo
-   9tZniiPfEZTEIvWQ9TEMvPvsXnP8R9TghIgIdAwBYGk9Gzb7RNnhoTSMS
-   TCHW/EZlBol+EkhOPVZwvPfoNaFAvKeHsXLPP3vyUla3PlKDTNSSO01gZ
-   WkNgUX4O+KuCzfGErQahdv90gl5up3J1oK/Ax3s9LHdUgfnJ69nq/wqFx
-   g==;
-X-CSE-ConnectionGUID: jUdFZGqXQca6G/0EtabFCQ==
-X-CSE-MsgGUID: HKcEO2eaQJmj4J+zFUjYHg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5126508"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5126508"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 19:52:20 -0800
-X-CSE-ConnectionGUID: m3mk1mkmTNK6N5aG42136g==
-X-CSE-MsgGUID: D2A/IWUDRl+ztm98DZHtoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13400562"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 19:52:20 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 19:52:19 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 19:52:19 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.69) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 19:52:19 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FAr6S74Z
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uHXv7eeTkKbSqq/go9MgNpFfnhvFK2YH+jS9oyD0s6WxcpmouX5GuE/5VF5WBGhS+VVGv/EpTmM6RMNJNN/d4RAN9MiEetdXseVd5UAEiFtMFfqiEppslv+W2ZA75YyrQcCDcULPIMqMVLUWNIbN63DRhsOnYFLQbpax6+8Hb+//XYfD8rsjHPrZ7T4TbqJSXiPD21rIaUJtA63ca9gi7G96FPn90csIpXwz6KjdBFB6w4SETa6q3OH5Kd2BJNc00uXVJWcujLTP/bgOWp9cwvsmW3g5sfabBg4PodnXcTNsHSMPBz66g1QEeQ0Sea07hNk0u7+1NXZIELpbEkECtA==
+ b=CL3DXuQuFSCn+m8/gT4Y7gYio4CwzSwHfEtS71n3S7VuBU+u/ahlkTM7OkD4+Qbhuf0B274kEgLaMjTxcD5XBjdnuMrjgYwZwxBAE0NGanni8U8h/sC0dUtTNr6ihsf661Jv6jYo4nk7WC78VZIs65VEy6oxw+CyX033e4QdU2o/aCJBfVlCi3mk8Hannk4QeDGHmVTJ4ZU9ZYufH/6ZAXWe+Fs8PQ9Lv3WeRKb8Ay04eUrYLJgxg2Vtu1aJBUhaonCIawD9MsJwQI3h/vUUPsvj3gOdIZ2d+f82guxOUKtSaHesY9G7jcWek/Pne/tguvwEC50V/grfY92pj/XIJw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jZ76ZgD2NgoMAbdoXPsqHVEX96rvtMpEOzanrYYO32g=;
- b=LkgB/yFnYAUCxLp5bIoB1hWvMiLg0MGGRDwppSt4qcWhzdYQ+KN4mUPnxz4FgZUYONNBEmA1LmXW2sMwy6dsipt48CLsVtW+X1o53iMKl9+3T+UMyAiuRMTWC4PZ3dcLb83dp9tGfoEiZKn2gAkB29vFA+9BH52yGGmbOpkirgT7MF8aG9fdng5e57qZUg4v77CvQED9yrRUhrE/8kTZeEH9Ii22plGFycnTLkgEmGy/nhg/VrpOa7akw4QC89izNr563hjJiYg2zPD8ro/f2N6dJNXOBD+m+Kt5fenwoNQCyj5MdGT8EJEvQF/Ff52Qlg3x4ap2fxB0sjuLsLyLAw==
+ bh=5t0QJv/aTaoGLIW1O9kDEonvL7C1n2vroCGam3BGtMA=;
+ b=UxH/g6b8J4eN8Xuh2NF7FVGARNCYpVJOQNc4dMtZzrdYuEZEbJlUCJTsJ28ef6sSAwWtJwJe8XR2FIWuq2bPFikxVpWNuEpJ0jqHftF/AgeRb/Rv3Mm/lPCRB+W9cHmIgH9vSUJOR3lNpF8jwLW6DZ330M+hAYgfnwIsb6VfsMI7LFKae22htF1P/iChPpCccxrLMGiSu6X4itA6xsS3S79iG4AzI2xTL8KFvjX030PZAbkczKzwRSNu7wOvk57cAnznB69n0SlVvox+SAUfnUH65O45WEQEWY+QGFxzU4k1pPwXeP9tuT0p9Xg2rzP391Gyz3bIjHflw9+pUdmw2A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from PH8PR11MB6878.namprd11.prod.outlook.com (2603:10b6:510:22a::7)
- by DS0PR11MB6544.namprd11.prod.outlook.com (2603:10b6:8:d0::5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Wed, 2 Dec 2026 03:52:15 +0000
-Received: from PH8PR11MB6878.namprd11.prod.outlook.com
- ([fe80::1b78:2633:3b3:e4ca]) by PH8PR11MB6878.namprd11.prod.outlook.com
- ([fe80::1b78:2633:3b3:e4ca%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 03:52:15 +0000
-From: "Sun, Ning" <ning.sun@intel.com>
-To: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>, "Borislav
- Petkov" <bp@alien8.de>
-CC: Lu Baolu <baolu.lu@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>,
-	"Camacho Romero, Michal" <michal.camacho.romero@intel.com>, "x86@kernel.org"
-	<x86@kernel.org>, "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"tboot-devel@lists.sourceforge.net" <tboot-devel@lists.sourceforge.net>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Mowka,
- Mateusz" <mateusz.mowka@intel.com>, "Pawlicki, AdamX"
-	<adamx.pawlicki@intel.com>, "Randzio, Pawel" <pawel.randzio@intel.com>
-Subject: RE: [PATCH v9] x86/tboot: Add support for parsing DTPR table and
- disabling TPRs
-Thread-Topic: [PATCH v9] x86/tboot: Add support for parsing DTPR table and
- disabling TPRs
-Thread-Index: AQHdaHvKx8xbzos04UqZYAQGkRGUELdJP4OA
-Date: Wed, 2 Dec 2026 03:52:15 +0000
-Message-ID: <PH8PR11MB687830DCDAD96872D1F9111A874C2@PH8PR11MB6878.namprd11.prod.outlook.com>
-References: <5849c6e562b22d9c84ac16eb3c65a27cd5036ff3.1793357321.git.michal.camacho.romero@linux.intel.com>
- <20261030143214.3564233-1-michal.camacho.romero@linux.intel.com>
-In-Reply-To: <20261030143214.3564233-1-michal.camacho.romero@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH8PR11MB6878:EE_|DS0PR11MB6544:EE_
-x-ms-office365-filtering-correlation-id: bd7924c3-f0aa-4587-0548-08df5027a779
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|5023799004|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261021121427099003|261021135927099003|261021123027099003|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|38070700021;
-x-microsoft-antispam-message-info: RA7BE5wB0LE/T812ncXMhgedFAXh85dk8fXQ0hBkjvknD9goU63OrJ4EsKzFeDnW4u1UxSUMKpL5LZYCa8CEnoav1AxyzyftlkNTtky7l4Ib3lv3TmDkt93FKVMzDCbaFmLwMOZOgIOudfsIfQmFtVVuLdvqeA+hEwu3KyQsxeEYVUosApam6A9RxIAMebPDXw14iuTPl3G6z3TRJa0LbU827XoO6E16TpjBYf1RlaL2j1O6iiNcUV5E2w0KjjTQytshyt2xG6FHC2avmwSWogFOPiZMsrbMubwGpMVLM57mgnHkxq//CdnGGS2LXTY+fhkgF4mVvxwXkI5ZofRz/uxU738mk/o/LvdMRsHv4VHoc/DqIDgKZuGVSIAb8WPmBGmuP+eglXrqzn17+U5DqFQWqs6kNd5dlh8YG+T7qeMeS4sx860Lf/eiw4tMQ1x4wQK2rYQu5/wM2UIrKu0rYKOh2HNHaSW1aA/Qv7AC3RnCxUr/a7hwZp3Abee3qOOMkDNtBlqvitT9VqUefk60vqZfor3JlEZ3yEETq6ontuITYWZRjAkQDZTstdR11FjolIaKDVXmhJ7V+3hpfIFqbiZYywTXwCAyd984XWLeNE3WWqcJO7wijIxXgwUm6S7MX+/kHCJETLoxaYXyNrvZKumoB8BzfqjFVxGaTUvZ0vAuRwwhjfPcpRECxRIzXXQG
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR11MB6878.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261021121427099003)(261021135927099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5SEiuPkwa+M3ef2bjqlmZHfTauLmT8yTMv9cwSVnihFuVuN/FWI2cmz8IXTP?=
- =?us-ascii?Q?A+Rq3Jg4U5I80RiUZLMZ9MW/eyYDHMjOLLUXf4K+/kmA++H11RU/ixzDvHPG?=
- =?us-ascii?Q?8tD+m0mji2ePkpot60SEuHA65GkVmxSFS15L5bKU6a7MH2Zh0T+RIJExkaHR?=
- =?us-ascii?Q?FXlGOoE3K99kTiPTNkGrpdSo0amyf8N4qoWXZdNRvvx/monRQtYEWJ4k+oIH?=
- =?us-ascii?Q?vOJmARLvu9do99paug7hnIm67G1dyyrd+OMh/gECgVNFGB1qwnDHiWGT8JBl?=
- =?us-ascii?Q?zRqplMy9K6psZUlnfk1kl81NjryyY3q7KLHk2NdoCB+/CU4mzcC54Nh6kQn9?=
- =?us-ascii?Q?L8FouW4OzrlvHGnC/TMFGbB5dW91/mmpwc9HFz7JMEO15BbJBCNF8ioeRwmZ?=
- =?us-ascii?Q?MreWC4y1RZWQ3NE8CyD5/IWQGSF5aS5TBc4xS1c0M6fzdLt5RZZzXDbde30d?=
- =?us-ascii?Q?Osav+PChqv/PMmIGQ2O/uoM2zVlt2ebIM/JLkEbrR6r2gRDFcGPLfgDnsvO3?=
- =?us-ascii?Q?vZ1c6yDE+P5CEG70dVYO/cf1lboIY3iONJ9SHHc9fmagbvRSX6xRjxtLdwaI?=
- =?us-ascii?Q?6B1YddfDSJgb8JPYFZjajGh4Dy3jpb53SBXFOiB4CQYKlNQeBt5wwDX15FPB?=
- =?us-ascii?Q?ZQf4QfQFRBrQiSu4YpiYcx850biY2sTNQuWuq4eccYeIjKsn3Pe5ceeq1fHJ?=
- =?us-ascii?Q?t68yubUlDvS9e6YvHl/iXZHOxhhtLi5ynZ0iPDQpZkrR3afry07wJh257arE?=
- =?us-ascii?Q?AGZNoW3PR68bZVzkwt5tcKspu0GR0UVOxC8pWmXAJuHgljftzRpICedgYxle?=
- =?us-ascii?Q?s6xRUsKy0ieXEAp4XNZzd/pKI4xaaMc713BDC6OhGnuKqfgqUHgWW0EmMgKB?=
- =?us-ascii?Q?VcvggdSeXVZ1Nf2Xcoc2AifXIZhNKFqNOHRznTssmM2C8Vng97ImDYFqwDaX?=
- =?us-ascii?Q?4CXJGIu61GGZxHacOO5cmNaZlmtt+YBa8vIodUUNgXjF75nT19OPy6sFc01W?=
- =?us-ascii?Q?vz84/MTAUN81FKqbRQook/ODowPZECskSd2MYP2ZdgRWYepYbJSfEDAxR77I?=
- =?us-ascii?Q?zHxdws8MDCkMUxEuC+JfN/hZw3ujIR5bmqfnp9MwOsfKQ1QwNwfZwjKmb/PE?=
- =?us-ascii?Q?0O8hiPS/3q5jDpeeK0VQxSfKjrlMD5H2MrZWnZ5VKLnaD7uZvKQUGMLW1vV3?=
- =?us-ascii?Q?eEGcsei79ozhDdxDhEYptgdKXmOnpUQUK9NUJdCyB2PULhE2cCUWOLcnkvYF?=
- =?us-ascii?Q?1s+SysnHsvWZpXt6AMuUK8JpsrOP46lFMCDwIsaaUQ7FofcA4y/y9bxWW54T?=
- =?us-ascii?Q?nuZO5YRbhMlQ79jcyATrsQFZrF2mMOXTK8wdqUM1E9zzS1SQAEMw2TzAq+fT?=
- =?us-ascii?Q?j8NyD6w1UqStTE192suNBxWYQc35pH0eSmYF0ru3S+VBUSeeT+0ti4ox+WPj?=
- =?us-ascii?Q?va9izxPuIOH3uNPWLbC+GtoAMeMeucU10RrBOr0RiOdZ7Fb19wC1USWbpiFQ?=
- =?us-ascii?Q?7vt0xr8cTbHwdXwxdQU/ckhu52IWLXIF3aoybj/lQvcIyLXGx4nP3okNmrw0?=
- =?us-ascii?Q?WW4bPZ0UgnTGDNCuSolgpjEgzsGM+eltTUXFG5RxKlBp8Qe3QehI3rfZeEgS?=
- =?us-ascii?Q?gcl00OXy7hFDtZHQBBcBBseAgO/nmuFNS86eyqO7qwamCh7xhCYL/grDF8Xi?=
- =?us-ascii?Q?um1Aee06Ghp1TguTPLR673e2zUvE+FH//ql6pXzY24ve5uso?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5t0QJv/aTaoGLIW1O9kDEonvL7C1n2vroCGam3BGtMA=;
+ b=FAr6S74ZrJ/RtEnP1MJwXphrA48PMo2k+AAgX3j6XxvWbGMsZbRU9L1Ohr57+rXrKIEBS6JDU1SuqlfB3Tnmlm27XCK87bQ0EJ6F5yGRgW+BKXPZGsg8ovr6VqDLUzrPtKa86hpkG53Rj2eVGbW157TunRolzDr3SwELV6d8r3beX+DKEBVEMv4f1HPCJXOtyb03wBn98hngkO2nc3QB4WSGbJOm9WBJ9w4HLfEvRl6Mwhf6vk+KNCC7r9+6dMkuzGZdaf5GEfOXEY8UJHpICHj/sb0FcBHPosgqyrXqRidt0KiValJtsA6+q2Di1VPs3/BIiPuJsPXtb76BBCdkdw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by IA0PPF12042BF6F.namprd12.prod.outlook.com
+ (2603:10b6:20f:fc04::bc8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 03:54:12 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 03:54:12 +0000
+Date: Wed, 2 Dec 2026 14:54:07 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: Dave Airlie <airlied@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
+	Matthew Brost <matthew.brost@intel.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Xu Yilun <yilun.xu@linux.intel.com>, Karl Mehltretter <kmehltretter@gmail.com>, 
+	Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling <felix.kuehling@amd.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, Alexey Kardashevskiy <aik@amd.com>, 
+	zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com, 
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+X-ClientProxiedBy: SY6PR01CA0006.ausprd01.prod.outlook.com
+ (2603:10c6:10:e8::11) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -182,794 +119,228 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: j237XLqkryPFBkzD+hIQfLix51vYfDEtYbu0lGh0WqdavoSvNodO5nwU9gE+dLj6Iryu17/PPkM3NkCwiSkSX4bLKZ/J3puM7pOKNXhB0KAcl58gs+D9ftiKue9ncMW6Mz/+XkHVEZS5W6A7vOq07+sX9k3wBcotxeCe2yLW9FuYCBnvF7qtUkN/5dqzIo/XKaxFDiQ7Ry96Ym0NGR6Iy7IhBTyRn7Oh7Ef3UbGZWE/fUemixVOcXM+PscDPD76Ptu9FJBye8sKFMVLL4+HYOjZlAFiJVLV6C+6M6/qyWInvAYBJd+iD2xPdMCRXQwRTfxsY9HBu9qbZ+Hp/U1iuEQ==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|IA0PPF12042BF6F:EE_
+X-MS-Office365-Filtering-Correlation-Id: 40b75961-5b0d-461d-41dc-08df5027ed06
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|10067099003|56012099006|261026121527099003|261026130827099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003|261022115727099003|261021130227099003|261021121427099003|261021135927099003|261021123027099003|261102123227099003|261102130727099003|20046099003|4143699003|5023799004|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	gKioDzGII9gM44JQiAUFLKNNHSIXyYo0OnMivpsver6RM1hd67Sm3TC4rMkD6CYJrI570B8aNO/ezG/7yrj8oAXrX4dALXe14v5wzon2TA05Vc30AH19F3Oc9ysk7w2yQ65oyZ2QOJrg3MDDnxoyn1gjPv77OeVecGUksx9EP/S9tIeIRWMzqAfT7CfpJYv7KzaOTqowJ6/fws9LuvFSr5qbcp5NqtBrl2vvWHQQrxHfReapAOv3hVkvQpSi7JGdLnkBti94ghyRtohUvZ54GGmy4lZMK1tZWjWo+FHOn7CMsBOz3ihVtnAMzUWW3jt3SXsh4eiYEUV37MqtyOGN8MY8G5S7ACXUzLJ3WBQg26Kk/8LbYlpJPQDI1nQ4AG4G6cjMyQ1gdxjx/7RhuE5uLlU54+XQUQWl13cqX7Qsk9/9ufqe2guwom0ozWdZ2ar9mGQYV5TRAhIeM51UUxpuh3MuL21wIlA6kNMEFIUCc9hTasUkzW1iC0ApuGan6bnP0RiZyV/fAvvCEFusJBz4prl96FambTtLxWdJP8+9mdnLl1NHIGN0UiykgtYbel0HID3DEhy0TdbFP3O0CW/K3iGYY+FDFrNlR+2BEVOcVuWSnN8ZKt45JGOSNmbKa2+Aj0yEMTy3JNUYbu3LzuGMWZ3p35kKrqxHGBMmo3WSut4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026130827099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261022115727099003)(261021130227099003)(261021121427099003)(261021135927099003)(261021123027099003)(261102123227099003)(261102130727099003)(20046099003)(4143699003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?kcrqUJgCSPAzkW3fpyVOjsJ1mWwZ61q/R7USJaVMUucO29GYCA0/SdP1Z235?=
+ =?us-ascii?Q?10hf37LzyJbzjICR8KDXmLnRWUeb/g0z4nZkMEV+mNEwjEniG5pX+68mI22Z?=
+ =?us-ascii?Q?g9sCl2Qx+ZSD3BTRlPvraEVeir/BM+JA19cIGWl1/RngVDXJ+1dOVbvzqW+j?=
+ =?us-ascii?Q?dEAoGbGQRL2pBpVearJUpq2yjfnglr7vrRFUq5YNVxpXPUgZM98LhfPDk8PZ?=
+ =?us-ascii?Q?e0/CiZfHOtMaBbig7ywhCmnz4xgXPAMOqN0tL1Vrw3MK1Z2I5AUatzDS0Mm3?=
+ =?us-ascii?Q?+MIY1iIV7He83MFfZNbz6DYmaMKTHTGwnHAjbZqw0XoBM4pDOFJO0VYTt6k+?=
+ =?us-ascii?Q?8rBOSC3ghsBP6y7Z25gJ7dPXl4PUCEG8RQ2GunyZE8M7xUzSnaRFERG1JxWC?=
+ =?us-ascii?Q?PoXbS65KHRSa9oD6BeBhgNjibbDAsZuYbK6GVbudWzDQ3qErr68g6uNXtBmq?=
+ =?us-ascii?Q?FQrImzR9DcKnSXOYIYkTAY019LjCJnzvEVsplFGrTlK8MvA7Qyb3O7FfvUsb?=
+ =?us-ascii?Q?Tay78Fi8Xp+D367qTcom1WoaYBy88kBAoJYFng2IIii88h/zroc0oxiqErOC?=
+ =?us-ascii?Q?kSH0Mv+SqTxp7hM3UebnG/wrBEREy83egyfrlEqcYFaAvvC9nE284O1B/Vj4?=
+ =?us-ascii?Q?PwvmVj43CyrHIEMQVdEIDfrJvjrGAmWCtgPA1yPlCAjHuxN6iLG6ePWQhBd/?=
+ =?us-ascii?Q?DJP3FVpS6gx/E5WzrCo6NR0ixJLc/axl56vEBmiKulUfRLLq/RN2hNGEw+Yb?=
+ =?us-ascii?Q?6yPzt9S+tu8VKt9hBrNPeUbJt9jwO0/nphJ4deyuut8IShsgGTW4eFKxALei?=
+ =?us-ascii?Q?Zg6TEzEWW230Fvsm2S4o5z/+J/fcpGBya2em0KEjs6l8PkhR0XNaznsg4AAE?=
+ =?us-ascii?Q?guvK93HFrDmp9YW36yxEUvAWlz9XciScU/HbShXGdQKBgxfEFXfWI0zne1Bz?=
+ =?us-ascii?Q?1SJEfsXftzIA8SEvbPXAsY7/hAPvDA6TMyLF9H4eZcYtRzK4qUPt+cUaGg08?=
+ =?us-ascii?Q?rEzO87aIVc3omOKShyqiIMv/nygcrUu1+wfY2gy3z8xUdOf0l2fV3sHCwOCo?=
+ =?us-ascii?Q?eElI9N+HmJuFguGSb/XnTSRcSbyWTpOvlvcb9kTz92hk8CY9Rf475WMnSpW6?=
+ =?us-ascii?Q?1/SoXy/kj+a9NwB6J3KmOxvKtju0rBwNSiVyYYacYTmIaQti8YtCV17WJvn2?=
+ =?us-ascii?Q?OQYJZQkBZMOHk4znMSLfq4oIUz3Q3ca1xDBBzXAuir7ItT3BE2+3uy0/dHNF?=
+ =?us-ascii?Q?5YmuWjDGdjNflyhuuT1gMrvvl+kmLwybkugiRizQ4FhtYxcesEaH9w7Ljv1x?=
+ =?us-ascii?Q?7AMqodBkXNbMJnN6SLOxxZD826P/ZJlYdOg0Ns58xGNjT6l0QfmpuR7lbyPR?=
+ =?us-ascii?Q?5QdjJbnCW/TYXQjH4pmx52F3cRB/+s1G8g2Ay4xpAW7nuc1sRLt9easOQ8+S?=
+ =?us-ascii?Q?TI8h4fibnaKuxKPUr41YPNPysuwMtTCTcb0caG6SExXDjASP/5++/rsu3itU?=
+ =?us-ascii?Q?aw6jDvtOR/77VUQ9rYXTq16TIcf19Iey+qlt5w4UDVXj/1eb1F5nFA6KKffq?=
+ =?us-ascii?Q?YrWAKKN+RlZtRdjRWenENB13a5ViCPSvw0dztTQL0Y8kIJnH4HejYs1VWp6t?=
+ =?us-ascii?Q?7uR0vE4iQFvnAf3/4GAr52dArX9+yVvLzjWJQ3dEtvAMTUO232eyv44x6Nd2?=
+ =?us-ascii?Q?P/0SmRAA1BqI55JmonGnWnvTE83ig9e38vRSrhWUk9hArSvFYatWS7KG+2OO?=
+ =?us-ascii?Q?q7Q/dokNqw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40b75961-5b0d-461d-41dc-08df5027ed06
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB6878.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bd7924c3-f0aa-4587-0548-08df5027a779
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 03:52:15.3420
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:54:12.1702
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: g6fJt07YxerAfnsxbdb7go3+9hdcXB7PCD+bxKu/ISivdgKqSYMu02HoJeiw0baTxJ2KLy6stgVPzLZju0r/uA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB6544
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XuJYzKXxdhwnE9Okzn0xJWq8RK6/mJCPObd3M/DFfZTvOHVruy3dzkXciocQzyq9ebOUW8BoOPd2ijXXpF7o+A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF12042BF6F
 
-> -----Original Message-----
-> From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
-> Sent: Friday, October 30, 2026 7:32 AM
-> To: Sun, Ning <ning.sun@intel.com>; Borislav Petkov <bp@alien8.de>
-> Cc: Lu Baolu <baolu.lu@linux.intel.com>; Thomas Gleixner <tglx@kernel.org=
->; Camacho Romero, Michal
-> <michal.camacho.romero@intel.com>; x86@kernel.org; iommu@lists.linux.dev;=
- tboot-devel@lists.sourceforge.net; linux-
-> kernel@vger.kernel.org; Mowka, Mateusz <mateusz.mowka@intel.com>; Pawlick=
-i, AdamX <adamx.pawlicki@intel.com>; Randzio,
-> Pawel <pawel.randzio@intel.com>; Michal Camacho Romero <michal.camacho.ro=
-mero@linux.intel.com>
-> Subject: [PATCH v9] x86/tboot: Add support for parsing DTPR table and dis=
-abling TPRs
->=20
-> Add functions to locate and parse the DMA TXT Protection Ranges (DTPR) ta=
-ble from the TXT heap's SinitMleData extended data
-> elements (requires SINIT MLE version >=3D 9).
->=20
-> * tboot_get_dtpr_table()                - function walks through the
->                                           TXT heap to find the DTPR
->                                           extended data element (type
->                                           HEAP_EXTDATA_TYPE_DTPR) and
->                                           returns pointer to the DTPR
->                                           table.
->=20
-> * tboot_check_txt_heap_section_bounds() - function checks if a given
->                                           TXT heap section is within
->                                           the bounds of the heap.
->=20
-> * tboot_check_tprs()                    - function locates and caches
->                                           the DTPR table and counts the
->                                           number of the enabled TPRs.
->=20
-> * tboot_is_tpr_protection_enabled()     - function reports whether any
->                                           TPR region is currently
->                                           enabled.
->=20
-> * tboot_disable_tprs()                  - function iterates over TPR
->                                           instances and disables each
->                                           active TPR region by setting
->                                           TPR_BASE_DISABLE_BIT (bit 4) in
->                                           the TPRn_BASE register via MMIO=
-.
->=20
-> * tboot_unmap_txt_heap()                - function releases the ioremap
->                                           mapping of the TXT heap.
->=20
-> * tboot_teardown_tprs()                 - function disables any enabled
->                                           TPRs and releases the TXT heap
->                                           mapping in a single call.
->=20
-> Using these functions will allow the kernel to deactivate SINIT ACM-estab=
-lished TPRs prior to the Linux OS launch.
->=20
-> The TPRn_BASE/TPRn_LIMIT registers are 64-bit wide and are accessed via r=
-eadq()/writeq(). Those accessors are not provided by the
-> 32-bit x86 asm/io.h, so build this code with <linux/io-64-nonatomic-lo-hi=
-.h>, which resolves readq()/writeq() to the native 64-bit MMIO
-> accessors on 64-bit builds and to a low/high pair of 32-bit accesses on 3=
-2-bit builds. The TPR registers are programmed by the SINIT
-> ACM and are static at the time they are read/modified here, so the non-at=
-omic low/high access is safe.
-> This fixes the i386 allyesconfig build.
->=20
-> For the same reason the TXT heap pointers are cast to unsigned long
-> (pointer-width) rather than u64 before pointer arithmetic, avoiding the -=
-Wpointer-to-int-cast warning on 32-bit where a pointer is
-> narrower than u64.
->=20
-> Link: https://uefi.org/sites/default/files/resources/633933_Intel_TXT_DMA=
-_Protection_Ranges_rev_0p73.pdf
-> Link: https://cdrdv2-public.intel.com/315168/315168_TXT_MLE_DG_rev_017_7.=
-pdf
->=20
-> Signed-off-by: Michal Camacho Romero <michal.camacho.romero@linux.intel.c=
-om>
-> ---
-> Changes since v8:
-> - Fix the i386 (32-bit) build reported by the kernel test robot. The
->   TPRn_BASE/TPRn_LIMIT registers are 64-bit, so they are accessed with
->   readq()/writeq(), which the 32-bit x86 asm/io.h does not provide. Build
->   the file with <linux/io-64-nonatomic-lo-hi.h>, which maps those to the
->   native 64-bit MMIO accessors on 64-bit and to a low/high pair of 32-bit
->   accesses on 32-bit. The TPR registers are programmed by the SINIT ACM
->   and are static when read/modified here, so the non-atomic low/high
->   access is safe.
-> - For the same build, cast the TXT heap pointers to unsigned long
->   (pointer-width) instead of u64 before pointer arithmetic, to avoid the
->   -Wpointer-to-int-cast warning on 32-bit where a pointer is narrower
->   than u64.
-> - Shorten two TPR count pr_err() messages so they no longer exceed the
->   line-length limit; no functional change.
-> - Verified clean W=3D1 builds on both x86_64 and i386 for the affected
->   objects (tboot.o, iommu.o, dmar.o).
->=20
->  arch/x86/kernel/tboot.c | 509 ++++++++++++++++++++++++++++++++++++++--
->  include/linux/tboot.h   |  28 ++-
->  2 files changed, 517 insertions(+), 20 deletions(-)
->=20
-> diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c index 46b8=
-f1f16676e..ebbfe7525cc21 100644
-> --- a/arch/x86/kernel/tboot.c
-> +++ b/arch/x86/kernel/tboot.c
-> @@ -18,6 +18,8 @@
->  #include <linux/mm.h>
->  #include <linux/tboot.h>
->  #include <linux/debugfs.h>
-> +#include <linux/io-64-nonatomic-lo-hi.h> #include <acpi/actbl1.h>
->=20
->  #include <asm/realmode.h>
->  #include <asm/processor.h>
-> @@ -42,6 +44,15 @@ static struct tboot *tboot __read_mostly;
->=20
->  static u8 tboot_uuid[16] __initdata =3D TBOOT_UUID;
->=20
-> +/* Global pointer to TXT HEAP base */
-> +static void __iomem *txt_heap;
-> +
-> +/* Global pointer to the DTPR table */
-> +static struct acpi_table_dtpr *dtpr;
-> +
-> +/* Number of active TPRs */
-> +static s64 num_of_enabled_tprs;
-> +
->  bool tboot_enabled(void)
->  {
->  	return tboot !=3D NULL;
-> @@ -223,6 +234,140 @@ static int tboot_setup_sleep(void)
->=20
->  #endif
->=20
-> +static bool tboot_check_txt_heap_section_bounds(const u64 heap_end,
-> +						void *heap_section,
-> +						u64 *heap_section_size,
-> +						const char *section_name)
-> +{
-> +	if (!heap_section) {
-> +		pr_err("%s section is NULL\n", section_name);
-> +		return false;
-> +	}
-> +
-> +	if (!heap_section_size) {
-> +		pr_err("%s section size pointer is NULL\n", section_name);
-> +		return false;
-> +	}
-> +
-> +	*heap_section_size =3D 0;
-> +
-> +	if ((unsigned long)heap_section > heap_end || heap_end - (unsigned long=
-)heap_section < 8) {
-> +		pr_err("%s size field exceeds heap boundary\n", section_name);
-> +		return false;
-> +	}
-> +
-> +	/* Read the size of the current TXT Heap section */
-> +	*heap_section_size =3D *(u64 __force *)heap_section;
-> +
-> +	if (*heap_section_size < 8) {
-> +		pr_err("%s size is too small\n", section_name);
-> +		return false;
-> +	}
-> +
-> +	if (*heap_section_size > heap_end - (unsigned long)heap_section) {
-> +		pr_err("%s exceeds heap boundary\n", section_name);
-> +		return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
-> +static bool tboot_check_dtpr_size(const struct heap_ext_data_elt *elt)
-> +{
-> +	struct acpi_tpr_aux_sr *tpr_aux_srl =3D NULL;
-> +	struct acpi_tpr_instance *tpr_inst =3D NULL;
-> +	struct acpi_table_dtpr *tmp_dtpr =3D NULL;
-> +	u64 dtpr_payload_size, dtpr_offset;
-> +	u32 i, ref_tpr_cnt;
-> +
-> +	if (!elt) {
-> +		pr_err("DTPR element heap extension data is NULL\n");
-> +		return false;
-> +	}
-> +
-> +	tmp_dtpr          =3D (struct acpi_table_dtpr *)elt->data;
-> +	dtpr_payload_size =3D elt->size - sizeof(*elt);
-> +
-> +	if (dtpr_payload_size < sizeof(struct acpi_table_dtpr)) {
-> +		pr_err("DTPR element payload too small for a DTPR header\n");
-> +		return false;
-> +	}
-> +
-> +	if (tmp_dtpr->header.length !=3D dtpr_payload_size) {
-> +		pr_err("Mismatch between DTPR table length and payload size\n");
-> +		return false;
-> +	}
-> +
-> +	dtpr_offset =3D sizeof(struct acpi_table_dtpr);
-> +
-> +	if (dtpr_offset > dtpr_payload_size) {
-> +		pr_err("TPR header exceeds table's declared size\n");
-> +		return false;
-> +	}
-> +
-> +	if (tmp_dtpr->ins_cnt < 1) {
-> +		pr_err("DTPR table declares no TPR instances\n");
-> +		return false;
-> +	}
-> +
-> +	for (i =3D 0; i < tmp_dtpr->ins_cnt; i++) {
-> +		/* prove this instance's header is in bounds before reading it */
-> +		if (dtpr_offset + sizeof(struct acpi_tpr_instance) > dtpr_payload_size=
-) {
-> +			pr_err("TPR instance No.%u header exceeds DTPR table size\n", i);
-> +			return false;
-> +		}
-> +
-> +		/* point at the current TPR instance */
-> +		tpr_inst =3D (struct acpi_tpr_instance *)((u8 *)tmp_dtpr +
-> +dtpr_offset);
-> +
-> +		if (tpr_inst->tpr_cnt < 2) {
-> +			pr_err("TPR instance %u has fewer than 2 TPRs\n", i);
-> +			return false;
-> +		}
-> +
-> +		/* all instances must carry the same TPR count as the first */
-> +		if (!i) {
-> +			ref_tpr_cnt =3D tpr_inst->tpr_cnt;
-> +		} else if (tpr_inst->tpr_cnt !=3D ref_tpr_cnt) {
-> +			pr_err("TPR instance %u count mismatch: expected %u, found %u\n",
-> +			       i, ref_tpr_cnt, tpr_inst->tpr_cnt);
-> +			return false;
-> +		}
-> +
-> +		/* advance past this instance's TPR array */
-> +		dtpr_offset +=3D sizeof(struct acpi_tpr_instance) +
-> +			       (u64)tpr_inst->tpr_cnt * sizeof(struct acpi_tpr_array);
-> +
-> +		/* verify TPR array size for this instance */
-> +		if (dtpr_offset > dtpr_payload_size) {
-> +			pr_err("TPR instance No.%u TPR entries exceed DTPR table size\n", i);
-> +			return false;
-> +		}
-> +	}
-> +
-> +	tpr_aux_srl =3D (struct acpi_tpr_aux_sr *)((u8 *)tmp_dtpr + dtpr_offset=
-);
-> +	dtpr_offset +=3D sizeof(u32);
-> +
-> +	if (dtpr_offset > dtpr_payload_size) {
-> +		pr_err("TPR SRL count field exceeds DTPR table size\n");
-> +		return false;
-> +	}
-> +
-> +	dtpr_offset +=3D (u64)tpr_aux_srl->srl_cnt *
-> +		       sizeof(struct acpi_tpr_serialize_request);
-> +	if (dtpr_offset > dtpr_payload_size) {
-> +		pr_err("TPR SRL entries exceed DTPR table size\n");
-> +		return false;
-> +	}
-> +
-> +	if (dtpr_offset < dtpr_payload_size) {
-> +		pr_err("DTPR table is smaller than expected\n");
-> +		return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
->  void tboot_shutdown(u32 shutdown_type)
->  {
->  	void (*shutdown)(void);
-> @@ -454,26 +599,28 @@ struct sha1_hash {  };
->=20
->  struct sinit_mle_data {
-> -	u32               version;             /* currently 6 */
-> -	struct sha1_hash  bios_acm_id;
-> -	u32               edx_senter_flags;
-> -	u64               mseg_valid;
-> -	struct sha1_hash  sinit_hash;
-> -	struct sha1_hash  mle_hash;
-> -	struct sha1_hash  stm_hash;
-> -	struct sha1_hash  lcp_policy_hash;
-> -	u32               lcp_policy_control;
-> -	u32               rlp_wakeup_addr;
-> -	u32               reserved;
-> -	u32               num_mdrs;
-> -	u32               mdrs_off;
-> -	u32               num_vtd_dmars;
-> -	u32               vtd_dmars_off;
-> +	u32                      version;             /* currently 9 */
-> +	struct sha1_hash         bios_acm_id;
-> +	u32                      edx_senter_flags;
-> +	u64                      mseg_valid;
-> +	struct sha1_hash         sinit_hash;
-> +	struct sha1_hash         mle_hash;
-> +	struct sha1_hash         stm_hash;
-> +	struct sha1_hash         lcp_policy_hash;
-> +	u32                      lcp_policy_control;
-> +	u32                      rlp_wakeup_addr;
-> +	u32                      reserved;
-> +	u32                      num_mdrs;
-> +	u32                      mdrs_off;
-> +	u32                      num_vtd_dmars;
-> +	u32                      vtd_dmars_off;
-> +	u32                      proc_scrtm_status; /* version 8 or later only*=
-/
-> +	struct heap_ext_data_elt ext_data_elts[];
->  } __packed;
->=20
->  struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header =
-*dmar_tbl)  {
-> -	void *heap_base, *heap_ptr, *config;
-> +	void *heap_ptr, *config;
->=20
->  	if (!tboot_enabled())
->  		return dmar_tbl;
-> @@ -490,15 +637,15 @@ struct acpi_table_header *tboot_get_dmar_table(stru=
-ct acpi_table_header *dmar_tb
->  		return NULL;
->=20
->  	/* now map TXT heap */
-> -	heap_base =3D ioremap(*(u64 *)(config + TXTCR_HEAP_BASE),
-> +	txt_heap =3D ioremap(*(u64 *)(config + TXTCR_HEAP_BASE),
->  			    *(u64 *)(config + TXTCR_HEAP_SIZE));
->  	iounmap(config);
-> -	if (!heap_base)
-> +	if (!txt_heap)
->  		return NULL;
->=20
->  	/* walk heap to SinitMleData */
->  	/* skip BiosData */
-> -	heap_ptr =3D heap_base + *(u64 *)heap_base;
-> +	heap_ptr =3D txt_heap + *(u64 *)txt_heap;
->  	/* skip OsMleData */
->  	heap_ptr +=3D *(u64 *)heap_ptr;
->  	/* skip OsSinitData */
-> @@ -514,3 +661,327 @@ struct acpi_table_header *tboot_get_dmar_table(stru=
-ct acpi_table_header *dmar_tb
->=20
->  	return dmar_tbl;
->  }
-> +
-> +static struct acpi_table_dtpr *tboot_get_dtpr_table(void) {
-> +	u64 heap_end, heap_size, sinit_mle_size, heap_section_size;
-> +	void *heap_ptr, *config, *sinit_mle_end;
-> +	struct sinit_mle_data *sinit_mle;
-> +	struct heap_ext_data_elt *elt;
-> +
-> +	if (!tboot_enabled())
-> +		return NULL;
-> +	/*
-> +	 * ACPI tables may not be DMA protected by tboot, so use DMAR copy
-> +	 * SINIT saved in SinitMleData in TXT heap (which is DMA protected)
-> +	 */
-> +
-> +	/* map config space in order to get heap addr */
-> +	config =3D ioremap(TXT_PUB_CONFIG_REGS_BASE, NR_TXT_CONFIG_PAGES *
-> +			 PAGE_SIZE);
-> +	if (!config)
-> +		return NULL;
-> +
-> +	/* now map TXT heap */
-> +	heap_size  =3D *(u64 __force *)(config + TXTCR_HEAP_SIZE);
-> +	if (!txt_heap)
-> +		txt_heap =3D ioremap(*(u64 __force *)(config + TXTCR_HEAP_BASE),
-> +heap_size);
-> +
-> +	iounmap(config);
-> +
-> +	if (!txt_heap) {
-> +		pr_err("Failed to map TXT heap\n");
-> +		return NULL;
-> +	}
-> +
-> +	if (heap_size =3D=3D 0 || (unsigned long)txt_heap + heap_size < (unsign=
-ed long)txt_heap) {
+On 2026-12-02 at 12:41 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
+> >
+> > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
+> >
+> > > I think this is clearly where the divide is. I'm with Christian here,
+> > > the exporter allocate the resource, then it owns the lifetime of the
+> > > resource. In order for it to have complete ownership of the lifetime
+> > > of the resource it needs the ability to remove the resource from other
+> > > users (i.e. importers). If the exporter wasn't to free some pages, it
+> > > should have all the information necessary to do so but traversing a
+> > > list of places the object has been imported and a method to forcible
+> > > unlink it from that side.
+> >
+> > If you change iommu mappings without telling the driver you will
+> > create data corruption as new mappings can fall to places the device
+> > is still doing DMA.
+> >
+> > The driver MUST be involved in any reclaim/move/revoke process and
+> > DMABUF already has APIs for that. Managing this lifetime is one of the
+> > main things it does.
+> >
+> > I don't like this notion we can trust one side more than the other, it
+> > isn't like the exporter drivers are amazing clean things either. There
+> > is a reasonable level of nannying..
+> 
+> This isn't just about trust, it's about lifetime and ownership. If the
+> exporter owns the resource, the exporter should have all necessary
+> information to invalidate the resource and give it back to the system.
 
-Since heap_size is u64, the addition uses u64 arithmetic and does not ensur=
-e
-that the resulting address fits the pointer width on i386. Please validate
-size representability before ioremap() and ensure the mapped virtual addres=
-s
-range fits before walking the heap.
+It does - that is what the reclaim/move/revoke callbacks are for - to tell the
+importer to stop using the resource and invalidate any mappings it holds to the
+resource because it's about to give it back to the system.
 
-> +		pr_err("TXT heap size invalid or overflows\n");
-> +		goto teardown;
-> +	}
-> +
-> +	heap_end   =3D (unsigned long)txt_heap + heap_size;
-> +
-> +	/* walk heap to SinitMleData */
-> +	/* skip BiosData */
-> +	/* get BiosData section size */
-> +	if (!tboot_check_txt_heap_section_bounds(heap_end, txt_heap, &heap_sect=
-ion_size, "BiosData"))
-> +		goto teardown;
-> +
-> +	/* skip OsMleData */
-> +	heap_ptr =3D txt_heap + heap_section_size;
-> +	/* get OsMleData section size */
-> +	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr, &heap_sect=
-ion_size, "OsMleData"))
-> +		goto teardown;
-> +
-> +	/* skip OsSinitData */
-> +	heap_ptr +=3D heap_section_size;
-> +	/* get OsSinitData section size */
-> +	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr, &heap_sect=
-ion_size, "OsSinitData"))
-> +		goto teardown;
-> +
-> +	/* jump to the SinitMleData */
-> +	heap_ptr +=3D heap_section_size;
-> +	sinit_mle_size =3D 0;
-> +	/* now points to SinitMleDataSize; set to SinitMleData */
-> +	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr, &sinit_mle=
-_size, "SinitMleData"))
-> +		goto teardown;
-> +
-> +	heap_ptr +=3D sizeof(u64);
-> +	sinit_mle =3D (struct sinit_mle_data *)heap_ptr;
-> +	sinit_mle_end =3D (void *)sinit_mle + sinit_mle_size;
+That necessarily has to live in the importer. Take for example PCIe P2P - there
+might not be any IOMMU involved, so the only way to tear down the mapping is to
+program some importing devices specific MMU (or stop work or whatever importer
+specific thing needs doing).
 
-sinit_mle_size includes the leading size field, while sinit_mle points past
-it. This extends the boundary beyond the section. Please calculate the end
-from the section start and check the fixed header against the payload size
-excluding the size field.
+> > Importers are expected to unmap. I think we have to consider any one
+> > that doesn't to be broken. You can't fix broken with more broken
+> > things like force DMA unmapping and hoping that there is an iommu,
+> > then hoping no corruption happens to crash the system.
+> 
+> But we should allow the exporter to tell the imported to invalidate,
+> wait for a response and then have the exporter free it. What the
+> importer does in the invalidate is up to it, but the exporter controls
+> the resource lifetime and any things bound to it. If the importer
+> fails to invalidate the resource then that is a clear problem. But an
+> exporter can at least control all the mappings for the resource and
+> tear them down without leaking things.
 
-> +	if (sizeof(struct sinit_mle_data) > sinit_mle_size) {
-> +		pr_err("SinitMleData size is smaller than expected.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	if (sinit_mle->version < 9) {
-> +		pr_err("Unsupported SinitMleData version: %u\n", sinit_mle->version);
-> +		goto teardown;
-> +	}
-> +
-> +	heap_ptr +=3D sizeof(struct sinit_mle_data);
-> +	if (heap_ptr > sinit_mle_end) {
-> +		pr_err("SinitMleData header out of bounds.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	/*
-> +	 * The SinitMleData extended-data area is a self-describing list of
-> +	 * variable-length elements with no stored element count; it is
-> +	 * terminated only by a HEAP_EXTDATA_TYPE_END element. Traversal must
-> +	 * therefore be driven by each element's own size field. Forward
-> +	 * progress and termination are guaranteed on every iteration:
-> +	 *   - the 8-byte header is bounds-checked before type/size are read,
-> +	 *   - elt->size >=3D sizeof(*elt) enforces a strictly-positive advance=
-,
-> +	 *   - the "elt <=3D sinit_mle_end" cap bounds the number of steps.
-> +	 */
-> +	elt =3D sinit_mle->ext_data_elts;
-> +	do {
-> +		if ((u8 *)elt + sizeof(*elt) > (u8 *)sinit_mle_end) {
-> +			pr_err("SinitMleData element header out of bounds.\n");
-> +			goto teardown;
-> +		}
-> +
-> +		if (elt->size < sizeof(*elt)) {
-> +			pr_err("Invalid SinitMleData element size: %u\n", elt->size);
-> +			goto teardown;
-> +		}
-> +
-> +		if (elt->type =3D=3D HEAP_EXTDATA_TYPE_END ||
-> +		    elt->type =3D=3D HEAP_EXTDATA_TYPE_DTPR) {
-> +			break;
-> +		}
-> +
-> +		elt =3D (void *)elt + elt->size;
+I think we may be conflating two things here - the importer contract and a
+method of enforcing it.
 
-Please check each element size against the remaining section length before
-advancing. Otherwise, this pointer addition can wrap on i386.
+The revoke contract is "importer invalidates and unbinds from the resource", and
+the design should assume that whatever implements that contract gets it correct
+including tearing down any access paths.
 
-> +	} while ((void *)elt <=3D sinit_mle_end);
-> +
-> +	if ((void *)elt >=3D sinit_mle_end) {
-> +		pr_err("Reached the end of SinitMleData without finding DTPR nor END e=
-lement.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	if (elt->type =3D=3D HEAP_EXTDATA_TYPE_END) {
-> +		pr_err("DTPR element not found in SinitMleData\n");
-> +		goto teardown;
-> +	}
-> +
-> +	if ((u8 *)elt + elt->size > (u8 *)sinit_mle_end) {
+Obviously nothing can enforce that the revoke code (or HW even!) is correct.
 
-The same applies here: the addition can overflow before the comparison.
-Please compare elt->size against the remaining length instead.
+So what I'm hearing is that the exporter should be unmapping as a defense
+against bad importers. I can definitely understand why that might be useful,
+especially as some kind of debug thing, but I don't think we should be basing
+the whole API design around the concept we can't trust importer to implement the
+contract correctly. Especially as that defense might not actually exist in a lot
+of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
+trust the importer got things right.
 
-> +		pr_err("DTPR Table exceeds SinitMleData bounds.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	if (!tboot_check_dtpr_size(elt)) {
-> +		pr_err("Invalid DTPR Table size.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	return (struct acpi_table_dtpr *)elt->data;
-> +
-> +teardown:
-> +	tboot_unmap_txt_heap();
-> +	return NULL;
-> +}
-> +
-> +void tboot_check_tprs(void)
-> +{
-> +	struct acpi_tpr_instance *tpr_inst;
-> +	struct acpi_tpr_array    *tpr_arr;
-> +	u32 *instance_cnt;
-> +	void __iomem *base;
-> +	u32 i, j;
-> +	u64 tpr_base_val;
-> +
-> +	dtpr =3D tboot_get_dtpr_table();
-> +
-> +	if (!txt_heap) {
-> +		pr_warn("Heap base is NULL.\n");
-> +		return;
-> +	}
-> +
-> +	if (!dtpr) {
-> +		pr_warn("DTPR Table is NULL.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	if (!tboot_enabled()) {
-> +		pr_warn("TBOOT is not enabled. TPRs weren't set by TBOOT nor SINIT ACM=
-.\n");
-> +		goto teardown;
-> +	}
-> +
-> +	instance_cnt =3D (u32 *)(&dtpr->ins_cnt);
-> +	tpr_inst =3D (struct acpi_tpr_instance *)(instance_cnt + 1);
-> +
-> +	for (i =3D 0; i < *instance_cnt; ++i) {
-> +		for (j =3D 0; j < tpr_inst->tpr_cnt; ++j) {
-> +			tpr_arr =3D  (struct acpi_tpr_array *)((u8 *)tpr_inst +
-> +				    sizeof(struct acpi_tpr_instance) +
-> +				    j * sizeof(struct acpi_tpr_array));
-> +
-> +			/*
-> +			 * Each TPR base address has already been verified by the SINIT ACM,
-> +			 * so it can be treated as trustworthy and used safely for I/O
-> +			 * mapping.
-> +			 */
-> +			base =3D ioremap(tpr_arr->base, 16);
-> +			if (!base) {
-> +				pr_warn("TPR Instance %u, TPR No.%u verification failure.\n",
-> +					i, j);
-> +				continue;
-> +			}
-> +
-> +			tpr_base_val =3D readq(base);
-> +			pr_info("TPR instance %u, TPR %u:base 0x%llx, limit 0x%llx\n", i, j,
-> +				tpr_base_val, readq((u8 __iomem *)base + 8));
-> +
-> +			/* Verify if the TPR base is enabled */
-> +			if ((tpr_base_val & (u64)TPR_BASE_DISABLE_BIT) =3D=3D 0)
-> +				num_of_enabled_tprs++;
-> +
-> +			iounmap(base);
-> +		}
-> +
-> +		tpr_inst =3D (struct acpi_tpr_instance *)((u8 *)tpr_inst +
-> +			    sizeof(*tpr_inst) + j * sizeof(struct acpi_tpr_array));
-> +	}
-> +
-> +	pr_info("Number of enabled TPRs: %lld\n", num_of_enabled_tprs);
-> +	if (num_of_enabled_tprs > 0)
-> +		pr_info("TPR protection is active. PMR will be disabled\n");
-> +
-> +	return;
-> +
-> +teardown:
-> +	tboot_unmap_txt_heap();
-> +}
-> +
-> +s64 tboot_disable_tprs(void)
-> +{
-> +	struct acpi_tpr_instance *tpr_inst;
-> +	struct acpi_tpr_array    *tpr_arr;
-> +	u32 *instance_cnt;
-> +	void __iomem *base;
-> +	u32 i, j;
-> +	u64 tpr_base_val;
-> +	s64 ret =3D 0;
-> +
-> +	if (!txt_heap) {
-> +		pr_warn("TXT Heap base is NULL.\n");
-> +		return -1;
-> +	}
-> +
-> +	if (!dtpr) {
-> +		pr_warn("DTPR Table is NULL.\n");
-> +		ret =3D -1;
-> +		goto teardown;
-> +	}
-> +
-> +	if (!tboot_enabled()) {
-> +		pr_warn("TBOOT is not enabled. TPR weren't set by SINIT ACM and BIOS.\=
-n");
-> +		ret =3D -1;
-> +		goto teardown;
-> +	}
-> +
-> +	instance_cnt =3D (u32 *)(&dtpr->ins_cnt);
-> +	tpr_inst =3D (struct acpi_tpr_instance *)(instance_cnt + 1);
-> +
-> +	for (i =3D 0; i < *instance_cnt; ++i) {
-> +		for (j =3D 0; j < tpr_inst->tpr_cnt; ++j) {
-> +			tpr_arr =3D (struct acpi_tpr_array *)((u8 *)tpr_inst +
-> +				   sizeof(struct acpi_tpr_instance) +
-> +				   j * sizeof(struct acpi_tpr_array));
-> +
-> +			/*
-> +			 * Each TPR base address has already been verified by the SINIT ACM,
-> +			 * so it can be treated as trustworthy and used safely for I/O
-> +			 * mapping.
-> +			 */
-> +			base =3D ioremap(tpr_arr->base, 16);
-> +			if (!base) {
-> +				pr_warn("TPR Instance %u, TPR No.%u disabling failure.\n",
-> +					i, j);
-> +				continue;
-> +			}
-> +
-> +			tpr_base_val =3D readq(base);
-> +			pr_info("TPR instance %u, TPR %u:base 0x%llx, limit 0x%llx\n", i, j,
-> +				tpr_base_val, readq((u8 __iomem *)base + 8));
-> +
-> +			/* If the given TPR is active, disable it */
-> +			if ((tpr_base_val & (u64)TPR_BASE_DISABLE_BIT) =3D=3D 0) {
-> +				writeq(tpr_base_val | TPR_BASE_DISABLE_BIT, base);
-> +				num_of_enabled_tprs--;
-> +			}
-> +			iounmap(base);
-> +		}
-> +
-> +		tpr_inst =3D (struct acpi_tpr_instance *)((u8 *)tpr_inst +
-> +			    sizeof(*tpr_inst) + j * sizeof(struct acpi_tpr_array));
-> +	}
-> +
-> +	if (num_of_enabled_tprs > 0) {
-> +		pr_err("TPR disabling failed for some instances.\n");
-> +		pr_err("Number of still enabled TPRs: %lld\n", num_of_enabled_tprs);
-> +	} else if (num_of_enabled_tprs < 0) {
-> +		pr_err("Number of enabled TPRs is negative, which indicates an error.\=
-n");
-> +		pr_err("TPR disabling resulted in a negative count: %lld\n",
-> +		       num_of_enabled_tprs);
-> +	} else {
-> +		pr_info("All of TPRs have been successfully disabled.\n");
-> +	}
-> +
-> +	ret =3D 0;
-> +	goto teardown;
+I also sense there might be a deeper belief that the mapping of a resource
+(ie. the IOVA) is something owned by the resource rather than the user of that
+resource. But there are actually two resources here, with different owners and
+related but different lifetimes - the physical memory and the IOVA (ie. the
+mapping to the physical memory).
 
-If ioremap() fails or num_of_enabled_tprs is still non-zero after the loop,
-tboot_disable_tprs() logs an error but still overwrites ret with 0. Please
-return a negative errno when disabling fails.
+Obviously the physical memory lifetime is owned and controlled by the exporter.
 
-> +
-> +teardown:
-> +	tboot_unmap_txt_heap();
-> +	return ret;
-> +}
-> +
-> +s64 tboot_teardown_tprs(void)
-> +{
-> +	s64 ret =3D 0;
-> +
-> +	/* uses cached dtpr + txt_heap */
-> +	if (tboot_is_tpr_protection_enabled() && dtpr)
-> +		ret =3D tboot_disable_tprs();
-> +
-> +	/* releases internal mapping */
-> +	tboot_unmap_txt_heap();
-> +	dtpr =3D NULL;
-> +
-> +	/* 0 =3D success / nothing to do */
-> +	return ret;
-> +}
-> +
-> +void tboot_unmap_txt_heap(void)
-> +{
-> +	if (txt_heap) {
-> +		iounmap(txt_heap);
-> +		txt_heap =3D NULL;
-> +	}
-> +}
-> +
-> +bool tboot_is_tpr_protection_enabled(void)
-> +{
-> +	return num_of_enabled_tprs > 0;
-> +}
-> diff --git a/include/linux/tboot.h b/include/linux/tboot.h index d2279160=
-ef39d..fe83a5bf71750 100644
-> --- a/include/linux/tboot.h
-> +++ b/include/linux/tboot.h
-> @@ -24,10 +24,17 @@ enum {
->  #include <linux/acpi.h>
->  /* used to communicate between tboot and the launched kernel */
->=20
-> +/* TXT Extended Data Element Types */
-> +#define HEAP_EXTDATA_TYPE_END   0
-> +#define HEAP_EXTDATA_TYPE_DTPR 14
-> +
->  #define TB_KEY_SIZE             64   /* 512 bits */
->=20
->  #define MAX_TB_MAC_REGIONS      32
->=20
-> +/* TPR Base Disable BIT */
-> +#define TPR_BASE_DISABLE_BIT  BIT(4)
-> +
->  struct tboot_mac_region {
->  	u64  start;         /* must be 64 byte -aligned */
->  	u32  size;          /* must be 64 byte -granular */
-> @@ -58,6 +65,15 @@ struct tboot_acpi_sleep_info {
->  	u64 kernel_s3_resume_vector;
->  } __packed;
->=20
-> +/*
-> + * structure for tboot extended data elements  */ struct
-> +heap_ext_data_elt {
-> +	u32 type;
-> +	u32 size;
-> +	u8  data[];
-> +} __packed;
-> +
->  /*
->   * shared memory page used for communication between tboot and kernel
->   */
-> @@ -122,19 +138,29 @@ struct tboot {
->  			 0xaa, 0x19, 0xea, 0x4d, 0x5, 0x7a, 0x8}
->=20
->  bool tboot_enabled(void);
-> +extern s64 tboot_disable_tprs(void);
-> +extern s64 tboot_teardown_tprs(void);
-> +extern void tboot_check_tprs(void);
-> +extern void tboot_unmap_txt_heap(void);
->  extern void tboot_probe(void);
->  extern void tboot_shutdown(u32 shutdown_type);  extern struct acpi_table=
-_header *tboot_get_dmar_table(
->  				      struct acpi_table_header *dmar_tbl);
-> +extern bool tboot_is_tpr_protection_enabled(void);
->=20
->  #else
->=20
-> -#define tboot_enabled()			0
-> +#define tboot_enabled()		0
-> +#define tboot_disable_tprs()	0
-> +#define tboot_teardown_tprs()	0
-> +#define tboot_check_tprs()	do { } while (0)
->  #define tboot_probe()			do { } while (0)
->  #define tboot_shutdown(shutdown_type)	do { } while (0)
->  #define tboot_sleep(sleep_state, pm1a_control, pm1b_control)	\
->  					do { } while (0)
->  #define tboot_get_dmar_table(dmar_tbl)	(dmar_tbl)
-> +#define tboot_unmap_txt_heap() do { } while (0) #define
-> +tboot_is_tpr_protection_enabled() 0
->=20
->  #endif /* !CONFIG_INTEL_TXT */
->=20
-> --
-> 2.43.0
+The IOVA forms part of the importers address space though, which is used for
+more than just DMABUF, and so belongs to the importer so it can control it's
+layout and lifetime.
 
-Regards,
--Ning
+Otherwise how say could the importer later reassign an IOVA for a different use?
 
+It could call into the exporter to do the unmap, but then it has to trust that
+the exporter does the right thing. Which is exactly why Jason is saying we're
+implicitly trusting one side more than the other - we're saying we don't trust
+importers to manipulate their own address space correctly so lets have the
+exporter do it on behalf of the importer. Even though the exporter has nothing
+to do with the IOVA.
+
+It's worth pointing out this is how core-mm works too - it doesn't try and force
+unmap things itself. It fires an mmu_notifier when it's about to move the memory
+behind a mapping and whatever implements the notifier tears down any local
+mappings, whether they be in a device MMU or an IOMMU or both.
+
+> >
+> > I just saw someone in drivers/media do the most insane thing with the
+> > new DMA API, unbelievable. No matter what we build someone will find a
+> > creative way to abuse it.
+> >
+> > We need to have a 3rd party "Switzerland" if you want to keep this
+> > direction that limits the exposure of either side to the details.
+> 
+> If I had rust for this I'd be happier, but we don't get a switzerland,
+> but we should at least be speaking in terms of ownership and lifetime
+> of resources and what can reasonable be defended against.
+
+Agreed, and I think the crux of the problem is we don't agree on what owns a
+mapping/IOVA of a resource.
+
+However I don't think we need Rust to have "Switzerland". We could create
+importer and exporter specific data-structures that only some core piece of code
+gets to see both sides of. But so far I've sensed push back against that idea.
+
+ - Alistair
+
+> >
+> > > I think I'm still with Christian though. I think you need to export a
+> > > "dma-buf" with a list of supported both platform and device specific
+> > > types that it can be imported into.
+> >
+> > This was the entire idea behind the mapping type series, it came out
+> > of Intel asking for support for ualink.
+> >
+> > > for dma-buf the import meta-data is the struct device, the output
+> > > meta-data is a mapped sg for  that device.
+> > > for PCI P2P, import meta-data might be just the PCI address of the
+> > > importer, snooping, atomic access?, maybe we validate it can be
+> > > reached, but then we return PCI BAR + offset/length lists.
+> >
+> > No, the output is always a dma_addr_t, the dma api natively supports
+> > P2P. You have to decorate it in a special flow to make it work.
+> >
+> > Also nothing uses PCI BAR + offset/length. If you want to make that
+> > you can in your own "Switzerland" <shrug> but it is an unnatural
+> > interface in practice.
+> 
+> Okay maybe on that one we can give in, I do think path + offset/length
+> lists might make sense for things like NVLINK/UALINK though were there
+> is more arbitrary path to the resource than just what is CPU visible,
+> but maybe dma_addr_t can encapsulate that, but for some things it
+> might still make sense. A lot of this ends up being just "path cookie"
+> + offset/length pairs of arbitary address that make sense for that
+> path.
+> 
+> > Even the P2P permitted placement selection shouldn't be open coded in
+> > drivers, this is a bit tricky to do well and none of the DRM drivers
+> > get there.
+> 
+> Because nobody has written the code to do it?
+> 
+> >
+> > > for iommufd, import meta-data is the iommu_domain, the exporter maps,
+> > > and hands back the correct table of addresses
+> >
+> > FWIW it is a huge pita to make things work like this inside iommufd
+> > and if it gets messed up then iommufd will explode in a bad way.
+> > It is so much easier to feed through phys_addr_t since we already have
+> > this infrastructure.
+> 
+> It's easier, but you don't respect lifetimes then.
+> 
+> > But if that end up being the only thing that we disagree on then fine,
+> > but no giving it directly to any DRM drivers.
+> 
+> Most likely DRM drivers or any exporter will just want to add it to
+> the mapping list and call a generic iommu interface to do the work.
+> The big thing being they can control undoing it later.
+> 
+> Dave.
