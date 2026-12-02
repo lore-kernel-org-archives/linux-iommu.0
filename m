@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178684;
-	b=bsIMcjUo7O6KSH/YR3PxAHP2WaVMKYsZ2WqVYk4JC/ll0IoeckRnczqnVwe6xSOaHCET
-	 P7fXBxF65T173akPLi2M7UIBxaZuaoRKQF1/59L2AT/uNAkcH4tdYQg1HfKWTMsDhq9JM
-	 fXJEbP6cy+GYfKH5K3fmZvPk/pYyvAe+an0AoCrltbeQfrzLfkmhSiBMMCIQep/vlXdBl
-	 WDylFkHAORvnhw1VspZ8TX2fULBEsqqU3NM5KyNwd/GZzQQfHsLEByQ1FjB7gMVEfED+k
-	 w1rFBGVCN300K/IHjLU/RKgFsUV7OqnaQ5rUV3XK/wRVUhqYeG8H69cXXZ6oi7yVnuQ==
+	t=1796179976;
+	b=nj8SuEraBdgwcwxVHMwKlpymWZJb+xNFzulJ1jNmZ0Z8LEtPJ5O3bruJivbO6ib3A8Dn
+	 xIjbVXAPCEzBdfw7igmmDePiMx5upwgrlhJMDe5UYKDlmD9RsN0FaWFMPhRiN+7C5QNdD
+	 ct1XUFSVW/YLbMSXrBSAdIvw1KynivLWcX3EtTobs4p5nfwMLcaKIP7wodPepfyZdsLQ/
+	 Nq8Yh2QX1pl/B5K3xUM6xcqXnYHMobbvPvwTEbPn7tpeljE9Ko+iT7SLYgDG8PELUQt4C
+	 lhgsuPVFQVqNc0xi+PkM2ZiSS0NbXKyk05lMLZjuF/Yu4y8m5hcGj6lBUwFQE7fk3sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178684;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pxAZfa/aphxvG6KK+8lvWhL4BkbYOgmmqK0Zc6qDff8=;
-	b=YkrdASSrV0OaZ17ggMT7HrhLVSkuJvSmBU5nQdv8qM0tarC6X9HHCDf2PjkDGDflGm7L
-	 dhQsvtccnlxeV6U+Epp+FQTTnqxT8ReYp+JFM3dOlpsX6J7p4HxCeSAEeyoJZVppx1seY
-	 yiaespZ1JDxY0LK3XILSpRzDn+MsSKVAMr5JkJRPDVhZMEXP9L7kiyLiVGqnY8B2JmHac
-	 ev+A78Oi+00oPOFQ1KRIPKSaA8N8k8jGKbx2zCss5XH6Nl/9uSGkTQd/2Jw1y9rOqSVcf
-	 PNEEmVMGb8YnHeANbo9vPeTi/FJMDsJ7mwrx4RQHy7ayec5pv34/mPLbdCud4yETYoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=oIbhhnjo8euQwlT8g4NdaOdfoNZN/F9hM/tgeeOV0QA=;
+	b=u9aw0zKXNgMuggMilHf+QXeGHPd+bvUHFuaJprLPhTJDr30WpkZNMJlVXFJYB/jK/NA3
+	 QQoLQmv1BMIVEh3dz66vOi4hj7bgbgPmYjcO1mEDBvOi650S+xeqx0L9owtjyD1Q79lvs
+	 KWP+70+iucMFspXUUYam7rdMm1VdkZ7qoY+vP/EFe7ZUP0LksQXzgBUnsT8SVSaLGJZEC
+	 MVHUSflZ6iS8MdM5c9zBbmCWrlSGRjdxdtP8tryRv4YJ3IjSDqcZNB9tNeYcN4Q1B1Rfs
+	 U8WkYOaR7fAtuM09ygF5/5k9+7UD+YItdVZEZPvQfP8g+qf9usbLvXJ+hqWBloIBErA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GPphyqlj;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Bgi493cD;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEF2606A68B
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 02:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAEF2606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E249606A32E
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 02:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E249606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GPphyqlj
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796178678; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=pxAZfa/aphxvG6KK+8lvWhL4BkbYOgmmqK0Zc6qDff8=;
-	b=GPphyqljUZa77BpFSJeZreTcjDlFuuAgd45OA7lQ/O9CHV0URGgZQBE0m5moH7qkXWIMEaSPc9CvRY8G5De9vADvlB8gTCc9bZGqnZA6Zlpkiz+rdokJRrfNdcQ5eQ2N3Zsi6R9nIdwrEFeVkHpNwO0Qh7HrNrYnzK9eGF6XqTE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG5m3eU_1796178677;
-Received: from 30.221.133.171(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XG5m3eU_1796178677 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 10:31:17 +0800
-Message-ID: <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 10:31:16 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Bgi493cD
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f146d5607aso19795ad.0
+        for <iommu@lists.linux.dev>; Tue, 01 Dec 2026 18:52:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796179975; x=1796784775; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oIbhhnjo8euQwlT8g4NdaOdfoNZN/F9hM/tgeeOV0QA=;
+        b=Bgi493cDQZGSds2ohG6siRCecU5Ir0dE18UCWWoVE++3DkbesuLeo4oWjEyzR6at3L
+         QFDDRIJ2WZZpNBEwL5S6kf7S86Qw+bevhJLIMrzCvojB3LSJddCf/fiq/XhKUFOFLDUQ
+         4D4xZD/dav9Oouc4eu0im1PCHXOVoYLtT1dX/+Al56QMqUz4DD+chxINL7ydPF5PmNsL
+         OylBtgRy67usRjwT+I2JeP/Ts2GnbGGZCLouk+ipZHZZ78/RYqsUuMFV+PI0EsMkziVH
+         0CPxVcMMWPcVxaifgsAA72xvAHCt6JdeM0cDu26lU4bdHPnPJYJ8tib6WFsTf/pxjgOp
+         ZwJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179975; x=1796784775;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oIbhhnjo8euQwlT8g4NdaOdfoNZN/F9hM/tgeeOV0QA=;
+        b=c2S/YklB+TqEie9etGklW9vZ5m1XufZOewj310q8cYCNMFImT12QpGNtB1iVx/t/W/
+         gyu5AyaIwMe/Iz1HaLLp+Hy/ZBYMPRtv4YoIZEFf+3N9UhcH9eUtoOV03PyVMV+lsfWG
+         lsMxPktvBELhcyLFV4GGHNjP/e39mctd3MAqnJ2oh41EQ3eUEj25+yFF/LSVy/TejXAm
+         H+Zk/wTbrtGgxEkF5JgsAvs+17cPoAeo9RdJvwbbyWVPfdm4w7MNoQLqFw4SlccuCfSx
+         GrZuUbvFiYms4Q1QgS5kxMTtvNniJwlcrEBU7UJ+YJwZQJseiyW4bwYo8XyauGqQ7uyT
+         QxPQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCWrFYbBIjuuZaFvAPZIf+iqA3q3e/axCQh4h1S7fFXQbrR1M7cCYpShR8URACJUoL8VtmhA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9RuPQqp7fvkm5/hA4gJyE4gEIf8HqL+ti8TwYjrCfBigqckdeI
+	tIn/kVdtqHUbIvXw5K1nB/SE/SKmtpUDsNrA1QDir4JYqW5ZHQ30PiByxUbvN/wJlCPylXBB/z3
+	lQYi6CQ==
+X-Gm-Gg: AZFdTZe5Ibmj3pj+QYw6IP4JlzkpD9r6oyrWCqfd4OODRnQ+8qkSZjO0s43nRawXoFB
+	+pBI83MwdvrIHJErfsIo4jeTpTCoyjmsKTJa2Eq4/rqK4WsTYp1KNxRzfuj5GS0wHivVVAX+DUe
+	WzekQSUlqalsTBEki0lPNHo9R9icTvU4nnved5+Ey0G/RsZ9lp22zKbyiEguIkPoy2H6pBPGZpZ
+	CqAlsoY2YnHltgnFsvNZu8k/U+AP5hD0vFQdp2UXBlaIfX68+L8Eld+WhHWHa9/dFvDnActbIuh
+	uB0ILLzjdB3OkR/Sfqqw777wF3RvL4feB9HE0nONlncgr6XAUDAYlougpm6mbLUjs7oY7T6dBEz
+	xaX00/svYRTVUoCQurUidEZxThebnG0XQhHhWRDCBogk5/ZRaE+IVJUhBOoo4YUjdnz5f+9hlVp
+	M0e8EwASNV1M3DwIdIxmsQWRvAC5XmELQPNB8sK1LfzuAY7ETJUNDZlfmfqabfLNncmXslv8RQi
+	7JAWk9Y0FGHVMx1UUZ2qFFlzHmH8deLC+iPHDI6Zx1mfilTmW37Tkxjj3UFtK4I3RMHK/TFMPIz
+	EkdOEpIqasnddO1JZH/TN0OIWWAjySJcgBFjuRnGb2WZv68o08KFKoLkitqIDk/aaGdYatKN4A9
+	R258cmJbH1oQiQtATndb8
+X-Received: by 2002:a17:902:ccce:b0:2ea:4a1:e8a4 with SMTP id d9443c01a7336-2f179ef551cmr997475ad.13.1796179974162;
+        Tue, 01 Dec 2026 18:52:54 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7a8c64sm28124021a91.3.2026.12.01.18.52.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:52:53 -0800 (PST)
+Date: Wed, 2 Dec 2026 02:52:50 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: James Widner <jameswidner2@gmail.com>
+Cc: jgg@nvidia.com, kevin.tian@intel.com, iommu@lists.linux.dev
+Subject: Re: [BUG] iommufd: batch_to_domain() can map the wrong PFN at
+ ULONG_MAX
+Message-ID: <aw-G094ik8fz3XSO@google.com>
+References: <CANY+HFcs0jO+jgKVGtrmwrpebFyz9mqbOUDy6Y5PrChXF4MZig@mail.gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,127 +99,36 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] iommu/amd: Optimize IRT cache invalidation for nested
- VM workloads
-To: Sairaj Kodilkar <sarunkod@amd.com>, joro@8bytes.org,
- vasant.hegde@amd.com, suravee.suthikulpanit@amd.com, will@kernel.org,
- robin.murphy@arm.com
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261113095017.1835921-1-guanghuifeng@linux.alibaba.com>
- <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
-From: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>
-In-Reply-To: <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANY+HFcs0jO+jgKVGtrmwrpebFyz9mqbOUDy6Y5PrChXF4MZig@mail.gmail.com>
 
-Hi Sairaj
+On Tue, Dec 01, 2026 at 06:20:47AM -0500, James Widner wrote:
+>Hello,
+>
+>I found an unsigned-wrap issue in iommufd’s `batch_to_domain()`
+>handling when an IOAS mapping ends at `ULONG_MAX`. Under the affected
+>mapping paths, the first PFN run can cover the following IOVA and
+>leave the final IOVA mapped to a page that was not requested by
+>userspace.
+>
+>The attached report explains the trigger, affected paths, current and
+>stable A/B results, limitations, and proposed fix. I have also
+>attached the proposed source diff for convenient review.
+>
+>I would appreciate your assessment of the finding and proposed fix.
+>Please retain reporter attribution to me in any resulting commit.
+>
+>This finding was researched and validated with Codex Daybreak and
+>DeepSeek 4.1 Heretic. I have reviewed the submission and take
+>responsibility for it.
 
-Thanks a lot for running the tests and for the Tested-by.
+Hi,
 
-Your numbers actually point at an important detail: the flush path
-taking 172546 ns *including the COMPLETION_WAIT* means IRT caching
-was ENABLED in this run (amd_iommu=irtcachedis not set). In that
-configuration iommu_flush_irt_and_complete() still issues
-INVALIDATE_INTERRUPT_TABLE + COMPLETION_WAIT, so the lookup is indeed
-a tiny fraction -- and this patch deliberately keeps that behaviour
-byte-for-byte identical, it only drops the redundant list walk.
+I was working on a fix for this one and was planning to send it today.
+Do you want to send the proposed fix or should I send my fix with you
+mentioned in Reported-by?
 
-The primary target of this patch is the *cache-disabled*
-configuration (amd_iommu=irtcachedis). There, the function returns
-early:
-
-     if (iommu->irtcachedis_enabled)
-         return;
-
-so no command and no COMPLETION_WAIT are issued at all, and the
-search_dev_data() walk becomes the *only* remaining cost of the
-whole function. On the reported system the dev_data list has grown
-to 4334 entries, making that walk 22-33 us of pure waste on every
-nested VMRUN/#VMEXIT that toggles AVIC. This patch removes 100% of
-it, not 0.2%.
-
-So both measurements are correct and consistent -- they are two
-points on the same O(N) curve:
-
-   - your setup: short list (~tens of entries) -> 373 ns
-   - reported setup: 4334 entries -> 22-33 us
-
-The list is append-only (alloc_dev_data() only does llist_add(),
-there is no llist_del()/kfree() in the driver, and dev_data is kept
-across unplug on purpose), so its length grows monotonically with
-SR-IOV VF churn and hotplug.
-
-There is also a second win that applies to *your* configuration as
-well: v2 removes the search_dev_data() call in
-amd_ir_set_vcpu_affinity() too. That path is a use_vapic capability
-check, not an invalidation, so it is unaffected by irtcachedis and
-saves one O(N) walk on every AVIC vCPU affinity update regardless of
-the cache setting.
-
-Thanks again for the hardware validation -- it is much appreciated.
-
-Best regards,
-Guanghui Feng
-
-
-在 2026/11/25 13:34, Sairaj Kodilkar 写道:
-> On 11/13/2026 3:20 PM, Guanghui Feng wrote:
->> This series optimizes the AMD IOMMU interrupt remapping table (IRT)
->> cache invalidation path for nested virtualization workloads.
->>
->> When IOMMU AVIC is enabled, every nested VM entry/exit that switches
->> interrupt routes between guest and remapping modes calls into
->> iommu_flush_irt_and_complete().  A reported workload with 4334 device
->> entries shows median lookup latencies of 22-33 us per invocation due
->> to a linear search_dev_data() walk, even when IRT caching is disabled
->> and the lookup result is unused.
->>
->> Patch 1 moves the device lookup after the irtcachedis_enabled early
->> return, eliminating the unnecessary walk when IRT caching is off.
->>
->> Patch 2 caches the device data pointer (resolved at IRQ allocation
->> time) in struct amd_ir_data and threads it through all IRTE update
->> paths: guest-mode toggle, affinity change, IRQ enable/disable, and
->> IRTE free.  The amd_irte_ops interface is extended to carry the
->> pointer, eliminating all search_dev_data() calls at runtime.
->>
->> Both patches preserve DMA-alias invalidation, command ordering,
->> locking, and completion-wait semantics when IRT caching is enabled.
->>
->> Guanghui Feng (2):
->>    iommu/amd: Skip device lookup when IRT caching is disabled
->>    iommu/amd: Reuse device data for IRTE cache invalidation
->>
->>   drivers/iommu/amd/amd_iommu_types.h | 10 ++--
->>   drivers/iommu/amd/iommu.c           | 73 ++++++++++++++++-------------
->>   2 files changed, 48 insertions(+), 35 deletions(-)
->>
-> 
-> Hi Guanghui,
-> 
-> Thanks for the patches. I ran a few tests to measure their impact.
-> 
-> Setup: 12 VMs, each with 32 vCPUs and one passthrough NVMe device. Each
-> VM runs a small nested (L2) guest that executes CPUID in a loop, which
-> toggles AVIC for every nested VMRUN/#VMEXIT.
-> 
-> At a 1:1 pCPU:vCPU ratio, averaged across the 12 VMs:
-> 
->    search_dev_data() lookup:            373.4 ns
->    iommu_flush_irt_and_complete():   172546.1 ns  (including the
->                                                    COMPLETION_WAIT)
-> 
-> So the lookup is about 0.2% of the flush path. The completion wait is
-> the main bottleneck here, and the overall gain from this change is
-> minimal for this path.
-> 
-> The change is still valid, though. It removes a linear walk of the
-> dev_data list and the may help other places in the driver that call
-> search_dev_data().
-> 
-> Tested-by: Sairaj Kodilkar <sarunkod@amd.com>
-> 
-> Thanks,
-> Sairaj
-
+Thanks,
+Sami
