@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210455;
-	b=YMyA7Hn42Go+gHa/YbxFnaIN4DY9L2L3PKeH3UCWSrEjF58/XrIopbcW/pMXAQxujMLW
-	 tcuxuO/S8alV6Rh2JZEblDH2QPnGryv98X7yj29C0R63P+siDYHcYYjE7YRN+gccEaCmW
-	 OHJDITvw/8lLSe3diZVIbdmtTHsnHSFBg/aGsxwchZvTYGEUhzc9Jre73gkEHLW8+X9Wn
-	 PnG1+9ARrlQklxhuVZGzaigLP5IbYhOArCm3NYDV3LyDgGe6bfIScTJXjVXuu0l7qllbs
-	 ef3zD3g7CtF3iP5LRjwwBixla1CfTpisH5fSBCa+mv2nkPU3fGt09iWXB06zQN/DWRA==
+	t=1796211019;
+	b=xFffPJlOt509yiQw1XfWXMhZUmhQCyD+FuUVgxTkbJqX6OcCzeBngrm29S+wJ1DW3LLk
+	 y84O6xhW4pglKXM3YZrYeSXML8FNA9QiUMvLcqaPQQ7Ire4ALaJh7p2HQZCyz9iZUMVAt
+	 mm6zYkeXiKnZ1n7gTns67YWbyd1QJ0xYqhJz/oBoBvx902iC2E2M5RNmJuGE4v+RF7WV6
+	 Fe4f4F80haJyrUYy1hcoIrKvY+De1FosiNT9DbbWK+3gkm/cjMrJAdG9lM/ZevotUsato
+	 dND45KMvXWwiWi/FQ2g9GMPnJq1KQmZR4I/BBUBIstRL1nkkmkNe//aTL3Gfo1xAJDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=WQ+NPjeKxDCuSwaccLwmHmBs2TfLGO1HT9j8egbE8Tg=;
-	b=opg2u6+S+H465DGNEeBf4PUSm8WHHTKSUIZu6GSYRvUVt38o3hgq53Z3GPicK1tI3x7F
-	 9J7ptY759Ylmuu9hLz9Nm/EhtdSze1C6XrkfI+uQKq8l+s7uyNlnDnlOGzH02xRAEIO3N
-	 bqxarwlNRX3Xpr0guJ0ZNAcgk4SB3VkYap6MNW/pvMEUTLb5HKM8BatCConk7DiAfmKq3
-	 IBVLkb8hLBylrhpeGX6rQc4YLFs92kIZM4eHkNM7iDDWFW4z0Tsg+jkbdO932jNzTBopQ
-	 1fg4LawftDIj4HoDm+D2NhNf/XqU0APuBx6I+By/vfFXKJ3gg+7YVUBCFVNQKg3yyGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211019;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
+	b=EM9CTW8QfTMNEeuiaa3dFtZjWdV1mINFTeL2uRGRZTcc5MGZBLeHHq5AQmJ6B0hSmCOc
+	 CwSJ8/ukk67Lqc9Ka+yklQkEwcdacUvE4wjR0fB71HpJh9NFIsHztW1E63L/igWaMbz8E
+	 muS1Mg5GC5kzPjEloEljVpCtqQ1ZAV20/GHgGH8J7B/cYidphISopTb3/MLTcYQwrtELu
+	 OxhTTF7iM9RAQX21apTYYV4gxsKN/Ljfp3WkvPtYnqIH5Y+fZmvJoc2grgi7/LyMJOe0O
+	 Qp6hCQYMi3xlrthnVCLf09d/JzLSdJu6O5jkBw/7ibbelFOva7mx/l6feUi+UJLrIZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fl6v0Jl9;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A531B60A2605
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 11:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A531B60A2605
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651BC606A322;
+	Wed,  2 Dec 2026 11:30:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fl6v0Jl9
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c521ac612bfso238606666b.1
-        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 03:20:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796210453; x=1796815253; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WQ+NPjeKxDCuSwaccLwmHmBs2TfLGO1HT9j8egbE8Tg=;
-        b=Fl6v0Jl9gxtU3MdC5GoKn3C11P2V+r8iuZFN8AoupISOFh5y459KQG1qHb76KK98nP
-         vNiqpujm6zbVJq2dpZ9t3yaok8ZCJ75/U6v1istV1cXWef0bo/vbPhMrBJBoOzedaf46
-         CHWmn9+E70T8DkkecUv85H2n7O/u4VyK62SYbrxqox9eq1gg3xufyQtRU55uq+b4Pixh
-         GxVTWbNdKQBXIFCBKuzybVQs1h20oy7raJE3m8dWi4KW2UQOgxDRea/RZyUnmk/YC16B
-         f7srUGXo4y+emWLed7K6LWknBnS6R5fe8Xk9mn9zgkBFLVnHI0zpS2UinM9sDBTbbaj4
-         71Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210453; x=1796815253;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WQ+NPjeKxDCuSwaccLwmHmBs2TfLGO1HT9j8egbE8Tg=;
-        b=bavIfhigWBFThJDmCeLyk56OxsSK3sOiO4rVInRM0/D33OidPHI5AX9GMnPD1Wla/4
-         GtW1QhogNQNTSPDmOajhrNHOTGcBnUaRZEX2KTe+9O+fKfYborgqdIfsvmU/nLSeOJWf
-         ZTtP2+BvldZX7t8Od3Qay5pU5Nvg8E/AlOCO7yk+yBZexLQqriUYCcH/qv5VsNcUHoRM
-         u4Q5W+jlU+0FJcEWZJSMCQHmSjBAsdZyLJxZp6LCRJJaYsOdzqJsK+NLwbF80EGDPgOb
-         3gVWXdNYLXl7vyHbG2enI5ls/HoLUnBcdaP9Xri8VYZGyN9HsxGrt0XGZ16VELocJNe7
-         tRnA==
-X-Gm-Message-State: APuU4Z8WKT6EP86eL0gnNNjBBrgW2UIzPTfn/e7qFuca85efF9l8m6f6
-	8YpS5Yy3vuv3xaLu7bQhi7f9Zh6AXNkbZae6/zV9pn7Te4FBKBZjECqOi+91wwyKBP2XZ+Hw+qF
-	DS85SSx1R/UlUywzbGSBjUy4LMemppVEpuvwaLde9Urogdcc/3g/2zfbOQjsG8yrPdRE0IY2L4z
-	w9EvPFnn0b7O/uHL6AyaCnzeaHpDnZBjOuPWUzwipotK9LyQ==
-X-Received: from edse3.prod.google.com ([2002:aa7:d7c3:0:b0:6bb:cbbf:2c7e])
- (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:c6d0:20b0:6bc:3171:989f with SMTP id 4fb4d7f45d1cf-6bc31719b9amr3267936a12.36.1796210452980;
- Wed, 02 Dec 2026 03:20:52 -0800 (PST)
-Date: Wed,  2 Dec 2026 11:20:46 +0000
-In-Reply-To: <20261202112047.509228-1-smostafa@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37DD1F00893;
+	Wed,  2 Dec 2026 11:30:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211018;
+	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=iibytONuqkcWi1MH99GPwnkAzSgXmGtJ91h6Qq8HbRmYM6XNlPlwoMn6/Tuj6/bj7
+	 w1ZGxDW+kpXolC3uc7gX7hLuApjh35UPZebgsz2L1DVYG8wTYhBM2f0wHTQWtP3Eca
+	 dQ4RIw8vvgcENHqoiQSSDW+T8u1szJ9RWjjBiSNkR71zxmAr2s9bB+kF9kXg8xShYj
+	 m5Tk8KXeTnEgpqYVcut6fWBMkJmmCyqXEKN0pLA7wHSHzahY5E3SPc9mKd1I6QmzVd
+	 h5iXJU/pt6qMc0olHDDasg4oBKUSPHDUAr7i978XE4J4T814YcYv8xlyzamJRJbnw1
+	 H6kT+c6cISVXw==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: tarunsahu@google.com
+Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
+ <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
+  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
+ <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
+  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
+  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
+ Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
+  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
+ <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
+  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
+  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
+  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct
+ memfd_luo_folio_ser
+In-Reply-To: <9huzpkvk3stu.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
+	message of "Wed, 02 Dec 2026 10:00:45 +0000")
+References: <20261110050202.529473-1-tarunsahu@google.com>
+	<20261110050202.529473-19-tarunsahu@google.com>
+	<2vxz8q2fwhqj.fsf@kernel.org> <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
+Date: Wed, 02 Dec 2026 11:30:11 +0000
+Message-ID: <2vxzbj73vs1o.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -77,54 +73,75 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202112047.509228-1-smostafa@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202112047.509228-3-smostafa@google.com>
-Subject: [PATCH v2 2/2] iommu: debug-pagealloc: Fix mappings starting at phys 0
-From: Mostafa Saleh <smostafa@google.com>
-To: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
-	Mostafa Saleh <smostafa@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-__iommu_debug_map() warns and counts nothing when phys is 0, but unmap
-only skips the page that iommu_iova_to_phys() reports as 0 and
-decrements the others,
-Unmapping a multi-page mapping that starts at physical address 0
-therefore underflows every other page.
+On Wed, Dec 02 2026, tarunsahu@google.com wrote:
 
-Drop the warning and skip only that page, as unmap does.
+> Pratyush Yadav <pratyush@kernel.org> writes:
+>
+>> On Tue, Nov 10 2026, Tarun Sahu wrote:
+>>
+>>> Precede each serialized folio entry in the preserved memfd folio array
+>>> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
+>>> features can append fields to struct memfd_luo_folio_ser without breaking
+>>> compatibility between adjacent kernels.
+>>>
+>>> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
+>>> per entry and initialize each entry feature header in
+>>> memfd_luo_preserve_folios(). On the incoming path in
+>>> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
+>>> entry feature header with kho_ser_validate() and advance between entries
+>>> using fhdr->size so entries written with a different feature layout are
+>>> traversed accurately.
+>>
+>> No. The flags in each folio entry is a part of memfd's ABI. These flags
+>> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
+>> changes, it goes in the memfd_luo_ser flags.
+>>
+>> Doubling the memory needed to preserve a memfd is not acceptable.
+>
+> Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
+> the kho_ser_hdr for collection entries and we will handle any changes to
+> their ABI by their parent structure. So for pci_dev_ser changes will be
+> handled by pci_ser feature header. and similarly memfd_luo_folio_ser
+> changes will be handled by memfd_luo_ser which is aligning with your
+> comment above.
+>
+> I want to discuss on this approach, same I raised here [1]
+>
+> collection entry that are allocated by kho_block can easily be
+> deserialized as kho block layer has entry_size that is also handed over
+> by previous kernel hence the current kernel can deserialize those
+> entries based on entry_size. There are no problem in this. (even
+> rollback is safe as well)
+>
+> Collection entries that are allocated by kho_vmalloc, are part of an
+> array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
+> During time of deserialization, kho_restore_vmalloc will just give the
+> array of pages (a folio) that should be deserialized in array of
+> collection entry which is memfd_luo_folio_ser, direct type cast with +1
+> in loop will not work as the size of memfd_luo_folio_ser might differ
+> across kernel. So, Like I suggested to have collection entry size in the
+> parent structure (folio_ser_entry_size) is acceptable design here?
 
-Fixes: 7e84593795b3 ("iommu: debug-pagealloc: Track IOMMU pages")
-Signed-off-by: Mostafa Saleh <smostafa@google.com>
----
- drivers/iommu/iommu-debug-pagealloc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ABI contract should be to _not_ change the size of memfd_luo_folio_ser
+at all. It is always 16 bytes, and if you need more, you need to make a
+breaking ABI change (that is, a required flag).
 
-diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-debug-pagealloc.c
-index 5faf53aa29f9..348fc4c57ed2 100644
---- a/drivers/iommu/iommu-debug-pagealloc.c
-+++ b/drivers/iommu/iommu-debug-pagealloc.c
-@@ -102,11 +102,16 @@ void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t siz
- 	phys_addr_t end;
- 	size_t page_size = iommu_debug_page_size(domain);
- 
--	if (!size || WARN_ON(!phys || check_add_overflow(phys, size - 1, &end)))
-+	if (!size || WARN_ON(check_add_overflow(phys, size - 1, &end)))
- 		return;
- 
--	for (off = 0 ; off < size ; off += page_size)
-+	for (off = 0 ; off < size ; off += page_size) {
-+		/* Unmap cannot tell PA 0 from an unmapped IOVA */
-+		if (!(phys + off))
-+			continue;
-+
- 		iommu_debug_inc_page(phys + off);
-+	}
- }
- 
- static void __iommu_debug_update_iova(struct iommu_domain *domain,
+>
+> struct memfd_luo_ser {
+>
+>        ...
+>        <kho_vmalloc ptr>
+>        u64 folio_ser_entry_size;
+
+No, I'd much rather we do a feature flag as a follow up if we need this.
+All this is going to go away with KHO map [0] anyway, so not really a
+problem worth solving right now.
+
+[0] https://lore.kernel.org/kexec/20261116134013.1636689-6-pratyush@kernel.org/
+
 -- 
-2.56.1.911.g883d8bcb20-goog
-
+Regards,
+Pratyush Yadav
