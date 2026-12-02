@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200154;
-	b=n2gpwKHMgivhEtum/kqBUVuiGKbCPiilOKzBRXqiSaEkVx+yQuiQY3nqb0ONTtQAAZdj
-	 MPKhRToy3/+/W7h3vfh9NcdsMp71MBU2mmExsvgsgA21H41WdUNKc1k6XSgPH9gRxYO5s
-	 rg3/EhGTGkM4XwqGknCfyxzaVpTOxcNmyB5D38DDtj2f9orEvGiXDKQqW0xBi46kEvh2a
-	 V062Z/oeutwYrQ1yww3+Mj9OZ/GvDyb9WTcQ0MLKRdf0b8Sk4ERMDu6BNsUhXGu31Yvc8
-	 Ya2gC9oEXF0BiJk+hK4qHh/ETnaWxCC5gZpN7J4Zq+HcbAvD1vKdbQFkUZCzibx5eWg==
+	t=1796200373;
+	b=Spqow6H98JQ36dmIIBmMrgvSdWVdPzLisxWsJcG/eBNZGc12YJwq6ND5rdn6ddXSsVVZ
+	 46tf5OByfFyCDd/Gexop91BUe11ajH07iBh5ySRTjYN6LAWr9EwmbKe0vq1SOueWSLUZk
+	 KMgnfvVZt/Al6IzB9O8ovYzDThXumFh47Ioq4voP/aGs7celVJwtiitiijK9fnZq7mikP
+	 AfXaAeg+Iv7O4eH9ZVxQAYZMzEBk1pM9hpxIwmwG41mu4SvHTKGgkZZpXq23nJUgNbdNW
+	 YqM4ADOuv8ThQDrZ55EmDci7MjK1toaabPY94/gqJU+DZZ5IuGPSt3v81w1tCWWVOhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200154;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Rnf1jvPVlIYhyA5r09+ZcQdl/pdp6DyQbx9/meX6PJU=;
-	b=dc8GZThNueW28gmgqxM8KATPRLIIln2NWkeX8DRjc8iBvFks5M0VeBnq2CGUiLa7v43f
-	 uoqnXEtfrbMdtktUs9M8j90EXASMLr+yZwnTZDqy/mqph8uF1+NrS7P9KDszsWyUoBWMp
-	 QchC+ZUcm6OiiTWud+Xn/kum0z0QLq0A8BFRzsUlHaeY0sPXDEQKlZDy500UPxTnlv4mL
-	 AI/ZbZHH9FkIWQEsdhnweB0/o2dyTekQgDy79DT1XS30icKiZ9NeGXMxHS4ybZqICGXiV
-	 Pys/eF0s7Y9wzyPN53FTMa9V+NDd4KSN/IOHaSGCaf9umSonnu6/+EBOgMuddC0brUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+	b=lFpp6H3VmshlPshOW36/IhMQ3cY35drpAkVH2La0ZF0zOJZfws9+kuaY1JD4POenbI3c
+	 8uAtJ/FfqjmGzWkbpzwu4sD7yel2LGh5aKbO6uYRfh/udYmjXPXBwxILq9U5XE/9NQVQT
+	 bmT0DLAAZh7uuyCluXhgkhiJc660Qg+QyWl+wJwcVOkUc3qXnaLPIdFcUcNANwbGc7icu
+	 4KAwlMl5BrBhETYGp8I7BsUKh/0WZSNEQs+yhPYQ7tg1l7SHQn5xI0dXJ6jembKHDrbsa
+	 2XoXkE1K6wk7w1vGQaTsGjCCyGOPiLDD+pikhv1rTqyZAjjpSQJKUNHrVOpdxFSSw+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BnhszO9i;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UwT0o7ni;
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC872606A31A;
-	Wed,  2 Dec 2026 08:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC872606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B989606A332
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 08:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B989606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BnhszO9i
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UwT0o7ni
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c50547b4992so898112766b.3
+        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 00:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796200154; x=1827736154;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Rnf1jvPVlIYhyA5r09+ZcQdl/pdp6DyQbx9/meX6PJU=;
-  b=BnhszO9iyMfs1E0quZ3xibll2WEV0jhdU5LurAUwB9ScTXfNmxr/f+zc
-   5l8FyD9BvcdML9EcSlvX+W6DJ9lSaFz+ysfQh6kRVVJVCTCgXN6aJh631
-   w2LfnD8IjDZ5KDsm12u4accd6bgsJAp/lmtdrgYNiIZNkxsEG7DoacgeY
-   zPmlnHm7ye+HXxhZ+efM18q38dtFvINuHfsUtT+Rysel+Vo1egIrOXP6a
-   mPSBe8DJVsG0GjkZYvL4v3gy+VSayL/foFzfaPhs0PNQWR3G0hGNWNyik
-   SfMcXIno4XAU+M2JK/OB06Sx/opnFh7fgqXjACkio0P/z0t5EJ8/fKPPH
-   A==;
-X-CSE-ConnectionGUID: gBPWNCGyTLmp8oFC/yYOfw==
-X-CSE-MsgGUID: +ryEOjvlQ/+82FRWN/Bg3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019059"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5019059"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:29:13 -0800
-X-CSE-ConnectionGUID: fiTJerIPR4iJ8+0dJ6+5Pw==
-X-CSE-MsgGUID: xC2pqmQeQdaGGWhB1fylog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13305506"
-Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:29:10 -0800
-Message-ID: <28dc9218-bf0b-4c9c-bde0-419c710200bb@linux.intel.com>
-Date: Wed, 2 Dec 2026 16:29:07 +0800
+        d=google.com; s=20260707; t=1796200371; x=1796805171; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=UwT0o7niKzlO9+SCWZVPgh1PT1MilKTBfhdyj0WQta/TYhxeuaLfrCT2xTbHinSdIK
+         ZP+2CuoMmye2usMZ8l0ty3etxwZHd/D8aS9fPWpltAks0VGMd+GDvgiJY3LG9pqX62Fp
+         AWAcH0ZPH5iSinRGX7t4bv/Jc0h3ODtzMeCzBmzohpBNhBooKPxQayMpdX7IkhRD+hMC
+         WkbohAw+Ha4avDY+xJ4AcsMQQNpSDAt8Ce0M4clkqo+/i3WV6mSdIbPB6uXo5VcF5Y+m
+         JG+l+s2+hWwLkgRrXwKIeVV9y7b2z6nm8jp9/Ih/YoRgn7eUbmZmCsvVdYPuk94pn+/6
+         UaDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796200371; x=1796805171;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=AJnS8Ut7oETgpGJhPLw/1oe5kBBVRRqwotRoFk7LBWi8SlqI1S6xBBaRkA2SwORUU3
+         MWKxJv1v5ZF0pkuV6YU6PT/pSIeg17Ah1MMsgYxE0QcO+wtEy1ntmTZ6SppYWSEQsSb7
+         /joBzqcWWxZQyUo5fWJ27hbDr/TqpQs4sX6Bt586DDQ9e3SPrPwi+aOs3Lb/+9bEGbCi
+         3Xi+Pbb7tedOebPXOg2xue8JFWXgVYGz/8Uae5/j8iT/ndKfTVPurl+KpComxAS9EATl
+         /VXjgSpg75uUkE+uUWQiSFZyoY56Da53+Q6chfKlmtmiMOI5IBmZbSp+hF6XfWoW/k8E
+         G6Og==
+X-Forwarded-Encrypted: i=1; AL+hErFidRKF+w5rv3T3iq4xc4mzdm1gBbc1jOQSa5Ix/37jitPbE5dyqrX832iTK0ujOY53nzR5VA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/n2zxIb63Gp7Uj0prHBwr5TKg4d75ZzjZn3kpANxOQSu2jl8+/
+	DBuqLsaAydSFzjVsjBROVIOWyiM3EYwRwBkrxbgPnRqWjpVXt9F3wSh0GXVuAtQfbbuvpLCLll5
+	/caKW6ramGwZJh3jr5Q==
+X-Received: from ejq13-n2.prod.google.com ([2002:a17:906:418d:20b0:c50:db6d:bc64])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:6ea8:b0:c51:3bde:bfd0 with SMTP id a640c23a62f3a-c513bdec070mr3323425266b.47.1796200370925;
+ Wed, 02 Dec 2026 00:32:50 -0800 (PST)
+Date: Wed, 02 Dec 2026 08:32:50 +0000
+In-Reply-To: <2vxzcxrrwjsv.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -71,88 +77,72 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 5/9] iommu/vt-d: Block GCMD and ECMD while acquired by
- the TDX module
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261112043054.2664857-1-baolu.lu@linux.intel.com>
- <20261112043054.2664857-6-baolu.lu@linux.intel.com>
- <CO1PR11MB4835F23CDAD5127487B5978B8C432@CO1PR11MB4835.namprd11.prod.outlook.com>
- <c1e39b60-c748-488b-ad2b-f94bf71e2441@linux.intel.com>
- <CO1PR11MB483588F92DB2862C80F2311B8C4C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB483588F92DB2862C80F2311B8C4C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-9-tarunsahu@google.com>
+ <DMRP21FATCC0.ARAURXWV85JP@google.com> <9huzse13pxhq.fsf@tarunix.c.googlers.com>
+ <2vxzcxrrwjsv.fsf@kernel.org>
+Message-ID: <9huzse0g3wwd.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 08/19] kho: block: Add the feature header to blocks
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: David Matlack <dmatlack@google.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/2/2026 12:57 PM, Tian, Kevin wrote:
->> From: Baolu Lu<baolu.lu@linux.intel.com>
->> Sent: Thursday, November 26, 2026 10:11 AM
+Pratyush Yadav <pratyush@kernel.org> writes:
+
+> On Sat, Nov 14 2026, tarunsahu@google.com wrote:
+>
+>> "David Matlack" <dmatlack@google.com> writes:
 >>
->> On 11/25/2026 11:49 AM, Tian, Kevin wrote:
->>>> From: Lu Baolu<baolu.lu@linux.intel.com>
->>>> Sent: Thursday, November 12, 2026 12:31 PM
->>>>
->>>> +	 * context (e.g. perf pmu::start/stop), so don't sleep; just reject
->>>> +	 * the request.
->>>> +	 */
->>>> +	if (iommu->tdxc_acquired) {
->>>> +		ret = -EBUSY;
->>>> +		goto err;
->>>> +	}
->>>> +
->>> iommu_pmu_stop() doesn't check the return value of this. It's a void
->>> function. So returning error here still breaks the perf feature.
+>>> On Tue Nov 10, 2026 at 5:01 AM UTC, Tarun Sahu wrote:
+>>>> Precede struct kho_block_header_ser with struct kho_ser_hdr using
+>>>> DECLARE_KHO_SER. Each block in a block set starts with struct
+>>>> kho_ser_hdr followed by struct kho_block_header_ser. Serialized entries
+>>>> start immediately after the header payload at offset fhdr->size.
 >>>
->>> we may need a way to disable iommu perf completely in the acquire
->>> function.
->> Good catch. Returning an error there leaves events that look like
->> they're running but never count, or that can't be stopped.
+>>> This adds a feature header to every block in the set, but the layout it
+>>> describes is a property of the whole set: all blocks are written by the
+>>> same kernel with the same header.
+>>>
+>>> Blocks are only ever added and removed at the tail, so the head block
+>>> is stable for the lifetime of the set. I'd put a single set-wide
+>>> header in the first block only, e.g. a struct kho_block_set_ser with
+>>> its own feature header, and keep the per-block header to next and
+>>> count.
+>>>
+>>> entry_size (added in patch 2) is another set-wide property that belongs
+>>> there. All blocks in a set have the same entry size, so recording it in
+>>> every block is redundant, and restore has to check that the copies
+>>> agree.
+>>>
 >>
->> I'll make perf events and TDX mode mutually exclusive instead:
->>
->> - The iommu pmu counts its live events under register_lock.
->> - event_init() fails with -EBUSY while the IOMMU is acquired.
->> - acquire() fails with -EBUSY while any event exists.
->>
->> Something like the following(compiled but not tested). Does this work
->> for you?
-> we could simply unregister iommu pmu at acquisition time? that makes
-> the entire capability disappeared when tdx is acquired, clearer than
-> presenting a capability w/o any usable counters...
+>> Yes, adding a ser_hdr to each block_header is unnecessary and also cause
+>> 8 bytes to get added to every block. This can be solved like you said by
+>> adding it only to the first block. But this will make number of entries
+>> in block[0] to be less than blocks 1..N. I am not sure if that is
+>> acceptable but if it can be then we can avoid adding ser_hdr to each
+>> block. Same for entry_size which can be moved to the first block only
+>> like you suggested part of struct kho_block_set_ser.
+>
+> I think it is simpler to do as kho_vmalloc does and just have a separate
+> out-of-band structure to hold all the metadata.
 
-Good idea. It's simpler, and it also means an open perf session can no
-longer block TDX acquisition.
 
-perf_pmu_unregister() now detaches live events instead of failing, so
-dmar_tdx_acquire() can tear the pmu down unconditionally:
-
-         ret = dmar_tdx_reserve_did(iommu);
-         if (ret)
-                 return ret;
-
-         /*
-          * Perf issues enhanced commands from callbacks that can't 
-fail, and
-          * TDX mode blocks them.
-          */
-         iommu_pmu_unregister(iommu);
-         free_iommu_pmu(iommu);
-
-         dmar_tdx_set_acquired(iommu, true);
-
-Thanks,
-baolu
+Right, I will implement this in v5. Thanks
+>
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
