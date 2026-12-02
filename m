@@ -1,163 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229749;
-	b=K827fNLCgoZKnewjoRHeSkXFfrcyIgAj/Rhnri3ve8ubkp+ZSumAwz0Qcky+f0C537zl
-	 q5YEY1X0/BeB0D1a7BM/tnJ1+q300P/+eh5CdYzwvDQOeN1iKZXvWY3d7ABzUi5mT9zUw
-	 FLlpCVUCF7xSnwpBTA9stqZfBsYGiX45k/EHybVsqtjs0epud+nZQd5Xku0dmTF8JnNoK
-	 rwpdJWL86mL6c2RU6FE4hY3PPyNOJ/Xt1ZwRRUvJfr+Cg6UBzrXM3JCwp004NpGxLJM8/
-	 nrDlUapDPt/CqcfwoZthD+WlCwdanXjRc8kmQ6kwOI+EaoAUydl0fZCOa/s07eGthUg==
+	t=1796230051;
+	b=bSiSmDilJ8VmW21Xg+VSy5TxOoa7DeFwxoelZBVqDw5dH3Cwazky9F96PwEhamvSZjh4
+	 lwwwGmI/iAshdk6bGStqAMFJtMZTePsMKJ0LUetCDKA4+ywVdIskn+MZeQmhkTvyhJqgV
+	 Rq20IUeoCzVOas+0X0UUrmw2OKqURKMFf1PIy8EIjbetoZBoycFYgmXcQsa3QXLZbO4jh
+	 r2LhI7gXXV4C/xWfT7A1O4EZJKrCzl6KFX2mm0srZ587StPCocW3kFwQc8AhCVu5pXDDo
+	 htFg8+yvPa6PBn48xhvqW2XhR8jTpXTGuRO8iKK2ipbisLcFp2A9RATE75lCW7gYu7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229749;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=Xbn9YmvmsskCJ+QnfogPRgcIuemsqMgnoR6ratxeSUeW77Ap2/V/jSbjm4FpPdBQhe5Q
-	 dihD4VbEKdQ1sUA/mXt45fUlzmNOly2WghKF2dyi3gUTOcnohL80W638RemZhVqJx1YUF
-	 floHBK9mxo6eqqjAG3sSatf/RoKPfM5ChpxifhCqgcYtwrxA4p2ZJdnDMh8sc9QIpufsE
-	 uN/Q3yVTl7e7oj93PVZshAqNmi6etVA4atmUo9GUP4nxh5aEt06MfzwGPFYYuRCBXuxzR
-	 rSMUj1BmWs7+oTx8fkMNVYXIxC4rq86uvigNeX+4YkyzYKgE1+u6GmFz+HgcvL7e3Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230051;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
+	b=yWE0CFr31vadyi/VDHo7x4txwcDACf0YUVwtatVqZQZTv0mHQ9R90yVvy7sxGKbLyP6v
+	 Xf+N97Sx7tFIlSXgsGY4qb41tZoTSmrKCVlnewnnaltgTYG4113h70D+hrgzuz9PoQpFE
+	 my3/AqBUf7/0kq/P3XyMcya2wwzqIhysbUIrnMyY6lMmB8xx11x3JDXdjo6XSqD3AFPIv
+	 VxQIFC+rR2BB3CGRmHo6XlCoJ8kx0/jfBQGfTSC9zbvv2B5kYEOqMy9BJZYxHm66Y1e8Z
+	 IOVDnxOG6lh0nuZ16HpzD7bjOf1AE2jWng6Ik/+Q7U4yZtzZs4Z3u0M1EXG3zNenPGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C29F606A31A;
-	Wed,  2 Dec 2026 16:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C29F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22A4606A684
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 16:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A22A4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7ED762267B;
-	Wed,  2 Dec 2026 16:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
-	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
-	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229746;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
-	wBJ6v6OeZ+2uuZAw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
-	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
-	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229746;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
-	wBJ6v6OeZ+2uuZAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB76B13505;
-	Wed,  2 Dec 2026 16:42:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id teo+KHBKEGuLbAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:42:24 +0000
-Date: Wed, 02 Dec 2026 17:42:24 +0100
-Message-ID: <8733sfws5r.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 09/33] ALSA: usb-audio: Release interface claims when probe fails
-In-Reply-To: <20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
-	<20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202164728euoutp01f4c87ded0ee994be4689b669fa9e7cf1~tfbZsMmsm0156201562euoutp01Z
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202164728euoutp01f4c87ded0ee994be4689b669fa9e7cf1~tfbZsMmsm0156201562euoutp01Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796230048;
+	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=uA62VcB77PBHiKM2PDg45oq8idEi4SYAb+CQEbgQyGjAIX6YZPx4C+FFUF6FMVjLX
+	 3gF5x4cB6vDKjsz5ebKLNx4OGjViSRb478e9md7AQbpCXsdizHc4R8tzoO3TIyIF9/
+	 N0ZwOaF5hviMtKJgJNf2EbFn8Hg3pQ3XnNdkmu+Y=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3~tfbZY8z2b3228332283eucas1p24;
+	Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202164726eusmtip2b2f13d1a0d2fdf62c64029b672f82ffa~tfbXcN3ZC2308323083eusmtip2t;
+	Wed,  2 Dec 2026 16:47:26 +0000 (GMT)
+Message-ID: <26a76b1a-18df-4321-9b51-f09db3bd5624@samsung.com>
+Date: Wed, 2 Dec 2026 17:47:25 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -166,83 +63,97 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[linuxfoundation.org,kernel.org,gmail.com,lunn.ch,armlinux.org.uk,davemloft.net,redhat.com,sipsolutions.net,lwn.net,infradead.org,google.com,8bytes.org,amd.com,arm.com,linux.intel.com,holtmann.org,mediatek.com,mansr.com,rowland.harvard.edu,perex.cz,suse.com,linux-foundation.org,de.ibm.com,osdl.org,garzik.org,intel.com,acm.org,vger.kernel.org,lists.linux.dev,suse.de,ziepe.ca];
-	R_RATELIMIT(0.00)[to_ip_from(RL1dqoan3pgwcfehz76nsa44dt)];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_GT_50(0.00)[60];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,nvidia.com:email]
-X-Spam-Score: -10.80
+MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
+	<vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
+	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
+	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
+	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
+	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
+	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
+	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202153839.GD868208@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
+References: <20261127115849.2780625-2-m.szyprowski@samsung.com>
+	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+	<20261127142912.GK114472@nvidia.com>
+	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+	<20261127172626.GQ114472@nvidia.com>
+	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+	<20261130195457.GW114472@nvidia.com>
+	<e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
+	<CGME20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495@eucas1p1.samsung.com>
+	<20261202153839.GD868208@nvidia.com>
 
-On Tue, 24 Nov 2026 10:43:40 +0100,
-Leon Romanovsky wrote:
-> 
-> From: Leon Romanovsky <leonro@nvidia.com>
-> 
-> If the first control-interface probe fails after claiming streaming or
-> MIDI interfaces, freeing the card leaves those claims behind. Module
-> unload can then race with registration of the claimed interfaces and
-> leave dangling driver pointers.
-> 
-> Release auxiliary claims when discarding a newly created card. Preserve
-> them when a failed secondary probe leaves an existing card in use.
-> 
-> Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+On 02.12.2026 16:38, Jason Gunthorpe wrote:
+> On Wed, Dec 02, 2026 at 04:16:18PM +0100, Marek Szyprowski wrote:
+>
+>>>>         /*
+>>>>          * We're using some static addresses that are not accessible by VDE
+>>>>          * to trap invalid memory accesses.
+>>>>          */
+>>>>         shift = iova_shift(&vde->iova);
+>>>>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+>>>>                             0x70000000 >> shift);
+>>> Is this HW or software that is motivating this carve out? I was never
+>>> clear on that..
+>> If I got it right, the addresses below 600M have special meaning for the hw,
+>> so it is the driver role to avoid putting generic buffers there. IMHO it is
+>> not strictly a HW limitation and I'm not sure if the early mentioned
+>> device-tree based approach is the right way of solving this.
+> Is it a special meaning the driver setup and programmed in or a
+> special meaning hard wired into the HW
 
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
+Such limits are rather wired into the HW...
 
+> And what is the special meaning anyhow?
+Commit 953439251b59 ("media: venus: Fix iova allocation from restrict region")
+gives very cryptic explanation:
 
-thanks,
+ +-----------------------------------------------------------+
+ | non-pixel stream addressable range (600 MB - 3.5 GB)      |
+ | 0x25800000 - 0xe0000000                                   |
+ +-----------------------------------------------------------+
+ | pixel stream addressable range (0 - 3.5 GB)               |
+ | 0x00000000 - 0xe0000000                                   |
+ +-----------------------------------------------------------+
 
-Takashi
+Whatever the 'non-pixel stream' means. BTW, this also shows that the upper 0.5GB
+of IOVA space is also not supported by this device. What if the buffer lands
+there?
 
+IMHO allowing the drivers to mark some IOVA space as reserved (for whatever reasons)
+would let us cleanly support such weird cases (it would also cover my case of legacy
+Exynos drivers, which have very limited IOVA address space; it must not start
+at 0, so it was not possible to limit it via dma_mask).
 
-> ---
->  sound/usb/card.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/sound/usb/card.c b/sound/usb/card.c
-> index 59979b793fe91..56ebdd61f72e7 100644
-> --- a/sound/usb/card.c
-> +++ b/sound/usb/card.c
-> @@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
->  		atomic_dec(&chip->active);
->  		if (!chip->num_interfaces) {
->  			usb_audio_disconnect_components(chip);
-> +			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
-> +				struct usb_interface *iface = dev->actconfig->interface[i];
-> +
-> +				if (iface->dev.driver == &usb_audio_driver.driver &&
-> +				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
-> +					usb_driver_release_interface(&usb_audio_driver, iface);
-> +			}
->  			snd_card_free(chip->card);
->  		}
->  	}
-> 
-> -- 
-> 2.56.1
-> 
+> Answering those questions will be important if asking Robin to add a
+> reserved allocation to dma-iommu.c
+>
+> Who builds HW that should work with Linux and gives special meaning to
+> IOVA anyhow :( :(
+Its not that uncommon in multimedia integrated peripherals world, I already saw
+it a few times in other IPs.
+
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
