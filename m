@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211187;
-	b=ekrVs6kg65LBUrAqBurjNgA5dkgWQIXcJ6ApIbdBIfkKxlzPQWNxMrkePrHZNA/6HcSB
-	 MjuipgjzkeVIiOhe2kY340wy/YXxNuKxn1loPf31scPOvhwmYC9U8X1W9iVWHi3UbqFHo
-	 ZePuUCE6XOBqljnM8khGSWIGWEpv7cDTr7UC5IklFdH776mJwq8ihmJ41XzsNfS9KqSi1
-	 Pv/fZgD6fLlzwv4271VoAJgp5QYwSrnNjS7pgX7DeOYqJd/oU6eB8X+pmDvklcSk4kdOu
-	 bTXrqbkchIB/SyyJGVC9GW9Zeo936AJFBwGIkVZfYFMGJYE9WjGX9ceum3H1xXU5IUA==
+	t=1796213574;
+	b=WxASxV8N3hQ9du2Muwf1X+vETBemqsQWKHK4mk1slEifCiKtHKBoW8qzhqWQliqHHhQe
+	 Knip5EKXMVSXT20R6VLy9BFkuTDLGzx5+SLpq3PRKD9p1BMA7UPPSeA1yJNseT3RJwawD
+	 D1LsUr5W1NHNqJH2zLJ7wc0OIhAqNJWmwWdCL0C+NIji/esh1e+K+14PBgEIAJGzGvvP/
+	 WvMx/ERxDoUi1iaGGKhQAxMuSg90pnAAGYgQmfKl6XaPdP6jmq5MgANEucHL7guiRnCk8
+	 4d+OMFZ+5Kwq+ugZDDHYV+tluxGXmqcoykpuyBY9WU9ZTmgKMsPTcWbWwPRtgOof0MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211187;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	b=jjg60sS2I8scv0BkMbSTLqt/yPQSVPnfXbYDVKujTLfIHqk6XkZnbuqHvRpHlnJBsihA
-	 h5jVOrViB4/5GlaAx6Dk18Ds/C601lAMesLB8+pWpziCj9uEkXxvg2nMuLDC/n+dX/72b
-	 3R679LNJbEVfscTP6khk12NCfA+Za0oh0Eo05MGdWBaKIcE6bZbYzw/3Bl/vAuVDcHQeH
-	 5k8tpDyInOmA6u+6pWBNZcSZaMckRxG8sMsFC179ViRxFo0Lad00veKC6wjS+VRnxg8CP
-	 G3B6IO+CFkZjtBP91mIlkFaH49l/ig1AkxRbaPtpR6mBA0sfk5AfL7hHVyG/AUBnBlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213574;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eT+Gtxol5Ok6SRI2JDIJJPZo/tkZPmg029E7Mpgjmgg=;
+	b=nuH5FkpQ9hmdUuVCCGt1vNj/n0cCKgO9HsRsTO1o1/+EzDfIIIednE4jyN+mS3r1grg7
+	 J4q4UjErCm1QdKZ98gGHCrMRwWXBdNmCHcOfpZnzGFltz/ch8e7AoUM4e4AAfaO0WHIkR
+	 EeFnxm4t8wakMORxh6TCpPbLMuIhtXd82nmmPHt42ISQ1KMsPnoLpM8c8uTFruH9ZvH+L
+	 3ftoj1G2Qfod1OPTW4QWotse5KrlHFBmBu5eU4/M1iu3CZ5V9NbbnSY6BhWAFoaOBkd4m
+	 Y5S3YIZ4FnHAkxFNngD6O5kB+cFnTbj2+5jH1XKUulNq4g7A/8IiqgieLgSmrea92Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/FJsJ+g";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4C4606A322;
-	Wed,  2 Dec 2026 11:33:06 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zk6beZiN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 612D1606A329
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 12:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612D1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/FJsJ+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255091F00899;
-	Wed,  2 Dec 2026 11:32:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211186;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=B/FJsJ+gpH0K0umZk21R0xffjzAf/nmFcfDzy1dWEfGXzjgIgYCALuc5TgHI+0t+b
-	 IN7uaUYl5KeY2u3gfIhUmVv5hTuXkjRMWAqgF2YOs2ws9VjfAPi3oO8lOluD9TH5jx
-	 /atp2Kw5RXY5uaDrkL0FY3mnZnUpQ7S2Yqw2tRk0s1wCt0PAYiytyIUSzGCTrSKpPd
-	 aOmXkZS4pDHnWswrAZCUwq5EckZdJBTSqnoQ1judYEYHO2b38T4xRuKjC6LjCGBKqM
-	 s5z8CdJPoB9KU5Dqldqtvgwtn9xBHhsOev4qUIvXSo5PUhLHLymWbX9EKMKgfbqxyn
-	 PiRXAYn7AlKmg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: tarunsahu@google.com
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
-  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
- <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
-  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
-  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
- Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
-  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
- <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
-  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
-  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
-  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
- compatibility
-In-Reply-To: <9huzse0imhob.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Mon, 30 Nov 2026 16:02:12 +0000")
-References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-6-tarunsahu@google.com>
-	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Date: Wed, 02 Dec 2026 11:32:58 +0000
-Message-ID: <2vxz7bhrvrx1.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zk6beZiN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D56402F;
+	Wed,  2 Dec 2026 04:12:43 -0800 (PST)
+Received: from [192.168.1.102] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E8AA53F86F;
+	Wed,  2 Dec 2026 04:12:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796213566; bh=pJHWI0S8FmxMtPLvCvwcqefD2onIOGoLpM1jlKR2bYc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Zk6beZiN6RAVDGFnhxdHZl9oouR8gHaCBvhV9JDAy5dbRWUI3vf8w9ZQWBAn8g1xv
+	 nHoS9VymrLk8e/dBH8XERtkkKgRO/SClj0dIgeSKlKOmhXYvCioD3TgvfhOQ3Kplju
+	 B7ufC9IJa3h+6C2e+Pw3utxOiowC1qmfknEeoT2w=
+Message-ID: <6a4bf2fd-f9ee-4d41-b9ab-105871f1b732@arm.com>
+Date: Wed, 2 Dec 2026 12:12:38 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -74,31 +53,90 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] Fix Shikra q6apm DAI under KVM/EL2
+To: Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+ Srinivas Kandagatla <srini@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Will Deacon <will@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30 2026, tarunsahu@google.com wrote:
+On 2026-12-02 7:55 am, Mohit Sharma wrote:
+> Shikra's q6apm DAI is hosted on the modem DSP. In the hypervisor
+> configuration its shared memory is assigned directly, but when Linux runs
+> at EL2 it owns the apps SMMU and the audio stream must be described and
+> mapped there. Using the normal translating domain causes context faults
+> because the firmware consumes SID-tagged physical addresses.
+> 
+> Shikra also retains its reserved-memory carveout as the backing pool for
+> the audio DMA heap. The EL2 overlay adds an IOMMU description over the
+> base DTB, so the resulting DAI node contains both memory-region and
+> iommus. Allow both properties while continuing to require at least one.
 
-> Pratyush Yadav <pratyush@kernel.org> writes:
-[...]
->>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
->>
->> That's not number of flags, that the number of bits in the bitmap.
->> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
->> + nr_optional.
->
-> I could think three name
->
-> KHO_SER_FLAGS_SIZE
-> KHO_SER_FLAGS_LEN
+That sounds like you should have an iommu-addresses property for the 
+reserved-memory region, so it can be treated as a proper identity-mapped 
+reserved region in the IOMMU layer. And if a Linux driver is passing 
+physical addresses for any _other_ memory, instead of proper DMA 
+mappings, that would just be wrong.
 
-This one sounds the best to me.
+Thanks,
+Robin.
 
-> KHO_SER_FLAGS_WORDS
->
-> which one is more clearer?
-[...]
+> Select an identity domain for the Shikra q6apm DAI. Also allow
+> modem-domain q6apm DAIs carrying an IOMMU specifier to use the DMA/IOMMU
+> path, while retaining SCM assignment for modem-domain DAIs without an
+> IOMMU.
+> 
+> The series is ordered as follows:
+> 
+>    1. Add the Shikra-specific compatible and allow both memory properties.
+>    2. Select an identity domain for that compatible.
+>    3. Add the compatible to the Shikra q6apm DAI node.
+>    4. Select SCM or IOMMU operation from the presence of an IOMMU stream.
+> 
+> The Shikra EL2 overlay is expected to provide the q6apm DAI SMMU stream
+> description. That overlay change is maintained separately from this
+> series.
+> 
+> Validated on a Shikra EVK booted under KVM/EL2. The q6apm DAI probes
+> through the IOMMU path without the previous SCM/IOMMU mutual-exclusion
+> failure, and playback and capture use the per-stream identity domain.
+> 
+> Changes in v2:
+> - Updated the patch subjects to follow the conventions used by the
+>    respective subsystems.
+> - Replaced the q6apm-dai schema's oneOf requirement with anyOf. The
+>    Shikra EL2/KVM overlay adds iommus to a base node that already contains
+>    memory-region, so the final node legitimately contains both properties.
+>    The schema continues to require at least one of the two memory
+>    descriptions.
+> - Link to v1:
+>    https://lore.kernel.org/all/20261119164705.1594066-1-mohit.sharma@oss.qualcomm.com/
+> 
+> Mohit Sharma (4):
+>    ASoC: dt-bindings: qcom,q6apm-dai: Add Shikra support
+>    iommu/arm-smmu-qcom: Use identity domain for Shikra q6apm DAI
+>    arm64: dts: qcom: shikra: Add q6apm DAI compatible
+>    ASoC: qcom: q6apm-dai: Allow the mDSP IOMMU path
+> 
+>   .../devicetree/bindings/sound/qcom,q6apm-dai.yaml        | 8 ++++++--
+>   arch/arm64/boot/dts/qcom/shikra.dtsi                     | 3 ++-
+>   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c               | 1 +
+>   sound/soc/qcom/qdsp6/q6apm-dai.c                         | 9 ++-------
+>   4 files changed, 11 insertions(+), 10 deletions(-)
+> 
 
--- 
-Regards,
-Pratyush Yadav
