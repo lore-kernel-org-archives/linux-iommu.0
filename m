@@ -1,49 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213574;
-	b=WxASxV8N3hQ9du2Muwf1X+vETBemqsQWKHK4mk1slEifCiKtHKBoW8qzhqWQliqHHhQe
-	 Knip5EKXMVSXT20R6VLy9BFkuTDLGzx5+SLpq3PRKD9p1BMA7UPPSeA1yJNseT3RJwawD
-	 D1LsUr5W1NHNqJH2zLJ7wc0OIhAqNJWmwWdCL0C+NIji/esh1e+K+14PBgEIAJGzGvvP/
-	 WvMx/ERxDoUi1iaGGKhQAxMuSg90pnAAGYgQmfKl6XaPdP6jmq5MgANEucHL7guiRnCk8
-	 4d+OMFZ+5Kwq+ugZDDHYV+tluxGXmqcoykpuyBY9WU9ZTmgKMsPTcWbWwPRtgOof0MQ==
+	t=1796214554;
+	b=ECWqP9z2NVS/GhWwC9bRf96bBCWanLfuh99DrVpRON5/0hb6LDw/OZkrvCiemFf28Fch
+	 0cieXe9Fd2DWV8Mopa5KFMAGFzKU3NVUeV/k0iNfekyF3SPivstDQiujuLzZP+TfflGmZ
+	 Vyr9bxt6RIgRmyUwcFwJXnB4ZC6+s2LuCpdYJxv5MQAwnFssUHpPoLcJJ7m2fgj+KO1VN
+	 q/XL7J+V4drngFIN8Jv4yOevTG9hJX7jXEOh0A60FbqK+DLWqEVUztT2WHPMQpO1koW29
+	 +/IxMatOsUKY5gl68wVYXGWh3f/zy+ZYi1EP4Eqn2zTH6Q918AvSESX6OfKFD2+qzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213574;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eT+Gtxol5Ok6SRI2JDIJJPZo/tkZPmg029E7Mpgjmgg=;
-	b=nuH5FkpQ9hmdUuVCCGt1vNj/n0cCKgO9HsRsTO1o1/+EzDfIIIednE4jyN+mS3r1grg7
-	 J4q4UjErCm1QdKZ98gGHCrMRwWXBdNmCHcOfpZnzGFltz/ch8e7AoUM4e4AAfaO0WHIkR
-	 EeFnxm4t8wakMORxh6TCpPbLMuIhtXd82nmmPHt42ISQ1KMsPnoLpM8c8uTFruH9ZvH+L
-	 3ftoj1G2Qfod1OPTW4QWotse5KrlHFBmBu5eU4/M1iu3CZ5V9NbbnSY6BhWAFoaOBkd4m
-	 Y5S3YIZ4FnHAkxFNngD6O5kB+cFnTbj2+5jH1XKUulNq4g7A/8IiqgieLgSmrea92Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214554;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
+	b=zlfYQSdJc8hNzXzaEs0CYvC7VfoNC/9b7S+U1LSnG4YPlmrEBdu15Uumrcy16JaWXFIY
+	 WSsd8J9J/UxKX6fEjfENij2Z7XQW49Y7ViHQfQg59T07PT/Xgmjo2XYROfBoLsF2t051I
+	 oDyH4MadVWD7Yn9cSxOIAnqU+QycsjXAlYmWDku5DVZJxeAR2WEC1k514EHIQMd3B/1Mm
+	 eD3QCM4Yn5rwwS2Exn+e57yHEB1viVkSkzc8h1pvTDJN8zUf3mEWdlkX/7sjpLPeNK4os
+	 9/5MynVs/K3l71RCYnxSLJspqnzxzXsWF/Z5vW/LA3nrq2wvS0fWxBiL9ywh3OJEP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zk6beZiN;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 612D1606A329
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 12:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612D1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A92606A31A;
+	Wed,  2 Dec 2026 12:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zk6beZiN
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D56402F;
-	Wed,  2 Dec 2026 04:12:43 -0800 (PST)
-Received: from [192.168.1.102] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E8AA53F86F;
-	Wed,  2 Dec 2026 04:12:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796213566; bh=pJHWI0S8FmxMtPLvCvwcqefD2onIOGoLpM1jlKR2bYc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Zk6beZiN6RAVDGFnhxdHZl9oouR8gHaCBvhV9JDAy5dbRWUI3vf8w9ZQWBAn8g1xv
-	 nHoS9VymrLk8e/dBH8XERtkkKgRO/SClj0dIgeSKlKOmhXYvCioD3TgvfhOQ3Kplju
-	 B7ufC9IJa3h+6C2e+Pw3utxOiowC1qmfknEeoT2w=
-Message-ID: <6a4bf2fd-f9ee-4d41-b9ab-105871f1b732@arm.com>
-Date: Wed, 2 Dec 2026 12:12:38 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9EA1F000C1;
+	Wed,  2 Dec 2026 12:29:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214553;
+	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=AnQMf+dr9lmBhK79r+xO/7joVcgjyjqQEAoeWOue4X40ZMcEIq3K77fFW7lJikjOJ
+	 caKELHxHMmaUYwxvWxwwmgfIKIgRDw/rr++aaIZVIdjHvolntL7+pauark8PV5r6Ld
+	 NhSkwmZORVHl7WeDyUD9qEXAuwEGkf+u6PG1/rnZiNCvE3UKvlVFjiNKs6QCCcXdwa
+	 uwzPn2mw2Buxv8k8Db33fta/CzKl+/mig5co6anMXgYBlYcNaP0kTSq1M14htyi58E
+	 3rX0SIJHDq/LwaRpha1bG6hm9LsnFdyFwr4g9ZT4cCcgOCIuzkqvSp220X3gct73CE
+	 2LmikxXQ+lTsw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from
+ lookup before PCI teardown
+In-Reply-To: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-4-aneesh.kumar@kernel.org>
+ <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
+Date: Wed, 02 Dec 2026 17:58:59 +0530
+Message-ID: <yq5a7bhr50j8.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,90 +88,79 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] Fix Shikra q6apm DAI under KVM/EL2
-To: Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
- Srinivas Kandagatla <srini@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>, Mark Brown <broonie@kernel.org>
-Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>,
- Will Deacon <will@kernel.org>, Joerg Roedel <joro@8bytes.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 2026-12-02 7:55 am, Mohit Sharma wrote:
-> Shikra's q6apm DAI is hosted on the modem DSP. In the hypervisor
-> configuration its shared memory is assigned directly, but when Linux runs
-> at EL2 it owns the apps SMMU and the audio stream must be described and
-> mapped there. Using the normal translating domain causes context faults
-> because the firmware consumes SID-tagged physical addresses.
-> 
-> Shikra also retains its reserved-memory carveout as the backing pool for
-> the audio DMA heap. The EL2 overlay adds an IOMMU description over the
-> base DTB, so the resulting DAI node contains both memory-region and
-> iommus. Allow both properties while continuing to require at least one.
+Xu Yilun <yilun.xu@linux.intel.com> writes:
 
-That sounds like you should have an iommu-addresses property for the 
-reserved-memory region, so it can be treated as a proper identity-mapped 
-reserved region in the IOMMU layer. And if a Linux driver is passing 
-physical addresses for any _other_ memory, instead of proper DMA 
-mappings, that would just be wrong.
+> On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
+>> pci_tsm_unregister() released that lock after tearing down PCI state
+>> while the TSM was still in the class lookup. A racing connect could then
+>> attach a new PCI context that the teardown would never see.
+>> 
+>> Remove the device from the class lookup before pci_tsm_unregister() that
+>> destroy their contexts. Drop the device reference only after PCI
+>> teardown completes.
+>> 
+>> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>> Cc: Lukas Wunner <lukas@wunner.de>
+>> Cc: linux-coco@lists.linux.dev
+>> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
+>>  1 file changed, 13 insertions(+), 7 deletions(-)
+>> 
+>> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+>> index 3e45b58183e2..863e2f5bb166 100644
+>> --- a/drivers/virt/coco/tsm-core.c
+>> +++ b/drivers/virt/coco/tsm-core.c
+>> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
+>>  	return no_free_ptr(tsm_dev);
+>>  }
+>>  
+>> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>> -						 struct pci_tsm_ops *pci_ops)
+>> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>> +				     struct pci_tsm_ops *pci_ops)
+>>  {
+>>  	int rc;
+>>  
+>> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>>  	if (rc) {
+>>  		dev_err(tsm_dev->dev.parent,
+>>  			"PCI/TSM registration failure: %d\n", rc);
+>> -		device_unregister(&tsm_dev->dev);
+>> -		return ERR_PTR(rc);
+>> +		return rc;
+>>  	}
+>>  
+>>  	/* Notify TSM userspace that PCI/TSM operations are now possible */
+>>  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
+>> -	return tsm_dev;
+>> +	return 0;
+>>  }
+>>  
+>>  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>>  	if (rc)
+>>  		return ERR_PTR(rc);
+>>  
+>> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
+>> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
+>> +	if (rc) {
+>> +		device_del(dev);
+>> +		return ERR_PTR(rc);
+>> +	}
+>> +	return no_free_ptr(tsm_dev);
+>
+> These changes don't make functional difference, it is just trying to
+> use the same function calls as the tsm_unregister(). I still don't
+> think they are needed:
+>
 
-Thanks,
-Robin.
+OK, I will move the tsm_register() changes to the next patch.
 
-> Select an identity domain for the Shikra q6apm DAI. Also allow
-> modem-domain q6apm DAIs carrying an IOMMU specifier to use the DMA/IOMMU
-> path, while retaining SCM assignment for modem-domain DAIs without an
-> IOMMU.
-> 
-> The series is ordered as follows:
-> 
->    1. Add the Shikra-specific compatible and allow both memory properties.
->    2. Select an identity domain for that compatible.
->    3. Add the compatible to the Shikra q6apm DAI node.
->    4. Select SCM or IOMMU operation from the presence of an IOMMU stream.
-> 
-> The Shikra EL2 overlay is expected to provide the q6apm DAI SMMU stream
-> description. That overlay change is maintained separately from this
-> series.
-> 
-> Validated on a Shikra EVK booted under KVM/EL2. The q6apm DAI probes
-> through the IOMMU path without the previous SCM/IOMMU mutual-exclusion
-> failure, and playback and capture use the per-stream identity domain.
-> 
-> Changes in v2:
-> - Updated the patch subjects to follow the conventions used by the
->    respective subsystems.
-> - Replaced the q6apm-dai schema's oneOf requirement with anyOf. The
->    Shikra EL2/KVM overlay adds iommus to a base node that already contains
->    memory-region, so the final node legitimately contains both properties.
->    The schema continues to require at least one of the two memory
->    descriptions.
-> - Link to v1:
->    https://lore.kernel.org/all/20261119164705.1594066-1-mohit.sharma@oss.qualcomm.com/
-> 
-> Mohit Sharma (4):
->    ASoC: dt-bindings: qcom,q6apm-dai: Add Shikra support
->    iommu/arm-smmu-qcom: Use identity domain for Shikra q6apm DAI
->    arm64: dts: qcom: shikra: Add q6apm DAI compatible
->    ASoC: qcom: q6apm-dai: Allow the mDSP IOMMU path
-> 
->   .../devicetree/bindings/sound/qcom,q6apm-dai.yaml        | 8 ++++++--
->   arch/arm64/boot/dts/qcom/shikra.dtsi                     | 3 ++-
->   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c               | 1 +
->   sound/soc/qcom/qdsp6/q6apm-dai.c                         | 9 ++-------
->   4 files changed, 11 insertions(+), 10 deletions(-)
-> 
-
+-aneesh
