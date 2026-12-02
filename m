@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205566;
-	b=ehcYERpJZXaetxuXq2v2IMq1nCotjCmMND553lvBYQJ2ODaHC4sX3VOQqdstMUbTEVwH
-	 YbT6KksCUpGNb7oCrzBt4Mz6QxS+4Fz8Yfbt2ms+fNcqtZFe8MW7V3xO/OIvcgrApviBS
-	 H17ewweQ2SZ0GqAfGWhyr+q3tzf6L7qeyHXg0d6doOkrc7hd3wguSffts3uaU6+zFWYKg
-	 kQxco/WGAu6UdiGCgAxFFbUx7DyCP8tlqvGslGR1qZodTqO+8hLFxiO7DPZ/GMlvWgZLJ
-	 QG7xGXNwixReyF3X7lEj+Ju2oxBN8X6Eb1qPyjEJG2mRz2U2sUw/kHXpg9rmIx41x4Q==
+	t=1796205577;
+	b=1XHOGiJEm/gwZDdXS+gbgUW+rT7WcrnwaqbdEF4xTADFzH7Zl9F0AhDy+s6lJuO1F7qg
+	 pQouXdetZJqoGDUGDhKzzrFwQBwoU9O4M7LqWElDXoOy+L+4jC2TkZ+BHOOVGBxGccuYj
+	 FhVV0CoNAUDI7tMGZudXwmVlzOpt5vARaTHrv10zwaCQOZzt/2hMPeHQ86LU/lt57dAvX
+	 SPV0AbjsqSXCQsGh+wXvbcJM689r5skWaRz8T8lGkAiL2jJCZ4Vi3fcRKrcJti4ibDbuC
+	 dnAiX0gd+EbP08QFLXrBm5ry7sSWmpx/hGULBy5h841PbcnQD9TMEEXEj7yeotLTBXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205566;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SRLZP9qRKy0jpobpcWC4qFjGnaLcw2r8Je7k09m73XM=;
-	b=pnmZ2ncRLSQOJ/EHa6nK0NLWddMIuGr/CFFlRFd2qK8ukjTvfl1hmOX/GkmASwJpOICN
-	 AnD73lvY43XfXrA4pLmik/tF32nkV+SxclDSKhtJ0YNfyzNNVs82W8jnfPERLGSy/ErLc
-	 0Dqv1rH4VYR+ghqVqBHaQNfNRB9seckPEfRI611Ym6pK0AbpOswavwqzqKWFfZS4A6Jkp
-	 BRmywkf1sD7shkTrabaHqffUgZo24fU+LdwFCgDXoeqi8Vqc5GvEAdFe9GeGBz1TfCZ5X
-	 4lB14Wyw/9r1WORgRUmARoxV57m6Kywne+IszbkSGzBfeynOOcV0F1YSs3wcUOGzQww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205577;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=d0l4Pp8yl2BrZNohp5nzeRYdCA8IyCX7ZKHkF9uaS9I=;
+	b=B73g/cE9pdHOqzu7NDfirR+VnW6jDl0bfcVcuBsQSVxJZmmV0qRNKtD0sS7ggdfIUl9g
+	 MjsDcEHH/yDCMUqcGMf1PDgKtL1vnLgPyg3Gspnxevj9f3viQH/iJG0CiNWsdjyIf94w/
+	 g0Oh5s49ylqXxwBPm6kNdx4THBHqo/2ws7pnfgfXlPeubPEiHb/HPMP11/kwhEsBEtV60
+	 tlPo438eZ6idRuz7q5YuBlhqWWOkNZKp2O1bYspc+rK7gCq5j1C+LJrbWLxoun0tcYuIo
+	 IyeAcVS9G48YbDFeVt+ewIET1HVMr7aPwiasmNDKwnPTs8MtORXFOZ1iZsztDMkDJyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yse2661w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K9oyP6cF;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF82606A322;
-	Wed,  2 Dec 2026 09:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F482606A325
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 09:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F482606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yse2661w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5666D1F00936;
-	Wed,  2 Dec 2026 09:59:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205565;
-	bh=SRLZP9qRKy0jpobpcWC4qFjGnaLcw2r8Je7k09m73XM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yse2661wvbWz9RqJeJxG6tA+y9dg69kZRq7HXrViE3aIA7XrbTDXj2xUXR1j7XfQV
-	 3y8sD+GHW/qRFW3HD5eiOP4IsN73qwZtg0ZDiuN9Tyz+eW7Ob0ICKHUH/Avrk7/dTg
-	 QHXhmbea0YvqLzP01sHbx9vwFudyrJn3WulhRQ2//ctwe/ZlCD+Qo9JJXIW6ybPzKC
-	 nSraDT05ag8zyTlWRE6yEpjqxq6f9Wuy5Go2IHyEiskUbT8MfGcmPke4wCWOotCisi
-	 MuJ5wQJMy53EBQcTOPx7aSV1Q2cbOuG60W+JuiEbj3XPv/0V+4XptZbCqhFvuPLvpc
-	 7Cq9q4tCaCKcQ==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 19/23] swiotlb: Use the common CoCo memory transition helpers
-Date: Wed,  2 Dec 2026 15:24:42 +0530
-Message-ID: <20261202095446.2029567-20-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K9oyP6cF
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso15471455a12.1
+        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 01:59:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796205575; x=1796810375; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d0l4Pp8yl2BrZNohp5nzeRYdCA8IyCX7ZKHkF9uaS9I=;
+        b=K9oyP6cFonlp0VFxhzaSDzLu9KKyo3Re7xbZIvRZqUdgPu3UjV+gnzGf6Zager0rOP
+         gsLvkzBgMwd/6hzxBmvu4vEfi83x2BUJ1UC8MLZIdvZTG7rFOt6xfGkjhC358VBuQcZ6
+         EGJEI1MAMfqqn4mYeNE4HSXotvt5IlICkTu/O94xNjlyGjlV46NOh7vrpbd52jItYJ1h
+         4ydjFnaASzxtpVdG5u1D55RXVfPeyuDjsQ0xOOXAPFDq5jLoMbEdzFRd5TTeF1s7VCaF
+         ClvJr9LiqXDHT92U/tbbR7/oj95FhxHcr6rLXnFHR6Eg2sxg5crBR6HKWvUXs7QrxJPr
+         zi3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205575; x=1796810375;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d0l4Pp8yl2BrZNohp5nzeRYdCA8IyCX7ZKHkF9uaS9I=;
+        b=s19FPzsNurxMcfhtd48pmTwOYInoTnr1vrfpmMJAaykJqJObP3XpUojMFwcpxgJV/t
+         I/3brJRxPXAS6PE2UGSURfKNyLDCmZFmDWPUqGeWERM0ORKfKOKKZdQ7YPvD3bDP8L7T
+         1dxalAkpd9/Vom+GiZbsy7waMPTAetEVW21w5izr7/fzS1tjSlcL4iWZAgT1652XoSXF
+         GwvHI7PG6CtCvguQYLVjuuaoIbh5VgHHAYS86SyZ03QnVx4u65LOkSu3GSORVOGzPiQP
+         0KXDx6ddnLvT5QI/9loGDtg+sOZ8NVe0TEoHu14Hca15tued8XXsy9Z0xcV8yxHqwd+k
+         ZAxQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTjaI2jQ0Dt8N35qJi3GLedu8Sfa3SR5KC+qBKaPPY2tEbKdBHoSBmLermN3LYkDRpubiXnw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+LiSHTOtybfyuZfJ93iZdAzaC6YQhrI74Jgzu69XQl5HrU7PXb
+	pPBTZu9CnOVVxGT4rQWAICm1LLjGTfDmU9yluoX3jVxJ8b5louIinNt/lSGTEMz+JQ==
+X-Gm-Gg: AZFdTZd736BxuKUoYNIV017WHdIyryHacqMENeqBYrA488jsINTUCXg69tS99m0bxtb
+	4IEN7oUIKy0C0R81eLFBe0l11X8w5bPppMAoyy2GTra/H6QXQUJIffrrMSrsm3s3gvEhNI9mOs7
+	WZM/zQR8YATK8260rydWBHdYY2IRVVjT4RyadgNF6Kaf7nMwVvuuuD1KD0jik9qNVlNz6gUEjGT
+	dVxZg+AweXlE78pQMow+dOeefINkhWIQ82GC+NxbMuGpPaHYQeqC5kNHm7mN6Py/9bgvGV61Nz+
+	uiNV6uzNGl4AOVxXS+CXJfHmMtIj1C47zSpXPS4ckpkOB5Lzz28YN/ayF8fiDFHiNHEIDC6CEsI
+	0fal+FhdfUPz+2c4gcF+oB9hkDrofZtaNgwqwwvTbQ/OqimBQ4jaifefPS/Kg0RN3pFmjlLNUlB
+	a03p2Wi+IR/CxD+VxDFE4+DcXD4CAOlKr0WH4QvJPlnz/yn//k4hugQdH/zRyWdhbeU5TuEKVUi
+	UH5q4w0gAiGcVkYMJD9oeEhdMowK+Jbo4lku8sLMHcOC04u+HxnAgnenWFclvIsjvhTfaA9e3ot
+	g4u+QwvsLs81W6n+Nk/AQRNtxUAiNCPudONglPX6uvXT2jHOSw675Vr/BVFx1qP0iANk04voBj6
+	sf0Lk8IuBv3NM+RVTFazF
+X-Received: by 2002:aa7:df08:0:b0:6bc:5f9e:cf15 with SMTP id 4fb4d7f45d1cf-6bc5f9ed382mr1125037a12.32.1796205574973;
+        Wed, 02 Dec 2026 01:59:34 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba854bed08sm14341535a12.30.2026.12.02.01.59.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:59:33 -0800 (PST)
+Date: Wed, 2 Dec 2026 09:59:30 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, mark.rutland@arm.com, robin.murphy@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sudeep.holla@kernel.org,
+	ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org,
+	danielmentz@google.com, linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org, iommu@lists.linux.dev,
+	op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
+Message-ID: <aw_sAlZK4LKIF2BN@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <179578166371.172025.10770561998032628043.b4-review@b4>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -98,86 +106,39 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179578166371.172025.10770561998032628043.b4-review@b4>
 
-Replace set_memory_decrypted() and set_memory_encrypted() calls for the
-default and dynamic pools with cc_make_shared() and cc_make_private().
-The common helpers validate the alignment and size of each transition.
+On Fri, Nov 27, 2026 at 05:44:23PM +0530, Sumit Garg wrote:
+> > This series is a follow-up to the discussion that has started here [1].
+> > 
+> > When memory is lent to the Secure world via FF-A, CPU speculative
+> > accesses from NS to the lent pages can still occur as long as it retains
+> > a cacheable mapping to it.
+> 
+> One thing I forgot to ask during last review, in case of hypervisor
+> support like pKVM how are going to handle unmap from stage-2? As I can
+> see from code pKVM doesn't support FF-A lend calls to unmap pages from
+> stage-2.
+> 
+> I think overall it is important to unmap memory from both stage-1 and
+> stage-2 to avoid CPU speculative accesses from NS when memory is lent to
+> the secure world. Is there plan to support stage-2 unmapping like in
+> case of pKVM?
 
-If sharing a dynamic pool fails, retain the backing pages without
-attempting to make them private again. A failed transition can leave a
-partially shared range, and making already-private pages private again
-is not safe on every architecture.
+Unmapping from the stage-1 is enough to protect against speculative accesses.
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- kernel/dma/swiotlb.c | 22 ++++++++--------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+Android's pKVM has an option to unmap from the stage-2 and getting rid of it was
+the original intent for this series. The hypervisor really isn't the place to do
+the unmapping. The platform should be able to work without the need for a
+hypervisor.
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 2421efb4436a..83bd825a9a67 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -375,8 +375,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
- 
--		ret = set_memory_decrypted((unsigned long)mem->vaddr,
--					   bytes >> PAGE_SHIFT);
-+		ret = cc_make_shared(mem->vaddr, bytes);
- 		if (ret) {
- 			pr_warn("Failed to decrypt default memory pool, disabling it\n");
- 			swiotlb_mark_pool_used(mem);
-@@ -635,8 +634,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 		goto error_slots;
- 
- 	if (io_tlb_default_mem.cc_shared) {
--		rc = set_memory_decrypted((unsigned long)vstart,
--					  (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
-+		rc = cc_make_shared(vstart, nslabs << IO_TLB_SHIFT);
- 		if (rc) {
- 			leak_pages = true;
- 			goto error_decrypt;
-@@ -691,7 +689,7 @@ void __init swiotlb_exit(void)
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
- 
- 	if (io_tlb_default_mem.cc_shared) {
--		if (set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
-+		if (cc_make_private((void *)tbl_vaddr, tbl_size))
- 			leak_pages = true;
- 	}
- 
-@@ -752,15 +750,11 @@ static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
- 	}
- 
- 	vaddr = phys_to_virt(paddr);
--	if (cc_shared && set_memory_decrypted((unsigned long)vaddr, PFN_UP(bytes)))
--		goto error;
--	return page;
-+	if (cc_shared && cc_make_shared(vaddr, bytes))
-+		/* leak pages on error */
-+		return NULL;
- 
--error:
--	/* Intentional leak if pages cannot be encrypted again. */
--	if (cc_shared && !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
--		__free_pages(page, order);
--	return NULL;
-+	return page;
- }
- 
- /**
-@@ -836,7 +830,7 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
- 
- 	/* Intentional leak if pages cannot be encrypted again. */
- 	if (!cc_shared ||
--	    !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
-+	    !cc_make_private(vaddr, bytes))
- 		__free_pages(virt_to_page(vaddr), get_order(bytes));
- }
- 
 -- 
-2.43.0
+Vincent
 
+> 
+> -Sumit
+> 
+> -- 
+> Sumit Garg <sumit.garg@kernel.org>
