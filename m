@@ -1,96 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.98
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217870;
-	b=z3FOz5QWpMhKT8YT3B9Q2kBYBGlf5zH5+PWGjDcPht9HKPCu1+2Y3YpLO9CndwU4l6yi
-	 MnpLW6JiyhDr1nYwH+g6jE0i5bgo6iq55Iscxk04a2hvWOCF00TtdFRNs/E+WhfnxHUoL
-	 4xZMrFeaLkQ7yPnR4e4o03tJaAErjqWxEzKa3S7V5SZBCQXg6ioY+7xYoaJV0kqnAThok
-	 Mxof8tdzz5zX0D7uk4HzYw9te/aOOlMEJPDTSWMSE/pGkAgfWNN9DVnDQj5WvF1fhhVVp
-	 zxHPngh4GLu/80jT1CSTPTOXqYQVUe1yh9HQflJz95jYuKYtQVvI6RhdgVtXblWk/Jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217870;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eDwoh5w6XwP2OLua4M7Is7K8yUF1XtrSirMUJn6Egm0=;
-	b=KcmxriB2kLWAOdy1DtPos550TnYwzu6beBOE1YsIbkK242TfUmYzbUP1E/AOuIwWyYrW
-	 IdNVke7CJWHMh+CvD5le7G7cKrDM6HrKCCyUba+sjGQHJ0OR6F3/I6H7z72NuKyXMPgmi
-	 AkQoD/IakveTi0MDIfnKBgQhuBR94MxF7Pv8wEktC+bPw0B/xsftEW4bt0CeV7lwEcygw
-	 C64ZUW44H4oCKKdmthYF+GVYhx0uxmbFjworRpPNjZT0ONtkQe/CdLCv7eF0vXZEhHEhR
-	 Ol+JoxGKtwyzfIcYgLSHhNXroATwm7PQOYwmX+I0NmDgWKF+PDJxC+vHmOt+rN5CxFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valinux.co.jp;
-	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=WiFK1CsF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.98
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11020098.outbound.protection.outlook.com [52.101.228.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217906;
+	b=gBeeFXV9y7H+qCAVfb6skeR4r055PcfmG0883tMUlBtyMeY9wI6pVykcFb/2ga4LLRUO
+	 KM0rfr9zdF3/I0uIIeXz+zfow7KqtwJ9BYinXdPm/SCqKNItLnZiAeQI60DiCHWYRRzdF
+	 RW8dqefcF46VRsKz6eqNqJjQGQekU2wCZJPcpdH35vqkysl8ycWtaIsoW4XHCTetNGkwV
+	 /cjctanvr533TyZ1DrDufts4AMNRDLb+Gd/KiWCoktaIw86VPImPSF49on/P+uoV2Rsvb
+	 9CBYK/7xtFhUtKirayHrKaYlBNCLnc/f791qB91A10XdGmRe1DSPMlhAFpQ2VnFey0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217906;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=JYQVqavuCfL5wFvo47NMU+wKB2fF1B1zjOz6Zqblh2o=;
+	b=TrHzsfUDspE+t6zAwKw0lBMerFR+PNmKJftXfMcYF4XngQ+uUrAMcGALNmr4jlUAnHFs
+	 bwRyuwULy4Q1Lvsj1TcWkeJJjgG3mh7ayKGNMPIqXmST9lV5xZVlRa3RaeUpLK+msng2v
+	 jwCq9BafT7M2B0HVJ1PFV4R1/psVDR/ofKy4v+RXqR8NMWhqr40Jw8rq93bAB6v+wIrZQ
+	 Pxf+SvctIoyXiorJDoJqddNlLn2PhdWJg0U1tGIobonuVVf3PuwUGu5yumQUrA0ClW9BV
+	 01Fuv+JOMJi0a6niy2DUzKOJjpnD4HCdOGxHT8WAsckeNnEEWaL2SEzSuT0fbLVw9yQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=G4RLuk0O;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A38606A329
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 13:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1A38606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BF3606A31A
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 13:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BF3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=WiFK1CsF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LayBAOSdzgQ5UWPsFcQo+9MKq/SltD0chfWBMjbK/Pxs1zdr52/8YRt5TJVAbFl5Gq1qR5nFUCL67I/HKxAz5Uo+W6xVhuX7ecocIgyhvnKvusOrg3mhbF1QkcGFY/1lxe4AF9WfyVu/LJIjRbd+vTJdO1tb+Ns+wYawiI7TPtrQo0y0Ey4cVLdKLGhmC9Ui8InyE9emoBNAxIR9Zy6uyhjhdSvLqyqxMof0DV0ODzKN/4/yvkSW6r5em/uLWWhjni8jzaJqcrxMHZ8A/UANxVXfNpV6Bk/kmPhAZTUK8YSVN+pKem6M9iteuBltxfHFWMMF+LLBpmsVxdLLSs2u1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eDwoh5w6XwP2OLua4M7Is7K8yUF1XtrSirMUJn6Egm0=;
- b=shpLS8DNaBxDTYluK+mwSBoaNR+56g/aO3gNVJfkw2hFGN3qlhA0lwZU3J8XZo1q8CbFEExtsH7bknJCKlnELellGURD5bthdylDTdqUbY+GwXKCb3Uekr6XWeCMwOkHhg8jujSnzj3+3DqvXaZNsEa7XlfdkDJRTxvK9tq/mB8UHqn7B7K1Xig/DvgLFzhU7uc5HuwpCuLeu4EyQZp1aygucSeNW6oC26uw/DCmPaTN8ZiJ01bJ1dFYfgF6934APKUIoBGVBCOcmnWLLqDgL+G2BtHwy+OUmTGMXrJe4it1gWMTN7/iHYd0Aw8p+xVjlpelpdFQefxy6xnxt0LtKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eDwoh5w6XwP2OLua4M7Is7K8yUF1XtrSirMUJn6Egm0=;
- b=WiFK1CsFnlybrz5HwfjxcJU+QBzbcTQDmnSdOTc3nwBmEiG8PmvIHvpw2oQfUaoFN8/RuRIMYwoUnsT9xa5KrdtGlpnMPDyIREFkwa+J1tg31xI7J9/N5WxXcAWep4A6Q7nQEdCmAYLWYZRtermX+cSsj1W71Z0MpfS/7lkV+kg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
- by OS9P286MB7936.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:475::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 13:24:26 +0000
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 13:24:26 +0000
-Date: Wed, 2 Dec 2026 22:24:25 +0900
-From: Koichiro Den <den@valinux.co.jp>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Robin Murphy <robin.murphy@arm.com>
-Cc: Will Deacon <will@kernel.org>, 
-	Magnus Damm <damm+renesas@opensource.se>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Marek Vasut <marek.vasut@mailbox.org>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	iommu@lists.linux.dev, linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled
- while in use
-Message-ID: <aw_TgBABUBI3r-GE@z790sl>
-References: <20261105024910.1879230-1-den@valinux.co.jp>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261105024910.1879230-1-den@valinux.co.jp>
-X-ClientProxiedBy: TYCP286CA0357.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:7c::15) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:325::11)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=G4RLuk0O
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-536c8f958d7so99088621cf.1
+        for <iommu@lists.linux.dev>; Wed, 02 Dec 2026 05:25:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796217905; x=1796822705; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JYQVqavuCfL5wFvo47NMU+wKB2fF1B1zjOz6Zqblh2o=;
+        b=G4RLuk0OxOTozDyjLmoCrARMdsnT6qWo0X0AlUy4rpapiaDk8b3l3tti9d8XfOqZBu
+         Aa0z1KLbHU1O91SYJB6RyTualj2WwpLEI2TuWLIeZYNzxAYaUpS3vou5nalu8SKqTiPv
+         B8Fy1ROWZ8WrHIyWXIelGqac0jcVKEkJOfZh5jnFdSxEm0kYmPgWWvZwrSKJryTi2wuR
+         a4AD9+ip+7xr3zDVHYG7XeAv/xPqEXUJb19PxstdYaJcF0qefVnHndroGFLa/J+RN7vD
+         qBcOQe/xkkbD0BnteEt+9EUaLXf2QmSqPESiTlwlyYFB2xbFuU7we9Xjv8oCDJAIBGad
+         aTXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217905; x=1796822705;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JYQVqavuCfL5wFvo47NMU+wKB2fF1B1zjOz6Zqblh2o=;
+        b=XylEGDBIf2cAo0hxmPsHW6jMUM3ehNhNXv6rGWa2X/6QIp+1RUy2/upVS3cic+k6V/
+         Nh53e8PuKR5KH2eXiwmQNv7aQhbzSAvFaHzalPZcnpdMLfY8kVfZgNDmuFu/wrtfiBq/
+         Tsa3YZbKhXNPHgIxtkeTgtp/YUADpG9d73wuayB6A+aKfKxRqyshllkekIodg3qSRD4k
+         7G2wSZuJWcMYDxW39sW05dLTXRSvEiW5MrvJerhc7oDztEN48lmfjjASHBLG6JoYqH3z
+         jct7Y2w5rVwvcHeZbMQRx/Ih9wjEsyN2+MEpRrVKeELE8UhQMWSaSXbS2A4pjzzgZ5O1
+         t3kQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMtjeLMskrR5SA0COmXbkd6WoOHvK9vHE8bpHVWiTz4KBt2aS3kkjil0mN8+s6NfefdFdVQw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8k6OhnfLuC98nnv5WLpQDGUn19WooqvXEoRo42oq9jLEH4MTxH
+	zx3RLRw1Y/ttVo/TqXIk5AIWADEl5XhjzMGzTR99yS2H2n1CsCQO1cK1Y+V8lNwIIBo=
+X-Gm-Gg: AZFdTZenyiUwsrgqy+g2IP9nCegsfnpvFlbKHbljKciE+VWAUUQMYPfct0v2RAvFLg9
+	Lwt4pBydymvvGleZOUxGklMdUkeao/UiG7L9vpG/7xvAgF7uX5tbvGJfO8AjvPcIMfjSBrAPGpx
+	e2psrmvlz47fuV5RprGWF3P23j9IbxTVqiPFQPM0/5517Acs9g99V1rmRsORDRKJ6uDDKTN1wPa
+	lVYszgSReCBY6byn4h5OpqPm2G2M3OjyQWx+dBZVNANcicx4PUKwf1510bQysVbZ0Rf4bhAz4UI
+	Ztyl10FDs87kltf9xTliSSKu9tqT6ixZIEW8NH9XjeUsBjrpB6XKZY+OHMUEYm22BFlECIllB4X
+	hqc0cqNVCws9FZaDTJmy8fTEcTyUjavF73JO1BJ/z7BLTO+O3BledXKFyfwtAqYA46MjPDOrkNS
+	O6guWWWHY04ooriZHz7axD4fTC0Ms+duxp2lXPCrGloo8FxgdkmYkOVrKpdM3oi1I70KqV4QYvn
+	HwxQN1wcxdp8S2g9RkJgkzK96Tv3EcPh22e1oxwrOsKHHl85Y7nFk7v5NWKJsrvZa2RVBfM6nqa
+	O1PPYw==
+X-Received: by 2002:a05:622a:428d:b0:55c:54f1:a9fa with SMTP id d75a77b69052e-55d769e7ea5mr761514001cf.30.1796217905063;
+        Wed, 02 Dec 2026 05:25:05 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55da87b3ba8sm237044791cf.1.2026.12.02.05.25.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:25:04 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYkKV-00000003bBw-1j1e;
+	Wed, 02 Dec 2026 09:25:03 -0400
+Date: Wed, 2 Dec 2026 09:25:03 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Dave Airlie <airlied@gmail.com>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dongwon Kim <dongwon.kim@intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261202132503.GD351887@ziepe.ca>
+References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -100,101 +136,145 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|OS9P286MB7936:EE_
-X-MS-Office365-Filtering-Correlation-Id: b99308fc-f9c4-4e94-e2be-08df50779668
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|7416014|376014|366016|23010399003|1800799024|5023799004|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261022105027099003|261028144727099003|261026135527099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	ThbBktMmXczby7s5qY8JJp8196+bzeiRE/bLGV6LaWjX6QbLk5Db7K0aSCpElwMcjHxudSx17B8KrCHiB4NQolgvJXW4PUsBDHJnkc9q2zxbzwxJjdyYx/4D3/5P0ETnB6YVZVDpB/own66kNgiOkESCRvwzTwkzLGdL2K9Zk+xb8sl+Ep1darfrG++J9uq+BvFPFLv8wu+FUWbfVC9YbhQBJtFOZZ9xg64iactl6IH/KCd1yWjFNw+KJqlwba9IT/pBXk3gALaMb0UCBn3IakP/8yjJIEE2uoMRFQiS2/7Xj1oitZno7zQsSIhEpSIzFBdEm8MMT0IKGFg8fGSk+ihOILsxG/ps9Tndf3kk74UXP7kqig1tFaLXvKBb4dX60iZAGo0clC1VAWH78RDwCrFmLe924nBhafYV/tnFNUtcWlpemGHoVEjy0FM1bhov7CcHYymTqzEZXqJwbrDw6buDzfW+fn3Bwfc3O2NMibi7y5wLNcpiUVZk+jTOox8DO4p56QmvZRzFS2lVq5nqCcn5AUBSnV78YNxrB1y6LUODTqY1VzaO0gd4KKKI1G9MQON2/b/nZu0fN4dwrl3+09/w7wau5g/0iRytoGKf7FjgiwzwyEnXGQw+Aq8GsRS2
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(376014)(366016)(23010399003)(1800799024)(5023799004)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026135527099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NpChOLuEiGJYGi9TyHfamnZQK5JKbK8B/MJEdGgQUA2NjpQyjE7AAiVtlLfR?=
- =?us-ascii?Q?8/IaDqAZJKtwsoqyY7XE9bfJjOxEMi64C8H2SDLuNK8PVwZBpujFJSFHrbQy?=
- =?us-ascii?Q?8+rvylsEM4z2JSmp3xKK9kqyRaLJovxef+fRX8rDzYawT8/mY7VPCiW0MyTF?=
- =?us-ascii?Q?M6gpKkqin96o/fmJzhklQkVYqAIWsVNe1MUa6jJWHCQfrZd4t5dwN10umF2i?=
- =?us-ascii?Q?Pcqj4AtZSSuKF+Age96LRSHZTD2r6MkoJYJ+0lROyHTZ3rAFM/F91j+Sohrh?=
- =?us-ascii?Q?WfK17iYCiT1r0YL6pRsO76BTkj73sEywu1wIG2GmvoN0oqcUcjH7/VC/ZBAs?=
- =?us-ascii?Q?esdEO5gTVrm64rpB5BMZ16FlfPN3EyacQbBY9F+FTPGWaxsESKjYCJ9ux212?=
- =?us-ascii?Q?UI02+UwasMKxo04HTTiFd/5mcRj3jQSOq9n3Q/ZQtP8i+Vyf+tU3DahO4ZIr?=
- =?us-ascii?Q?LuYWf/GAts6Fba4gtFICD+dKxoHamoTZrr01RX9NLSEk3a1zZNYj9dISwLyc?=
- =?us-ascii?Q?qmNTkdx0Q3rMsRQLYF6DWWKRoPRbJi2G4czBqmdBG3n7JcnzA9xW+zUpgvqs?=
- =?us-ascii?Q?92kH2TCmFMVDy+Opyo/HET2T7oICZJcL8WK8gTaj77+R5weBiSJlgzyZpkvK?=
- =?us-ascii?Q?FGGlOk/bsLMUNXjbNA4NDFrpPdSWPGuZH2YxLH/03CmUHVcwJ/GdjXYUVf4W?=
- =?us-ascii?Q?b2JKytMpcmo0+clXgglO7s1wjaa25GQDneZreRy/l/ObKkdcPkXDSPCs1n7r?=
- =?us-ascii?Q?3DHg79gPmIo6YlI6gM03Vqg4FmzANlnqxjTkU56Vk28sArmwE1WfaHtahUfv?=
- =?us-ascii?Q?jQkhXefy70058MAscp2qTAvx0jXGUKkOi90D94xmv714QGUYr5bcxRonomqA?=
- =?us-ascii?Q?4lo4vYowtIrqlaJvgZQo1kzsnkHPWvFmd2F6WKAltZu/Lo+LeHG7hd0xFLA7?=
- =?us-ascii?Q?D7PpTStBgAM81eC821jJSpMJV/ERniwtwo1zZ2vOYsI8mTg1DYRGo6D1tZ6a?=
- =?us-ascii?Q?s7C0YuAoe5TBOK0WA2E18e0uwkHm7dy1cQKIfedx/QBYkLnbDv4Yo09RxP/W?=
- =?us-ascii?Q?rsmZZejZLGWaQMiuOor6uvvB37zCIICBT3GKihxhkEl8V5WC9DNXTO4vuucM?=
- =?us-ascii?Q?1c+QtlGzn7Hl1kY8KDqmvnm42suz1vHQi9+a51ijgvX21WFouyMFhDGXUZwT?=
- =?us-ascii?Q?5de/3w+vaXpN6ULaVa+sy20CZNxBV6TsqAD0Ne3YKRKtHPZrATitx5Pec0qF?=
- =?us-ascii?Q?LeOnZKbecIywfOo7VtkTiCQNnBbj/2q2AnXa8FrwmdwThaTQxGDWqfcM6yBs?=
- =?us-ascii?Q?EvmDFOPPuOcbrDu9AsVKM9pQ4eFvLq65XZ1TozErMzmlvU0yyEPkd8j3AzlC?=
- =?us-ascii?Q?ROX69UIShyEaxQw9YEcnWeyBq492FAW2gtZ7j/lFqaIGzh539nglF4Ad9HU8?=
- =?us-ascii?Q?tRf8w2dthIbcxst1depchosRjAHLQGz1u053Q3fq72hJMPgTJSE7K8heM1LI?=
- =?us-ascii?Q?LIi/hal/2hQ/uou29dV+deIkgPAB+6Z6UDUltEO9aifRY8kzxUPl0e2GVkPa?=
- =?us-ascii?Q?1CAazXMIiPkQ/4CXx0DRQnVFh+MXipAi4Ooqf+C1DaH7yMSi2Hi9T4nIIAas?=
- =?us-ascii?Q?Voxaub05O5SJ/1ElxYaAQcnu/1FNAkA/Yir3iqtXuejTLoiiLDKquzV7nnAR?=
- =?us-ascii?Q?Pv663mPecMNKdHXYropic/VFuzCIPkJ9M4FiMVf3+u3tu6zV9BfYT7ahqK8r?=
- =?us-ascii?Q?fO6MDimXaLCOeqdijLrKLuXouPtiowVOnjnq9zYS59lpAFL6cdNY?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: b99308fc-f9c4-4e94-e2be-08df50779668
-X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:24:26.5901
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EvgFdubDDJlLPmXGE/TaOcCJEP1iEC7Lhqstt9UYcBgHeh7dIC3Djwnnqx4Wyr0COA2mKZ+2Px9YOtzYO1qvVA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB7936
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
 
-On Thu, Nov 05, 2026 at 11:49:08AM +0900, Koichiro Den wrote:
-> Hi,
+On Wed, Dec 02, 2026 at 11:41:46AM +1000, Dave Airlie wrote:
+> On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
+> >
+> > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
+> >
+> > > I think this is clearly where the divide is. I'm with Christian here,
+> > > the exporter allocate the resource, then it owns the lifetime of the
+> > > resource. In order for it to have complete ownership of the lifetime
+> > > of the resource it needs the ability to remove the resource from other
+> > > users (i.e. importers). If the exporter wasn't to free some pages, it
+> > > should have all the information necessary to do so but traversing a
+> > > list of places the object has been imported and a method to forcible
+> > > unlink it from that side.
+> >
+> > If you change iommu mappings without telling the driver you will
+> > create data corruption as new mappings can fall to places the device
+> > is still doing DMA.
+> >
+> > The driver MUST be involved in any reclaim/move/revoke process and
+> > DMABUF already has APIs for that. Managing this lifetime is one of the
+> > main things it does.
+> >
+> > I don't like this notion we can trust one side more than the other, it
+> > isn't like the exporter drivers are amazing clean things either. There
+> > is a reasonable level of nannying..
 > 
-> Removing one PCI function can disable the micro-TLB still used by other
-> functions, causing their DMA to bypass the IOMMU. This series leaves
-> shared micro-TLBs unchanged on device release and cleans them up when
-> their domain's context is destroyed.
-> 
-> v2 was retested in the same manner as v1 (with the Linux PCI endpoint
-> framework exposing two functions to an R-Car S4 Spider host, by removing
-> an unused function that shares a micro-TLB with the remaining function.)
+> This isn't just about trust, it's about lifetime and ownership. If the
+> exporter owns the resource, the exporter should have all necessary
+> information to invalidate the resource and give it back to the system.
 
-Hi Joerg, Robin,
+Importers own their DMA mappings and are the only things that should
+ever be touching them. That is the way we expect DMA APIU to be used,
+it is why Rust has the DMA API wrapped with the bound driver concept.
 
-If it looks fine, could you please queue this on renesas/ipmmu for 7.5-rc1?
+It is an extremely abnormal lifetime to suggest that some driver
+should be operating the DMA API of someone elses device.
 
-Best regards,
-Koichiro Den
+I don't agree at all that having exporters operating the DMA API of
+importer devices makes any sense from a kernel lifetime perspective.
 
+> > Importers are expected to unmap. I think we have to consider any one
+> > that doesn't to be broken. You can't fix broken with more broken
+> > things like force DMA unmapping and hoping that there is an iommu,
+> > then hoping no corruption happens to crash the system.
 > 
-> Best regards,
-> Koichiro Den
-> ---
-> v1->v2 changes:
->   - Move micro-TLB cleanup from device release to context destruction,
->     drop per-device reference counting. (Robin)
->   - Drop v1 patch 2, as it is no longer needed.
+> But we should allow the exporter to tell the imported to invalidate,
+> wait for a response and then have the exporter free it.
+
+We have that already.
+
+> What the importer does in the invalidate is up to it, but the
+> exporter controls the resource lifetime and any things bound to
+> it. 
+
+Once the exporter asks for it to be invalidated it gets to assume
+nothing is touching it anymore.
+
+There is no reason for it to operate the DMA API of another driver,
+and doing so doesn't give more protections or a better life time
+design.
+
+> If the importer fails to invalidate the resource then that is a
+> clear problem. But an exporter can at least control all the mappings
+> for the resource and tear them down without leaking things.
+
+It really can't. Without an iommu the dma unmap does nothing. If you
+unmap while DMA is still running you risk random corruption from
+future maps.
+
+Choosing to unmap without synchronizing in the HW is an extreme
+dangerous action, and IMHO, accepting this buggy choice should be in
+side the driver that is doing it, not hidden in layers of software.
+
+> > I just saw someone in drivers/media do the most insane thing with the
+> > new DMA API, unbelievable. No matter what we build someone will find a
+> > creative way to abuse it.
+> >
+> > We need to have a 3rd party "Switzerland" if you want to keep this
+> > direction that limits the exposure of either side to the details.
 > 
-> v1: https://lore.kernel.org/r/20261104162251.1749998-1-den@valinux.co.jp/
+> If I had rust for this I'd be happier, but we don't get a
+> switzerland,
+
+Why not? This thread had several offers of some kind of dmabuf related
+mapping library whatever you want to call it.
+
+That's a fine Switzerland.
+
+> but we should at least be speaking in terms of ownership and lifetime
+> of resources and what can reasonable be defended against.
+
+IMHO most of the problem here is the push to make unreasonable and
+difficult design choices because we have to defend against other
+drivers in the kernel. While somehow, against all reason, insisting
+that the exporting DRM drivers should be given the most sensitive
+access of everything.
+
+> Okay maybe on that one we can give in, I do think path + offset/length
+> lists might make sense for things like NVLINK/UALINK though were there
+> is more arbitrary path to the resource than just what is CPU
+> visible,
+
+I think UALINK type devices you want a VRAM offset relative to the end
+point. That gets converted into a fabric address through the fabric
+mapping hardware.
+
+> but maybe dma_addr_t can encapsulate that, but for some things it
+
+No. Do not abuse dma_addr_t for things that do not come from the DMA
+API, I think this has been said many times over the years. :(
+
+> > Even the P2P permitted placement selection shouldn't be open coded in
+> > drivers, this is a bit tricky to do well and none of the DRM drivers
+> > get there.
 > 
+> Because nobody has written the code to do it?
+
+Lack of abstractions in dmabuf to help manage all of this, IMHO.
+
+> > FWIW it is a huge pita to make things work like this inside iommufd
+> > and if it gets messed up then iommufd will explode in a bad way.
+> > It is so much easier to feed through phys_addr_t since we already have
+> > this infrastructure.
 > 
-> Koichiro Den (2):
->   iommu/ipmmu-vmsa: Propagate errors from iommu_fwspec_add_ids()
->   iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled while in use
-> 
->  drivers/iommu/ipmmu-vmsa.c | 42 ++++++++++++++++----------------------
->  1 file changed, 18 insertions(+), 24 deletions(-)
-> 
-> 
-> base-commit: 528280c12a26c9da2449c42c5ab4a5c4fe6dbb9c
-> -- 
-> 2.54.0
-> 
+> It's easier, but you don't respect lifetimes then.
+
+Ridiculous. iommufd can be trusted to honor the existing invalidate
+callback. Far more than we can trust a random DRM driver to operate
+the iommu API correctly.
+
+It is completely lifetime inappropriate for any other drivers to be
+reaching into the iommu_domain object entirely and fully controlled by
+iommufd. It breaks the encapsulation, complicates the code, and
+invites creative abuses from the GPU drivers.
+
+Do not use lifetimes as a justification for this backwards design.
+
+Jason
