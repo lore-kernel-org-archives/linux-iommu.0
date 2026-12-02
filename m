@@ -1,114 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796225926;
-	b=xjo6qwFzCiHLu5rjhDGe3jabEFGTVypyc4D1L8MQ2GSbfhBdj0HYysTnzL4GD/W3i5Yt
-	 LIQXAhcij/dbSAZB5RtH35Kl5f4LIFCHngUpiV6gDzMr8gp7+mOlKZlP7HwDwRb4Fg4gG
-	 YkTbhoq4YkPISvARGvXroA2wN1zJF9ShN0M377EvbC67NXoUJRg4cm5EMGkqtJWhMoxM7
-	 Ds3hkbmts3oA2BElDJNEXegVmzk16cTKXe2zkfHn7EvJZ1/svnm9O/eADyMTO7HdV7YF9
-	 hNZWMbZwLM+UZbJPbn8B2R2eRZsc/rzN9LIXUnMYfElgl3hRxTxbZzv4l7X7XInTHdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225926;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=E3UcOLxaLt8+2Rkncb4NJ5kY6F/hH1e1siBc5XCsW9Q=;
-	b=N3c/lhrSiRG9EQD59a+xrV4mV3jpdu88Fk3f7BiglULjqdjWShTp028KzpOmNsrFBY6/
-	 OlJe+PV0XHFcjJEL6KhcCcg0VnPeUBq73nafpuDjtgK7IYZAm3e5E1twc1g9vtO1Dawib
-	 m6md+n1/8x3LU/RgyjtAIW0+IlE+jSQKtIFQNFCdL0HMXUNUloSM26GaryPHnull/Dd8V
-	 k7krB5exuDX4cWkbES6dZhSIZJ6zToJbduFr1BlFnNyP9WPp2GS84iqWtIYQq85/avWYo
-	 HTg12EZssfwrbn46rseY5EGBDTiQrI/pM4nbMSRgQ9f9wsI6E/09PUSxrNBruqXYzoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=InV7urlW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.44
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012044.outbound.protection.outlook.com [40.107.200.44])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7D2606A333
-	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 15:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A7D2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796226479;
+	b=hBcscPQJAtnPp2kYy7zkz3ymdqusYjGu8wGUUHMilC3xX6FTbLQsLsOkIc4HXrbyn5ZR
+	 NHeHBeeyfHbKnjDrJh7OVGzgEavECj0be5cMe/xb3om39R5z9apo3Hvy9ClYkI49fI72B
+	 17o6cmodFCNKe/SKci7b9/sT3P3DyNq93hMh2gNrCw1Rs6lQEuvZ2no0oKSl+E7Fmbiia
+	 0n5jSRTyswlt3q2QlhbCsScVG9N8U6T0z1R4KbOrHDTYcpCgUOSZcA2kUGbhJPEr1KlAI
+	 OezW3Jpvq/2MW2/RjJWlnWOHlCEuM1K07K0Z4aUjQ96zCrX4aNDIHfSvPqwLeb8DHZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226479;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=m7+xJ+TLw0nfHogOVNz1l0bpHdbP7lacd2TPvehS5I0=;
+	b=tQcq8mPXYMVMPjIfs95vyDjkDLX0PEos+H0/QqhloQvgvRTB9IZlAV0FMy2GT3YHgC02
+	 cDYjfO4PqSWQQfKnZy+ijzs3Iz8pfGaUkbKEjZUoGVJxx+sbMinbESQDBcw7lqIk5WiKh
+	 U72OuX65Le+1DVZr/n+5q+UrtTVll+ethJmnHaX7ARBy1JBynlJ2aIlZ8NSwj7Hw7Uatb
+	 +jjIeleCreJ1NCK6ksaYvphqlgpSUpXjNF6HusSS3QUfbX93kSW8a8NuOzfD9vXgibD11
+	 gqvsu+EApKV2O5htWGja/Gl669KIHCDZF21mk0+saANbLuad8Rz/yOh77Ts7AI6LvFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59957606A327
+	for <iommu@lists.linux.dev>; Wed,  2 Dec 2026 15:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59957606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=InV7urlW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ahD20N7WQZhvWeHnrOoBv5zzisw0Tz7hDmi4YFFI59rupOiyAivADrWJ3ySp5GGerPBV2cjlCLmMfSZ0gkxvfr6Rn0/e0oaLBHfDSDdGRyn9kj4jR1H8ChbqRYbwfp3kYlYiCJxrIWHyZS3C8E5QJoR7eCB7aj0N6sEipdhcDhjYE87PUzE9UVn6WoB3TLwC7QuAF0uNZ6oH2mUK14bApQ9RY0JZfi8vqo+FSnsSVfmuJI0wwmPBnGC2BLtoo1KlH6DUwYZzDt7/NtrwOL/JzaIglk2WR7dd9U90qYs3Lqf5NMft3a5WsNvoTwyHWjJIyNUnAU/IKpFCsBP82Kd9cw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E3UcOLxaLt8+2Rkncb4NJ5kY6F/hH1e1siBc5XCsW9Q=;
- b=aLCQ33TNwV7iZemUVh9STofWILpq9dLvR6NUjoCDTKSMbGWD8P6GkBRyCctmw655FYa0R5h3BH3xAgcovXmrLNRv6GmJFXmppTHwBHeIlV6qmZaa5JZ525J0JtyiTIJ4LZ+VVbNVaHCdqvlN7/D5xjj6doH2u6CntiWAPHYe2v5lqhjjX7e8sFuv5HkQF5NAgXSf+al1KMIrDGcQlRKM26AYodMqIavAKls1gbe5pS9J9XmSD4VmIAAU0FW05MZg5PzRG62Ldrd7Nlnq/tKOxUec0FPzjFa+WQxG03sihvLGQgT4jFNWbj+hYYCWFgVAg9z2KvHSZYFL5ANYucdgbQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E3UcOLxaLt8+2Rkncb4NJ5kY6F/hH1e1siBc5XCsW9Q=;
- b=InV7urlWp6lD/Bi60vyA4gam3fDOa43Jpj0FPrVsNUY877YFYmc3TyVHQaf8v2RH34NBYOg7JAw7n94Q2UKCfXPqik+kq8L4ZIXvncYUIg/kwAbyallTeQvLM1iJbcpXotk/bMbiI/ZmM3o+DNnnyGNOpGaJ1paAnYg9rLIFdsfHcFbOPYdiOcWF6rxRqCSrxaRkU7LyVjEojKRa6TYtEk0ZbSRYri0s2z/M3BGdxBos6uh+RFRxidN0hVI9mTBJ42YAtkoVKQy9hhSdHGBUeuhtCIOzZQWrslbuiMc3nM4ZHKkGScs8QoehAJPSZgiAlSA2OqNuU4AUdx1oITJFLQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by PH7PR12MB6419.namprd12.prod.outlook.com
- (2603:10b6:510:1fd::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 15:38:41 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 15:38:40 +0000
-Date: Wed, 2 Dec 2026 11:38:39 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>,
-	Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	iommu@lists.linux.dev, linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
-	Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Honglei Huang <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
-	Alex Williamson <alex@shazbot.org>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-Message-ID: <20261202153839.GD868208@nvidia.com>
-References: <20261127115849.2780625-2-m.szyprowski@samsung.com>
- <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
- <20261127142912.GK114472@nvidia.com>
- <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
- <20261127172626.GQ114472@nvidia.com>
- <jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
- <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
- <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
- <20261130195457.GW114472@nvidia.com>
- <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
-X-ClientProxiedBy: YT4P288CA0030.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d3::12) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB54B1570;
+	Wed,  2 Dec 2026 07:47:55 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25BB83F7D8;
+	Wed,  2 Dec 2026 07:47:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796226478; bh=PPgOxyglWeEP1P53oMK30oyfIqWsNCm3I6IsH8EIdjI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=t9EbRfTOZEQo1IMAPkf474eKxJ0/mDzCTyKDRYTgrlus1d2QWppdyfFE/OsakHW2w
+	 uh6pmh30bzX4ph9gH53218D5213gRbyNG9yTEH5AbYD/12v6nXrUQ9cCIqu8PLpNnZ
+	 xa92kOaiRmNt4WaFmTV3VacP8t6Ydi/Ub9bQsDEI=
+Message-ID: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
+Date: Wed, 2 Dec 2026 15:47:52 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -118,95 +53,206 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|PH7PR12MB6419:EE_
-X-MS-Office365-Filtering-Correlation-Id: 38b07157-55c3-42a7-b0d5-08df508a5723
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|10067099003|11063799006|56012099006|261021121427099003|261102123227099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	IPIJw2paJbVwT0nW4IaGFzzy1aj0DaqVkgCk294F1jR4qb39zDFYGIrGgAEb/J07+6iYceCkvI0HrIYUYhr1Jg6bzRJCbcr4lpNsdAOykoTrp6oaJamIN1eNYTQd+wnETi2s15+yCOcXj9D4hWHRjk9xBX5S6ctcUBXwBlg4H3t4PtJW+pa/xhMNhCJbDzARkl74AOzi6l2CH2UhXwKW4jloRmOhtEqek/VTeIry/7wTxdLVKXkXGkztAyubD4AVkEUziLdBiyzpNiNBT4CJWXrquwN7Ls6BaBTJEpMscMx2RGDmJWnr67ez0X7fRwSEwkNugaSFloZGgJ/lSJkmg5EbqiitpurlDtScNrhjaE48sI2mUNC4351Oe/Fm30p6T3Ruo4QGU5/1Yg2oAKvfIMulAGRuqI/JStC1LMxVr8H7M6WD9Ka+jdTQ/CBjCf5KOkXZgOimV8s52lPB2FRRs4qONdGc2AHhWoVe9B+ICWj6rZuFDvg470ScIrGKDe59RGtG1bWX32zJJoqsVsV/JdB09TaQF2RJeQCn+dztElJJQdZkwCUFlPVle20Ib5A0sIspalXMkfoAQIGht2Z+49SifJCodR1SJaj0PO+TgB0aXEmf/mVqU3J9RULsonRpHBIMByZNOxBDkyo+x00yYukOZSVE5yC5n6jA3ORjGWA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eU5EMGFwYkg1aDduak42WnltUitRQzhNb3hYc21sQ05mbzZ1TzM3b0l2b2sw?=
- =?utf-8?B?VUc5bU1QVWVGd0JiQUo3Q0JveVF6ZUNqcEdsSnJ2UVB6V3VCeHpkcWxGZklX?=
- =?utf-8?B?WTZ2YXlkdDZINm1ibEpkMmExOFNiRGdKY3k2ZFFPQjBNN1hyUUtMbHVtd0lH?=
- =?utf-8?B?ZE5MV25EZjlwcDlLRTIwK0RWRUttN21sdTlxWW5uY1NINnRXSkhLbXNyWEIz?=
- =?utf-8?B?UGVkbHNsQ1J6eU50a3NtRXpTNVJyY3BlaUQ3QUpPNy96b1h4QjBZUkh4NmF2?=
- =?utf-8?B?ZDE3cGFzM2I4MlZzZmU5MmkweUh6c1U1OVlJSjl0dTN5TXhLU1FqaHkwekM1?=
- =?utf-8?B?Z3htUVQxRnpBSzNwTnJUVEd0K3dnM1Fkbno5VDhTRFdIUWR6U0xKVkhsVHNr?=
- =?utf-8?B?RnF3blNYWTZrRzQwNit0c0E5ZlJmNGdNWGhZWWZvVURKd29jdWtpN2Q1MXdr?=
- =?utf-8?B?WnlTd0Z1aVZZV21CbWlHeHIxL1pzdWRacC9neFZaNWdHQVcxVEp2THA3VWdJ?=
- =?utf-8?B?bDJDRVZWU2hySG9wNGwrdWh5bU9NSkp6REE1ZnM0VXFmUVlmdU14UHA3TWdl?=
- =?utf-8?B?U25SbjFQRjJkSUk4ejJBNFBUc01ibFVXNjhBZkZ4d3lyV0tsQVQzWDJIaTMr?=
- =?utf-8?B?eHdvZkdHaHlKM0NvWlIvbnJsbVVPZU5vMzlMNEN5Zkw4cDU3OTlWWE1GVE54?=
- =?utf-8?B?WWlQRTJieHhRN1ZMRHVMU3lhMk00VzB1eHVFUkY2WUZuOWI1VzZsNzFVendP?=
- =?utf-8?B?MmFIckFxZkt4SDUxUHBzUWd1bE9GbGNsS0t6eUwwamU0b09aT2VXdm5MdXh2?=
- =?utf-8?B?OW1MMnJrczVKTTBJVFpldllRcWNVbmJSaHFVaTA4czh6ZjFIenI0S1JubXN3?=
- =?utf-8?B?WjBCdzlURlRMR0lOenNLVWNMNjZjTWZTQ09oT2cvUk1XOG9oOVJJQUpaN0xy?=
- =?utf-8?B?bHFSSFd1b2ZZRFF1dmFWdDlVTTJTSllnVllPTWprdEZLYjB0TWpTRmVCNHN1?=
- =?utf-8?B?N1ZvZHRRTVhVNUhkZk1sRExxaEdIUTh5czNFS1FtVlJCZFpBV0VZV0F6U1Ev?=
- =?utf-8?B?Y1JSTFprb2RlYXUyeG9vNUdvdEwzTzl3eTg4MmVWN0pnM0pPTkZsWk9yZjQ1?=
- =?utf-8?B?U1JTcDV6SjBXWDdMelNaZHFIOThydXJ1MFBOVzhYSGFQWDJBZWpoa1ozcVkv?=
- =?utf-8?B?azhzUVMxYkNZN1ZZOElhV0ZrWDVjeXI2SWllZmY4a3dtZndCZmp1a0tMMzNK?=
- =?utf-8?B?cW5YZEFaNDQwTkFKQTU1L0VJeXZwVnJvTDdWZi9KODlQUWxvRGJJMjNpbWl5?=
- =?utf-8?B?L0dnVm1BM05VclhOOFlJbGVFckswSS9Xd1NSdVBLdHhncS9EV3VBZjhCdStM?=
- =?utf-8?B?VEhYa0lFSWhXNEluTVEwbU03QUI3MTZkZVY3SS9oUFltUE42bm4xeXJPcmR3?=
- =?utf-8?B?TWRmdDF4M1VXUVZPQ2Vqc3RSc0tLLzdVdjh1SWkvQWpLcjh3M0lOc1hPU3NX?=
- =?utf-8?B?UEpWT1hRZUpvM3lLaFVzbHBPK2d6UFhneHM1TjNSYUlRYkg5YTJwK1JYUlN2?=
- =?utf-8?B?SFZUVWFPMm5NazJsM3ZCcXdGTVlrSy94WEdvVzdsRjYvaElONXkvK1d1VXN1?=
- =?utf-8?B?TUJ3TzViYVZVZzRrK2hyZEJ3eElTV2lUc3ozKzdncEVVS3ZzQjBiNHZZaWpL?=
- =?utf-8?B?Z3dZM3FpL24zTWlKRzJsaDUxT09MQTZWNlJxTWdjQWR3THlCYUVWMHZIOFZz?=
- =?utf-8?B?R3NDMnQ5MmhQRGNqVU9XZSs5a2dFRVFSa3JLWlYrQmptWGZjSXBTbThXVnVv?=
- =?utf-8?B?ZDUwZmpuWEtlcStuRW9GMWV4ZnhFcC9mVFZUOUJtMHViQXd1cXFMb2JtZENp?=
- =?utf-8?B?NWxHWW9EMllhVEhRTjlJWGVsdG1Pc1k2YXFySG9Bb2NOVUxxZ01yaVlGY1lp?=
- =?utf-8?B?c2lXQVhwQ1J6aVovY2kxbXFRMjluSWpweE1hNG9xN2dqMzlJa3VXcTBoR3pp?=
- =?utf-8?B?TXpnOWpoeHF0eUpqUDBHYlcyWGdYdW4wRHhmanlDNEhLMVc2TWxOWWVvcXpH?=
- =?utf-8?B?NHREZDlTbUxXMXBhdjFIUExMK2k1Mm5oTHRSWStRSHpKNUppTktUbDhGNkpy?=
- =?utf-8?B?dzdmek8wckpCZWRxUnQ0M0hzaHR3MXE5K0NsZ3hPa3JsM2ovdUJKNzJzSUc1?=
- =?utf-8?B?YVFQNk9wL1pHVHJGTEN2N1lVS2J1cE05V2RHdEJrOWJMenpkMnNZT3ZGQWxz?=
- =?utf-8?B?SzMzVVZHekxSaEpobmUvcWYxUlRLcy9vMWFic3dtQTRrVmZWNjhlY0RyT2c0?=
- =?utf-8?Q?3PMEfGrJ9JnQxpjSYL?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38b07157-55c3-42a7-b0d5-08df508a5723
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:38:40.8823
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 99SSj2IoN5gh4CM87paYom3CbpHvRS7W5a8MAw2bw5ludj/pk1HETB87sI020rvE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6419
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
+To: Vincent Donnefort <vdonnefort@google.com>, catalin.marinas@arm.com,
+ will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org,
+ m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: mark.rutland@arm.com, hch@lst.de, ryan.roberts@arm.com,
+ sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org,
+ thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com,
+ linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+ iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261111110738.872947-1-vdonnefort@google.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261111110738.872947-1-vdonnefort@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 04:16:18PM +0100, Marek Szyprowski wrote:
+On 11/11/2026 11:07 am, Vincent Donnefort wrote:
+> This series is a follow-up to the discussion that has started here [1].
+> 
+> When memory is lent to the Secure world via FF-A, CPU speculative
+> accesses from NS to the lent pages can still occur as long as it retains
+> a cacheable mapping to it.
+> 
+> Ideally, lent memory would be "no-map" but that would mean giving up
+> MiBs of useful memory, so let's try to do better with the help of a CMA
+> pool.
+> 
+> On arm64, modifying the direct map at runtime is generally restricted
+> because the linear map defaults to block mapping and splitting blocks at
+> runtime may trigger fatal page fault, unless the CPU implements BBML3
+> or the entire direct map was mapped at page granularity from boot.
+> Forcing last-level mappings system-wide incurs a severe penalty we want
+> to avoid. Instead, this series introduces targeted last-level mappings
+> for designated memory regions, along with a generic "lendable-dma-pool"
+> CMA driver to manage unmapping and remapping on lend/reclaim transitions:
 
-> >>         /*
-> >>          * We're using some static addresses that are not accessible by VDE
-> >>          * to trap invalid memory accesses.
-> >>          */
-> >>         shift = iova_shift(&vde->iova);
-> >>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
-> >>                             0x70000000 >> shift);
-> > Is this HW or software that is motivating this carve out? I was never
-> > clear on that..
-> If I got it right, the addresses below 600M have special meaning for the hw,
-> so it is the driver role to avoid putting generic buffers there. IMHO it is
-> not strictly a HW limitation and I'm not sure if the early mentioned
-> device-tree based approach is the right way of solving this.
+This has a lot of conceptual overlap with the ongoing CoCo work here:
 
-Is it a special meaning the driver setup and programmed in or a
-special meaning hard wired into the HW
+https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
 
-And what is the special meaning anyhow?
+Delegating memory to a Secure TEE should be the exact same thing as 
+delegating memory to a CCA guest in terms of kernel housekeeping - a 
+page goes into a different PAS and we can (and must) no longer touch it, 
+that's that. Shared memory is actually in the same boat too, it's just 
+"delegated" from a guest back to the host, and while the guest does 
+still touch the memory in this case, it's still a change of PAS (from 
+Realm back to NS) with a potentially similar degree of linear map 
+manipulation.
 
-Answering those questions will be important if asking Robin to add a
-reserved allocation to dma-iommu.c
+I appreciate that there are still differences, like some TEEs only being 
+prepared to share specific fixed ranges of memory, that justify some new 
+DT bindings and/or other specific discovery mechanisms, but beyond that 
+can we please try to converge on a single common abstraction of memory 
+state, rather than have multiple different implementations of the same 
+thing? Not to mention the potential for conflicts - what happens if a 
+CCA guest wants to interact directly with a TEE and tries to delegate a 
+Realm IPA through this standalone dma-pool mechanism?
 
-Who builds HW that should work with Linux and gives special meaning to
-IOVA anyhow :( :(
+To me this still looks suspiciously like all the previous 
+vendor-specific "secure heap" proposals in a trenchcoat...
 
-Jason
+Thanks,
+Robin.
+
+> 
+> 1. memblock:
+>     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
+> 
+> 2. dma-mapping:
+>     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
+>       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
+>       pages from the direct map and restore them.
+> 
+> 3. arm64 direct map support:
+>     - Implement the "lendable-dma-pool" hooks.
+> 
+> 4. OP-TEE support:
+>     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
+>       dma_zap_direct_map() and dma_restore_direct_map().
+> 
+> Testing:
+> ========
+> 
+> Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
+> under both SMC and FF-A transports [2]
+> 
+> static void dump_direct_map(const char *label)
+> {
+> 	printf("\n=== %s ===\n", label);
+> 	fflush(stdout);
+> 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
+> 	fflush(stdout);
+> }
+> 
+> int main(int argc, char *argv[])
+> {
+> 	int heap_fd;
+> 	int dmabuf_fd;
+> 	struct dma_heap_allocation_data data = { 0 };
+> 	size_t size = 1024 * 1024; /* 1MB */
+> 
+> 	if (argc > 1)
+> 		size = strtoul(argv[1], NULL, 0);
+> 
+> 	dump_direct_map("BEFORE ALLOCATION");
+> 
+> 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
+> 	if (heap_fd < 0) {
+> 		perror("open /dev/dma_heap/protected,secure-video");
+> 		return 1;
+> 	}
+> 
+> 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
+> 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
+> 
+> 	data.len = size;
+> 	data.fd_flags = O_RDWR | O_CLOEXEC;
+> 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
+> 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
+> 		close(heap_fd);
+> 		return 1;
+> 	}
+> 
+> 	dmabuf_fd = data.fd;
+> 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
+> 
+> 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
+> 
+> 	printf("\nReleasing dmabuf_fd...\n");
+> 	close(dmabuf_fd);
+> 	close(heap_fd);
+> 
+> 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
+> 
+> 	return 0;
+> }
+> 
+> [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
+> [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
+> 
+> Changelog:
+> 
+> v3:
+>    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
+>      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
+>    - move conflict check to flag-setting time in memblock_setclr_flag()
+>      (Mike)
+>    - Rebase onto v7.4-rc1.
+> 
+> v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
+>    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
+>    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
+>    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
+>    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
+>    - dt-bindings: Document arm,ffa-lend-pool (Rob)
+>    - Rework the Optee support with a separate ffa_lend_pool.c file.
+>    - use walk_kernel_page_table_range_lockless() for
+>      can_set_direct_map_range() to fix folded page table (Sashiko)
+>    - Add missing TLB flush in ffa_prepare_lend()
+>    - Disable hibernation
+>    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
+> 
+> v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
+> 
+> Vincent Donnefort (8):
+>    memblock: Introduce MEMBLOCK_PTEMAP
+>    arm64: Add support for MEMBLOCK_PTEMAP
+>    dma-contiguous: Expose rmem_cma_ops
+>    dt-bindings: reserved-memory: Add lendable-dma-pool
+>    dma-mapping: Introduce lendable-dma-pool
+>    arm64: Introduce direct_map_is_ptemap()
+>    arm64: Add support for lendable-dma-pool
+>    optee: Add support for lendable-dma-pool
+> 
+>   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
+>   arch/arm64/Kconfig                            |   1 +
+>   arch/arm64/include/asm/set_memory.h           |   6 +
+>   arch/arm64/mm/dma-mapping.c                   |  71 +++++
+>   arch/arm64/mm/mmu.c                           |  22 +-
+>   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
+>   drivers/tee/optee/protmem.c                   |  48 +++-
+>   include/linux/dma-map-ops.h                   |   9 +
+>   include/linux/dma-mapping.h                   |  16 ++
+>   include/linux/memblock.h                      |   9 +
+>   kernel/dma/Kconfig                            |   3 +
+>   kernel/dma/Makefile                           |   1 +
+>   kernel/dma/contiguous.c                       |   4 +-
+>   kernel/dma/contiguous.h                       |  10 +
+>   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
+>   mm/memblock.c                                 |  39 ++-
+>   16 files changed, 630 insertions(+), 31 deletions(-)
+>   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+>   create mode 100644 kernel/dma/contiguous.h
+>   create mode 100644 kernel/dma/lendable.c
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+
