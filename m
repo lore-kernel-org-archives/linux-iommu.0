@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299475;
-	b=yY3zoXgLsMeUfmg/Bsmq2HI5G3q3BOYR/OEYGdC3i3XygxYKyFte4DiFZQ4Hih8/DRiX
-	 VxVBk8zDm4O/MdCE8d1kmuI8h0d5epve/4Sggk+r68jKEaATv99rmCCvhFkSyCsrJ7ZE1
-	 A1tt/OBPWL09Z+eHmgWS/Rc6Q4mxKBl657dOIptwcfyE+z8xD+hildlU785Vm3NxkFqgY
-	 qs4paGupeWnVU6Hyi7gGArM1kWcLwZJ6ZCKF3InPcNiiNKLUsebNQ6+4H9YnxPRixyxvQ
-	 FP0T2D3us51LsoH7s3NImTyh1yIBQDmMqpNh1C+2SC8c1nw9fX3RPHkJPInuJ63cs0Q==
+	t=1796299484;
+	b=KJ6Zz7B9kVGOFld8NmP7p9q85GuhyqNF0wIa0bfYdERNAdjKysCd9TdqKScC/aWCz9kc
+	 w03Bb/1FCDph+JD7cBgD8r1Sw5e33HOz61C/kEJ1DUmY/7CIACsGK9rfv4n4VPEs2PBqK
+	 wdreGZkl88CYyHEIEUo5/xGKNrHdmZ3rgRF7UIxGgPZ89JB52tgQpW3ZWyEFAVvMpz0T+
+	 ZuQRoLsepirxqPOWCk09H3h3HQlCMMOzVe2FSmYEucCmpnGyP0u7rZ1KxVO21ekVovUhz
+	 QPuaK8YSyWX8tTHPjIaTcf/V1ZpxV/hDtr+IyiW8ie6siR/5EqoN5EvDbQ4jn6b0awQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=IakwPYZsYuPQSFLWMFYPRsJ48NKQAXnT2UAx+30rIFI=;
-	b=hD5I+BmQaF8fJJZ6UJZ1SXLlX29fT1jHz1Z7vEhq8udoAgY3qQmsCIoPAAaczSFcoH/v
-	 ln8EFGWrXsGZ2+PLDDo7VS8tvirw5qlLJngYuTWemZW3d8JwJfDazJJFc70TAzRT65Kpe
-	 WahT2OyjfRzWfRkKUD9d0uqBNSXNo2FH6fBDyHyfZWlvKutFDx1FNduNnWw6q37LGeSN0
-	 tpmA5qnfYXiDatVBgtQAz1xjFy8GfZeGpVQpg452c7F4M/04lZywIMp7WJCXfyMElKEtG
-	 nTM76KiCOZvCum/VC5Og8j5Jf8jkq5Pos8uvFyNHTUFBaqvEXp1T2XYRNXZCWZyTV/A==
+	bh=ll5a2bhaI6x+pyaqX2Mg3rD00XulPd4ajzvFPXWb5b8=;
+	b=eMI7tuDAlvUW7oYhk3xfL9650Dn4OTdjyaOPed7sJdZl3N+/0oSPcu42Mfnl5l9LN3lv
+	 93sQAkKb3OlQl/DZVBU7LM4fxydsYOPrlmT0ePN9PlsDIup7NzW4GLzKFyhAX9hBS32H9
+	 sOVGf6nyUBome1GKajYuCCMZIu6nwqztgNJ1Y+TpcfJe+DPystAlCPbgzmEaQvhY+uIMx
+	 weoHFput3zFCKWbvA9+qTiMn5VdtkgZWao77cLMJT59qsRDFC5qNWW76fOpqq6P7c20Jy
+	 O0H89JM4h7Cnd7H3CwBIvNWyn6PhayTlCU3RuzOIhvjt2hBb4oVWF0sjzcQCmqLBI+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oH9bGYMh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dLlIns/y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D07606A691;
-	Thu,  3 Dec 2026 12:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4FD606D157;
+	Thu,  3 Dec 2026 12:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oH9bGYMh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C372D1F00926;
-	Thu,  3 Dec 2026 12:04:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLlIns/y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1371F000C1;
+	Thu,  3 Dec 2026 12:04:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299474;
-	bh=IakwPYZsYuPQSFLWMFYPRsJ48NKQAXnT2UAx+30rIFI=;
+	s=k20260515; t=1796299483;
+	bh=ll5a2bhaI6x+pyaqX2Mg3rD00XulPd4ajzvFPXWb5b8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oH9bGYMhvgCh+lVJTrnPgt7rRbF+DYs9MaszASRICd8rAz7x8u2PzJ5NkDLIBlggA
-	 Q0DxwMbcq7uURnBfzjR69SmlYCk8Ecw5Dlvm4OQZZxuDn3Q+6UL4JtPNPEoFXsjEIC
-	 BGAuy2/xnwRBQppXvzC67IDH5IK8oixYrsmCtQHGnN2y/JFdunVWivUr0mJSQUQcSq
-	 u0dJPu2mAld+OEZWKtKrD238/uwpiHC0OMze2Ak1H2Lfl4YHTWK/phBfSmUqa0Frud
-	 Qq4qndsz86hXAD1eGYVyyO9LpxtOI4t4HJEvAdBKVJ1iprJhEIV0farMX4anPrq8BA
-	 ALX7RG6tLLicw==
+	b=dLlIns/yNOwZ+H2AxaQa59Q/oeqOTcK9KCY8eTt5NVwOSi8L+4tVY1ayUSkrXtYgW
+	 kGaLGyPBiQ9ZQvtVYdBNYbps/M7FvRMNNn5hhza/DorUUyKgBuTuHRhQSVTxO5KVR3
+	 JNYkwEcNBTlYrUw+rJwhcd/smx8WB3diTE6Ams38XC7sg7F0mzIUWYSVC5PDYZLS/p
+	 17CjGEhnIU/ryG0bGlDsFs6p4crZGD/hF64dSg9kRf5B1S42fUqXaNAtCPGR3E/qmF
+	 gzWCJRO0tLJoC0nyd0KR1UP5tOE0PMzj66Z0motQr8wW5VW6tMhk7hQlfEL9qOxumb
+	 08bcx/soNFr7A==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 11/33] USB: Add helpers to release unpublished interface claims
-Date: Thu,  3 Dec 2026 14:03:33 +0200
-Message-ID: <20261203-device-trust-core-v5-11-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 08/33] USB: Reject claims after interface registration failure
+Date: Thu,  3 Dec 2026 14:03:30 +0200
+Message-ID: <20261203-device-trust-core-v5-8-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,77 +122,66 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-An early USB claim can require disconnect even though driver core never
-bound the interface. Binding failure may also have cleared the claimant
-pointer.
+After device_add() fails, the interface remains in the active
+configuration, so usbfs can still claim it. Configuration removal skips
+unregistered interfaces and never calls the claimant's disconnect
+callback.
 
-Add release helpers so registration rollback and configuration removal
-can unwind these claims through USB.
+A driver can claim an interface before USB core registers it. If
+registration fails, reject further claims because USB core will not retry
+registration of that object. Changing the device configuration creates
+new interface objects.
 
+Fixes: 86d30741e480 ("[PATCH] USB: Usbcore: Don't try to delete unregistered interfaces")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/driver.c | 26 ++++++++++++++++++++++++++
- drivers/usb/core/usb.h    |  3 +++
- 2 files changed, 29 insertions(+)
+ drivers/usb/core/driver.c  |  2 +-
+ drivers/usb/core/message.c | 12 ++++++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index a03ea60edc50..9dd022c1ca15 100644
+index d902708416d0..a50403820285 100644
 --- a/drivers/usb/core/driver.c
 +++ b/drivers/usb/core/driver.c
-@@ -637,6 +637,14 @@ static void usb_unbind_claim(struct usb_interface *iface)
- 	usb_put_claim_owner(iface);
- }
+@@ -561,7 +561,7 @@ int usb_driver_claim_interface(struct usb_driver *driver,
  
-+void usb_release_unregistered_interface(struct usb_interface *iface)
-+{
-+	device_lock(&iface->dev);
-+	if (iface->condition == USB_INTERFACE_BOUND)
-+		usb_unbind_claim(iface);
-+	device_unlock(&iface->dev);
-+}
-+
- /**
-  * usb_driver_release_interface - unbind a driver from an interface
-  * @driver: the driver to be unbound
-@@ -679,6 +687,24 @@ void usb_driver_release_interface(struct usb_driver *driver,
- }
- EXPORT_SYMBOL_GPL(usb_driver_release_interface);
+ 	device_lock(dev);
  
-+bool usb_driver_release_refused_claim(struct usb_interface *iface,
-+				      struct device_driver *claimant)
-+{
-+	struct device *dev = &iface->dev;
+-	if (!iface->authorized ||
++	if (!iface->authorized || iface->unregistering ||
+ 	    (dev->of_node && !of_device_is_available(dev->of_node))) {
+ 		retval = -ENODEV;
+ 		goto unlock;
+diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
+index a738d03c23ea..a645858b25d9 100644
+--- a/drivers/usb/core/message.c
++++ b/drivers/usb/core/message.c
+@@ -1468,8 +1468,13 @@ void usb_disable_device(struct usb_device *dev, int skip_ep0)
+ 		 * bandwidth_mutex, we have to mark all the interfaces
+ 		 * before unregistering any of them.
+ 		 */
+-		for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++)
+-			dev->actconfig->interface[i]->unregistering = 1;
++		for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
++			struct usb_interface *intf = dev->actconfig->interface[i];
 +
-+	device_lock(dev);
-+	if (iface->condition != USB_INTERFACE_BOUND || device_is_bound(dev)) {
-+		device_unlock(dev);
-+		return false;
-+	}
-+	dev->driver = claimant;
-+	usb_unbind_interface(dev);
-+	dev_set_drvdata(dev, NULL);
-+	dev->driver = NULL;
-+	device_unlock(dev);
-+	return true;
-+}
-+
- /* returns 0 if no match, 1 if match */
- int usb_match_device(struct usb_device *dev, const struct usb_device_id *id)
- {
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index dfa48f43046d..1b2de58fd6ce 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -50,6 +50,9 @@ extern int usb_get_bos_descriptor(struct usb_device *dev);
- extern void usb_release_bos_descriptor(struct usb_device *dev);
- extern int usb_set_configuration(struct usb_device *dev, int configuration);
- void usb_put_claim_owner(struct usb_interface *intf);
-+void usb_release_unregistered_interface(struct usb_interface *iface);
-+bool usb_driver_release_refused_claim(struct usb_interface *iface,
-+				      struct device_driver *claimant);
- extern int usb_choose_configuration(struct usb_device *udev);
- extern int usb_generic_driver_probe(struct usb_device *udev);
- extern void usb_generic_driver_disconnect(struct usb_device *udev);
++			device_lock(&intf->dev);
++			intf->unregistering = 1;
++			device_unlock(&intf->dev);
++		}
+ 
+ 		for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
+ 			struct usb_interface	*interface;
+@@ -2279,6 +2284,9 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+ 		device_enable_async_suspend(&intf->dev);
+ 		ret = device_add(&intf->dev);
+ 		if (ret != 0) {
++			device_lock(&intf->dev);
++			intf->unregistering = 1;
++			device_unlock(&intf->dev);
+ 			dev_err(&dev->dev, "device_add(%s) --> %d\n",
+ 				dev_name(&intf->dev), ret);
+ 			continue;
 
 -- 
 2.56.1
