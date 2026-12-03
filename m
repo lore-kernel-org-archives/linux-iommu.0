@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299456;
-	b=qy5XL6AwphSZ4KrhCOe1zi13GE0NOF5AbHt/FpEGVpUdF5Q8UZ464ZRqjk5Z809CKuJm
-	 lE5VIg25hYFqtNYyKGYlZGghpbEi/YCAd1JsT07MS2oQwo1MBRHiBUv72ib2YU5yDp5Yn
-	 AHTyCpQDbvqCHgKqUKg5EK/CoDfuobkfKenDvZxTsSuHgs8893TqXOAGht/PUmKm7XtuP
-	 Z/v9VXNc0kHpmyeAWb6ynJ8Ln2oqYIZmYBgwRq/VnEXET+iGBMDVX6Ve/LB3MEn90jcLD
-	 mhR+7LwuBQ9ennLQU3H7eIIdAYIrK4RcN8D5C1BFTzUQc4HCS4vLokNpAjO3tQwStHg==
+	t=1796299462;
+	b=vMHIXAtYIQQLwTgDEwMHyOyuNaw0rkWbDUCDXdo8Yj0Zxv3HQ399fvxidQpt3Fbv/H0u
+	 w5P4sQm/uuf1rDWx3A3jOKqO0buSQMgk6RzUrk+2XzYrbgub6P/Fy2d2pLqV/it89f3U6
+	 TkUVifpD4kPQoY7kGTDB0gZn27MI2Hd0FT/+1DNppv8V/L8BvZFW174bluZxm7xZIan4X
+	 5MkouY13/9sZ6eDNON08gPkw427r5ZEhb5FtT0ks7Pxwr1ChDMeG696SaW+Ooe4M7xP6L
+	 xgca5ogO8x8QX7ex3Q8AKGhu3DdzdoKvgURe2T+30GvSJBgaRM4xjwfOKKS3m4rP4bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299462;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=IGzkv42454hgpwkCGCs2lF0tuk9nzzCiuD68E9MyKaw=;
-	b=F+D/ymPq3JWghcc6rCax4q+4E+moI9x4vTOEaU5MPHwELBhdPu0NGVLHk4hZCbv0oK+O
-	 jWoyoPh9eJGbx5eSsaEHwwBjzFFf6Z67RhRB7JlEQwoMwSRxMgTHy/flmRdjDElQHPnlJ
-	 1eWsAuzndsO92eyoMN1XKilvrnDVqaf/Yi6syA1hcJTGWuu3hw062TaA1RL1pns294E7i
-	 +HlzyN8LGzuIbrmh4j6uHNLcnoiUL32kCRNPjt8v3BM4teqNbY3pHGdmj+BturYLjYA5G
-	 jh3RNlCNFCdvYeCNv4D/YuXv4UEpo74ytQ/gQc7flh9yORnKsUIHnBviRf143zrOwNw==
+	bh=zYRk0Z3JkJjCV1+3rineSGYAuWTBHCz4IyiPSmBw3aE=;
+	b=SSsvAhJGPcEg/9EuJVhOrdhSBDtbqAWuuuX1q1VjwcIVLDNqhHhKy66hf3K5VG2bGr1/
+	 QBuinJvvvYVzaEEVRmu8af13YEqne9ccYogZhBCAN3tpvbtzkoklXjeA0SuFAYrK0nLf1
+	 RA+YgMAdpDwi+G4VwJcGG1FJA06rzctYBkWJccFdvw8+TGKiCcqkEN0UVqWok4TnSPhfU
+	 yl02GwS/kV3+mgV05xz1YD5AEwp93bAtPG/rSubGSnRpCx48lT5TXg1/a5xX1SWACCm2J
+	 qJFjtIdEsI5Q9kFXhyCiJ0HQNw+tKHPDVP6o/NIctUVq1ncDKXs99Vb8z5iBy2rutZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPxri3Fa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfDM73up;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1B2606A691;
-	Thu,  3 Dec 2026 12:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E008606A685;
+	Thu,  3 Dec 2026 12:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPxri3Fa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049241F0092A;
-	Thu,  3 Dec 2026 12:04:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfDM73up
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E0A1F00899;
+	Thu,  3 Dec 2026 12:04:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299455;
-	bh=IGzkv42454hgpwkCGCs2lF0tuk9nzzCiuD68E9MyKaw=;
+	s=k20260515; t=1796299461;
+	bh=zYRk0Z3JkJjCV1+3rineSGYAuWTBHCz4IyiPSmBw3aE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IPxri3FahzyqLXt2fjFJJQuLv77j97TYKzAk00ORc653zg1qITL1yPAz4pczyGkh8
-	 lgnno2/rty8lK6GY5tJ8rdIh8pgKPHOxZWI5EFJmOWX824t4O3RWn92lMtQV/fuDFX
-	 MYx+k1/Z2VHrn9FL6hgCX4ERFriv7h0VUu3BkdzC/nG+h7R56G8b2gRazE5xGBhrVN
-	 Yv3M0YcwhT6hxyHpICTOK1sP11iZfmK5HRwlKZ3Vlx7dACa5+KTUd1bUdG7dbKOwdS
-	 ArLbtrl2zXycWy49nZ/zXJh35fKb/B+ELGaa+VHZ/TKX0wkUotQ9CT2loK7eI7H3pn
-	 OgeHS/8ktRaKw==
+	b=ZfDM73upp0pZrPZy3etTvMbccqVDUbQC8iYUtZmkEXfWyIuRYulQXLfv6FqA2ouDb
+	 /4mQxDqG/BFTAxR8TTWiXdG3Mjgu5YfMx6hRb9W9X/4jtpNlfMN1KknF9rIlsQxz10
+	 YP0jLDo4ldaRWOpndxDC/TgQuPvN8TKHu7Ed1nXLXoS2ANqwhHuYDkLzhBY6n8/pIs
+	 vJfVHa2Jw9sUbrLoR9RQjAgbphkYcMRGR12dZEGLlwvX06LIQNOPqERGRZEWbKw1NT
+	 mJC8Ln1afBlBOf0A9KbnYcMDUCmP8pFHMd93GJDOldIU6+VWc0s/hb2O5CAA49JsNA
+	 FMBgF0M2qohoQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 05/33] USB: Reject claims of DT-disabled interfaces
-Date: Thu,  3 Dec 2026 14:03:27 +0200
-Message-ID: <20261203-device-trust-core-v5-5-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 07/33] USB: Release interface claims according to binding state
+Date: Thu,  3 Dec 2026 14:03:29 +0200
+Message-ID: <20261203-device-trust-core-v5-7-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,40 +122,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-USB core skips registration of DT-disabled interfaces but keeps their
-objects available to sibling drivers. A CDC-ACM control interface can
-therefore claim a disabled data interface: manual claims check USB
-authorization without checking Device Tree availability.
+A driver such as CDC-ACM can claim a sibling interface before it is
+registered. Disabling USB bus autoprobing between the claim and
+registration leaves dev->driver set without adding the interface to the
+driver's bound-device list.
 
-Fixes: 01fdf179f4b0 ("usb: core: skip interfaces disabled in devicetree")
+Releasing that interface through driver core then attempts to remove an
+unattached list node, causing a NULL pointer dereference.
+
+Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/driver.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/usb/core/driver.c | 37 ++++++++++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index e1de348cc0ca..735ae3310b45 100644
+index 735ae3310b45..d902708416d0 100644
 --- a/drivers/usb/core/driver.c
 +++ b/drivers/usb/core/driver.c
-@@ -28,6 +28,7 @@
- #include <linux/device.h>
- #include <linux/slab.h>
- #include <linux/export.h>
-+#include <linux/of.h>
- #include <linux/usb.h>
- #include <linux/usb/quirks.h>
- #include <linux/usb/hcd.h>
-@@ -560,8 +561,8 @@ int usb_driver_claim_interface(struct usb_driver *driver,
+@@ -612,6 +612,15 @@ int usb_driver_claim_interface(struct usb_driver *driver,
+ }
+ EXPORT_SYMBOL_GPL(usb_driver_claim_interface);
  
- 	device_lock(dev);
++static void usb_unbind_claim(struct usb_interface *iface)
++{
++	struct device *dev = &iface->dev;
++
++	usb_unbind_interface(dev);
++	dev_set_drvdata(dev, NULL);
++	dev->driver = NULL;
++}
++
+ /**
+  * usb_driver_release_interface - unbind a driver from an interface
+  * @driver: the driver to be unbound
+@@ -631,27 +640,25 @@ void usb_driver_release_interface(struct usb_driver *driver,
+ {
+ 	struct device *dev = &iface->dev;
  
--	/* reject claim if interface is not authorized */
--	if (!iface->authorized) {
-+	if (!iface->authorized ||
-+	    (dev->of_node && !of_device_is_available(dev->of_node))) {
- 		retval = -ENODEV;
- 		goto unlock;
+-	/* this should never happen, don't release something that's not ours */
+-	if (!dev->driver || dev->driver != &driver->driver)
+-		return;
+-
+-	/* don't release from within disconnect() */
++	/* Avoid recursive locking from disconnect(). */
+ 	if (iface->condition != USB_INTERFACE_BOUND)
+ 		return;
++
++	device_lock(dev);
++	if (!dev->driver || dev->driver != &driver->driver ||
++	    iface->condition != USB_INTERFACE_BOUND)
++		goto unlock;
+ 	iface->condition = USB_INTERFACE_UNBINDING;
+ 
+-	/* Release via the driver core only if the interface
+-	 * has already been registered
+-	 */
+-	if (device_is_registered(dev)) {
+-		device_release_driver(dev);
+-	} else {
+-		device_lock(dev);
+-		usb_unbind_interface(dev);
+-		dev_set_drvdata(dev, NULL);
+-		dev->driver = NULL;
++	if (device_is_bound(dev)) {
+ 		device_unlock(dev);
++		device_release_driver(dev);
++		return;
  	}
++
++	usb_unbind_claim(iface);
++unlock:
++	device_unlock(dev);
+ }
+ EXPORT_SYMBOL_GPL(usb_driver_release_interface);
+ 
 
 -- 
 2.56.1
