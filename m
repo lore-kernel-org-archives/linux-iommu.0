@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796265483;
-	b=wDfIvPSzMx/b5vbWDtK+RtvaAiuZpraJdTnEi8RjG9K1Me5rrpuTCI6SKuCgugvOakoh
-	 RnMS6/uVJmUHaCRDwWRVN/J4D+0n8rO1vcTacKuO4QITxz00msoZ2wWgJL7GA38RrlsAF
-	 TKHAuYTFy8CSClsuvf4uXQsk8FdE3PJr8PjiMNfaq7fiLFvunuH7r+xtxnPK/2QJnmE1+
-	 iY9y6U0tGvPSuzgLA5bX504UuiAbxKg5LINRulixtqogWNuWlc3T1UvHNGsymSxxBdRec
-	 5CyCClwsqxWt0Z1Z1tVlgvg0zHuHU2zzwTWkXd8QglFPJzQVT+5W7HojPE4ZNrZojgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265483;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/buyQf7DLUD7LG9jU2ut/NMXd4UM8jo9r37avJo51is=;
-	b=1r496a9HcT6ijEp6me0OW+BxaPdRMLww+B3oJkep/+N2g9FHxXIPEf0UKN/z+mFppAR/
-	 yGP3roiZmUKe29n+XHd0KKSgP0fkdKFiyLhO6h4c19knAGONAaPq4MSw69qX3W/nbD1hn
-	 r/gEOz50jEIfJkoM+OZdR8e2L279FzZLySwUWt8scpkeH4hmhiQZKD2E1KRCh72YwPxGx
-	 4X5qgigZM89Bi9/DOdK6OZcjxAumVSs7OvAa/GaLj6nb7IVeoJTc8AaEtqQ+w+/Q4N4ke
-	 9Xi0UKzri890wW/oxGbPGPTj/XN/9oSlSOqIyXUK0afg8rhi8hRKGLwL+TYtZJibL/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgtNnCXp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796266161;
+	b=jKdaib3Bp2Fdt9OWyB7Iul62WS9SaBH5fFvfDN/l+xjF01/seorncTEm07ms1mJ8wZ/1
+	 u/oTSnPvj2RQfnC4omeyCQjjjKXFL/YhFic5CVnXWReDPbDmLgh7Tn7F6skRjNnZqsImz
+	 4frKV7H8jtQ0OZeF6xY/ImfkpzusovqmVe9qmw4EuXNfmQ4TVY/E/HamvKTDHQkVuz7h2
+	 dVn1wJ9NNaqYo3q6LGL/n0e4s+9XfkPegZODrpukzAzXbUbCP3WNAlsFPp2dY0hjam6js
+	 dcImnJl++6kh3EC7Q3EZvlrHnSxRd8b8tSMR0l9uPRbHQTLPoDamyMa8zsGNn+CSr2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266161;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=l7SzNh44PtZsQ+0ceUZal5J8f8kASFQytejGVdT25Uw=;
+	b=LqBxK4gdT44EyREQJVEw1aEojkv7Mq92FZE13ZDl5T5im4HqeIf9/+NPvchoM5HniCR3
+	 QL3KePRolJsOOdXgvl5ml+EkAlxIR494OtRYf5fBIi+5VG172EU3EBDORJSS4v7GvM3aB
+	 K4/3mge5MdsVyfag2q788HQHFSBZEaRLJgd1ORwFKRK3xuvr8dLLNKBOjaKrnSQDnt9zh
+	 j5HT6LpGaM5S+7Iqp8bU9xEnQwAFbbRJhKoXmBAyDGnXWu9nel9xojeFlUsfIW/WEgJLq
+	 cPhP3jJ2RDNAhRzGIy7m3f23CIjk1+A6D6A9uClrZq8YfOXyiG+rQ4qmSWmmgNZRqXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b71GFWml;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BA8606A330;
-	Thu,  3 Dec 2026 02:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3165606A32C;
+	Thu,  3 Dec 2026 02:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3165606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgtNnCXp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796265483;
-	b=vrG3kqHHUqLMQKZSWz1lbrSorYQTH0kFw5oUIm4Wi6JzGfT3nb2MhpWYsndJ1omoABlY
-	 t6NEOTX6TlBEjioPy6qPXsqq/K3XytHIe1T8ActDo52RoTY8hmc7ZFUv8ltx7GxbjrjKN
-	 XwBsqSbwnLPjsKSiGu2v5/mzALlZD25XVT89T7TIa8NCFZW698S4ihSB8VE8RR63ITkv9
-	 ouIdO86y3RczumvhhdigHnBc7j4gUM13Wg0dIgZ7Ff1/ONCsLsj4WskH6I5RjxnS//p3T
-	 sLuMQ6RszNfijM04voVrs5jh8KM2W5HScLdTKyhWzCGA68khCastGfBNrfyQYOv/Gbg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796265483;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/buyQf7DLUD7LG9jU2ut/NMXd4UM8jo9r37avJo51is=;
-	b=p/vepuYbe+Q5azIVzp9ihymB8NUVTeEuxJpemICkJrD+vFSZK7oJ3jv2zy/LTSdg9M9l
-	 M8AAEP7WYD5s8R5mPqY3QYjDk2hZ7uVp7Q47QHGgWGUX+EHInJzL6vv6N1oUHcJLoDsuF
-	 t0NJEFMDNIOWoCkTo8F7xeZM9tXOU15vNM3as3IqjJN3YPZQsw5Z6VNwjoAH/e50xmJGF
-	 pWzsxPwsecalKLjDT4aVIviAi8N/u2Kpcwpeoc55TRuvBv88bC0f2nPOFQVrlY7NYo8TC
-	 3CQIFqq7r5/JsTsplMu4BE4XKoSgCBB1wDZn4/2oJECNNlrrHmRuty6uQuj8F0lRfDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 10BD01F00898;
-	Thu,  3 Dec 2026 02:38:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796265483;
-	bh=/buyQf7DLUD7LG9jU2ut/NMXd4UM8jo9r37avJo51is=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GgtNnCXpigVTvD6sqWtFe+Q9oyFWjyzG3l0X776KFc1lkdGGpn+FYeiAq2ECjv3me
-	 NRXJcBLkc6yNkdoPS+xpQB6fkMep5F1VydO30dKySR5xXqS26Xz4NNhlNuGRevVN1H
-	 fyB69G/eKv/K0fTkrPS/1mvK/94EcdmFzBIn+9qju/KkhA4eZr4EM71q1g9YPsWJzP
-	 EtzZ9wcrK1j1/EvLM9MOxQZHjl2EHgjCj7o93vp8xNfUcK/rapb+DSKPAaKw1nmOTz
-	 wi/9N3T6lQoR65aoMZPAz9E0GYI3XI+Ei+ddVHzplhXaVVqvdZmf3VRWzYuIKyytuz
-	 m/xQhgsJEYCtw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C6554F778;
-	Thu,  3 Dec 2026 02:38:01 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 02:38:02 +0000
-Subject: [PATCH v2 2/3] iommu/rockchip: Fix the poll period and timeout of
- FORCE_RESET
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b71GFWml
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796266160; x=1827802160;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=l7SzNh44PtZsQ+0ceUZal5J8f8kASFQytejGVdT25Uw=;
+  b=b71GFWmlwny2DXX9PBW67CD4v8MWHZYg7orEnqziCx3SuUl6y68Ub/oA
+   mEXyMk5U1sEtNZumWSMuXtcSRZcnhpraGQf5YfaY/L2ocxVqPuuALHvvq
+   yqRnWa98SRy5qW6GEv+J1T9T78M6AJy9Kym2wyhROQaxbKRKwLWm6kxB7
+   4JV2MyH4mN8FU8+tdxDDo7cFCmX7kxY/H3mPTQYvUaymg5fS2VjXWEonQ
+   bjz8h/3JQ6GtQVHXvehvAVkU+fvmDHFvuy+B78qfvqz7Cqzqw/DIT9GPb
+   NZjiIDV4ZJdHj2itrWmuVa6a7bgFBb42an3dc6vPUcje7jPjuCMHtFRqX
+   g==;
+X-CSE-ConnectionGUID: Z2SBC0YURMyMlTYj1jXImQ==
+X-CSE-MsgGUID: 5CUU/HrdSIGWZmQpnUG15g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5106976"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5106976"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:49:20 -0800
+X-CSE-ConnectionGUID: rD3fU+baTOmvF76Bj07axw==
+X-CSE-MsgGUID: BdnIc+u2RWSun+stYnEvJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13627738"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:49:11 -0800
+Message-ID: <a2173358-0a3f-4327-9dfb-89caeaf08440@linux.intel.com>
+Date: Thu, 3 Dec 2026 10:49:08 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -83,61 +72,255 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-iommu-rockchip-faults-v2-2-40e11e3132ef@gmail.com>
-References: <20261203-iommu-rockchip-faults-v2-0-40e11e3132ef@gmail.com>
-In-Reply-To: <20261203-iommu-rockchip-faults-v2-0-40e11e3132ef@gmail.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>, 
- Jeffy Chen <jeffy.chen@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796265480; l=1162;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Eir+xKSXf/1V7vrpxTRUFX+BQ9KwhboUp0ME+ssaoME=;
- b=MkST9KikDlI2EhqEXNVaqcr9ETLV0MPHcmNLwP75bmFt51Aqw9C7eu5tF+u7NwTJsIWMT/uhl
- relOEe21MjsBzI2iKuEQ/BE/4fHB7sJZIZSB86xmaE06Rt9R3aJHhod
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-11-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
+> while a function is in use. Validate the function's TSM association and
+> increment PF0's dsm_context_users count on get. Find PF0 through the
+> same function and decrement the count on put. Reject disconnect with
+> -EBUSY until all users have released it.
+> 
+> The caller must prevent removal of the function between get and put, for
+> example by keeping its VFIO device open. No per-call allocation is
+> needed.
+> 
+> Cc: Bjorn Helgaas <bhelgaas@google.com>
+> Cc: linux-pci@vger.kernel.org
+> Cc: Alexey Kardashevskiy <aik@amd.com>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   Documentation/ABI/testing/sysfs-bus-pci |  1 +
+>   drivers/pci/tsm.c                       | 79 ++++++++++++++++++++++---
+>   include/linux/pci-tsm.h                 | 14 +++++
+>   3 files changed, 85 insertions(+), 9 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
+> index be9126e56894..2906257eb610 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-pci
+> +++ b/Documentation/ABI/testing/sysfs-bus-pci
+> @@ -660,6 +660,7 @@ Contact:	linux-coco@lists.linux.dev
+>   Description:
+>   		(WO) Write the name of the TSM device that was specified
+>   		to 'connect' to teardown the connection.
+> +		The write fails with EBUSY if the TSM is in use.
 
-rk_iommu_force_reset() passes the 100 ms timeout as the poll period and
-the 1 ms poll timeout as the timeout. A reset that is not done at the
-first read sleeps 25-100 ms, reads once more and gives up.
+"In use" is vague for an ABI document. Something like "while any
+function managed by this DSM is assigned to a TVM" would tell userspace
+what to undo before retrying.
 
-Poll every RK_MMU_POLL_PERIOD_US for up to RK_MMU_FORCE_RESET_TIMEOUT_US.
+>   
+>   What:		/sys/bus/pci/devices/.../tsm/dsm
+>   Contact:	linux-coco@lists.linux.dev
+> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
+> index 1423c64dc9c8..73f16a9a78ef 100644
+> --- a/drivers/pci/tsm.c
+> +++ b/drivers/pci/tsm.c
+> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
+>   	return 0;
+>   }
+>   
+> +/**
+> + * pci_tsm_context_get() - Prevent disconnect of a device's PF0 TSM connection
+> + * @pdev: PCI function whose PF0 TSM connection must remain active
+> + * @tsm_dev: TSM that must manage the device's connection
+> + *
+> + * Verify that @pdev is connected to @tsm_dev and increment the DSM user count.
+> + * Each successful call requires a matching pci_tsm_context_put() for @pdev.
+> + * The caller must prevent removal of @pdev until that put, for example by
+> + * keeping the VFIO device open.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	guard(rwsem_read)(&pci_tsm_rwsem);
+> +	if (!pdev->tsm || !is_link_tsm(pdev->tsm->tsm_dev))
+> +		return -EOPNOTSUPP;
+> +
+> +	/* The device must be connected to the TSM requested by the caller. */
+> +	if (pdev->tsm->tsm_dev != tsm_dev)
+> +		return -EXDEV;
+> +
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	guard(mutex)(&pf0->lock);
+> +	pf0->dsm_context_users++;
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_get);
+> +
+> +void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	down_read(&pci_tsm_rwsem);
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	mutex_lock(&pf0->lock);
+> +	if (!WARN_ON(!pf0->dsm_context_users))
+> +		pf0->dsm_context_users--;
+> +	mutex_unlock(&pf0->lock);
+> +	up_read(&pci_tsm_rwsem);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_put);
+> +
+>   /*
+>    * Note, this helper only returns an error code and takes an argument for
+>    * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
+> @@ -381,7 +426,7 @@ static void pci_tsm_unbind_all(struct pci_dev *pdev)
+>   	__pci_tsm_unbind(pdev, NULL);
+>   }
+>   
+> -static void __pci_tsm_disconnect(struct pci_dev *pdev)
+> +static int __pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+>   	struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+>   	const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
+> @@ -392,18 +437,29 @@ static void __pci_tsm_disconnect(struct pci_dev *pdev)
+>   	pci_tsm_unbind_all(pdev);
+>   
+>   	/*
+> -	 * disconnect() is uninterruptible as it may be called for device
+> -	 * teardown
+> +	 * Refuse to disconnect the link until all contexts have been released.
+> +	 *
+> +	 * disconnect() is uninterruptible as it may also be called for device
+> +	 * teardown.
+>   	 */
+>   	guard(mutex)(&tsm_pf0->lock);
+> +	if (tsm_pf0->dsm_context_users)
+> +		return -EBUSY;
+> +
+>   	pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
+>   	ops->disconnect(pdev);
+> +	return 0;
+>   }
+>   
+> -static void pci_tsm_disconnect(struct pci_dev *pdev)
+> +static int pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+> -	__pci_tsm_disconnect(pdev);
+> +	int ret = __pci_tsm_disconnect(pdev);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+>   	tsm_remove(pdev->tsm);
+> +	return 0;
+>   }
+>   
+>   static ssize_t disconnect_store(struct device *dev,
+> @@ -425,7 +481,10 @@ static ssize_t disconnect_store(struct device *dev,
+>   	if (!sysfs_streq(buf, dev_name(&tsm_dev->dev)))
+>   		return -EINVAL;
+>   
+> -	pci_tsm_disconnect(pdev);
+> +	rc = pci_tsm_disconnect(pdev);
+> +	if (rc)
+> +		return rc;
+> +
+>   	return len;
+>   }
+>   static DEVICE_ATTR_WO(disconnect);
+> @@ -768,10 +827,12 @@ static void __pci_tsm_destroy(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+>   	else if (tsm_dev != tsm->tsm_dev)
+>   		return;
+>   
+> -	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev))
+> -		pci_tsm_disconnect(pdev);
+> -	else
+> +	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev)) {
+> +		if (pci_tsm_disconnect(pdev))
+> +			pci_warn(pdev, "TSM connection is still in use\n");
 
-Fixes: 0416bf6479ac ("iommu/rockchip: Use iopoll helpers to wait for hardware")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/iommu/rockchip-iommu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This will cause leaks and use-after-free. A warning is not a good
+solution for such BUSY case in a cannot-fail path.
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1509b4527be9..103e1f957260 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -536,8 +536,8 @@ static int rk_iommu_force_reset(struct rk_iommu *iommu)
- 	rk_iommu_command(iommu, RK_MMU_CMD_FORCE_RESET);
- 
- 	ret = readx_poll_timeout(rk_iommu_is_reset_done, iommu, val,
--				 val, RK_MMU_FORCE_RESET_TIMEOUT_US,
--				 RK_MMU_POLL_TIMEOUT_US);
-+				 val, RK_MMU_POLL_PERIOD_US,
-+				 RK_MMU_FORCE_RESET_TIMEOUT_US);
- 	if (ret) {
- 		dev_err(iommu->dev, "FORCE_RESET command timed out\n");
- 		return ret;
+> +	} else {
+>   		pci_tsm_fn_exit(pdev);
+> +	}
+>   }
+>   
+>   void pci_tsm_destroy(struct pci_dev *pdev)
+> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
+> index 6fe3d0ea875f..38b03d71e3f3 100644
+> --- a/include/linux/pci-tsm.h
+> +++ b/include/linux/pci-tsm.h
+> @@ -110,11 +110,13 @@ struct pci_tsm {
+>    * struct pci_tsm_pf0 - Physical Function 0 TDISP link context
+>    * @base_tsm: generic core "tsm" context
+>    * @lock: mutual exclustion for pci_tsm_ops invocation
+> + * @dsm_context_users: users preventing DSM disconnect
+>    * @doe_mb: PCIe Data Object Exchange mailbox
+>    */
+>   struct pci_tsm_pf0 {
+>   	struct pci_tsm base_tsm;
+>   	struct mutex lock;
+> +	unsigned int dsm_context_users;
+>   	struct pci_doe_mb *doe_mb;
+>   };
+>   
+> @@ -165,6 +167,8 @@ int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u32 tdi_id);
+>   void pci_tsm_unbind(struct pci_dev *pdev);
+>   void pci_tsm_tdi_constructor(struct pci_dev *pdev, struct pci_tdi *tdi,
+>   			     struct kvm *kvm, u32 tdi_id);
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
+> +void pci_tsm_context_put(struct pci_dev *pdev);
+>   #else
+>   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
+>   {
+> @@ -180,5 +184,15 @@ static inline int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u64 tdi_id
+>   static inline void pci_tsm_unbind(struct pci_dev *pdev)
+>   {
+>   }
+> +static inline int
+> +pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +}
+> +
+>   #endif
+>   #endif /*__PCI_TSM_H */
 
--- 
-2.55.0
-
-
+Thanks,
+baolu
