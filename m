@@ -1,126 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318968;
-	b=xes4obPSK065HcBVHHk4clygD3XoqUNL0RmrbjOwALmDFMBZXY49WZOZ/C8Noix5Wd8L
-	 AQNMYDlzhh6vDzYJgJbP9lF6wmJj27rHvnzhMxO+xsPkM/uGiLOr6JhPMqAk62LM6+VO9
-	 4SBq995z6TjwRhXkqSXYm7NayBLAY/tsTPZI8tW2df9JA8hCr8uXmX+aTZRC60IQdWgiQ
-	 szYNTBwzhhr+8NamILAmgoOY5PDe940OuLvy3jafUkNDmKwVuhZUVcjZoMJT9I4psDMlJ
-	 bXeMIHjeK60DSSZjBAqz0a9lz8VE1gftet0fOCe5dLbSIzknbAdhEuGTXXYPvHsC4bA==
+	t=1796319551;
+	b=3Y8NkCYonP8g5p1Jns+qT7Stg8wp1uCZN10OC7mWMzFE8kYZmU9RkRs3Qd3DteHhBaWC
+	 Ebc3V287Vw5WxoySmCFoXoDn5xZoY2ptT18S9ijHznOsdJNDOFeREaY/sfTN+NzVg01Ez
+	 oQx2xSTPd4Pchj0BSdj7hkcbp/pa296EBPyDM8zPbD+xxm5DnIBVJz15tCzvbEhtW2j/V
+	 lPQP289U6UHcrKBH38dumejHxY0GI7FmQFalvQC7xo2LWA2pKfbeL0u80gULVGiPN0pKB
+	 8F8C9wLvP3yllNMDTaQLbxiT6+hRo7+MTmCDpLN8jJw78ymeKQgMpaEZAp6XOGtu72Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318968;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=;
-	b=DTqcDSKZxLMWVDM6+FRDYVBAJBQPQHbMSnnE5gzX3ilCO157+oSNyr5p+Jp/V02rhvAn
-	 yVdvyzj4xXse9kaB00w8A8i3cg8BPtVqwom9TM9UuF+/asotOpsb+4eHw7uVavA8khUbO
-	 N/HuL5O/jRJubdOwUulk9q6BSH2pYXH3TQbaLmAUogrCSccJ/DUUffk40cbY20DMbAvPV
-	 sLn/Bumdnm3ziot80MLvBLKKJRkmMyFxvOFhOJQkMi4yZL4TC9fCPYJFuL8kcgXruyKaw
-	 oBEtXtWfLhlhDZ9+6Nq1LYOadDOMvRnrGa62KBrgNlnk0wdQqXgJHg0gGbA8xcchwLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319551;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/33f2Rl5k1qrNqmq0Tb+jopzMIQSy9NV1hSeHIKFdDc=;
+	b=c/qW1QGjBTEXdZ/Uf2d6iF4m69MkO19Pqpt38iBAv4OpfF1n77skWIm2sZpsgyoEVryx
+	 U05wr4853AfVhRdrnxXS1Cx2NUrPn09wuSbt80uQb3aKu/uWuXXFDE6/7q+Ul4eLIDDcm
+	 jEAq8q5I7hQVb1zhEAVsoZz3CTyzu2xre8Tb4SLmYEbY2Zgk1LiT6LzOmjyWd7TYsArKG
+	 D3XkK3P6ZMaqJSGaOLZU10hpVYbSnUNstIgH/qy/2y3fqteFsrfPIE24/Y4gyPwPstYEE
+	 7msN8nIailbNBjqbk2h07FfOmvM4AJkYOECKLaI7Db6+vD7Q80LEJdiCk/DFZ5MDiRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="d1La/KmL";
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A62606A32F
-	for <iommu@lists.linux.dev>; Thu,  3 Dec 2026 17:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A62606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bYJuUrUn;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 994BD606A322
+	for <iommu@lists.linux.dev>; Thu,  3 Dec 2026 17:39:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 994BD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=d1La/KmL
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DDD317A0138
-	for <iommu@lists.linux.dev>; Thu,  3 Dec 2026 12:29:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 12:29:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796318965;
-	 x=1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=
-	VGc4+yN2Zw3FquNyAFHfqeBBEiZ6fE6m1G1FUTSp91XuYRUEp89nLzmpcZDMfOVs
-	8eUdMiBYJqDGpHPN/509cDfTQOgkMpKM8wQh3QtrI0kkOV7vJ29b1x/D+gFU5gzy
-	A2liSINmSHNw/Hz5MtkWrbe1kU/l1QSQL+0sgRHNrGUc07ff49YLqEQCT3S3Z+Qa
-	oROZK4eqy8pn3VxOifmfUlfB2HIA4uiX0hpXcW0cK/VT0GNc0+p3dGPZfOq5Wb77
-	hWKsFwxC9A/vGb6Z9GTxeIpk6B+0Lc13GO4Of59Cb7+RSj/AH5/BF13vlpoQNdQi
-	q3wrfWP+IzXhTnaZ/TK4xQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796318965; x=
-	1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=d
-	1La/KmLhxNgAux8Myo7X1SQXRjPcgLPVHkx7XMnH9BXwLX7EYwTrNi/RuvVTO13r
-	az9qNG1MFmOPJSDU8qIWZQJ7wStU9/iFzBiRSLblEetzq2Mb56S/71td3J5fKZdq
-	oMi0rqRRRgDTLWdXk03ymSrnH0G5KYq/eExuOs3IgEYL3JzIwGX7Ozk8p9iAGP7Z
-	mM42PL7BVqPiM73NbHg1ATfc2DM9xL4J95pctiQr+UKFmpxwVLAukD9K4fYMcZzf
-	ohXwTil9h65ZWgLq7+9eun4/GVm8rYfrjYkYxV0mGvqmk6Ss8ZvgqEUrGzE67Cod
-	EEtSlILF6BzJ0EsISE+3w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796318965; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:BH6xnEo77/E9fOcAcVfC4D4dXVftme+2lc/B9q8xoMsYVSf
-	jXOyR6XxFLvJdFMz/G2lkbeuRGHpzzwSCIYmk5CGAk+ydZH+qHZZma4UYzPj5PXc
-	4xMYMgpOSPTYk8zz3I8HslzSSMZndTTN5qrlmrt45mREzTkuQSOsN5LoLYcHf/Pb
-	rKA+9oSDYpswUn29KvWWGu3miRzfyiAvvK6/7LzDvm3pp0TqlE5b+ZQW3SnLvXi9
-	HwEaXTDUamglCj3Dga6P/7zIL2hAMxs+EvSxYDGuthdYqZpyhyzBKdeBWxLmrJxG
-	ai4+8/uO8KPugh37jbcTR9ix/WbwA/S6beXcXig==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mzpoZGq48JXPGLRAf3VOSrAVUzD2wUDR0Y2CVFHMbtQ=:NvTTgRN9B8L4rlfq1gXId0LrHyodd22ItBjpKQo6uT0=;
-X-ME-Sender: <xms:9KYRazUGnibz-xUWqxYgFe3rHdHIzF_seC2qlM8jGHF5ZEmbRlSpwA>
-    <xme:9KYRax_BImxiOwX43Wo3_9zqyDE4FrwAE9Teo0hfl8PLmYDDx-AqnGBWZILL2b0p7
-    JjSSbD_J75N96QPKBlJ188HD-QK3eceQV0qTS2IvcZytb-P3jzFHHrD>
-X-ME-Received: <xmr:9KYRa7o10qv3B8PA4YtiqQ39yTwBFVsLB0ct1cL0iENmpii-VDt08F1y1nlaLnkyz7OZoZtrS-Re4By8Wy0>
-X-ME-Proxy-Cause: dmFkZTFkPidiWVZSrLZFycZG9fF5FypzypnlGjHveUc5AX+9219wASrFOa+JouFp/17R9+
-    Ft5/ZGWUEwbUuz0B0W1Vgp2kn7YINlsV9bvjyAZUuN70VBCQUpZfrziftKd7HKBLkgks8/
-    B1Zr9G1y3Jk141BZg+GsWiUedXmkq1aGR8/mFeJeKwRstJXAqxlXnR3BOdp2bdSKLfLupz
-    nuL8eC8Vp67e9PRdoQt/GOjy5XM3CG5YV69H23CalUXc2mSBWPz50ZoUvFPxwpM9JSKCW9
-    2s23Fs44JYt+l2oP4SCy9YLK5W9kc/+giAYXgtydc+IVDGVzkH4tPj70pVv2TxuUFN5PhR
-    bSR7Jf2X8I3SHmH204B4ebHT9ESVHe2o4DWzLWNFP4gU6o05yKpiOAmIBvxT0xdGy8lSfi
-    0S5CdzvhICFb40Oyav4sWFf1fFPqjRb6piyflJwwExn0yyT9OKzITObw6hu2DxBiTr4oJF
-    h33qOaxaQnmtsqmWuAiXXkSg3uB+HI0m8kwAzTyqHUhIsBya8unnqfRIlYhLBVMZ5TKcUm
-    Qv7Mt9W16cGr0vxU7BEu84D2Zyt4gYF7N4KAqDDBp32p6+T4UwBQ3dvIjJa3mZDz5CPyXz
-    a1lOMxFwtn1ISQNifewK4oy1A6TwNXVNKD7R49NvYeP+CbELyPWQd8aWxOZw
-X-ME-Proxy: <xmx:9KYRa8Kbqz2feUDN6DNYcHed9QzL38SxrRJ2fSDaxbnxByL0EBycnw>
-    <xmx:9KYRa2Oow9t4TUowXtCewci5EACO4c51H5vLHzmNIqWo3-nPSvs6jA>
-    <xmx:9KYRaxrwhX7SdlvUgSMM2TnrM7FThbOynY2Q_KWtfV0Fsnp01ch0SQ>
-    <xmx:9KYRaxJ6pJKLVQsxilDkyfL6wg6Qv-CKMMzPElrel80d49nW4jolaQ>
-    <xmx:9aYRa3_t3M9Nip3hiKbwuiKVMDQhABuNFxeJXAY1q34EeMbu41-peei1>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 12:29:24 -0500 (EST)
-Date: Thu, 3 Dec 2026 09:29:23 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, iommu@lists.linux.dev
-Subject: Re: [PATCH 0/3] dma-debug: skip irrelevant buckets for partial syncs
-Message-ID: <axGmK54eeH7A436k@devvm8761.dkl0.facebook.com>
-References: <CGME20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f@eucas1p1.samsung.com>
- <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
- <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bYJuUrUn
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 28BAF1477;
+	Thu,  3 Dec 2026 09:39:07 -0800 (PST)
+Received: from [10.57.93.206] (unknown [10.57.93.206])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 520F23F7D8;
+	Thu,  3 Dec 2026 09:39:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796319549; bh=TESBB4vt1NiCTOaONaw1wnvDg5MI8qPEUsPgIG6qubQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bYJuUrUnTCDROtMyMmqKrrmPt8FOquGcUr0AxLnyT3iCP5OfYMk/Rjng0fT9ANr9V
+	 6QcfGwpZeZEmFaIDpfuC/JvD3iS+lZHsjWmNA1nCK7DFsxG9xVl/1K4zPoG8WhKoBb
+	 WnKyYuPz1chM24ebzC0iQ7yk6FI8caMww8nOWQhg=
+Message-ID: <41001cf2-6304-45ff-977f-ac1b66ecf559@arm.com>
+Date: Thu, 3 Dec 2026 17:38:58 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -130,45 +53,151 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] dma-debug: skip irrelevant buckets for partial syncs
+To: Juanlu Herrero <juanlu@fastmail.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev
+References: <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
+ <20261110-zcrx-dma-debug-registration-v1-2-48743ea61631@fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261110-zcrx-dma-debug-registration-v1-2-48743ea61631@fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 01:17:34PM +0100, Marek Szyprowski wrote:
-> On 10.11.2026 22:36, Juanlu Herrero wrote:
-> > Make the ZCRX area size configurable, skip DMA debug buckets that cannot
-> > contain a partial sync, and add KUnit coverage for bucket bounds.
-> >
-> > Earlier Fastio ZCRX registration means with DMA debug enabled:
-> >
-> >   driver   pages    before     after      time saved
-> >   mlx5      65536   4.720 s    0.942 s     3.778 s
-> >   bnxt_en  131072  10.658 s    0.556 s    10.102 s
-> >
-> > These runs used an earlier patch revision and workload. Later
-> > SG-controlled CX7 runs showed no overall registration gain.
-> >
-> > Validation: KUnit with KASAN/lockdep, W=1 build and checkpatch passed.
-> >
-> > Codex assisted with implementation, review and validation.
-> >
-> > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+On 2026-11-10 9:36 pm, Juanlu Herrero wrote:
+> Partial syncs may start after a mapping's first hash bucket. Finding the
+> mapping then requires locking earlier buckets.
 > 
+> Keep a conservative size bound per bucket and skip those that cannot
+> span the sync range. Raise the bound on insertion and reset it when the
+> bucket empties. Stale larger bounds only add searches, so removal needs
+> no list rescan to update the bound.
 > 
-> It took me a while to understand this optimization and indeed it looks
-> correct. I would like to take the whole patchset to dma-mapping-for-next.
-> Any objections about taking also the first patch via my tree?
+> This relies on ordered map publication before sync and unmapping after
+> sync. The bucket lock carries earlier bound updates through later
+> insertions even when the bound is unchanged.
+
+Doesn't this then run the risk of then mis-reporting a sync/unmap with a 
+larger-than-mapped size? The whole point of dma-debug is to catch bad 
+API usage, so obviously it cannot rely on callers being correct. It is 
+an explicit choice for developers who want to check correctness and 
+accept the massive performance impact of doing so, so any reduction of 
+robustness/coverage for the sake of making the inherently slow thing a 
+little less slow seems like a wrong move, and rather missing the point.
+
+Thanks,
+Robin.
+  > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+> ---
+>   kernel/dma/debug.c | 49 +++++++++++++++++++++++++++++++++++++++----------
+>   1 file changed, 39 insertions(+), 10 deletions(-)
 > 
-> Best regards
-> -- 
-> Marek Szyprowski, PhD
-> Samsung R&D Institute Poland
+> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
+> index 4cb5f86a7228a..8dad45d0a4360 100644
+> --- a/kernel/dma/debug.c
+> +++ b/kernel/dma/debug.c
+> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
+>   struct hash_bucket {
+>   	struct list_head list;
+>   	spinlock_t lock;
+> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
+> +	unsigned long max_entry_size;
+>   };
+>   
+>   /* Hash list to save the allocated dma addresses */
+> @@ -354,27 +356,49 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
+>   						   struct dma_debug_entry *ref,
+>   						   unsigned long *flags)
+>   {
+> -
+>   	struct dma_debug_entry *entry, index = *ref;
+> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+>   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
+>   
+> -	for (int i = 0; i < limit; i++) {
+> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
+> +	if (entry)
+> +		return entry;
+> +	put_hash_bucket(*bucket, *flags);
+> +
+> +	for (int i = 1; i < limit; i++) {
+> +		unsigned long max_entry_size;
+> +
+> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
+> +		*bucket = &dma_entry_hash[hash_fn(&index)];
+> +		/*
+> +		 * Writers serialize updates with the bucket lock. For any entry
+> +		 * that can validly match this sync, publishing the mapping is
+> +		 * ordered before the sync, including a cross-CPU handoff, and
+> +		 * unmapping is ordered after it. The bound only grows while the
+> +		 * bucket is nonempty, so it cannot become smaller than a live
+> +		 * entry. Removing an unrelated mapping may leave a larger bound,
+> +		 * which only causes an unnecessary search.
+> +		 */
+> +		max_entry_size = READ_ONCE((*bucket)->max_entry_size);
+> +		/* The mapping must span the distance back to this bucket. */
+> +		if (max_entry_size < ref->size ||
+> +		    max_entry_size - ref->size < min_offset)
+> +			goto next;
+> +
+> +		*bucket = get_hash_bucket(&index, flags);
+>   		entry = __hash_bucket_find(*bucket, ref, containing_match);
+>   
+>   		if (entry)
+>   			return entry;
+>   
+> -		/*
+> -		 * Nothing found, go back a hash bucket
+> -		 */
+>   		put_hash_bucket(*bucket, *flags);
+> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
+> -		*bucket = get_hash_bucket(&index, flags);
+> +next:
+> +		min_offset += 1ULL << HASH_FN_SHIFT;
+>   	}
+>   
+> +	*bucket = get_hash_bucket(ref, flags);
+>   	return NULL;
+>   }
+> -
+>   /*
+>    * Add an entry to a hash bucket
+>    */
+> @@ -382,14 +406,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
+>   			    struct dma_debug_entry *entry)
+>   {
+>   	list_add_tail(&entry->list, &bucket->list);
+> +	if (entry->size > bucket->max_entry_size)
+> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
+>   }
+>   
+>   /*
+>    * Remove entry from a hash bucket list
+>    */
+> -static void hash_bucket_del(struct dma_debug_entry *entry)
+> +static void hash_bucket_del(struct hash_bucket *bucket,
+> +			    struct dma_debug_entry *entry)
+>   {
+>   	list_del(&entry->list);
+> +	if (list_empty(&bucket->list))
+> +		WRITE_ONCE(bucket->max_entry_size, 0);
+>   }
+>   
+>   /*
+> @@ -1100,7 +1129,7 @@ static void check_unmap(struct dma_debug_entry *ref)
+>   	}
+>   #undef DMA_ATTR_UNMAP_VALID
+>   
+> -	hash_bucket_del(entry);
+> +	hash_bucket_del(bucket, entry);
+>   	put_hash_bucket(bucket, flags);
+>   
+>   	/*
 > 
 
-No objections from my side, but I can also re-send the dma-debug changes
-separate from the zcrx selftest changes to make life easier. Jakub and
-Paolo what do you prefer?
-
--- 
-Juanlu Herrero
