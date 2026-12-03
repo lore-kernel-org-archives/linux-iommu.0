@@ -1,85 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286933;
-	b=aDpN7HaRQ9REpyJgCIEbv/IlSvBxFlcuYR5EJu+WT74PQ+UJy3G80rx5gqW1idyDK0q3
-	 y/9COZf4ltsSuZbzNWddywer+zcCT8ZHWGEGXT04wEkX5OrLpKcz1CDiNFgqL2KAwhUKo
-	 fVD0Z11QXIbPdSyxuiCV9WN8SZFiRyFFzOOOHocTV23fzPN1O1dDbQNFdpR0Mr2PapoPw
-	 0K4ryLYEa3U7Rkn5+fY0CFR8mlkAPyoMk9vz6kI5kmQh6YFNvuv3EBSaltpfkoa8xn9Ly
-	 HLniUc61tDYDACbxQ89KzQ4hb6Ir4fkwpupCjnM3nC7UbttOhGqqRqWsPbMDbpiHgTw==
+	t=1796290724;
+	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
+	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
+	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
+	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
+	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286933;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=CYrU5pb9wrUnI4Zlc9WXiiPrmH+d8ekRS5qOCpF70cI=;
-	b=AUKZlgtBPP5GO2qN67FqY4fzHX9bfZt67W7Ayxd8euIs1846JxBVi6Rj/GOS2rzR3tkF
-	 rIOmYUyv9C/tJ6wSff3ZosUDNg9qtThAklRPqR2nqtP7tT9JQOjzbK+CvJ1BtD7PpHlUP
-	 eqxnvlA811Iq602HF1FP6g1znA4tsxITQmmpnTmC0p/yEEa22NMrkxLZn4KdYn3EgSZLi
-	 +/c3GvodWeYOfjVGs7wJjfsWJ/D+VFcLLf7IjfUuMM5oRKwgTjx2l/MMkkvua2eLmAM6G
-	 Hbqh5z/MoxvL42GQCo5ZiKks2ffOutJRrWRq2rwSx+8v56HE+vFvnwXptypWnlogxLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
+	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
+	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
+	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
+	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mLa/TqUD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B56D606A322;
-	Thu,  3 Dec 2026 08:35:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
+	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLa/TqUD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A59A1F00899;
-	Thu,  3 Dec 2026 08:35:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
+	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286933;
-	bh=CYrU5pb9wrUnI4Zlc9WXiiPrmH+d8ekRS5qOCpF70cI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=mLa/TqUDrikC/TvOx7hV4fFp2Bgi+dGuOVaP+twLbBEspnAAIDk45TcdNYnurfyya
-	 TqhsTMa6SqZK3onbPz2hlz0bpwzFVx32qDJBToMQPSTH9qAUPsdaoSkj9KIn/pKbrR
-	 4dWd9Iu+og0fw7X8nACpsblNTImbJ8yBT/xq3xl1Xef8YnUbnny6aamydl5oCs6iAz
-	 JSyzojdjf2ADN1/QFi2xXLpVbDMDY0AVfwWR/Pwp8LgzFdkWAl1wICLdf2q/If4+EQ
-	 VWTZCd/aswIY96D09vPQKiTfBAqqRoiv9G7Dtsv1bhYQLTAd9X9yiGGEAh+gHAA/Oh
-	 uX3h2X0+QiKyw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
+	s=k20260515; t=1796290724;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
+	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
+	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
+	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
+	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
+	 eqbJ3yfTBGulQ==
+Date: Thu, 3 Dec 2026 11:38:39 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
 	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 15/18] iommufd/viommu: Allow PCI TSM backends to
- provide vIOMMU operations
-In-Reply-To: <35260315-ca61-43be-b092-b5f3cef78f5f@linux.intel.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-16-aneesh.kumar@kernel.org>
- <35260315-ca61-43be-b092-b5f3cef78f5f@linux.intel.com>
-Date: Thu, 03 Dec 2026 14:05:20 +0530
-Message-ID: <yq5amrqm3gon.fsf@kernel.org>
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
+ level
+Message-ID: <20261203093839.GO31440@unreal>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+ <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
+ <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -89,118 +103,91 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-Baolu Lu <baolu.lu@linux.intel.com> writes:
+On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
+> On 24/11/26 20:43, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Attestation needs to hold devices before driver probing and DMA setup.
+> > Authorization on individual buses does not provide a common policy that
+> > drivers and infrastructure can use.
+> > 
+> > Introduce a shared admission policy and operating trust level. Keep the
+> > accepted level fixed for the device's lifetime because unbind or failed
+> > setup does not necessarily undo hardware configuration. Retain active trust
+> > through teardown so cleanup uses the same assumptions as setup. Preserve
+> > existing behavior when no trust boot options are supplied.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> 
+> 
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
->> Allow VIOMMU_ALLOC to use the TSM lookup helpers and query its vIOMMU
->> operations before falling back to the physical IOMMU driver.
->> 
->> Add the PCI TSM viommu_get_ops callback and tsm_viommu_get_ops() helper
->> to query operations for a requested vIOMMU type.
->> 
->> Add a TSM backing tag and store iommu_dev and tsm_dev in a union.
->
-> [...]
->
->> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
->> index dab499d24c45..909ef86f39a9 100644
->> --- a/drivers/iommu/iommufd/viommu.c
->> +++ b/drivers/iommu/iommufd/viommu.c
->> @@ -15,6 +15,10 @@ void iommufd_viommu_destroy(struct iommufd_object *obj)
->>   
->>   	if (viommu->ops && viommu->ops->destroy)
->>   		viommu->ops->destroy(viommu);
->> +
->> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_TSM)
->> +		tsm_put_device(viommu->tsm_dev);
->> +
->>   	refcount_dec(&viommu->hwpt->common.obj.users);
->>   	if (viommu->kvm_file)
->>   		fput(viommu->kvm_file);
->> @@ -32,7 +36,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   	struct iommufd_hwpt_paging *hwpt_paging;
->>   	struct iommufd_viommu *viommu;
->>   	struct iommufd_device *idev;
->> -	struct iommu_device *iommu_dev;
->> +	struct iommu_device *iommu_dev = NULL;
->>   	const struct iommufd_viommu_ops *ops;
->>   	size_t viommu_size;
->>   	int rc;
->> @@ -44,20 +48,38 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   	if (IS_ERR(idev))
->>   		return PTR_ERR(idev);
->>   
->> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
->> -	if (!iommu_dev) {
->> -		rc = -EOPNOTSUPP;
->> +	struct tsm_dev *tsm_dev __free(tsm_put_device) = tsm_get_device(idev->dev);
->
-> cleanup.h asks that goto-based unwinding and __free() not be mixed in
-> the same function.
->
+Thanks
 
-As I mentioned in my reply to sashiko email, a patch was not folded in.
-I will fix this in the next revision.
+<...>
 
->
->> +	if (IS_ERR(tsm_dev)) {
->> +		rc = PTR_ERR(tsm_dev);
->>   		goto out_put_idev;
->>   	}
->> -	if (!iommu_dev->ops->get_viommu_ops) {
->> -		rc = -EOPNOTSUPP;
->> +
->> +	if (tsm_dev)
->> +		ops = tsm_viommu_get_ops(tsm_dev, idev->dev, cmd->type);
->> +	else
->> +		ops = NULL;
->> +
->> +	if (IS_ERR(ops)) {
->> +		rc = PTR_ERR(ops);
->>   		goto out_put_idev;
->>   	}
->
-> tsm_viommu_get_ops() returns ops or NULL, and it never returns an error
-> pointer itself, but above caller only checks IS_ERR(ops).
->
+> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
+> > +/**
+> > + * enum device_trust_state - Device trust authorization and commitment
+> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
+> > + *	policy changes are enabled, any policy can be selected. Selecting
+> > + *	blocked enters %DEVICE_TRUST_WAITING.
+> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
+> > + *	authorization requires adversarial or unrestricted and enters
+> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
+> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
+> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
+> > + *	been committed.
+> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
+> > + *	driver setup. Both remain fixed through setup failure and unbind.
+> 
+> 
+> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
 
-But that is expected. The intended flow is:
+I don't think so. This is internal state required by the trust_state logic
+and its corresponding KUnit tests.
 
-		ops = tsm_viommu_get_ops(tsm_dev, idev->dev, cmd->type);
-                if (IS_ERR(ops))
-                        return error;
-                if (!ops)
-               		ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
+<...>
 
+> > +/**
+> > + * device_is_adversarial - Test whether a device is operated as an adversary
+> > + * @dev: device to inspect
+> > + *
+> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
+> > + */
+> > +bool device_is_adversarial(const struct device *dev)
+> > +{
+> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
+> > +}
+> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
+> 
+> Can be static inline.
 
->
->> -	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
->> +
->>   	if (!ops) {
->> -		rc = -EOPNOTSUPP;
->> -		goto out_put_idev;
->> +		tsm_put_device(no_free_ptr(tsm_dev));
->> +
+This function is used later in the patch "iommu: Use device trust for
+DMA restrictions".
 
- [ ... 77 lines skipped ... ] 
+> 
+> > +
+> > +static const char * const device_trust_policy_names[] = {
+> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
+> 
+> This "default" is a bus-specific default? 
 
->> + *
->>    * This operations are mutually exclusive either a tsm_dev instance
->>    * manages physical link properties or it manages function security
->>    * states like TDISP lock/unlock.
->>    */
->>   struct pci_tsm_ops {
->>   	struct module *owner;
->> +	const struct iommufd_viommu_ops *(*viommu_get_ops)(
->> +		struct device *dev, enum iommu_viommu_type type);
->
-> This is a host operation, so it would better sit inside link_ops than at
-> the top level?
->
+Yes. default means “don’t override” - each device keeps whatever its bus decides.
 
-Will move it to link_ops in the next revision.
+> I'd probably call it "bus":
+> 
+> device_trust.default=bus
 
+Sure, let's change.
 
--aneesh
+> 
+> 
+> Seeing device_trust.default=default makes my brain explode :) Thanks,
+
+Thanks
