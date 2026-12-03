@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299547;
-	b=GaTPlUw9NUvcgzSOcFtGf6cyRp7KQzx2JH3BNAQemBgPwT7ILjdWmZpXIU/n8FFLLeb1
-	 0Cu12jTeF1NAOpxE1vTlrEiXIO8+Cde1rz9FeeaD7J5L5n7DCHTTFmeq55xhuAp80jScm
-	 0V2p+Btlf1E01WQBUO9qEM6ycXrRxZhW5PaUcU8waKWiqGo4HoRDtTiTkOGXtCmwL2HAB
-	 jSJ0c2NFR7XaROmKLSa6iGX4hLnl1WqHa1vQP5BJ8Hf99477G8VBGMm8jRe2KtmhDvsMp
-	 o2y/XP6bCCoq8jfHj/2G+mPHTsLyMGlX6x4jqx30cI4t08wMJlM+UL0Q48B5X8xgi2g==
+	t=1796299538;
+	b=z2+fYuPGvN7T4NVcavUkbAlGH3PmyztknaGHvJ9on7LRyuYsUYB1zQFhg3j+5GtwaAu+
+	 CFHd0RxKtEQEyT5qAy3A63jnYwdp0/UaJXYmkSTeXVPJwF7YFRnZWUzRPdCVl/uwK8MTm
+	 V+jl9quceSVW2el45rJZiPIzj23ihEnA693XoUjzgBG3LWudvjElm3b8aVUynWcXHJU4i
+	 QBAqeFRN3NDHK5LURIhV7tsJpMA04oGa4pcncBxPHUZNnVVqARhDaZiDHITlKdVmUmu8v
+	 K14iiSLBY8biQMuYYXZzmGTsl3Dre4DrR+o0MrqORalin930StiUa906hAWnDzMoYSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=ISeO2i+GuZYiGOHJvENoifJgXvyueZxJdEJtuPBLslM=;
-	b=AZafyQlDqNxh8oJXPnMfoBRVhPtx1g4iEe4l9/hraLjnBycvp2+6Q6w8swwCa1fRpbM/
-	 bdgDx/qwZzTYO63ovNvoCv1pPc1wKdeQAq86uCjEDCEncqBAGG4MTpYYlOV7EDA9Ey6QD
-	 O4J6oXOdUku9FCIlVnjM+7pHvBk8PESvhxTvDi+8XRKJlnWlkqe96gZFE1+kbAuoXgLt0
-	 Me9TMKyABOq2Q+6Cle33fnfVRsjizAFfNEZTZtgbFSUY6P5WYjnWJvmC4C//Q+MYoSEv1
-	 WQCmq7qdqlMOGJGaqMxAdB7UFnTea5cFcrZiL2X0Pt424PlYkkGvCMrVh0e1XUziItA==
+	bh=rZJSigvj+pTCgnG5y2QNi+gxQi9CD0t5ud+77470tGY=;
+	b=nOW1SWdEanngKcFzit3MI7BC1QZQnC+61mBAG6BKMUQ3U/bHOKCxOc3zWB4SrhDHvtmL
+	 CqPPeSNeYfrrAVzsvDpevi6AKCRTc9irpPomeKQ7pCObhO5QSAV/HCbpL3Fj9me0BuEaU
+	 GAUxbx5ewCOndS6RijLnieyCdGKb9lSiviw8Z7Q0uWS77YFLKO2isWZstF6K1lXxYba0i
+	 joivMIWFzORlRvY0eHJT7b5ewciSUQWpCx9I1BfOklL4oqbEKU7xROl1vAFZCEE3IRGjy
+	 Bu/rAw3ABw64NCtpyl7b4LY118SGCNfMjjVYyoNLJxyPR60F6najUmhw+gf+YilxbXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/SbQSO1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4pP4vZq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA42606CE2E;
-	Thu,  3 Dec 2026 12:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2EC60A263F;
+	Thu,  3 Dec 2026 12:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/SbQSO1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1DF1F00893;
-	Thu,  3 Dec 2026 12:05:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4pP4vZq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8FA71F0089C;
+	Thu,  3 Dec 2026 12:05:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299547;
-	bh=ISeO2i+GuZYiGOHJvENoifJgXvyueZxJdEJtuPBLslM=;
+	s=k20260515; t=1796299537;
+	bh=rZJSigvj+pTCgnG5y2QNi+gxQi9CD0t5ud+77470tGY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h/SbQSO1wKUWSm+EdHN3W+iiluf/szv3t9vtQK5cIMIGZK0o9lnRrWOMj+Z4orjdH
-	 UlEUcnkcpfQyB6a+pXMEH6+XhcELE0/tJ+6UwTAltMtS81aw49zgRhPYVgOy8rIKig
-	 Qiu703v79Bs2WUXgdTbR4U5bhToIz7fUbUtpyFtOw/gnl1uK4xWowGfBCUVkO+8gKn
-	 pI7e+zGDZeaCabq2p2jGBJxZYizOhdLPmku186sQQKme2Enz30oIYwD5sf3Muh+Ru5
-	 iDvWuBsl1xno6MBAnPgfxurOu6TxHMQmIUe5ZiyWBSRqRpQm/G4MZOOzclA1+KFmQm
-	 ElWP2WVT+SXlg==
+	b=Z4pP4vZqTGVgq6zrZQ+QUOQ9DTl8rVkesOLASrcse4+Z+HuxANjEafBSPypEx8kKh
+	 aGN/Ev+wBkMwas83FomoL72D+M0/O/Zt6rc8S+qWxDEAhFNlyiLBBvV8Xvf/495kmq
+	 FvVNaXmYKZ1wXE8pJXWf1KPRerG7BZp+0jFGkulKOtcQnOjbix9Taomghiq3OFGaIJ
+	 uGukkPwdiWD93d91kwxZVxgv13cnrZ+7eEulBS2iBICIxSu6kwklf52awa53IBAkuV
+	 ZpwDqylGhJB6U+WPh3aad1+8dBwDELWbSiXC6KD9pftgY6I39loJtxJhppr4iFx69U
+	 1mKUOqH2SQmnA==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 31/33] USB: Retain the result of configuration requests
-Date: Thu,  3 Dec 2026 14:03:53 +0200
-Message-ID: <20261203-device-trust-core-v5-31-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 25/33] driver core: Expose committed device trust level
+Date: Thu,  3 Dec 2026 14:03:47 +0200
+Message-ID: <20261203-device-trust-core-v5-25-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,78 +122,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The generic USB device driver can bind successfully even when setting its
-configuration fails. Authorization that attaches this driver therefore
-cannot use the attachment result to report configuration errors or decide
-whether setup can be retried.
+After probe failure or unbind, active trust returns to blocked while the
+accepted operating level remains committed. IOMMU state and other
+infrastructure can outlive the driver, so active trust alone cannot tell
+them which operating level was accepted.
 
-Retain the last configuration result for callers holding the device lock.
-Keep driver binding successful so userspace can recover by selecting
-another configuration.
+Expose the retained commitment separately. This lets infrastructure honor
+the original level after probe failure or unbind without mistaking inactive
+driver state for a new authorization opportunity.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/message.c | 12 +++++++++++-
- include/linux/usb.h        |  2 ++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ drivers/base/trust.c         | 13 +++++++++++++
+ include/linux/device/trust.h |  1 +
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-index ca6976e266f0..32014605b6db 100644
---- a/drivers/usb/core/message.c
-+++ b/drivers/usb/core/message.c
-@@ -2042,6 +2042,8 @@ static bool usb_has_claimant(struct usb_device *dev,
- 	return false;
+diff --git a/drivers/base/trust.c b/drivers/base/trust.c
+index 8ed414d6eb0e..9f7478bd7a6d 100644
+--- a/drivers/base/trust.c
++++ b/drivers/base/trust.c
+@@ -157,6 +157,19 @@ enum device_trust_level device_get_trust_level(const struct device *dev)
  }
+ EXPORT_SYMBOL_GPL(device_get_trust_level);
  
-+static int usb_set_configuration_internal(struct usb_device *dev, int configuration);
-+
- /*
-  * usb_set_configuration - Makes a particular device setting be current
-  * @dev: the device whose configuration is being updated
-@@ -2089,6 +2091,15 @@ static bool usb_has_claimant(struct usb_device *dev,
-  * drivers currently known to the kernel.
-  */
- int usb_set_configuration(struct usb_device *dev, int configuration)
++/**
++ * device_get_committed_trust_level - Return the lifetime trust commitment
++ * @dev: device to inspect
++ *
++ * Return: %DEVICE_TRUST_BLOCKED before admission, otherwise the level fixed
++ * before driver setup. The commitment survives setup failure and unbind.
++ */
++enum device_trust_level device_get_committed_trust_level(const struct device *dev)
 +{
-+	int ret = usb_set_configuration_internal(dev, configuration);
-+
-+	dev->config_error = ret;
-+	return ret;
++	return READ_ONCE(dev->trust_committed_level);
 +}
-+EXPORT_SYMBOL_GPL(usb_set_configuration);
++EXPORT_SYMBOL_GPL(device_get_committed_trust_level);
 +
-+static int usb_set_configuration_internal(struct usb_device *dev, int configuration)
- {
- 	int i, ret;
- 	struct usb_host_config *cp = NULL;
-@@ -2347,7 +2358,6 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
- 	usb_autosuspend_device(dev);
- 	return 0;
- }
--EXPORT_SYMBOL_GPL(usb_set_configuration);
+ /**
+  * device_is_adversarial - Test whether a device is operated as an adversary
+  * @dev: device to inspect
+diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
+index f39523df03ae..250cf4004193 100644
+--- a/include/linux/device/trust.h
++++ b/include/linux/device/trust.h
+@@ -48,6 +48,7 @@ int device_trust_set_policy_locked(struct device *dev,
+ 				   enum device_trust_policy policy);
+ int device_trust_set_policy(struct device *dev, enum device_trust_policy policy);
+ enum device_trust_level device_get_trust_level(const struct device *dev);
++enum device_trust_level device_get_committed_trust_level(const struct device *dev);
+ bool device_is_adversarial(const struct device *dev);
  
- static LIST_HEAD(set_config_list);
- static DEFINE_SPINLOCK(set_config_lock);
-diff --git a/include/linux/usb.h b/include/linux/usb.h
-index a5e706f67f33..d372712eba34 100644
---- a/include/linux/usb.h
-+++ b/include/linux/usb.h
-@@ -599,6 +599,7 @@ struct usb3_lpm_parameters {
-  * @descriptor: USB device descriptor
-  * @bos: USB device BOS descriptor set
-  * @config: all of the device's configs
-+ * @config_error: Result of the last configuration request.
-  * @actconfig: the active configuration
-  * @ep_in: array of IN endpoints
-  * @ep_out: array of OUT endpoints
-@@ -686,6 +687,7 @@ struct usb_device {
- 	struct usb_host_config *config;
- 
- 	struct usb_host_config *actconfig;
-+	int config_error;
- 	struct usb_host_endpoint *ep_in[16];
- 	struct usb_host_endpoint *ep_out[16];
- 
+ #endif /* _DEVICE_TRUST_H_ */
 
 -- 
 2.56.1
