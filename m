@@ -1,91 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307743;
-	b=gQJ7dolgFxkNY/D4pc/D/vbbalfwU7S0pN0VqX/YWkFSvih87dysoC+IJZjo1Enp+RV5
-	 1rF8y3qkmEYlimOv6NQIQCKR9Z4e47lc0tEGedAcfSsxC8TKHldKqhGI6Jhwi9nuV5b65
-	 aUaB6gq50rjvMYqPo70S6ugs9zfH6jthqB5VJOM4rp2tdXi8DLsQa9KQbToQ5MPjieB2F
-	 PS1t3bE+ZxQISCYRcwMw/ayrLIxmkOL4E/haUoD67yyvGR+3dDcp7no/MupYA8zBO+2kd
-	 w6fU/4+nu/rgt5ziyfx7HMAnv4cMerWeH4akgDQgxXrMVUF5qbfbC85MXAx8FoWqHlA==
+	t=1796309818;
+	b=P4uq+C9K7zjsfdyIkmrPuD4i4G1GYqXNVkCr2e5VgcnXEKOb8cpxdTHehSJF90kr8EJL
+	 4xYfbY12q7HKep5hup9FHUWsamZLNk81ibgHv+eSCmuS4McpCCG6HeMymcSjhQR5hfqo/
+	 fPk8Byzgj5cIvIJhxJ1otDMJ7+UrvI5gLKXpU9cwnu2eK/cL0/7V3fed2Azx8I6gCqY7W
+	 WBls+lNFE9nutfBC7DtKrj0a4GLZ+EAdIkat3bTnnuOIOBdMZFYHiF+kzuW4mFcz1qDU5
+	 sg8iVpBIJk8GObRaXR4M+Rk3AbED4a3asvx2r2FnTGc5m1hcnTE5r03zOOl5BtMDHFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307743;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yEU1lfl6KrHU049Hk+SPDs9T5gXGuA6VdF118whOtkw=;
-	b=Ehg8PcGLdLV9AdBzExzdIozcyW101j2WwYoyU50PRspJEv819e9MJRAkZkbJ8ar8kF8F
-	 laiMgpk5uqyY1YkBokovxGeRbZEt6dbHca5mkWFNf1f5U9i0rFaKmsC78WV94Q4xZh6pY
-	 F6GdTe0Ie4mO+izM7+tpORonjjl/QFTHKKltk2+gySjunmAX9m7fjy0SypdpYARErlWDY
-	 eZqbKbzVZSTEBWhBURLFnrILvmfXSgWqpktDH9DrQAq7eKr1v2Po9Dyz7chM2xpYXyqkT
-	 w2h9bVpFLg0O2yVJ8tVnTHlgLPY+1jvYnCyUN8g7CxqXAZDWhsy72Ws1si5hm0ChxlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309818;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	b=OfLgDSdaqqctf/6h5b9KYcIDo/ekuHg2zqMKe5VJkP4/ae68FVmgopmY8a8VpDWKAyY2
+	 5uBL4SruHMiJUPcxq0UaTWpxiITixmdaV7ghgAxV9/SeExZJjdAqdnu0yE70Xep/OhORb
+	 bIYBxirPzTHUrZIhgnNzC6FfTqKg3I5VPu/mZOXETXjVucjCCLM36MK2d85s7W0vZU7Ib
+	 7DUHv4I1mygLsSbXLwyFljn4+9Zh0VI14Z8h9KrUW6g4t8Xk0FuBRcLAQSwn/SHys7NP7
+	 jb++2UQeyBf8wwipV3ZZiwqk2EQa/iwuLqBPtP/jMbBahHn5vI0sUrabFrKfi0ACBkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853E606A32C;
-	Thu,  3 Dec 2026 14:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00F3606A338;
+	Thu,  3 Dec 2026 14:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5521F00893;
-	Thu,  3 Dec 2026 14:22:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B91F00896;
+	Thu,  3 Dec 2026 14:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307742;
-	bh=yEU1lfl6KrHU049Hk+SPDs9T5gXGuA6VdF118whOtkw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nUDavRdKohh20T9ylgZbeJcsnbDm62XSOUv+i0AJNYSzodj894BgW+3l+vmzuBhf9
-	 7ddJnzxAQzHdPwzP4zT5zjcxnHjiQpe63l4/b4hP8do6I3B2mjYEOUvfrZnRFDkeLm
-	 mJUlOHcyrzaNFZldBqBU3lloxQGHy9/Jy9vV0FobbgzjEHisSuuzbTMcDBcAqwrMvN
-	 fkgFH0mUma34BeNPktSwjm1HR/e5DJWrObdgJyNYfwbGmCBGhLkYbp6eN76i4lRDIC
-	 kjWJrVJXsrN7baYhynZLxx/Dgjq+J+mfRZ4D0uNqtf2xvKrzMCbgjeTqq1q1kwtGfT
-	 KPbst79UBWB7Q==
-Date: Thu, 3 Dec 2026 14:22:20 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
- for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-Message-ID: <axF6WzWBZpoTnpXA@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <awu1LR649K_1PMrJ@chrisdown.name>
+	s=k20260515; t=1796309818;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Tn7ptamfBM9UReVVX8bIbPvmIaiustHrVci4FMFQu9VmgPsB4A/G9lD5/Cs2QvSuV
+	 OdsX0RairNwAr8iN6wuWM9Mmve6QqwTdF2xSPt2w4NOowhgpgfoNKeF0S+kCQsyKNI
+	 fMspIarpbSXVCrzwfrDhG0xeHeni+ujj8wbzsMkXfWnBXbojAx1A5okX3TJVBgc/iX
+	 wDsZFhFZc/unYAI9Nrd28tFl5QxvCMSpz1dD81dn9+kere46uLb+je2WVQhQu0/mkn
+	 neI10U/YGP5tPUCgMNdR4nI79q4+29GdLFen/+24iycF65ueTMs9i7ZSRTDlv9u4DH
+	 3nGSpMmcXTLog==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 03 Dec 2026 20:26:42 +0530
+Message-ID: <yq5acxri2z11.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -95,55 +98,66 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awu1LR649K_1PMrJ@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 09:16:29PM -0800, Chris Down wrote:
-> Hi Harry,
+Marek Szyprowski <m.szyprowski@samsung.com> writes:
 
-Hi Chris,
+> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+>> Confidential-computing shared DMA allocations require CMA backing memory
+>> to be aligned to the architecture shared-memory granule. Passing explicit
+>> alignment orders through the DMA allocation stack exposes this derived
+>> constraint to callers and requires separate preferred and mandatory valu=
+es.
+>>
+>> The DMA core already records whether an allocation needs shared backing =
+in
+>> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contig=
+uous
+>> entry points and derive the mandatory alignment there before calling CMA.
+>> Preserve the existing alignment clamping for ordinary allocations, while
+>> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT =
+so
+>> callers can fall back to the page allocator.
+>
+> Do we really need to pass the information about required alignment to eve=
+ry
+> low-level allocator? I think that all low-level allocator obey the common=
+ rule
+> that the buffer is aligned to the nearest power-of-2 larger/equal to the
+> requested size.
+>
+> IMHO it would be much easier to ensure that the caller simply aligns the
+> requested buffer size=C2=A0to the shared-memory granule size?
+>
 
-> Harry Yoo (Meta) writes:
-> >While I tried to make sure the sweep is exhaustive, there can be a
-> >missing conversion. However that is not a correctness problem:
-> >the objects are just no longer charged to memcgs. Patch 13 adds
-> >VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
-> >missing conversion.
-> 
-> This series looks good, thank you. But in terms of documentation, I
-> think we are a little bit light on where the SLAB_MAY_ACCOUNT
-> requirement is written down. Right now it's only written next to
-> SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-> adding __GFP_ACCOUNT won't see it.
 
-Good point!
+We already round the size in paths such as dma_direct_alloc(), using
+cc_shared_round_size() before passing the rounded size to
+__dma_direct_alloc_pages() -> dma_alloc_contiguous().
 
-> Could you also perhaps put it in
-> the __GFP_ACCOUNT comment in gfp_types.h and in
-> Documentation/core-api/memory-allocation.rst, which both still describe
-> __GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-> also still says that only KMALLOC_NORMAL objects are skipped, so that
-> could be fixed in patch 14 as well.
+	if (mark_mem_decrypt) {
+		if (cc_shared_round_size(size, &shared_size))
+			return NULL;
+	}
 
-Ack, I'll adjust the docs part.
+	/* we always manually zero the memory once we are done */
+	page =3D __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
+					allow_highmem, attrs);
 
-> I wouldn't block on that, but it would be good to improve this. I've
-> looked through these and am happy with them, and have tested where
-> possible so you can add:
-> 
-> Reviewed-by: Chris Down <chris@chrisdown.name>
 
-(Assuming this is for all patches 1-14)
+But dma_alloc_contiguous() caps the alignment at CONFIG_CMA_ALIGNMENT
+(also documented in Kconfig). The rounded size alone cannot tell us the
+required minimum alignment. We pass the DMA attribute so the CMA
+allocation code can derive that minimum from the shared granule size and
+check it against CONFIG_CMA_ALIGNMENT.
 
-> For patches 1, 13 and 14:
-> 
-> Tested-by: Chris Down <chris@chrisdown.name>
-> 
-> Chris
+When the shared-memory granule's alignment order exceeds
+CONFIG_CMA_ALIGNMENT, we need to skip CMA so that the caller can fall
+back to the page allocator.
 
-Thanks a lot for reviewing and testing, Chris!
+Rather than passing an explicit alignment value through the call chain,
+I thought it was clearer to pass the DMA attribute and derive the
+required alignment where we check the CMA limit.
 
--- 
-Cheers,
-Harry / Hyeonggon
+-aneesh
