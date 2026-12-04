@@ -1,132 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407487;
-	b=mIxPNAqtq197yfs/tdXc16Qh1XJ3vhHb4QZCjajcasqGIamXCIw9bxWD0ahi89fF+dV2
-	 EVKXbjYHhh//4FNWw4SsyMS46WezuAS81c9Fi7bDjUNPQkg5y6ih6IJ+Fo+jkN/mnAFB2
-	 AbAY47q4AqLKw48oCaxOc3Q5JOh9dLM/wb0noXqIUE5jZA3tq2m21XGJtivlYm4i7yMMx
-	 B2StWG3oyEdONoYyz21Wt/4Uu0V/Lc2SmEZimXxzfMEGItLwh+v8Wv50tB2c8b3KD5B4L
-	 IGFj9cL8IRTeUkqCsJnrk0/6vpjxBe5OsQSrmDOkVJb0IWOBPGzbDVuSPCHhMcmlTHg==
+	t=1796409534;
+	b=0FFpU1gWwsk+rs2eGazSV8PPvo+bjLeYO0HInj4Z+Rn21ezLvSzJMgjBw+6xE/iPyziu
+	 SvJ8hkeuzx0Do9lWDHHJRlc8l/6gXt8K7R3BEv+lDMJX/RUNSdi7LXvl0uAJymg2FaJDM
+	 zxCRMuhlbWgUcws6FrbdQ6Xcz0KaRK4Cp9ELRP/Pm0k87qmpH6+7BSpTHYPkpzabhR2zO
+	 5xj/ddJCbiOQktl0+sydCN8rxdfAQdscF3nMFcCX6dUuCGwR4SKNBEsaP+NWMmbRGo1WL
+	 aEeHpRUfmmxVpQblYT1R2+eD5+Or1ebRNsHQKrgVVMXQ24Cu+W5ub4pnaTN/uZh6vig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
-	b=qV73uidWY/K6th+tyMl39A7ea/EE/+avEeirww6tQVTqvdQByldWWbwIAzQCvUdLwTA8
-	 ZWG0KJeuJGNwXUAygh1vMXdQQpALSKyzshg0rHJ+b0PkiqDas5yN7WXZZiZhOHV+VSB+O
-	 uXWM8xGNhWYkFRWLo/WU6fsGOD6laaPc57aGZMrVPAsNX1boGRq3TXk51AE8++VbaiGaF
-	 dO3+HAwIhsfkM98BbxZ8/4YOksjw4Q1cg7oo59CP7CrwA61HZ74OJK/bKsfXnWXli2bBB
-	 ai1Pl6J+kIYsf3NIeaDJ5P5TBI+So2xmq9k+8+Cl0QZaxww2GRMrI7S/6XE56yC79fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409534;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=QAwNlrmdqYrJtX4PaHFqa0ge1h6QcQmSUsuHpLT9W3M=;
+	b=UqjkrhEEl38QlPVF3BO3c1NN+UOsXG9huwkMHjAu8c4vaC2rZaBpr68X4LxFa5p/YQ6g
+	 sPtWYEt8Xa+qu9+C40hITXpr1jslDI4xTsoyX9+VCDiI/0bm3S8R69OqsiOsElExGoLmO
+	 lM1Z5Dyla1chSXyN4PdccdhngvdL1GC09SCiwbE+2gA/Osqr+Nj54YZGNUoRM1maDA2Lh
+	 cEz1hZsXuu6QZWyEzRmp/pm/n/5OfOtPosc1fJWkQeVNYqdQoTnyNugcJ5QuVHGWLgYF7
+	 Tb1wzfkDIrlNmL3/cjfN8uX0zJ18IbLAn1QQCz2nUKrtyYB/qENvHAG5D+3b//uOeEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw78pZJ2;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qnT2R1x7;
+	arc=none smtp.remote-ip=35.162.73.231
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC046070DB5
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 18:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC046070DB5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04594606A330
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 18:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04594606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw78pZJ2
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2802936eec.0
-        for <iommu@lists.linux.dev>; Fri, 04 Dec 2026 10:04:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qnT2R1x7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796407486; x=1797012286; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
-        b=nw78pZJ2f3JfCz3BYp24MBQ920rOZVuz/fMfCF84U7MXitVOX7Mt5g+4Tb+u86XMcV
-         nDkfyXAE4k2euE++ZdbFjvRzHxAh8FDo1Pqyi6l9OkSWJd2PZROnIpQ1wng6F2PjlKmg
-         85Y2+5fovTYXe2bhCJvPwNlKJYHY3qYeQTAlV0NL3dJsUof/Ak25xTQf0b94uIXq2KrV
-         HCbCKl7neX/Bzk42FTcikfRjAKLUFf703GF887LtVdzizYy240FLy3vA19bllGKj7eVd
-         xw/5FryX0hxezSvCVVK6Yh3ZASCYGOp2nyywKOvN9TdiRFgaxIaJ1/3CHheIEOwB183o
-         gfgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407486; x=1797012286;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
-        b=Fc3O6VyHmKBKYOxwUUdt/z+A7+z3fdZxfsGQs709GhpJ8bThgbK8omvvi+ob+AV7n/
-         xBqHrTY3M5UJoclIOz6jz/plufDsPsR87+CqWdofY7v0Z61lobpEvtqrGXM/R+K5JcaI
-         xJgVVtNuRd2ZUJVI0aSt5T+o9IAlhr26KPqJtBX/N5jg7X7OTlegpb7B+vza5+3NgVTr
-         aMnx7vz5OflsLxxDvNmqYMD7JzortdiX3oO46dVS6wxvoEOvQ278ytr7RWv8SeHFhEoR
-         kTy8nYyXMAAXTJXqfocm63x13zxBjOjCN5eDrgVtYCFaEV/l58k28t4UeuP8/c5V+3ne
-         yevg==
-X-Forwarded-Encrypted: i=1; AL+hErFSs3pG5j94A12asBxInBg5TNIFmgPM1qA76DIWDQBXtKl73vn3zqGbUoIIdn0RUwrEg+Ah6Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE6unwKl3H/R8KudHycfSC8gI9VtUBdiunCa4KlwQq4//bXz2QK
-	bIF5iOl1/iIxMwQ02anhKt6yCkET/xVrds4adM+oEYCuRuKJWFQV3NoySfPmPVOIoI0=
-X-Gm-Gg: AZFdTZd2hscFBavfmt06Hio5GO6xzbjBcRObOlqxYjUcckr0e7B7+e0n9IzeUhUN1dp
-	dZGdQpySOAM/zI1PSCEXkmKXNusVgzVKe/vZudxciPEIm3GmNI4tJ9jz+XNJDoic3d2IfiVmDUk
-	syQxeIvQKron7d7f9EjVEdrKLNzvxXf6rpSY5NWv1FjzZ6FRMbgA3+5NRfRkp+6r/rM3ORAvwB5
-	0Nu8q7rycnL2iCJrlWm/kCgvrwX0iQ+qPyZJYkT5Bo94QbjgAdUG0x8w36UnExgBYg/coTsmaNh
-	TWRAnuaE7lKniD3tnVleeGzuh95yEkAoS1bNarNF+IiUSTkEFLJBMw59U7GCHq0hX+fYT52QohK
-	CLxEFaA9Bm4nLATx4buMAwQwh3Jy+G4JeJ/GsbRnEU64ZAhc6Y8ySuY09HfITtH8ml1+k5hX2cT
-	LrEYEc2ng2wQCaj/SsGU/HyLdTmJaiTiMtuxbIriwisi+M6q3kquK3ZV19jXDDkfhaKrChB/l2R
-	bbSGrS6GmszEkoBtUrkoQTetr0wCVLci6YhUgvsOiUZo2ynsaKy5LCyH9f/lxKdKQQF3lKDlokh
-	RVZzLiv4o2Lft12OyJX9BdM=
-X-Received: by 2002:a05:693c:41d8:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38751fc92a7mr2750584eec.5.1796407485857;
-        Fri, 04 Dec 2026 10:04:45 -0800 (PST)
-Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm9915508eec.12.2026.12.04.10.04.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:04:45 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZXeG-00000009rG9-0dgf;
-	Fri, 04 Dec 2026 14:04:44 -0400
-Date: Fri, 4 Dec 2026 14:04:44 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Message-ID: <20261204180444.GK1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5a1p7y4w3k.fsf@kernel.org>
- <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203160113.GF1074888@ziepe.ca>
- <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796409534; x=1827945534;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=QAwNlrmdqYrJtX4PaHFqa0ge1h6QcQmSUsuHpLT9W3M=;
+  b=qnT2R1x77Axz8GaQoVTu1z204b9wVVZi46YcnpdvnoQtDyKUN7PcwRC+
+   wLwXuJ1ZpkzkSh26aeksc2t3IfAdFsYltp/EVFCfec1ikV7jB/AtXvVRx
+   0XhBhSgKS+8iW0prRd7mwWxDvVRP+QE4biQGqmOYp6zxnHoJ9MAdnQXYn
+   npC3LGavQh4XCkdeFZyqwcv8upwKGyD0biVECAfBiUArJIQC70HtDuaUE
+   zSzlQDyg4F+M2eKR6vHVBz5KuNOoJuAmAIMZEX5TdZ0TflFaeIBG9HMeE
+   CjwFbJjMoZvLvpMxf5IuibNgMqJbllvHc0Ws3lZHg1vnCH3Hd+8vhKCYh
+   g==;
+X-CSE-ConnectionGUID: yYamNZ7mQ5CXm8Y6kcr8iA==
+X-CSE-MsgGUID: jXxeYbWERvOuTm4keADQcQ==
+X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
+   d="scan'208";a="35779108"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:38:51 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:21282]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
+ id 8cd3e521-b077-46b9-ad6f-8831b0e93393; Fri, 4 Dec 2026 18:38:51 +0000 (UTC)
+X-Farcaster-Flow-ID: 8cd3e521-b077-46b9-ad6f-8831b0e93393
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 4 Dec 2026 18:38:50 +0000
+Received: from dev-dsk-lshahed-1a-d9c3b839.eu-west-1.amazon.com
+ (172.19.123.145) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 4 Dec 2026
+ 18:38:49 +0000
+From: Ibrahim Elshahed <lshahed@amazon.de>
+To: Lu Baolu <baolu.lu@linux.intel.com>, David Woodhouse <dwmw2@infradead.org>
+CC: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, Anselm Busse
+	<abusse@amazon.com>
+Subject: [PATCH v2] iommu/vt-d: Validate table addresses in dmar_fault_dump_ptes()
+Date: Fri, 4 Dec 2026 18:38:42 +0000
+Message-ID: <20261204183842.3723-1-lshahed@amazon.de>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -136,69 +85,156 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Fri, Dec 04, 2026 at 03:24:55AM +0000, Tian, Kevin wrote:
+dmar_fault_dump_ptes() walks the root entry, context entry, PASID
+tables and page tables of a device that has just taken a DMA fault.
+It translates each page-table address found in those entries with
+phys_to_virt() and dereferences the result, without checking that the
+address is backed by memory in the direct map. The walk runs from the
+DMAR fault interrupt handler.
 
-> I didn't follow the attestation part closely, so may need more background
-> to better understand the open here. I vaguely remember you gave an idea
-> about returning a ctlv fd in vdev creation, but not sure whether you already
-> covered all your thoughts there.
+If an entry is corrupt and points at an address that has no struct
+page, such as one past the end of RAM, phys_to_virt() returns an
+unmapped virtual address and the dump faults in the interrupt handler.
+A recoverable device fault becomes a panic. Pointing a device's
+context entry past the end of RAM and letting the device DMA gives:
 
-Yeah, that's a bit separate
+  DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
+  DMAR: Dump dmar0 table entries for IOVA 0x100000
+  DMAR: root entry: 0x0000000100e0e001
+  DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
+  BUG: unable to handle page fault for address: ffff9fb940000000
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  Oops: Oops: 0000 [#1] SMP NOPTI
+  RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
 
-But you can imagine the system as a tunnel,
- 1) The host gets an attestation FD it reports SPDM information and
-    the host accepts it
- 2) The VMM gets an attestation FD and it gives the same SPDM
-    information and maybe a bit more, scoped to the VDEVICE, not the
-    physical device. So collection actions on this FD (only) cause
-    guest visible changes.
- 3) The guest guest an attestaion FD, and it shows the same
-    information as #1, in the same way
+A struct page alone does not make the address safe either: a reserved
+page inside a RAM section has one but no direct-map entry, and reading
+it faults the same way.
 
-The attestation FD is reflecting standards based stuff, so it turns
-out all the vendors have or can align to it, in all three
-presentations.
+Reject page-table addresses without a struct page before translating
+them, and read each page-table entry with get_kernel_nofault(), so a
+bad pointer ends the dump with a message instead of a crash. The root,
+context and PASID tables are allocated by the driver and are left as
+they are.
 
-Then there are four attestation ops:
-              Physical                  Guest
- prepare      VERSION .. GET_DIGESTS    TDISP LOCKED
- start        KEY_EXCHANGE .. FINISH    no change
- get evidence GET_MEASUREMENTS          GET_MEASUREMENTS
-     	      				TDISP INTERFACE_REPORT
- accept       Load IDE Keys             TDISP RUN
+Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
+Co-developed-by: Anselm Busse <abusse@amazon.com>
+Signed-off-by: Anselm Busse <abusse@amazon.com>
+Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
+---
+v1: https://lore.kernel.org/all/20261128121255.66061-1-lshahed@amazon.de/
 
-and the device trust sequence:
- trust=full
- bind         pIOMMU to DMA             DMA_ENABLE
-                                        vIOMMU to DMA
+Changes in v2:
+- Read the page-table entries with get_kernel_nofault(); pfn_valid()
+  alone lets a reserved page that is not in the direct map through.
+- Leave the PASID directory and PASID table lookups as they were.
+- Reword the comment above dmar_fault_table_virt().
+- Drop Cc: stable.
 
-From a user flow on the attestation FD the same code works on guest
-and host just as well.
+Tested on iommu/next with a test-only hook that rewrites a device's
+context entry before the device DMAs, in QEMU (q35, intel-iommu, legacy
+mode) and on an Ice Lake bare-metal host. Without the patch a context
+entry pointing past the end of RAM, at the local APIC or at a reserved
+page oopses; with it the dump prints "legacy mode page table address is
+invalid" or "page table at level 4 is not readable" and the kernel does
+not oops.
 
-The goal of the secure world is to provide the fullest API surface and
-make it 1:1 between guest and host.
+ drivers/iommu/intel/iommu.c | 44 ++++++++++++++++++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
-I don't know how the VMM will relay the TDISP locked/run ops right
-now, but the guest/host side seems to be working out.
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 5a2e705a2f2e..6a0a9dd05ce9 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -552,15 +552,34 @@ static void free_context_table(struct intel_iommu *iommu)
+ }
+ 
+ #ifdef CONFIG_DMAR_DEBUG
++/*
++ * A faulting device's page-table entries may hold garbage. Return NULL if
++ * @addr has no struct page.
++ */
++static void *dmar_fault_table_virt(u64 addr)
++{
++	if (!pfn_valid(PHYS_PFN(addr)))
++		return NULL;
++
++	return phys_to_virt(addr);
++}
++
+ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+ 			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
+ {
+-	struct dma_pte *pte;
++	struct dma_pte pte_val, *pte = &pte_val;
+ 	int offset;
+ 
+ 	while (1) {
+ 		offset = pfn_level_offset(pfn, level);
+-		pte = &parent[offset];
++		/*
++		 * A table address with a struct page can still lack a direct-map
++		 * entry (e.g. a reserved page); read the entry without faulting.
++		 */
++		if (get_kernel_nofault(pte_val, &parent[offset])) {
++			pr_info("page table at level %d is not readable\n", level);
++			break;
++		}
+ 
+ 		pr_info("pte level: %d, pte value: 0x%016llx\n", level, pte->val);
+ 
+@@ -572,7 +591,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+ 		if (level == 1 || dma_pte_superpage(pte))
+ 			break;
+ 
+-		parent = phys_to_virt(dma_pte_addr(pte));
++		parent = dmar_fault_table_virt(dma_pte_addr(pte));
++		if (!parent) {
++			pr_info("page table address is invalid at level %d\n",
++				level - 1);
++			break;
++		}
+ 		level--;
+ 	}
+ }
+@@ -621,7 +645,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+ 			return;
+ 		}
+ 		level = agaw_to_level(ctx_entry->hi & 7);
+-		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
++		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
++		if (!pgtable) {
++			pr_info("legacy mode page table address is invalid\n");
++			return;
++		}
+ 		goto pgtable_walk;
+ 	}
+ 
+@@ -659,10 +687,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+ 
+ 	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
+ 		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
+-		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
++		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
+ 	} else {
+ 		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
+-		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
++		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
++	}
++	if (!pgtable) {
++		pr_info("scalable mode page table address is invalid\n");
++		return;
+ 	}
+ 
+ pgtable_walk:
 
-> 'lock/unlock' sounds directly related to attestation, but I'm not sure
-> about 'run'. Is 'run' state triggering any specific action from attestation angle?
+base-commit: 93425b1e99e00c165b9287575e2e3b43d3ee1282
+-- 
+2.47.3
 
-For SPDM, to be general, we have this notion of 'accept' which means
-the userspace has looked at the connection and device then approved
-it.
-
-Upon approval the kernel does 'something' defined by the driver
-that created the SPDM attestation interface. So it is fine for Guest
-TSM to define its accept action as RUN
-
-This is also convient because the session binding from LOCKED -> RUN,
-that proves nothing unlocked it, is contained entirely with a single
-FD under a single cookie, which seems much more robust than what we
-had with sysfs..
-
-Jason
