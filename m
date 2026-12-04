@@ -1,44 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368478;
-	b=0USyXoqn7f6yZAi7OiZPb35lQqXY6sUmMVO9LHu6LaXc1BDGMOgy5hy0J3xE/Gcp0nLM
-	 affYLKZbeDtPM8+mbPQmeSszggkZh1s5EfW7lq4uaHCAx2SLtR0DQ1ue9GSfMIFlJtUoA
-	 K4dDotiQvMeTtQH1ogQ0f+EwSaokGIjYHiXPz/9qJwUsiVHRo/M6FzMLeomvVzdaRYssa
-	 AZEPkxhI/s0VQM1OsKwmf4oM7bBGU0+oBK/rekUU7lVM/CpeMyr2n5vpIeeDql/wZzmoc
-	 tQSVzBuoMwpykg5e4SKIibhYb6zJAxzcEhc+z2Ei4AWAHTaBvKv1HiKDv7svrKfFfRA==
+	t=1796368908;
+	b=BMKcfPuvCyy8dgQSDoVm2oidbwt9Wu72paKrFxgmk9C77W7WWPK+0v/ZhGAX4CglZMnY
+	 oIeBSM+f1h8ob6YoQbRmWndwd/0EwkQMORiUhaeMRnGRpj49s703EqFrXUheXQIK5GHJC
+	 kqZ5fKnKuZEjl1rQlAgL/gSubBT1AMGSWRzVC6WJQtNZGOVDOyDTzUji33mka++KXTGyp
+	 hINgC17UWxfQFkECyP85lhPR8Monhkk+43hWzW3Q9ojRQ9skX4BCpHcyMx6m0/laV22No
+	 4Qn9Taa+4w8E6vNRxiC7QlOaqhz67rxg4GuaMN/BZMpdhsSjfHHBGt+2c1vlWkh5N9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368478;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=2W8CBKpuqV8mqRvdkEb26mzIoWSfvumWSHFhdKsBRAA=;
-	b=e2vm74zAyHyvyiOBd2mDPHtaxgKKWN5KbB3Y2wXX2LsXqUhuc6vEHcBjTc0lstATi3d1
-	 OIf4Y0Wsr4lgbgJp01YmPAvcmdk0ElLHu9TysPjUBKpCZ+vK3kdC8IEhIm0eMsAa7il9d
-	 kjXPLp8wCA2A5azD7INZqbYP2JJ1LF84/5uBhc9h1nGrny+tBIoQrFgITOqbcPo8cidhT
-	 nHpkCuwxnYYVFmuYQIeCl0vBwCTaJ86UCTC3fzuNGZfU9JA0+AHzYRH8F32Dxgi9JKwfL
-	 8OicKETZnmmNN7GtSPqDgNSbAWSahwZxtJukCc7bB3jyw+yVTVrdG83c4MAToeYtt+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368908;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SW/UpV9hiZg78QPG8mB8JNqFcm8kEGOgrMfBa5Z45+U=;
+	b=CIpOxT/zKs4w/66xXv/38XlFlzLSpDfZWSiI2ZkPRXLrCCE53HuOTFUMmJNqIMZAxsSS
+	 11e+zs4DZAp9WBnS/XEX1urClegXr4PVqMHRpbVbEBqK9X6EYsllldM1F0M2kyL1C22TU
+	 HrTNSjlN+3d/foCeYiCNgk5/0ocQJNIf+2EoCLsQLXlXeLz3sPvlNBm+3rc/CUEMOS3hC
+	 t3UXtGAn3Zs/aVF0fdCRxAi5IkdCm/kQlHEV0ymmgw0i2Pu/uWRg9pFq4aD5mjIrJzcgq
+	 jNQaqKZn0fFsJmePZRTeL6BUc6AF6Zp+N4YosAkRbyiFKsI/NAzjEVSRWIkIunSblvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UR+3gfVy;
-	arc=none smtp.remote-ip=220.197.32.75
-Received: from mail-m3275.qiye.163.com (mail-m3275.qiye.163.com [220.197.32.75])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh05oKB4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14331606A333
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 07:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14331606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39978606A322;
+	Fri,  4 Dec 2026 07:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UR+3gfVy
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 57178cbf4;
-	Fri, 4 Dec 2026 15:14:24 +0800 (GMT+08:00)
-Message-ID: <2e35a072-45ff-4438-a5d9-cd67cf8d1424@rock-chips.com>
-Date: Fri, 4 Dec 2026 15:14:23 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh05oKB4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78091F000C2;
+	Fri,  4 Dec 2026 07:21:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796368907;
+	bh=SW/UpV9hiZg78QPG8mB8JNqFcm8kEGOgrMfBa5Z45+U=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Nh05oKB4qYNYocZS+Mz4lrU8LAvjwZYKLpkLKNVXYyXgilnLOBkKr/rK0i5b5ORpG
+	 ck0KgrohVsUce8y2s1nNWT+n4SsCmIbEBB0hAv4avhjC07HiaWPkIuAaihrT0OE+Mz
+	 7PPOHYQf8TVoFtOYEVjvTysX/60Cyfe2Yw8+oxX5zECxLkAPAR80vYd+BW/UOvkhoH
+	 VCSspwwTKDsqVJZHbuejdHfRd1TC05e17pLMtyB23War7CRNbFc0Ikc2ogTpVkBeuw
+	 3mTqH1Ocv0DWB9fFGSWZWSLjTqog+V92IGwpBPKrG7x/ugS9Sp/P3AFWiaZYFuFN1n
+	 ugyuKqH/aVwKQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
+Cc: Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: RE: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
+ backing with a tag
+In-Reply-To: <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-15-aneesh.kumar@kernel.org>
+ <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Date: Fri, 04 Dec 2026 12:51:34 +0530
+Message-ID: <yq5azeul1pfl.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -48,272 +93,96 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 3/3] drm/rockchip: Map the reserved regions 1:1 in the
- DRM IOMMU domain
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
- Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1796334467.git.pavone.lawyer@gmail.com>
- <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa23fe7788003a7kunm3c70811e109fc6
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUNMVkxISkNCHx8eSBhPHVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=UR+3gfVySNx35psjeUDrVGYruDrE8ZM65OjJbHoi+i2ybJMDpPexOZtbWlYpWqLV2uvLP08d6IzQ0MaqDvefqUg2aqF2ub0oumV6ZDAKo/b8PieukEM0ZOWEicXpr3uhj85nDbZpGHQ2y4J2JVnsT/iF7EAUHf1B7T/8PC4rIN8=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=2W8CBKpuqV8mqRvdkEb26mzIoWSfvumWSHFhdKsBRAA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+"Tian, Kevin" <kevin.tian@intel.com> writes:
 
-On 12/4/2026 2:24 PM, Francesco Saverio Pavone wrote:
-> The driver allocates its own IOMMU domain and attaches a VOP to it on
-> the first CRTC enable. If the bootloader left a window scanning out of
-> its own framebuffer, that buffer has no mapping in the new domain, and
-> the VOP reads it until the first new frame is latched. On a ROCK 5B+
-> started from EDK2, with the buffer mapped in the default domain only,
-> this shows at the first modeset as
-> 
->   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810400 of type read
-> 
-> and the two "Enable stall request timed out" lines come back later,
-> when the compositor takes over.
-> 
-> When the devicetree describes the buffer as a reserved region of the
-> VOP ("memory-region" with "iommu-addresses"), the iommu core maps it
-> 1:1 in the default domain. Collect the direct-mapped regions of every
-> VOP when it is bound, then give them the same mapping in the DRM domain
-> before any device is attached, and reserve the range in the drm_mm so
-> that no GEM object is given those addresses.
-> 
-> A region that does not fit in the aperture of the domain is skipped
-> with a warning. The mappings are kept until the domain is freed: the
-> driver does not know when the last read of the old buffer happens.
-> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> Sent: Wednesday, November 25, 2026 4:11 PM
+>>=20
+>> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the
+>> device
+>> and its vIOMMU use the same physical IOMMU.
+>>=20
+>> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
+>> pointer instead of a physical IOMMU pointer, so the same comparison
+>> cannot be used.
+>>=20
+>> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
+>> perform the comparison only for those vIOMMUs. All existing vIOMMUs
+>> select that value, so their behavior is unchanged.
+>>=20
+>
+> something behind this needs more consideration.
+>
+> currently the uapi description includes below for viommu:
+>
+> * Allocate a virtual IOMMU object, representing the underlying physical I=
+OMMU's
+>  * virtualization support that is a security-isolated slice of the real I=
+OMMU HW
+>
+> it implies that all vdevices behind a viommu must belong to a same physic=
+al
+> iommu. This is the reason why we have "viommu->iommu_dev !=3D iommu_dev "
+> check today.
+>
+> this patch and next intend to put that constraint only on the legacy usag=
+e,
+> probably based on the observation that there is only one tsm in a platform
+> so one tsm viommu can support all kinds of devices behind different physi=
+cal
+> IOMMUs.
+>
+> it's probably true for tdx. I didn't see an obvious gap on that assumptio=
+n.
+>
+> but looking at your cca repo, cca_vdevice_init() has an internal check on
+> " params.psmmu_phys !=3D psmmu->phys ". so it actually has the same
+> constraint, but you just move the check from iommufd core to the tsm
+> driver which doesn't sound correct.
+>
+> not sure about AMD.
+>
+> We have two options here. One is to inherit the current uapi definition
+> for tsm then abandon this patch. otherwise to not break the existing uapi
+> we'd better introduce a new viommu_alloc flag to explicitly mark the
+> viommu as CC type which then can be defined with a different semantics
+> from legacy.
+>
+> an explicit flag also changes the fallback scheme when selecting the
+> viommu provider, i.e. calling tsm_get_device() only when the flag is set
+> instead of calling it in all cases.
 
-Again, please consider condensing your commit message.
+For TSM-backed vIOMMUs, the current code leaves device compatibility
+validation to the TSM backend rather than requiring a physical-IOMMU
+association in the IOMMUFD core. This follows the earlier discussion:
+https://lore.kernel.org/all/20260924192054.GA16465@ziepe.ca/
 
-> ---
->  drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 121 ++++++++++++++++++++
->  drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   2 +
->  2 files changed, 123 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> index ba417f7e9e474..aed22787c05e2 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> @@ -88,6 +88,121 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
->  	iommu_detach_device(private->domain, dev);
->  }
->  
-> +struct rockchip_drm_resv {
-> +	struct list_head list;
-> +	struct drm_mm_node node;
-> +	int prot;
-> +};
-> +
-> +/*
-> + * Remember the direct-mapped reserved regions of a VOP. The iommu core maps
-> + * them 1:1 in the default domain of the device; rockchip_drm_init_iommu()
-> + * gives them the same mapping in the DRM domain.
-> + */
+The TSM driver involves the physical IOMMU as needed. For example, CCA
+checks both the device=E2=80=99s TSM association and its pSMMU.
 
-Drop this comment.
+we could generalize this by moving the physical-IOMMU association check
+from iommufd_vdevice_alloc_ioctl() into the existing drivers=E2=80=99
+vdevice_init() callbacks. Those drivers would retain their current 1:1
+restriction, while TSM backends would enforce their own compatibility
+requirements.
 
-> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
-> +					      struct device *dev)
-> +{
-> +	struct rockchip_drm_private *private = drm_dev->dev_private;
-> +	struct iommu_resv_region *region;
-> +	struct rockchip_drm_resv *resv;
-> +	LIST_HEAD(regions);
-> +
-> +	iommu_get_resv_regions(dev, &regions);
-> +
-> +	list_for_each_entry(region, &regions, list) {
-> +		if (region->type != IOMMU_RESV_DIRECT &&
-> +		    region->type != IOMMU_RESV_DIRECT_RELAXABLE)
-> +			continue;
-> +
-> +		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
-> +		if (!resv)
-> +			break;
-> +
-> +		resv->node.start = region->start;
-> +		resv->node.size = region->length;
+Something like
 
-This looks somewhat similar to iommu_create_device_direct_mapping().
-Consider aligning the address range to page_size?
+ static int arm_vsmmu_vdevice_init(struct iommufd_vdevice *vdev)
+ {
+ 	struct device *dev =3D iommufd_vdevice_to_device(vdev);
+-	struct arm_smmu_master *master =3D dev_iommu_priv_get(dev);
++	struct arm_smmu_master *master;
++	int ret;
++
++	ret =3D iommufd_vdevice_validate_iommu(vdev);
++	if (ret)
++		return ret;
++
++	master =3D dev_iommu_priv_get(dev);
 
-> +		resv->prot = region->prot;
-> +		list_add_tail(&resv->list, &private->resv_list);
-> +	}
-> +
-> +	iommu_put_resv_regions(dev, &regions);
-> +}
-> +
-> +static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
-> +{
-> +	struct rockchip_drm_resv *resv;
-> +
-> +	list_for_each_entry(resv, &private->resv_list, list) {
-> +		if (!drm_mm_node_allocated(&resv->node))
-> +			continue;
-> +
-> +		iommu_unmap(private->domain, resv->node.start, resv->node.size);
-> +		drm_mm_remove_node(&resv->node);
-> +	}
-> +}
-> +
-> +/*
-> + * Map the reserved regions of the VOPs 1:1 in the DRM domain and keep their
-> + * addresses away from the GEM objects, so that a scanout left running by the
-> + * bootloader keeps working when a VOP is moved over to this domain. The VOP
-> + * reads the old buffer until the first new frame is latched, so the mappings
-> + * stay for as long as the domain does.
-> + */
 
-Drop this comment.
-
-> +static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
-> +{
-> +	struct rockchip_drm_private *private = drm_dev->dev_private;
-> +	struct iommu_domain_geometry *geometry = &private->domain->geometry;
-> +	unsigned long pgsz = 1UL << __ffs(private->domain->pgsize_bitmap);
-> +	struct rockchip_drm_resv *resv, *other;
-> +	u64 start, end;
-> +	int ret;
-> +
-> +	list_for_each_entry(resv, &private->resv_list, list) {
-> +		/* Same rounding as the direct mappings of the iommu core. */
-> +		start = ALIGN(resv->node.start, pgsz);
-> +		end = ALIGN(resv->node.start + resv->node.size, pgsz);
-
-Oops, it looks like you perform the alignment here, but isn't that 
-too late for your subsequent comparison?
-
-> +		if (start >= end)
-> +			continue;
-> +
-> +		/* Two VOPs may point at the same region. */
-> +		ret = 0;
-> +		list_for_each_entry(other, &private->resv_list, list) {
-> +			if (other == resv)
-> +				break;
-> +			if (drm_mm_node_allocated(&other->node) &&
-> +			    other->node.start == start &&
-> +			    other->node.size == end - start)
-> +				ret = -EEXIST;
-> +		}
-> +		if (ret)
-> +			continue;
-> +
-
-Hmm, this doesn't seem to handle overlapping cases,
-but it's sufficient for now.
-
-> +		if (start < geometry->aperture_start ||
-> +		    end - 1 > geometry->aperture_end) {
-> +			drm_warn(drm_dev,
-> +				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
-> +				 start, end - 1);
-> +			continue;
-> +		}
-> +
-> +		resv->node.start = start;
-> +		resv->node.size = end - start;
-> +		ret = drm_mm_reserve_node(&private->mm, &resv->node);
-> +		if (ret) {
-> +			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
-> +				 start, end - 1, ret);
-> +			continue;
-> +		}
-> +
-> +		ret = iommu_map(private->domain, start, start, end - start,
-> +				resv->prot, GFP_KERNEL);
-> +		if (ret) {
-> +			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
-> +				 start, end - 1, ret);
-> +			drm_mm_remove_node(&resv->node);
-> +		}
-> +	}
-> +}
-> +
->  void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
->  				  struct device *dev)
->  {
-> @@ -100,6 +215,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
->  
->  	if (!IS_ERR(private->iommu_dev))
->  		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
-> +
-> +	if (device_iommu_mapped(dev))
-> +		rockchip_drm_collect_resv_regions(drm_dev, dev);
->  }
->  
->  static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
-> @@ -127,6 +245,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
->  		  start, end);
->  	drm_mm_init(&private->mm, start, end - start + 1);
->  	mutex_init(&private->mm_lock);
-> +	rockchip_drm_map_resv_regions(drm_dev);
->  
->  	return 0;
->  }
-> @@ -138,6 +257,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
->  	if (!private->domain)
->  		return;
->  
-> +	rockchip_drm_unmap_resv_regions(private);
->  	drm_mm_takedown(&private->mm);
->  	iommu_domain_free(private->domain);
->  }
-> @@ -170,6 +290,7 @@ static int rockchip_drm_bind(struct device *dev)
->  	}
->  
->  	drm_dev->dev_private = private;
-> +	INIT_LIST_HEAD(&private->resv_list);
->  
->  	ret = drmm_mode_config_init(drm_dev);
->  	if (ret)
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-> index 4705dc6b8bd7d..f107342527c6d 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-> @@ -67,12 +67,14 @@ struct rockchip_crtc_state {
->   * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
->   * @num_pipe: number of pipes for this device.
->   * @mm_lock: protect drm_mm on multi-threads.
-> + * @resv_list: reserved regions of the VOPs, mapped 1:1 in @domain.
->   */
->  struct rockchip_drm_private {
->  	struct iommu_domain *domain;
->  	struct device *iommu_dev;
->  	struct mutex mm_lock;
->  	struct drm_mm mm;
-> +	struct list_head resv_list;
->  };
->  
->  struct rockchip_encoder {
-
--- 
-Best, 
-Chaoyi
+-aneesh
