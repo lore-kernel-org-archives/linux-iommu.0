@@ -1,81 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409534;
-	b=0FFpU1gWwsk+rs2eGazSV8PPvo+bjLeYO0HInj4Z+Rn21ezLvSzJMgjBw+6xE/iPyziu
-	 SvJ8hkeuzx0Do9lWDHHJRlc8l/6gXt8K7R3BEv+lDMJX/RUNSdi7LXvl0uAJymg2FaJDM
-	 zxCRMuhlbWgUcws6FrbdQ6Xcz0KaRK4Cp9ELRP/Pm0k87qmpH6+7BSpTHYPkpzabhR2zO
-	 5xj/ddJCbiOQktl0+sydCN8rxdfAQdscF3nMFcCX6dUuCGwR4SKNBEsaP+NWMmbRGo1WL
-	 aEeHpRUfmmxVpQblYT1R2+eD5+Or1ebRNsHQKrgVVMXQ24Cu+W5ub4pnaTN/uZh6vig==
+	t=1796416459;
+	b=hCtVBp2sgLTPFbqB6i7rWnb1dYRHg1veeY1tNIjVdN6BdAH0nBxBkBtnF7kcx5F/YFMa
+	 9/4pPqG0tVzLAN6jzlYkdF4NfUBmbdSBp+dxKRE0XAFokLlqQ6BkKLKix2x66mYiNtCeq
+	 X+CIs1f3BKFd62y43LcaTpcoNi5nOBPGwfUpZoIRUoEW/wegdYire6Dc027pmTXHDG3bP
+	 pXqsVWiUdaStF7zKhc61J/bTGTtS5o8wJcCefAIGF5EaFLPQlnXDzPzbP4jDTAwEQL0Df
+	 dBsKuMe2DLpbpdu3DBlztd7UZvirNfLkB+j+ngmD27uKlcjsmM5gB3t89PVfgo00wjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409534;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QAwNlrmdqYrJtX4PaHFqa0ge1h6QcQmSUsuHpLT9W3M=;
-	b=UqjkrhEEl38QlPVF3BO3c1NN+UOsXG9huwkMHjAu8c4vaC2rZaBpr68X4LxFa5p/YQ6g
-	 sPtWYEt8Xa+qu9+C40hITXpr1jslDI4xTsoyX9+VCDiI/0bm3S8R69OqsiOsElExGoLmO
-	 lM1Z5Dyla1chSXyN4PdccdhngvdL1GC09SCiwbE+2gA/Osqr+Nj54YZGNUoRM1maDA2Lh
-	 cEz1hZsXuu6QZWyEzRmp/pm/n/5OfOtPosc1fJWkQeVNYqdQoTnyNugcJ5QuVHGWLgYF7
-	 Tb1wzfkDIrlNmL3/cjfN8uX0zJ18IbLAn1QQCz2nUKrtyYB/qENvHAG5D+3b//uOeEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416459;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8d1ZxnYAR2ghzydCsREk/je5bSQWOIWEi3rIS4x2ya0=;
+	b=Rql2UvDXJbpV2Sop6RqxDHxQWvnztX9YgdKvu3kVkDLOa7pm8EhKzp0loy8aakwrFw7R
+	 hcCV1uHtrvfg+YvWhL40fJTDMZFvvTnNEv4yf7Kf8deEWm7k7Uud1cpLD4HwWXuZe69n7
+	 5L4k/M8T7uJysHzs07iML4Xu+wn8Z3p2AQRwbVc7jusVjgph5/fZCGzsv/OjGYFS7KVQi
+	 azKrV/Pm80qyZPa+KS5wTW1RiVZwjcxlzjogi7kJPnB3/0zCJlfHdTTPEwLKO0XOE+wPW
+	 1TNKOIw5I+7H70yqJhYin1yjKAX0iPMLcwYilbltvtY7Xzrk4398Eu3SIm2MQ2nc7xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qnT2R1x7;
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OpN9UFxo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04594606A330
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 18:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04594606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC889606A322;
+	Fri,  4 Dec 2026 20:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qnT2R1x7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1796409534; x=1827945534;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=QAwNlrmdqYrJtX4PaHFqa0ge1h6QcQmSUsuHpLT9W3M=;
-  b=qnT2R1x77Axz8GaQoVTu1z204b9wVVZi46YcnpdvnoQtDyKUN7PcwRC+
-   wLwXuJ1ZpkzkSh26aeksc2t3IfAdFsYltp/EVFCfec1ikV7jB/AtXvVRx
-   0XhBhSgKS+8iW0prRd7mwWxDvVRP+QE4biQGqmOYp6zxnHoJ9MAdnQXYn
-   npC3LGavQh4XCkdeFZyqwcv8upwKGyD0biVECAfBiUArJIQC70HtDuaUE
-   zSzlQDyg4F+M2eKR6vHVBz5KuNOoJuAmAIMZEX5TdZ0TflFaeIBG9HMeE
-   CjwFbJjMoZvLvpMxf5IuibNgMqJbllvHc0Ws3lZHg1vnCH3Hd+8vhKCYh
-   g==;
-X-CSE-ConnectionGUID: yYamNZ7mQ5CXm8Y6kcr8iA==
-X-CSE-MsgGUID: jXxeYbWERvOuTm4keADQcQ==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
-   d="scan'208";a="35779108"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:38:51 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:21282]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
- id 8cd3e521-b077-46b9-ad6f-8831b0e93393; Fri, 4 Dec 2026 18:38:51 +0000 (UTC)
-X-Farcaster-Flow-ID: 8cd3e521-b077-46b9-ad6f-8831b0e93393
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 4 Dec 2026 18:38:50 +0000
-Received: from dev-dsk-lshahed-1a-d9c3b839.eu-west-1.amazon.com
- (172.19.123.145) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 4 Dec 2026
- 18:38:49 +0000
-From: Ibrahim Elshahed <lshahed@amazon.de>
-To: Lu Baolu <baolu.lu@linux.intel.com>, David Woodhouse <dwmw2@infradead.org>
-CC: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, Anselm Busse
-	<abusse@amazon.com>
-Subject: [PATCH v2] iommu/vt-d: Validate table addresses in dmar_fault_dump_ptes()
-Date: Fri, 4 Dec 2026 18:38:42 +0000
-Message-ID: <20261204183842.3723-1-lshahed@amazon.de>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OpN9UFxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4DD1F00A20;
+	Fri,  4 Dec 2026 20:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796416458;
+	bh=8d1ZxnYAR2ghzydCsREk/je5bSQWOIWEi3rIS4x2ya0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OpN9UFxoofDsBK+cbGQogLZQckqu5j49OzQ2u3+z8oalamejdk8eJLD84DVcS0MCW
+	 74qESQyJPvci4iyv8Ja6fAm+/af3dmm75mkKIcpn2B+NQH/SFBsh30MNMqtU/WS5N1
+	 3lxbiCu3jfS1yAtuPmwcgxW4PppOTZNMeFqsV1+E=
+Date: Sat, 5 Dec 2026 05:34:13 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <2026120528-unsigned-carnage-fa75@gregkh>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -85,156 +97,34 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 
-dmar_fault_dump_ptes() walks the root entry, context entry, PASID
-tables and page tables of a device that has just taken a DMA fault.
-It translates each page-table address found in those entries with
-phys_to_virt() and dereferences the result, without checking that the
-address is backed by memory in the direct map. The walk runs from the
-DMAR fault interrupt handler.
+On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> Device trust policies need to precede driver setup, including manual
+> attachment, so userspace can authorize devices before they operate.
+> 
+> This series introduces device trust policy, authorization, and lifetime
+> commitment. Authorization does not reconfigure ATS capabilities or replace
+> IOMMU domains selected during discovery and further ATS and IOMMU integration
+> will follow in a separate series.
+> 
+> The table below tries to summarize the possible kernel command line
+> options and system behavior after that:
 
-If an entry is corrupt and points at an address that has no struct
-page, such as one past the end of RAM, phys_to_virt() returns an
-unmapped virtual address and the dump faults in the interrupt handler.
-A recoverable device fault becomes a panic. Pointing a device's
-context entry past the end of RAM and letting the device DMA gives:
+<snip>
 
-  DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
-  DMAR: Dump dmar0 table entries for IOVA 0x100000
-  DMAR: root entry: 0x0000000100e0e001
-  DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
-  BUG: unable to handle page fault for address: ffff9fb940000000
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  Oops: Oops: 0000 [#1] SMP NOPTI
-  RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
+As many/most of these patches (or at least the start of the series),
+deal with USB locking issues, let me go take those patches now, through
+the USB tree, so that you can build on top of them for later releases.
+That way we can get this work into 7.5-rc1 and then we can go and argue
+policy and naming and the like for the rest of the series, and you
+aren't having to juggle USB stuff around.
 
-A struct page alone does not make the address safe either: a reserved
-page inside a RAM section has one but no direct-map entry, and reading
-it faults the same way.
+Sound good?  I can make you a named/tagged branch for this as well
+(which I probably should anyway...)
 
-Reject page-table addresses without a struct page before translating
-them, and read each page-table entry with get_kernel_nofault(), so a
-bad pointer ends the dump with a message instead of a crash. The root,
-context and PASID tables are allocated by the driver and are left as
-they are.
+thanks,
 
-Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
-Co-developed-by: Anselm Busse <abusse@amazon.com>
-Signed-off-by: Anselm Busse <abusse@amazon.com>
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
----
-v1: https://lore.kernel.org/all/20261128121255.66061-1-lshahed@amazon.de/
-
-Changes in v2:
-- Read the page-table entries with get_kernel_nofault(); pfn_valid()
-  alone lets a reserved page that is not in the direct map through.
-- Leave the PASID directory and PASID table lookups as they were.
-- Reword the comment above dmar_fault_table_virt().
-- Drop Cc: stable.
-
-Tested on iommu/next with a test-only hook that rewrites a device's
-context entry before the device DMAs, in QEMU (q35, intel-iommu, legacy
-mode) and on an Ice Lake bare-metal host. Without the patch a context
-entry pointing past the end of RAM, at the local APIC or at a reserved
-page oopses; with it the dump prints "legacy mode page table address is
-invalid" or "page table at level 4 is not readable" and the kernel does
-not oops.
-
- drivers/iommu/intel/iommu.c | 44 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 38 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 5a2e705a2f2e..6a0a9dd05ce9 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -552,15 +552,34 @@ static void free_context_table(struct intel_iommu *iommu)
- }
- 
- #ifdef CONFIG_DMAR_DEBUG
-+/*
-+ * A faulting device's page-table entries may hold garbage. Return NULL if
-+ * @addr has no struct page.
-+ */
-+static void *dmar_fault_table_virt(u64 addr)
-+{
-+	if (!pfn_valid(PHYS_PFN(addr)))
-+		return NULL;
-+
-+	return phys_to_virt(addr);
-+}
-+
- static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
- 			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
- {
--	struct dma_pte *pte;
-+	struct dma_pte pte_val, *pte = &pte_val;
- 	int offset;
- 
- 	while (1) {
- 		offset = pfn_level_offset(pfn, level);
--		pte = &parent[offset];
-+		/*
-+		 * A table address with a struct page can still lack a direct-map
-+		 * entry (e.g. a reserved page); read the entry without faulting.
-+		 */
-+		if (get_kernel_nofault(pte_val, &parent[offset])) {
-+			pr_info("page table at level %d is not readable\n", level);
-+			break;
-+		}
- 
- 		pr_info("pte level: %d, pte value: 0x%016llx\n", level, pte->val);
- 
-@@ -572,7 +591,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
- 		if (level == 1 || dma_pte_superpage(pte))
- 			break;
- 
--		parent = phys_to_virt(dma_pte_addr(pte));
-+		parent = dmar_fault_table_virt(dma_pte_addr(pte));
-+		if (!parent) {
-+			pr_info("page table address is invalid at level %d\n",
-+				level - 1);
-+			break;
-+		}
- 		level--;
- 	}
- }
-@@ -621,7 +645,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
- 			return;
- 		}
- 		level = agaw_to_level(ctx_entry->hi & 7);
--		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
-+		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
-+		if (!pgtable) {
-+			pr_info("legacy mode page table address is invalid\n");
-+			return;
-+		}
- 		goto pgtable_walk;
- 	}
- 
-@@ -659,10 +687,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
- 
- 	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
- 		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
--		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
-+		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
- 	} else {
- 		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
--		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
-+		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
-+	}
-+	if (!pgtable) {
-+		pr_info("scalable mode page table address is invalid\n");
-+		return;
- 	}
- 
- pgtable_walk:
-
-base-commit: 93425b1e99e00c165b9287575e2e3b43d3ee1282
--- 
-2.47.3
-
+greg k-h
