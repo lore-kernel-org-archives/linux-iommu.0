@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365463;
-	b=REQUfdWA4jNntvr15MiRtY7sMT0PVzHX+NZaybG/ZjuRE7cY+6G6nkoXBELNPjscTgtz
-	 ZGWya1lQ3AE75QTbyCY4yAgl89rH82NY6r4wniphspnrmV8q2OrGiwSZeBjxmSVmbfJel
-	 NNuNibDhYrklqgZPmv7NYqjmaVEhR2xO4irn5APYhVmi/SCLGlCMEGm5juR7IEHtOMtaC
-	 X+h/qcouTfCL32wmDlE1SVhCUHAqXr96nRgjGf1sv3YhTfznfBgrSfiDWG/lLI6FsA8/8
-	 HPVh28mOggr9n5MBdC763i0FffBY2Kd2veK2rZw9IsS+/poX1+6yW7vugl/As6k7+Fw==
+	t=1796365470;
+	b=XPGpg22gP1svJ5VLJkATYBLtUOxx/FShzrr0L+6VAPBTQUOlLxKEZBkNPkVKxK3lZ27F
+	 CfYgPR5UjIQoiwOlh6pE06RzrQjgfLdZd/MiRi/S0vCQEMOCtTfEdaiIrTuRUlbW0a7Yc
+	 KrbwS3C/HaRizOvBAaSJlfraWGVsGOePxsoVEm375uKpp1W4DwGvQ0OkslA62M+q6MTBs
+	 n2+UQyWu+EYkWn0LBj0C/L8IUfX1g4B9yKO0pKasQwLApPInv3cnyPvNq+W/f7MSiJnWS
+	 2yky719UJhA6pNaT2RfSLUGlXRCpi5ePftSZ30jxwX4JByG4oq1XKWjqviZULFMa08g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
-	b=w2BEt6iCcfwFVjlVa+e8dSRYZGbxAN5mPZrbJ3mRzAj98mRzpkvHOloiZNZhr23B20Q0
-	 W2QApNILxEfKQRj4AV3G+VXqnayXb+gZs7US778Hm4Shz7qDaPFkFidbzvHUChVArByiM
-	 gblvHuOuT0jZtklcXP2Zr+9220CS0GczThmKwmxMRg3PgTTdB+yBC7ZkcNXfq7k1YAonY
-	 dD/aA7dDThpRiRcZBzX5KQTR8dDesykiYNsVoOhfKCZuOP3MmTOUKkvlC9YnjJ3kX37jT
-	 ARHTX1NQjdEaMs9BZ7aVYNVOWiE+X+g2SFGN6u4THSQ5V4tcllIVp2Yxw3RDdpC5DXg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IMzzln1Levg/sAktRkxJQAkuuVCVOozzAHUtI4/FXTc=;
+	b=NO+lpGxOAjDHa9ghe5nkPbRfF/mNpqmvmLJPr4OBV+D2gZapmmSiinhz3FmlUP8wwjGy
+	 LfIUJ0XRgygUdBeXI+Cfee10t4Z0a38Q4TBpR+8qGRJNzeocrZpzEojCPUJi/D0y8EGRw
+	 pUxYrdTdCAFM3DV7+4blDHU0vdjdGjhBM0HYWYaEgjCXThY0ZFqxPvHwlfv8Wc0vXVMre
+	 jqtzZyizxseCSjOf/tMDvsv+Trb8E9SeAQYeT/pXQngy3rtrnAMi2i0Caq22UgLmqjRl0
+	 2sqcPEMr7nPlNs84V4SJUeIdtprZV4lBvuXhlldCTESQin73VuC0ePD8f+g55xHiRrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wZ0jBcji;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gg4FR377;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0AC606A333
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 06:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D0AC606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C675606A322
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 06:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C675606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wZ0jBcji
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so294027f8f.1
-        for <iommu@lists.linux.dev>; Thu, 03 Dec 2026 22:24:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gg4FR377
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so1458445e9.1
+        for <iommu@lists.linux.dev>; Thu, 03 Dec 2026 22:24:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365462; x=1796970262; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
-        b=wZ0jBcjia9YtuC/isV/BrG85lJNmZSKibIYxG1LjHR/vCOjwveSnoCpgEHNHGuq+gW
-         mO0spwSWBpjsj9uJFvoVLJR3isUzJ1HwMsRyVmN/U9OBrYH7jK8pVKmorCNoVLgHovXZ
-         LU48QA2/dKRYE2udph7V2sPlyI4wEouL7cW8LMFxmGkI4whMZNJ+byeHabqwL+NZhIkR
-         MYTivR5T5JkBlO1D4i+PVXNu8gwh4NoN2rSd8UZ+hPo/7QKOP+1+wv121XJNCg+VruJ1
-         kifRtknW0CZiBS2gEP5i5ZDvUVxUvS+leihi6tJKa9aZ8DBJMe78/Gv2nXaePktAEc6w
-         +WGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365462; x=1796970262;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796365469; x=1796970269; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
-        b=g1fmUxuLwhq8jmFO2wLF1wLzVhdMYPt6YH/3txXojz5TI3XP1CPa3fVOuLudqyqYU8
-         mrKEQ2Xy3elegNj4nGCIKkSZBDJlyknjJ+AJ0pBi5I9k2v4QMyLwWnV+RrDArlnar+eM
-         DEL/tv8n87gcD9lpKG0LNXTGpMKwf5AhD1lB3byLmBqKYab4IIhVci1ofH+bqnLlISrX
-         B9dE0xCtxkqK4E7ka5W8XUBKzFE8v5Jb2zi6vIdKpy6/tBldlq4e0+mZgq3kKA+Yyo8b
-         XA307yC+t9hDRlR8iK4ojAW3f88BrPZ3MbEdB9daFbjKRrDnS4EEFHUpOkh62rUuGWuW
-         fqEA==
-X-Forwarded-Encrypted: i=1; AL+hErE5eFZmRhTmdtFe/7rgV+Kwdmqw9oxZskE78eF/vNjxhMm7n98WeD3w60HCsljqnsMxLwRZAg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8DTFIqJUsJb4u+zrS8sjHoxuV0tHDS3+hMR9UEVnXrCs0nfWjt
-	D2vh3m1A3lxovGSBjY074TagFWgyDTJDyANAinztNB+WOtjvCJqKM1M=
-X-Gm-Gg: AZFdTZci7EpG2cd4UOXqp8ITWcF+Wz/APWTyGyViIR2Rh/9Ebg0QDQrToW3W847OfOT
-	bm9yA8QY3qQZ6KLts91mPCxw7c14O6x0o5DqwfpyJkV84b4LE4W1zcrouEMDz0vBJJ9uug3ghr9
-	tB4HeYhg3KkycStnmgbs343yPEliXlTWlUTwFuoqncx+empVk0ld+xZUOUooEJzZhOSUBvo0i/b
-	VrSE3whbJaqHNep+AI49sWnH2XhgCUcLO7wyGVKCYfd5wfzTEYj8q/udi+ok2EixGForzsCZPkh
-	Jq5ZiVta1S94A4eyJZM3YZes6v9uaRI7gtBhFR+JWmKxRQt2EbJci7vaKB32FB84ZivyhuhXxwK
-	C0aRArKspIK6MmNDT+bCpW9HiFgQnKy40jJtP0dnzdwmWvLkv4QdmoTVGBHIx9EgQe8K3whhAMJ
-	fsvkZ0wiXXl6Sa2Kuj8ZF5YSvFxn8hyNvAMx5Frdtyyt8mcMpVU/wPT5M34VMr+xKXXv5tKpzF3
-	HzBkvwd6koVXzIGebjTxKvrfVghxUdI1Ipp/XnchAgO/78C3gUnaNvlz77TgLGTvv/aDib0julJ
-	F5xFMSEGAXf1+HSGLKjQO90fo10r8B6KS0eD4LUIPPcOHCzfJKmYIP2YgTN91NuvOG2bk81KHJ/
-	UtHHFNaZy/tk=
-X-Received: by 2002:a05:600c:4e93:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bbeb8c4879mr15642085e9.23.1796365461529;
-        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
+        bh=IMzzln1Levg/sAktRkxJQAkuuVCVOozzAHUtI4/FXTc=;
+        b=Gg4FR377LexbXQW6dNE8ETeBvQQfr18SMG1uosp/P43xDoiH7ViDGky+ue2Rv1kGSr
+         FUdpEcrCpAiUq+xYetyJLehjq2nUOlf1qBvkdyWo+8c/h2d9n4EUiQEMskUmFxFebzHM
+         sQxb0uekDFjWZAhRxoXjJbNPT3iat1zVqCZa6MOybdMyv/uwGchQbfMA8DUrxc9UwSMS
+         +3RA89U2mzHTT/Bvfqo3lyjZjxkA/yv51aeTU9o+qR7glyam0ZzzYQJ58a5c4rdfVT5/
+         Cc9wxbqTXrebZyGShdakMnot7xRnB/a9//F/0Nomuk8VVB9f2WyjF9GRoWTi+WnRuHDM
+         V6pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365469; x=1796970269;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IMzzln1Levg/sAktRkxJQAkuuVCVOozzAHUtI4/FXTc=;
+        b=WDUe349o9rYzaJo7ZBmk5Ay1AjKhrZDi6eQ0tYGfvSH7e97QUSnbRkSf7pQmUH29Gw
+         ThADHhocBr1lSgv6Y2WA5vmjP9iBD0Z5N8JakniojOJbjaGHNkomaDNg8z5B40Ph4OKI
+         5VDnaS8VdI8OVTLqb/U7nZqoSAeirtxrcOzWiqtkbVnSZTd7H+0VxkQzyiAAdeek9itB
+         oHtRiD7Ob1vZ2Q6FR2N2+nXoag3uu6FaGAmFHSzdUlaLmVJhRBX9J7xb3rjGSc7yKyTH
+         7ZbMnvONpI+pNUrx7T7IZaxqWOYYF/YOlbFJUGKuD5VRq1hjN30SWx2ZjPaCJEvG4X/5
+         vs5g==
+X-Forwarded-Encrypted: i=1; AL+hErFh4zKDBMMtvzen7JyZo4QSqatRdEYhnrpxnnEpFYQhpbeGTpIqaDqTALWS39Z97Hdt1n2cWg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/d0B6YV/j07n8OZQvV4opa6vXJoqB9tfaUADW7JTXjyWArqMua
+	S7aBOZ67+wBRWKyf08+kYZiZATE00ofswX2VruuadAqKfeRzg7EWAO4=
+X-Gm-Gg: AZFdTZdSTjo1m4sMdxxvT6UvmP83jfk/dF8+6w2rqCgWqWpXkSvTEfccxpxnl7VlLoB
+	J5vmepYO0XpIcNSXFsUm+vaZKpo1WN4PUsf/fBlXcGfjPb1cAI0d+kzurPkyoO90K9CiFBVhj0k
+	RoCCVK1Ffz4pynce70pvrAza8oeD4sH6mLA185RZOlfYqoamWInUzr42Lwjx45xdnEo0QSwRaIQ
+	XLavuBilSv9hc1lLIp5cQDL9v2oVHIY80OO2JRKxMDjvUZmQy835gDrgUXseRhkueYxCHK7et4j
+	wcZsSNEDNOigAPYbZextcMDHzCnyFdoubxTVm6nJw0IaZs2OJkA+HgKWPAr4Z7cgq6OYXGXIf9j
+	oUKrHjt1hyHltGcS2+vhoUi5nfo+Y91+LEQLjb4+cLI8na2UuySbxDRazyXh75Rr6L8052lQ/fl
+	eOMEJQeH+YmqUo2gEwTGVcNDzQpy6b3BafxPUEiwMCqL+rA4gHclnkcbDsIEypf0gTvwFFLUX7z
+	NCp0nz6sZBNNr96rEo0HXJo42WHIAhoRjTeJPnM/BjRV2R54ND1IFkPvaPWNA5s87Uc3BQ8TXlV
+	aCPvF9O/Rw8l8w1uPjhiHcn1957c0EnDDVJ09/0oPh6sDbN2RZTpDGEOBksL3gziB5G5m7UPIYX
+	ORYPkm3H7is0=
+X-Received: by 2002:a05:600c:8b48:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bbeb6ee379mr16481705e9.2.1796365468544;
+        Thu, 03 Dec 2026 22:24:28 -0800 (PST)
 Received: from localhost.localdomain ([151.43.68.108])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm3271445f8f.54.2026.12.03.22.24.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm3271445f8f.54.2026.12.03.22.24.26
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
+        Thu, 03 Dec 2026 22:24:28 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 To: Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>,
@@ -101,10 +102,12 @@ Cc: Damon Ding <damon.ding@rock-chips.com>,
 	devicetree@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [RFC PATCH 0/3] rockchip: keep the bootloader framebuffer mapped behind the VOP IOMMU
-Date: Fri,  4 Dec 2026 07:24:07 +0100
-Message-ID: <cover.1796334467.git.pavone.lawyer@gmail.com>
+Subject: [RFC PATCH 1/3] iommu/rockchip: Report the reserved regions from the devicetree
+Date: Fri,  4 Dec 2026 07:24:08 +0100
+Message-ID: <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796334467.git.pavone.lawyer@gmail.com>
+References: <cover.1796334467.git.pavone.lawyer@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,121 +119,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+The driver has no .get_resv_regions callback, so a reserved-memory node
+that lists a device in "iommu-addresses" is ignored: the region is
+neither kept out of the IOVA allocator nor mapped 1:1 in the default
+domain.
 
-This is the series Chaoyi asked for in [1]. On a ROCK 5B+ (RK3588)
-started from EDK2 the firmware leaves one VOP2 window scanning out of
-its framebuffer, and the VOP MMU faults on it: first when the default
-DMA domain is installed with an empty page table and, with the fbdev
-client on, again when the VOP is moved to the private domain of the
-DRM driver.
+This matters for the VOP when the bootloader leaves a window scanning
+out of its own framebuffer. On RK3588 the default DMA domain is
+installed on the VOP MMU as soon as the MMU is resumed, with an empty
+page table, and the running scanout faults. On a ROCK 5B+ started from
+EDK2 this shows as
 
-Patch 1 makes rockchip-iommu report the reserved regions from the
-devicetree, so the core maps them 1:1 in the default domain. Patch 2
-lets a VOP2 node carry memory-region. Patch 3 gives the same regions a
-1:1 mapping in the DRM domain and keeps them out of the drm_mm.
+  rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+  rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
 
-Tested on v7.4-rc5 on the ROCK 5B+, with this node added to the board
-DTS by hand (not part of the series):
+Use of_iommu_get_resv_regions() as the callback, so that the core maps
+such a region before the MMU is enabled: the probe does not touch the
+hardware, and the page table is first loaded from the runtime resume.
 
-  reserved-memory {
-    fw_fb: framebuffer@e6810000 {
-      reg = <0x0 0xe6810000 0x0 0x00e10000>;
-      iommu-addresses = <&vop 0x0 0xe6810000 0x0 0x00e10000>;
-    };
-  };
+The driver is devicetree only, and calling the OF helper directly,
+instead of going through iommu_dma_get_resv_regions(), lets a consumer
+read the regions on 32-bit ARM too, where IOMMU_DMA is not available.
+The default domain is not a DMA domain there, so the core maps nothing
+and this patch alone changes nothing on 32-bit ARM.
 
-  &vop {
-    memory-region = <&fw_fb>;
-  };
+The IOVA space of the driver is 32 bits wide, so a region above 4 GiB
+cannot be mapped 1:1. Nothing checks for that here.
+Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+---
+ drivers/iommu/rockchip-iommu.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Boots with rk_iommu errors in the log:
-
-                              fbdev client off   fbdev client on
-  v7.4-rc5                    3 of 3             2 of 2
-  series, no node             2 of 2             2 of 2
-  series, node                0 of 4             0 of 4
-
-The two "series" rows are the same kernel image with a different DTB.
-With the client off the errors are the two "Enable stall request timed
-out" lines at 0.2 s. With the client on the same two lines come back
-when the compositor starts, in all four boots, and there are one to
-three page faults on the firmware buffer (0xe6810000 and up), at 0.4 s
-and in two of the four boots again at that point. With the node, the
-VOP group lists the region 0xe6810000-0xe761ffff as direct in
-reserved_regions and the log has no rk_iommu line at all.
-
-I watched one boot with the series, the node and the client on: the
-TV shows the firmware logo, then the kernel console, then the desktop,
-and never loses the signal.
-
-Robin, on the points you raised in [2]:
-
- - rk_iommu_probe() does not touch the hardware. For the default
-   domain the page table is first loaded from the runtime resume, when
-   the VOP resumes through the device link, and by then the core has
-   already created the direct mappings. rk_iommu_enable() still does a
-   force reset first, with the window running; I have not changed
-   that.
- - The switch to the DRM domain is different: it happens with the VOP
-   active, so rk_iommu_attach_device() turns paging off, resets and
-   loads the new table. Patch 3 has the region mapped in that table
-   before the attach. The logs above show no fault across it, but the
-   reset with a live window is still there.
- - The IOMMU starts runtime suspended and I found nothing that resumes
-   it before the consumer link exists. On suspend the driver turns
-   paging off, which for a 1:1 region addresses the same memory, and
-   on resume it loads the same table again.
-
-What this does not cover, and where I would like your opinion:
-
- - Patch 1 uses of_iommu_get_resv_regions() directly, not
-   iommu_dma_get_resv_regions(), so that patch 3 can read the regions
-   on 32-bit ARM, where IOMMU_DMA is not there. On 32-bit ARM the core
-   maps nothing (the default domain is the identity domain) and the
-   ARM DMA mapping installed for the VOP is empty, so until the DRM
-   attach nothing is mapped there. Compile-tested only on 32-bit ARM.
- - The region is reported as direct, so the core keeps it as a
-   required direct mapping for the life of the device. Is that
-   acceptable for a buffer that is only needed until the first frame?
- - The IOVA space is 32 bits. A buffer above 4 GiB cannot be mapped
-   1:1; patch 3 skips it with a warning, patch 1 does not check.
- - Patch 3 calls iommu_get_resv_regions() from a DRM driver, which no
-   other driver does. Should this be a helper in the iommu core?
- - The mapping and the hole in the IOVA space stay until the domain is
-   freed, because the driver does not know when the old buffer is read
-   for the last time.
- - The power domain of the VOP is switched off as unused when the DRM
-   driver binds late, as a module. The picture is lost then, whatever
-   is mapped. I saw that on v7.4-rc4; not retested with the series.
- - Nothing in mainline writes the node. The address depends on the
-   mode the firmware picked, so the firmware has to add it, the way
-   the exynos7870 boards describe theirs for the decon.
- - VOP1 resets itself and turns its windows off at bind, so I left
-   rockchip-vop.yaml alone. Not tested on VOP1 hardware.
-
-dt_binding_check is clean for rockchip-vop2.yaml (dtschema 2026.9),
-and so is CHECK_DTBS for the board DTB with the node added.
-
-The patches were written with Claude (Anthropic). I ran the boots
-above on my board and checked the logs.
-
-[1] https://lore.kernel.org/all/2148a630-6aec-40ee-9c82-3541c65e87bc@rock-chips.com/
-[2] https://lore.kernel.org/all/2ea06ad1-779d-47fd-aa7a-20aba129d14e@arm.com/
-
-Francesco Saverio Pavone (3):
-  iommu/rockchip: Report the reserved regions from the devicetree
-  dt-bindings: display: vop2: Allow memory-region
-  drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
-
- .../display/rockchip/rockchip-vop2.yaml       |   6 +
- drivers/gpu/drm/rockchip/rockchip_drm_drv.c   | 121 ++++++++++++++++++
- drivers/gpu/drm/rockchip/rockchip_drm_drv.h   |   2 +
- drivers/iommu/rockchip-iommu.c                |   2 +
- 4 files changed, 131 insertions(+)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+index 1fa3110b142ad..757532a86975c 100644
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -20,6 +20,7 @@
+ #include <linux/mm.h>
+ #include <linux/init.h>
+ #include <linux/of.h>
++#include <linux/of_iommu.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -1204,6 +1205,7 @@ static const struct iommu_ops rk_iommu_ops = {
+ 	.probe_device = rk_iommu_probe_device,
+ 	.release_device = rk_iommu_release_device,
+ 	.device_group = generic_single_device_group,
++	.get_resv_regions = of_iommu_get_resv_regions,
+ 	.of_xlate = rk_iommu_of_xlate,
+ 	.default_domain_ops = &(const struct iommu_domain_ops) {
+ 		.attach_dev	= rk_iommu_attach_device,
 -- 
 2.54.0
 
