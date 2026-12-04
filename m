@@ -1,73 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388447;
-	b=0Ys0ceecbaxv1ZJCk+wdjtOFp+/tyRWZX8rBmPa0zKPs8kFFdaXeuGZqmis0jqqUCepJ
-	 zq7f6qcx9oW0L6juCkj5I4QtLRvIRW9DE9Yxt7S2mCRGPJEs77wk7z7PjzhT9Qe7CSNIr
-	 d7DJ5qp6Dx/itlhCZsIX8I287OOXw3ob2xA7/+QvuhxdrCLPG8gXETB7wkYTj/LFD6MT4
-	 ttkyL/oseplR6XDAbcANFcvYmdzHvuQnn4yTIP20tGLUaJSMRvyWdv1Dhb9tf+MsRkauA
-	 n6KAlX1XGVOvuHATjBDGxj69cOSyg+IWzCevzfKiI5tQvVexZTBgdcm8HYuXTFTpt1w==
+	t=1796389211;
+	b=IWd7MgExe6t4WVKpQ1ZZHNwnKWrgIwFFjaBiqEZtFd1e5wBotp7U4IFwxoG8VvyEuDQD
+	 errDi06YEGXndaKrRFQ5AhDP1LT56Em/WCi6/SWzyHryRAO410lbCaszJrkx4puy5ALyJ
+	 XnR2d+oKyTPPSJxZkQ+73/FK8wEQcOuJ258SSavCJHBFUonZ8De+W6MRaEjBnXXXgmgE9
+	 IyZoXDe4hQBSuwkqIzzY86CJA528pJryeRft56g90gV9fOsyova1Ab2RzZVUy3xgzDI0N
+	 qqAXzPZ06dNiKsihIvyDE3pRSXy/6YaNCxoEXWUuO5tOsgUiLe9ETExUMFrHHYxnJ0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388447;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+EuHV+IIT5N6Zj4mzaKk/l4/TVKxG0RJ+w0pPwiR9Tk=;
-	b=GVYmio6v77FOi5jlK+l8IMd097fP+32IZMoggzyd7zNYYKyeMp+QoqmCIBe0z2byTvpI
-	 bATht6CIj+NrXgtP4m3zVMLq4R8DiFd2OtedfDC0U1Bg/n/KHF1ThKncrHLSQ6N7qUTZ4
-	 rXqfDLea2l9LJ+tbEwONvL6y4xwFpUtvt7iYlf4Rf67tEJDSQ1EvF5WO5w/7GbCkZu/23
-	 JLmnwFd2yY1jdPqBY3GS1xbGLmFLl0rv40SsZBlszvhgAEmDyXq+V9HMGj8kIRB57avbB
-	 ZKil07AhXxYHSzzroUyEjSRgnXI8zfxlC7cbyB5VE69XutJT/shDo7lsObUWK8bOJXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=J9yIobABxybaDA0tbm7o4X5wztbwv4p/JcnrWQh58Dk=;
+	b=qUkl8uXwRQhTGf9/i97F+YCN29I3P4jR9RYMytGESqXHDUbgsRLhpVcGucduwPQdpnLN
+	 q9acwdAWdYAE8wLch2CJu9PbjXLGCGnzEXbkyad8/oLt1nIG3bR8Vo9j1xRYYDW7ndAMB
+	 HLsmf8TGxBqYalEjE6R/RuKl9Un9WgJw2P8gOrI/m4T7PNxYxXHWIfop+W+vthUE5kmzg
+	 lVztIHesoZM0lI4e956VN7xFbnLGtK+RRmDAx+DETP8pWveiJuIpFQ7suCr3O4kahjkAT
+	 7JXisCmrJTBJDavv46LFrSox56hhqOjRmMDAGljrWhsLpleQXp/KSpZ0AVAu4abmXVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ccqsgj9R;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=g6QgHM69;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FE1606A32D
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 12:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43FE1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE22606A32D
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 13:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE22606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ccqsgj9R
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 08ACF240101
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 13:47:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796388439;
-	bh=+EuHV+IIT5N6Zj4mzaKk/l4/TVKxG0RJ+w0pPwiR9Tk=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=ccqsgj9RAZpHRZWbGlTrCn1Rpfc7vKYnECgstV8cJ8qAD0SsE8zn8YB/Liw39ge0P
-	 UxDUirjZgFORvgTobzpsJHYqqmXU7qVVkrRol6SsMclrD4Bct5lynEW0dFQ0guO/A9
-	 85+ykUC4WKFgNuGHFNVTM57DpDqHv3CYlLlftkXuPni4XVeX7aTCdQBluR9NmLDujV
-	 3hk0tM2Za/BU/KxUWYCpr3wGClflmZzKVVAsPzGthEwMVJke0kCNnaM5cP4lm04TNs
-	 UiO9+FLTgEPRLhdTLNWrJPfRRfMerFPG9tyJaZD3VYsNwUTTl6PW/lOrJQFNC+Sev2
-	 jMWGsGULlQlcw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrqH6Vnmz9rxb;
-	Fri,  4 Dec 2026 13:47:07 +0100 (CET)
-Date: Fri, 04 Dec 2026 12:47:11 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>
-CC: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
- Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- regressions@lists.linux.dev, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: =?US-ASCII?Q?Re=3A_=5BREGRESSION=5D_DMAR_fault_?=
- =?US-ASCII?Q?by_Intel_H97_SATA_controller_?=
- =?US-ASCII?Q?since_=22block=3A_Increase_BLK=5FDE?=
- =?US-ASCII?Q?F=5FMAX=5FSECTORS=5FCAP=22_=286=2E17-rc1=29?=
-In-Reply-To: <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info> <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
-Message-ID: <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=g6QgHM69
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so943097c88.0
+        for <iommu@lists.linux.dev>; Fri, 04 Dec 2026 05:00:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796389210; x=1796994010; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J9yIobABxybaDA0tbm7o4X5wztbwv4p/JcnrWQh58Dk=;
+        b=g6QgHM69KeqeNlf9mByM9bvpPOv+FnymbrSsOBtlfK8Dw8jDlkRUU6o4M3iZ05d+ZC
+         K+L6ja1ihKadO8vG02nWFDxVxCmcuEMTbWhRGmTfJr4xd2rnO8vdv20dcT3kltVfc78i
+         yl15aGXUx8jTPvzOwMjROYrQOJq7lPaPtyN/kyX6zrApvag+gWpRPAX0XXHZ+IlEheTX
+         bDFbREp2GTxBqSOZvbZWp/G/lvXouqjYqw03I+no4j1dYBVazq0zYtxxKPWjJrUaV7wB
+         lo0G8isOCtjGdpFD+NkabyG+mnJ2rM0UWdMXH/ude1c7tJp54iA3iuPNJ7hPTyICLV3t
+         tvog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796389210; x=1796994010;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J9yIobABxybaDA0tbm7o4X5wztbwv4p/JcnrWQh58Dk=;
+        b=r+xc6bAQ6OkYMOAbDjk6jUecazzkvR1+6MYWABk/F1BHwvGXoqiQuysf6ffyn5wS7n
+         fMYLc3whh5EzwzgprJWjQGOIF4K6QlU4PbojJEonVGpyC28GAFyRGYJghUShfRXprXtG
+         ppcJJTIpJZMNxVqO9VBbTGeZr8UsEYir65QoBQ/DNz8EYU+9APVDnJps0fBhVKYk8B2/
+         MX4KYJTvZVh3pB7aV/AR2XFdvWvVl4quaSdsemkpdmUuJp9YNhOL6vwXJ7MxAbec+073
+         IiSzptRrtXo3wxSb4vl6o/rBorqOCd+zAU4qKfr0xbpFHID4qf523Prds0Hwi3iVJAak
+         bWjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBC4BIW0GQmIS7VHzWSoPNOExb4GKmwDAMJMyB7l37w4JYfiEk+CLp/tdyFB/mOMPyvMrICw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Wfwx+F3Y0rJVb92kdOFciQzy/JHMP6KRtLkn2GdFuCTkOgVxG
+	bmLj1JvBNpAEW2iLW+BNyx5m+IkIVs0SAH5ddP8r9l+rhc3g7blsX5+A3+3fyf+A3h4=
+X-Gm-Gg: AZFdTZcKv26rBVyvtDNCH4aEy3jqBBJKC5V+hYpVAjlNnE/EW3AExOcW5i+EE0w3J4Z
+	/tD8Tgz+eV22HWzSecqcMxechG0/h8F6ZKgrtaq30rXLhVKi33Y86BTqrHS+lnxaQOfTNrYUup6
+	+H7VHvjilY33mlVj6jFYZWY6q0gcX8wDsLZufSOvokz5nbhcXSEWbN09cMjfTrvCAh0ob8Fe1rq
+	rZjBnvppOjIrhwqcBNjDFD2+2E4A1WQT/fKMgEOFqhh5Bc7zu4ES1jVasmXcbbRrzDpRB+6Z2iq
+	zaAWVVt/VurgHZS495MJLWuLaN8SnLvse6cdSF/V3c/SMZHWTGHYWhLN/+fxNsQ/vRRT4hdIuRa
+	sVo5f+4MdPJd2ECWdTjAi6LBdXr0z4tba8fK4qQF/ua7CiWa20MQmPVwjDdZaeb5nymFg1UVEuN
+	caO6u5rxXVevnbuJUpaGARC/NrSMAS7KxBxoSGOkgSbh0EHeVVU8L+WiCG7i7OpONZsden4h2Oy
+	ab7G7pnIxlys9zPW79sGFi1cOsVgRUNMjaIAMBeZTf19RlgBWZVtopf9rLEn+DNXBVYlCJ6lson
+	3aM=
+X-Received: by 2002:a05:7023:e4b:10b0:1b5:25e:958d with SMTP id a92af1059eb24-1b5d705e2d9mr1965389c88.5.1796389209725;
+        Fri, 04 Dec 2026 05:00:09 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm9263297eec.14.2026.12.04.05.00.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:00:09 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZStU-00000009FGT-0Sit;
+	Fri, 04 Dec 2026 09:00:08 -0400
+Date: Fri, 4 Dec 2026 09:00:08 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Dave Airlie <airlied@gmail.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dongwon Kim <dongwon.kim@intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261204130008.GH1074888@ziepe.ca>
+References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+ <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+ <CAPM=9tx41X+t4u1xPM6Z_EYg0DBRYXLB0Z5sZdi0LRPx1HMTCQ@mail.gmail.com>
+ <axEBLdsRSxIauygL@nvdebian.thelocal>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -77,70 +136,26 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axEBLdsRSxIauygL@nvdebian.thelocal>
 
+On Thu, Dec 03, 2026 at 05:33:54PM +1100, Alistair Popple wrote:
+> > I can see this working for the common cross-device ones, but I'm not
+> > really sure what to do about transport specific things like ualink or
+> > protected VRAM. Since who would write/control the swiss piece of the
+> > library in those cases?
+> 
+> That might come back to what Christian was suggesting earlier - separate those
+> cases out and for them dma-buf for ualink/nvlink/XGMI is really just a way to
+> hand some opaque data back to the importer.
 
+They probably have to provide their own swiss library for their own
+protocols.
 
-Am 4=2E Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis <regressions@=
-leemhuis=2Einfo>:
->On 12/1/26 10:04, Baolu Lu wrote:
->> On 11/26/26 07:27, Bart Van Assche wrote:
->>> On 11/25/26 2:51 PM, 70sp wrote:
->>>> as I mentioned in the referenced regression thread I reported, the
->>>> patch I sent out was basically an example to show that it works for
->>>> my use case=2E I wrote that I don't think the patch is ideal (in fact=
-,
->>>> I think it's an absolutely terrible solution to fix this)=2E This is
->>>> also the reason, why I just sent it as a snippet of code=2E
->>>>
->>>> Please take a look at the code before the regression started to
->>>> occur=2E It was implemented universally=2E These vibe coded patches a=
-re
->>>> horrible compared to the original code=2E We are literally making an
->>>> exemption for a specific CPU in a place where it shouldn't be=2E The
->>>> actual correct solution would be to make a patch which works
->>>> similarly to the pre-regression state=2E
->>>>
->>>> If we are going to merge something that is made by a LLM we should
->>>> at least make it good=2E Ideally made by an actual human=2E
->>> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
->>> Fixes: tag)
->>>
->>> Is a better solution possible than the patch "iommu/vt-d: Disable
->>> superpages on Haswell with integrated graphics" I posted here:
->>> https://lore=2Ekernel=2Eorg/linux-block/
->>> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
->>> Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
->>> Qs1eAg5zbDP0s58=3D@protonmail=2Ecom/T/
->>> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
->>=20
->> I noticed that there is a similar fix here
->>=20
->> https://lore=2Ekernel=2Eorg/linux-iommu/20260929151832=2E80069-1-
->> johnathanc@novasilicon=2Edev/
->
->I might have missed something, but it looks like this is stalled again=2E
->And no wonder, even I feel uncertain here, as there are multiple threads
->and fixes (some of them similar) for the problem=2E Will likely be simila=
-r
->for maintainers, so I suspect none will take a closer look at those
->fixes unless someone re-submits one as the agreed on path forward
->freshly, containing all Reported-by and Links to earlier discussions
->(the one from Bart gets close already from what I see, unless I
->missed/misunderstood something, which is quite possible)=2E
->
->Baolu Lu, could you maybe take care of this, given that you authored the
->culprit, even if that was quite a while ago? Unless somebody has a
->better idea=2E
-Hi Thorsten,
+A library for phys_addr_t, a library for ualink, etc.
 
-I am afraid it is not clear yet whether superpages also need to be disable=
-d when the iGFX is disabled=2E=20
-Please bear with me=2E I would like to test this over the weekend=2E
+They have different opaque types and there is clarity when they are
+being used.
 
-Best regards,
-Tobias Laas
-
->Ciao, Thorsten
+Jason
