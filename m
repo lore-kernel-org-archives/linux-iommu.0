@@ -1,68 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367363;
-	b=JSD72nl3rb7lU177/qtymNGCBuZ0D514KCedjMBKacdMKL8UNBuRt6xFTy14HiuHTh41
-	 3w6/Tcvp609t1hcRWODcryqJUXG64EGbDlqEfdlfiIUsUw6tMrB8yPgTeLATJomPwFRxc
-	 3rRXe99YvGgP03gXt7PAAb/2c3gacx+IP6OcuBxNU0PUHvY81hbiQ1EexEgzpd76PdqwL
-	 A3AQP3Yzaa3tlPGAZ93upMwrdGlkMjPGp3oLLtQltdcAe9nEg9PgjW/5LSWFzB3uhUJIw
-	 ONNVbrSvQ4FK73qz9At+TshjzEkHYvRAnP/8JL9gXWmwP42rdWZcWYCBgZTDGKNJLug==
+	t=1796367551;
+	b=belyo0QnlrBT1/GRwnrm8K5eo/guzDQj+8g50hri0X1qDwm+40zbOyy0PYp9o+ihZmvi
+	 6hCG/KxNaekkLIpwOVVPJjeK8KDKscT3nhEz4ejj9E50mf7exR+Pn3xxqTFLdQcHDsPjE
+	 Gz0f7G3bPAa2azi5ff/AMWwqH11TKn8H2RC65ytCwd54ShSu4gPAXHMOjTA4foEYcZfwo
+	 3jaUMXJx/eqSCCCKlsltg6aAPHOGo4eTbfarWDrcVJd3MIziaZwKjxK11hlGwkOBaRuag
+	 IR/9CtmElgoyuD43ByS934clPM4wxFRlhUIj6PGf7Mxkd/7sRum40g47U3Gsb9RfY9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367363;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=09z9Z+PcEXTg7PwrRit8X6ARMntcbZXk/i+Gie4C3Oc=;
-	b=CW3UpNRlLlH2u6hQvIondJBufJs5h6P+LBpmxicrT0Uynb6ylsdq+Z1idPbH4wSYmGWl
-	 allDAvTl+wCwYJM8VLTrhqREh20L8/PoKjesv2Ye9rAuIhvnQEBFdTKuj3rKqS75swC1L
-	 pm1gUg+diTJT/5nhBlhheffDdwGmRMs9Lz/yNM/hlLB1a/EBpBDCLBbJ360LSEZysc4CT
-	 OnFX4cLawKJB/7rxr980EfMWXz6NyeyCeqPIrRBlFzgSH2Qff8/ihEjLbmSspEpPiy7Rv
-	 rosZCMvTQlh7YGDmMlbF0lBUeN9/ShOMgBKxCF4xD9cHA5e8UC7ugZoh2aknYadeW6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367551;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=yMAFaiSmKJZoNcrXcbt0TbR8BkQBz7nXnsYno4SNEag=;
+	b=vTyrEUyvePpAs0ZMUg/IFxGn2pH89CkGJDMfsQf9K12U2EewyiqxRGbX+gkPDxVxGF8e
+	 gitRd6PFVOsTFVZGJhNZQK7UQMkj+ylaN65hO5DAxZnX7lhiaFeOH2/4Igbz6OoZK+S6b
+	 OnA/jmIjwpwoZ1K6XF/BDPKdQh3oXhorBO4fduGBGOJIWkV7TMmrK1kI/PDZv4gOInLVh
+	 zTu+c3xbPy8Zxjyzd8D+ozDPGGClDpNecMfjzJDLT4NXAVzrWp06nQfOTuXZ3QcdkMmTM
+	 TGe0ZV6NrMigDLv0GQ4lzhuwBGwwPIpLPtvwZZf4f3ON3D0EIDRAlhHYEugFgonR/bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k87Leg0W;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZ3TMb+6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6AD606A32F
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 06:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6AD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3BA606A322;
+	Fri,  4 Dec 2026 06:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k87Leg0W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796367362; x=1827903362;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=09z9Z+PcEXTg7PwrRit8X6ARMntcbZXk/i+Gie4C3Oc=;
-  b=k87Leg0WEm+h/vrihN7+ef7R+CAUEN0vYiwjDaHq9MDKG06xS5i1jjhm
-   hMHYoxwWpDyw2RGTwD+IQKXwaEUWJgCf7N/xl8agYFUEhN/qiH5av7Xip
-   1b/1sI5Kui/JON6C78WBAHLyy3qfI1e8+zfHhA2riVCofYnFblSrqpV6C
-   L81fKjCMc8ChSUZwdb3Q2DXElHYMa2xaiuvBb/UOVfrdMg/L7XI0u+Dog
-   dD+z0HMRy+otOp9Fra+ccDTNeqWZqLRmjbwHBTqddox6Q0743Hc0Z2IxK
-   13F0Ykq/B8aixBOPm8ieA/Einvc3gC4dTWFSpeugXRTiR/uuxqtgHTtzO
-   g==;
-X-CSE-ConnectionGUID: sFZu3/hBThmVDMqu3mH9cw==
-X-CSE-MsgGUID: c4y1Pj1ARzuVcaK30R+tCQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5354309"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5354309"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:56:01 -0800
-X-CSE-ConnectionGUID: gLJJjROlTIWE+thIpH4xvg==
-X-CSE-MsgGUID: jYcBHpeJRCWTlv3EEXJHfA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15660996"
-Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:55:04 -0800
-Message-ID: <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
-Date: Fri, 4 Dec 2026 14:55:01 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZ3TMb+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61AB01F000C2;
+	Fri,  4 Dec 2026 06:59:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796367550;
+	bh=yMAFaiSmKJZoNcrXcbt0TbR8BkQBz7nXnsYno4SNEag=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=DZ3TMb+6pS+U88of+9LRwcjUc+oqirIOHJIXi8lCfglYFqwXOWqJCU3GlhkTZkBg/
+	 MkKG2brh5jBjimzEAh1jsL+5AOLbd+VcN7wjc1MO2FtQvdy0Hww4krjC+1xrCRHGKC
+	 aQrK42CwFNgO98MTW8puZeXwFrwWU0GytydxGh9qNnUpMaU8MJdm1k++kqdC4D7MWJ
+	 R4J/3lIe4palAEzABbhRBFjIzvzmH1hYoEVjOjL/oJiWxo+F/QoBJr5MXbQEBeQjnd
+	 iBNKwI8Y7mM9fiT0kGdH3B9q8b7BE+onRkM3V5e/Ddx8oHRqExINk7+xGBJZvB6vUe
+	 ymqKwjxsxmxGQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
+ backing with a tag
+In-Reply-To: <yq5a7bhp36gc.fsf@kernel.org>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-15-aneesh.kumar@kernel.org>
+ <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
+ <yq5a7bhp36gc.fsf@kernel.org>
+Date: Fri, 04 Dec 2026 12:28:57 +0530
+Message-ID: <yq5a4ict351q.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,413 +90,140 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 11/18] iommu/vt-d: Restore IOMMU state and reclaimed
- domain ids
-To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- David Woodhouse <dwmw2@infradead.org>
-Cc: Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
- Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
- John Starks <dev@jstarks.net>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-12-skhawaja@google.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261123044949.3610702-12-skhawaja@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 11/23/26 12:49, Samiullah Khawaja wrote:
-> During boot fetch the preserved state of IOMMU unit and if found then
-> restore the state.
-> 
-> - Reuse the root_table that was preserved in the previous kernel.
-> - Reclaim the domain ids of the preserved domains for each preserved
->    devices so these are not acquired by another domain.
+Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
 
-The commit message is out of date. This change also forces the iommu on
-when preserved state exists, rejects hot-plug of a restored unit and
-panics on any restore failure. Please add these changes and the reasons
-for them.
+> Baolu Lu <baolu.lu@linux.intel.com> writes:
+>
+>> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+>>> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the device
+>>> and its vIOMMU use the same physical IOMMU.
+>>> 
+>>> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
+>>> pointer instead of a physical IOMMU pointer, so the same comparison
+>>> cannot be used.
+>>> 
+>>> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
+>>> perform the comparison only for those vIOMMUs. All existing vIOMMUs
+>>> select that value, so their behavior is unchanged.
+>>> 
+>>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>>> ---
+>>>   drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
+>>>   drivers/iommu/iommufd/viommu.c       | 11 +++++++----
+>>>   include/linux/iommufd.h              |  5 +++++
+>>>   3 files changed, 18 insertions(+), 8 deletions(-)
+>>> 
+>>> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
+>>> index ae62db50885c..859eadf05f1d 100644
+>>> --- a/drivers/iommu/iommufd/hw_pagetable.c
+>>> +++ b/drivers/iommu/iommufd/hw_pagetable.c
+>>> @@ -404,10 +404,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
+>>>   		struct iommufd_viommu *viommu;
+>>>   
+>>>   		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
+>>> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> -			rc = -EINVAL;
+>>> -			goto out_unlock;
+>>> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
+>>> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> +				rc = -EINVAL;
+>>> +				goto out_unlock;
+>>> +			}
+>>
+>> What happens when viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU? A
+>> nested hwpt is not valid for such a viommu, but this code skips the
+>> check and still calls iommufd_viommu_alloc_hwpt_nested(). That function
+>> dereferences viommu->iommu_dev->ops, which after the next patch aliases
+>> tsm_dev. How about rejecting it explicitly:
+>>
+>>          if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU) {
+>>                  rc = -EOPNOTSUPP;
+>>                  goto out_unlock;
+>>          }
+>>
+>
+> I add a similar check in PATCH 16 https://patch.msgid.link/20261125081121.379481-17-aneesh.kumar@kernel.org 
+> I can move that check into this patch.
+>
+>>
+>>          iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>          if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>                  rc = -EINVAL;
+>>                  goto out_unlock;
+>>          }
+>>
+>>>   		}
+>>>   		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
+>>>   			viommu, cmd->flags, &user_data);
+>>> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+>>> index 472381b96a8e..dab499d24c45 100644
+>>> --- a/drivers/iommu/iommufd/viommu.c
+>>> +++ b/drivers/iommu/iommufd/viommu.c
+>>> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>>>   	 * pluggable IOMMU instance (if exists) is responsible for refcounting
+>>>   	 * on its own.
+>>>   	 */
+>>> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
+>>>   	viommu->iommu_dev = iommu_dev;
+>>>   
+>>>   	rc = ops->viommu_init(viommu, idev->dev,
+>>> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>>>   		goto out_put_idev;
+>>>   	}
+>>>   
+>>> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> -		rc = -EINVAL;
+>>> -		goto out_put_idev;
+>>> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
+>>> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> +			rc = -EINVAL;
+>>> +			goto out_put_idev;
+>>> +		}
+>>
+>> Similar concern here, although a tsm-backed viommu does need vdevices,
+>> so this path can't simply be rejected. Skipping the check means the core
+>> accepts any idev for a tsm viommu, without verifying that the device is
+>> managed by viommu->tsm_dev.
+>>
+>
+>
+> cca_vdevice_init() performs the required check. This keeps the vIOMMU
+> backing validation close to where it is used. I can add a comment here
+> stating that vdevice_init() must validate the vIOMMU backing tag.
+>
 
-Nit: "reclaimed domain ids" in the subject should be "reclaim domain
-IDs", and "for each preserved devices" should be "for each preserved
-device".
+something like
 
-> 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> ---
->   drivers/iommu/intel/iommu.c      |  86 ++++++++++++++++---
->   drivers/iommu/intel/iommu.h      |  14 ++++
->   drivers/iommu/intel/liveupdate.c | 139 +++++++++++++++++++++++++++++++
->   3 files changed, 226 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> index 6c86c155d12b..691bfe34e575 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -987,6 +987,8 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
->   
->   static void release_dmar_iommu(struct intel_iommu *iommu)
->   {
-> +	intel_iommu_handle_drhd_restore_failure(iommu);
+modified    drivers/iommu/iommufd/hw_pagetable.c
+@@ -306,6 +306,10 @@ iommufd_viommu_alloc_hwpt_nested(struct iommufd_viommu *viommu, u32 flags,
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 	if (!user_data->len)
+ 		return ERR_PTR(-EOPNOTSUPP);
++
++	if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU)
++		return ERR_PTR(-EOPNOTSUPP);
++
+ 	if (!viommu->ops || !viommu->ops->alloc_domain_nested)
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 
 
-The name is misleading. This function doesn't handle anything, it just
-panics if the iommu has retored state. Perhaps rename it something like
-intel_iommu_assert_not_restored()?
+modified    drivers/iommu/iommufd/viommu.c
+@@ -227,6 +227,11 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
+ 		}
+ 	}
+ 
++	/*
++	 * vdevice_init() performs any additional device compatibility
++	 * checks required by the vIOMMU backing.
++	 */
++
+ 	mutex_lock(&idev->igroup->lock);
+ 	if (idev->destroying) {
+ 		rc = -ENOENT;
 
-> +
->   	/*
->   	 * All iommu domains must have been detached from the devices,
->   	 * hence there should be no domain IDs in use.
-> @@ -1452,7 +1454,7 @@ static void intel_iommu_init_qi(struct intel_iommu *iommu)
->    * Returns 0 when the ID is reserved, was already reserved, or cannot be
->    * re-assigned, and a negative errno for a genuine allocation failure.
->    */
-> -static int reserve_domain_id(struct intel_iommu *iommu, int did)
-> +int reserve_domain_id(struct intel_iommu *iommu, int did)
->   {
->   	int ret;
->   
-> @@ -1743,12 +1745,16 @@ static int copy_translation_tables(struct intel_iommu *iommu)
->   
->   static int __init init_dmars(void)
->   {
-> +	struct iommu_hw_ser *iommu_ser;
->   	struct dmar_drhd_unit *drhd;
->   	struct intel_iommu *iommu;
->   	int ret;
->   
->   	for_each_iommu(iommu, drhd) {
-> +		iommu_ser = iommu_get_restored_state(iommu->reg_phys,
-> +						     IOMMU_SER_TYPE_INTEL);
-
-iommu_get_restored_state() is called for the same iommu in five places
-in iommu.c. How aobut look it up once here and cache it in struct
-intel_iommu, and use the cached value in all the other places?
-
->   		if (drhd->ignored) {
-> +			intel_iommu_handle_drhd_restore_failure(iommu);
->   			iommu_disable_translation(iommu);
->   			continue;
->   		}
-> @@ -1766,7 +1772,9 @@ static int __init init_dmars(void)
->   		}
->   
->   		intel_iommu_init_qi(iommu);
-> -		init_translation_status(iommu);
-> +
-> +		if (!iommu_ser)
-> +			init_translation_status(iommu);
->   
->   		if (translation_pre_enabled(iommu) && !is_kdump_kernel()) {
->   			iommu_disable_translation(iommu);
-> @@ -1775,14 +1783,18 @@ static int __init init_dmars(void)
->   				iommu->name);
->   		}
->   
-> -		/*
-> -		 * TBD:
-> -		 * we could share the same root & context tables
-> -		 * among all IOMMU's. Need to Split it later.
-> -		 */
-> -		ret = iommu_alloc_root_entry(iommu);
-> -		if (ret)
-> -			goto free_iommu;
-> +		if (iommu_ser) {
-> +			intel_iommu_liveupdate_restore_root_table(iommu, iommu_ser);
-
-The check that the hardware still matches the preserved state (TES,
-RTADDR, SMT) runs here. How about run the sanity checks first, right
-after above lookup, so that on a mismatch we panic before changing
-anything.
-
-> +		} else {
-> +			/*
-> +			 * TBD:
-> +			 * we could share the same root & context tables
-> +			 * among all IOMMU's. Need to Split it later.
-> +			 */
-> +			ret = iommu_alloc_root_entry(iommu);
-> +			if (ret)
-> +				goto free_iommu;
-> +		}
->   
->   		if (translation_pre_enabled(iommu)) {
->   			pr_info("Translation already enabled - trying to copy translation structures\n");
-> @@ -1818,7 +1830,11 @@ static int __init init_dmars(void)
->   	 */
->   	for_each_active_iommu(iommu, drhd) {
->   		iommu_flush_write_buffer(iommu);
-> -		iommu_set_root_entry(iommu);
-> +
-> +		iommu_ser = iommu_get_restored_state(iommu->reg_phys,
-> +						     IOMMU_SER_TYPE_INTEL);
-> +		if (!iommu_ser)
-> +			iommu_set_root_entry(iommu);
->   	}
->   
->   	check_tylersburg_isoch();
-> @@ -2247,6 +2263,15 @@ static int intel_iommu_add(struct dmar_drhd_unit *dmaru)
->   	struct intel_iommu *iommu = dmaru->iommu;
->   	int ret;
->   
-> +	/*
-> +	 * Hot-add of an IOMMU with preserved state is not supported. A
-> +	 * preserved IOMMU is restored during boot, so it should never get
-> +	 * here.
-> +	 */
-> +	if (WARN_ON(iommu_get_restored_state(iommu->reg_phys,
-> +					     IOMMU_SER_TYPE_INTEL)))
-> +		return -EBUSY;
-> +
->   	/*
->   	 * Disable translation if already enabled prior to OS handover.
->   	 */
-> @@ -2689,6 +2714,33 @@ static __init void tboot_force_iommu(void)
->   	no_iommu = 0;
->   }
->   
-> +/*
-> + * Devices preserved across a live update keep doing DMA through the preserved
-> + * translation tables, so the IOMMUs can't be turned off. Force them on if the
-> + * previous kernel preserved any IOMMU state.
-> + */
-> +static void __init liveupdate_force_iommu(void)
-> +{
-> +	struct dmar_drhd_unit *drhd;
-> +
-> +	if (dmar_policy_on())
-> +		return;
-> +
-> +	for_each_drhd_unit(drhd) {
-> +		if (!iommu_get_restored_state(drhd->reg_base_addr,
-> +					      IOMMU_SER_TYPE_INTEL))
-> +			continue;
-> +
-> +		pr_warn("Forcing Intel-IOMMU to enabled for live update\n");
-> +
-> +		/* No concurrent access to dmar_policy at this point. */
-> +		dmar_policy = DMAR_FORCE_ON;
-
-This skips the precedence rules in dmar_can_force_on(). In particular,
-it overrides DMAR_FW_OFF, which no force_on may override. Please add a
-DMAR_FORCEON_LIVEUPDATE level to dmar_can_force_on(), document where it
-sits in the precedence, and panic if it can't be honored.
-
-> +		no_iommu = 0;
-> +		pci_request_acs();
-
-pci_request_acs() here comes too late for devices that have already been
-enumerated.
-
-> +		return;
-> +	}
-> +}
-> +
->   int __init intel_iommu_init(void)
->   {
->   	int ret = -ENODEV;
-> @@ -2716,6 +2768,8 @@ int __init intel_iommu_init(void)
->   		goto out_free_dmar;
->   	}
->   
-> +	liveupdate_force_iommu();
-> +
->   	up_write(&dmar_global_lock);
->   
->   	/*
-> @@ -2797,7 +2851,8 @@ int __init intel_iommu_init(void)
->   		 * to avoid unnecessary lock order splat.
->   		 */
->   		up_read(&dmar_global_lock);
-> -		iommu_device_register(&iommu->iommu, &intel_iommu_ops, NULL);
-> +		if (iommu_device_register(&iommu->iommu, &intel_iommu_ops, NULL))
-> +			intel_iommu_handle_drhd_restore_failure(iommu);
->   		down_read(&dmar_global_lock);
->   
->   		iommu_pmu_register(iommu);
-> @@ -2808,7 +2863,12 @@ int __init intel_iommu_init(void)
->   
->   	/* Finally, we enable the DMA remapping hardware. */
->   	for_each_iommu(iommu, drhd) {
-> -		if (!drhd->ignored && !translation_pre_enabled(iommu))
-> +		/*
-> +		 * The translation of a restored IOMMU was never disabled, so
-> +		 * don't touch its GCMD register.
-> +		 */
-> +		if (!drhd->ignored && !translation_pre_enabled(iommu) &&
-> +		    !iommu_get_restored_state(iommu->reg_phys, IOMMU_SER_TYPE_INTEL))
->   			iommu_enable_translation(iommu);
->   
->   		iommu_disable_protect_mem_regions(iommu);
-
-[...]
-
-> diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
-> index c0c121bc3ea5..d43947879e78 100644
-> --- a/drivers/iommu/intel/liveupdate.c
-> +++ b/drivers/iommu/intel/liveupdate.c
-> @@ -304,6 +304,145 @@ static int preserve_iommu_context_tables(struct device_domain_info *info)
->   	return 0;
->   }
->   
-> +static int restore_context_table(struct intel_iommu *iommu,
-> +				 struct iommu_hw_ser *ser,
-> +				 u8 bus, u8 devfn, u64 root_val)
-> +{
-> +	bool present = root_val & 1;
-> +
-> +	/*
-> +	 * The root entries of unpreserved context tables are cleared during
-> +	 * shutdown, so the preserved bitmap must match the present bits.
-> +	 */
-> +	if (is_context_table_preserved(iommu, ser, bus, devfn) != present)
-> +		return -EINVAL;
-> +
-> +	if (present)
-> +		iommu_restore_pages(root_val & VTD_PAGE_MASK);
-> +
-> +	return 0;
-> +}
-> +
-> +static int restore_iommu_context(struct intel_iommu *iommu,
-> +				 struct iommu_hw_ser *ser)
-> +{
-> +	struct root_entry *root;
-> +	int ret;
-> +	int i;
-> +
-> +	for (i = 0; i < ROOT_ENTRY_NR; i++) {
-> +		root = &iommu->root_entry[i];
-> +
-> +		ret = restore_context_table(iommu, ser, i, 0, root->lo);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (!sm_supported(iommu))
-> +			continue;
-> +
-> +		ret = restore_context_table(iommu, ser, i, 0x80, root->hi);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int _restore_used_domain_ids(struct iommu_device_ser *ser, void *arg)
-> +{
-> +	int id = ser->attachment.attachment_id;
-> +	struct iommu_hw_ser *iommu_hw_ser;
-> +	struct intel_iommu *iommu = arg;
-> +
-> +	if (WARN_ON(!ser->iommu_phys))
-> +		return 0;
-> +
-> +	iommu_hw_ser = phys_to_virt(ser->iommu_phys);
-> +	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL)
-> +		return 0;
-> +
-> +	/* Only allocate domain ID from associated IOMMU HW unit */
-> +	if (iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
-> +		return 0;
-> +
-> +	/* An out of range domain ID means the preserved state is corrupt. */
-> +	if (id < 0 || id >= iommu->max_domain_id)
-> +		return -EINVAL;
-> +
-> +	return reserve_domain_id(iommu, id);
-> +}
-> +
-> +/**
-> + * intel_iommu_liveupdate_restore_root_table() - Restore root table and reclaim domain IDs
-> + * @iommu: Target IOMMU
-> + * @iommu_ser: Serialized IOMMU hardware state from previous kernel
-> + *
-> + * Restores the preserved root table and context tables for the IOMMU hardware
-> + * instance across Live Update, and reclaims all domain IDs previously allocated
-> + * to preserved devices so they are not reused.
-> + *
-> + * The preserved devices keep doing DMA through the preserved translation
-> + * tables, so a failure to restore them is fatal.
-> + */
-> +void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
-> +					       struct iommu_hw_ser *iommu_ser)
-
-The name is not accurate because this function also restores the context
-tables and reclaims domain IDs.
-
-How about intel_iommu_liveupdate_restore()?
-
-> +{
-> +	u64 rtaddr;
-> +	u32 gsts;
-> +	int ret;
-> +
-> +	/*
-> +	 * The kernel command line might have changed across kexec, e.g.
-> +	 * intel_iommu=sm_off, so make sure the preserved tables are in the
-> +	 * format this kernel is going to use.
-> +	 */
-> +	if (iommu_ser->intel.sm_enabled != sm_supported(iommu))
-> +		panic("%s: preserved scalable mode %u does not match current %u\n",
-> +		      iommu->name, iommu_ser->intel.sm_enabled,
-> +		      sm_supported(iommu));
-> +
-> +	/*
-> +	 * The preserved devices are still translated by the hardware, so it
-> +	 * must be using the preserved root table.
-> +	 */
-> +	gsts = readl(iommu->reg + DMAR_GSTS_REG);
-> +	rtaddr = readq(iommu->reg + DMAR_RTADDR_REG);
-> +	if (!(gsts & DMA_GSTS_TES) ||
-> +	    (rtaddr & VTD_PAGE_MASK) != iommu_ser->intel.root_table ||
-> +	    !!(rtaddr & DMA_RTADDR_SMT) != !!iommu_ser->intel.sm_enabled)
-> +		panic("%s: hardware state does not match preserved state (GSTS 0x%x, RTADDR 0x%llx)\n",
-> +		      iommu->name, gsts, rtaddr);
-> +
-> +	iommu_restore_pages(iommu_ser->intel.root_table);
-> +	iommu->root_entry = phys_to_virt(iommu_ser->intel.root_table);
-> +
-> +	ret = restore_iommu_context(iommu, iommu_ser);
-> +	if (ret)
-> +		panic("%s: failed to restore preserved context tables\n",
-> +		      iommu->name);
-> +
-> +	ret = iommu_for_each_restored_device(_restore_used_domain_ids, iommu);
-> +	if (ret)
-> +		panic("%s: failed to reclaim preserved domain IDs: %d\n",
-> +		      iommu->name, ret);
-> +}
-> +
-> +/**
-> + * intel_iommu_handle_drhd_restore_failure() - Handle DRHD restore failure
-> + * @iommu: Target IOMMU
-> + */
-> +void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
-> +{
-> +	/*
-> +	 * The preserved devices keep doing DMA through the preserved
-> +	 * translation tables, so a failure to restore and register the IOMMU
-> +	 * is fatal.
-> +	 */
-> +	if (iommu_get_restored_state(iommu->reg_phys, IOMMU_SER_TYPE_INTEL))
-> +		panic("%s: failed to restore IOMMU with preserved state\n",
-> +		      iommu->name);
-> +}
-> +
->   /**
->    * intel_iommu_preserve_device() - Intel IOMMU callback to preserve device state
->    * @dev: Target device
-
-Thanks,
-baolu
