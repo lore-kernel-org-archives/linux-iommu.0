@@ -1,122 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341445;
-	b=NWjDqKrryKpARCdWncbaZTwrUH+k94gHMhxMKu9IgQbSSkjRMIU3czpfDQA1RbFu9QN1
-	 ERQ+SZXOn+2j8k/vaU/aKuVRQxocFM2rGN9dmwrM3Ts8DMYyWBlEjP79iq2JWb1ljSo+Z
-	 4JLc6hkkBXFuoZXY3pX3zXL5yIpqLsG8hqYxtOSHiWqsodc9tpTn2YDYfrZoi+snBLyVx
-	 pLfAzQtZ3a9UF/W2l/JotYxACRECnxWZ1YKZXb7bfFQPdOtuCHc15PqWIw6O/tOi/X5lc
-	 Jze/r14CEQ4DzyqtEXIcWHJapug3hWoxTn1q/D+ibyYlpaMHznSOSDQFVaLGSqN3/9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341445;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z5i4g+ILTU+LweznsUBbu+VY3MJBcwZmf5LWDxw8p4U=;
-	b=VhIKno7xYxGi4GsOcqgetKG5I5p/y0ARHyA6YNTyzEqQmPN4Pzv0JB7cN6AgUjX2AfqK
-	 dfGBqfrh6ISoCXG1hDVQE6CyO/ETdB+ppt7Glri9fwklp4RutqO1nHVPXZRP2DRBtemgu
-	 zmJgy9Ozp+x5qDXerWv+olhXuztIrvyLV+n2Cu1MUYGGuUJfG2at7Fv+vrRhvej8idhhL
-	 QBuYDTEzthlkBAtQIbCcpfcrU25jo+Ie8hp8cdrsoGDhj593psMJ1qjPqZPUqMw5rQGxG
-	 fLKku4rREltN6NXeMf3T9BAYHV3ViOykixTB/8ZePuq4SVFkEkKu3O/EFmGj1DaabmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=iyZkhrno;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZtdwenvF;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796348362;
+	b=zwPKqiTiIp3w4mY4ci+Hax/0HQI2uSatkZGzxRtdMEMPDGj8O29WDqZGuLm4cnnyiFCW
+	 mwWlJaqChMPmcRWAz+hBOhsiw8u8cxHKNVqUgUsE5JDqHFeh11Kg8+e45zjkVETZxdMCu
+	 QT4BMiqwluplP0V4//rdP40RIUF8lDFjMQTXhklz6zfS+hqYqxGs8KnEcqJE0N1m0JIE8
+	 mcDZfIYAGlybvv0GjcLUYiXCcdKYm6IziGlHjvf6cmmdGMeWgTC3+nrHrTK81sm0mJuhI
+	 szL4zbictSpfCwwxgh58fF4HB2u/pSvBrmpAko/qNHStLUQX/iHHI+GRQf73SeWjKrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348362;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FMvwni83Fx/Qyl7zZGIUIY5FW7bkpirh9MIPGJnCbAw=;
+	b=yi/xx8zzmq1OM/DbtHlhavX4zspezqbuEy/ndRaI/ai1QvNFC1vSzS62wOTPUmHiKm/V
+	 E5Xu4S8UhUInNDv/cJq8/JrbQZ9d1qY4Iqf62XZWO9uSMvI07nvHMeyyC6JrLg21zSb38
+	 TL8SNoIEaFv2mJpvy/AsOnEYdpbmUsnHKJZRAz328F8F3p3i1SKaMG4s5Vstz/FGjKAmQ
+	 E05cBmPitNmxmQ+H34Ua2kSiaObX5sFOrIoiuGlCnvX+oWGMSsn0Piebv3SSqxUfw9K8z
+	 F9Ib1OCSmWKVCoggPnOK01K9JasrqHtQZePlBcBmtUlSRdXz65xLxc9jkPKDQxxydCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=e12RBlTL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.35
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010035.outbound.protection.outlook.com [52.101.193.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C50606A32C
-	for <iommu@lists.linux.dev>; Thu,  3 Dec 2026 23:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36C50606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52B9606A32F;
+	Fri,  4 Dec 2026 01:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52B9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=iyZkhrno;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZtdwenvF
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 5F6E4140017E
-	for <iommu@lists.linux.dev>; Thu,  3 Dec 2026 18:44:04 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 18:44:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796341444; x=1796427844; bh=Z5i4g+ILTU
-	+LweznsUBbu+VY3MJBcwZmf5LWDxw8p4U=; b=iyZkhrnoa+ymMasdvp5llkuTXf
-	GPiEnT2ENreClZWGd+5lXCpg+wEilvFsMoUm2gEpJdj41WBtWBuiHL4+vN27Ro7r
-	2KWU3YJcjiQ1Cw0MoQSpW1iy3XEwObeyHFbENqgi80uYF4HSvXxDizVWfNEOAEHq
-	8/1DHRjDO/XYVf3j9YYOnj8eFNWalFsUYMcOiT4vFb1pGctgYtSPFi39V+w21WAD
-	ycKlkhpTpkQLUt4fFVRl0PogWVD9dyiuL+lFw+7e/1zJSpHQ27rHvdhGr2vHgSfw
-	9/MV6LXT5nNffAVKvEnneEQcBoxKRXxIlFMTyt3H+Sc65NUU+36PcI5ILxVA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796341444; x=1796427844; bh=Z5i4g+ILTU+LweznsUBbu+VY3MJBcwZmf5L
-	WDxw8p4U=; b=ZtdwenvFwOU4ZBqI5ZzR7NzvVVolJSSUXy8EweGXQ71SYwTYdAi
-	+hIyw8ae6KG77wr9LAMseM+1xsn+TE824eJD2adTmNgP6BOdueT3IobQ+B+Ixj/b
-	KDosWlTsSrfzMQXfTJHW0cMcsQuyoxlWjhcilFB/G98cUO6Nxt7YUvzFK0Vxh2MM
-	45BBWMkm7Omu/Ceut1ZGo3oy41vvQZQa1FhBkQGNFOuEF/GUbskkKopItM4OqD98
-	PcHTwzXCrzBvQpH2KYZs+kIP5k/Z6PZO559CkVAvsldUqq4GGhoyS7FefeA41c6o
-	Ql/H2BjzdTuBdbQpBOx13IVBSqjucwtG+mw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796341444; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:REe1wrGy46mfTTgz/g4HEu2noW6M+XojR10IoekfDi6iX2y
-	Kf2d0ZWdDsQkTBMw1cx9O3L9M5/qzI9wvO64sHN7MmwJ1yi10L0MbaU/315kyKo1
-	NmId5GxzJCZTcYUxxYeF1OH31iGujh9CJ+NszzTsyG7zhuVPSl3paNZkt5Ma0SI3
-	5K3dJ4j+6E0FIhKv2ee9OWkxfS+H1OzW7xa5gU8XUiPOL9daTLc2n8BQuYeodlZA
-	Vfb2IUTV/+GbffD3sZ4hSZnsbS+RpajzdyE0jDw/CqxA3xuT1dTBKIuDS+AdPyG6
-	fj1bmMwsK+IQYf5uNmEnUBMRoDWjCs8x8Ehq99g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:W358eN5kEL+On1uqf18gmLVITKgSnXCIB3MPBm6hqYI=:o6OeLmwBKvovNKOVUQFXp/yKVFv9PDBb+IDP6/CFl7o=;
-X-ME-Sender: <xms:w_4Ra8mzmdklBmMFnfoGSHglDQ4z336hVx8-IM__oYtyp4cbkYEsMw>
-    <xme:w_4RayOhrhsFaHqwUP3RzpAafAAi-C-rXZ5WVzyEC0DhzYiUIaJI5Qfg-fbyC5pcL
-    Nn9_0XXZpojjgfT1vxH2d1oJ4XaUoHOmi83QjuhC_e9YkQA2-dvi8akoQ>
-X-ME-Received: <xmr:w_4Ra24vVBHoieiEk8vY4e1Xp1IdvS0ZVfIJVkZ3kF3m9Ewbg59SBUEWvqbh7lEmC3ePmQ-mWD_IYHYmklY>
-X-ME-Proxy-Cause: dmFkZTE00PczsCnFyn8FJfTIqoZTdjIWK3L5C0xxT7hDDrCUCnBxzTPFIh6S1y2HX/9JJe
-    v8uivLJLnT8Gwq5xuX0bjrhYieIygY/3h1aZBmwAoYX0ES7ZST3HSRM6k/85cC/TpRqs4S
-    +twK5r1k40szou1VlWPrIrKXuo0Ov+Lqji3talmDL8ECBJVMWch+qR/bp4PYIVQWNtrVt9
-    kbSAG1IZhS4MFtfhuecuczCWqBmIRxAFB7faZ0riO6CG2HHX9THUwYdJANVkWmS5ZWzZH3
-    7jr/n07euvvZfcc9r+j9eGHouXlspNLHSyYa6gxd/MslkWU42L4DCLAHEcSqhEzHNIfzhE
-    Yeu/42Kqf5XO+RNYzWb2Id3La/YUOX6vSPhSvBn73+Wt8JlL4PYxycOXz8sjnPjfvoVook
-    y+SRtEL4tgkBZhqImW8adMZkYeqwHC5spiPPIa+pG0OS8aLnj/qQcfyuiLHxDW2H4eN4oi
-    N4ra6SWMfedGvIN2RFHzFCKtn1L51Hp76uAwTQ8kJ9URWrS89C7VEuHrBkKJ0DNUcpRUbw
-    unwViEQ3XBp+4uIYv8203NOmrxuv2tHOi6bLHeFBjuzzs2EJTHIgRx+8syQL+B5/Eca9sh
-    Y13yLQetV4GrhwGIFVftGL/PDPxGKgFoTxkjcW6ftVLDF/jc6Elbmgc3Zzwg
-X-ME-Proxy: <xmx:w_4Ra2alSoYIKfwT3uMtsic5qex1aAFpECsMRsyTWkDtVCpruahlGA>
-    <xmx:w_4RazcbVMVcghvI60f-q8qXIePqJvwVOuFdbAH9REDpki2WdK8oKA>
-    <xmx:w_4Ra15MoWvita0H_d_pY0UGDrNvDATFDDnZ73nLZw3l93MxdPmdGw>
-    <xmx:w_4Rawbb3yKvBqt1lRBznY_bV6qoFBX8w8bsmxkhMMyT1AL09lgLTQ>
-    <xmx:xP4Ra7mVQ7TnSXFUm05hy3nGh6nH63sz9_78TrD3Tv-0zGs4EoXgbaev>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 18:44:03 -0500 (EST)
-Date: Thu, 3 Dec 2026 15:44:02 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, iommu@lists.linux.dev
-Subject: Re: [PATCH 2/3] dma-debug: skip irrelevant buckets for partial syncs
-Message-ID: <axH8ntfsFgl-oNoI@devvm8761.dkl0.facebook.com>
-References: <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
- <20261110-zcrx-dma-debug-registration-v1-2-48743ea61631@fastmail.com>
- <41001cf2-6304-45ff-977f-ac1b66ecf559@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=e12RBlTL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YrdwlUOjAoKk+QX3ISOqaNNegcamjicon9fWHuQRx52Zyxzh0Le8l7eyTPJUBF8nwNvcs31yi0Sn1OwOH3Ewzq6UPegy6ogVwSpfGfuZTSIjIo0rWOf7g9aUN7XYnheyAivnxmQPE/fWGzsftKFDpaiQTfoIsf2FNhYTMvlk9LSoz9j589Tvc/uFORN4bhrVjkd4bFQS0APPea3/wiMGOgat002QIrP4iTjVfqAIPoIdywYYtOwCb38FGu/uu/A4hoxMbksVoES/uLcijflqulzMYxvscnh/+TPyG1eZUz5lfDqThBFCV8w27y+UTshpoU/c/cQk9LZ4ctcRXDjHTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FMvwni83Fx/Qyl7zZGIUIY5FW7bkpirh9MIPGJnCbAw=;
+ b=WiGDeCWJkPmG4XOQOCjXahdb4OL9i99alL8ifZ+NZmRmTjnzFaNDae+WxLdRUgIw6wDpFtEUhbc8g8r06rJvBicuuyxn/JPhh1H52DzoWxkebpudjGktP6x3Z0DAcjyDrFZEkYoLkuRqTnaoHsHpkJ2l8sPI9lwinZu07hIthNvZMr25fQc/tRI+HPAGVXw51R4G+6Mk+rySm4fP72JI7U/x5Wekxc7De5mii4dQT/RfUG1rbp7gwZBhm8YCZRCNd1mSUKU8HtFVkZjHYXfOPHcArKwkbiy8jedsrpo5llBVbovVAB8tABKDqTJwPozYxGJjFk4EYFdKCmInr5dE2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FMvwni83Fx/Qyl7zZGIUIY5FW7bkpirh9MIPGJnCbAw=;
+ b=e12RBlTLn5oKFz3IT+EoY82fMIohItVGovKhVND7fJOol8GneMWSgqwMUcBO/EXETSS/fwYHtc0AI8EnVUU/x7QaRIzqlYTMGOyrlApc1NIn4yCXVyspzqg5/5rkEj/KYmyL8WQoA3lEoPTwAZ0+9Qd557IC9pXfWc1QWAPBIzrclQBfqkV/hjbzhM8f97DzQVVCJ2Ij05el2r/EEdf1daC+JJIbFxfAaau52k6FEbACyqizbnfy1iklXUdAxJqS1s/KImYW1maR8mc2y2rQobHc+Gikv1TJ3ZHzLt+Jf4VTybbjbA+hJn66L1EaOIUauEaMfNXIelBQntMbzCDrHQ==
+Received: from BN9PR03CA0480.namprd03.prod.outlook.com (2603:10b6:408:139::35)
+ by CY8PR12MB7660.namprd12.prod.outlook.com (2603:10b6:930:84::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 01:39:15 +0000
+Received: from BN7PEPF00000092.namprd03.prod.outlook.com
+ (2603:10b6:408:139:cafe::1e) by BN9PR03CA0480.outlook.office365.com
+ (2603:10b6:408:139::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Fri, 4
+ Dec 2026 01:39:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BN7PEPF00000092.mail.protection.outlook.com (10.167.245.70) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 01:39:15 +0000
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 17:38:59 -0800
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail203.nvidia.com
+ (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 17:38:58 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 17:38:57 -0800
+Date: Thu, 3 Dec 2026 17:38:55 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, Robin Murphy <robin.murphy@arm.com>,
+	Will Deacon <will@kernel.org>, David Matlack <dmatlack@google.com>, "John
+ Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
+ Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
+Subject: Re: [PATCH v3 07/13] iommupt/armv8: Add DBM support
+Message-ID: <axIZr9pckXy4llBS@nvidia.com>
+References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+ <7-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -126,149 +119,80 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <41001cf2-6304-45ff-977f-ac1b66ecf559@arm.com>
+In-Reply-To: <7-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF00000092:EE_|CY8PR12MB7660:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9855c5d0-c059-48f5-bc5e-08df51a767c0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|7416014|36860700016|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026121527099003|261021121427099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	phZyb9GafvUjXp7EXJby5x+FFuA5uNk+8I4qRZDjWpwYEBgULHiea+inNy1jL+JCdI3e4Pkm68RcxtOmWsrZH79bpT4mTi30D5tyyXL5huByoL+DOzVXQwxoxr1tSsZQJ7DjSKKESTU7SQunu+x87QHiHgCAtmxXFEyMuS9YJCalE6iEhVqp5Jj+gAUfocKuvQ7mYQOP3C35MQwQ1ulUUA6zPZNySSpelSEz4zQ46A5oZVN5AKkYBFyNDth9iNpvAOfF/wvgFV3Ne8vPEyY5XNIffASeQ+pWQ8CaoCV4pwwHelhH12JU7v95gL0QyHoxqSctKRN+l+ixHQMQx0Ljtu82154K17PFzQr2nWVphOcT0v5HnShoA6DvjQIs9T1LrHUwKiOX1w0l3JjDa8uJZST5SPKNB/+hgxN1vDFBmt+yqCeEmHC0SFOTadP5EA+WwcZGGMqEl/Hu+8sA+daWFXyBjiOvcBW6hqAE8BHUO36e6NButOy/Dn2d4Cl9wfPoG5aqVLVDJmlyihXgWCgsjGi9y61SN8oe6J+DtA5OFx91Ym1VZ2ti24E+oF8ObpU8822XVxjbwWnrS1irNtYnjy1EXdEM0q6CDDN41b7ZpOTF85VQ6ktojBB65X2NtFAmGqY8f0B1XwTR5cFjfRpGh0KO3qp3Y4EPqrxXuFHI74Z0OxYWCaaDGHb1OpxRTRV5
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(7416014)(36860700016)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	NS3B3YsE33MET5YRv1i53z4ncCbP4mbNWCnT4J2+JlH0N1WRJwfLcU1oCQO4mIzmDINTUXn8XMYkF/JO3d4sv73pfJarYJYwhXjw3Jtov5BjfBH/b16uuaD+6xQt9TZRFyRRvPBiIXIlTfBVQNK7moa65c7zEP+04BNFTqYSb2EKBf9qHVqCkfC5r5p/4uGtdYsDUfF8dBxCZgSFoxFxL3MkTnpX/PPjulpSFSRH5J/WNctfCBUJVASpiN069VPshhF4+Btx2G9oO6Dw6NFcp01sQCM6kdVrYxewWKKAMn8xip/oLBHeo0PMb/7bmv+z7YWDAKw2/Kg7QBhx8onwMaIJq84WFoEgWd2HLbho5MOF2f7VJhdb9rYkHbLHxdZC6UsEZdcN5DvnBDpQwek441nfpY/s8bBwFzTKaKgGV6q2kgNrP7FrCQcSuUop+Vs4
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 01:39:15.0238
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9855c5d0-c059-48f5-bc5e-08df51a767c0
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN7PEPF00000092.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7660
 
-On Thu, Dec 03, 2026 at 05:38:58PM +0000, Robin Murphy wrote:
-> On 2026-11-10 9:36 pm, Juanlu Herrero wrote:
-> > Partial syncs may start after a mapping's first hash bucket. Finding the
-> > mapping then requires locking earlier buckets.
-> > 
-> > Keep a conservative size bound per bucket and skip those that cannot
-> > span the sync range. Raise the bound on insertion and reset it when the
-> > bucket empties. Stale larger bounds only add searches, so removal needs
-> > no list rescan to update the bound.
-> > 
-> > This relies on ordered map publication before sync and unmapping after
-> > sync. The bucket lock carries earlier bound updates through later
-> > insertions even when the bound is unchanged.
+On Sun, Nov 15, 2026 at 07:30:37PM -0400, Jason Gunthorpe wrote:
+> Provide the functions required to do dirty tracking with variations for S1
+> and S2 formats. This follows the same scheme as iopgtable where the table
+> starts off dirty to avoid any HW updates, and once dirty tracking is
+> started it will be cleaned.
 > 
-> Doesn't this then run the risk of then mis-reporting a sync/unmap with a
-> larger-than-mapped size? The whole point of dma-debug is to catch bad API
-> usage, so obviously it cannot rely on callers being correct. It is an
-> explicit choice for developers who want to check correctness and accept the
-> massive performance impact of doing so, so any reduction of
-> robustness/coverage for the sake of making the inherently slow thing a
-> little less slow seems like a wrong move, and rather missing the point.
-> 
-> Thanks,
-> Robin.
->  > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> > ---
-> >   kernel/dma/debug.c | 49 +++++++++++++++++++++++++++++++++++++++----------
-> >   1 file changed, 39 insertions(+), 10 deletions(-)
-> > 
-> > diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-> > index 4cb5f86a7228a..8dad45d0a4360 100644
-> > --- a/kernel/dma/debug.c
-> > +++ b/kernel/dma/debug.c
-> > @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
-> >   struct hash_bucket {
-> >   	struct list_head list;
-> >   	spinlock_t lock;
-> > +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
-> > +	unsigned long max_entry_size;
-> >   };
-> >   /* Hash list to save the allocated dma addresses */
-> > @@ -354,27 +356,49 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
-> >   						   struct dma_debug_entry *ref,
-> >   						   unsigned long *flags)
-> >   {
-> > -
-> >   	struct dma_debug_entry *entry, index = *ref;
-> > +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
-> >   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
-> > -	for (int i = 0; i < limit; i++) {
-> > +	entry = __hash_bucket_find(*bucket, ref, containing_match);
-> > +	if (entry)
-> > +		return entry;
-> > +	put_hash_bucket(*bucket, *flags);
-> > +
-> > +	for (int i = 1; i < limit; i++) {
-> > +		unsigned long max_entry_size;
-> > +
-> > +		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> > +		*bucket = &dma_entry_hash[hash_fn(&index)];
-> > +		/*
-> > +		 * Writers serialize updates with the bucket lock. For any entry
-> > +		 * that can validly match this sync, publishing the mapping is
-> > +		 * ordered before the sync, including a cross-CPU handoff, and
-> > +		 * unmapping is ordered after it. The bound only grows while the
-> > +		 * bucket is nonempty, so it cannot become smaller than a live
-> > +		 * entry. Removing an unrelated mapping may leave a larger bound,
-> > +		 * which only causes an unnecessary search.
-> > +		 */
-> > +		max_entry_size = READ_ONCE((*bucket)->max_entry_size);
-> > +		/* The mapping must span the distance back to this bucket. */
-> > +		if (max_entry_size < ref->size ||
-> > +		    max_entry_size - ref->size < min_offset)
-> > +			goto next;
-> > +
-> > +		*bucket = get_hash_bucket(&index, flags);
-> >   		entry = __hash_bucket_find(*bucket, ref, containing_match);
-> >   		if (entry)
-> >   			return entry;
-> > -		/*
-> > -		 * Nothing found, go back a hash bucket
-> > -		 */
-> >   		put_hash_bucket(*bucket, *flags);
-> > -		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> > -		*bucket = get_hash_bucket(&index, flags);
-> > +next:
-> > +		min_offset += 1ULL << HASH_FN_SHIFT;
-> >   	}
-> > +	*bucket = get_hash_bucket(ref, flags);
-> >   	return NULL;
-> >   }
-> > -
-> >   /*
-> >    * Add an entry to a hash bucket
-> >    */
-> > @@ -382,14 +406,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
-> >   			    struct dma_debug_entry *entry)
-> >   {
-> >   	list_add_tail(&entry->list, &bucket->list);
-> > +	if (entry->size > bucket->max_entry_size)
-> > +		WRITE_ONCE(bucket->max_entry_size, entry->size);
-> >   }
-> >   /*
-> >    * Remove entry from a hash bucket list
-> >    */
-> > -static void hash_bucket_del(struct dma_debug_entry *entry)
-> > +static void hash_bucket_del(struct hash_bucket *bucket,
-> > +			    struct dma_debug_entry *entry)
-> >   {
-> >   	list_del(&entry->list);
-> > +	if (list_empty(&bucket->list))
-> > +		WRITE_ONCE(bucket->max_entry_size, 0);
-> >   }
-> >   /*
-> > @@ -1100,7 +1129,7 @@ static void check_unmap(struct dma_debug_entry *ref)
-> >   	}
-> >   #undef DMA_ATTR_UNMAP_VALID
-> > -	hash_bucket_del(entry);
-> > +	hash_bucket_del(bucket, entry);
-> >   	put_hash_bucket(bucket, flags);
-> >   	/*
-> > 
-> 
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 
-Hi Robin,
+Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
 
-thanks for raising those concerns. I checked the oversized-request
-behavior and unmap still uses the same exact-address lookup and map/unmap
-size comparison. For oversized syncs, containing_match() already rejects
-the mapping and error reported is still "memory it has not allocated."
+Two nits below, but they are ignorable.
 
-With LLM assistance, I A/B tested the patch and all instances reported
-the same error count while only in 1 case (when the requested sync's
-address + size overflows) reports a different error ("outside allocated
-range" vs "memory it has not allocated"). I can add in v2, kunit tests
-covering oversized sync/unmap!
+> +static inline bool armv8pt_check_is_dirty_s1(u64 *tablep, u64 entry)
+> +{
+> +	return (entry & (ARMV8PT_FMT_DBM |
+> +			 FIELD_PREP(ARMV8PT_FMT_AP, ARMV8PT_AP_RDONLY))) ==
+> +	       ARMV8PT_FMT_DBM;
+> +}
+> +
+> +static bool armv8pt_clear_dirty_s1(u64 *tablep, u64 entry)
+> +{
+> +	WRITE_ONCE(*tablep,
+> +		   entry | FIELD_PREP(ARMV8PT_FMT_AP, ARMV8PT_AP_RDONLY));
+> +	return false;
+> +}
 
-Do you consider the diagnostic change a regression that needs
-addressing?
+Could this be "inline", matching with armv8pt_check_is_dirty_s1?
 
--- 
-Juanlu Herrero
+> +static inline bool armv8pt_check_is_dirty_s2(u64 *tablep, u64 entry)
+> +{
+> +	const u64 DIRTY = ARMV8PT_FMT_DBM |
+> +			  FIELD_PREP(ARMV8PT_FMT_S2AP, ARMV8PT_S2AP_WRITE);
+> +
+> +	return (entry & DIRTY) == DIRTY;
+> +}
+> +
+> +static bool armv8pt_clear_dirty_s2(u64 *tablep, u64 entry)
+> +{
+> +	WRITE_ONCE(*tablep, entry & ~(u64)FIELD_PREP(ARMV8PT_FMT_S2AP,
+> +						     ARMV8PT_S2AP_WRITE));
+> +	return false;
+> +}
+
+Ditto
+
+Nicolin
