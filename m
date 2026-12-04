@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796378218;
-	b=mh2c2APYFS/Am2ncdehk09hLKxfMqA9Z66O3j8CtRpXFeIJ9bcCoDQAaAsrQTMyODagI
-	 2iQE4R8YmhbpN8BaAv32XGKunlIVKQgMRRRcfz7GiT8zCCQjqM1pNOR6y7LQXa5JJW7g8
-	 AmxAAq2WDL1snJXsEBDyr+cbBWCpy42TcihT41bcjNYMPYGoOOTHDfsSFGqhm//Ia1HAM
-	 m4NEIHK4mhQ4Vo7dEhrRPb0cu1oYFb3MCXdxgfq1A8YXYiYBRPfPBh+2YOhPRpmC5eZo/
-	 XVFewb/zK0xiCuUwxwnrX7Vv67GHBUdOpKXep37LQEOC8e2GvsFzw19umcRhWb0vp5g==
+	t=1796378236;
+	b=qIwWpxZwT3Tlyhzmym2uWDgbaQ6A3vZeq5UO85JNJulaE07PFrppRaKAXECJFsX92sF5
+	 lJiFT7DpLmVJsQZhG/8IKDWlL/MA0atDGV/OrZ1wCTOuL8aIQxZa9nY/gVVZ7eAGjTWXQ
+	 a1GrvTgHp6EtvrCzcBDYHP/5+YrN8/f3oLx8iJirt1oNSJE/J9jw594ghMasYBt0YAkUY
+	 RuUFDnZBxQRYQKn1bsdj3SQcCPqowQOYu0YXXXyl9hYbWhjna6L57p93i7s1BtstKg9Km
+	 G/H6JHM4vO/OyT4vxPVPmXxb0+Go22tHViPLqpL3HykUCf6MMMpRGFCH/QeeEQ2adtA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378236;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PN9+SXsi8iHchNN50BBEdsYV++XOl7pdQ3pqErWvtLs=;
-	b=4boz9g6JiTlnJlrJBGYBf7LrOj6TWZGBDDdHwVwalFh2NMR3hojr6NaGmqUBi3ohO3dG
-	 mu1LNmm2+vLW/H0gk7qF+wL+UWaRTjrAtRkGvSy5x5Fh9ykQKRzUqFxm2fw2yswlokz38
-	 xAIRk5Oz+Mkv1qLJIZwzhKA39YpRm4qzPoHYs760qeJAY2xCIFYtUvAMk9rn604oYd/Ez
-	 k52fbsSdVKde7C5Fo6+7AjVtMXS5ACU3D4bL9Jzh1vdtWO4p9MWps12z1zoZdWqqntJlE
-	 M8vvdN9hkRn5EMxbguaFyWWrK8OxqTQb9MoAKaHcCFELvkpk/xqYOI8lPFkP1t24Fzg==
+	bh=WhLvK3HchCaOwiuuEIm/uGl9rW/0/875uIy33PCpqCQ=;
+	b=l8LklW9CQbNoAghxqytczIy0mePAimPPpwTM8qZC3aoM7TAX5guUnG5nhlnUc0TUY7ad
+	 Q0xyVPccYgFwPeSRKoLqpPyPs2Lzn+8xe8ZpRP8CZ/VtUKXE1981I/XrEerv1q3q5tA5x
+	 x+LUln2UF+44whdmRqBm1VS8PtMFFOwnnTGaIDAcqwq+cznEhzdNc3FBMP2tsz0KhCAkL
+	 8rktLDXwLxjLTFwcqxhFJ8OXEc/kT6hrJH3tHtNbXwwDt0nSXeCKJ8h18m31Io0lK+eDC
+	 WKDBHUYMDo6cGMO7wqhAaZVvNhCygOpnbtN8TVp0q6+OypRStEWvNiNV0Jf6L1Fwlww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="z//+vRYB";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.50
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010050.outbound.protection.outlook.com [52.101.85.50])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gQtOhbkM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.48
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010048.outbound.protection.outlook.com [52.101.61.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD62606A322
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 09:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD62606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38CA606A32D
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 09:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38CA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=z//+vRYB
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gQtOhbkM
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yZDQK24DDcPa6lYhqjbrags7izgwERP/LFSQvD41lpNZm6Cj44VjKPH1igf8tqZeuxMBbhHz6MeHQK8a2c5jqccwtGjMjdn4BxJgW+nUvPew4DPXbkqX4KEXLi1u5u64iuL6fK7VhgK82LFMou60eG2S5TLuzigZxUJw8rzPcPcbhWp60/cxG/85ZnPZqXL1kitYJT3euq0spCD1jm+mJUWlNG/kjj2dYQ2KVdK7MMExH1alu6xGvhlcF21V1UfRhsgwra7B3QYZSJ0/aBwz0nygjan9xcVVgYVNktPzEVqkjkjPOjA0UfJEx/ce+QCmTjMTv2WWxUQfb/fBUF1lAw==
+ b=UqpOJZKfrFOlxvnFDBe/0rQcXqlc+zE1e1uv/0v3T5Qy7XwqGhYH4rHpYTSO6EMMObC7FFVlO+y7xF50jCR25R3htFkr1KvtV1nk+0qB2gtAXWkoW+ETzDn78BYDY40hkxN5CyHc7zCOSrrWzNpVkNhBx9jLg8t30DprBSvu0F1etu4xM1VfiOa9PqmaDS5m/hG05oe8tt2XuEKDmE8qlHkcJI+EOaBbds5DTbNKy1eE6Bw3PyzU1SHPrJ4tK6E3mIXIhySTmQXY3h9tqKCj0yIG3919QOPuvJUdv5T5F/PRWfOiCMXGghSWqM2VuM64w8ywOliiRGz7R6HSuFslug==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PN9+SXsi8iHchNN50BBEdsYV++XOl7pdQ3pqErWvtLs=;
- b=ZqcyS0GKpsIo2Fx0hzAeKq/6SIfQtsY3zpgPbcnANgwjtkrxSwW8WosHPVGvsyWGyJdXTG+h5izCNpzslsYg6yT+Dgfq1DzH0OUJVOaTNMRwQngfNCuhdlSC7VCoEZd/kuucePy/v+nQKP+6eOL7jhUFXgSRXgv0s5iW7SlbGmne+b0jAADwaGOs4icsYBAvuvh433RS+97e6C8cMWGOq+GfCyglIOs7ktAwgHa2N2Vt8odhkbLzFSXuwSN9H6f1rszqh+BNTXLAnHS0rXpPitEYJC/Mw/X8jgq6BGwjlAnVJfcJ702qARMfU4KHQ3LZOcULw6X8VWim9SqqD7ojnA==
+ bh=WhLvK3HchCaOwiuuEIm/uGl9rW/0/875uIy33PCpqCQ=;
+ b=rtvioUxHVlvlvXEKqPWkx0IcOGzBlkD9KvG4VwYlJQqIk9wBQqtxWutMdjOu1ichk3kVfhyHu6giZhH4nam6YyIbKvu7x/4UUX13DhKHkxNUEB/zw588zyUFTdJm69GNMXgKy2dcDQqfa8ffbCXHDctNtpRsHx/WVS9XTe/ytfkrf4FQ3ZiORKmXqsAENpnrpHXR50JeJJydfw56sMDSyhSo1t2fYc2IYvlEKM8YFI6bpwepOwr74h1ZRmnE11dsnYAbaBf25termW53dHKDo5jPoP1na2a4lOatpTrAWGwdildWHjEDIezun6kJxsraH1mHqaJRJW4FVKvYqJlsJQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=8bytes.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PN9+SXsi8iHchNN50BBEdsYV++XOl7pdQ3pqErWvtLs=;
- b=z//+vRYBrFwHNb5YpfwWMDW8kuZa7WUw+EzJNJ4O49kh07xfaRhvQTfbeU4rtFtOkW3vLNJoY98d3tsPlW12coecsi6lqg05EvTWR68WRB6PCD5lUzHibk+JRapxk19fSse4arbFc9LwoGo6Mup/+Cn7RiQ3OXQYFwe3jCKxpYA=
-Received: from PH8PR05CA0005.namprd05.prod.outlook.com (2603:10b6:510:2cc::14)
- by PH7PR12MB7843.namprd12.prod.outlook.com (2603:10b6:510:27e::11) with
+ bh=WhLvK3HchCaOwiuuEIm/uGl9rW/0/875uIy33PCpqCQ=;
+ b=gQtOhbkMk9aVZgMcFoBsO5MB1isRiH4aOJ4aGeJ9y3oZiQJBHjbS5K7c0kKWgdt6mmEFJqVe6oMBU6Jm1MxVVpGlMtjocxoO4E/1P3dvREatzVv0lbcMajBwn9Di8lOqny0t1YG9Geu6vd1M2Aa4gFoP++sJ1eU1xHKQsKEpnVs=
+Received: from CH2PR18CA0020.namprd18.prod.outlook.com (2603:10b6:610:4f::30)
+ by CH3PR12MB7716.namprd12.prod.outlook.com (2603:10b6:610:145::11) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 09:56:53 +0000
-Received: from PH2PEPF00048917.namprd05.prod.outlook.com
- (2603:10b6:510:2cc:cafe::16) by PH8PR05CA0005.outlook.office365.com
- (2603:10b6:510:2cc::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.7 via Frontend Transport; Fri, 4
- Dec 2026 09:56:53 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 09:57:08 +0000
+Received: from CH2PEPF00016D4E.namprd02.prod.outlook.com
+ (2603:10b6:610:4f:cafe::86) by CH2PR18CA0020.outlook.office365.com
+ (2603:10b6:610:4f::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 09:57:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,20 +80,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- PH2PEPF00048917.mail.protection.outlook.com (10.167.243.73) with Microsoft
+ CH2PEPF00016D4E.mail.protection.outlook.com (10.167.244.123) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 09:56:53 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 09:57:06 +0000
 Received: from kali.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 03:56:51 -0600
+ 2026 03:57:05 -0600
 From: Vasant Hegde <vasant.hegde@amd.com>
 To: <joro@8bytes.org>
 CC: <iommu@lists.linux.dev>
-Subject: [PATCH 00/38][PULL REQUEST] AMD IOMMU Updates for v7.5
-Date: Fri, 4 Dec 2026 09:55:58 +0000
-Message-ID: <20261204095636.335222-1-vasant.hegde@amd.com>
+Subject: [PATCH 01/38] iommu/amd: Enhance "Command buffer timeout" error message
+Date: Fri, 4 Dec 2026 09:55:59 +0000
+Message-ID: <20261204095636.335222-2-vasant.hegde@amd.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204095636.335222-1-vasant.hegde@amd.com>
+References: <20261204095636.335222-1-vasant.hegde@amd.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -109,122 +111,98 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH2PEPF00048917:EE_|PH7PR12MB7843:EE_
-X-MS-Office365-Filtering-Correlation-Id: 20bd9db6-a0f9-4a0c-182e-08df51ecec83
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4E:EE_|CH3PR12MB7716:EE_
+X-MS-Office365-Filtering-Correlation-Id: 90e24883-c22c-4fca-a385-08df51ecf4c0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|261102123227099003|56012099006|261022075727099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|261021123027099003|10067099003|261009223027099003|18002099003|11063799006|6133799003|13003099007|3023799007;
+	BCL:0;ARA:13230040|23010399003|36860700016|376014|82310400026|1800799024|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261022075727099003|261022113327099003|261022105027099003|261009223027099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	MVazJm2RpKbhrWDwWD7DwUpFL1qzAUtFf5J8hFWov/zPEbf7cgj1ZOhU24UcR1wiCXu0vNury6KIvd4hlbIf5V+DVEWlMnXXnYyDIszlPBDb6TDU0uuaHge4g2CCHgSW33mP5Bq2Ii283golEfb+E1cXRphNTaaJx3tQuGKMyh1/7ppX9fWJq3XZnz2FgiPQfTGoYwyy3CAwaXkjIgHCP8/9Wo7S8vFN/6RUCt4HnZbER61pp3XQ0iMQFTdDTG8cEruELqEZLccc5s/be8A4dUEoKGw4zxx6733BmwB4n1MduuGVvekbvnJw29JjkYxoG/QNou5fasjOUijbH1TLG/ErG9HW+VyVx8iltAQ6tD6pEpctJb8ULWVQdgherKpFExWyQX7mnNktO/xkpMChzzdpHu4NY99wpiIOjFOP3Xi/8h/wfNsMNlAli0dKQR02JAX7KQKetuKjyO6405khoNpTQAwlbzlL4xLRwhpHD/oKuwYlzgtBwdfwhtTpo/Qj8leQ/hBHuu+xka1WW5Z+75eLPrJxt1LNnYMvfCo+5Swq7beliUq5JeBvq6gHSiMeSPq0zmoW1iCXftcFc7lDhIMIfW1qulexE3eTBougLJVBUG5FXPOJaPqe+dpcJkgqXg0LJ4ryk2OoD+0FMWSGMZ5tSqSl2aNBJSRpICE7rMaGlqo53W5k/92vKbflaDkUQRNWqJYWPXAy51Cfr+1Yng==
+	F1kva2xMmWe534ufCkXUIXiu2d8606XH1ikNjy7QyduXM1PFpN5DY28hpwaWApBbyvXjdkWUmNXvOM4uZhfgPLVgvm46EIbD1eDsMur5CE9GonlJTx60+ZMaTaRuLk9jCXLJKUzhCFFAz6/cyI39OIWnlrQsCt1GDf7WrOGRziVEIXai7tTSKhTHtsgbFuVAOKov68hiqB8wphMQGwyYVC2wegvhFB8ZdkheVMqHAN2N3QVl3i9IJMuv75j8+g7erBK3ATmWPnKhJgxnguzXVAS8Pjeoni4odHrHHUGnU1o4Yeh1Hos5A1zJLOVYo5i6TZmRYQFfZPw99WKJl7TbF8jN2qgFg3FKJo2/LqQPeyfzoip1kScMejMOL0njgE4tGomyezfBgbExI7mFkvxRJlqpkgq7z+6C4iGlcaQg7vyGiWsiKsCIg+C4dQDwZk1FaiEA6KxV/5v/YWpqUuQFkiM4Tfo2UaLP74OJUrRntXvox2XdkyP2pZ9BR5enHRoW7WKat6CqSLawyp5QHeFsCoY2+cxMl+o7e2Mhg0Ef5EfqBWLszlMzQbcjaG4bNwUmLgAqgm+YmdK5CmEz/guaHo+FcGrZmczxG7E8s4kqGrICtsth9crC+I2d8pBfv03gKAzKEwu0ljU2WA2KhHG8/ONRaQYpWz3hV3ypzRnSo6f+P9ZYV+aJoepZMXQgczZKIjdtL9EzHInWIpyA5OFdbw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(261102123227099003)(56012099006)(261022075727099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261021123027099003)(10067099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(82310400026)(1800799024)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022113327099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	MMQhl6r89rgtlJ1CEvLOwT+06lrxtTgnNmXiTxmXXd5CoQi4/e+5IaO6qBJSDbQJpkI2/zJen8+veDwH2180G3me2ZWwdEKFlJ1sOEg+fWK2vcFL9iaoEqsFr0gvprLPcElTf/KZ0C74a6THmHD2nRsHD8szOw1K7AdziPlLcfKQ4gbZvIs/aIVDj/bp0LEVh0BnInbZqim0zwVfle+nqKv7S/LAId5nhIPXzWGgxgk/eTp5pi6Ibid6K8k1DsDyZCPIQFrHNKxexTE2rk/OhxReAAw/A0N3HDy5q5hZlXwBeR13hA0feGYTGZIqvPB+BW8JX3i3HgfDbKbxbVDaku00W+Yjj2kloSi6KByP7Fl6lC1Ucm/aL9bbSf8ZJZKtuCB3V6s4HmRQPBt5zu8BNFpC4Yk0j/Mhh6mKJ3c2rlDnbKHAhpCbDR/PUTC2Fcz1
+	ePwwMMTq1Y7L/YRvGMIc3ZidfUo+7VXqszgJJuWk56ttc3cuYw+Kjce8LcBM3dWV7KfANm2B9gxome4SGHzXHtdkqmuTn+Stnuysb5WnwoSY2stbgkeaWf5OKKWzQY35BN5HQDyipIp3awT4IoVz/hrYVP9E/GTW5XcpG5gQc5tA6bf2+cUECmUrRntR0nl2KdeCSTXFodpRj6lDfRmig/pMomp9aOWLPBoOkZ90w95aQ9txWh2IGtynIrdTpeCmDgeXq5l2YKAMBiUfDakIVzkkMxFNBsJxKO0IP4kNEKCr65wSZZHNh8mI3s98TgMxmnFoZUl+xCnCRpLbdKVgQ6qU7A9+y90C33XmzYrsNX85dhvBVGSxcrZS+1hqAtZ1Z+k6K4ZxeQ3iHEHWOxFGCiijbTdIR5SjpYSREK1Z/pj5d4pXPGi5gWoTKnWgQxfw
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:56:53.0922
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:57:06.9971
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20bd9db6-a0f9-4a0c-182e-08df51ecec83
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90e24883-c22c-4fca-a385-08df51ecf4c0
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	PH2PEPF00048917.namprd05.prod.outlook.com
+	CH2PEPF00016D4E.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7843
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7716
 
-Hi Joerg,
+From: Dheeraj Kumar Srivastava <dheerajkumar.srivastava@amd.com>
 
-  This series includes quite a few fixes and minor cleanups.
-  Major changes:
+Current IOMMU driver prints "Command buffer timeout" error message with
+insufficient information to further debug the issue.
 
-  - Move DTE lock from dev_data structure to pci segment so that we can
-    have consistent locking mechanism while updating DTE.
+Enhance the error message as follows:
+1. Log the IOMMU PCI device ID in the error message.
+2. With the "amd_iommu_dump=1" kernel command line option, dump the
+   entire command buffer entries, including the Head and Tail offsets.
 
-  - Fixes for init/teardown path specifically around interrupt
-    allocation, protection domain ID free path, etc.
+Consolidate the timeout logging and the command buffer dump into a
+single helper and use DO_ONCE_LITE() to dump the command buffer only
+once to avoid dmesg spam. While at it, apply the same reporting to the
+completion-wait timeout path as well.
 
-  - RCU protectin for GA Log notifier, keep unobserved log overflow
-    status bits and performance improvement in interrupt invalidation
-    path. Disable GAPPI bit during boot to avoid unhandled interrupt
-    issue when AVIC is enabled.
+Signed-off-by: Dheeraj Kumar Srivastava <dheerajkumar.srivastava@amd.com>
+Signed-off-by: Vasant Hegde <vasant.hegde@amd.com>
+---
+ drivers/iommu/amd/iommu.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-  - Couple of fixes for PASID/PRI handling path.
-    Note that this addresses most of the issues in SVA path. I still
-    have one more series to finish
-
-This series is based on top of amd/amd-vi branch (commit b6a9fa34ce418).
-Please consider pulling these patches for v7.5.
-
-The full series is also available on GitHub:
-  https://github.com/AMDESE/linux-iommu/tree/amd-vi/updates-7.5
-
-Thanks
-Vasant
-
-Ankit Soni (2):
-  iommu/amd: Move page-table setup into init_pgtable_params()
-  iommu/amd: Adhere to IVINFO[PAsize] for output address limits
-
-Dheeraj Kumar Srivastava (1):
-  iommu/amd: Enhance "Command buffer timeout" error message
-
-Guanghui Feng (2):
-  iommu/amd: Do not clear unobserved log overflow status bits
-  iommu/amd: Reuse device data for IRTE cache invalidation
-
-Li RongQing (1):
-  iommu/amd: RCU-protect iommu_ga_log_notifier
-
-Naveen N Rao (AMD) (1):
-  iommu/amd: Explicitly disable GAPPI
-
-Santosh Shukla (1):
-  iommu/amd: Restore an SVA PASID after PCI reset
-
-Vasant Hegde (29):
-  iommu/amd: Continue the completion sequence in SNP kdump
-  iommu/amd: Destroy protection domain IDs after the domains are freed
-  iommu/amd: Unregister the IOMMUs before disabling them on init failure
-  iommu/amd: Log error message when IOMMU interrupt setup failed
-  iommu/amd: Remove the shared INTCAPXT domain only after its IRQs are freed
-  iommu/amd: Serialize device-table writes with one per-segment lock
-  iommu/amd: Identify a DTE entry by its DeviceID
-  iommu/amd: Drop the iommu_dev_data allocation for alias devices
-  iommu/amd: Clear the event log entry after reporting an I/O page fault
-  iommu/amd: Hold the device mutex across a page-fault report
-  iommu/amd: Log raw event log
-  iommu/amd: Drop redundant flushes when the page table top changes
-  iommu/amd: Fix page-counter drift in multi-level GCR3 table teardown
-  iommu/amd: Do not allocate GCR3 tables when clearing a PASID
-  iommu/amd: Allocate the completion sequence after queueing commands
-  iommu/amd: Free the level-1 tables of a two-level GCR3 table
-  iommu/amd: Update device attach state only after a successful attach
-  iommu/amd: Write the DTE under the domain lock on attach and detach
-  iommu/amd: Disable PRI before ATS and PASID
-  iommu/amd: Derive the PPR completion GN bit from the request
-  iommu/amd: Complete a PPR from a device the IOMMU did not probe
-  iommu/amd: Keep the GCR3 table while PASIDs are attached
-  iommu/amd: Return -ENOMEM when SVA PASID allocation fails
-  iommu/amd: Complete an aborted PPR group only on its last page
-  iommu/amd: Discard partial page requests when the PPR log overflows
-  iommu/amd: Allocate the GCR3 table from the device
-  iommu/amd: Drain the PPR log before detaching an SVA PASID
-  iommu/amd: Drain the PPR log before removing a device from the IOPF queue
-  iommu/amd: Don't detach SVA PASIDs from the mm release notifier
-
-Wei Wang (1):
-  iommu/amd: Skip the southbridge IOAPIC PCI class check in guests
-
- drivers/iommu/amd/amd_iommu.h       |   9 +-
- drivers/iommu/amd/amd_iommu_types.h |  21 +-
- drivers/iommu/amd/init.c            | 229 +++++++++---
- drivers/iommu/amd/iommu.c           | 562 +++++++++++++++-------------
- drivers/iommu/amd/pasid.c           |  32 +-
- drivers/iommu/amd/ppr.c             |  92 ++++-
- 6 files changed, 608 insertions(+), 337 deletions(-)
-
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 41ee4ad1dcf8..60aeb10362f2 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1209,6 +1209,16 @@ static void dump_command_buffer(struct amd_iommu *iommu)
+ 	}
+ }
+ 
++static void report_command_buffer_timeout(struct amd_iommu *iommu, const char *reason)
++{
++	pr_err_ratelimited("IOMMU %04x:%02x:%02x.%01x: %s\n",
++			   iommu->pci_seg->id, PCI_BUS_NUM(iommu->devid),
++			   PCI_SLOT(iommu->devid), PCI_FUNC(iommu->devid), reason);
++
++	if (amd_iommu_dump)
++		DO_ONCE_LITE(dump_command_buffer, iommu);
++}
++
+ static int wait_on_sem(struct amd_iommu *iommu, u64 data)
+ {
+ 	int i = 0;
+@@ -1224,14 +1234,7 @@ static int wait_on_sem(struct amd_iommu *iommu, u64 data)
+ 	}
+ 
+ 	if (i == LOOP_TIMEOUT) {
+-
+-		pr_alert("IOMMU %04x:%02x:%02x.%01x: Completion-Wait loop timed out\n",
+-			 iommu->pci_seg->id, PCI_BUS_NUM(iommu->devid),
+-			 PCI_SLOT(iommu->devid), PCI_FUNC(iommu->devid));
+-
+-		if (amd_iommu_dump)
+-			DO_ONCE_LITE(dump_command_buffer, iommu);
+-
++		report_command_buffer_timeout(iommu, "Completion-Wait loop timed out");
+ 		return -EIO;
+ 	}
+ 
+@@ -1403,7 +1406,7 @@ static int __iommu_queue_command_sync(struct amd_iommu *iommu,
+ 		/* Skip udelay() the first time around */
+ 		if (count++) {
+ 			if (count == LOOP_TIMEOUT) {
+-				pr_err("Command buffer timeout\n");
++				report_command_buffer_timeout(iommu, "Command buffer timeout");
+ 				return -EIO;
+ 			}
+ 
 -- 
 2.31.1
 
