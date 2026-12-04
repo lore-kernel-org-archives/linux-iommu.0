@@ -1,49 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404454;
-	b=0Ac21GbwqLTN/e4KDfS+MbbcPIK/3e/U2c/eysuhm4quG4FH9oGphgihVwci/JEdVMop
-	 zHxBfc8ZSojw9BLZo/NEk9xcoNwdr0mpUi4ABgr9/kMPZttG7B2LR9DDfGshs5ADbdv+2
-	 8dMGjxVG/ySxAadtmMtMoeMAZy+mL5+NzIT8sYHd+z91mrHu1LGROG2WPw+ncSmWOv2c5
-	 xyLJOk8ZmA13gAyg2DUHB1fVtfpvE0qZ0K272r2Zj8OtaOdyU7qzecmeLzvDL2ZmdGOR+
-	 fyc+YJWMmd1g3MeJbJS1VGhrtwE8it9yemvJlwjeJJoaUNFYLLCX18CtCFSTPmquNSw==
+	t=1796407487;
+	b=mIxPNAqtq197yfs/tdXc16Qh1XJ3vhHb4QZCjajcasqGIamXCIw9bxWD0ahi89fF+dV2
+	 EVKXbjYHhh//4FNWw4SsyMS46WezuAS81c9Fi7bDjUNPQkg5y6ih6IJ+Fo+jkN/mnAFB2
+	 AbAY47q4AqLKw48oCaxOc3Q5JOh9dLM/wb0noXqIUE5jZA3tq2m21XGJtivlYm4i7yMMx
+	 B2StWG3oyEdONoYyz21Wt/4Uu0V/Lc2SmEZimXxzfMEGItLwh+v8Wv50tB2c8b3KD5B4L
+	 IGFj9cL8IRTeUkqCsJnrk0/6vpjxBe5OsQSrmDOkVJb0IWOBPGzbDVuSPCHhMcmlTHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404454;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RvNItEq+gNOv2vRXv3/JpkTSHedkG0rCAMW+DerYRag=;
-	b=yeXqR/XLWcK4lX8prtHI87Mhfc6DvkeeLn1xcMtj/FTNHXFwabcX/LS3qwD3KsC1E/rB
-	 8TtcY8W0ouBaLVLZJ7T8ToAXC0DQQUZXmcY5HpNYLypPIBrb4p4HgnavH/cWlibyH9R1v
-	 ukvpgXS+1g4KzvNiLab2j96S/GCaCnn0TL1qPQkfCtSSpjiO1FW6yhu+Z9c7EmOcN7Lgv
-	 ohoZaoojxyGYNm+VTYkj0MgaPj11m/M++/QHqQ77OATLQWnKMGqS+qD38O1B7QBWL6Rbg
-	 O9Y1Xuztjnq9NxLkVQSwMZ9sfQEBzS4+v0Z86YznZn/b5zg2o3ybQstDzVe7REFQvtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
+	b=qV73uidWY/K6th+tyMl39A7ea/EE/+avEeirww6tQVTqvdQByldWWbwIAzQCvUdLwTA8
+	 ZWG0KJeuJGNwXUAygh1vMXdQQpALSKyzshg0rHJ+b0PkiqDas5yN7WXZZiZhOHV+VSB+O
+	 uXWM8xGNhWYkFRWLo/WU6fsGOD6laaPc57aGZMrVPAsNX1boGRq3TXk51AE8++VbaiGaF
+	 dO3+HAwIhsfkM98BbxZ8/4YOksjw4Q1cg7oo59CP7CrwA61HZ74OJK/bKsfXnWXli2bBB
+	 ai1Pl6J+kIYsf3NIeaDJ5P5TBI+So2xmq9k+8+Cl0QZaxww2GRMrI7S/6XE56yC79fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1AFD606A333
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 17:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1AFD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw78pZJ2;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC046070DB5
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 18:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC046070DB5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13F151576;
-	Fri,  4 Dec 2026 09:14:10 -0800 (PST)
-Received: from [10.0.128.22] (unknown [10.0.128.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B61813F86F;
-	Fri,  4 Dec 2026 09:14:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796404452; bh=9F2I2uudZf09IBY3rKLqL9P+fgppPQW/f/AyL/FnAKo=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
-	b=qOJ6wVqK3zjbGoHZ94jMflw4rssf/SmMasFlwkXxZYHumZvtnPRxSGG0XMLClbqmO
-	 V4Yg753o6bd1YzbH7rgWXqgsQA4QOFNtsWlcxTDAGq8/QdbMNSkHRhnGUYsjJ2elTV
-	 8cIGrZZaG9vqjdo3zy1k8+7n9KZhsFwm59gFBoHg=
-Message-ID: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
-Date: Fri, 4 Dec 2026 17:14:06 +0000
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw78pZJ2
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2802936eec.0
+        for <iommu@lists.linux.dev>; Fri, 04 Dec 2026 10:04:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796407486; x=1797012286; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
+        b=nw78pZJ2f3JfCz3BYp24MBQ920rOZVuz/fMfCF84U7MXitVOX7Mt5g+4Tb+u86XMcV
+         nDkfyXAE4k2euE++ZdbFjvRzHxAh8FDo1Pqyi6l9OkSWJd2PZROnIpQ1wng6F2PjlKmg
+         85Y2+5fovTYXe2bhCJvPwNlKJYHY3qYeQTAlV0NL3dJsUof/Ak25xTQf0b94uIXq2KrV
+         HCbCKl7neX/Bzk42FTcikfRjAKLUFf703GF887LtVdzizYy240FLy3vA19bllGKj7eVd
+         xw/5FryX0hxezSvCVVK6Yh3ZASCYGOp2nyywKOvN9TdiRFgaxIaJ1/3CHheIEOwB183o
+         gfgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796407486; x=1797012286;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/V9le4ZMpUs33hM+HH9I61H2u34y7LjAEY0w0tWEomo=;
+        b=Fc3O6VyHmKBKYOxwUUdt/z+A7+z3fdZxfsGQs709GhpJ8bThgbK8omvvi+ob+AV7n/
+         xBqHrTY3M5UJoclIOz6jz/plufDsPsR87+CqWdofY7v0Z61lobpEvtqrGXM/R+K5JcaI
+         xJgVVtNuRd2ZUJVI0aSt5T+o9IAlhr26KPqJtBX/N5jg7X7OTlegpb7B+vza5+3NgVTr
+         aMnx7vz5OflsLxxDvNmqYMD7JzortdiX3oO46dVS6wxvoEOvQ278ytr7RWv8SeHFhEoR
+         kTy8nYyXMAAXTJXqfocm63x13zxBjOjCN5eDrgVtYCFaEV/l58k28t4UeuP8/c5V+3ne
+         yevg==
+X-Forwarded-Encrypted: i=1; AL+hErFSs3pG5j94A12asBxInBg5TNIFmgPM1qA76DIWDQBXtKl73vn3zqGbUoIIdn0RUwrEg+Ah6Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE6unwKl3H/R8KudHycfSC8gI9VtUBdiunCa4KlwQq4//bXz2QK
+	bIF5iOl1/iIxMwQ02anhKt6yCkET/xVrds4adM+oEYCuRuKJWFQV3NoySfPmPVOIoI0=
+X-Gm-Gg: AZFdTZd2hscFBavfmt06Hio5GO6xzbjBcRObOlqxYjUcckr0e7B7+e0n9IzeUhUN1dp
+	dZGdQpySOAM/zI1PSCEXkmKXNusVgzVKe/vZudxciPEIm3GmNI4tJ9jz+XNJDoic3d2IfiVmDUk
+	syQxeIvQKron7d7f9EjVEdrKLNzvxXf6rpSY5NWv1FjzZ6FRMbgA3+5NRfRkp+6r/rM3ORAvwB5
+	0Nu8q7rycnL2iCJrlWm/kCgvrwX0iQ+qPyZJYkT5Bo94QbjgAdUG0x8w36UnExgBYg/coTsmaNh
+	TWRAnuaE7lKniD3tnVleeGzuh95yEkAoS1bNarNF+IiUSTkEFLJBMw59U7GCHq0hX+fYT52QohK
+	CLxEFaA9Bm4nLATx4buMAwQwh3Jy+G4JeJ/GsbRnEU64ZAhc6Y8ySuY09HfITtH8ml1+k5hX2cT
+	LrEYEc2ng2wQCaj/SsGU/HyLdTmJaiTiMtuxbIriwisi+M6q3kquK3ZV19jXDDkfhaKrChB/l2R
+	bbSGrS6GmszEkoBtUrkoQTetr0wCVLci6YhUgvsOiUZo2ynsaKy5LCyH9f/lxKdKQQF3lKDlokh
+	RVZzLiv4o2Lft12OyJX9BdM=
+X-Received: by 2002:a05:693c:41d8:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38751fc92a7mr2750584eec.5.1796407485857;
+        Fri, 04 Dec 2026 10:04:45 -0800 (PST)
+Received: from ziepe.ca ([130.41.10.206])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm9915508eec.12.2026.12.04.10.04.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:04:45 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZXeG-00000009rG9-0dgf;
+	Fri, 04 Dec 2026 14:04:44 -0400
+Date: Fri, 4 Dec 2026 14:04:44 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>,
+	Lu Baolu <baolu.lu@linux.intel.com>
+Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
+ framework
+Message-ID: <20261204180444.GK1074888@ziepe.ca>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-9-aneesh.kumar@kernel.org>
+ <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+ <yq5a1p7y4w3k.fsf@kernel.org>
+ <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261203160113.GF1074888@ziepe.ca>
+ <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,66 +136,69 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Robin Murphy <robin.murphy@arm.com>
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
-Content-Language: en-GB
-In-Reply-To: <20261204153227.7794-1-pavone.lawyer@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
 
-On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
-> Hi Robin,
-> 
-> On 2026-12-04 12:00, Robin Murphy wrote:
->> If you reach the point of creating private abstractions of entire
->> IOMMU API concepts inside a DRM driver, you should probably stop and
->> think "Why aren't other drivers doing this?"
-> 
-> Thank you. That was blunt, and it was right. I went and looked: no
-> driver outside drivers/iommu walks the reserved regions the way my
-> patch does.
+On Fri, Dec 04, 2026 at 03:24:55AM +0000, Tian, Kevin wrote:
 
-Heh, sometimes it's hard to see the wood for the trees when you're 
-working backwards from one very specific symptom of a larger issue.
+> I didn't follow the attestation part closely, so may need more background
+> to better understand the open here. I vaguely remember you gave an idea
+> about returning a ctlv fd in vdev creation, but not sure whether you already
+> covered all your thoughts there.
 
-> I am withdrawing the series.
-> 
-> The driver already does the standard takeover. I think the real gap
-> is smaller: the VOP2 is not stopped before it is attached to the
-> IOMMU domain, while the older VOP driver resets itself first. I will
-> look at that instead, and only send something if it removes the
-> faults on my board.
+Yeah, that's a bit separate
 
-I don't doubt that both the IOMMU driver and the VOP drivers might need 
-a bit of smoothing out to make this properly work, it's just one of 
-those scenarios where I'm almost certain that taking a step back to do 
-things the "right" way will end up being easier.
+But you can imagine the system as a tunnel,
+ 1) The host gets an attestation FD it reports SPDM information and
+    the host accepts it
+ 2) The VMM gets an attestation FD and it gives the same SPDM
+    information and maybe a bit more, scoped to the VDEVICE, not the
+    physical device. So collection actions on this FD (only) cause
+    guest visible changes.
+ 3) The guest guest an attestaion FD, and it shows the same
+    information as #1, in the same way
 
-And that's not to say that this "minimal glitch" approach of pre-mapping 
-the initial framebuffer prior to attaching the domain (and ideally 
-unmapping it again as soon as we're sure it's out of use) isn't still 
-potentially worth exploring, just that I'd hope we could pull the 
-relevant config straight out of the VOP registers, or at worst add a 
-DRM-appropriate way to query any existing sysfb aperture. But yeah, if 
-just stopping the thing for the duration of driver registration is good 
-enough for now, even simpler!
+The attestation FD is reflecting standards based stuff, so it turns
+out all the vendors have or can align to it, in all three
+presentations.
 
-Cheers,
-Robin.
+Then there are four attestation ops:
+              Physical                  Guest
+ prepare      VERSION .. GET_DIGESTS    TDISP LOCKED
+ start        KEY_EXCHANGE .. FINISH    no change
+ get evidence GET_MEASUREMENTS          GET_MEASUREMENTS
+     	      				TDISP INTERFACE_REPORT
+ accept       Load IDE Keys             TDISP RUN
+
+and the device trust sequence:
+ trust=full
+ bind         pIOMMU to DMA             DMA_ENABLE
+                                        vIOMMU to DMA
+
+From a user flow on the attestation FD the same code works on guest
+and host just as well.
+
+The goal of the secure world is to provide the fullest API surface and
+make it 1:1 between guest and host.
+
+I don't know how the VMM will relay the TDISP locked/run ops right
+now, but the guest/host side seems to be working out.
+
+> 'lock/unlock' sounds directly related to attestation, but I'm not sure
+> about 'run'. Is 'run' state triggering any specific action from attestation angle?
+
+For SPDM, to be general, we have this notion of 'accept' which means
+the userspace has looked at the connection and device then approved
+it.
+
+Upon approval the kernel does 'something' defined by the driver
+that created the SPDM attestation interface. So it is fine for Guest
+TSM to define its accept action as RUN
+
+This is also convient because the session binding from LOCKED -> RUN,
+that proves nothing unlocked it, is contained entirely with a single
+FD under a single cookie, which seems much more robust than what we
+had with sysfs..
+
+Jason
