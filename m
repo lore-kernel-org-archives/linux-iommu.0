@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796417479;
-	b=V2b0WaaZDyWE1BU0YU8wMcprGhwiF3ikuFRBR+fLKSAzuA3NFXQbkdt1Cj8QnnJPsOfw
-	 lAaoOwc16Wf1PE9MNnKqcgpwGclG6mBOD3VDSPFKu+/vutpGzV41BKeYV6edEzRSuuMBC
-	 xK3Oy6WB4RWP6H/G8DszC0F/ixzO7RfwRY2bfEiFX2JgTnFWaRzb1YDZLjGci7KhZAgti
-	 ypt0lJpsv2TYFJWynsOywhX+BNUfb6YJ4M9FTcztGHMxOJOs5v783J19IuZadoXqrkR3L
-	 plbv/lz0yXh0UqoY/nOWQqE8Lcf27StPshDROw3jXUIdwNKAbhxaAM3iZPwYNtQD6LQ==
+	t=1796418556;
+	b=w07SPw6+wZyNgfCwR+YWHdStghOL1ByYV4k0upB9v1yEBXBq0kWRyYrwziH/mI63xvyU
+	 W6xCf1dUcYo3H0FcBmd+0VG26FqS4niHzjTno5WoUwg2zLkFTq3ZTG5mwtY6kvKMqiMIB
+	 1biOcIk65nQnViz2N19MgJ2259onC2p0aPl9Kxvb80+muWw4LhHnGT5liuGI7IgU0brCo
+	 jXl4gElymP5nlH8+JmDmi8p6a9tjWnY858dnQ5Hr6nRORNiWnJkK0NRF5RHYJ6lSxA1r1
+	 PLlMpFZooQ6UHC8VNuZS3/l6og4PdrOVH/h1NsbYd6IrFQgjt7TJUPNZ7WH6Cz6aENg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418556;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,71 +26,91 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ay9rQOgBYutdX8gw1U9CHT7f4tub4/T1UfG3UI9pG0E=;
-	b=Ojrw4BrS4LYOCWPCSZzA0hGsww/MZ68m7Pqs6YBk7uaCxXY1XpiMOqkKdXo/tDpl0b7k
-	 uw2LMVwIyEWBiz1xgXf7+wRDLHaaEIghlvOjwH43QCIJerD+7WPaELoYyJw9wD8YalC9y
-	 8EA+TJ85mjAfWQczKlnvGLfS3m5klCVB8Kn2Ay/QVKct2pq/BL84D10wkjqQQ+btJoW+V
-	 VjSEJI0Gq5SravowZ+WsAeyQbNLLNaze6o03sC/T9wtYvtLU7EieifER/7ieijPZEluRv
-	 aWWcapugZ9Y24dLZ4WZOm0v/UTPvlLkSrizH+6GXMNYeGxQxa4n1qQMpcpIrQdhT5lA==
+	bh=o+A94oS+xgGZEz1yQRDsrUzZWjtyet/2wf+ig2h5yEU=;
+	b=U7MMnWQWuJyKVNkg/K0pBuVxo2qvNJHH+IcswoyO6U5hTqt+6HsuFmk+TnUXULjfAA3a
+	 3tzIpC95tWqSZgHYt0gadJiuQhyZbO5O8zF+4S9fnuN+OnqeE1lmUXAYjmzIxer1ctrMx
+	 R65b+jzg+BGvIP6M8ufyU84Lpz8b+cJ0ja/a63/ba0fEMnX1JDXTajf/ZNB86O5Q9cRy1
+	 rANkLcTqGqEG/yvjiubF01CnvcmaWv39snt/anuvT6cXvsfu3naubybnDQfQV2m1+Ohjc
+	 10Q3tOg2ufkT8KnRm1ttQkk7Q59tFfks6B04WKqwK3UeaRN3ihUnxoih6ftOERV72gQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ge8RQzVJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.15
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013015.outbound.protection.outlook.com [40.93.196.15])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h4l+b4aJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.12
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012012.outbound.protection.outlook.com [52.101.48.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73420606A32F
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 20:51:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73420606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92939606A322;
+	Fri,  4 Dec 2026 21:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92939606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ge8RQzVJ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h4l+b4aJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mepYkUYKMLgtORoDjjuuniOtN2ABrSfWM+Neooc83BkZAC6mB5nNpYApikgEFVAFw6y+f4JUwlDQTCP8wo4K32ChnF7fj5DcxxzDxs/L1dXeG/BxU+7LXD2CQOwqXQQ0nRSic5XLe7NGWwR0ttK08ActXh7KVxvc32wUx3RHPdP7cVXeRy6te4ghIePmP8d6joqQ+Q0Zo5pS2H4Qb0R14M9DokqotOu39CvvsNGh+y2kgG43TV+w+15GOYA9+WZccRzXx31KGIWtVFLpgCq7zcs5j/jOaMrG+MR/DtOZu6e3nAtRwaEKe0rvHaShwsG2hxFRxEPMD93MeKAgDuLaJw==
+ b=krWVJPqNJE6Q3fmNf9WlnbIGUKfzSPnPuFL/DpqJqVJOqfG6N+mHbLECF/gPXtBHKVhqUvmDsz26kmbZlphklLqrkaraNvbmusrbvr3QQAEPkevKW2A+fzN19uAOB4rfPegmW+HE6cGSdIr0V1DmkdP4KINHe72tAy0GrPjSX2E8tF1OYUWoIxlN7YEVggR/p9TuKF0YnIygIwB50Axjn2BpNuN1ubJUiYZdAX+awx56EEQQRDRT83hytKznl2EsubUZg1w4iyxRzZb+p4RStxRUpYmba7Aw9Y+rJBlCdM6xGQEkOWkDVZCTsj//V2LtzGJTdmvFKQJxPC4/C8zOQw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ay9rQOgBYutdX8gw1U9CHT7f4tub4/T1UfG3UI9pG0E=;
- b=hqvoOVITAQAk1vJlRKZ/6msPE41wbHdvMe0X5oaVqMbXDmxe8RA3YQXzxtVaAO+V5cwbAXInzPsgqDD4JM7bHfMybOPyZHIwJ34KhfoG374wzLrg/95IHJXVmFV7QdLSpXYXd6HNLCcFGbZUap/zGdfJQmhi+/xsrsj63N+7x8sU95Iq+ul0UNVjehAr2ntNp2LN0I3s5srM12mvCoUdz91aHDKyK7HHcr9F7Iy72yajBMaqlOQ+O+P6xX7qqC9DPtAWrjfmLG+rEBRRvk86/ONEbw7QoxEUQNtPWUVDM7ErWm+36XewLpukGE6UTDVjXX10/Fpray/2u6iyKZDiUQ==
+ bh=o+A94oS+xgGZEz1yQRDsrUzZWjtyet/2wf+ig2h5yEU=;
+ b=ZFoFIPFRhp6vL9bVuHYneSID0a2HPmO2R92AXaZrUooQKUjYayPZh+1H+D6xPWYhMTIMOOIuHip8sBpBZjUyhs2N+rilZITx3i4vj0ojlJOm2zSo+2UCZ2FvNEJKffjpIq7+zFN44zc5PUf/yTiXvDvGy/hxCkgzt58VHQdKjHu2GUz4lKhi0RbL2gdtAlAzBmdEzDfd52lffPEjnKulN2D2/fYDJmLCP6q5foKYXMreocrEjl8uk0oc1hahofDJvbgKNZerSOozfIhYLWkXQ7FZZ/eFtmYLP9lYl5QZSqoBFf6QVN8ef7yF7scc3lvbpq+onrXfzXoTgHb19gpG0w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=8bytes.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ 216.228.117.160) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ay9rQOgBYutdX8gw1U9CHT7f4tub4/T1UfG3UI9pG0E=;
- b=ge8RQzVJ8BYRMWtmNow3isRK3Ft8vjBSXXMANIXfJLwFuVeLhGZFj1veNZpxYuI1SwY/Ecd8EksTMh4cxSd7dM4tqlwZqdce9Eb2vSQdAwhn/2FM/eatBxLCImCCvZnh0SBGwoTQNYC5yzjCLWDTlyL5XW3NBSc856l/4DotkhU=
-Received: from CH0PR03CA0301.namprd03.prod.outlook.com (2603:10b6:610:118::11)
- by SAAPR12MB676730.namprd12.prod.outlook.com (2603:10b6:802:301::17) with
+ bh=o+A94oS+xgGZEz1yQRDsrUzZWjtyet/2wf+ig2h5yEU=;
+ b=h4l+b4aJJ5T6axvzT4LuVbw4U9vZBYcAD7W0FA10RA5+JDsdCOPyF13yz4NkSd2q6hCn6y+yLa1xu6El88+T/xjURKatz6tJEGAk82b8XZiSksZ+Itta8+2nXsKsCUOc1u4YN45FwzDsbMtO5t2jE+tA3qqqqQNRj4qWNoqwKMIRh05JlIMUqlCwRIT45NCOQNSceBM/TDLZcIToU+WGmRtyMXBX7K37wt2/p010RF0dPf15iLLeJYLmuyHg4hFB2TuTUBwYpMe4SCxPMj6dj4M8ysZ4KhNiBMlG5Stj8cIIMKhpHwJbptYg67P69cYZBaM5GY2TonA4QtErPa04/Q==
+Received: from CH2PR20CA0029.namprd20.prod.outlook.com (2603:10b6:610:58::39)
+ by LV8PR12MB9208.namprd12.prod.outlook.com (2603:10b6:408:182::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 20:51:14 +0000
-Received: from CH01EPF000BE94F.namprd02.prod.outlook.com
- (2603:10b6:610:118:cafe::49) by CH0PR03CA0301.outlook.office365.com
- (2603:10b6:610:118::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 21:09:06 +0000
+Received: from CH2PEPF00016D47.namprd02.prod.outlook.com
+ (2603:10b6:610:58:cafe::52) by CH2PR20CA0029.outlook.office365.com
+ (2603:10b6:610:58::39) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 20:51:13 +0000
+ Dec 2026 21:09:06 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH01EPF000BE94F.mail.protection.outlook.com (10.167.244.199) with Microsoft
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH2PEPF00016D47.mail.protection.outlook.com (10.167.244.116) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 20:51:13 +0000
-Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:09:06 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 14:51:12 -0600
-From: Mario Limonciello <mario.limonciello@amd.com>
-Date: Fri, 4 Dec 2026 14:51:01 -0600
-Subject: [PATCH] iommu/amd: Don't force identity mode for dGPUs with a ROM
- BAR
+ 2026 13:08:46 -0800
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 13:08:46 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Fri, 4 Dec 2026 13:08:44 -0800
+Date: Fri, 4 Dec 2026 13:08:43 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, Robin Murphy <robin.murphy@arm.com>,
+	Will Deacon <will@kernel.org>, David Matlack <dmatlack@google.com>, "John
+ Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
+ Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
+Subject: Re: [PATCH v3 08/13] iommupt/armv8: Implement the iommu specific
+ components
+Message-ID: <axMr20tSwAkfO/8j@nvidia.com>
+References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+ <8-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -100,120 +120,198 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com>
-X-B4-Tracking: v=1; b=H4sIALQnE2sC/yXMQQ6CMBBA0auQWTtJW4EFVzEu2jLKkJQ2M5aYE
- O5u1eVb/H+AkjApTN0BQjsr563BXjqIi9+ehDw3gzNutM70qLWQJIucU6roS0XJCc1M8doHF4b
- BQ2uL0IPfv+/t/rfWsFJ8fWdwnh8Hn16beQAAAA==
-X-Change-ID: 20261204-superm1-iommu-apu-rom-0dec34b2b55a
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Vasant Hegde
-	<vasant.hegde@amd.com>, Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-CC: <iommu@lists.linux.dev>, Alex Deucher <alexander.deucher@amd.com>,
-	=?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, "Mario
- Limonciello" <mario.limonciello@amd.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <8-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE94F:EE_|SAAPR12MB676730:EE_
-X-MS-Office365-Filtering-Correlation-Id: 82e758ac-4360-434b-d57d-08df5248558e
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D47:EE_|LV8PR12MB9208:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8b5b338b-67c6-4d83-a071-08df524ad528
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|82310400026|23010399003|18002099003|56012099006|261026140227099003|261028144727099003|261102123227099003|261021121427099003|10067099003|261026121527099003|261022105027099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|36860700016|376014|7416014|23010399003|82310400026|1800799024|11063799006|56012099006|261028144727099003|261026140227099003|261021121427099003|261102123227099003|10067099003|261009223027099003|261021135927099003|261022075727099003|261026121527099003|261022105027099003|18002099003|22082099003|4143699003|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	R5PHJrXsQ3M0UV4GEGHYLU+m1KaRFiFOqK0OQn60cy5JNLuZQNl/kTtG5/qO7iYBuT22LZxk8T5NomPCK+J75Wq7Nv1kjLrZH0NfqFDnjUebwrLRNp06P4P9hZYL9LJ3A78UQ2j6bcK2GBagY1VwJSeDJ3Y7HndrLuiDQcrKyFUH9/GfmS/JzmKnWONOF1nwL1K6wEREfwMPOgaYDkO2o7avyFWVPLFw6Qi1fUn+hSCLCGDAVVAZGjIIIRaQKdXi82lb3fNgdITeUYlV+G6Rzwwc68CDZ2XuU00l/ZiIEsWzSHeguWgOLyUWLiFHPn5ntSA2ypbe3QtKdmWmw1ot+/GTc7m99phLnMG/ehbSKxxQfCfv9/StFwonRsk6zf/MzLcXAq4oUk8COB3LdNffWoljPvGRhSkgdvI9oaUzGh/mUS+YXiR+M+qDiV15uccoE/xAChq3YOszXq0QSy8kDXrArcuGXqELZCfQqlA9vJP5OyeZaKdLBW673WmrLfC0TS7XkOE9le//P1jPqLhrt/fgCni1ja6LXgvCc2xlcqzIAvue20K4cJD4YzFdYiLTZJOmh4GUs65ZXxzzbiGaolxYRIgd8i2Se6f3kPHKcmwGPtpUzKEwlnrzj8Cqw+p9XxwFrCNZt0UL7iGzLbQMiEdv2Kb0HULout2wNxL051yvjXFJAwdh2c5tM/iBnXdOrQelwrsHR33NR9Wp2c8VcQ==
+	3FGvqgLPpryyMHka6MxfamERfkLx6efTXe9y0EOIWK71vKgBP3hQrCEmL7uIvSBsK6s+qIzYELKkZCytzTTUMffEQyXWNnpJzItHdjLfCTYjLLZ+MvXcQH5HrWm7y6IRSzhLH9cDKDajErq2/SMk049DIlRxVnDJc5B/NSw/pEEddYl4e78+uoltp6/3FoJu++d9BlmT6H+xPAdz+3BuoDOPTnl5TquNZB+dtQaV6v3u8b+6FatSk4009tbYgOwcJ85vReYBEeSdo/YM/sU7JrXnnTuH7tEjKXiiDbjypp696UO80V2S4q6IaQ0PO1SFXeYcY05s7tTWAxUVtW4r1Is/t+FLsdx+CMyDgLOL87Jpk+aC38xfU+iaJdR/jzkByTClVc01ffU6Jfv/1yzunu5H4FyYMliGL4AB/1/v0zX9ZXNX+JgmnyB6XXeT3IGRWCYoK3jM+I6E0RRY8uIKFZCfG/vOIMOdi5ynxs3MAHR56px9UrGdUJcTQdnMwLP3ozbjmkZv71HaP8GlnUzJbvsrUEJx9N5WLhy8dAo+e9qQZVeyig4qoT2qlNIdgGaTifbbvjlKYOFg4YwsNFxnDZ4TXlCZ2wXWZ41oX9pZEb17BpCsXzSAbFV2thXWZ4P9X7oO35dmWv+us1PHcMuVOWKnyEziiBpuXZ2eyNLG1ry4XJP7a76h/uUbfxqJOPS55b0mk65hbDo+taSVp4ZrPw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(82310400026)(23010399003)(18002099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(10067099003)(261026121527099003)(261022105027099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(23010399003)(82310400026)(1800799024)(11063799006)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(261021135927099003)(261022075727099003)(261026121527099003)(261022105027099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Lqj+K4+wtac+HF2bbkqQn2tDFcW391K4vHOoEGvTvmwrpone5TMnBjor4hRHXrrviHAGNY5fdmYny4D73IKOn990IdBCBaucU4z+WnNOVUndLxbDyNVE8fsWut2lH/+vKgOE2gOTZ0SufJvDQ7mOlDbz8vFHsjT+XggZeGSXe20iUJoMBVW9d2TNkpUOu0HSQJKuOipy5L3EYA+UQpG0JVcK/ziNZUtI9tbgC0464cgfWuDCv0H0/hjjnhrcjxA+K4JipNUAyGfL3eitQA6Q+ClLjA0QGixtOaxY0fcvTxc/jSzggG90cUNjl1PFe33dUE9d8X6NFn8u1G3s421n0RR1u/Ljs+79SizINqKDkry87OVXMJ2GQZbi3rVJY7n2BGeWLA89UPa9MGG4ifrJlH/OctQdKqeewCKdmK52eHuabtZdLR8xsFgeZhMMAk3D
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 20:51:13.5882
+	Ll/h0rDZxaTt0byMO/0nNwMK06E/OIZoCJH8aQQpHWxoCETuzjTiKSZ5GhVgIWsk6C9sAK7jqiLHBgoSE1kLtgYvyzkcRQik1+RHy+9qZDkyDLMgHvU3MpX/mEc81wHDSVnMxpP9W9QgDnvv7UqEa24XC3FNubAEuH5GJClE3xblTDcqKBZSxQ/nnLRE8bwMMCz3qaQRGfLSyQUL6D2YC9RuTBaVpJE6oXoWSnnBkc1FD4eAeibw8VQ5qjIeeWB2M5Kc0xurqdJlofN6lI3+IC0Eov1qY+DUZRbEpzS4r83oAEhyvj5FQPJ/QwU8bK6jjuyUwrBdHwNXNFcgSd5U1K31EJzXxmWfFiV9FbKd4p+c9lbCm3uj4TA+wpOCW4AuZpJJF65Vm9Ekr4H11MnsWn2vxvFzqS71nnSDLyPbVsVSoxhSUNSgNI5fqI711rEp
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:09:06.5640
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 82e758ac-4360-434b-d57d-08df5248558e
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8b5b338b-67c6-4d83-a071-08df524ad528
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE94F.namprd02.prod.outlook.com
+	CH2PEPF00016D47.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAAPR12MB676730
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9208
 
-Commit bf5bdfd1f8d4 ("iommu/amd: Force identity mode for selected GPUs
-only") identifies the GPU in an APU by checking that its upstream bridge
-is not an AMD GPU switch. Older discrete GPUs lack the integrated switch
-and connect directly to a root port, so they are misidentified as APUs
-and forced into identity mode.
+On Sun, Nov 15, 2026 at 07:30:38PM -0400, Jason Gunthorpe wrote:
+> The iommu page table is built on top of the generic components, add the
+> peices required to turn that on for ARMv8
 
-APUs don't implement an expansion ROM BAR (the VBIOS is provided through
-ACPI VFCT), while discrete GPUs do. Skip the identity quirk for GPUs
-that have a ROM BAR.
+s/peices/pieces
 
-On x86 pci_fixup_video() replaces the ROM resource of the boot VGA
-device with the legacy shadow at 0xC0000, so the resource can't be
-trusted in that case; size the ROM BAR directly instead.
+>  - Makefile and kconfig
+>  - pt_iommu_* functions for ARMv8, including the complicated
+>    initialization of the level and structure from a typical pt_iommu cfg
+>  - pt_iommu_hw_info to return the field values program into the STE
+>  - 12 kunit patterns covering a range of operating modes
+> 
+> Include an inline helper pt_iommu_armv8_choose_granule_lg2sz() that does
+> similar to what iopgtbl does to select an appropriate translation granule
 
-Fixes: bf5bdfd1f8d4 ("iommu/amd: Force identity mode for selected GPUs only")
-Reported-by: Krzysztof Wilczyński <kwilczynski@kernel.org>
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
----
- drivers/iommu/amd/iommu.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+s/iopgtbl/io-pgtble-arm
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 0f04013f590d4..d3d281170a50a 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -3205,6 +3205,29 @@ static bool amd_iommu_is_attach_deferred(struct device *dev)
- 	return dev_data->defer_attach;
- }
- 
-+/*
-+ * APUs never implement an expansion ROM BAR, but discrete GPUs do.
-+ *
-+ * The ROM resource of the boot VGA device may have been replaced with the
-+ * legacy shadow copy at 0xC0000 by pci_fixup_video(), so size the BAR
-+ * directly in that case.
-+ */
-+static bool gpu_has_rom_bar(struct pci_dev *pdev)
-+{
-+	struct resource *res = pci_resource_n(pdev, PCI_ROM_RESOURCE);
-+	u32 orig, sz;
-+
-+	if (!(res->flags & IORESOURCE_ROM_SHADOW))
-+		return pci_resource_len(pdev, PCI_ROM_RESOURCE) != 0;
-+
-+	pci_read_config_dword(pdev, pdev->rom_base_reg, &orig);
-+	pci_write_config_dword(pdev, pdev->rom_base_reg, PCI_ROM_ADDRESS_MASK);
-+	pci_read_config_dword(pdev, pdev->rom_base_reg, &sz);
-+	pci_write_config_dword(pdev, pdev->rom_base_reg, orig);
-+
-+	return (sz & PCI_ROM_ADDRESS_MASK) != 0;
-+}
-+
- static bool quirks_force_identity_mapping(struct pci_dev *pdev)
- {
- 	struct pci_dev *bridge;
-@@ -3223,6 +3246,10 @@ static bool quirks_force_identity_mapping(struct pci_dev *pdev)
- 	if (bridge && bridge->vendor == PCI_VENDOR_ID_ATI)
- 		return false;
- 
-+	/* Older dGPUs lack the integrated switch, but have a ROM */
-+	if (gpu_has_rom_bar(pdev))
-+		return false;
-+
- 	/* It is the GPU in an APU, force identity domain */
- 	return true;
- }
+> +config IOMMU_PT_ARMV8
+> +	tristate "IOMMU page table for 64 bit ARMv8"
+> +	depends on !GENERIC_ATOMIC64 # for cmpxchg64
+> +	help
+> +	  iommu_domain implementation for the ARMv8 VMSAv8-64 and the VMSAv8-32
+> +	  long descriptor pagetable format. This format supports both stage-1
+> +	  and stage-2, as well as address spaces up to 48-bits in size with
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261204-superm1-iommu-apu-rom-0dec34b2b55a
+I see this patch supports 52 bits.
 
-Best regards,
---  
-Mario Limonciello <mario.limonciello@amd.com>
+> +static inline void armv8pt_s2_validate_level(unsigned int top_level,
+> +					     unsigned int tgsz_lg2,
+> +					     unsigned int vasz_lg2, bool lpa2)
+> +{
+> +	unsigned int max_top_level;
+> +
+> +	switch (tgsz_lg2) {
+> +	case SZLG2_4K:
+> +		if (lpa2)
+> +			max_top_level =
+> +				vasz_lg2 >= 52 ?
+> +					ARMLn1 :
+> +					(vasz_lg2 >= 44 ? ARML0 : ARML1);
+> +		else
+> +			max_top_level = vasz_lg2 >= 44 ? ARML0 : ARML1;
+> +		break;
+> +	case SZLG2_16K: /* ARM level 1 requires PA >= 42 */
+> +		max_top_level = vasz_lg2 >= 42 ? ARML1 : ARML2;
 
+max_top_level can be 0 in 16K when vasz_lg2 >= 52.
+
+> +static inline int armv8pt_iommu_fmt_init(struct pt_iommu_armv8 *iommu_table,
+> +					 const struct pt_iommu_armv8_cfg *cfg)
+> +{
+[...]
+> +	/*
+> +	 * R_SRKBC: For the 4KB granule, an initial lookup level of 3 is
+> +	 * only supported if FEAT_TTST is implemented. See Table D8-9 and
+> +	 * Table D8-24. FEAT_TTST is not supported.
+> +	 */
+> +	if (pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) &&
+> +	    tgsz_lg2 == SZLG2_4K && levels == 1)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * D8.2.2: Always use the S2 concatenated tables feature (I_TDMHR)
+> +	 * to fold a top level of up to 16 tables into the next lower
+> +	 * level. Since FEAT_TTST is not supported single level cannot be
+> +	 * selected here either. Notice that there are a number of cases
+> +	 * in the spec that require concatenated tables (eg R_DXBSH),
+> +	 * since this always uses them it is OK. See commit 4dcac8407fe1
+> +	 * ("iommu/io-pgtable-arm: Fix stage-2 concatenation with 16K")
+> +	 */
+> +	if (!pt_feature(&armv8pt->common, PT_FEAT_DYNAMIC_TOP) &&
+> +	    pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) && levels > 1) {
+> +		unsigned int topsz_lg2 =
+> +			vasz_lg2 - (tgsz_lg2 + (tgsz_lg2 - ilog2(sizeof(u64))) *
+> +						       (levels - 1));
+> +		if (topsz_lg2 <= ilog2(16))
+> +			levels--;
+> +	}
+
+Should we move the "levels == 1" test (R_SRKBC) after concatenation?
+
+> +static inline void
+> +armv8pt_iommu_fmt_hw_info(struct pt_iommu_armv8 *table,
+> +			  const struct pt_range *top_range,
+> +			  struct pt_iommu_armv8_hw_info *info)
+> +{
+[...]
+> +	if (pt_feature(common, PT_FEAT_ARMV8_S2)) {
+> +		/*
+> +		 * STE S2SL0/S2SL2: Starting level in VTCR_EL2.SL0/SL2
+> +		 * encoding. Table from D24.2.210 SL0:
+> +		 *
+> +		 * 4K:  top_level  ARMLx    S2SL0  S2SL2
+> +		 *      1          ARML2    0      0
+> +		 *      2          ARML1    1      0
+> +		 *      3          ARML0    2      0
+> +		 *      4          ARMLn1   0      1      (FEAT_LPA2)
+> +		 *
+> +		 * 16K/64K:
+> +		 *      0          ARML3    0
+> +		 *      1          ARML2    1
+> +		 *      2          ARML1    2
+
+Is this missing (or on purpose):
+		 *      3          ARML0    3 (16K; FEAT_LPA2)
+?
+
+> +		 */
+> +		info->s2.sl2 = 0;
+> +		if (tgsz_lg2 == SZLG2_4K) {
+> +			if (top_range->top_level == ARMLn1) {
+> +				info->s2.sl0 = 0;
+> +				info->s2.sl2 = 1;
+> +			} else {
+> +				info->s2.sl0 = top_range->top_level - 1;
+
+Though it's not in the list above, top_level can be 0 (ARML3) for
+4K, right? Would 0 - 1 underflow here?
+
+> +#if defined(GENERIC_PT_KUNIT)
+> +static const struct pt_iommu_armv8_cfg armv8_kunit_fmt_cfgs[] = {
+> +	/*
+> +	 * See R_DXBSH: 16K granule + 48-bit S2 is required to start at level 1
+> +	 * with 2 concatenated tables.
+> +	 */
+> +	[4] = { .tgsz_lg2 = 14,
+> +		.common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	[5] = { .tgsz_lg2 = 14,
+> +		.common.features = BIT(PT_FEAT_ARMV8_TTBR1),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	/* 64K granule */
+> +	[6] = { .tgsz_lg2 = 16,
+> +		.common.features = BIT(PT_FEAT_ARMV8_DBM),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	[7] = { .tgsz_lg2 = 16,
+> +		.common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	[8] = { .tgsz_lg2 = 16,
+> +		.common.features = BIT(PT_FEAT_ARMV8_TTBR1),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	/* S2 concatenated table configurations at smaller IPA sizes */
+> +	[9] = { .tgsz_lg2 = 12,
+> +		.common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		.common.hw_max_oasz_lg2 = 40,
+> +		.common.hw_max_vasz_lg2 = 40 },
+> +	[10] = { .tgsz_lg2 = 12,
+> +		 .common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		 .common.hw_max_oasz_lg2 = 42,
+> +		 .common.hw_max_vasz_lg2 = 42 },
+> +	[11] = { .tgsz_lg2 = 14,
+> +		 .common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		 .common.hw_max_oasz_lg2 = 40,
+> +		 .common.hw_max_vasz_lg2 = 40 },
+> +};
+
+Would it be worth adding a 52-bit coverage with PT_FEAT_ARMV8_LPA2?
+
+Nicolin
