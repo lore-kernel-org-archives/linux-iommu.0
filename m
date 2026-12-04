@@ -1,85 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365731;
-	b=dD84swv5QFI9I5iDb3DbhNWDkW1RgBtkZfycUgJbtmbCgkdFe8+TPwgXLCOq1OFgC9RQ
-	 KQb3gdjSS0cS50hD4TL4D0+wFupNGi+ucZrmRjgeZNTmDe3jyU7gsBOAmsul9PPbJgXCq
-	 j9FGoxAt/EuWSvOjlA6yR+XTMHpNFFYh/8UXkchjutIXug0609J2yYYfZ6w/fV7jLLWNR
-	 2be4DkHH5IA/uxckEFo2nGmC/aqdIc8hs7EIPOj/rovzuvssAmttDLFdq3geWIoXxsAOX
-	 nQYgHk7kNGjT8LD0wMdV57G5GBFYpU1gbW88dYwQRbEZ3Fp3uQa0+GTuWQi4HKvQHtg==
+	t=1796365938;
+	b=3RCiUdsWz5VN/RSVu6Rsi+V1qF4qw+EWT1wYaKyThSzfqCV2dTR6AEqWxQQjQ604gO0e
+	 mOz69ajFrP4Yjsf6yPqWcR/BaWCC+uw20RmiCucBM1Ft+ULIfMBgOaGZ+eeKARU+ClJen
+	 2uV885UoHUBkZ67q9yi6AQMLeeDVD/mJU4mzSAWX3815CULf9Tb7WAmSSdfjQuZDcCRWg
+	 4uDsToMugncbsbRFWTPlG+XJk1EraPG3uBbs4Mfd/2KGYbDQ19LM/vyJ3PqXaksdhIlxq
+	 sM/RAsMrZfUdpmybSh9baTDtwWCTK2d22YGmHcgqD61nbNcXI6uB+WObub2kSYMLNiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365731;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=VyeP43OD0oLG/6KZ9Xs87uogsCMQus8LEmHXh8B0hZs=;
-	b=np94jboWQKIm34+W0eFmem9dkCuWl0XkRYRsa96q5XafFCosXxBCnLh9QDsovM2ElUvP
-	 3FEY62RYoro2yk3yjhDB1pMbcrb/Pps1U/agCbu9kvqDYgEzX5F8k0cf6XG3SnfFunx9O
-	 weyXLmu7kn4ycJ7UOgBxaGXHiyRU9WBCKfBhoDeA15n0Eps9TDyE7vw06bPg3edNUodlk
-	 G6o/gTdbfp9mOhHnKY8W5x53JJx6l5PoU+VMTDb02WujeznJFB2mxm2Y5lI3FoK0MBkHm
-	 heabsObwZj0SAepVLJTWUzSlHxHg1xMusp1MFMFtY1lPRZPZCg07M+Ss6CqX6FuZFCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365938;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6Bs9CxZVghvSD4aB86l/wdOXLg3WZNnV9usz4W106+Q=;
+	b=e8k47lfrlt2+jJrQBCBcFO6wztDBFak8r90A+20cXimbUdxl/gCzjyphMrZEtcfGT3mX
+	 TIKnD6pwu1Be8oocZjPHQEs2q5feNePQkITAl0cJaqFFJr+jHrRfpOzkGIYzwZclLCWWu
+	 PgghLpkaF8UwL7yKM81NrPJ86dfQhljvyN/OUUe3rAJDRRpcaxZ4Qu8+eo7tLHruLoJ1Z
+	 cp/28jd79V6Mzul/CSAFSvPhPl4X3E6x4EVMqaBds3XwS4m9K5Www5CtKbNiyycGnzIu7
+	 l7MewXohkt+UfwyU7I3COtsLmBf3EVlR7scWGry2F7K55dNIgY9neFRAX6g/vOTG4Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nsxb/GvD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LLSaBrX+;
+	arc=none smtp.remote-ip=103.209.128.60
+Received: from mail-m12860.netease.com (mail-m12860.netease.com [103.209.128.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F61606A322;
-	Fri,  4 Dec 2026 06:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18606606A322
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 06:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18606606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsxb/GvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DFA1F000CE;
-	Fri,  4 Dec 2026 06:28:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365730;
-	bh=VyeP43OD0oLG/6KZ9Xs87uogsCMQus8LEmHXh8B0hZs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Nsxb/GvDLSiFfPnZvlk9Hd7bwxqnffQQE3bhQeLy2m0Q0j9l1X/y/Qm7wNV2tg23O
-	 AGMp3AsZgqDNJuaOlZdVPAdBea1gUKly99sbgtO9apU3WrmImbXF1B3UakwpaQBfTj
-	 K82zZJhodo/A6tk02A7/kl8/UFpSOgpbHvuSUeKi7R8hgzX2hvOH8T4lmnTzPNuDEu
-	 XXciNVHQPvV9KRnNDGxRv+QAxg33k02UVsQzGn6TVjtmOR/GgaGwu78f9hvZO/HvLw
-	 /Nc94UnPQ3Kfajf2hHSjeU1H8UYmMcXKIh/a+yIzTaKN7pzYZj1cPcykLs+mROwpL3
-	 lzZzIbSLcBFig==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-In-Reply-To: <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
-Date: Fri, 04 Dec 2026 11:58:35 +0530
-Message-ID: <yq5a7bhp36gc.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LLSaBrX+
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 5715b1bd8;
+	Fri, 4 Dec 2026 14:32:04 +0800 (GMT+08:00)
+Message-ID: <e725f663-43ab-4011-8635-f59eb016d148@rock-chips.com>
+Date: Fri, 4 Dec 2026 14:32:03 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -89,109 +48,101 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/3] iommu/rockchip: Report the reserved regions from
+ the devicetree
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1796334467.git.pavone.lawyer@gmail.com>
+ <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa23fc0b66003a7kunma6e2a3bbfdf9f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGU1IVh4aTkgaGEoeTkJMGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=LLSaBrX+RB2ftKVquQ7a0MFpGJFKOEE376iEx2TgpvcK6m0LtqlTKwOkgJQCvKP06CsW3KMGhh4qc14pGvUoqxOUwiM1RI2Fv2QR9Lv8FQmLYvlEsXUJggA3FLTU+WSmIm+h++BUYehr2SWDvN6xLMlCvXHrubb20Ehz02+Q2ps=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=6Bs9CxZVghvSD4aB86l/wdOXLg3WZNnV9usz4W106+Q=;
+	h=date:mime-version:subject:message-id:from;
 
-Baolu Lu <baolu.lu@linux.intel.com> writes:
+Hi,
 
-> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
->> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the device
->> and its vIOMMU use the same physical IOMMU.
->> 
->> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
->> pointer instead of a physical IOMMU pointer, so the same comparison
->> cannot be used.
->> 
->> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
->> perform the comparison only for those vIOMMUs. All existing vIOMMUs
->> select that value, so their behavior is unchanged.
->> 
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>   drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
->>   drivers/iommu/iommufd/viommu.c       | 11 +++++++----
->>   include/linux/iommufd.h              |  5 +++++
->>   3 files changed, 18 insertions(+), 8 deletions(-)
->> 
->> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
->> index ae62db50885c..859eadf05f1d 100644
->> --- a/drivers/iommu/iommufd/hw_pagetable.c
->> +++ b/drivers/iommu/iommufd/hw_pagetable.c
->> @@ -404,10 +404,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
->>   		struct iommufd_viommu *viommu;
->>   
->>   		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
->> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
->> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> -			rc = -EINVAL;
->> -			goto out_unlock;
->> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
->> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
->> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> +				rc = -EINVAL;
->> +				goto out_unlock;
->> +			}
->
-> What happens when viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU? A
-> nested hwpt is not valid for such a viommu, but this code skips the
-> check and still calls iommufd_viommu_alloc_hwpt_nested(). That function
-> dereferences viommu->iommu_dev->ops, which after the next patch aliases
-> tsm_dev. How about rejecting it explicitly:
->
->          if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU) {
->                  rc = -EOPNOTSUPP;
->                  goto out_unlock;
->          }
->
+On 12/4/2026 2:24 PM, Francesco Saverio Pavone wrote:
+> The driver has no .get_resv_regions callback, so a reserved-memory node
+> that lists a device in "iommu-addresses" is ignored: the region is
+> neither kept out of the IOVA allocator nor mapped 1:1 in the default
+> domain.
+> 
+> This matters for the VOP when the bootloader leaves a window scanning
+> out of its own framebuffer. On RK3588 the default DMA domain is
+> installed on the VOP MMU as soon as the MMU is resumed, with an empty
+> page table, and the running scanout faults. On a ROCK 5B+ started from
+> EDK2 this shows as
+> 
+>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
+> 
+> Use of_iommu_get_resv_regions() as the callback, so that the core maps
+> such a region before the MMU is enabled: the probe does not touch the
+> hardware, and the page table is first loaded from the runtime resume.
+> 
+> The driver is devicetree only, and calling the OF helper directly,
+> instead of going through iommu_dma_get_resv_regions(), lets a consumer
+> read the regions on 32-bit ARM too, where IOMMU_DMA is not available.
+> The default domain is not a DMA domain there, so the core maps nothing
+> and this patch alone changes nothing on 32-bit ARM.
+> 
+> The IOVA space of the driver is 32 bits wide, so a region above 4 GiB
+> cannot be mapped 1:1. Nothing checks for that here.
 
-I add a similar check in PATCH 16 https://patch.msgid.link/20261125081121.379481-17-aneesh.kumar@kernel.org 
-I can move that check into this patch.
+Please consider condensing your commit message. 
 
->
->          iommu_dev = iommufd_device_get_iommu_dev(idev);
->          if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->                  rc = -EINVAL;
->                  goto out_unlock;
->          }
->
->>   		}
->>   		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
->>   			viommu, cmd->flags, &user_data);
->> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
->> index 472381b96a8e..dab499d24c45 100644
->> --- a/drivers/iommu/iommufd/viommu.c
->> +++ b/drivers/iommu/iommufd/viommu.c
->> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   	 * pluggable IOMMU instance (if exists) is responsible for refcounting
->>   	 * on its own.
->>   	 */
->> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
->>   	viommu->iommu_dev = iommu_dev;
->>   
->>   	rc = ops->viommu_init(viommu, idev->dev,
->> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   		goto out_put_idev;
->>   	}
->>   
->> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
->> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> -		rc = -EINVAL;
->> -		goto out_put_idev;
->> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
->> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
->> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> +			rc = -EINVAL;
->> +			goto out_put_idev;
->> +		}
->
-> Similar concern here, although a tsm-backed viommu does need vdevices,
-> so this path can't simply be rejected. Skipping the check means the core
-> accepts any idev for a tsm viommu, without verifying that the device is
-> managed by viommu->tsm_dev.
->
+It only adds the get_resv_regions functionality. There is no need
+to describe it at such length.
 
+> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+> ---
+>  drivers/iommu/rockchip-iommu.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+> index 1fa3110b142ad..757532a86975c 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -20,6 +20,7 @@
+>  #include <linux/mm.h>
+>  #include <linux/init.h>
+>  #include <linux/of.h>
+> +#include <linux/of_iommu.h>
+>  #include <linux/of_platform.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+> @@ -1204,6 +1205,7 @@ static const struct iommu_ops rk_iommu_ops = {
+>  	.probe_device = rk_iommu_probe_device,
+>  	.release_device = rk_iommu_release_device,
+>  	.device_group = generic_single_device_group,
+> +	.get_resv_regions = of_iommu_get_resv_regions,
+>  	.of_xlate = rk_iommu_of_xlate,
+>  	.default_domain_ops = &(const struct iommu_domain_ops) {
+>  		.attach_dev	= rk_iommu_attach_device,
 
-cca_vdevice_init() performs the required check. This keeps the vIOMMU
-backing validation close to where it is used. I can add a comment here
-stating that vdevice_init() must validate the vIOMMU backing tag.
-
--aneesh
+-- 
+Best, 
+Chaoyi
