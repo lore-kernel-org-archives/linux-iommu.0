@@ -1,113 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398359;
-	b=R2n5Ocm54aF5BRxDfGHy5glrBjs0Sdbnq8J8iRvs08sZBEc2qGD4VDneYeU1yPBiz8U7
-	 57E/MWnbNlLDkR1D5AJNoPT+PDCxDFv40TQDNQFxPs1fxgUu5af/sxHOu5jASKTnMHN2J
-	 rV7If51WkraA9UZERM3hqAI4nIaoc/YLD3f623nAJqhBmQsLUP3rQvD/qVR7vh2ZDHga8
-	 NfvzLtfwYcL7/7OON3C9g+GhYXecahXDmgdb0KZvfKHDceud1A1C3b9I92G8Ew2yN2zOe
-	 nfCj6JuVyssz255j9F8e5fjefNO5fWLGrIInd44MCmPeajysPCFUQqECyqmgysayLqA==
+	t=1796404454;
+	b=0Ac21GbwqLTN/e4KDfS+MbbcPIK/3e/U2c/eysuhm4quG4FH9oGphgihVwci/JEdVMop
+	 zHxBfc8ZSojw9BLZo/NEk9xcoNwdr0mpUi4ABgr9/kMPZttG7B2LR9DDfGshs5ADbdv+2
+	 8dMGjxVG/ySxAadtmMtMoeMAZy+mL5+NzIT8sYHd+z91mrHu1LGROG2WPw+ncSmWOv2c5
+	 xyLJOk8ZmA13gAyg2DUHB1fVtfpvE0qZ0K272r2Zj8OtaOdyU7qzecmeLzvDL2ZmdGOR+
+	 fyc+YJWMmd1g3MeJbJS1VGhrtwE8it9yemvJlwjeJJoaUNFYLLCX18CtCFSTPmquNSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
-	b=R5w8ijF/IuJThPp8++OPKHFc6v3vjIrxSgvsmTfDUyw4GmvlhVcMWM9es/eCr19VcAV/
-	 heW7XErWAYfGmQBHU0y9TwNq81ujs1ZMMO6fxfrvHSMU69gLPmy076WeUTsVgHvr5b3BZ
-	 5sFhmMH3ktAqdSqWMnR3e0Qn8Q3rZRH5P9DTukgE0gI3spDA/uXvojo3aOYG50h5Gync/
-	 Dec4McsQ86As1U+xQHUZIlG/NFIFDZNLJ+SwYYv9U16gEV+nOFArWJhI97qUsXx/jxXf4
-	 Q3hi+6nSy5PcZEHw8z2uDFn/U7eJHn3vgQhwFVEsTXzdPLnd7Zo0vHGuBbtpKApyLiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404454;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RvNItEq+gNOv2vRXv3/JpkTSHedkG0rCAMW+DerYRag=;
+	b=yeXqR/XLWcK4lX8prtHI87Mhfc6DvkeeLn1xcMtj/FTNHXFwabcX/LS3qwD3KsC1E/rB
+	 8TtcY8W0ouBaLVLZJ7T8ToAXC0DQQUZXmcY5HpNYLypPIBrb4p4HgnavH/cWlibyH9R1v
+	 ukvpgXS+1g4KzvNiLab2j96S/GCaCnn0TL1qPQkfCtSSpjiO1FW6yhu+Z9c7EmOcN7Lgv
+	 ohoZaoojxyGYNm+VTYkj0MgaPj11m/M++/QHqQ77OATLQWnKMGqS+qD38O1B7QBWL6Rbg
+	 O9Y1Xuztjnq9NxLkVQSwMZ9sfQEBzS4+v0Z86YznZn/b5zg2o3ybQstDzVe7REFQvtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Su4IdqrT;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3392D606A32C
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 15:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3392D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1AFD606A333
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 17:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1AFD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Su4IdqrT
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so7583035e9.3
-        for <iommu@lists.linux.dev>; Fri, 04 Dec 2026 07:32:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398357; x=1797003157; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
-        b=Su4IdqrTSIMPr4LXHWlY2UxTdCFsFbH4piIv4/MH4BxL28bw2aTsrTgAP8DkQBJsGz
-         oEXDRmUcLibPJrwHg+FTim+kBQcZFRP3X1RFZCBe9Jl3YrvVthaxnrd63LKY8dOA3pM3
-         vl0lm92hJTitV+nU4waSUhcINuLSoZkGv4tOFNckbByQRW2+5qG4vkxjvcXqsUOJDFdD
-         T3S1DvQH+PuIy2d2qK5m5bKLDg+vRAS+uNk3FEw11tUkXRNHjq+62UJiHoEhjL8OU3zG
-         k6lr6wVC8fuk2LX3ci5r9/Zj77ZULma+wdazydFuP35vXFoZVNz4p+O6RGPeF3R3tZ/x
-         I2iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398357; x=1797003157;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
-        b=aameWPKy4Zo2yxtbHcPyj7cu9FjnUjq6kfJMcuvvxPIddluXYaz5QQeYWjueyZIWyM
-         IsXoET0NcijQ+QSUj/Zj/9IA37OGEf5glsCrJv6wW6BYHweWQ4NdoNp4CwiUJtnQwY1p
-         Ppa5tm6wkQlutGbo6ZLuMiVvUhsZNbwYuTS3tDcd5rSxPItN2mehWRAU8xtrcJGHo+jo
-         qbQapquWp5GDlqc9KGYLKdbXRDx1JkBKaESIQyvTiy25sMNibiBLkdds51uX6aWnEKib
-         0yIFLXiyEQxSStWcWnsNsYKrtRyKI78LXIZ88yULIpsPk7H8fC2FqAD0EA7+BJyJmW1v
-         HJ9w==
-X-Forwarded-Encrypted: i=1; AL+hErEayiAJGltGKsXEFJc2YEB8sgGobyJ/lLp4EonwzdEbdh54b4ea6FTlDgaYlJ7GnKX3wbkn7w==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/qf6rg0VjG9IXisPMpGc7BE0q1TuEiRRlcUzKC9EOt6dEpypJR
-	rFgxLoPrZHKttplcM8d8PPzQxp09C/2b2Au6YHowpvfFJajiUki7/Oo=
-X-Gm-Gg: AZFdTZecXIFeAsbse7Jsa6eLs9PZ/aNM4KZJKx0qETTON+PX/O1sKGsnxi3IENLbEPD
-	W5aEH9zybmVoSTaekJ7Ourr+VtCKZrlzN03ZZiE2Bnb2czvQSROVFvNFrWeBUSCugiLWcM9ePcA
-	k7nonF873lFtrGdcbk1z45FW5gMiQokIGZAnNi2uIL+d9jqInrGRkqwyGZi7n++nYtBmNbLCCq+
-	nKd3Fjk+JaZMzOmwRUDoZ3lK8ZwWH2g9EFCQV5qj0wbyCIaNSZJ24b5OjYLCmyKRO1fnWG59UBJ
-	8I2MQCbozuQjFYLteNBFg+AdDqTvF/bkM5VzrNKQqIV+GkBZEmhHbVNiuFmPSsQ9thZifhn8h6G
-	xtb8JwOrA55z+dTjpVUkFI7iCogQcFbHktvEu8x+gSSqeECMFFoaxURrP9qzphZghqZSWWkfpik
-	vxO44BWUE9JDbsmTs0vvEaA+5rTQMaQNgqtmAUttB/i51t5tk5n+dDiR1Nf/W14JD5RMHT3NhGw
-	stTupDJ3kBjWi/M+gZFhz3YjN8RpDeuliHjGLrOkHFJH1xs0X5A+tK1WKei9tfby0WPyevN6TaV
-	n7UGtss0gfN23oEc1InbM2xKizssrHDQ0Pm4uBvYwKKp+qRHwgjjrw9qKWDo8Q98BoLuKhqfHcX
-	7PjgSIlmqsxLsrPYR
-X-Received: by 2002:a05:600c:4595:b0:4bb:6a5a:783d with SMTP id 5b1f17b1804b1-4bbeb8e9c5emr42962115e9.18.1796398357232;
-        Fri, 04 Dec 2026 07:32:37 -0800 (PST)
-Received: from localhost.localdomain ([151.57.49.230])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm65722055e9.14.2026.12.04.07.32.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 07:32:36 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
-Date: Fri,  4 Dec 2026 16:32:26 +0100
-Message-ID: <20261204153227.7794-1-pavone.lawyer@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13F151576;
+	Fri,  4 Dec 2026 09:14:10 -0800 (PST)
+Received: from [10.0.128.22] (unknown [10.0.128.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B61813F86F;
+	Fri,  4 Dec 2026 09:14:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796404452; bh=9F2I2uudZf09IBY3rKLqL9P+fgppPQW/f/AyL/FnAKo=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=qOJ6wVqK3zjbGoHZ94jMflw4rssf/SmMasFlwkXxZYHumZvtnPRxSGG0XMLClbqmO
+	 V4Yg753o6bd1YzbH7rgWXqgsQA4QOFNtsWlcxTDAGq8/QdbMNSkHRhnGUYsjJ2elTV
+	 8cIGrZZaG9vqjdo3zy1k8+7n9KZhsFwm59gFBoHg=
+Message-ID: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+Date: Fri, 4 Dec 2026 17:14:06 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -117,26 +53,66 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+ <20261204153227.7794-1-pavone.lawyer@gmail.com>
+Content-Language: en-GB
+In-Reply-To: <20261204153227.7794-1-pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Robin,
+On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
+> Hi Robin,
+> 
+> On 2026-12-04 12:00, Robin Murphy wrote:
+>> If you reach the point of creating private abstractions of entire
+>> IOMMU API concepts inside a DRM driver, you should probably stop and
+>> think "Why aren't other drivers doing this?"
+> 
+> Thank you. That was blunt, and it was right. I went and looked: no
+> driver outside drivers/iommu walks the reserved regions the way my
+> patch does.
 
-On 2026-12-04 12:00, Robin Murphy wrote:
-> If you reach the point of creating private abstractions of entire
-> IOMMU API concepts inside a DRM driver, you should probably stop and
-> think "Why aren't other drivers doing this?"
+Heh, sometimes it's hard to see the wood for the trees when you're 
+working backwards from one very specific symptom of a larger issue.
 
-Thank you. That was blunt, and it was right. I went and looked: no
-driver outside drivers/iommu walks the reserved regions the way my
-patch does.
+> I am withdrawing the series.
+> 
+> The driver already does the standard takeover. I think the real gap
+> is smaller: the VOP2 is not stopped before it is attached to the
+> IOMMU domain, while the older VOP driver resets itself first. I will
+> look at that instead, and only send something if it removes the
+> faults on my board.
 
-I am withdrawing the series.
+I don't doubt that both the IOMMU driver and the VOP drivers might need 
+a bit of smoothing out to make this properly work, it's just one of 
+those scenarios where I'm almost certain that taking a step back to do 
+things the "right" way will end up being easier.
 
-The driver already does the standard takeover. I think the real gap
-is smaller: the VOP2 is not stopped before it is attached to the
-IOMMU domain, while the older VOP driver resets itself first. I will
-look at that instead, and only send something if it removes the
-faults on my board.
+And that's not to say that this "minimal glitch" approach of pre-mapping 
+the initial framebuffer prior to attaching the domain (and ideally 
+unmapping it again as soon as we're sure it's out of use) isn't still 
+potentially worth exploring, just that I'd hope we could pull the 
+relevant config straight out of the VOP registers, or at worst add a 
+DRM-appropriate way to query any existing sysfb aperture. But yeah, if 
+just stopping the thing for the duration of driver registration is good 
+enough for now, even simpler!
 
-Thanks,
-Francesco
+Cheers,
+Robin.
