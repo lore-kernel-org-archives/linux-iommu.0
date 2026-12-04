@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796372997;
-	b=M66ZOjoQwqjC6fJPoCBL0jkNOK5+WOE9mc6INE9bWVHZ5ea390Y/xELWuGdJ4uz57Zo+
-	 DbQVnT2Q7sYZVe36n9B3VZ1sT6qxA8zmhcfLVSZWYN/M5KOLzAVe5Lo4E7r9YfKzNDEfb
-	 pGG99NX7UvyxXnMIYDUqcf4yUskLkoOu3MxEkKGv9o84lUAX6NUDktbk9MEUi0nxxpRpb
-	 YEE89nHnVqKptV4onv6e7OZ26+qiDIsZmEr8abu7+UaYWm7BZsKAexijQnHbxP6MRIk27
-	 cbwzsYjEhx0TLqrgB94ELnJpobdYs2XqpiNQhgVvzlN66Rvw3BbACoB1KXsXOl41tuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-	b=L2VtkqqxvzF07Cnsw5i95/o6ZQ0oy1T2nKXqfoyVKfuokOHChBZeQ/GVeSuLSv2OZPzR
-	 41eHfW1wYzSO65Y3Xgtkj76KenGCzqseiccnyJRObmnXTGyXq8CVAXCrJXFTPk2ncOsxY
-	 FEp5V2BCiGpjhA93N7gNUlQVPuSaapmnySUOzmCGToYKmDOOfVRRD6CPzd68kyHQT31+c
-	 9Aj119/klnPx+Te8+PnVzCOXphMfiq4FOxq6YROPy3p8y11/OlL+Z64vBWP7opGXCJjB9
-	 nBf/nvX037KBQUNBxBX2HXe74QtruB7AVCEOPIXpbH2nVOuZHLA8DTdcF25pIz760vQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="RJB/Erd2";
-	arc=fail smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796374330;
+	b=clsB5U3n42+is6nB09jiRTQ9AD02rKtgyeGsB+iwIRJhr+aPX5myDyPn3hrgA7L+qrhX
+	 wpfsLW+3XUa9MXANXz9A6c0Dt+7CRQaQqTBERktaHkmbPuJNYygf+yr+44fO0NjDsWeMf
+	 /zmqoPokHeFDKkVSJuT3efRhyDu23GOWgnC5BojSsN+Yd5tGiZmrtAMG2bNaFhBty67rt
+	 i6mTsPdscvRkrwF9esD+tDVU3WAiZ2LO9MytqHFE7NuUA3TI5tVtGMijuRdgoGqPAHSkU
+	 s5ipuePk6BtEa0QL51en9A2uRQMLjEKOnzEPIbGhEzjI0L63Ec9Yi11GzQiqSbQ3PFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374330;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=b7XuhgAOBphb7wrNJmFYKlVJScQMYgj+NiSaVISUd/c=;
+	b=ujVcL/Oi5i097/QqvEmdDiGs+5GXs3yIyy5bgiRdeYDu7jGUoMBzQMD7nlcgoEpBg0sX
+	 /b6yY1ORj8aVWxRUe50sg7c4TIf6Z+rLOU9oUm4cMxEmC36Ax+Kj1a+4/Qeo3W27+gc2W
+	 AATaWTfJoADl1fBORUAfvGg0VPKt84YY/+7nejGe0Vmuhi54bc9BG37lSZTVUsGvcGrRM
+	 1ekCkRGAyo8dtM8pi7USbWtUJET3IQipPhPnTRKysFte8IGOZSYmQIUFKeIVltQzMHNV7
+	 8g9asXr4zKlDhuFIu8pNsXLM27WHAX3l9/+0NchBSoPT3URQ7uT/LY9rJ1PBrCrpB6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=QaOoZPKP;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD77606A32D
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 08:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CD77606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6009E606A322;
+	Fri,  4 Dec 2026 08:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6009E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RJB/Erd2
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48e47347279so434030f8f.1
-        for <iommu@lists.linux.dev>; Fri, 04 Dec 2026 00:29:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796372996; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e9BF/RhfgMCZ158YriZf9+E1NDP8/K/olqhr+h9k1VGWziK6IB+Aem5ZDdPRsnX+YC
-         1jhzNDb9hgmRxdN8VK+OIMG7oPzQCOoMUL6Ke6cD5LQNF1oQDj8UF4KhIClTjeYT/D5h
-         gVxmZf5pTORoBe0HPwvzA9lB7lQHSGvG3aWJHrO37iHrHIMK1LbGz3mlMEQnMlk7ndvI
-         szHtbR4ELyXsrO5Qm7hZItknr7P6RyoIfL9K8i2rjRv+BQyEYoKERvoVPH/9mxkIDwc/
-         yZfAcbAXloJK7+ZcmYePvqiEuVtz6IS+Cj7z/eea87KnsAEL3m6YckGnc6a+OAiYruge
-         9YsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-        fh=hAYUMgFu3jyT9/h9reNbOY0i8pknM9YACJwSt9I0dOU=;
-        b=ACdd8hZgVK0WwhDL5ECbJaUTlIuNLP0Ja4STyCbxN+DIMjMwNSAZtzTHXUVWNdYwfG
-         /T98O17I+7DuqR+/OLuwCqQ8n5k1Fb9VRZzYy48HR3Obj+n1nofTYUH+/jAdTfBCOe7+
-         b8ShhktYRPSTezQXUVXnk23V0q5oxiiDNDrKvknMGpyefIJ1wd42TeM4IOPjn30vqlTu
-         isdpPEp/Ay62JmSj83OURic1TBoHHYN/lWTvy/qCGGYYquz+ka8kdnHdfsf3ja05RIda
-         QJfCEQSFqhW/0kZQ6wRgpyqoUcXe9TM7zXc7+d3kR8LqMbYclY+KGPnZB0wfPgT0aTaT
-         PBjw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796372996; x=1796977796; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-        b=RJB/Erd2ZpuoS4fpzpDC7JQIBAfOw10I+Z/bkRuOQ12De5IAFPu//NDggK0iiKBfGu
-         qfSPt1iO1xlcyMKZ9cij3ADECNDHntr3IXEHL5D6wS3Y7ZllJ8eVrsC6Jf8giNgNx7vL
-         stjnG9SiZO5GkeoGjfHtC3Z9xtPPt/biRhtmblSCGRkEZxwRFraqV4rJRA6+vwnXjK1L
-         AM+9mOJdZTTQ1Vr6ra5TcBYMx8mFhFdplpYQ9bjlfPiAHU9zCTxEHW9Iy98MHrYa7e9D
-         Gav6qT9pENoc5MyvgqYpwmL7uB8UW3ic7bFki9JAyPXDe18tScSaPGC3Gstlg/cbN7q7
-         pYqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372996; x=1796977796;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BDztYbhwEHn5vPfqbWKsPXiRP/DWDblAfDOM4qBIJzY=;
-        b=yu7sA/nIpD3WF1yYmzZqWpp7S/A1qF6MOrqYkqEvicI4DE4MqoFsVsBl4+uw5eIkS4
-         aLLyFckoJ9oBrdDJS2Zyi4HyE3Q9XByadRHkytcjTif4AtO5HVd9og9mF5BlMCcQT8E4
-         sOLC6Lxw32qhFa4nnjHi3zo1t1v1OHfJo7GNgZzIrAU8Trtu0VFhs8B0YEzrGNXHRSDg
-         bQ+VtLH1ykp8BFowThYiiA1cpsXOtnqXH3VNZDQRey+rwYxhWpmpqfYgj182YDx7wDde
-         UbMU6xbkY44cfME8Z0XCCz4W6cBe5tx6nFW0ui2jcZEw1PsU2yzp+7xOPPXv/gFP+tI5
-         C+Ew==
-X-Forwarded-Encrypted: i=1; AL+hErFrw40O7vKFz1is2YJBf/kY1KmV0ADblt5EOBacBnfIdpUh3kn6WhHiCsRINRZByKlpQadiLg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z92wyBsepB7WnOfXTgoC1RNC4zNhKG6ZVaw22T0PzIsr368uJsg
-	o97Ru2vaCXoWesOYXLU3FPWvterrO3ykQ6BlQgyy0bESHYWL4MT73cAi++7beQfGZZYY+yKho9u
-	Dw6WwsQVA1cfDG+6g6xvq+sJFBnk79fO80TLAGuPf
-X-Gm-Gg: AZFdTZf8DJs1YIgMWX8qYAhelBboqD+1S4DlVCQeLZ8aFQKwySeayMaDUHSfVjDa2C5
-	usL1i3Yg6hBdMTfO0Redsmq5KpwhdNpygmzHSaLztN9Op0B1D29K+XQpmjyo02mPbTWgbs2BLap
-	d66vWXGwLkHZsq/jNo2DpWUCVk93CuykHgMWebYjO6q73UuoENMENiIpFeCWk1Ej6DzUf/Oaugw
-	V5D6TvJkgtFwbWeP+EpmghVvVB8uEHetz8nUk7qo3j6xtF6zrMV2XT1iDPOfTh9DGV3WAbv2yVw
-	loysPaxiNUzwIxX2Yk7mZHWfNEgU3P4oY3UImwoRiL48vCiaJ//VRkuWw37DzUnb7oXLNpvNl5A
-	PVmrX+sNp78aui5UQ0J6Xa6hUCihVKuP0QxXvxEEaUesO6wmnxli9B1N7oDfgnR94m8qul6Rlzl
-	PyrOtNHRp+WLnjhlT4jI1wm1SU75ftt3GLcAtWH7ggKy7f
-X-Received: by 2002:a05:6000:460c:b0:48e:7470:9e98 with SMTP id
- ffacd0b85a97d-4d1e9b1fabamr2357141f8f.39.1796372995193; Fri, 04 Dec 2026
- 00:29:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=QaOoZPKP
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jglc06GD6z4HBZ;
+	Fri,  4 Dec 2026 09:52:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796374320;
+	bh=WjO999KxBWA6naryR1rQsopHi0QnWG2cUlxloaNPvQg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=QaOoZPKPyjNDpxCQcabQSDfOp2Qi6VEAzCmiJWuaxnAtlFIKqHbcQDwKtwG9AsI8R
+	 Bld1AQv/qB2vLNHp58v116dSkYBZlLkYo6EH6FACDYy226WscM80h0YfwlKGhyB79J
+	 N3byfhRuTQhY70wadSuODdxadeYjjInxijDX3814gi8c07OCot6yuV4wDf/k4JLXjt
+	 12++HUoSy4mLN2YAqK5AQQdChuJtdUn7BrkcLLOOTixR2WZksbNMy3BpuuZB8AV+e6
+	 oWtDzyBckKqa3i3KgbTXjkoPovQUO9fVfrXXbFxMkOohip//7gGJHKwveYg8z1Le4D
+	 2rG9Ax0B4lY2g==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jglc05WRPz4G7N;
+	Fri,  4 Dec 2026 09:52:00 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.898
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jglbz4Nvfz8vL9;
+	Fri,  4 Dec 2026 09:51:59 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6F2D95F8B3;
+	Fri,  4 Dec 2026 09:51:43 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+Date: Fri, 4 Dec 2026 09:51:41 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -105,41 +78,80 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
- <20261117-tyr-remap-2mb-v1-2-2a8efd4c8180@google.com> <CAH5fLgjwOypVwBGaac100KiyCCwb+SqQU6Fz=CO98tJCd3zG4w@mail.gmail.com>
- <axJqZlh1WdkVO-Ua@8bytes.org>
-In-Reply-To: <axJqZlh1WdkVO-Ua@8bytes.org>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Fri, 4 Dec 2026 09:29:41 +0100
-X-Gm-Features: Aa3M54peI9wz7WQ8SL-_S4Tz5QzJBBkA5i_3cwcoU-WN5C4BZzWt2kJbV5_s2oc
-Message-ID: <CAH5fLghurmUZSi85PKg8Jf3x+yjcMX+tiumrmxbm6tA3VYYRbw@mail.gmail.com>
-Subject: Re: [PATCH 2/4] rust: iommu: pgtable: add iova_to_phys
-To: Joerg Roedel <joro@8bytes.org>
-Cc: Will Deacon <will@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Matthew Brost <matthew.brost@intel.com>, 
-	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Robin Murphy <robin.murphy@arm.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev, 
-	Deborah Brouwer <deborah.brouwer@collabora.com>, Sami Tolvanen <samitolvanen@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+To: Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>,
+ Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>
+Cc: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
+ Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
+ <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
+ <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
+ <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
+ <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
+ <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
+ <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179637430416.981325.12981063352670401197@mxe9fb.netcup.net>
+X-NC-CID: kT8rInWMmp+Su1al+IqlBx+ozOiY2HdeUd+IfZGhzwhG60+dV8k=
 
-On Fri, Dec 4, 2026 at 8:23=E2=80=AFAM Joerg Roedel <joro@8bytes.org> wrote=
-:
->
-> Hi Alice,
->
-> On Thu, Nov 19, 2026 at 05:23:22PM +0100, Alice Ryhl wrote:
-> > Joerg, Will, any objections to merging this through drm-rust-next?
->
-> No objections.
->
-> Acked-by: Joerg Roedel <joerg.roedel@amd.com>
+On 12/1/26 10:04, Baolu Lu wrote:
+> On 11/26/26 07:27, Bart Van Assche wrote:
+>> On 11/25/26 2:51 PM, 70sp wrote:
+>>> as I mentioned in the referenced regression thread I reported, the
+>>> patch I sent out was basically an example to show that it works for
+>>> my use case. I wrote that I don't think the patch is ideal (in fact,
+>>> I think it's an absolutely terrible solution to fix this). This is
+>>> also the reason, why I just sent it as a snippet of code.
+>>>
+>>> Please take a look at the code before the regression started to
+>>> occur. It was implemented universally. These vibe coded patches are
+>>> horrible compared to the original code. We are literally making an
+>>> exemption for a specific CPU in a place where it shouldn't be. The
+>>> actual correct solution would be to make a patch which works
+>>> similarly to the pre-regression state.
+>>>
+>>> If we are going to merge something that is made by a LLM we should
+>>> at least make it good. Ideally made by an actual human.
+>> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
+>> Fixes: tag)
+>>
+>> Is a better solution possible than the patch "iommu/vt-d: Disable
+>> superpages on Haswell with integrated graphics" I posted here:
+>> https://lore.kernel.org/linux-block/
+>> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
+>> Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
+>> Qs1eAg5zbDP0s58=@protonmail.com/T/
+>> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
+> 
+> I noticed that there is a similar fix here
+> 
+> https://lore.kernel.org/linux-iommu/20260929151832.80069-1-
+> johnathanc@novasilicon.dev/
 
-Thanks!
+I might have missed something, but it looks like this is stalled again.
+And no wonder, even I feel uncertain here, as there are multiple threads
+and fixes (some of them similar) for the problem. Will likely be similar
+for maintainers, so I suspect none will take a closer look at those
+fixes unless someone re-submits one as the agreed on path forward
+freshly, containing all Reported-by and Links to earlier discussions
+(the one from Bart gets close already from what I see, unless I
+missed/misunderstood something, which is quite possible).
+
+Baolu Lu, could you maybe take care of this, given that you authored the
+culprit, even if that was quite a while ago? Unless somebody has a
+better idea.
+
+Ciao, Thorsten
