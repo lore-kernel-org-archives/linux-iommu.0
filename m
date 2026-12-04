@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391130;
-	b=C4yY60HDBuKMHEzOdj5CGZ7Ovw0ZAzRJeBGV8uc96Qj5RSMB4AVTaOrMKY0353JB3AER
-	 WCYmCxcFD/lp1lGINK69zff9NDmSTigE+PAWZ9qozOu9NIrRjSNrLulFS1y4y8JT/ASfY
-	 pYc0bLk8k4dVU3y/JM8u/3ZVP6R0De4g8x0yrstJRoBKd1QGoGiA6pFcguA43aYfPKdFc
-	 V2pqQ4RAtCz24rpJ6+KyPrD5kmiE5ovAJ2o7I22UAjzv/iNu2BB2V1QyWMknqmzjy8vX5
-	 nS6I1ZnJboLm1rXKludrDJIxBcm5ulkHgrfgHxgQN3ABzsdIuac/c00NQ8FQ79psWag==
+	t=1796391134;
+	b=s0DlUCf6fSBHVwfZo9dEI1lbnmzF9kYcqFauvIm9ZKncGbnN1B7yNVu/W63E1fxeG/Pj
+	 xrylGTkvtobiP/SaVQPy4Q38g7PKiO68G9sJf7MgWHCXiFdHwvNl8Ml4YKWUqwh+izgyF
+	 P/bFOVNxTCZO9hzU3ardGsQuJZvoKLb1BrxB/zKOZSmFbb0ROMqdMkZNtb+HG0DG7/lJT
+	 qDREyUpl4ga1WrNp6tRYK/C1l9lzLCvgAq36nPB3/jRiQbd/dBrlgnOHyuXPkEWqFLFsB
+	 z87FnC/dsZrvDcltCFXt77DOEkp1CmBMTBppwF3EwZt++FxPG2Ve/SvMu4c1/6zsIwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391134;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N35iJXXzHgtLyZFnASmQr34nbhhlPzHcAErIraT8g9U=;
-	b=LT6ZVd7ApP4jptp04vdqWkpAHifE5lgDRRuIB6hgXQs9B4cPUtpxGaE5tD/Vww7sleca
-	 iaLWdQDmiCqaRmNSGyKUQ7KvdONt5Om+j/pDBd+Oa/EOrCFXp7KouZkNHD8pCVOs1Gw7o
-	 lQKzPruLLDbC99F6zcDzGow3r5wmeORr6YpQ3dqp5KFd1E9SzctZnlsOdzekdLZM9Xi9T
-	 Ibl2ETinSRb5vOobgBdJ7zEiQdI1jnBaZmb4pUCX9jv8xPblKbsSIyY9mSvWIhXv9xKht
-	 eLjoFnh0CeWB7tv3a7ozhxag2HFc/vxUgtpojL2LxRyfGVw/j2rQRIcB1doQez+l2+w==
+	bh=azJw1fmxf/5SSXKmu3bwoLZITxOK9eR4n5oqSnmOgv8=;
+	b=sEFhvLYC2yhX1PJLNFusuSe8OGimfCQvsvaCTqjn0/H51S+ZsySUMyvgQXAZZq+obF73
+	 TIgOs/0kJTCHi5M8YNsMJzEOmp/x87EZAPHzVaEqivFJSy5aTj1ZP2yIHiRVuxYtag2SD
+	 4UYiaMu4gLSsdCT9SbAJaG3hYw10M/dKyg1qrWVDirdKc3gDBIcAD2ep45c7xuKWemRRQ
+	 x+P/6KgD996VU/0oPMaDlYoquHKFlHddFZ3keH/9QZwhY0M63KkH/bVwxELQzWkWoalK+
+	 +H50rKMgvP7BvL19YlGmawGy44jIFd+pVm/3VZXOaSATxGeQpdVoYK+FKo+mK69XIIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r6+XOyY9;
-	arc=none smtp.remote-ip=91.218.175.220
-Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jxp3EOGV;
+	arc=none smtp.remote-ip=95.215.58.135
+Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99C9606A686
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 13:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A99C9606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776C4606A336
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 13:32:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776C4606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r6+XOyY9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jxp3EOGV
 X-Envelope-To: iommu@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=my9uD77m6GcN68AmjCJD9CZcsoc5E1YQ7e4U/UNpkg0=;
+DKIM-Signature: a=rsa-sha256; bh=uz6yJZIwBgzm/JRLfFIpz+5kxqpZweNtDmpWA2ZAxe4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796391127; v=1; x=1796995927;
- b=r6+XOyY9g+NgID34fQNi55/mBmuiK+3ItL2z17NMvMUsJm3Gy07MEnjXXYIzBBggA085p8KA
- VeQFYj95iw5zPUgQXwn6KnmA8KigyoWf+tqV6FXqIPe0/OaGv29cZHdsWYz2dS4LtBCWXZ9lgzm
- R2Hkxez+eVQ6QjoZ2r3XFl4Y=
+ t=1796391131; v=1; x=1796995931;
+ b=Jxp3EOGVu5W3uZ1fCRdL8RUl6CSvYZfnWoS+35Zds8+GPhMPFmnmBVQFCFMu+iviBVXyusZX
+ nKe0SJ7iGYS94gJNeM7Dm8lP+UiQW5RuU4NqKRByYd2e5hF018ZI6W64HoaKqr2WXAl7iG57RMp
+ kOTIfH290+i0hsaaZgm2TSvk=
 X-Envelope-To: iommu@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id df975fd7877a1d81;
-	Fri, 04 Dec 2026 13:32:07 +0000
-X-Mizu-Trace-ID: df975fd7877a1d81
+Received: by smtp.migadu.com with ESMTPS id 77db7664d06296a8;
+	Fri, 04 Dec 2026 13:32:11 +0000
+X-Mizu-Trace-ID: 77db7664d06296a8
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: linux-riscv@lists.infradead.org,
@@ -64,9 +64,9 @@ Cc: linux-kernel@vger.kernel.org,
 	kevin.tian@intel.com,
 	fangyu.yu@linux.alibaba.com,
 	nutty.liu@hotmail.com
-Subject: [PATCH v8 3/6] genirq/msi: Add msi_msg_set_addr_iova_offset()
-Date: Fri,  4 Dec 2026 14:31:03 +0100
-Message-ID: <20261204133106.664239-4-andrew.jones@linux.dev>
+Subject: [PATCH v8 4/6] irqchip/riscv-imsic: Add MSI address list
+Date: Fri,  4 Dec 2026 14:31:04 +0100
+Message-ID: <20261204133106.664239-5-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204133106.664239-1-andrew.jones@linux.dev>
 References: <20261204133106.664239-1-andrew.jones@linux.dev>
@@ -81,66 +81,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-IMSIC's MSI targets are mapped into one contiguous IOVA range and only
-the base IOVA is cached in the MSI descriptor. Add a variant of
-msi_msg_set_addr() that takes the target's offset from that base.
+From: Andrew Jones <andrew.jones@oss.qualcomm.com>
 
+Upcoming RISC-V IOMMU interrupt remapping needs to map every possible
+host IMSIC target into one contiguous MSI IOVA range. MSI message
+composition then uses the target CPU's position within that range.
+
+Build an IMSIC physical address array indexed by logical CPU.
+Require every possible CPU to have an initialized IMSIC page before
+publishing the array. This preserves physical address zero as a valid
+target and guarantees the array has num_possible_cpus() entries.
+
+The array size and each target's index can therefore be derived
+directly, without storing duplicate count or per-CPU index metadata.
+
+Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
+Tested-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+Acked-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Reviewed-by: Anup Patel <anup@brainfault.org>
+Acked-by: Anup Patel <anup@brainfault.org>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
 ---
- include/linux/msi.h | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ drivers/irqchip/irq-riscv-imsic-state.c | 32 +++++++++++++++++++++++++
+ drivers/irqchip/irq-riscv-imsic-state.h |  3 +++
+ 2 files changed, 35 insertions(+)
 
-diff --git a/include/linux/msi.h b/include/linux/msi.h
-index a4613de11960..2f672a58bed8 100644
---- a/include/linux/msi.h
-+++ b/include/linux/msi.h
-@@ -303,22 +303,25 @@ static inline void msi_desc_set_iommu_msi_iova(struct msi_desc *desc, u64 msi_io
+diff --git a/drivers/irqchip/irq-riscv-imsic-state.c b/drivers/irqchip/irq-riscv-imsic-state.c
+index 01620373b43a..d9ee38f9c34b 100644
+--- a/drivers/irqchip/irq-riscv-imsic-state.c
++++ b/drivers/irqchip/irq-riscv-imsic-state.c
+@@ -688,6 +688,31 @@ static int __init imsic_get_mmio_resource(struct fwnode_handle *fwnode,
+ 	return of_address_to_resource(to_of_node(fwnode), index, res);
  }
  
- /**
-- * msi_msg_set_addr() - Set MSI address in an MSI message
-+ * msi_msg_set_addr_iova_offset() - Set MSI address in an MSI message
-  *
-- * @desc:	MSI descriptor that may carry an IOVA base address for MSI via @iommu_msi_iova/shift
-- * @msg:	Target MSI message to set its address_hi and address_lo
-- * @msi_addr:	Physical address to set the MSI message
-+ * @desc:		MSI descriptor that may carry an IOVA base address for MSI via
-+ *			@iommu_msi_iova/shift
-+ * @msg:		Target MSI message to set its address_hi and address_lo
-+ * @msi_addr:		Physical address to set the MSI message
-+ * @iova_offset:	Offset of the target's page from the IOVA base address in the @desc
-  *
-  * Notes:
-- *  - Override @msi_addr using the IOVA base address in the @desc if @iommu_msi_shift is set
-+ *  - Override @msi_addr using the IOVA base address in the @desc plus @iova_offset
-+ *    if @iommu_msi_shift is set
-  *  - Otherwise, simply set @msi_addr to @msg
-  */
--static inline void msi_msg_set_addr(struct msi_desc *desc, struct msi_msg *msg,
--				    phys_addr_t msi_addr)
-+static inline void msi_msg_set_addr_iova_offset(struct msi_desc *desc, struct msi_msg *msg,
-+						phys_addr_t msi_addr, u64 iova_offset)
- {
- #ifdef CONFIG_IRQ_MSI_IOMMU
- 	if (desc->iommu_msi_shift) {
--		u64 msi_iova = desc->iommu_msi_iova << desc->iommu_msi_shift;
-+		u64 msi_iova = (desc->iommu_msi_iova << desc->iommu_msi_shift) + iova_offset;
- 
- 		msg->address_hi = upper_32_bits(msi_iova);
- 		msg->address_lo = lower_32_bits(msi_iova) |
-@@ -330,6 +333,12 @@ static inline void msi_msg_set_addr(struct msi_desc *desc, struct msi_msg *msg,
- 	msg->address_lo = lower_32_bits(msi_addr);
- }
- 
-+static inline void msi_msg_set_addr(struct msi_desc *desc, struct msi_msg *msg,
-+				    phys_addr_t msi_addr)
++static int __init imsic_init_msi_pa_list(void)
 +{
-+	msi_msg_set_addr_iova_offset(desc, msg, msi_addr, 0);
++	struct imsic_global_config *global = &imsic->global;
++	phys_addr_t *msi_pa_list;
++	unsigned int cpu;
++
++	msi_pa_list = kzalloc_objs(*msi_pa_list, num_possible_cpus());
++	if (!msi_pa_list)
++		return -ENOMEM;
++
++	for_each_possible_cpu(cpu) {
++		struct imsic_local_config *local = per_cpu_ptr(global->local, cpu);
++
++		if (!local->msi_va) {
++			kfree(msi_pa_list);
++			return -ENODEV;
++		}
++
++		msi_pa_list[cpu] = local->msi_pa;
++	}
++
++	imsic->msi_pa_list = msi_pa_list;
++	return 0;
 +}
 +
- int msi_domain_insert_msi_desc(struct device *dev, unsigned int domid,
- 			       struct msi_desc *init_desc);
- /**
+ static int __init imsic_parse_fwnode(struct fwnode_handle *fwnode,
+ 				     struct imsic_global_config *global,
+ 				     u32 *nr_parent_irqs,
+@@ -946,6 +971,12 @@ int __init imsic_setup_state(struct fwnode_handle *fwnode, void *opaque)
+ 		goto out_local_cleanup;
+ 	}
+ 
++	rc = imsic_init_msi_pa_list();
++	if (rc) {
++		pr_err("%pfwP: failed to initialize MSI address list\n", fwnode);
++		goto out_local_cleanup;
++	}
++
+ 	/* Initialize matrix allocator */
+ 	rc = imsic_matrix_init();
+ 	if (rc) {
+@@ -971,6 +1002,7 @@ int __init imsic_setup_state(struct fwnode_handle *fwnode, void *opaque)
+ out_free_local:
+ 	free_percpu(imsic->global.local);
+ out_free_priv:
++	kfree(imsic->msi_pa_list);
+ 	kfree(imsic);
+ 	imsic = NULL;
+ 	return rc;
+diff --git a/drivers/irqchip/irq-riscv-imsic-state.h b/drivers/irqchip/irq-riscv-imsic-state.h
+index 189829b8673a..d4da6e50afb4 100644
+--- a/drivers/irqchip/irq-riscv-imsic-state.h
++++ b/drivers/irqchip/irq-riscv-imsic-state.h
+@@ -46,6 +46,9 @@ struct imsic_priv {
+ 	/* Global configuration common for all HARTs */
+ 	struct imsic_global_config		global;
+ 
++	/* MSI target physical addresses indexed by logical CPU for IOMMU mapping */
++	phys_addr_t				*msi_pa_list;
++
+ 	/* Per-CPU state */
+ 	struct imsic_local_priv __percpu	*lpriv;
+ 
 -- 
 2.56.1
 
