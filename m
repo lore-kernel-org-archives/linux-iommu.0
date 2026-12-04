@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391118;
-	b=KZnGbJvdVGdHoYAeDRsOG+Uw7bMvEAZdlLynWxN/j7Wp2/vwQ4vVzLeS5cv2ksEtaRkG
-	 OXKe7RRkPZ9e8d9sZ7nKjHCkFMHAaXyr8cPbuY3gkg5n599OvUaFFeDTSwFaAGtBvTTTe
-	 2VKfxRfTV625znp6VoId8aFRfS1eiv7lSFjwIFeU/oUOdMrTpc/6b5hdH0BEG+FELS4IQ
-	 dO3Gg9N16Z0bdLz2HsBSrhYl3reuCfq6f+uiJC9XpVmyY7CGWYPfYgIePoRXPNMoYNM+e
-	 RMPgmId2La7wm2ESGUdfTxLB04n0U6nSCVSrGah9aMYyBqgWOcptIeshJzoy74kh30g==
+	t=1796391122;
+	b=M17ubedli563qGa3djiN5B8+xX8wZ1fFNxFXMp5qr4GL2JI6tpesZXVv1DDxetdhWRgE
+	 R7HcgldiG3TrgeiQL8+/DF4SxwoKV7lM07EqmpaiHhKU02moEX3XC7WR4VPpYFUyMX7Y4
+	 /DToUERs7boaiKsF3yaFR3P179Ec07tVI/o1PSDSY+93bmYuBdVTc4FMcXFCdXdnyUp1O
+	 xcFXoKQcu8lF4OFb1ruV3wiqdcYWBddgQG8k0/9UYjlvV4EDpPycC1b9cLmrmbnIda/X4
+	 ljR9KQeHK1MGVdj/HbyMGJNrPPhozrRjsqwMwyHBSFoOb5bKdgYRCSFdIWUwh66o1Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391122;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ES2cIPTL171kTu46km3P13yBT+sSLbgjuKLtxLNBKiU=;
-	b=nll+WnhOBXLx6/BVG9mg8D7duwtn+14Oo9qxoOD/8PlilBP8trRLvrDDNvfk0R72XMEr
-	 gaNZmG/uDb1ZM8KLxYgNAJMRvYb2d0u/rb4i38JbRCHPRIatw7zbAiJnBjMPzmUGnD2SH
-	 xx5tpbuLfOEBNyQ0fowfZiPZO4qJmx9bMk5qX8DOoPN4VEJr5cigNA0DIbf1CKBedfGUf
-	 pvBBBtD8ZHcSOS7si1lJ+cv9Xg0SiJQ1CtDGQXehdCv362J4L/IFwrCXrq/OxYPIWHUIl
-	 gUeeNNT3lBeRMlEta+pgQek5YcKxZfB2bc/caE1YqAC370wpb/FEkhLUA4M48nvEEfQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LwTqQGwIz3Inoy62E+6k7BZYM6ioJosbCr4V5NXhDmg=;
+	b=Jq5ROWwOwsXGcLKHM19FOvaQwi2SmdrGTqESqJ0g6xmJbP9yxeuI4SO9oaZd5lbK4dtU
+	 AqOSeazYAoeyiC92T2p5l9CVtoIH40+RIJuVT0D3Bm+m0i11KZUuZkCUiVrZC3pQcNc6x
+	 AwesbjCGuIideiF5N5iUc9lN+Z+2sE4vhlk9cjkPEcwwL8DHDcGvk6qGwpzSQg9NTFCTj
+	 +NJNAGKvzVOD97QZK6D9FeQtA6W2BZFqj9HC0dvAgf5ruz3DJZioAWUeM6lLpne1tikTO
+	 SVn1H0Tu46jm9c5VzhIjj2ysDMQldzF0o7a2j1GMo/SRAXRnwOVKBZmGmLISiwgxuqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=unEPJici;
-	arc=none smtp.remote-ip=91.218.175.202
-Received: from mta0.migadu.com (out-202.mta0.migadu.com [91.218.175.202])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pgHRV3a9;
+	arc=none smtp.remote-ip=91.218.175.207
+Received: from mta0.migadu.com (out-207.mta0.migadu.com [91.218.175.207])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1D1606A322
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 13:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C1D1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C47A606A699
+	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 13:32:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C47A606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=unEPJici
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pgHRV3a9
 X-Envelope-To: iommu@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=EPanV4hWfWgOJmkk+xlpF4FrRUxE23uglSPr+PSs/SU=;
+DKIM-Signature: a=rsa-sha256; bh=rvKO/eIvLZ9y2YIagUUb8qhaqyRUC6Oxh0Vd8lPxIG8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796391116; v=1; x=1796995916;
- b=unEPJiciRRftK6BYYIbQz7EmttcpgbI0F/GDg8Rkgw67d9D6fbnoEgRUX5gdpx1J6PaYt+St
- CtRCxUqtxzYPDtp8ZbKEApg6ITI0lTcZIqRqz21WEe2JAGoN7SPqVlL8sJ9jYCRWgtGUm/gW7jZ
- pVwWhiZhcOhqfKVVoo9nVHpU=
+ t=1796391119; v=1; x=1796995919;
+ b=pgHRV3a9W8fIVzlhlTMSCDqQfnRaCnv4g0GgnXVumz/3QpEY3C4gJ4JuxdPZOu1N4nhRhnFR
+ uyGxTPsBUWsJMDOcK53H2JJbkhBpPj2ab7A4QKce+UlmT22rwbT18P9NEJpMV5S8GoygCDEGoCz
+ lsoZ5xeFy1Hvlyl3Cxyji/Es=
 X-Envelope-To: iommu@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 311f00e79651c620;
-	Fri, 04 Dec 2026 13:31:55 +0000
-X-Mizu-Trace-ID: 311f00e79651c620
+Received: by smtp.migadu.com with ESMTPS id 6736a709113a9df8;
+	Fri, 04 Dec 2026 13:31:59 +0000
+X-Mizu-Trace-ID: 6736a709113a9df8
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: linux-riscv@lists.infradead.org,
@@ -63,10 +64,12 @@ Cc: linux-kernel@vger.kernel.org,
 	kevin.tian@intel.com,
 	fangyu.yu@linux.alibaba.com,
 	nutty.liu@hotmail.com
-Subject: [PATCH v8 0/6] iommu/riscv: Enable MSI remapping and IOMMU_DMA
-Date: Fri,  4 Dec 2026 14:31:00 +0100
-Message-ID: <20261204133106.664239-1-andrew.jones@linux.dev>
+Subject: [PATCH v8 1/6] iommu/dma: Prepare MSI physical address lists
+Date: Fri,  4 Dec 2026 14:31:01 +0100
+Message-ID: <20261204133106.664239-2-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204133106.664239-1-andrew.jones@linux.dev>
+References: <20261204133106.664239-1-andrew.jones@linux.dev>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -78,76 +81,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds MSI remapping for IMSIC so a device's MSI target gets
-translated the same way its DMA does, allowing RISC-V to enable IOMMU_DMA
-and paging domains by default.
+IMSIC affinity changes need every possible target mapped. Introduce
+iommu_dma_sw_msi_list() to cache one contiguous IOVA range base for
+a list of targets.
 
-The IMSIC MSI target address changes with interrupt affinity, so every
-possible target must be mapped before an affinity change can select it
-in atomic context. The IMSIC driver prepares an ordered list of targets
-with iommu_dma_prepare_msi_list() when allocating an IRQ. DMA-IOMMU maps
-the list into one contiguous IOVA range and caches the base in the domain.
-The MSI descriptor carries the base IOVA and mapping granule, allowing
-IMSIC to compose the target address without allocating memory or looking
-up IOMMU state during affinity changes.
+Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>
+Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+---
+ drivers/iommu/dma-iommu.c | 77 +++++++++++++++++++++++++++++++++++----
+ drivers/iommu/dma-iommu.h | 10 +++++
+ 2 files changed, 80 insertions(+), 7 deletions(-)
 
-Ordered-list mappings have their own cache, separate from the existing
-single-page MSI cache. IOVA allocation, mapping and rollback are shared
-between the two paths.
-
-VFIO and iommufd support from v6[1] is deferred. This series does not
-enable VFIO_IOMMU_TYPE1 or introduce an IOMMU_RESV_SW_MSI reservation.
-I'll look into Nicolin's MSI-window configuration patches[2] in a
-follow-on series and see if I can avoid introducing IOMMU_RESV_SW_MSI
-entirely. Without that reservation, the legacy Type1 backend cannot
-provide the MSI mappings it needs, so I'll try to support existing Type1
-userspace through iommufd's compatibility interface. That path will need
-automatic MSI IOVA allocation, since existing Type1 userspace won't issue
-Nicolin's new ioctls.
-
-LLM-based coding assistants were used during development for code
-exploration, patch review, test execution, and drafting and editing
-commit messages and this cover letter. I reviewed and finalized all
-resulting code and text. Per-patch Assisted-by tags are omitted in
-light of ongoing discussions about simplifying coding-assistant
-attribution.
-
-Thanks,
-drew
-
-[1] https://lore.kernel.org/all/20260925151659.419512-1-andrew.jones@oss.qualcomm.com/
-[2] https://lore.kernel.org/linux-iommu/cover.1760487869.git.nicolinc@nvidia.com/
-
-v8:
-- Rebased on linux-iommu/next at 052bac986393
-- Added a patch (3/6) to introduce msi_msg_set_addr_iova_offset() in
-  order to avoid duplicating msi_msg_set_addr() [Jason]
-- Addressed Jason's other v7 comments (kzalloc_objs(), 32-bit explanation)
-- Added Jason's r-b's
-
-
-Andrew Jones (5):
-  iommu/dma: Prepare MSI physical address lists
-  iommu/dma: Introduce iommu_dma_prepare_msi_list()
-  genirq/msi: Add msi_msg_set_addr_iova_offset()
-  irqchip/riscv-imsic: Add MSI address list
-  irqchip/riscv-imsic: Support IOMMU MSI address lists
-
-Tomasz Jeznach (1):
-  iommu/dma: Enable IOMMU_DMA for 64-bit RISC-V
-
- drivers/iommu/Kconfig                      |  2 +-
- drivers/iommu/dma-iommu.c                  | 77 ++++++++++++++++++++--
- drivers/iommu/dma-iommu.h                  | 10 +++
- drivers/iommu/iommu.c                      | 43 ++++++++++++
- drivers/irqchip/Kconfig                    |  1 +
- drivers/irqchip/irq-riscv-imsic-platform.c | 21 ++++--
- drivers/irqchip/irq-riscv-imsic-state.c    | 32 +++++++++
- drivers/irqchip/irq-riscv-imsic-state.h    |  3 +
- include/linux/iommu.h                      |  9 +++
- include/linux/msi.h                        | 25 ++++---
- 10 files changed, 202 insertions(+), 21 deletions(-)
-
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 7c5abb77f4d6..a828c9eec7f9 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -59,6 +59,8 @@ struct iommu_dma_options {
+ struct iommu_dma_cookie {
+ 	struct iova_domain iovad;
+ 	struct list_head msi_page_list;
++	/* Base IOVA of the complete MSI target list */
++	dma_addr_t msi_list_iova;
+ 	/* Flush queue */
+ 	union {
+ 		struct iova_fq *single_fq;
+@@ -2250,13 +2252,42 @@ static struct list_head *cookie_msi_pages(const struct iommu_domain *domain)
+ 	}
+ }
+ 
++static dma_addr_t iommu_dma_alloc_msi_iova(struct device *dev, struct iommu_domain *domain,
++					   const phys_addr_t *phys_addrs,
++					   unsigned int nr_addrs, size_t granule)
++{
++	int prot = IOMMU_WRITE | IOMMU_NOEXEC | IOMMU_MMIO;
++	size_t size = nr_addrs * granule;
++	dma_addr_t iova;
++	unsigned int i;
++
++	iova = iommu_dma_alloc_iova(domain, size, dma_get_mask(dev), dev);
++	if (!iova)
++		return 0;
++
++	for (i = 0; i < nr_addrs; i++) {
++		if (iommu_map(domain, iova + i * granule, phys_addrs[i], granule,
++			      prot, GFP_KERNEL))
++			goto out_unmap;
++	}
++	return iova;
++
++out_unmap:
++	if (i) {
++		size_t mapped = i * granule;
++
++		WARN_ON_ONCE(iommu_unmap(domain, iova, mapped) != mapped);
++	}
++	iommu_dma_free_iova(domain, iova, size, NULL);
++	return 0;
++}
++
+ static struct iommu_dma_msi_page *iommu_dma_get_msi_page(struct device *dev,
+ 		phys_addr_t msi_addr, struct iommu_domain *domain)
+ {
+ 	struct list_head *msi_page_list = cookie_msi_pages(domain);
+ 	struct iommu_dma_msi_page *msi_page;
+ 	dma_addr_t iova;
+-	int prot = IOMMU_WRITE | IOMMU_NOEXEC | IOMMU_MMIO;
+ 	size_t size = cookie_msi_granule(domain);
+ 	static DEFINE_MUTEX(msi_prepare_lock);
+ 
+@@ -2281,21 +2312,16 @@ static struct iommu_dma_msi_page *iommu_dma_get_msi_page(struct device *dev,
+ 	if (!msi_page)
+ 		return NULL;
+ 
+-	iova = iommu_dma_alloc_iova(domain, size, dma_get_mask(dev), dev);
++	iova = iommu_dma_alloc_msi_iova(dev, domain, &msi_addr, 1, size);
+ 	if (!iova)
+ 		goto out_free_page;
+ 
+-	if (iommu_map(domain, iova, msi_addr, size, prot, GFP_KERNEL))
+-		goto out_free_iova;
+-
+ 	INIT_LIST_HEAD(&msi_page->list);
+ 	msi_page->phys = msi_addr;
+ 	msi_page->iova = iova;
+ 	list_add(&msi_page->list, msi_page_list);
+ 	return msi_page;
+ 
+-out_free_iova:
+-	iommu_dma_free_iova(domain, iova, size, NULL);
+ out_free_page:
+ 	kfree(msi_page);
+ 	return NULL;
+@@ -2317,6 +2343,43 @@ int iommu_dma_sw_msi(struct iommu_domain *domain, struct msi_desc *desc,
+ 	return 0;
+ }
+ 
++/*
++ * All calls for a DMA domain must supply the same complete target list.
++ * The group mutex serializes creation and reuse of the cached mapping.
++ */
++int iommu_dma_sw_msi_list(struct iommu_domain *domain, struct msi_desc *desc,
++			  const phys_addr_t *phys_addrs, unsigned int nr_addrs,
++			  size_t granule)
++{
++	struct device *dev = msi_desc_to_dev(desc);
++	struct iommu_dma_cookie *cookie;
++	unsigned int i;
++
++	iommu_group_mutex_assert(dev);
++	if (domain->cookie_type != IOMMU_COOKIE_DMA_IOVA)
++		return -EOPNOTSUPP;
++
++	cookie = domain->iova_cookie;
++	if (granule < PAGE_SIZE || granule != cookie->iovad.granule)
++		return -EOPNOTSUPP;
++	if (!nr_addrs || nr_addrs > SIZE_MAX / granule)
++		return -EINVAL;
++
++	if (!cookie->msi_list_iova) {
++		for (i = 0; i < nr_addrs; i++)
++			if (!IS_ALIGNED(phys_addrs[i], granule))
++				return -EINVAL;
++
++		cookie->msi_list_iova = iommu_dma_alloc_msi_iova(dev, domain, phys_addrs,
++								 nr_addrs, granule);
++		if (!cookie->msi_list_iova)
++			return -ENOMEM;
++	}
++
++	msi_desc_set_iommu_msi_iova(desc, cookie->msi_list_iova, ilog2(granule));
++	return 0;
++}
++
+ static int iommu_dma_init(void)
+ {
+ 	if (is_kdump_kernel())
+diff --git a/drivers/iommu/dma-iommu.h b/drivers/iommu/dma-iommu.h
+index 040d00252563..2a36ed736910 100644
+--- a/drivers/iommu/dma-iommu.h
++++ b/drivers/iommu/dma-iommu.h
+@@ -21,6 +21,9 @@ void iommu_dma_get_resv_regions(struct device *dev, struct list_head *list);
+ 
+ int iommu_dma_sw_msi(struct iommu_domain *domain, struct msi_desc *desc,
+ 		     phys_addr_t msi_addr);
++int iommu_dma_sw_msi_list(struct iommu_domain *domain, struct msi_desc *desc,
++			  const phys_addr_t *phys_addrs, unsigned int nr_addrs,
++			  size_t granule);
+ 
+ extern bool iommu_dma_forcedac;
+ 
+@@ -59,5 +62,12 @@ static inline int iommu_dma_sw_msi(struct iommu_domain *domain,
+ 	return -ENODEV;
+ }
+ 
++static inline int iommu_dma_sw_msi_list(struct iommu_domain *domain, struct msi_desc *desc,
++					const phys_addr_t *phys_addrs, unsigned int nr_addrs,
++					size_t granule)
++{
++	return -ENODEV;
++}
++
+ #endif	/* CONFIG_IOMMU_DMA */
+ #endif	/* __DMA_IOMMU_H */
 -- 
 2.56.1
 
