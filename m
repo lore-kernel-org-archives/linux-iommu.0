@@ -1,44 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445642;
-	b=XMrH16XaW5vL4+PRCytvmDpusQu3B60EJL/zBiu/wMX+WFQzuKE/ym6ZljJ3EhWmVItu
-	 aG+647C0L3RJ0EWHRgqQedt/On6kUJViV3g61r+kLZ9lM2efFgQUP+tJhs9X3e6D23YN1
-	 Af77sBiH4H1IjE7W8gdNrIHZhhPEG8AJF7X+8YqyCvKkCL1ogY+NntSSwaboe82QOs2CY
-	 5i9PlAlFf/qY+FAH1cWS+wh9r0+2x+x5bnj/lKV4IWTMCZJQYh/z6KlykYNjLTvXm4nMX
-	 QjMLbJxu7Y5z7Dga/witkHZj4iYG3TOcLJ0j1QIcXfvfn7I/kk2ouC9TRh39Ytkxndg==
+	t=1796453666;
+	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
+	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
+	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
+	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
+	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445642;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=;
-	b=b1lqyz+Py4I5+fJxaG4drmlfrNq3rbOwvNh4zJr4QYFw3+I5IYIGmozHH1MsSOopLPNC
-	 7VTFYHfSilNzv7cTpsaPmukzkCj1QURvHIQhhhWLbJAHOQRAY0e/jO3MaLxV/iTY9ZStP
-	 s94NO1PJo4Ikk8sTRFNKhTHIKwgvSISQOp06Nx53fFta64FNnvx6mncixHDzeZIEAvdLx
-	 58zQB/SiREwMwM3w1wxHKBBE2wtQp9amO0hAnDAtuQpScEO+bY8sh2oBQP/UqRrPkFI3M
-	 Let6JPInsBXK3Y4cTV/qj+kU3FELb5rUoYyNxIn9Id7P6Rm4kFEXXiip0g+PaJoJbkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
+	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
+	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
+	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
+	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZKuIupGf;
-	arc=none smtp.remote-ip=160.236.52.253
-Received: from mail-m16023652253.xmail.ntesmail.com (mail-m16023652253.xmail.ntesmail.com [160.236.52.253])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38834606A32F
-	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 04:40:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38834606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
+	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZKuIupGf
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fd05f4da;
-	Sat, 5 Dec 2026 12:40:28 +0800 (GMT+08:00)
-Message-ID: <6c9cea64-a491-48ca-84da-ad4db2fb0833@rock-chips.com>
-Date: Sat, 5 Dec 2026 12:40:26 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
+	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453665;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
+	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
+	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
+	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
+	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
+	 X1GpKO+1Q1+Qg==
+Date: Sat, 5 Dec 2026 08:54:17 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <20261205065417.GC31440@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -48,142 +102,70 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Robin Murphy <robin.murphy@arm.com>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
- <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
- <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
- <axOLv-dNDUzEM3Ps@venus>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <axOLv-dNDUzEM3Ps@venus>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa24480e9a903a7kunm6289fd472129b5
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHx9JVk1LT0xOQkxJHUNOHlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=ZKuIupGfnZ5ieDMygn5EvCc/qcbxaNNm0haXKX0eSXlfs9d21lkA+hu7Jw0W2XixDEHjYUzosA/vID00Mk6a+dHDf6/7V7PSs4f+TmNsMD7yqpG7o9jT0nEwrKYNi4D/5Hwk1zFCiOYvraVBybO6LQtWOlYpa1L6Ktp2eX00D7c=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-Hi Sebastian,
-
-On 12/5/2026 12:06 PM, Sebastian Reichel wrote:
-> Hi,
+On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > Device trust policies need to precede driver setup, including manual
+> > attachment, so userspace can authorize devices before they operate.
+> > 
+> > This series introduces device trust policy, authorization, and lifetime
+> > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > will follow in a separate series.
+> > 
+> > The table below tries to summarize the possible kernel command line
+> > options and system behavior after that:
 > 
-> On Sat, Dec 05, 2026 at 10:19:07AM +0800, Chaoyi Chen wrote:
->> Hi,
->>
->> On 12/5/2026 1:14 AM, Robin Murphy wrote:
->>> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
->>>> Hi Robin,
->>>>
->>>> On 2026-12-04 12:00, Robin Murphy wrote:
->>>>> If you reach the point of creating private abstractions of entire
->>>>> IOMMU API concepts inside a DRM driver, you should probably stop and
->>>>> think "Why aren't other drivers doing this?"
->>>>
->>>> Thank you. That was blunt, and it was right. I went and looked: no
->>>> driver outside drivers/iommu walks the reserved regions the way my
->>>> patch does.
->>>
->>> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
->>>
->>>> I am withdrawing the series.
->>>>
->>>> The driver already does the standard takeover. I think the real gap
->>>> is smaller: the VOP2 is not stopped before it is attached to the
->>>> IOMMU domain, while the older VOP driver resets itself first. I will
->>>> look at that instead, and only send something if it removes the
->>>> faults on my board.
->>>
->>> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
->>>
->>> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
->>>
->>
->> Yes, this depends largely on what we are trying to achieve. 
->>
->> If we merely want to eliminate the IOMMU warnings, then resetting the
->> hardware before attach, or stopping the DMA, would easily accomplish that.
->>
->> But if we want the display to remain completely continuous throughout the
->> entire boot process and to transition smoothly from IOMMU disabled to
->> IOMMU enabled, then it may require more effort.
->>
->> I saw some interesting examples:
->>
->> - Exynos uses a default domain. 
->> - Msm mdp4/mdp5 disable display before attaching IOMMU.
->> - i915 wraps the reserved region as a GEM object (DRM framebuffer)
->>   and displays it.
->>
->> If we adopt an i915-style takeover, perhaps we need to do the following:
->>
->> {
->>   rockchip_gem_alloc_object() /* alloc object */
->>   drm_mm_reserve_node() /* optional? reserve old iova */
->>   iommu_map_sgtable() /* map old iova to new GEM */
->>   /* copy old fb data to new GEM */
->> }
->>
->> /* Now iova is in private domain */
->>
->> rockchip_drm_dma_attach_device() /* IOMMU take over! */
->>
->> /* after userspace take over */
->> {
->>   iommu_unmap();
->>   drm_mm_remove_node();
->>   drm_gem_object_put();
->> }
->>
->> This looks more like something done in the DRM world. 
->> Robin, what do you think of this? Thank you.
+> <snip>
 > 
-> FYI there is some ongoing work for generic DRM helpers regarding DRM
-> state readout from prior boot stages (I haven't found the time to
-> look at this closer myself, so not sure how much they help with the
-> IOMMU specifically):
+> As many/most of these patches (or at least the start of the series),
+> deal with USB locking issues, let me go take those patches now, through
+> the USB tree, so that you can build on top of them for later releases.
+> That way we can get this work into 7.5-rc1 and then we can go and argue
+> policy and naming and the like for the rest of the series, and you
+> aren't having to juggle USB stuff around.
 > 
-> https://lore.kernel.org/dri-devel/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org/
+> Sound good?  I can make you a named/tagged branch for this as well
+> (which I probably should anyway...)
+
+Sounds good. I'll need a named branch so I can rebase the series and resend it
+before then. We are still at v7.4-rc5, with approximately four weeks until
+v7.5-rc1. I'm sure we'll receive comments by then.
+
+It would be great if you could take patches 1 through 20, excluding patch 19:
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
+
+Note that patch 19 is excluded from this list. I’ll need to send it separately
+to trigger netdev CI, as PHY has many corner cases:
+      net: phy: Use the compatibility driver attachment API
+
+If it helps, I can prepare a proper PR for you.
+
+Thanks a lot.
+
 > 
-
-Yes, I noticed this series earlier, but I think its benefit for the
-IOMMU is limited.
-
-It is intended to establish the initial state by reading hardware
-registers. In my view, this can help us maintain resources such as
-clocks and power domains during the boot process, and without needing
-to repeatedly perform enable and similar operations on the PHY.
-
-And once the IOMMU operations described above are justified, the two
-could perhaps be combined in some way.
-
-> Greetings,
+> thanks,
 > 
-> -- Sebastian
-
--- 
-Best, 
-Chaoyi
+> greg k-h
