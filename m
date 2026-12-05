@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796474018;
-	b=cegyVoFfSM2Yq/wRM9wSHxAda42Uli+iyzu/K3ejFrGAGwkDkxHLVdcz6ANKwpJXFArM
-	 QFyy+IRWucmRw+dX8+wOU1zKpJtVeM23O52yLNYt7Z8eWPYqJWKEQYwzN6RNoQyf6nEur
-	 OgvMOXEnNMlOIR/kPpoM2iOkfgLXB7ijdgTS6EGQmUkQunZUzkVWhEcjzUbIew5g+Kwz8
-	 SDPBB8+EV+SpRiUc2rsh0x8q9wy9sU61dEIH0uJ0vfh1yIou/aXwGXhflfSkUz/sCFVkP
-	 WpyrxSISfysJWQJlDR3E3WyqK26EoCs2X4GKuoi1RZ1ANORPrU8E/HMe2tnhmko5wTQ==
+	t=1796476694;
+	b=n63tYItUtwE6fNxZKuf9ttLOVU+Zy2233/l8VPkpMgCnUqqU3X97FMc1XAPtFII59obH
+	 XHIj+uotWmdt+1/fu+2YxUDmnBLZYiz4TfUokKKKS2liX9KROzKPsXLgRN/knwRx6S1E5
+	 GeHJDEoqJ5Va2QXnPIvIRNFsjTHCLA4BLvCQtINoFdWvBFD+L67O02sxAPUiPBLsd1ZPh
+	 8aLxDgGBQRZBMY5WP2hmKIsUzVu4OelQ7zeagn+IR65HSHZflcuwWR7P3i6M6GKiqan+8
+	 ojY4YDM0wKewt6Leysnof9H32Y3yKP8ZiQ7fAgzy8OgmvfcsT6/Hfm/VBr5eXYs1gCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796474018;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
-	b=KyfSHWvuvnw8vDZXxXy0m6t5iL5+ZBpJf4UC3pa1TNQJh0FEmJa55aLQK5dqG/axjtAh
-	 1Ns2SryFNUsndCTXcfOoGKIKaUqw5HK7zOcMqXotpRCxIxtZoUxkQq8EF4CAH9EFwC0GY
-	 6xK5nsPNEoQrWAPpRgjFI4rlUZNhJxXADUQO4rnmvW7mJZ1J819/dqToPIHS0H60ZUylo
-	 JV+tdUxHH6M9uochQ6KyUTWkEItHWKdqBbPm1N7740+SlCu1V25kXz6fNqZyYunnE4Fhb
-	 ++XQpfd04180065TBxfpeJcmbvLZnvhvuiPGYj+q+greIPiYSXzq0EmQSKhpmsJKSkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476694;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vyL55ILHWF/LmLsqH6Mcmg3Hs59UEFuLl75Qn7wQLNw=;
+	b=DsaeN3Ddez654UVd524rYZdS98+HC2O2ir73ZpmjXkxljJ73KCQ/1OxcWKx6D2JkS/we
+	 XW1xKTscgNV5Ujb3SEcYdAbMPaBWcvx135Tp3/0VzC/iRwjaqYbbimqQ7uKTMoVEIrnL3
+	 hOHwwOcDMm6n+4dhMh8prrOwWYkH++muc/4cV8HtMCPUC8pAHynv+9bR4F2KbEBaxW7D2
+	 VFCAIAWjaqc438WpjweCUB/GiVI4kVGSk1y50naFV626q/hO85L9/ZyhOSxLjpurEPjEu
+	 81DxiKn9CqbL/8Xz/aAon0d4ZQENFH2QW5uMpnh2jGLK4t4hOgMhkCxDf1Kv5tunwxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=poIeh0Ax;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCQtc3cS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03924606A330
-	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 12:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03924606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA301606A32F;
+	Sat,  5 Dec 2026 13:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=poIeh0Ax
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so11327975e9.1
-        for <iommu@lists.linux.dev>; Sat, 05 Dec 2026 04:33:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796474016; x=1797078816; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
-        b=poIeh0AxXCFhpyEbhPQ71Ik7MKRyCHHHTQFv2FLPU4atQnvYfd/RsMok0CsdKbmZ8C
-         hfO1AkOpMsvVxYOn1mf4ONaGNyegyz1ajVUmOnhoqKLOtktMVm/iMY/OgC9moBSFQFnd
-         EONfDI9H77Hq7TxXsS9EluCX1prlJBFNKhkNfpEN2Yj8MpNI61qL7Q1gsfFEgO/66fUL
-         18S3Ntf0kPktG14Geu1GebCEZvItT4/5zCD7gLEhC9TRSmxHQakG64W4k3kXXRlSxrLv
-         pFEjZqfeougKaWMrnv4NGENqEKtlGzKeNDijH6FnP8T78VDNah5Cpi3usAntX9KuBiBV
-         G0QQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796474016; x=1797078816;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
-        b=NJJhEmG+NwxzdKMyTpX7JWQ9TXWgdYNhP1l7wPkptX5ltn81YkcslC5euAfYmxnrav
-         EEMhPAKLf7kJ3lAPix/N6A7XDGcbE6SqEaz6tQA5nRoIgyUcQJtMay2Uv8IOk9HM8wEE
-         zBuBre9PPzufI5sHkfBPvxfmnOwmdum6Nv68rvuc3GlQZnCcTAwhUdl9elrXpiWgKqEz
-         qpyNC2RzlRytKLQ010olOEoRjzIxeta1H63FnYnNLx0zNtPbkvLgS6+8+88VHIc0S2vW
-         zJv0RPrFifbFBnUJUGU6/WQ/yKDVF155UisiygSo3LC95Xyo9ClfvNeCqHJIlmng432e
-         +wgA==
-X-Forwarded-Encrypted: i=1; AL+hErE8Pj1MQv6C2HQ1Yy3PZB0ZVB6DE6Q0G5ogm2BWJazACIl4SkyGT+ad8/ye2YL0GU8v/3/2YA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+e/2kFpiz3ktNnx97NEKUfGuZO6zL4UZNJP6kOqJirqdN9eI7p
-	pbVV4whwc1oB+KbxUgY46ZB6U/+M4H9/Mwuqy2urLaZb/+EywQE+wFKSLLaEe46O9QBnkA2Cs+2
-	LZ7yKC8ITworkVnktMw==
-X-Received: from wmbf9.prod.google.com ([2002:a05:600c:5949:b0:4bb:609a:3944])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id 5b1f17b1804b1-4bbeb8bb2ebmr101343315e9.14.1796474015899;
- Sat, 05 Dec 2026 04:33:35 -0800 (PST)
-Date: Sat,  5 Dec 2026 12:33:34 +0000
-In-Reply-To: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCQtc3cS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B95B1F00A11;
+	Sat,  5 Dec 2026 13:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796476694;
+	bh=vyL55ILHWF/LmLsqH6Mcmg3Hs59UEFuLl75Qn7wQLNw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eCQtc3cSyi89W8x/LftYg33yGgdp9AIc0dK9SOB7FE6A6D7pimz3h3ZIzypkNx3k1
+	 l2IGccJ/tFkhzAmXjM6DKQW2TD/21QopFsadANvsjbOuA/y9W10x5IFM0y1vfMxOal
+	 LqgZ3JFrNnnW5Pyjqw2xxth+lDo0YmVygXZylLcFhU2iiyeL0ylk5Suo95LE4Uhg3D
+	 BWkfmVnGkIQ93fpqeO3FGfA5uvgafJLlrz9/8hwzYhX44+MkhxiqNTgR+mtt5iq9Py
+	 /v+6eCuetU13y0gikRWoFYhzp6CoDqVEu7NgnPOpstzM7LDeJ3TPGpQV7M9saZkL8R
+	 XCt6StLsDqGSg==
+Message-ID: <39ebe1a9-63de-46e0-9601-26fa69ffcd9f@kernel.org>
+Date: Sat, 5 Dec 2026 14:18:05 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -78,49 +50,113 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205123335.312569-1-aliceryhl@google.com>
-Subject: Re: [PATCH 0/4] drm/tyr: fix partial 2MB block unmaps on GPUVM remap
-From: Alice Ryhl <aliceryhl@google.com>
-To: Sami Tolvanen <samitolvanen@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Deborah Brouwer <deborah.brouwer@collabora.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Matthew Brost <matthew.brost@intel.com>, 
-	"=?UTF-8?q?Thomas=20Hellstr=C3=B6m?=" <thomas.hellstrom@linux.intel.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] dt-bindings: firmware: platform-accel: add yaml
+ documentation
+To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
+ linux-s390@vger.kernel.org
+References: <20261204144529.960326-1-svens@linux.ibm.com>
+ <20261204144529.960326-3-svens@linux.ibm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261204144529.960326-3-svens@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 17 Nov 2026 19:32:17 +0000, Alice Ryhl wrote:
-> Tyr configures its ARM64 LPAE page tables with 4KB and 2MB block sizes,
-> but arm-lpae rejects unmapping part of a 2MB block. As a result, a
-> partial unmap or overlapping remap that splits a 2MB block in
-> GpuVmData::sm_step_remap() fails in __arm_lpae_unmap().
->
-> This series ports the remap fix and supporting accessors from tyr-dev
-> onto drm-rust-next, along with a defensive bounds check in pt_unmap():
->
-> 1. Add the GpuVa::data_ref() accessor.
-> 2. Add the IoPageTable::iova_to_phys() accessor.
-> 3. Expand sub-block unmaps in sm_step_remap() to 2MB boundaries when
->    the swept head/tail fragment is physically contiguous, widen the AS
->    lock over the expanded range, rebuild the surviving fragments, and
->    take the preallocated GPUVAs before mutating page tables.
-> 4. Check the remaining-length subtraction in pt_unmap() against
->    underflow.
->
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+On 04/12/2026 15:45, Sven Schnelle wrote:
+> Add the yaml file describing platform-accel. Also add the file to
+> MAINTAINERS.
+> 
+> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 
-Applied to drm-rust-next. Thanks!
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC. It might happen, that command when run on an older
+kernel, gives you outdated entries. Therefore please be sure you base
+your patches on recent Linux kernel.
 
-I folded in Danilo's suggestion to rename GpuVa::data_ref() to GpuVa::data() on apply.
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
 
-Alice
+You missed at least devicetree list (maybe more), so this won't be
+tested by automated tooling. Performing review on untested code might be
+a waste of time.
+
+Please kindly resend and include all necessary To/Cc entries.
+
+> ---
+>  .../bindings/firmware/platform-accel.yaml     | 37 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++++
+>  2 files changed, 44 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/firmware/platform-accel.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/firmware/platform-accel.yaml b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+> new file mode 100644
+> index 000000000000..056a62b05a7c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+
+Just one comment to spare you review cycle as I am not reviewing the
+rest due to skipped DT list and automation: filename should follow
+compatible naming.
+
+
+Best regards,
+Krzysztof
