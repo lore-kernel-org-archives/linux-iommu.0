@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438709;
-	b=xPVl0dO74f+ne50bgQK85y2grZjrOhfQqL5co4jM2Ohh7qTKit2u1lr67uwssKLG2lud
-	 Yc7m2VKGVA8A28KPzd8qi6PwQN4+mSeyF0Ks3M1PT4+WW9Q98WxLYSuC7irZQY4TCikER
-	 MfthoryAVzSs5wJ7RvSRCNdaoa0B7jxm2VZ3AHaXwaTKTX9YiEGuDz3WiKF3mOaXv0xu1
-	 EVk6rCQRcGBsmkVeDwMZVRBrJPXileElNu+MnxtKiNU1B+4BTsFaqQUwUIpukBc4ILp/E
-	 4TLU3X4rAMUjslghYwpChI95vgtP7YNISimbzHt3+qYpd0W5gujxvsXoqmL2Sv9TVvg==
+	t=1796438841;
+	b=xNzNScjOedFU+U5T6wNkOP85hTXU1s+zznxCQmNwNwZ12Qf166qeHJ0HjhpVZ3jTv7a9
+	 pLZymVIRD2SZOwJkhWvX4uyuJ2K5pzbT+d1r7nqEL2mmprgStKs8z7I4SwOFBaL5tZiRP
+	 MzoAE1DJCJ6XPddCngDrq8yTTrRS35f+GfirAXwe1k6PjXquJNJem1nqFb3VSR9as20yZ
+	 hHcmOt6vbshdwkBEaw3n1uYKrDG+aFuYfziNUuDFa4JYmgQiR32L1YxXE/AXTdi1gDNuW
+	 NtEznrVw64kWEVZwiCKV9n3731JLn+UHegnMPANSjA3E05QA2A8kTfq7DcLBFc4Yq1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438841;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wl0RFGWQBqrq/9YnYHADJdMb+NjBZ08aq21j10URN9E=;
-	b=2ykDTSNhAgjFXJiOZzp8A6CDvTxwJVL3FG1DID1Blhu+A+13Wvlgvad71GY7mpbkicR1
-	 mmoOBcfOk0HagM0eQ5HzqcPqIrxoY4FnrlC85F/u7wmdP3tOH+/jh4YdaQxpnUyZL/uPN
-	 QrQ1jgNUiV+kj4BAlmgUInSYwuKgGV17FIiEO7G2Yo2A3rxOKuH6wGqt8NJrtwHjrGcmD
-	 W3RC0UD40vusIA55eOgpKy2zJipYOM5b/USLLwEipTyfLpoa/r51KBm8Y3FbOCTOHQb7e
-	 yzRWX2wvwnSu8XfOmj1H5qzejvO0pWjlXrgh8U9vM7k4wMFdqlP1GT71lZQNPQ7qRDg==
+	bh=xl/Oti4dm7N3wHRg0n0yiiu54f1K+gITgUMIhNiMi1c=;
+	b=bq9StueIOkKtBrFH5Q2RjaQ5eBKyRYojUapU2A1Tfw1lGxaQ9HGzy/t3CZ8KoSBFq9Da
+	 oA1sRIFmX0Psb/do2kyYAiamFvBOh149wUUsrsZe1iEAD1Ah3LvalVBfSEhKrUgHEY2A8
+	 LdxkOuWw3aYCroXthR9dUVuoOBWiMEAhyA7YwJznKazwrSjTpHjkU/+5Q29NL/r1gF4Ub
+	 yQxXX7iCfhe1KsmOArrwj5lvx14ljkRw2Ags3U7NEi5QimJYWs3g+0Wn7iC552a+e8piL
+	 usFzWU26ZRwqf7s0GVxYYLc3Srx7+AODeijyYVh1PfnB2L3M0CU9Dm/9k9/ccd0Ys0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APPC9eql;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BJ93kOfH;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A81606A330
-	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 02:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A81606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 233EE606A322
+	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 02:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 233EE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APPC9eql
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BJ93kOfH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796438708; x=1827974708;
+  t=1796438841; x=1827974841;
   h=message-id:date:mime-version:cc:subject:to:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=Hy2JQ9lBYAaJKh/BEHw87afY8ns5uIw1c+9eIistQ3o=;
-  b=APPC9eqlHbb4cvo89vQe9FtDpkujY73BmAzRR/le3ffKSQ+oLpp/1HYl
-   EwDA+H9emEerbJg08tkJob+6/M8Sz1qhM7Jup6ji76BVC9FFsWorGKvnq
-   UeQduay5qFUi732GR5Iz80bcT720JBHTgtKBIlY8keie/IUHzLft+fnIa
-   N3WFPcz8pnpRrl4nJiArkGNWCMdjL0VS23UPdyaRDPcIIbP3OKehELQ9R
-   jyF5MC1OdlcXTi3yalbDoWICPBorLszX7s/QFEFkHqh0eny6Mv9OfHPC0
-   +DG/e9ygaQ3siIfI/uzb4US9idqoz2UBeoxn3bs5ecuIZkDAWwgEDco9H
-   g==;
-X-CSE-ConnectionGUID: TqNlAILBQb28yxr1QVK62A==
-X-CSE-MsgGUID: fTJ7guY3Qy6h1IRNzwF6Dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="23933"
+  bh=ocqwuXVioM2zcPoQuszc8MritgFvHTil3okev8zKSAs=;
+  b=BJ93kOfHX7p5A0jPP1HIR0mhcELBzC7pbQYYRD9tR0zJ5icK+qDERu2M
+   pnKmNZEMcCU6ZgmrgQN2GwHddjuJWofgoWD4ayOZ8DJfqGZFdiMXGEz60
+   nxS0OBM3mJHsozVK1l/spKjrCpF9+AmZmok2aCKVsTJ1P1wwyp5J04g7U
+   6EpXK7xis2V0kSdrowqs8ILpuB6GGzyXouoCnmXH4pEAyhk9wFDZ2f1GC
+   e4ivdglUCJ1vew/pytEEUOobvbHEW71bcTkq+KmT1gYdr9JxCUQfyVkg5
+   K1I6Z2TBxXC82q8gXjAhyp9rXN87eK3RxUPXKrixJ91REqJ80ugJOQEJi
+   w==;
+X-CSE-ConnectionGUID: 0fCZPvQyR4mXl6Cxc5em+g==
+X-CSE-MsgGUID: ehsaq4XtQzaeAdhTB0h7XQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="23953"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="23933"
+   d="scan'208";a="23953"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:45:07 -0800
-X-CSE-ConnectionGUID: Rl+FBrYLRratLLCuX4K13Q==
-X-CSE-MsgGUID: Csu7gzCfTs+GCKNccPBT7g==
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:47:21 -0800
+X-CSE-ConnectionGUID: 0T64sqxTRmS/eCDx9jM7RQ==
+X-CSE-MsgGUID: X7abB7qERJqEvWJvbVokRg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14040628"
+   d="scan'208";a="14040781"
 Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:45:03 -0800
-Message-ID: <833ec35b-e7c1-473c-a7b2-14ebda1f6aa5@linux.intel.com>
-Date: Sat, 5 Dec 2026 10:45:00 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:47:16 -0800
+Message-ID: <8549b820-5898-4981-9c13-78c463137972@linux.intel.com>
+Date: Sat, 5 Dec 2026 10:47:13 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -100,89 +100,121 @@ Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 On 12/5/2026 8:03 AM, Samiullah Khawaja wrote:
->>> @@ -2247,6 +2263,15 @@ static int intel_iommu_add(struct 
->>> dmar_drhd_unit *dmaru)
->>>      struct intel_iommu *iommu = dmaru->iommu;
->>>      int ret;
->>> +    /*
->>> +     * Hot-add of an IOMMU with preserved state is not supported. A
->>> +     * preserved IOMMU is restored during boot, so it should never get
->>> +     * here.
->>> +     */
->>> +    if (WARN_ON(iommu_get_restored_state(iommu->reg_phys,
->>> +                         IOMMU_SER_TYPE_INTEL)))
->>> +        return -EBUSY;
->>> +
->>>      /*
->>>       * Disable translation if already enabled prior to OS handover.
->>>       */
->>> @@ -2689,6 +2714,33 @@ static __init void tboot_force_iommu(void)
->>>      no_iommu = 0;
+>>> diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/ 
+>>> liveupdate.c
+>>> index c0c121bc3ea5..d43947879e78 100644
+>>> --- a/drivers/iommu/intel/liveupdate.c
+>>> +++ b/drivers/iommu/intel/liveupdate.c
+>>> @@ -304,6 +304,145 @@ static int preserve_iommu_context_tables(struct 
+>>> device_domain_info *info)
+>>>      return 0;
 >>>  }
->>> +/*
->>> + * Devices preserved across a live update keep doing DMA through the 
->>> preserved
->>> + * translation tables, so the IOMMUs can't be turned off. Force them 
->>> on if the
->>> + * previous kernel preserved any IOMMU state.
->>> + */
->>> +static void __init liveupdate_force_iommu(void)
+>>> +static int restore_context_table(struct intel_iommu *iommu,
+>>> +                 struct iommu_hw_ser *ser,
+>>> +                 u8 bus, u8 devfn, u64 root_val)
 >>> +{
->>> +    struct dmar_drhd_unit *drhd;
+>>> +    bool present = root_val & 1;
 >>> +
->>> +    if (dmar_policy_on())
->>> +        return;
+>>> +    /*
+>>> +     * The root entries of unpreserved context tables are cleared 
+>>> during
+>>> +     * shutdown, so the preserved bitmap must match the present bits.
+>>> +     */
+>>> +    if (is_context_table_preserved(iommu, ser, bus, devfn) != present)
+>>> +        return -EINVAL;
 >>> +
->>> +    for_each_drhd_unit(drhd) {
->>> +        if (!iommu_get_restored_state(drhd->reg_base_addr,
->>> +                          IOMMU_SER_TYPE_INTEL))
+>>> +    if (present)
+>>> +        iommu_restore_pages(root_val & VTD_PAGE_MASK);
+>>> +
+>>> +    return 0;
+>>> +}
+>>> +
+>>> +static int restore_iommu_context(struct intel_iommu *iommu,
+>>> +                 struct iommu_hw_ser *ser)
+>>> +{
+>>> +    struct root_entry *root;
+>>> +    int ret;
+>>> +    int i;
+>>> +
+>>> +    for (i = 0; i < ROOT_ENTRY_NR; i++) {
+>>> +        root = &iommu->root_entry[i];
+>>> +
+>>> +        ret = restore_context_table(iommu, ser, i, 0, root->lo);
+>>> +        if (ret)
+>>> +            return ret;
+>>> +
+>>> +        if (!sm_supported(iommu))
 >>> +            continue;
 >>> +
->>> +        pr_warn("Forcing Intel-IOMMU to enabled for live update\n");
+>>> +        ret = restore_context_table(iommu, ser, i, 0x80, root->hi);
+>>> +        if (ret)
+>>> +            return ret;
+>>> +    }
 >>> +
->>> +        /* No concurrent access to dmar_policy at this point. */
->>> +        dmar_policy = DMAR_FORCE_ON;
+>>> +    return 0;
+>>> +}
+>>> +
+>>> +static int _restore_used_domain_ids(struct iommu_device_ser *ser, 
+>>> void *arg)
+>>> +{
+>>> +    int id = ser->attachment.attachment_id;
+>>> +    struct iommu_hw_ser *iommu_hw_ser;
+>>> +    struct intel_iommu *iommu = arg;
+>>> +
+>>> +    if (WARN_ON(!ser->iommu_phys))
+>>> +        return 0;
+>>> +
+>>> +    iommu_hw_ser = phys_to_virt(ser->iommu_phys);
+>>> +    if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL)
+>>> +        return 0;
+>>> +
+>>> +    /* Only allocate domain ID from associated IOMMU HW unit */
+>>> +    if (iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
+>>> +        return 0;
+>>> +
+>>> +    /* An out of range domain ID means the preserved state is 
+>>> corrupt. */
+>>> +    if (id < 0 || id >= iommu->max_domain_id)
+>>> +        return -EINVAL;
+>>> +
+>>> +    return reserve_domain_id(iommu, id);
+>>> +}
+>>> +
+>>> +/**
+>>> + * intel_iommu_liveupdate_restore_root_table() - Restore root table 
+>>> and reclaim domain IDs
+>>> + * @iommu: Target IOMMU
+>>> + * @iommu_ser: Serialized IOMMU hardware state from previous kernel
+>>> + *
+>>> + * Restores the preserved root table and context tables for the 
+>>> IOMMU hardware
+>>> + * instance across Live Update, and reclaims all domain IDs 
+>>> previously allocated
+>>> + * to preserved devices so they are not reused.
+>>> + *
+>>> + * The preserved devices keep doing DMA through the preserved 
+>>> translation
+>>> + * tables, so a failure to restore them is fatal.
+>>> + */
+>>> +void intel_iommu_liveupdate_restore_root_table(struct intel_iommu 
+>>> *iommu,
+>>> +                           struct iommu_hw_ser *iommu_ser)
 >>
->> This skips the precedence rules in dmar_can_force_on(). In particular,
->> it overrides DMAR_FW_OFF, which no force_on may override. Please add a
->> DMAR_FORCEON_LIVEUPDATE level to dmar_can_force_on(), document where it
->> sits in the precedence, and panic if it can't be honored.
-> 
-> See below.
+>> The name is not accurate because this function also restores the context
+>> tables and reclaims domain IDs.
 >>
->>> +        no_iommu = 0;
->>> +        pci_request_acs();
->>
->> pci_request_acs() here comes too late for devices that have already been
->> enumerated.
+>> How about intel_iommu_liveupdate_restore()?
 > 
-> Hmm.. the ACS configuration of the preserved devices should also be
-> preserved and pci_enable_acs() is called during driver probe so most
-> devices will get it.
+> As you suggested above and in my reply, I can move the sanity checks and
+> other initialization like reclaiming domain ids to a separate function
+> intel_iommu_liveupdate_restore(). And this function can continue to
+> restore only root table and context tables?
 > 
-> But this is still inconsistent and it can miss the non-preserved
-> devices/bridges that are probed before this point.
-> 
-> Doing the force on properly needs the check in dmar_required(), so
-> pci_request_acs() is called early like it is done for tboot and platform
-> opt-in. That would require changing the point at which the KHO/LUO data
-> is available during boot. Basically this:
-> 
-> https://lore.kernel.org/all/20261005064018.1558-3-Ankit.Soni@amd.com/
-> 
-> I think we can panic here if preserved state is found and the IOMMU is
-> not enabled, instead of doing force_on, and add separate patches later
+> Or this function can be renamed and called earlier in the lookup loop,
+> but that means the root_entry will be set earlier and that is
+> inconsistent.
 
-Sounds good to me. We only need to support it if a real use case arises
-in the future.
-
-> to add force on logic once the KHO/LUO stuff is moved early. This way
-> the pci_request_acs() will be done at the right time also.
-> 
-> Note that doing a check here and doing a panic() is not too late as the
-> ACS configuration of the preserved devices (including their parent
-> bridges) is also preserved and the IOMMU state is also intact at this
-> point.
+Yes, either way works for me.
 
 Thanks,
 baolu
