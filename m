@@ -1,84 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430554;
-	b=BtHpkcrrYZexwC+zXRm55uQE32eKXXmfAFP5lpdbSuuih+WnbqIxzMIz89vIuAujk5Nu
-	 rQGptuiZO65bBTuswq8IPtUZzVsEOHiJR0xnGU5ilY3+fLv+2b7OUNNzpmsWbjD329hIA
-	 SViybSAeWsOPapYxJiCaquNbsXRIoL1XH4IVRVcbVbMYh9O8ccJv3NkwIQMPFG01d8mCF
-	 pJj8/khAFsoIrMzr/BF+F+UID7IIHMQ/6nF9Z8mksanXf3fiCtMRgNbglHTl1UuCoaOgm
-	 ssfxNvPYXgahdSZIJu5x1HODBpewTYZmMB9tbXbOcCe7kwW/kspuGxE6h4iDqwu70Xg==
+	t=1796437163;
+	b=vVKf3WOXUDWaqPFLuWoDgDxBWmKj2R070S4bx9DhPRAAdCtF4UgsKLQQ3XG03OzY1KIL
+	 NohMGZoK3Sm33G16AiTpq8/EQIpHFePVMhd5dezRyWvUilx6pmQKkR0HV6b4GTKOo3lsA
+	 6LzSqJ/irrwIT1Geew3FtYwaXuPqq/xc16AEJhU++f5qfMaINc8jnntDoY065UT0UNfEn
+	 Y6MVcpN4viAtjaocgmgYx+02xHrYSWUqbs0Q2LsTnDnT+cPHwsFIDJso2cUdtQQh5i6os
+	 D8NFO6zU6a0LhxDbYknuHtmmUSUn3hbwgUKKhy24i+9ZeSuQj8Hf4i35AQb83KrcjwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430554;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
-	b=eZERz04tafqmJnTH6L0uGa4yuaUYAt0a0tRFrqLCUvpqmTCNYY5B5ceDEVWIxPfo8MUy
-	 aPAmqgt474kNjJwd71F1SL/Sa8Src3/rCty1ep9St4N+ou9WV2KyWRes4N/w/YFaFed7S
-	 2sGx0mxajT19FeXAiwclkqPEw4BTICqPsgUO2Nf1UuTdvrjuzeQphkQrBRFstonEwOy6L
-	 PYUgsjN5uYRluNzVVUiFlwDRwn5oAHDidhxdfje/wQWVW5WGBVfzBtoRYAh/7qej3v60p
-	 gCpezcARkKmgcPKhWlz6MLMmEzrtm5bbQbaPQnW6vh1YTCCNNRY1gSK+c0nc3/mL2KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437163;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
+	b=uCwM5p03GcvFH3/AkMXstOd7MplOluY9AupD4z2/np0Mof+hc3m6I3xoglZ4ph6g6JBm
+	 Ahoyg2OoEa+gsCKkUfLKJAYA+aAkXggefLu87FToCpz20nco+KQyqDWJlpYx6GEqF6weS
+	 MdWSGOf9dby0bfzSL6gIAJHSPpg1h0OobfRyAMLm5so+N8ScU4WGYW+3wZIz3cYZB71tH
+	 guNg2xLPEpkbsBKidFChGPgtGmh/D+1mw8VWCB1MzFY455GS70efdeYe5NndxHEIXJDnM
+	 3CD6ZPf6jd/2LZLGho0J8VriY/zKYbTqt6fHv2PY1acQS++d4C0wLU5nvd1pnATXCWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 166DF606A322;
-	Sat,  5 Dec 2026 00:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166DF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88622606A32D
+	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 02:19:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88622606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y
-Received: from localhost (unknown [4.194.122.162])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 19D4920B7178;
-	Fri,  4 Dec 2026 16:28:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 19D4920B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796430552;
-	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=SDuTOV3y9tyXJEgNy4iS39UeenCHzah8/oM17nxpYle44HwfmApmYbPcFSkBq0OtI
-	 tD5dxcTZ4ipu2KirFrY5Dm6OSpjbAPWv7K8PsaFjoF///T7kiQHOwYkXj/ZlP6hkaj
-	 lO/amItJlW1B/9cJ0JuFAfQqZZX6bRia3yrhYt+Y=
-Date: Fri, 4 Dec 2026 16:28:55 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Aneesh Kumar K.V (Arm)"
- <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
- <linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, Alexey
- Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
- Marinas <catalin.marinas@arm.com>, Joerg Roedel <joro@8bytes.org>,
- "Jonathan Cameron" <jic23@kernel.org>, Jonathan Hunter
- <jonathanh@nvidia.com>, "Krishna Reddy" <vdumpa@nvidia.com>, Lukas Wunner
- <lukas@wunner.de>, Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy
- <robin.murphy@arm.com>, Samuel Ortiz <sameo@rivosinc.com>, Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>, Steven Price
- <steven.price@arm.com>, Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>, "Vasant Hegde"
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
- <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
- <iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
- <linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
- <patches@lists.linux.dev>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261204162855.00002cfc@linux.microsoft.com>
-In-Reply-To: <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-15-aneesh.kumar@kernel.org>
-	<CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-	<20261203155422.GE1074888@ziepe.ca>
-	<CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796437161; x=1827973161;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
+  b=XqJYJ7CLBdexmNz679JygaHKeAaVhhivbFn8q5tnglgZoh+N5l6hACZX
+   cFik9VTDxMBlo5s1bkSI+xTdyKEKXySXpw+fLfvM80asTV3hLaTPeEX43
+   E5n7ek3AEoHXJi4Powf0O7l/Dp0+5EfJt+55MVClqz7aPom1nPRYPhT5K
+   kk+qkDGnx4ewviTT1o1fj4lWvQ4ImhwJQod8TQYeOWsSJlf4zd8BPUujp
+   Cmh2zNWbzQYuXMxFlmjhiC+W1OhW+qVMZcfVEgb1nyTurenv+OXvXr7EL
+   c+IBfXzqKEh2Z/5WlXDLXdEfL9xTjy2kPU3q7YgKr2ynmvg9KQJrkbHMp
+   g==;
+X-CSE-ConnectionGUID: S9TZ90vQQGqTzvkCWHtjRQ==
+X-CSE-MsgGUID: EhYFZ7sASbCnvrIFHz6BrA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5406672"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5406672"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:20 -0800
+X-CSE-ConnectionGUID: X0aeOggARhOUy0+2EkbrFQ==
+X-CSE-MsgGUID: yi5f4g+CR067Hk1QRKni7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14476874"
+Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:16 -0800
+Message-ID: <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
+Date: Sat, 5 Dec 2026 10:19:13 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -88,70 +72,316 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Pranjal Shrivastava <praan@google.com>,
+ Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma
+ <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
+ Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 17/18] iommufd: Add APIs to preserve/unpreserve a vfio
+ cdev
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-18-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-18-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Kevin,
-
-On Fri, 4 Dec 2026 02:49:22 +0000
-"Tian, Kevin" <kevin.tian@intel.com> wrote:
-
-> > From: Jason Gunthorpe <jgg@ziepe.ca>
-> > Sent: Thursday, December 3, 2026 11:54 PM
-> > 
-> > On Thu, Dec 03, 2026 at 06:42:51AM +0000, Tian, Kevin wrote:
-> >   
-> > > this patch and next intend to put that constraint only on the
-> > > legacy usage, probably based on the observation that there is
-> > > only one tsm in a platform so one tsm viommu can support all
-> > > kinds of devices behind different  
-> > physical  
-> > > IOMMUs.  
-> > 
-> > That won't be true for ARM or AMD. Any viommu that has a direct
-> > bypass command queue to the guest must have viommu 1:1 with piommu.
-> > 
-> > For these tsm cases the viommu driver should be selecting if it is
-> > compatible
-> > 
-> > And maybe that is the proper generalization, make all the drivers
-> > work that way and the physical drivers simple always require 1:1  
+On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
+> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
+> the APIs exported by the IOMMU core to preserve/unpreserve device.
 > 
-> yes, that way we keep the current semantics. No need of various
-> backing tags as done here.
+> The LUO token of the preserved iommufd is fetched and returned back to
+> the caller as that can be used during restore to get the restored
+> iommufd.
 > 
-> >   
-> > > We have two options here. One is to inherit the current uapi
-> > > definition for tsm then abandon this patch. otherwise to not
-> > > break the existing uapi we'd better introduce a new viommu_alloc
-> > > flag to explicitly mark the viommu as CC type which then can be
-> > > defined with a different semantics from legacy.  
-> > 
-> > Not sure I see the uAPI issue? The VMM basically needs to know the
-> > rules for the viommu it selected when it selects it. If it is a 1:1
-> > with physical or not is baked into the selection, I Think, or should
-> > be returned by one of the driver's GET_INFOs ?
-> >   
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Reviewed-by: Pranjal Shrivastava <praan@google.com>
+> ---
+>   drivers/iommu/iommufd/device.c          | 154 ++++++++++++++++++++++++
+>   drivers/iommu/iommufd/iommufd_private.h |   3 +
+>   drivers/iommu/iommufd/liveupdate.c      |  26 ++++
+>   include/linux/iommufd.h                 |  27 +++++
+>   4 files changed, 210 insertions(+)
 > 
-> the 1:1 restriction is written in current uAPI description, while
-> this patch seems to violate it for tsm viommu in iommufd core.
-> 
-> I'd opt for inheriting the 1:1 restriction for all tsm viommus. It's
-> simpler.
+> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+> index 1b0bdf57ac8a..ebfc96445f71 100644
+> --- a/drivers/iommu/iommufd/device.c
+> +++ b/drivers/iommu/iommufd/device.c
+> @@ -2,6 +2,7 @@
+>   /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
+>    */
+>   #include <linux/iommu.h>
+> +#include <linux/iommu-liveupdate.h>
+>   #include <linux/iommufd.h>
+>   #include <linux/pci-ats.h>
+>   #include <linux/slab.h>
+> @@ -686,6 +687,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
+>   	int rc;
+>   
+>   	mutex_lock(&igroup->lock);
+> +	if (iommufd_device_is_preserved(idev)) {
+> +		rc = -EBUSY;
+> +		goto err_unlock;
+> +	}
+>   
+>   	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
+>   			    XA_ZERO_ENTRY, GFP_KERNEL);
+> @@ -869,6 +874,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
+>   	int rc;
+>   
+>   	mutex_lock(&igroup->lock);
+> +	if (iommufd_device_is_preserved(idev)) {
+> +		rc = -EBUSY;
+> +		goto err_unlock;
+> +	}
+>   
+>   	attach = xa_load(&igroup->pasid_attach, pasid);
+>   	if (!attach) {
+> @@ -1135,6 +1144,9 @@ void iommufd_device_detach(struct iommufd_device *idev, ioasid_t pasid)
+>   {
+>   	struct iommufd_hw_pagetable *hwpt;
+>   
+> +	if (pasid == IOMMU_NO_PASID)
+> +		iommufd_device_unpreserve(idev);
 
-I think mshv/pkvm use case of viommu may present a subtle exception
-here.
+Could you add a comment explaining why detaching IOMMU_NO_PASID silently
+unpreserves the device?
 
-In case of attaching device to a VM with hypervisor owned S2, it is mshv
-or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-the iommu_dev is synthetic, does not represent a physical slice of the
-hw iommu.
+> +
+>   	hwpt = iommufd_hw_pagetable_detach(idev, pasid);
 
-I think this restriction "device->iommu_dev == viommu->iommu_dev" still
-works for mshv but just wanted to see if there are things I missed.
+This also races with iommufd_device_preserve(). igroup->lock is dropped
+between iommufd_device_unpreserve() and iommufd_hw_pagetable_detach(),
+so a concurrent iommufd_device_preserve() can slip into that window, see
+the device still attached, and succeed. The device then ends up detached
+while still marked as preserved.
 
-[1] https://lore.kernel.org/all/20261109184901.GQ663069@ziepe.ca/
-[2]
-https://lore.kernel.org/all/20260925190742.1575380-3-jacob.pan@linux.microsoft.com/
+>   	if (!hwpt)
+>   		return;
+> @@ -1749,3 +1761,145 @@ int iommufd_get_hw_info(struct iommufd_ucmd *ucmd)
+>   	iommufd_put_object(ucmd->ictx, &idev->obj);
+>   	return rc;
+>   }
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +static bool _iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
+> +{
+> +	struct iommufd_group *igroup = idev->igroup;
+> +	unsigned long start = IOMMU_NO_PASID;
+> +
+> +	if (xa_find_after(&igroup->pasid_attach, &start, UINT_MAX, XA_PRESENT))
+> +		return true;
+> +
+> +	return false;
+
+Nit: this can simply be
+
+         return xa_find_after(...) != NULL;
+
+?
+
+Also, how about dropping the leading underscore. There is no non-
+underscore version of this helper.
+
+> +}
+> +
+> +/**
+> + * iommufd_device_preserve() - Preserve an iommufd device across live update
+> + * @s: Live update session
+> + * @idev: Target iommufd device
+> + * @iommufd_tokenp: Pointer to store outgoing iommufd token
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int iommufd_device_preserve(struct liveupdate_session *s,
+> +			    struct iommufd_device *idev,
+> +			    u64 *iommufd_tokenp)
+> +{
+> +	struct iommufd_hwpt_paging *hwpt_paging;
+> +	struct iommufd_hw_pagetable *hwpt;
+> +	struct iommufd_attach *attach;
+> +	struct iommufd_group *igroup;
+> +	int ret;
+> +
+> +	if (!idev)
+> +		return -EINVAL;
+> +
+> +	if (iommufd_device_is_noiommu(idev))
+> +		return -EOPNOTSUPP;
+> +
+> +	igroup = idev->igroup;
+> +	mutex_lock(&igroup->lock);
+> +	if (idev->liveupdate_preserved) {
+> +		ret = -EBUSY;
+> +		goto out;
+> +	}
+> +
+> +	if (_iommufd_device_has_pasid_attachments(idev)) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+> +	if (!attach) {
+> +		ret = -ENOENT;
+> +		goto out;
+> +	}
+> +
+> +	if (!xa_load(&attach->device_array, idev->obj.id)) {
+> +		ret = -ENOENT;
+> +		goto out;
+> +	}
+> +
+> +	hwpt = attach->hwpt;
+> +	if (!hwpt_is_paging(hwpt)) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+> +	hwpt_paging = to_hwpt_paging(hwpt);
+> +	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
+> +	if (ret)
+> +		goto out;
+> +
+> +	if (!hwpt_paging->liveupdate_preserved) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	ret = iommu_preserve_device(hwpt_paging->common.domain,
+> +				    idev->dev,
+> +				    *iommufd_tokenp);
+> +
+> +	if (!ret)
+> +		idev->liveupdate_preserved = true;
+> +out:
+> +	mutex_unlock(&igroup->lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
+> +
+> +/**
+> + * iommufd_device_unpreserve() - Unpreserve an iommufd device
+> + * @idev: Target iommufd device
+> + */
+> +void iommufd_device_unpreserve(struct iommufd_device *idev)
+> +{
+> +	struct iommufd_hwpt_paging *hwpt_paging;
+> +	struct iommufd_hw_pagetable *hwpt;
+> +	struct iommufd_attach *attach;
+> +	struct iommufd_group *igroup;
+> +
+> +	if (!idev)
+> +		return;
+> +
+> +	igroup = idev->igroup;
+> +	mutex_lock(&igroup->lock);
+> +	if (!idev->liveupdate_preserved)
+> +		goto out;
+> +
+> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+> +	if (!attach) {
+> +		WARN(1, "IOMMU_NO_PASID attachment not found");
+> +		goto out;
+> +	}
+> +
+> +	hwpt = attach->hwpt;
+> +	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
+> +		goto out;
+> +
+> +	hwpt_paging = to_hwpt_paging(hwpt);
+> +	if (!hwpt_paging->liveupdate_preserved) {
+> +		WARN(1, "Attached domain is not preserved");
+> +		goto out;
+> +	}
+> +
+> +	iommu_unpreserve_device(idev->dev);
+> +	idev->liveupdate_preserved = false;
+> +out:
+> +	mutex_unlock(&igroup->lock);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
+> +
+> +/**
+> + * iommufd_device_is_preserved() - Check if an iommufd device is preserved
+> + * @idev: Target iommufd device
+> + *
+> + * Return: true if preserved, false otherwise.
+> + */
+> +bool iommufd_device_is_preserved(struct iommufd_device *idev)
+> +{
+> +	return idev && idev->liveupdate_preserved;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
+> +#endif
+
+[...]
+
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index 3087f5b2def8..1ad2a21cfcdf 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -9,6 +9,7 @@
+>   #include <linux/err.h>
+>   #include <linux/errno.h>
+>   #include <linux/iommu.h>
+> +#include <linux/liveupdate.h>
+
+Nit: Would a forward declaration of "struct liveupdate_session;" be
+enough here? There seems to be no need to pull liveupdate.h into every
+user of linux/iommufd.h.
+
+>   #include <linux/refcount.h>
+>   #include <linux/types.h>
+>   #include <linux/xarray.h>
+> @@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
+>   int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
+>   int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
+>   int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +int iommufd_device_preserve(struct liveupdate_session *s,
+> +			    struct iommufd_device *idev,
+> +			    u64 *iommufd_tokenp);
+> +void iommufd_device_unpreserve(struct iommufd_device *idev);
+> +bool iommufd_device_is_preserved(struct iommufd_device *idev);
+> +#endif
+>   #else /* !CONFIG_IOMMUFD */
+>   static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
+>   {
+> @@ -399,4 +408,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
+>   {
+>   	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
+>   }
+> +
+> +#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
+> +static inline int iommufd_device_preserve(struct liveupdate_session *s,
+> +					  struct iommufd_device *idev,
+> +					  u64 *iommufd_tokenp)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
+> +{
+> +}
+> +
+> +static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
+> +{
+> +	return false;
+> +}
+> +#endif
+>   #endif
+
+Thanks,
+baolu
