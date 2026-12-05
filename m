@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472750;
-	b=hLWREaf7hn/0szk+4arE8Bc/KRJci2WcNmqi3LsPbC/08U0/WYLljSOs6KcW1pFSpNLT
-	 n0Ae5UufiIFqqzQxIYcG7cW3wJcg+xO0tVm9eS9fF5bAM+91TwaXpQz/gE0Fsvpbuw1sJ
-	 F2BAQkOPE/yKkk+786HEVjcjKNuVAunvPSfLWwzEEO/ZhuyAL+Se1hXMgz0OEmC/jQWmX
-	 Ez5l6LDTwfzOWvk43btGq1DrIfXCeM7pw24odmWSk7OKK9nWMkyvdx3G38rx4YfWEMHEj
-	 h7b2olBCfEMQ8o82bBvwHF6omzTuMyyF/OBSISHb37Ace+sFKLjp89rubGtkbr70bUg==
+	t=1796474018;
+	b=cegyVoFfSM2Yq/wRM9wSHxAda42Uli+iyzu/K3ejFrGAGwkDkxHLVdcz6ANKwpJXFArM
+	 QFyy+IRWucmRw+dX8+wOU1zKpJtVeM23O52yLNYt7Z8eWPYqJWKEQYwzN6RNoQyf6nEur
+	 OgvMOXEnNMlOIR/kPpoM2iOkfgLXB7ijdgTS6EGQmUkQunZUzkVWhEcjzUbIew5g+Kwz8
+	 SDPBB8+EV+SpRiUc2rsh0x8q9wy9sU61dEIH0uJ0vfh1yIou/aXwGXhflfSkUz/sCFVkP
+	 WpyrxSISfysJWQJlDR3E3WyqK26EoCs2X4GKuoi1RZ1ANORPrU8E/HMe2tnhmko5wTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472750;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
-	b=cgtQE20CWwpba0RIVdRuDtbrkLqBc3P8WS76alurTbTHW6nvRHfQ9eZA8hYz7Wb9waj0
-	 bcRT4D8PKatxKy/c0NgVjgYlMTsxBdgzyYMOWqcaKowo+yyBrucVe0rWlTUguc+3lSD22
-	 PYIUgJVF1JIVcsw5slvgiOSoJr7hhCPJGaa8J3a0Qy2/TWBB45LY8F+WTxGp9AeFVnEqU
-	 LZwMvfERCm3Hd0MvrMMfwNoYjF1urAmkOXiRiiZoTUuPGhy7LtlJu/bNCistRasxw30Zz
-	 H2KFbh5VyrZYl1NBXcESTbFZH+/T3NZhgt5FZDlAcEVzZ9CzUb4lUJ111e+R420ePqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474018;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
+	b=KyfSHWvuvnw8vDZXxXy0m6t5iL5+ZBpJf4UC3pa1TNQJh0FEmJa55aLQK5dqG/axjtAh
+	 1Ns2SryFNUsndCTXcfOoGKIKaUqw5HK7zOcMqXotpRCxIxtZoUxkQq8EF4CAH9EFwC0GY
+	 6xK5nsPNEoQrWAPpRgjFI4rlUZNhJxXADUQO4rnmvW7mJZ1J819/dqToPIHS0H60ZUylo
+	 JV+tdUxHH6M9uochQ6KyUTWkEItHWKdqBbPm1N7740+SlCu1V25kXz6fNqZyYunnE4Fhb
+	 ++XQpfd04180065TBxfpeJcmbvLZnvhvuiPGYj+q+greIPiYSXzq0EmQSKhpmsJKSkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9;
-	arc=none smtp.remote-ip=109.224.244.24
-Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=poIeh0Ax;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2812B606A334
-	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 12:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2812B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03924606A330
+	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 12:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03924606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796472745; x=1796731945;
-	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=g11T4ru9JCcZdlPlQg0cwpbWidDsZ8o61prRmecer/sNxT/7oeVtnQcVIw+6GvQ7C
-	 nmvzZnggDPwCayuoeP10ngiwo5t++qgNjMzoUc/gWIV8+ZQvdqXOSf/SVWDadbOfuJ
-	 253dM18SjFsBCPpcp7lDsGs+ISh1YgiUWdwgxY/LmaaJy4lH66ntAVUiON9N6NaHHd
-	 fsu9U7vq5BVXG51MNWW01deJsWRJEE7qLAw+NeOtoXGy7+7cKC8fWtY7+ia8Gcqyia
-	 /g4BiS4KhB7UHLU8HhqoW2Vq3laeI1732TF7owPig0UOSGztaTo0YjVcjmmWhOoyEi
-	 drjyvlXEDFz5A==
-Date: Sat, 05 Dec 2026 12:12:19 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
-In-Reply-To: <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <0318408a-20b8-4237-85b2-e522883f5436@acm.org> <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: cc0e2c46b49ca4b01e57734c4436a1d0f105b220
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=poIeh0Ax
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so11327975e9.1
+        for <iommu@lists.linux.dev>; Sat, 05 Dec 2026 04:33:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796474016; x=1797078816; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
+        b=poIeh0AxXCFhpyEbhPQ71Ik7MKRyCHHHTQFv2FLPU4atQnvYfd/RsMok0CsdKbmZ8C
+         hfO1AkOpMsvVxYOn1mf4ONaGNyegyz1ajVUmOnhoqKLOtktMVm/iMY/OgC9moBSFQFnd
+         EONfDI9H77Hq7TxXsS9EluCX1prlJBFNKhkNfpEN2Yj8MpNI61qL7Q1gsfFEgO/66fUL
+         18S3Ntf0kPktG14Geu1GebCEZvItT4/5zCD7gLEhC9TRSmxHQakG64W4k3kXXRlSxrLv
+         pFEjZqfeougKaWMrnv4NGENqEKtlGzKeNDijH6FnP8T78VDNah5Cpi3usAntX9KuBiBV
+         G0QQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796474016; x=1797078816;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
+        b=NJJhEmG+NwxzdKMyTpX7JWQ9TXWgdYNhP1l7wPkptX5ltn81YkcslC5euAfYmxnrav
+         EEMhPAKLf7kJ3lAPix/N6A7XDGcbE6SqEaz6tQA5nRoIgyUcQJtMay2Uv8IOk9HM8wEE
+         zBuBre9PPzufI5sHkfBPvxfmnOwmdum6Nv68rvuc3GlQZnCcTAwhUdl9elrXpiWgKqEz
+         qpyNC2RzlRytKLQ010olOEoRjzIxeta1H63FnYnNLx0zNtPbkvLgS6+8+88VHIc0S2vW
+         zJv0RPrFifbFBnUJUGU6/WQ/yKDVF155UisiygSo3LC95Xyo9ClfvNeCqHJIlmng432e
+         +wgA==
+X-Forwarded-Encrypted: i=1; AL+hErE8Pj1MQv6C2HQ1Yy3PZB0ZVB6DE6Q0G5ogm2BWJazACIl4SkyGT+ad8/ye2YL0GU8v/3/2YA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+e/2kFpiz3ktNnx97NEKUfGuZO6zL4UZNJP6kOqJirqdN9eI7p
+	pbVV4whwc1oB+KbxUgY46ZB6U/+M4H9/Mwuqy2urLaZb/+EywQE+wFKSLLaEe46O9QBnkA2Cs+2
+	LZ7yKC8ITworkVnktMw==
+X-Received: from wmbf9.prod.google.com ([2002:a05:600c:5949:b0:4bb:609a:3944])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id 5b1f17b1804b1-4bbeb8bb2ebmr101343315e9.14.1796474015899;
+ Sat, 05 Dec 2026 04:33:35 -0800 (PST)
+Date: Sat,  5 Dec 2026 12:33:34 +0000
+In-Reply-To: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -63,27 +78,49 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205123335.312569-1-aliceryhl@google.com>
+Subject: Re: [PATCH 0/4] drm/tyr: fix partial 2MB block unmaps on GPUVM remap
+From: Alice Ryhl <aliceryhl@google.com>
+To: Sami Tolvanen <samitolvanen@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Deborah Brouwer <deborah.brouwer@collabora.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Matthew Brost <matthew.brost@intel.com>, 
+	"=?UTF-8?q?Thomas=20Hellstr=C3=B6m?=" <thomas.hellstrom@linux.intel.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	"=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	"=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
+	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On Tue, 17 Nov 2026 19:32:17 +0000, Alice Ryhl wrote:
+> Tyr configures its ARM64 LPAE page tables with 4KB and 2MB block sizes,
+> but arm-lpae rejects unmapping part of a 2MB block. As a result, a
+> partial unmap or overlapping remap that splits a 2MB block in
+> GpuVmData::sm_step_remap() fails in __arm_lpae_unmap().
+>
+> This series ports the remap fix and supporting accessors from tyr-dev
+> onto drm-rust-next, along with a defensive bounds check in pt_unmap():
+>
+> 1. Add the GpuVa::data_ref() accessor.
+> 2. Add the IoPageTable::iova_to_phys() accessor.
+> 3. Expand sub-block unmaps in sm_step_remap() to 2MB boundaries when
+>    the swept head/tail fragment is physically contiguous, widen the AS
+>    lock over the expanded range, rebuild the surviving fragments, and
+>    take the preallocated GPUVAs before mutating page tables.
+> 4. Check the remaining-length subtraction in pt_unmap() against
+>    underflow.
+>
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 
-Just a quick update from me. Broadwell might also be affected. It has some =
-sort of workaround for iGPUs and I'll try to dig up more information about =
-it.
+Applied to drm-rust-next. Thanks!
 
-I found the completely same paragraph in both documentations:
-Intel VT-d superpage: support of Intel VT-d superpage (2 MB, 1 GB) for the =
-default Intel VT-d engine (that covers all devices except IGD)
-IGD Intel VT-d engine does not support superpage and BIOS should disable su=
-perpage in default Intel VT-d engine when iGFX is enabled.
+I folded in Danilo's suggestion to rename GpuVa::data_ref() to GpuVa::data() on apply.
 
-Haswell:
-Page 43
-https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-da=
-tasheet.pdf
-
-Broadwell:
-Page 43
-https://m.media-amazon.com/images/I/B1coNJwn%2BlS.pdf
+Alice
