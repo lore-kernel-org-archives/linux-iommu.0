@@ -1,115 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425660;
-	b=aceB4NvLtqOR6zv3kHVQFfiriFEiOL12cTAA9u8Hr7bDKBIlculBhB4+I5ITxA08SLLb
-	 8WTLsRKGJ3F1ZznF47oHvYvTM4mmpBzCxx6Gfwqde0RyBU4TKh73x0SS3d2ql1MgviuqW
-	 CRAr8k/U1n+eSNLT+P5Zr56nY8xz5MJG3luu+NZNwqIF0kFr1PJOoC+xqJB3zmSAhVv5f
-	 hbmbOP1QiNjID0/KvOnHKbIt/wIOBA8oYhST7jb81z7cM+VXOi8XYf4Pt3Km5pCHaxDuA
-	 6q/jB3YULcAp0hASsCAytI4/avznzLTw6NWzf90rcCA5H6RnIpwa4FwfLVf/H2F8ixQ==
+	t=1796429020;
+	b=okZrSie7RP24/exVhvKQuEO697armVvyP2n9/jFreOTNquU/+nUr2zKUKTVfbMY5ipXC
+	 IReboF655YjzEhGXsM0mXVseayfMPryirO1g8SlonhdhsCGYmu5Id4XMMPhbW6Ciapa0v
+	 5xDLta8WzMauQwjCRlxCYOUSLmpk5Jvi0yc9ILqSSEGvuRqqsQzmye9Z+pTOp+m3kkZmJ
+	 fXwWy5rpVOFYk+HwnvHuD4ZNui0XK6WcpK0utjGX6zfOwE62pFjS/FHh/TraIiEzLLVBz
+	 Q5rInnjgG6b6oKfaGIO3weBVwK+FOP2EzHtw6LXt2Keb1epzx+jFhpssNJHjktkaLJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425660;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=a8Cls81yeOpgiHESqqqxLQ3TuzAkfrT+YufC4LpMnSg=;
-	b=AKJtBLmSUbAhfd5njN99+len8lKg/VMhQTfmUsLaau8HRcEv9IdpAmpbIUm5rM+0kj4V
-	 EXobfEwsUFVuh91nSOQSI7JDLMg7LalfuyML/u7nLnTVwyFjut4sc9oRWM3P05pTt3tXr
-	 HcI6lqDYrPBBhsMdK+aaUPHh8r2RrmzKeTh1lqt9x+9/dJg2BAHiYeJ5BUh8ybaWEFIMT
-	 fMtfX1s9bJQNvNKaigs/30DhmNiCITo8ANZb41NHN//iuuL8P3/c2aVMNuwU1GionoUEG
-	 MeVnEZqmEs3tYYML7FyOgX6T1ftFkVwQmJSq97yHkL818vxjc1VyUirXGP3yJHlrhYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=IRKs5pmGyqeiZwMAHUnhYrUvclnRdP3yxiAyU9RG7BE=;
+	b=X4YZ1TmVV2koCSdjNghsJFsyQ0AjaHEZBWZKseogCuCyvW+2n7kYPXn3WpMeVB9YOuCu
+	 LZk9hmG4vrcMW2gXXsBBaiPxJplURnxPa4eq9gxV0WkPsj/G+dUKfhNObUh/zRegIEBR+
+	 wIVPiEWcxPhZA+T5EBI/IxtFb8z4F0p+Sak9rk78C1aKdshuvboWu8+K4XRLfFDoVY9VA
+	 uhBR4mGgNu19ofG5n3zAfMMjCv6JSSjR16qW27w0E4srV3rVOlxkhl0xYL6YHJlC1Pjzo
+	 L79WJIvoX53P4D7feIMrWeWaeNo+XkwVbIXiQR7Xh0Qdk0MOTrNTTkw0kcY8CfH7SOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=DfDUCVEg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yPmUzdLw;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lgr7RHFn;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D9A606A683
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 23:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D9A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316A0606A322
+	for <iommu@lists.linux.dev>; Sat,  5 Dec 2026 00:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 316A0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=DfDUCVEg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yPmUzdLw
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id 08B511D00043
-	for <iommu@lists.linux.dev>; Fri,  4 Dec 2026 18:07:35 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Fri, 04 Dec 2026 18:07:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796425654;
-	 x=1796512054; bh=a8Cls81yeOpgiHESqqqxLQ3TuzAkfrT+YufC4LpMnSg=; b=
-	DfDUCVEgJUAqywoUMi/fGNs855fJ0+bPt9iHSpggr4kOKnzKXHVb4GWA0D+9XquN
-	5gqKWRC6zflWFSh7iH28Y70WHW+9hmTM3tW/H5+WS2VDtnmoGG4j3JiW9lDOuU4W
-	EYSehdLVgF7ML4RIbHsgvOOVPBlrvaQkITJQjCiTESvTWfVWywiHNkpbbnOelQbe
-	ntloZZ2SIi1g34lQk36SEYmayWmsi3A7PArh6y5IPIctTh0G5TGa8SHjig344TR5
-	WzmZ9vjlIjlGcL88KJVraUvpMNf27w5nK0ev8xMAMg3Obm9cirKQ6DMFczq8gNiY
-	tFCy4NhinC28DM3WpOkCRg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796425654; x=
-	1796512054; bh=a8Cls81yeOpgiHESqqqxLQ3TuzAkfrT+YufC4LpMnSg=; b=y
-	PmUzdLwE4r+qfyE+0MTuoYok/MuXwiU7TjUDaoRIFfBGzHoAuy5eYw6yOmVIDk8j
-	rEzTZDANoGLzIa8ClBryw3IA9xtlEuZ91vlEpHWmDUVSb9ONU6A+31ObZy4EQ79T
-	OtZpX8VD7XQnhFJO7BaD20dUMmjiylwq9mhaijNePc+TOQRwIGnA6h/OX94Vjpe8
-	72ABU01CHzcXbzPmvos2EdCCylFSfBn9wBkaT3FInsg4/ZBO8Cs3LljWJuPTYqYu
-	uLTpmgH+xFcjVssbSl5kahmQNih05foYij44DT1VVKifUJMOv+a76p+wQR/KHtTZ
-	SYxVlXI+ocW/FrtWeAr2g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796425654; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:C3pQvMG6xBC9OBCuw1l9WF0Wa9mwpeQXprGf9NiZPQt2RjC
-	JOCuZGA/Ni2PSINaNuMmQZ4oJnllBQIwykUDR+3fnd3r3mbGikJc4cELdKztlRVS
-	s3LTkZyUFGR8dogGCNmCDFAmWoPTDZ8o1ZanOQBILg+6yUIXr1p3oDw0Z/fim3P+
-	NqcjwwnaZEKlwBHShdXEdBD3jVWssfye/0MAidFiO4YyjrjGSl0/NDTIzj7YE/Pz
-	nPZQGBaUtx4XXfLiZB7A29p7RUcY4NJI1QzrsPqxcYH2U6zDffjzQ7weWvkJ59gR
-	vq/9dS4gD8xO8lKp1m6mW/xy5IU1tMec9zCf00w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:qQEuVZHIDoCFkJBm+945iVkhUj4b/1sH3zMDk7jWux4=:h/iTCO30nZAMPY2y5TnNRGFpwCRL5+qVvhdYOiHVNQw=;
-X-ME-Sender: <xms:tkcTayRwjvJubYLScxQuY8WfyOMljRLvCcoeFq2M2x0ZsV8-nqwL4g>
-    <xme:tkcTa5RBN17--425DkdXs3ip6DP_cIaDIxXhbNN2o2syEdrYtXEguAq_nnHXlRGPK
-    l_hDOmpl-hrs07Kgza_nOT7KzWW66_-nlDhpYLYu3lrKBwEGiHmztpe>
-X-ME-Received: <xmr:tkcTa_6g98MxzH61-TYwdEAvb0gcoc_sawlK24u54k10JYh53hlnVdVUMRirogFXxOvtW0TVInn01EGdAbVq>
-X-ME-Proxy-Cause: dmFkZTEDJ48xcOea6SPaN2OwfeOb7olFUCI+UGYCsnLAE19UWdj4/bRey2May0GIhpKLx8
-    LrxxNtN7TZV7C+P9RZD0fMGqQ+ko3h7NdAcJCij2CU+iiRRUalNzx5LeG33I+UuS5OtfIV
-    W8c3NNKTP+2jZzTZ3Mry9o3BFB8Hq5iRUoYZWTXj+tLXqA10l3iPoDf/jXZXqIGv8IosFN
-    Qr2/SJR7aQo5zL0G7KtUPWRuHtSeP5qgteckZZrGOgP/YEFlz5covtXLADrTkW92izeVIC
-    CJlpx6JMAsIKqBSqRiFHbInGvzhPzngX5RgZN5QkXgmYSBHmOM7Qc2BIWU32s+ITVIRgKX
-    PLXIRyqLb+s2kLWAPydApmT/Yk6btn3GpUwl4Wa8zN27YHA8+/PWvBWbXWGdjlEa71fwQ0
-    9nb6zwc7HmKKtPjvIVS647UMEHE852zvZuidWo8FkJJKOCBM+j5ZfC0n/tXcryRNymrJVt
-    8lPJQLsw2H0WLxo6PhA7PquD4thEIaBcK7eo/wjzEAaZhexv7uzjNwrumEej/I9ZuC7V8d
-    vSLHsfb9s+1WUsSTXhLMnbxO8HcHitSExLw+spCPPsSMFE+Lz8F4Sryppt9LPYfcIpEXsi
-    NczNEVe9avK1jOGg9sHCaXwmZCj/vMciJMm2ZbTh2DoNFFHiKILiG2eDg4sg
-X-ME-Proxy: <xmx:tkcTa90ZOJ3rrbexwiAQgpoqNjU473u_FJg9ZLZIilJgl8TxoK6DYA>
-    <xmx:tkcTayDZFCw_ZxCAOUzYskEPALGbqbnjFhMAYytnR4Acz07BRlWZqg>
-    <xmx:tkcTawN05GD99kf7O1snzd4MOzD0QAU7Q8AF3SL-uej6-7AhiwlL_Q>
-    <xmx:tkcTa_ZxB1cMQ4DfJioKVI1iRUdKLqywXxAOGCa15qaptSLCsOC1Iw>
-    <xmx:tkcTa-tuvDCoitShJFJ16d65RU5Joe3oXD3jlkX5Oo8WAfikevn2peRf>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:07:33 -0500 (EST)
-From: Juanlu Herrero <juanlu@fastmail.com>
-Date: Fri, 04 Dec 2026 15:07:19 -0800
-Subject: [PATCH v2 2/2] dma-debug: test bucket bounds and sync lookup
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lgr7RHFn
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0afdb97abso11355ad.1
+        for <iommu@lists.linux.dev>; Fri, 04 Dec 2026 16:03:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796429019; x=1797033819; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IRKs5pmGyqeiZwMAHUnhYrUvclnRdP3yxiAyU9RG7BE=;
+        b=lgr7RHFns1pjDUgx0SGoiKSD4zujs3fVQusvEeT1SQixkNxawuOKoTAF9o5wak9iBm
+         zLLj9aTA9cUZI696pWoGnJ2Ygcw8BpUY+uV47KNXcUjzhVf7B+cVRIfv/lnrB6IBhTRa
+         rg28tr59sCmIPX/P7a6DWf17g+hPXKNQt6RaglUCto+DcNoh4GeURAZTQHL4fSG9rht0
+         p3wdna7GKtfZeVmf1Sa8kjf+ob/HymCRp03/cxG7UeQDaV5t2asVQClfy5o40iY3u71E
+         w9dx0mpA7fkUr4WQpd9MBC53nBPLYGrARs7+P8nFTuZF7+QUSqKed0wu+sGL1A0D3jZN
+         VwYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796429019; x=1797033819;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IRKs5pmGyqeiZwMAHUnhYrUvclnRdP3yxiAyU9RG7BE=;
+        b=gs7KdBvqqdKqj1NU3osDFbaY7n0sZfgiFDFefOGoxTcoUkOsQZiLYYBkvbPMZqnEpZ
+         7MUPGeHFHTpZCcAoZttSylOnxWO5j2s3P9Y8/pP86CurkCU7ANHp/UKDaXvUeyXoOgAe
+         Sqk4xv+KLS3wrBEssEhCoHZhN9C3eetUYRhgcMLtBtFwqU8GFcOB2EwCyxoit1WXmvnc
+         pOLFc8Sg/9vx6IqHh9B20DLcPlYJn7el9Wm7V8qiFu7bd9UUnPVdN53WeuYS5rfQscoI
+         6E7HVxtDzoG+1+lde8pgiHjcXgaYNo+zhhATjC36Wpv9PCYmxgpyzKUJF0g5K3rf0gab
+         N3nw==
+X-Forwarded-Encrypted: i=1; AL+hErElzOqOEFyM57TvpczCsKN7E3xrTo+YeP0lg+J+H8SKLK3FQh4UjZa86iuKO/auA+y5a0lv7w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFKZ9b0OfJL6nheHVXCU2XSRwV65kR5KfteRQaGD/ueE0zMY2Tc
+	UFmreQH/gzd+jcLmid6Ih27cCA1no7IHugT5ZTYKnIex43zFzF/uUNcvzNSrBJ7SLA==
+X-Gm-Gg: AZFdTZdQx8NgC6zrq+/mQ6OLpJaxmsuFXsEvku5+nXOlg/29vInoMlwv4ynJ+tOuOQY
+	QfwLZF3ix2bvZzyDMN74Ni6sV6cImi9/XKY2VUGnnFrKZTaHAtv5eVVum/jB5Y4WTg9dXxZ8WSs
+	oG9M4mS6f3SoVBLjpipo1eku0M1+FECOMvpVfZ7AF5ibev6i62WmGjwu2AbC94uFhrAETZ0w7Pv
+	k+ABXVUZM5PaM+Onw+PWx95KIVj0AFxT1tq/LGOKccxxpUGtNgWTtR+K/V0z/x+bdObyl9o59Cm
+	8csySsz+6mkUNV55SduRYl6PB+CfJMeDbbkMzYSFagfPvVWTSn5lbuSwQ61QxeQ3jcljexRgD18
+	cnWps1dlxHGHcnJKux1QZ9WjFqJ1W1opxoXmQ/6/lOZ+UeEFjjC94c+qjkYL0piFhOzt2B6XiZ5
+	FqFrORVjt+NNPJdHtX3OeCRQaSOp2DRHWistl6ktxQtitTS0Ykg/SZpziS0TEWHB3tXon81M/Cy
+	IaowbBxOS4QwbuFnMn0qVz2uwIKU2BCSOVA50rJGq6Yp05uBp45PRJJiJAfJR2FyHPG2guFW7yw
+	cyBj8oEIMdcm9gmvbaBFZYRGgQSy6/6VVJGZG9ga4qtYPjSCNJQzg2H6NR/sa3NMMINrKafdSQx
+	wmsgFoc7sJTPgtYvk16k6
+X-Received: by 2002:a17:903:320b:b0:2ef:ff51:d7de with SMTP id d9443c01a7336-2f1eca57922mr842135ad.10.1796429018649;
+        Fri, 04 Dec 2026 16:03:38 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm6356203a91.0.2026.12.04.16.03.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 16:03:36 -0800 (PST)
+Date: Sat, 5 Dec 2026 00:03:32 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>, 
+	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Pranjal Shrivastava <praan@google.com>, 
+	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 11/18] iommu/vt-d: Restore IOMMU state and reclaimed
+ domain ids
+Message-ID: <axM-d7f6i0WhQgk_@google.com>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-12-skhawaja@google.com>
+ <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -119,291 +107,430 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-zcrx-dma-debug-registration-v2-2-d1233d41a58e@fastmail.com>
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
-In-Reply-To: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, 
- Robin Murphy <robin.murphy@arm.com>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Juanlu Herrero <juanlu@fastmail.com>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
 
-Test conservative bucket bounds and sync lookup across invalid sizes,
-overflowing ranges and hash boundaries. Verify full-search recovery
-when the bound is underestimated.
+On Fri, Dec 04, 2026 at 02:55:01PM +0800, Baolu Lu wrote:
+>On 11/23/26 12:49, Samiullah Khawaja wrote:
+>>During boot fetch the preserved state of IOMMU unit and if found then
+>>restore the state.
+>>
+>>- Reuse the root_table that was preserved in the previous kernel.
+>>- Reclaim the domain ids of the preserved domains for each preserved
+>>   devices so these are not acquired by another domain.
+>
+>The commit message is out of date. This change also forces the iommu on
+>when preserved state exists, rejects hot-plug of a restored unit and
+>panics on any restore failure. Please add these changes and the reasons
+>for them.
+>
+>Nit: "reclaimed domain ids" in the subject should be "reclaim domain
+>IDs", and "for each preserved devices" should be "for each preserved
+>device".
 
-Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
----
- kernel/dma/Kconfig             |  10 ++
- kernel/dma/debug.c             |   4 +
- kernel/dma/tests/debug_kunit.c | 223 +++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 237 insertions(+)
+Will update.
+>
+>>
+>>Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+>>---
+>>  drivers/iommu/intel/iommu.c      |  86 ++++++++++++++++---
+>>  drivers/iommu/intel/iommu.h      |  14 ++++
+>>  drivers/iommu/intel/liveupdate.c | 139 +++++++++++++++++++++++++++++++
+>>  3 files changed, 226 insertions(+), 13 deletions(-)
+>>
+>>diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+>>index 6c86c155d12b..691bfe34e575 100644
+>>--- a/drivers/iommu/intel/iommu.c
+>>+++ b/drivers/iommu/intel/iommu.c
+>>@@ -987,6 +987,8 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
+>>  static void release_dmar_iommu(struct intel_iommu *iommu)
+>>  {
+>>+	intel_iommu_handle_drhd_restore_failure(iommu);
+>
+>The name is misleading. This function doesn't handle anything, it just
+>panics if the iommu has retored state. Perhaps rename it something like
+>intel_iommu_assert_not_restored()?
 
-diff --git a/kernel/dma/Kconfig b/kernel/dma/Kconfig
-index c73f28073aac0..bbfbbfeef10a3 100644
---- a/kernel/dma/Kconfig
-+++ b/kernel/dma/Kconfig
-@@ -291,6 +291,16 @@ config DMA_API_DEBUG
- 
- 	  If unsure, say N.
- 
-+config DMA_API_DEBUG_KUNIT_TEST
-+	bool "Tests for DMA API debug" if !KUNIT_ALL_TESTS
-+	depends on KUNIT=y && DMA_API_DEBUG
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Enable KUnit coverage for bucket-bound lifetime and partial sync
-+	  lookup across invalid sizes, overflowing ranges and hash
-+	  boundaries. Check that the full-search fallback recovers a
-+	  mapping hidden by an underestimated bound.
-+
- config DMA_MAP_BENCHMARK
- 	bool "Enable benchmarking of streaming DMA mapping"
- 	depends on DEBUG_FS
-diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-index e9d72e7dc5e82..42872285c8321 100644
---- a/kernel/dma/debug.c
-+++ b/kernel/dma/debug.c
-@@ -1681,3 +1681,7 @@ static int __init dma_debug_driver_setup(char *str)
- 	return 1;
- }
- __setup("dma_debug_driver=", dma_debug_driver_setup);
-+
-+#if IS_ENABLED(CONFIG_DMA_API_DEBUG_KUNIT_TEST)
-+#include "tests/debug_kunit.c"
-+#endif
-diff --git a/kernel/dma/tests/debug_kunit.c b/kernel/dma/tests/debug_kunit.c
-new file mode 100644
-index 0000000000000..c43c33af45c96
---- /dev/null
-+++ b/kernel/dma/tests/debug_kunit.c
-@@ -0,0 +1,223 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <kunit/test.h>
-+#include <linux/sizes.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+
-+struct dma_debug_test_context {
-+	struct device dev;
-+	struct dma_debug_entry entries[2];
-+	bool present[2];
-+};
-+
-+static int dma_debug_test_init(struct kunit *test)
-+{
-+	struct dma_debug_test_context *ctx;
-+
-+	KUNIT_ASSERT_FALSE(test, dma_debug_disabled());
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	test->priv = ctx;
-+	return 0;
-+}
-+
-+static void dma_debug_test_remove(struct kunit *test, int index)
-+{
-+	struct dma_debug_test_context *ctx = test->priv;
-+	struct hash_bucket *bucket;
-+	unsigned long flags;
-+
-+	if (!ctx->present[index])
-+		return;
-+	bucket = get_hash_bucket(&ctx->entries[index], &flags);
-+	hash_bucket_del(bucket, &ctx->entries[index]);
-+	ctx->present[index] = false;
-+	put_hash_bucket(bucket, flags);
-+}
-+
-+static void dma_debug_test_exit(struct kunit *test)
-+{
-+	dma_debug_test_remove(test, 0);
-+	dma_debug_test_remove(test, 1);
-+}
-+
-+static struct dma_debug_entry *dma_debug_test_add(struct kunit *test,
-+						  int index, u64 addr, u64 size)
-+{
-+	struct dma_debug_test_context *ctx = test->priv;
-+	struct dma_debug_entry *entry = &ctx->entries[index];
-+	struct hash_bucket *bucket;
-+	unsigned long flags;
-+
-+	entry->dev = &ctx->dev;
-+	entry->dev_addr = addr;
-+	entry->size = size;
-+	entry->type = dma_debug_single;
-+	entry->direction = DMA_FROM_DEVICE;
-+	bucket = get_hash_bucket(entry, &flags);
-+	hash_bucket_add(bucket, entry);
-+	ctx->present[index] = true;
-+	put_hash_bucket(bucket, flags);
-+	return entry;
-+}
-+
-+static struct dma_debug_entry *dma_debug_test_find(struct kunit *test,
-+						   u64 addr, u64 size)
-+{
-+	struct dma_debug_test_context *ctx = test->priv;
-+	struct dma_debug_entry ref = {
-+		.dev = &ctx->dev,
-+		.dev_addr = addr,
-+		.size = size,
-+		.type = dma_debug_single,
-+		.direction = DMA_FROM_DEVICE,
-+	};
-+	struct dma_debug_entry *entry;
-+	struct hash_bucket *bucket;
-+	unsigned long flags;
-+
-+	bucket = get_hash_bucket(&ref, &flags);
-+	entry = bucket_find_contain(&bucket, &ref, &flags);
-+	lockdep_assert_held(&bucket->lock);
-+	put_hash_bucket(bucket, flags);
-+	return entry;
-+}
-+
-+static void dma_debug_bound_lifetime_test(struct kunit *test)
-+{
-+	struct dma_debug_entry *entries;
-+	struct hash_bucket bucket = {};
-+	unsigned long bounds[7];
-+
-+	entries = kunit_kcalloc(test, 3, sizeof(*entries), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, entries);
-+	entries[0].size = SZ_4K;
-+	entries[1].size = SZ_64K;
-+	entries[2].size = SZ_64K;
-+	INIT_LIST_HEAD(&bucket.list);
-+	spin_lock_init(&bucket.lock);
-+	spin_lock(&bucket.lock);
-+	hash_bucket_add(&bucket, &entries[0]);
-+	bounds[0] = bucket.max_entry_size;
-+	hash_bucket_add(&bucket, &entries[1]);
-+	hash_bucket_add(&bucket, &entries[2]);
-+	bounds[1] = bucket.max_entry_size;
-+	hash_bucket_del(&bucket, &entries[1]);
-+	bounds[2] = bucket.max_entry_size;
-+	hash_bucket_del(&bucket, &entries[2]);
-+	bounds[3] = bucket.max_entry_size;
-+	hash_bucket_del(&bucket, &entries[0]);
-+	bounds[4] = bucket.max_entry_size;
-+	hash_bucket_add(&bucket, &entries[0]);
-+	bounds[5] = bucket.max_entry_size;
-+	hash_bucket_del(&bucket, &entries[0]);
-+	bounds[6] = bucket.max_entry_size;
-+	spin_unlock(&bucket.lock);
-+
-+	KUNIT_EXPECT_GE(test, bounds[0], (unsigned long)SZ_4K);
-+	KUNIT_EXPECT_GE(test, bounds[1], (unsigned long)SZ_64K);
-+	KUNIT_EXPECT_GE(test, bounds[2], (unsigned long)SZ_64K);
-+	KUNIT_EXPECT_GE(test, bounds[3], (unsigned long)SZ_4K);
-+	KUNIT_EXPECT_EQ(test, bounds[4], 0UL);
-+	KUNIT_EXPECT_GE(test, bounds[5], (unsigned long)SZ_4K);
-+	KUNIT_EXPECT_EQ(test, bounds[6], 0UL);
-+}
-+
-+static void dma_debug_sync_range_test(struct kunit *test)
-+{
-+	const u64 addr = 0x10001ff0;
-+	const struct {
-+		u64 offset, size;
-+		bool match;
-+	} cases[] = {
-+		{ 0, 64, true }, { 1, 15, true }, { 16, 48, true },
-+		{ 63, 1, true }, { 0, 65, false }, { 16, 65, false },
-+		{ 16, 49, false }, { 64, 1, false }, { 16, BIT_ULL(63), false },
-+	};
-+	struct dma_debug_entry *mapping, *entry, *expected;
-+	int i;
-+
-+	mapping = dma_debug_test_add(test, 0, addr, 64);
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		entry = dma_debug_test_find(test, addr + cases[i].offset,
-+					    cases[i].size);
-+		expected = NULL;
-+		if (cases[i].match)
-+			expected = mapping;
-+		KUNIT_EXPECT_PTR_EQ_MSG(test, entry, expected,
-+					"offset=%llu size=%llu",
-+					cases[i].offset, cases[i].size);
-+	}
-+	entry = dma_debug_test_find(test, 0, 64);
-+	KUNIT_EXPECT_PTR_EQ(test, entry, NULL);
-+	dma_debug_test_remove(test, 0);
-+	mapping = dma_debug_test_add(test, 0,
-+				     (HASH_SIZE << HASH_FN_SHIFT) - 16, 64);
-+	entry = dma_debug_test_find(test, mapping->dev_addr + 16, 48);
-+	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
-+	entry = dma_debug_test_find(test, mapping->dev_addr + 16, 49);
-+	KUNIT_EXPECT_PTR_EQ(test, entry, NULL);
-+}
-+
-+static void dma_debug_sync_overflow_test(struct kunit *test)
-+{
-+	struct dma_debug_entry *mapping, *entry;
-+	u64 addr = 0x10002000;
-+	u64 size = U64_MAX - addr + 2;
-+
-+	mapping = dma_debug_test_add(test, 0, addr - 16, 64);
-+	entry = dma_debug_test_find(test, addr, size);
-+	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
-+	dma_debug_test_add(test, 1, addr - SZ_8K - 1, size + SZ_8K + 2);
-+	entry = dma_debug_test_find(test, addr, size);
-+	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
-+}
-+
-+static void dma_debug_lookup_retry_test(struct kunit *test)
-+{
-+	struct dma_debug_test_context *ctx = test->priv;
-+	struct dma_debug_entry *mapping = &ctx->entries[0], *entry;
-+	struct hash_bucket *bucket;
-+	unsigned long flags;
-+	int i;
-+
-+	mapping->dev = &ctx->dev;
-+	mapping->size = SZ_16K;
-+	mapping->type = dma_debug_single;
-+	mapping->direction = DMA_FROM_DEVICE;
-+	/* An empty bucket lets us inject a stale hint for only our mapping. */
-+	for (i = 0; i < HASH_SIZE; i++) {
-+		mapping->dev_addr = (HASH_SIZE + i) << HASH_FN_SHIFT;
-+		bucket = get_hash_bucket(mapping, &flags);
-+		if (list_empty(&bucket->list))
-+			break;
-+		put_hash_bucket(bucket, flags);
-+	}
-+	if (i == HASH_SIZE) {
-+		kunit_skip(test, "no empty DMA-debug bucket");
-+		return;
-+	}
-+	hash_bucket_add(bucket, mapping);
-+	WRITE_ONCE(bucket->max_entry_size, 0);
-+	ctx->present[0] = true;
-+	put_hash_bucket(bucket, flags);
-+	entry = dma_debug_test_find(test, mapping->dev_addr + SZ_8K, 64);
-+	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
-+}
-+
-+static struct kunit_case dma_debug_cases[] = {
-+	KUNIT_CASE(dma_debug_bound_lifetime_test),
-+	KUNIT_CASE(dma_debug_sync_range_test),
-+	KUNIT_CASE(dma_debug_sync_overflow_test),
-+	KUNIT_CASE(dma_debug_lookup_retry_test),
-+	{}
-+};
-+
-+static struct kunit_suite dma_debug_suite = {
-+	.name = "dma-debug",
-+	.init = dma_debug_test_init,
-+	.exit = dma_debug_test_exit,
-+	.test_cases = dma_debug_cases,
-+};
-+
-+kunit_test_suite(dma_debug_suite);
+Yes, this is much better. Will update.
+>
+>>+
+>>  	/*
+>>  	 * All iommu domains must have been detached from the devices,
+>>  	 * hence there should be no domain IDs in use.
+>>@@ -1452,7 +1454,7 @@ static void intel_iommu_init_qi(struct intel_iommu *iommu)
+>>   * Returns 0 when the ID is reserved, was already reserved, or cannot be
+>>   * re-assigned, and a negative errno for a genuine allocation failure.
+>>   */
+>>-static int reserve_domain_id(struct intel_iommu *iommu, int did)
+>>+int reserve_domain_id(struct intel_iommu *iommu, int did)
+>>  {
+>>  	int ret;
+>>@@ -1743,12 +1745,16 @@ static int copy_translation_tables(struct intel_iommu *iommu)
+>>  static int __init init_dmars(void)
+>>  {
+>>+	struct iommu_hw_ser *iommu_ser;
+>>  	struct dmar_drhd_unit *drhd;
+>>  	struct intel_iommu *iommu;
+>>  	int ret;
+>>  	for_each_iommu(iommu, drhd) {
+>>+		iommu_ser = iommu_get_restored_state(iommu->reg_phys,
+>>+						     IOMMU_SER_TYPE_INTEL);
+>
+>iommu_get_restored_state() is called for the same iommu in five places
+>in iommu.c. How aobut look it up once here and cache it in struct
+>intel_iommu, and use the cached value in all the other places?
 
--- 
-2.53.1-Meta
+Hmm.. yes I think that can be done. But we only want to keep that set
+during early boot during iommu init. We can actually use the "iommu_ser"
+in struct iommu_device for this and unset it for the iommus when the
+init is done.
+>
+>>  		if (drhd->ignored) {
+>>+			intel_iommu_handle_drhd_restore_failure(iommu);
+>>  			iommu_disable_translation(iommu);
+>>  			continue;
+>>  		}
+>>@@ -1766,7 +1772,9 @@ static int __init init_dmars(void)
+>>  		}
+>>  		intel_iommu_init_qi(iommu);
+>>-		init_translation_status(iommu);
+>>+
+>>+		if (!iommu_ser)
+>>+			init_translation_status(iommu);
+>>  		if (translation_pre_enabled(iommu) && !is_kdump_kernel()) {
+>>  			iommu_disable_translation(iommu);
+>>@@ -1775,14 +1783,18 @@ static int __init init_dmars(void)
+>>  				iommu->name);
+>>  		}
+>>-		/*
+>>-		 * TBD:
+>>-		 * we could share the same root & context tables
+>>-		 * among all IOMMU's. Need to Split it later.
+>>-		 */
+>>-		ret = iommu_alloc_root_entry(iommu);
+>>-		if (ret)
+>>-			goto free_iommu;
+>>+		if (iommu_ser) {
+>>+			intel_iommu_liveupdate_restore_root_table(iommu, iommu_ser);
+>
+>The check that the hardware still matches the preserved state (TES,
+>RTADDR, SMT) runs here. How about run the sanity checks first, right
+>after above lookup, so that on a mismatch we panic before changing
+>anything.
 
+Sounds good. I can wrap the lookup, the sanity check and the iommu_ser
+caching into one function intel_iommu_liveupdate_restore() that is
+implemented in liveupdate.c. This can call iommu_get_restored_state()
+internally.
+>
+>>+		} else {
+>>+			/*
+>>+			 * TBD:
+>>+			 * we could share the same root & context tables
+>>+			 * among all IOMMU's. Need to Split it later.
+>>+			 */
+>>+			ret = iommu_alloc_root_entry(iommu);
+>>+			if (ret)
+>>+				goto free_iommu;
+>>+		}
+>>  		if (translation_pre_enabled(iommu)) {
+>>  			pr_info("Translation already enabled - trying to copy translation structures\n");
+>>@@ -1818,7 +1830,11 @@ static int __init init_dmars(void)
+>>  	 */
+>>  	for_each_active_iommu(iommu, drhd) {
+>>  		iommu_flush_write_buffer(iommu);
+>>-		iommu_set_root_entry(iommu);
+>>+
+>>+		iommu_ser = iommu_get_restored_state(iommu->reg_phys,
+>>+						     IOMMU_SER_TYPE_INTEL);
+>>+		if (!iommu_ser)
+>>+			iommu_set_root_entry(iommu);
+>>  	}
+>>  	check_tylersburg_isoch();
+>>@@ -2247,6 +2263,15 @@ static int intel_iommu_add(struct dmar_drhd_unit *dmaru)
+>>  	struct intel_iommu *iommu = dmaru->iommu;
+>>  	int ret;
+>>+	/*
+>>+	 * Hot-add of an IOMMU with preserved state is not supported. A
+>>+	 * preserved IOMMU is restored during boot, so it should never get
+>>+	 * here.
+>>+	 */
+>>+	if (WARN_ON(iommu_get_restored_state(iommu->reg_phys,
+>>+					     IOMMU_SER_TYPE_INTEL)))
+>>+		return -EBUSY;
+>>+
+>>  	/*
+>>  	 * Disable translation if already enabled prior to OS handover.
+>>  	 */
+>>@@ -2689,6 +2714,33 @@ static __init void tboot_force_iommu(void)
+>>  	no_iommu = 0;
+>>  }
+>>+/*
+>>+ * Devices preserved across a live update keep doing DMA through the preserved
+>>+ * translation tables, so the IOMMUs can't be turned off. Force them on if the
+>>+ * previous kernel preserved any IOMMU state.
+>>+ */
+>>+static void __init liveupdate_force_iommu(void)
+>>+{
+>>+	struct dmar_drhd_unit *drhd;
+>>+
+>>+	if (dmar_policy_on())
+>>+		return;
+>>+
+>>+	for_each_drhd_unit(drhd) {
+>>+		if (!iommu_get_restored_state(drhd->reg_base_addr,
+>>+					      IOMMU_SER_TYPE_INTEL))
+>>+			continue;
+>>+
+>>+		pr_warn("Forcing Intel-IOMMU to enabled for live update\n");
+>>+
+>>+		/* No concurrent access to dmar_policy at this point. */
+>>+		dmar_policy = DMAR_FORCE_ON;
+>
+>This skips the precedence rules in dmar_can_force_on(). In particular,
+>it overrides DMAR_FW_OFF, which no force_on may override. Please add a
+>DMAR_FORCEON_LIVEUPDATE level to dmar_can_force_on(), document where it
+>sits in the precedence, and panic if it can't be honored.
+
+See below.
+>
+>>+		no_iommu = 0;
+>>+		pci_request_acs();
+>
+>pci_request_acs() here comes too late for devices that have already been
+>enumerated.
+
+Hmm.. the ACS configuration of the preserved devices should also be
+preserved and pci_enable_acs() is called during driver probe so most
+devices will get it.
+
+But this is still inconsistent and it can miss the non-preserved
+devices/bridges that are probed before this point.
+
+Doing the force on properly needs the check in dmar_required(), so
+pci_request_acs() is called early like it is done for tboot and platform
+opt-in. That would require changing the point at which the KHO/LUO data
+is available during boot. Basically this:
+
+https://lore.kernel.org/all/20261005064018.1558-3-Ankit.Soni@amd.com/
+
+I think we can panic here if preserved state is found and the IOMMU is
+not enabled, instead of doing force_on, and add separate patches later
+to add force on logic once the KHO/LUO stuff is moved early. This way
+the pci_request_acs() will be done at the right time also.
+
+Note that doing a check here and doing a panic() is not too late as the
+ACS configuration of the preserved devices (including their parent
+bridges) is also preserved and the IOMMU state is also intact at this
+point.
+>
+>>+		return;
+>>+	}
+>>+}
+>>+
+>>  int __init intel_iommu_init(void)
+>>  {
+>>  	int ret = -ENODEV;
+>>@@ -2716,6 +2768,8 @@ int __init intel_iommu_init(void)
+>>  		goto out_free_dmar;
+>>  	}
+>>+	liveupdate_force_iommu();
+>>+
+>>  	up_write(&dmar_global_lock);
+>>  	/*
+>>@@ -2797,7 +2851,8 @@ int __init intel_iommu_init(void)
+>>  		 * to avoid unnecessary lock order splat.
+>>  		 */
+>>  		up_read(&dmar_global_lock);
+>>-		iommu_device_register(&iommu->iommu, &intel_iommu_ops, NULL);
+>>+		if (iommu_device_register(&iommu->iommu, &intel_iommu_ops, NULL))
+>>+			intel_iommu_handle_drhd_restore_failure(iommu);
+>>  		down_read(&dmar_global_lock);
+>>  		iommu_pmu_register(iommu);
+>>@@ -2808,7 +2863,12 @@ int __init intel_iommu_init(void)
+>>  	/* Finally, we enable the DMA remapping hardware. */
+>>  	for_each_iommu(iommu, drhd) {
+>>-		if (!drhd->ignored && !translation_pre_enabled(iommu))
+>>+		/*
+>>+		 * The translation of a restored IOMMU was never disabled, so
+>>+		 * don't touch its GCMD register.
+>>+		 */
+>>+		if (!drhd->ignored && !translation_pre_enabled(iommu) &&
+>>+		    !iommu_get_restored_state(iommu->reg_phys, IOMMU_SER_TYPE_INTEL))
+>>  			iommu_enable_translation(iommu);
+>>  		iommu_disable_protect_mem_regions(iommu);
+>
+>[...]
+>
+>>diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
+>>index c0c121bc3ea5..d43947879e78 100644
+>>--- a/drivers/iommu/intel/liveupdate.c
+>>+++ b/drivers/iommu/intel/liveupdate.c
+>>@@ -304,6 +304,145 @@ static int preserve_iommu_context_tables(struct device_domain_info *info)
+>>  	return 0;
+>>  }
+>>+static int restore_context_table(struct intel_iommu *iommu,
+>>+				 struct iommu_hw_ser *ser,
+>>+				 u8 bus, u8 devfn, u64 root_val)
+>>+{
+>>+	bool present = root_val & 1;
+>>+
+>>+	/*
+>>+	 * The root entries of unpreserved context tables are cleared during
+>>+	 * shutdown, so the preserved bitmap must match the present bits.
+>>+	 */
+>>+	if (is_context_table_preserved(iommu, ser, bus, devfn) != present)
+>>+		return -EINVAL;
+>>+
+>>+	if (present)
+>>+		iommu_restore_pages(root_val & VTD_PAGE_MASK);
+>>+
+>>+	return 0;
+>>+}
+>>+
+>>+static int restore_iommu_context(struct intel_iommu *iommu,
+>>+				 struct iommu_hw_ser *ser)
+>>+{
+>>+	struct root_entry *root;
+>>+	int ret;
+>>+	int i;
+>>+
+>>+	for (i = 0; i < ROOT_ENTRY_NR; i++) {
+>>+		root = &iommu->root_entry[i];
+>>+
+>>+		ret = restore_context_table(iommu, ser, i, 0, root->lo);
+>>+		if (ret)
+>>+			return ret;
+>>+
+>>+		if (!sm_supported(iommu))
+>>+			continue;
+>>+
+>>+		ret = restore_context_table(iommu, ser, i, 0x80, root->hi);
+>>+		if (ret)
+>>+			return ret;
+>>+	}
+>>+
+>>+	return 0;
+>>+}
+>>+
+>>+static int _restore_used_domain_ids(struct iommu_device_ser *ser, void *arg)
+>>+{
+>>+	int id = ser->attachment.attachment_id;
+>>+	struct iommu_hw_ser *iommu_hw_ser;
+>>+	struct intel_iommu *iommu = arg;
+>>+
+>>+	if (WARN_ON(!ser->iommu_phys))
+>>+		return 0;
+>>+
+>>+	iommu_hw_ser = phys_to_virt(ser->iommu_phys);
+>>+	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL)
+>>+		return 0;
+>>+
+>>+	/* Only allocate domain ID from associated IOMMU HW unit */
+>>+	if (iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
+>>+		return 0;
+>>+
+>>+	/* An out of range domain ID means the preserved state is corrupt. */
+>>+	if (id < 0 || id >= iommu->max_domain_id)
+>>+		return -EINVAL;
+>>+
+>>+	return reserve_domain_id(iommu, id);
+>>+}
+>>+
+>>+/**
+>>+ * intel_iommu_liveupdate_restore_root_table() - Restore root table and reclaim domain IDs
+>>+ * @iommu: Target IOMMU
+>>+ * @iommu_ser: Serialized IOMMU hardware state from previous kernel
+>>+ *
+>>+ * Restores the preserved root table and context tables for the IOMMU hardware
+>>+ * instance across Live Update, and reclaims all domain IDs previously allocated
+>>+ * to preserved devices so they are not reused.
+>>+ *
+>>+ * The preserved devices keep doing DMA through the preserved translation
+>>+ * tables, so a failure to restore them is fatal.
+>>+ */
+>>+void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
+>>+					       struct iommu_hw_ser *iommu_ser)
+>
+>The name is not accurate because this function also restores the context
+>tables and reclaims domain IDs.
+>
+>How about intel_iommu_liveupdate_restore()?
+
+As you suggested above and in my reply, I can move the sanity checks and
+other initialization like reclaiming domain ids to a separate function
+intel_iommu_liveupdate_restore(). And this function can continue to
+restore only root table and context tables?
+
+Or this function can be renamed and called earlier in the lookup loop,
+but that means the root_entry will be set earlier and that is
+inconsistent.
+>
+>>+{
+>>+	u64 rtaddr;
+>>+	u32 gsts;
+>>+	int ret;
+>>+
+>>+	/*
+>>+	 * The kernel command line might have changed across kexec, e.g.
+>>+	 * intel_iommu=sm_off, so make sure the preserved tables are in the
+>>+	 * format this kernel is going to use.
+>>+	 */
+>>+	if (iommu_ser->intel.sm_enabled != sm_supported(iommu))
+>>+		panic("%s: preserved scalable mode %u does not match current %u\n",
+>>+		      iommu->name, iommu_ser->intel.sm_enabled,
+>>+		      sm_supported(iommu));
+>>+
+>>+	/*
+>>+	 * The preserved devices are still translated by the hardware, so it
+>>+	 * must be using the preserved root table.
+>>+	 */
+>>+	gsts = readl(iommu->reg + DMAR_GSTS_REG);
+>>+	rtaddr = readq(iommu->reg + DMAR_RTADDR_REG);
+>>+	if (!(gsts & DMA_GSTS_TES) ||
+>>+	    (rtaddr & VTD_PAGE_MASK) != iommu_ser->intel.root_table ||
+>>+	    !!(rtaddr & DMA_RTADDR_SMT) != !!iommu_ser->intel.sm_enabled)
+>>+		panic("%s: hardware state does not match preserved state (GSTS 0x%x, RTADDR 0x%llx)\n",
+>>+		      iommu->name, gsts, rtaddr);
+>>+
+>>+	iommu_restore_pages(iommu_ser->intel.root_table);
+>>+	iommu->root_entry = phys_to_virt(iommu_ser->intel.root_table);
+>>+
+>>+	ret = restore_iommu_context(iommu, iommu_ser);
+>>+	if (ret)
+>>+		panic("%s: failed to restore preserved context tables\n",
+>>+		      iommu->name);
+>>+
+>>+	ret = iommu_for_each_restored_device(_restore_used_domain_ids, iommu);
+>>+	if (ret)
+>>+		panic("%s: failed to reclaim preserved domain IDs: %d\n",
+>>+		      iommu->name, ret);
+>>+}
+>>+
+>>+/**
+>>+ * intel_iommu_handle_drhd_restore_failure() - Handle DRHD restore failure
+>>+ * @iommu: Target IOMMU
+>>+ */
+>>+void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
+>>+{
+>>+	/*
+>>+	 * The preserved devices keep doing DMA through the preserved
+>>+	 * translation tables, so a failure to restore and register the IOMMU
+>>+	 * is fatal.
+>>+	 */
+>>+	if (iommu_get_restored_state(iommu->reg_phys, IOMMU_SER_TYPE_INTEL))
+>>+		panic("%s: failed to restore IOMMU with preserved state\n",
+>>+		      iommu->name);
+>>+}
+>>+
+>>  /**
+>>   * intel_iommu_preserve_device() - Intel IOMMU callback to preserve device state
+>>   * @dev: Target device
+>
+>Thanks,
+>baolu
+>
+
+Thanks,
+Sami
