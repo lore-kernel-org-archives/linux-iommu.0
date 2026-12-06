@@ -1,55 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562380;
-	b=ZfvT6Uby2cZYSk1AaanEoaeR8beSrR77J4pP9ckGrWhfq5I0hoDHI/0vFqTB2hkW5uvY
-	 S5UvHGCIbDef0N5jallS8rkaqAAuYfwex+v+vj2uxZWwtsihPfevPwMEybxe1K+ymHV2V
-	 X7CxABd076gB5HGhVNmfoeGhMDP4PcEOjfsjpzhIfJRM09PqZSMWj4C8LNEAUTOIKQy3q
-	 eisAAbrZb/NBStVGC240BHESC6+MJ05+wuUtHdjwpYSt/7CcUbYuou0zwilkcM6Dw8ND/
-	 6oQ1HQwTXq/IFVUpKLofne5TY4/xmIy9VR2V4gUdKLRw/JU7WzkO8W4QN94wfNyKLnA==
+	t=1796567119;
+	b=Q7HEf2UdbOJX7+XBMAoQL8+OVBJgrZyx7tSG6O+Rm9x8qkTjBjv5z37tXi6EdclQrTZQ
+	 ZkkC1E20IpxyzXTrbfOl0IFUT0m+aFwG8FX73vv67NICSHsk6YfamHCsWVukElPPV9GQ6
+	 mw5EwQ/DTioveaF8B3BUuSud06TMS3acpbwJIEh69c46CiT65smpLckJU8knYpMaYAwyV
+	 09hdfFlZOttvQLYcSi94Q4eo11osn8ZswUAeqxVuQKKjwalFcwY2wexwvunWc/PkshoqQ
+	 2pd9HKFs2Jh1+nGHFW5h5+jfSvYtyyM01r/rjYYrolUaOjREd1g+6BZlP94NxEWe3nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562380;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:MIME-Version:Date:From:
-	 To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567119;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CWQc9n+bXjg//hWqa2wCOYXquJsa93GjrjJgeE7bbcA=;
-	b=XIAFOAkxAC+LTe3B1zYBMVIigC4IfAvbvYcMQ/OEH2oRK1cSeqNvqQJlEIdTg8cDNWTE
-	 /jElAzpuFD0gl11hnwdk49gSyd+uOUc38vEXqOpV8OcRFhQLitECPzZsjhAGTgsAEctb7
-	 fKlVvBOOCi/JCg7xsBg5ZT7HNfb7Irxvrwz/q7QeHqefoptNtjnJFuyMjbG8obVw7sJwk
-	 IdVQBoSTFIOabd5r3zR5SCMwp7fCE0rtbtpDzkD21Y30A0OLqEtgLBIRxQp3f0fJ6nYmK
-	 tj4l8nJg8BqMEex1RrLFSZWtpNoidXvnug0PnjTCbNcRJNJJfeePpdGyBkRsYqt0Yrg==
+	bh=vwD4999WlwJPxPC2YKkqZjR9tB/AVBG9Yenc4q0lGSA=;
+	b=lVIGPbUCIq7yv96kn6SCvdcKeBr4xYMkUMQOpSnGDFvpkGCzJ1eswzRzumNt5ZBgtBnn
+	 ubwHRz6RsrQ4v7X+Bucae4O+yJNux7F/B/AmDz/f7yw1hDtfQWimgVfhgE+PwfrLo7CEb
+	 C2Cr1Lxhx194yXJfe6kQiK1nR4bqWnOA6fem3DcOzYhl0qLPqOdNH1JG9Lp8/u0fvIC4k
+	 JJ9QGWcrYfm2O7M+7bYasBSA1QMdf+KH4XYDk3kNZ//5ON4dEspL4ej/CEChScNRB1kG6
+	 svRUYjZbpxLW6mmCNiXmGly31008Rgr5giJnmR/I90ukwB1ALkmhfWdLf7fkdGye8Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lsmkdjNY;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HV3mxTUF;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEFB606A322
-	for <iommu@lists.linux.dev>; Sun,  6 Dec 2026 13:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEFB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2489606A31F
+	for <iommu@lists.linux.dev>; Sun,  6 Dec 2026 14:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2489606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lsmkdjNY
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id C51F724002B
-	for <iommu@lists.linux.dev>; Sun,  6 Dec 2026 14:06:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796562370;
-	bh=CWQc9n+bXjg//hWqa2wCOYXquJsa93GjrjJgeE7bbcA=;
-	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=lsmkdjNYgLWivfUfEa3KtFFEc6Mg2EzsTwLgLG54e8p0Z42CZsP4L4YeJvi5+KPyY
-	 UAPKFdoAxHpGJgfSVRwvJDaaHQorqhtLj0jcJ67IZgGzx5XysdHCCpdo0CwRb9dD01
-	 j86D6XVNNJeRvza3VjsknCQs4D6oGouc4faYDuO5Hc3x3aTzZbZNTT/HQZa+TbrIRw
-	 IACWDBO8dToCUUxntt89jhUG1NrI+uoTPRiv1qgvqlI+zE4kH69kUzB+y2koKuSOPM
-	 pJk6B7sjlGbUPjeNJ5EwK9aOKd/G09Y5w+0u9NMS4MXEYwaGX+Y2wkEJDuFub5nou/
-	 PCJhgl36hpaiw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jj58J0TK7z6v19;
-	Sun,  6 Dec 2026 14:06:07 +0100 (CET)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HV3mxTUF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796567117;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vwD4999WlwJPxPC2YKkqZjR9tB/AVBG9Yenc4q0lGSA=;
+	b=HV3mxTUFg8DShQAybsxqpnukxu0CI/3TeDeFxeYFtYXN/nbiZf+DGJh945ZFtr8eg+k8CJ
+	OyejVf3Q15iKATsYpSNmucJNWAOTfjvAp9YEgt8x38AyDqgLfqhGnVslaikf2cw9Xl83bI
+	NGUZ7vCj7qbUycLsBrTD4hBblXBfPn4=
+X-MC-Rep: binary re single
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-32-o0c1O06LNveFwYdzgOnocw-1; Sun, 6 Dec 2026 14:25:15 +0000
+X-MC-Unique: o0c1O06LNveFwYdzgOnocw-1
+X-Mimecast-MFC-AGG-ID: o0c1O06LNveFwYdzgOnocw_1796567115
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9210ad74fdeso46344296d6.0
+        for <iommu@lists.linux.dev>; Sun, 06 Dec 2026 06:25:15 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796567115; x=1797171915;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8G+dcQrhVYixZGEC7WUBfxqrFrFrSLOZfcA1E+dOP5E=;
+        b=O4NjkQreifyd7RGFzaLuC0CQz8OkIuSbtL+rwFkByQ3IQXGi2KjL7Ztekg4dqC+0DL
+         vVoKnb1ieOaJ5ro7kGCSC91SdPHsK3DJKT8ouQjeRalbbjuBYvlMOeqHwJLe16GpBwKJ
+         kmB0klbhD5OLA00Bfut2EilEhRlvhoYeWsJVLg4Hj4UXp1b7XPyAokgvCiLtzV1PYdlo
+         1G4PuVLzFIu+NdKD3eS/MQ3C+piRrHTmRCY33lRgQz42Z8lvpKfirBuXVX+Cbkn6gnfI
+         F32h9xFmay62ZkdSzhPjphHa2zu1garcgVLzJjmz8oAxAv2YPM1Xtm1dhN5Kodobz2pO
+         1DxA==
+X-Forwarded-Encrypted: i=1; AL+hErHavPCM1LAP/YQQi+WEK93IKKgfZi+Zu/7sKfuHaK724ysPgZYintSo5wFnYJmhQNJNY+bORQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEygH8uy31cWyhm3T3Z5hUIJPeVFcRzRybBtQOAvu4dFzVGJv+9
+	Wd9H7qBC2hUP2aorg8nE3VOT6YnlZOI2+3A4T6Jv1/+s7YVG3ltZIgE3bZQ6MXG6UT7+4qjxkLx
+	M3PQ1PQYRLuENQEfREtaQsb/aX6VP6xFTIIs8VIyz9RbYhsjDs0cdJzH4
+X-Gm-Gg: AZFdTZffzOH907vxkHkN84zO7f1uwPB3AzX5cyhe//jgP3oooVOXWdvv02UiPJiL5tv
+	Oj/2n/Dl/+5zeu5C6Xu63Yxozi9uxjyicY5NTszpVc6Z6iZpdNmtWdlpQP4lnEZiSaJrZHGNdRX
+	8uyLBOUdlne/i83i1tVLIq5tb3XkTtuGsap2QYa9umzcpOhsDhKau6VbgWTnoAnBjVkEiZJVrf6
+	wzVs8w9kIwzLcaBUyjKrplKAKsTlKtozgZrVPXs7jfEtghqajDXBODiV9lqDqdGB4gjlgXGyFtR
+	QNuGul0YGGojr+QRlkn5rYs5VH5lfj7FUqZToU0+pZPBiNzsIiKbFoyy1ez2iTpFK2BM2TPs7ap
+	Dc6s2XFmKMgOHl7Pk8Xli4/s6jZd5xaLTBs25ScYWI6wkTw5ZdvqCggYgNV9Zy/ifsjJ0XezpXe
+	ZCU39gj4Bhlf/rzQP6icN+wCx+haB4XkEs9rIbrdpnqjrDQ5Tw2d/kDDFjFM7rXenX4aYIvA==
+X-Received: by 2002:a05:6214:4b0f:b0:921:1e9b:a7a9 with SMTP id 6a1803df08f44-921e2472dc7mr129724816d6.42.1796567114781;
+        Sun, 06 Dec 2026 06:25:14 -0800 (PST)
+X-Received: by 2002:a05:6214:4b0f:b0:921:1e9b:a7a9 with SMTP id 6a1803df08f44-921e2472dc7mr129724246d6.42.1796567114070;
+        Sun, 06 Dec 2026 06:25:14 -0800 (PST)
+Received: from loberman-thinkpadp1gen5.rmtusma.csb ([2600:6c65:2440:d8c:929c:b769:6def:faa3])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05934e1sm69728596d6.24.2026.12.06.06.25.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:25:13 -0800 (PST)
+Message-ID: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+From: Laurence Oberman <loberman@redhat.com>
+To: Tobias Laas <tobias.laas@posteo.de>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu
+ <baolu.lu@linux.dev>,  Bart Van Assche <bvanassche@acm.org>, Lu Baolu
+ <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+ <joro@8bytes.org>, 70sp <70sp@protonmail.com>, Damien Le Moal
+ <dlemoal@kernel.org>,  Jens Axboe <axboe@kernel.dk>,
+ regressions@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org,  David Woodhouse <dwmw2@infradead.org>, Will
+ Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,  Johnathan
+ Chan <johnathanc@novasilicon.dev>
+Date: Sun, 06 Dec 2026 09:25:11 -0500
+In-Reply-To: <8be5db5c24af59ff7f83a1b9de978953@posteo.de>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+	 <awSs5Cw3hFkf4O4T@ryzen>
+	 <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
+	 <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
+	 <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
+	 <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
+	 <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
+	 <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
+	 <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
+	 <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+	 <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
+	 <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com>
+	 <8be5db5c24af59ff7f83a1b9de978953@posteo.de>
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -59,402 +128,511 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 06 Dec 2026 13:06:10 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu
- <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu
- <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
- <joro@8bytes.org>, 70sp <70sp@protonmail.com>, Damien Le Moal
- <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- regressions@lists.linux.dev, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will
- Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan
- <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
- "block: Increase =?UTF-8?Q?BLK=5FDEF=5FMAX=5FSECTORS=5FCAP=22=20=28=36=2E?=
- =?UTF-8?Q?=31=37-rc=31=29?=
-In-Reply-To: <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
- <awSs5Cw3hFkf4O4T@ryzen>
- <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
- <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
- <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
- <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
- <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
- <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
- <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
- <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
- <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
- <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com>
-Message-ID: <8be5db5c24af59ff7f83a1b9de978953@posteo.de>
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: VqMvpaEN5ID6PggQhZYoxWX93eV2AGxLsnp4IJUNiuk_1796567115
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Am 04.12.2026 14:22 schrieb Laurence Oberman:
-> On Fri, 2026-12-04 at 12:47 +0000, Tobias Laas wrote:
->> Am 4. Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis
->> <regressions@leemhuis.info>:
->> > On 12/1/26 10:04, Baolu Lu wrote:
->> > > On 11/26/26 07:27, Bart Van Assche wrote:
->> > > > On 11/25/26 2:51 PM, 70sp wrote:
->> > > > > as I mentioned in the referenced regression thread I
->> > > > > reported, the
->> > > > > patch I sent out was basically an example to show that it
->> > > > > works for
->> > > > > my use case. I wrote that I don't think the patch is ideal
->> > > > > (in fact,
->> > > > > I think it's an absolutely terrible solution to fix this).
->> > > > > This is
->> > > > > also the reason, why I just sent it as a snippet of code.
->> > > > >
->> > > > > Please take a look at the code before the regression started
->> > > > > to
->> > > > > occur. It was implemented universally. These vibe coded
->> > > > > patches are
->> > > > > horrible compared to the original code. We are literally
->> > > > > making an
->> > > > > exemption for a specific CPU in a place where it shouldn't
->> > > > > be. The
->> > > > > actual correct solution would be to make a patch which works
->> > > > > similarly to the pre-regression state.
->> > > > >
->> > > > > If we are going to merge something that is made by a LLM we
->> > > > > should
->> > > > > at least make it good. Ideally made by an actual human.
->> > > > (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned
->> > > > in the
->> > > > Fixes: tag)
->> > > >
->> > > > Is a better solution possible than the patch "iommu/vt-d:
->> > > > Disable
->> > > > superpages on Haswell with integrated graphics" I posted here:
->> > > > https://lore.kernel.org/linux-block/
->> > > > uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
->> > > > Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
->> > > > Qs1eAg5zbDP0s58=3D@protonmail.com/T/
->> > > > #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
->> > >
->> > > I noticed that there is a similar fix here
->> > >
->> > > https://lore.kernel.org/linux-iommu/20260929151832.80069-1-
->> > > johnathanc@novasilicon.dev/
->> >
->> > I might have missed something, but it looks like this is stalled
->> > again.
->> > And no wonder, even I feel uncertain here, as there are multiple
->> > threads
->> > and fixes (some of them similar) for the problem. Will likely be
->> > similar
->> > for maintainers, so I suspect none will take a closer look at those
->> > fixes unless someone re-submits one as the agreed on path forward
->> > freshly, containing all Reported-by and Links to earlier
->> > discussions
->> > (the one from Bart gets close already from what I see, unless I
->> > missed/misunderstood something, which is quite possible).
->> >
->> > Baolu Lu, could you maybe take care of this, given that you
->> > authored the
->> > culprit, even if that was quite a while ago? Unless somebody has a
->> > better idea.
->> Hi Thorsten,
->>=20
->> I am afraid it is not clear yet whether superpages also need to be
->> disabled when the iGFX is disabled.
->> Please bear with me. I would like to test this over the weekend.
->>=20
->> Best regards,
->> Tobias Laas
->>=20
->> > Ciao, Thorsten
+On Sun, 2026-12-06 at 13:06 +0000, Tobias Laas wrote:
+> Am 04.12.2026 14:22 schrieb Laurence Oberman:
+> > On Fri, 2026-12-04 at 12:47 +0000, Tobias Laas wrote:
+> > > Am 4. Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis
+> > > <regressions@leemhuis.info>:
+> > > > On 12/1/26 10:04, Baolu Lu wrote:
+> > > > > On 11/26/26 07:27, Bart Van Assche wrote:
+> > > > > > On 11/25/26 2:51 PM, 70sp wrote:
+> > > > > > > as I mentioned in the referenced regression thread I
+> > > > > > > reported, the
+> > > > > > > patch I sent out was basically an example to show that it
+> > > > > > > works for
+> > > > > > > my use case. I wrote that I don't think the patch is
+> > > > > > > ideal
+> > > > > > > (in fact,
+> > > > > > > I think it's an absolutely terrible solution to fix
+> > > > > > > this).
+> > > > > > > This is
+> > > > > > > also the reason, why I just sent it as a snippet of code.
+> > > > > > >=20
+> > > > > > > Please take a look at the code before the regression
+> > > > > > > started
+> > > > > > > to
+> > > > > > > occur. It was implemented universally. These vibe coded
+> > > > > > > patches are
+> > > > > > > horrible compared to the original code. We are literally
+> > > > > > > making an
+> > > > > > > exemption for a specific CPU in a place where it
+> > > > > > > shouldn't
+> > > > > > > be. The
+> > > > > > > actual correct solution would be to make a patch which
+> > > > > > > works
+> > > > > > > similarly to the pre-regression state.
+> > > > > > >=20
+> > > > > > > If we are going to merge something that is made by a LLM
+> > > > > > > we
+> > > > > > > should
+> > > > > > > at least make it good. Ideally made by an actual human.
+> > > > > > (+Lu, Jason and Joerg, signers/reviewers of the patch
+> > > > > > mentioned
+> > > > > > in the
+> > > > > > Fixes: tag)
+> > > > > >=20
+> > > > > > Is a better solution possible than the patch "iommu/vt-d:
+> > > > > > Disable
+> > > > > > superpages on Haswell with integrated graphics" I posted
+> > > > > > here:
+> > > > > > https://lore.kernel.org/linux-block/
+> > > > > > uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
+> > > > > > Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
+> > > > > > Qs1eAg5zbDP0s58=3D@protonmail.com/T/
+> > > > > > #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
+> > > > >=20
+> > > > > I noticed that there is a similar fix here
+> > > > >=20
+> > > > > https://lore.kernel.org/linux-iommu/20260929151832.80069-1-
+> > > > > johnathanc@novasilicon.dev/
+> > > >=20
+> > > > I might have missed something, but it looks like this is
+> > > > stalled
+> > > > again.
+> > > > And no wonder, even I feel uncertain here, as there are
+> > > > multiple
+> > > > threads
+> > > > and fixes (some of them similar) for the problem. Will likely
+> > > > be
+> > > > similar
+> > > > for maintainers, so I suspect none will take a closer look at
+> > > > those
+> > > > fixes unless someone re-submits one as the agreed on path
+> > > > forward
+> > > > freshly, containing all Reported-by and Links to earlier
+> > > > discussions
+> > > > (the one from Bart gets close already from what I see, unless I
+> > > > missed/misunderstood something, which is quite possible).
+> > > >=20
+> > > > Baolu Lu, could you maybe take care of this, given that you
+> > > > authored the
+> > > > culprit, even if that was quite a while ago? Unless somebody
+> > > > has a
+> > > > better idea.
+> > > Hi Thorsten,
+> > >=20
+> > > I am afraid it is not clear yet whether superpages also need to
+> > > be
+> > > disabled when the iGFX is disabled.
+> > > Please bear with me. I would like to test this over the weekend.
+> > >=20
+> > > Best regards,
+> > > Tobias Laas
+> > >=20
+> > > > Ciao, Thorsten
+> >=20
+> > Hi Tobias,
+> >=20
+> > Thanks, that is a useful thing to settle, because Bart's
+> > generalized
+> > patch keys on the iGPU being present: with the iGPU disabled in
+> > BIOS,
+> > 00:02.0 normally disappears and the quirk does not trigger, so
+> > superpages stay enabled.
+> >=20
+> > A suggested test, so the result answers the question directly:
+> >=20
+> > =C2=A0 1. Disable the iGPU in BIOS, boot an unpatched kernel with
+> > =C2=A0=C2=A0=C2=A0=C2=A0 intel_iommu=3Don (no sp_off) and the default 4=
+ MiB cap.
+> > =C2=A0 2. Capture:
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 dmesg | grep -E 'DMAR: (DRHD|dmar[=
+0-9])'
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 lspci -s 00:02.0
+> > =C2=A0=C2=A0=C2=A0=C2=A0 It would be interesting to see whether the BIO=
+S then drops the
+> > =C2=A0=C2=A0=C2=A0=C2=A0 igfx DRHD entirely and/or changes CAP.SLLPS on=
+ the remaining
+> > unit.
+> Hi Laurence,
 >=20
-> Hi Tobias,
->=20
-> Thanks, that is a useful thing to settle, because Bart's generalized
-> patch keys on the iGPU being present: with the iGPU disabled in BIOS,
-> 00:02.0 normally disappears and the quirk does not trigger, so
-> superpages stay enabled.
->=20
-> A suggested test, so the result answers the question directly:
->=20
->   1. Disable the iGPU in BIOS, boot an unpatched kernel with
->      intel_iommu=3Don (no sp_off) and the default 4 MiB cap.
->   2. Capture:
->        dmesg | grep -E 'DMAR: (DRHD|dmar[0-9])'
->        lspci -s 00:02.0
->      It would be interesting to see whether the BIOS then drops the
->      igfx DRHD entirely and/or changes CAP.SLLPS on the remaining unit.
-Hi Laurence,
-
-with Bart's patch (v1) applied and the igfx enabled, dmesg | grep DMAR=20
-shows:
-[    0.007882] ACPI: DMAR 0x00000000AD612860 0000B8 (v01 INTEL  BDW     =20
-00000001 INTL 00000001)
-[    0.007894] ACPI: Reserving DMAR table memory at [mem=20
-0xad612860-0xad612917]
-[    0.018342] DMAR: IOMMU enabled
-[    0.060021] DMAR: Host address width 39
-[    0.060023] DMAR: DRHD base: 0x000000fed90000 flags: 0x0
-[    0.060028] DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap=20
-c0000020660462 ecap f0101a
-[    0.060032] DMAR: DRHD base: 0x000000fed91000 flags: 0x1
-[    0.060036] DMAR: dmar1: reg_base_addr fed91000 ver 1:0 cap=20
-d2008c20660462 ecap f010da
-[    0.060039] DMAR: RMRR base: 0x000000ade9f000 end: 0x000000adeadfff
-[    0.060042] DMAR: RMRR base: 0x000000af000000 end: 0x000000bf1fffff
-[    0.060045] DMAR-IR: IOAPIC id 8 under DRHD base  0xfed91000 IOMMU 1
-[    0.060048] DMAR-IR: HPET id 0 under DRHD base 0xfed91000
-[    0.060050] DMAR-IR: x2apic is disabled because BIOS sets x2apic opt=20
-out bit.
-[    0.060051] DMAR-IR: Use 'intremap=3Dno_x2apic_optout' to override the=
+> with Bart's patch (v1) applied and the igfx enabled, dmesg | grep
+> DMAR=20
+> shows:
+> [=C2=A0=C2=A0=C2=A0 0.007882] ACPI: DMAR 0x00000000AD612860 0000B8 (v01 I=
+NTEL=C2=A0
+> BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=20
+> 00000001 INTL 00000001)
+> [=C2=A0=C2=A0=C2=A0 0.007894] ACPI: Reserving DMAR table memory at [mem=
 =20
-BIOS setting.
-[    0.060535] DMAR-IR: Enabled IRQ remapping in xapic mode
-[    2.264853] DMAR: No ATSR found
-[    2.264854] DMAR: No SATC found
-[    2.264857] DMAR: Disabling superpages on Haswell with integrated=20
-graphics
-[    2.264859] DMAR: dmar0: Using Queued invalidation
-[    2.264865] DMAR: dmar1: Using Queued invalidation
-[    2.267816] DMAR: Intel(R) Virtualization Technology for Directed I/O
-[    7.969686] i915 0000:00:02.0: [drm] DMAR active, disabling use of=20
-stolen memory
-and with the igfx disabled:
-[    0.007714] ACPI: DMAR 0x00000000CE612860 000080 (v01 INTEL  BDW     =20
-00000001 INTL 00000001)
-[    0.007725] ACPI: Reserving DMAR table memory at [mem=20
-0xce612860-0xce6128df]
-[    0.018851] DMAR: IOMMU enabled
-[    0.061424] DMAR: Host address width 39
-[    0.061426] DMAR: DRHD base: 0x000000fed90000 flags: 0x1
-[    0.061432] DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap=20
-d2008c20660462 ecap f010da
-[    0.061435] DMAR: RMRR base: 0x000000cee9f000 end: 0x000000ceeadfff
-[    0.061439] DMAR-IR: IOAPIC id 8 under DRHD base  0xfed90000 IOMMU 0
-[    0.061442] DMAR-IR: HPET id 0 under DRHD base 0xfed90000
-[    0.061444] DMAR-IR: x2apic is disabled because BIOS sets x2apic opt=20
-out bit.
-[    0.061445] DMAR-IR: Use 'intremap=3Dno_x2apic_optout' to override the=
+> 0xad612860-0xad612917]
+> [=C2=A0=C2=A0=C2=A0 0.018342] DMAR: IOMMU enabled
+> [=C2=A0=C2=A0=C2=A0 0.060021] DMAR: Host address width 39
+> [=C2=A0=C2=A0=C2=A0 0.060023] DMAR: DRHD base: 0x000000fed90000 flags: 0x=
+0
+> [=C2=A0=C2=A0=C2=A0 0.060028] DMAR: dmar0: reg_base_addr fed90000 ver 1:0=
+ cap=20
+> c0000020660462 ecap f0101a
+> [=C2=A0=C2=A0=C2=A0 0.060032] DMAR: DRHD base: 0x000000fed91000 flags: 0x=
+1
+> [=C2=A0=C2=A0=C2=A0 0.060036] DMAR: dmar1: reg_base_addr fed91000 ver 1:0=
+ cap=20
+> d2008c20660462 ecap f010da
+> [=C2=A0=C2=A0=C2=A0 0.060039] DMAR: RMRR base: 0x000000ade9f000 end:
+> 0x000000adeadfff
+> [=C2=A0=C2=A0=C2=A0 0.060042] DMAR: RMRR base: 0x000000af000000 end:
+> 0x000000bf1fffff
+> [=C2=A0=C2=A0=C2=A0 0.060045] DMAR-IR: IOAPIC id 8 under DRHD base=C2=A0 =
+0xfed91000 IOMMU
+> 1
+> [=C2=A0=C2=A0=C2=A0 0.060048] DMAR-IR: HPET id 0 under DRHD base 0xfed910=
+00
+> [=C2=A0=C2=A0=C2=A0 0.060050] DMAR-IR: x2apic is disabled because BIOS se=
+ts x2apic
+> opt=20
+> out bit.
+> [=C2=A0=C2=A0=C2=A0 0.060051] DMAR-IR: Use 'intremap=3Dno_x2apic_optout' =
+to override
+> the=20
+> BIOS setting.
+> [=C2=A0=C2=A0=C2=A0 0.060535] DMAR-IR: Enabled IRQ remapping in xapic mod=
+e
+> [=C2=A0=C2=A0=C2=A0 2.264853] DMAR: No ATSR found
+> [=C2=A0=C2=A0=C2=A0 2.264854] DMAR: No SATC found
+> [=C2=A0=C2=A0=C2=A0 2.264857] DMAR: Disabling superpages on Haswell with =
+integrated=20
+> graphics
+> [=C2=A0=C2=A0=C2=A0 2.264859] DMAR: dmar0: Using Queued invalidation
+> [=C2=A0=C2=A0=C2=A0 2.264865] DMAR: dmar1: Using Queued invalidation
+> [=C2=A0=C2=A0=C2=A0 2.267816] DMAR: Intel(R) Virtualization Technology fo=
+r Directed
+> I/O
+> [=C2=A0=C2=A0=C2=A0 7.969686] i915 0000:00:02.0: [drm] DMAR active, disab=
+ling use of
+> stolen memory
+> and with the igfx disabled:
+> [=C2=A0=C2=A0=C2=A0 0.007714] ACPI: DMAR 0x00000000CE612860 000080 (v01 I=
+NTEL=C2=A0
+> BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=20
+> 00000001 INTL 00000001)
+> [=C2=A0=C2=A0=C2=A0 0.007725] ACPI: Reserving DMAR table memory at [mem=
 =20
-BIOS setting.
-[    0.061727] DMAR-IR: Enabled IRQ remapping in xapic mode
-[    2.272842] DMAR: No ATSR found
-[    2.272844] DMAR: No SATC found
-[    2.272847] DMAR: dmar0: Using Queued invalidation
-[    2.273427] DMAR: Intel(R) Virtualization Technology for Directed I/O
-
-This means that when the igfx is disabled in the BIOS, it drops the=20
-corresponding DMAR unit entirely, but the capabilities stay the same.
-
->   3. Generate large I/O on the SATA SSD (normal boot plus a large
->      sequential read is enough; with hugepages, e.g.
->        fio --name=3Dsp --filename=3D/dev/sdX --direct=3D1 --readonly \
->            --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 \
->            --ioengine=3Dlibaio --runtime=3D30 --time_based
->      after echo 64 > /proc/sys/vm/nr_hugepages) and check for DMAR
->      fault reason 0x0c.
+> 0xce612860-0xce6128df]
+> [=C2=A0=C2=A0=C2=A0 0.018851] DMAR: IOMMU enabled
+> [=C2=A0=C2=A0=C2=A0 0.061424] DMAR: Host address width 39
+> [=C2=A0=C2=A0=C2=A0 0.061426] DMAR: DRHD base: 0x000000fed90000 flags: 0x=
+1
+> [=C2=A0=C2=A0=C2=A0 0.061432] DMAR: dmar0: reg_base_addr fed90000 ver 1:0=
+ cap=20
+> d2008c20660462 ecap f010da
+> [=C2=A0=C2=A0=C2=A0 0.061435] DMAR: RMRR base: 0x000000cee9f000 end:
+> 0x000000ceeadfff
+> [=C2=A0=C2=A0=C2=A0 0.061439] DMAR-IR: IOAPIC id 8 under DRHD base=C2=A0 =
+0xfed90000 IOMMU
+> 0
+> [=C2=A0=C2=A0=C2=A0 0.061442] DMAR-IR: HPET id 0 under DRHD base 0xfed900=
+00
+> [=C2=A0=C2=A0=C2=A0 0.061444] DMAR-IR: x2apic is disabled because BIOS se=
+ts x2apic
+> opt=20
+> out bit.
+> [=C2=A0=C2=A0=C2=A0 0.061445] DMAR-IR: Use 'intremap=3Dno_x2apic_optout' =
+to override
+> the=20
+> BIOS setting.
+> [=C2=A0=C2=A0=C2=A0 0.061727] DMAR-IR: Enabled IRQ remapping in xapic mod=
+e
+> [=C2=A0=C2=A0=C2=A0 2.272842] DMAR: No ATSR found
+> [=C2=A0=C2=A0=C2=A0 2.272844] DMAR: No SATC found
+> [=C2=A0=C2=A0=C2=A0 2.272847] DMAR: dmar0: Using Queued invalidation
+> [=C2=A0=C2=A0=C2=A0 2.273427] DMAR: Intel(R) Virtualization Technology fo=
+r Directed
+> I/O
 >=20
-> If that is clean, the quirk only needs to apply while the iGPU is
-> enabled, which matches the datasheet wording and Bart's v2. If it
-> still faults, the quirk would need to key on the platform rather than
-> on the presence of the iGPU.
-Yes this is clean: the quirk only needs to apply with the igfx enabled.
-To be honest, among the proposed patches, I like Johnathan's approach (=20
-https://lore.kernel.org/linux-iommu/20260929151832.80069-1-johnathanc@novas=
-ilicon.dev/=20
-) with the PCI fixup header best, because it runs earlier during boot=20
-than =C5=A0imon and Bart's approach:
-[    0.007754] ACPI: DMAR 0x00000000AD612860 0000B8 (v01 INTEL  BDW     =20
-00000001 INTL 00000001)
-[    0.007766] ACPI: Reserving DMAR table memory at [mem=20
-0xad612860-0xad612917]
-[    0.060655] DMAR: Host address width 39
-[    0.060657] DMAR: DRHD base: 0x000000fed90000 flags: 0x0
-[    0.060662] DMAR: dmar0: reg_base_addr fed90000 ver 1:0 cap=20
-c0000020660462 ecap f0101a
-[    0.060666] DMAR: DRHD base: 0x000000fed91000 flags: 0x1
-[    0.060670] DMAR: dmar1: reg_base_addr fed91000 ver 1:0 cap=20
-d2008c20660462 ecap f010da
-[    0.060673] DMAR: RMRR base: 0x000000ade9f000 end: 0x000000adeadfff
-[    0.060676] DMAR: RMRR base: 0x000000af000000 end: 0x000000bf1fffff
-[    0.060679] DMAR-IR: IOAPIC id 8 under DRHD base  0xfed91000 IOMMU 1
-[    0.060682] DMAR-IR: HPET id 0 under DRHD base 0xfed91000
-[    0.060684] DMAR-IR: x2apic is disabled because BIOS sets x2apic opt=20
-out bit.
-[    0.060685] DMAR-IR: Use 'intremap=3Dno_x2apic_optout' to override the=
+> This means that when the igfx is disabled in the BIOS, it drops the=20
+> corresponding DMAR unit entirely, but the capabilities stay the same.
+>=20
+> > =C2=A0 3. Generate large I/O on the SATA SSD (normal boot plus a large
+> > =C2=A0=C2=A0=C2=A0=C2=A0 sequential read is enough; with hugepages, e.g=
+.
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fio --name=3Dsp --filename=3D/dev/=
+sdX --direct=3D1 --readonly \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --rw=3Drea=
+d --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 \
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --ioengine=
+=3Dlibaio --runtime=3D30 --time_based
+> > =C2=A0=C2=A0=C2=A0=C2=A0 after echo 64 > /proc/sys/vm/nr_hugepages) and=
+ check for DMAR
+> > =C2=A0=C2=A0=C2=A0=C2=A0 fault reason 0x0c.
+> >=20
+> > If that is clean, the quirk only needs to apply while the iGPU is
+> > enabled, which matches the datasheet wording and Bart's v2. If it
+> > still faults, the quirk would need to key on the platform rather
+> > than
+> > on the presence of the iGPU.
+> Yes this is clean: the quirk only needs to apply with the igfx
+> enabled.
+> To be honest, among the proposed patches, I like Johnathan's approach
+> (=20
+> https://lore.kernel.org/linux-iommu/20260929151832.80069-1-johnathanc@nov=
+asilicon.dev/
+> =C2=A0
+> ) with the PCI fixup header best, because it runs earlier during boot
+> than =C5=A0imon and Bart's approach:
+> [=C2=A0=C2=A0=C2=A0 0.007754] ACPI: DMAR 0x00000000AD612860 0000B8 (v01 I=
+NTEL=C2=A0
+> BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=20
+> 00000001 INTL 00000001)
+> [=C2=A0=C2=A0=C2=A0 0.007766] ACPI: Reserving DMAR table memory at [mem=
 =20
-BIOS setting.
-[    0.061156] DMAR-IR: Enabled IRQ remapping in xapic mode
-[    0.209289] pci 0000:00:02.0: DMAR: Disabling IOMMU superpages
-[    2.268829] DMAR: No ATSR found
-[    2.268830] DMAR: No SATC found
-[    2.268832] DMAR: dmar0: Using Queued invalidation
-[    2.268838] DMAR: dmar1: Using Queued invalidation
-[    2.271780] DMAR: Intel(R) Virtualization Technology for Directed I/O
-[    7.012104] i915 0000:00:02.0: [drm] DMAR active, disabling use of=20
-stolen memory
-
-I have adapted it to match all Haswell igfx PCI IDs (see=20
-https://elixir.bootlin.com/linux/v7.4-rc2/source/include/drm/intel/pciids=
-=2Eh#L266=20
-) rather than the host bridge IDs, see below. I'd appreciate any=20
-feedback or suggestions for improvement.
-
-Best regards,
-Tobias Laas
-
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 5a2e705a2f2e..28ead5dfa009 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -4143,6 +4143,76 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
-0x2e30, quirk_iommu_rwbf);
-  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
-quirk_iommu_rwbf);
-  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
-quirk_iommu_rwbf);
-
-+static void quirk_iommu_no_superpage(struct pci_dev *dev)
-+{
-+	if (risky_device(dev))
-+		return;
-+	pci_info(dev, "Disabling IOMMU superpages\n");
-+	intel_iommu_superpage =3D 0;
-+}
-+
-+/* Haswell requires superpages to be disabled when integrated graphics=20
-is enabled */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A02,=20
-quirk_iommu_no_superpage); /* ULT GT1 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A06,=20
-quirk_iommu_no_superpage); /* ULT GT1 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0A,=20
-quirk_iommu_no_superpage); /* ULT GT1 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0B,=20
-quirk_iommu_no_superpage); /* ULT GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0E,=20
-quirk_iommu_no_superpage); /* ULX GT1 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0402,=20
-quirk_iommu_no_superpage); /* GT1 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0406,=20
-quirk_iommu_no_superpage); /* GT1 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040A,=20
-quirk_iommu_no_superpage); /* GT1 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040B,=20
-quirk_iommu_no_superpage); /* GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040E,=20
-quirk_iommu_no_superpage); /* GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C02,=20
-quirk_iommu_no_superpage); /* SDV GT1 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C06,=20
-quirk_iommu_no_superpage); /* SDV GT1 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0A,=20
-quirk_iommu_no_superpage); /* SDV GT1 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0B,=20
-quirk_iommu_no_superpage); /* SDV GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0E,=20
-quirk_iommu_no_superpage); /* SDV GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D02,=20
-quirk_iommu_no_superpage); /* CRW GT1 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D06,=20
-quirk_iommu_no_superpage); /* CRW GT1 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0A,=20
-quirk_iommu_no_superpage); /* CRW GT1 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0B,=20
-quirk_iommu_no_superpage); /* CRW GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0E,=20
-quirk_iommu_no_superpage); /* CRW GT1 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A12,=20
-quirk_iommu_no_superpage); /* ULT GT2 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A16,=20
-quirk_iommu_no_superpage); /* ULT GT2 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1A,=20
-quirk_iommu_no_superpage); /* ULT GT2 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1B,=20
-quirk_iommu_no_superpage); /* ULT GT2 reserved */\
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1E,=20
-quirk_iommu_no_superpage); /* ULX GT2 mobile */\
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0412,=20
-quirk_iommu_no_superpage); /* GT2 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0416,=20
-quirk_iommu_no_superpage); /* GT2 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041A,=20
-quirk_iommu_no_superpage); /* GT2 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041B,=20
-quirk_iommu_no_superpage); /* GT2 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041E,=20
-quirk_iommu_no_superpage); /* GT2 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C12,=20
-quirk_iommu_no_superpage); /* SDV GT2 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C16,=20
-quirk_iommu_no_superpage); /* SDV GT2 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1A,=20
-quirk_iommu_no_superpage); /* SDV GT2 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1B,=20
-quirk_iommu_no_superpage); /* SDV GT2 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1E,=20
-quirk_iommu_no_superpage); /* SDV GT2 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D12,=20
-quirk_iommu_no_superpage); /* CRW GT2 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D16,=20
-quirk_iommu_no_superpage); /* CRW GT2 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1A,=20
-quirk_iommu_no_superpage); /* CRW GT2 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1B,=20
-quirk_iommu_no_superpage); /* CRW GT2 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1E,=20
-quirk_iommu_no_superpage); /* CRW GT2 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A22,=20
-quirk_iommu_no_superpage); /* ULT GT3 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A26,=20
-quirk_iommu_no_superpage); /* ULT GT3 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2A,=20
-quirk_iommu_no_superpage); /* ULT GT3 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2B,=20
-quirk_iommu_no_superpage); /* ULT GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2E,=20
-quirk_iommu_no_superpage); /* ULT GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0422,=20
-quirk_iommu_no_superpage); /* GT3 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0426,=20
-quirk_iommu_no_superpage); /* GT3 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042A,=20
-quirk_iommu_no_superpage); /* GT3 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042B,=20
-quirk_iommu_no_superpage); /* GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042E,=20
-quirk_iommu_no_superpage); /* GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C22,=20
-quirk_iommu_no_superpage); /* SDV GT3 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C26,=20
-quirk_iommu_no_superpage); /* SDV GT3 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2A,=20
-quirk_iommu_no_superpage); /* SDV GT3 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2B,=20
-quirk_iommu_no_superpage); /* SDV GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2E,=20
-quirk_iommu_no_superpage); /* SDV GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D22,=20
-quirk_iommu_no_superpage); /* CRW GT3 desktop */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D26,=20
-quirk_iommu_no_superpage); /* CRW GT3 mobile */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2A,=20
-quirk_iommu_no_superpage); /* CRW GT3 server */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2B,=20
-quirk_iommu_no_superpage); /* CRW GT3 reserved */
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2E,=20
-quirk_iommu_no_superpage); /* CRW GT3 reserved */
-+
-  #define GGC 0x52
-  #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
-  #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
-
-
-> I'm building Bart's generalized version now and will confirm it is a
-> no-op on a non-affected platform (Coffee Lake, both DRHDs report
-> SLLPS =3D 2M|1G), as I did for the first version.
+> 0xad612860-0xad612917]
+> [=C2=A0=C2=A0=C2=A0 0.060655] DMAR: Host address width 39
+> [=C2=A0=C2=A0=C2=A0 0.060657] DMAR: DRHD base: 0x000000fed90000 flags: 0x=
+0
+> [=C2=A0=C2=A0=C2=A0 0.060662] DMAR: dmar0: reg_base_addr fed90000 ver 1:0=
+ cap=20
+> c0000020660462 ecap f0101a
+> [=C2=A0=C2=A0=C2=A0 0.060666] DMAR: DRHD base: 0x000000fed91000 flags: 0x=
+1
+> [=C2=A0=C2=A0=C2=A0 0.060670] DMAR: dmar1: reg_base_addr fed91000 ver 1:0=
+ cap=20
+> d2008c20660462 ecap f010da
+> [=C2=A0=C2=A0=C2=A0 0.060673] DMAR: RMRR base: 0x000000ade9f000 end:
+> 0x000000adeadfff
+> [=C2=A0=C2=A0=C2=A0 0.060676] DMAR: RMRR base: 0x000000af000000 end:
+> 0x000000bf1fffff
+> [=C2=A0=C2=A0=C2=A0 0.060679] DMAR-IR: IOAPIC id 8 under DRHD base=C2=A0 =
+0xfed91000 IOMMU
+> 1
+> [=C2=A0=C2=A0=C2=A0 0.060682] DMAR-IR: HPET id 0 under DRHD base 0xfed910=
+00
+> [=C2=A0=C2=A0=C2=A0 0.060684] DMAR-IR: x2apic is disabled because BIOS se=
+ts x2apic
+> opt=20
+> out bit.
+> [=C2=A0=C2=A0=C2=A0 0.060685] DMAR-IR: Use 'intremap=3Dno_x2apic_optout' =
+to override
+> the=20
+> BIOS setting.
+> [=C2=A0=C2=A0=C2=A0 0.061156] DMAR-IR: Enabled IRQ remapping in xapic mod=
+e
+> [=C2=A0=C2=A0=C2=A0 0.209289] pci 0000:00:02.0: DMAR: Disabling IOMMU sup=
+erpages
+> [=C2=A0=C2=A0=C2=A0 2.268829] DMAR: No ATSR found
+> [=C2=A0=C2=A0=C2=A0 2.268830] DMAR: No SATC found
+> [=C2=A0=C2=A0=C2=A0 2.268832] DMAR: dmar0: Using Queued invalidation
+> [=C2=A0=C2=A0=C2=A0 2.268838] DMAR: dmar1: Using Queued invalidation
+> [=C2=A0=C2=A0=C2=A0 2.271780] DMAR: Intel(R) Virtualization Technology fo=
+r Directed
+> I/O
+> [=C2=A0=C2=A0=C2=A0 7.012104] i915 0000:00:02.0: [drm] DMAR active, disab=
+ling use of
+> stolen memory
 >=20
-> Regards,
-> Laurence
+> I have adapted it to match all Haswell igfx PCI IDs (see=20
+> https://elixir.bootlin.com/linux/v7.4-rc2/source/include/drm/intel/pciids=
+.h#L266
+> =C2=A0
+> ) rather than the host bridge IDs, see below. I'd appreciate any=20
+> feedback or suggestions for improvement.
+>=20
+> Best regards,
+> Tobias Laas
+>=20
+> diff --git a/drivers/iommu/intel/iommu.c
+> b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..28ead5dfa009 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -4143,6 +4143,76 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
+> 0x2e30, quirk_iommu_rwbf);
+> =C2=A0 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
+> quirk_iommu_rwbf);
+> =C2=A0 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
+> quirk_iommu_rwbf);
+>=20
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +=09if (risky_device(dev))
+> +=09=09return;
+> +=09pci_info(dev, "Disabling IOMMU superpages\n");
+> +=09intel_iommu_superpage =3D 0;
+> +}
+> +
+> +/* Haswell requires superpages to be disabled when integrated
+> graphics=20
+> is enabled */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A02,=20
+> quirk_iommu_no_superpage); /* ULT GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A06,=20
+> quirk_iommu_no_superpage); /* ULT GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0A,=20
+> quirk_iommu_no_superpage); /* ULT GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0B,=20
+> quirk_iommu_no_superpage); /* ULT GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0E,=20
+> quirk_iommu_no_superpage); /* ULX GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0402,=20
+> quirk_iommu_no_superpage); /* GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0406,=20
+> quirk_iommu_no_superpage); /* GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040A,=20
+> quirk_iommu_no_superpage); /* GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040B,=20
+> quirk_iommu_no_superpage); /* GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040E,=20
+> quirk_iommu_no_superpage); /* GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C02,=20
+> quirk_iommu_no_superpage); /* SDV GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C06,=20
+> quirk_iommu_no_superpage); /* SDV GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0A,=20
+> quirk_iommu_no_superpage); /* SDV GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0B,=20
+> quirk_iommu_no_superpage); /* SDV GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0E,=20
+> quirk_iommu_no_superpage); /* SDV GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D02,=20
+> quirk_iommu_no_superpage); /* CRW GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D06,=20
+> quirk_iommu_no_superpage); /* CRW GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0A,=20
+> quirk_iommu_no_superpage); /* CRW GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0B,=20
+> quirk_iommu_no_superpage); /* CRW GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0E,=20
+> quirk_iommu_no_superpage); /* CRW GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A12,=20
+> quirk_iommu_no_superpage); /* ULT GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A16,=20
+> quirk_iommu_no_superpage); /* ULT GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1A,=20
+> quirk_iommu_no_superpage); /* ULT GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1B,=20
+> quirk_iommu_no_superpage); /* ULT GT2 reserved */\
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1E,=20
+> quirk_iommu_no_superpage); /* ULX GT2 mobile */\
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0412,=20
+> quirk_iommu_no_superpage); /* GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0416,=20
+> quirk_iommu_no_superpage); /* GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041A,=20
+> quirk_iommu_no_superpage); /* GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041B,=20
+> quirk_iommu_no_superpage); /* GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041E,=20
+> quirk_iommu_no_superpage); /* GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C12,=20
+> quirk_iommu_no_superpage); /* SDV GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C16,=20
+> quirk_iommu_no_superpage); /* SDV GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1A,=20
+> quirk_iommu_no_superpage); /* SDV GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1B,=20
+> quirk_iommu_no_superpage); /* SDV GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1E,=20
+> quirk_iommu_no_superpage); /* SDV GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D12,=20
+> quirk_iommu_no_superpage); /* CRW GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D16,=20
+> quirk_iommu_no_superpage); /* CRW GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1A,=20
+> quirk_iommu_no_superpage); /* CRW GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1B,=20
+> quirk_iommu_no_superpage); /* CRW GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1E,=20
+> quirk_iommu_no_superpage); /* CRW GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A22,=20
+> quirk_iommu_no_superpage); /* ULT GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A26,=20
+> quirk_iommu_no_superpage); /* ULT GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2A,=20
+> quirk_iommu_no_superpage); /* ULT GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2B,=20
+> quirk_iommu_no_superpage); /* ULT GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2E,=20
+> quirk_iommu_no_superpage); /* ULT GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0422,=20
+> quirk_iommu_no_superpage); /* GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0426,=20
+> quirk_iommu_no_superpage); /* GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042A,=20
+> quirk_iommu_no_superpage); /* GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042B,=20
+> quirk_iommu_no_superpage); /* GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042E,=20
+> quirk_iommu_no_superpage); /* GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C22,=20
+> quirk_iommu_no_superpage); /* SDV GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C26,=20
+> quirk_iommu_no_superpage); /* SDV GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2A,=20
+> quirk_iommu_no_superpage); /* SDV GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2B,=20
+> quirk_iommu_no_superpage); /* SDV GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2E,=20
+> quirk_iommu_no_superpage); /* SDV GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D22,=20
+> quirk_iommu_no_superpage); /* CRW GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D26,=20
+> quirk_iommu_no_superpage); /* CRW GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2A,=20
+> quirk_iommu_no_superpage); /* CRW GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2B,=20
+> quirk_iommu_no_superpage); /* CRW GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2E,=20
+> quirk_iommu_no_superpage); /* CRW GT3 reserved */
+> +
+> =C2=A0 #define GGC 0x52
+> =C2=A0 #define GGC_MEMORY_SIZE_MASK=09(0xf << 8)
+> =C2=A0 #define GGC_MEMORY_SIZE_NONE=09(0x0 << 8)
+>=20
+>=20
+> > I'm building Bart's generalized version now and will confirm it is
+> > a
+> > no-op on a non-affected platform (Coffee Lake, both DRHDs report
+> > SLLPS =3D 2M|1G), as I did for the first version.
+> >=20
+> > Regards,
+> > Laurence
+
+
+Hi Tobias, =C5=A0imon,
+
+Thanks Tobias, that settles the scope: with the iGPU disabled the
+BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
+superpages work. So the quirk only needs to apply while the iGPU is
+enabled, which both Bart's versions already do.
+
+=C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge to
+Rocket Lake: one possible explanation is that the requirement only
+matters when the igfx VT-d engine itself lacks superpage support, and
+that differs across generations. On Tobias's Haswell the igfx DRHD
+reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
+the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D 2M|1G
+(cap 1c0000c40660462), and the platform is not affected. If that
+holds, only generations where the igfx engine lacks superpages and the
+BIOS left them enabled on the default engine would show the problem.
+dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
+enabled would confirm or refute this.
+
+That is also the case for Bart's v2 checking the capabilities rather
+than CPU or device IDs: it covers any generation with that combination
+and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
+the Coffee Lake system: it does not trigger, superpages stay in use
+(2 MiB leaf PDEs confirmed via domain_translation_struct), and there
+are no DMAR or ATA errors.
+
+Tobias, on the PCI fixup approach: I don't think running earlier
+makes a functional difference, since intel_iommu_superpage is only
+consulted when paging domains are allocated, after intel_iommu_init().
+The capability check also cannot run from a header fixup: the DRHD
+device scopes are populated by dmar_dev_scope_init(), which walks the
+PCI devices after enumeration, so they are not available while the
+header fixups run. The ID list is precise for Haswell, but would miss
+other generations if their igfx engines also report SLLPS =3D 0. Small
+thing: two lines in your diff end with a stray backslash after the
+comment (0x0A1B and 0x0A1E).
+
+Lu, either approach fixes Tobias's system; it's your call which you
+prefer.
+
+Regards,
+Laurence
+
