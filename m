@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569619;
-	b=u9Zg9PzxN9RSMuuSosha9+eR9viZ4F5lBo/zLp/k5zJmiNCGf3ZGXF4q+UnXHpset8Ot
-	 wnI9dBQUT7JA31f/2ijMluu/Y7/Nfez2ssHtHAnaB9mZ/qFCi6SdhrgtJ+mGTh0ah07az
-	 AGbpd1GEmY1sEI4++dcPRCDn/SxvW5+QvN0BfzkGszvVYDM8vT8L2W8DR5q3Fh++1Fj0C
-	 zJNOhfkALO1lhnsg0avjJ/BB0a78swPOHxDEWrBqWRx/pxdCnJWonMPsVERbHx7OAB0Cg
-	 RLw79UHGNyJoXsL4WjWnvYCX6q4Mr8CeeEQNQgEtScP7AJgIdGqjuzRnhiqO2nC44UQ==
+	t=1796577050;
+	b=C+YzglYPXeL/ivIksPgw2gQrJ8LRFqixSooPRJOlqoSzLCqseeNHMFGH7JJkv0OQcudM
+	 Fx/RKxfQErVRql8IH9R7s2g4JbkXI/qdJthHJMivUJQiYz3CS7haqIaqG+w0vWd52u45q
+	 Vp31HX7/hJnpa++mrRgmJ5+/YmC7Rpv/q8+98Lke38BV6w/FVZJrA5FI2rdRb+Rt+8KPy
+	 AtL/BPzfJl2ZM4WIWvvlJ8wAyf2sxEzOYJcwTsDTvp/StRdobF1SbOI64yYWkJVa6iHqv
+	 yTbvlJi/1OB6UGlSvgCwlV1w3GYqVtH/y+idCq4plH9hhUm7j2uiPFk/9qYaJLqoETg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569619;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	b=OI+jUdB5b/oAQ7DF84fklfiX0RFOhh/jiMaBfMPtDjH8MSxrif6N92sn73lczPP15P6o
-	 Ke5F1M6kvIc00gAeT4R5+3fS5v/coSLqfLQFu0XedHBQ8n8N+0wF3JiVu1Htwu7sXXs68
-	 3sSvC2LyRrDS6EsHE9/Vv5A5ncQKXDbyet7YqdeR0gdvwltIvdgmH9innk3X9/l05fyaK
-	 SY8xtPMspilJCFKxs7h1SKqbFwsGH0WS8P8/vv397prFKhje0qIuR2Casy0D4fbG8ZIpm
-	 ZzqXCNOVJRUumdcg2wbhxua7rudBLm0P4N5frFhAsvZi1I18s8L16S0Q7XV2exXCB6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577050;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
+	b=I93Pm/E4QxSHDdjFkE+Drnzox9gLlEZwgUtc+UTbH2BWgVgZ5AcZ4462tK7VM/H0l3to
+	 J5tB+WRfUrhG7mptmxsj6PADuEnAlTA3R3tuTrKzb4+J8CprlerNqQT0+X2b4nszTjpPw
+	 NSYgoN4taoNbI07m79VdPsxwFTi8OU2goXORnI/QjD7k+gi45O/m25+d5p2Zk4HtH5ep2
+	 2dpHJ4KViTl7CHKY+mm0JIukJD9WZhenM/45g2Mc/HSIxe6KI53La/kEWPCuwu0yUdhPr
+	 uqbTAtxl2Q2hpz83AX1t2JAGfK2S0NURp+BKUkVGZFnVK3qqjtNxxjny+KnWccyIOMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.177
+Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C26606A322
-	for <iommu@lists.linux.dev>; Sun,  6 Dec 2026 15:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C26606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796569615; x=1796828815;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q14YN3yEj+T/i/lH+2YhXspntIvGd70G5FpA/NIPRKug9D6Z1zIxshbbRnkQrw9ia
-	 +eXgtI9BoT2Jiy74DcIPoSNeudYiQoUSLpGjnEwTbOHzJw20dXcrARQFNuH72X7dJx
-	 B+Gfmz5pMecHkCYZT5D4hmMNW0/zPq7U4nHiM10bq2vGddFjYQQSm/v9T/W/FBQu4a
-	 lW/uFfUnpMY1o8sDggtclwBuA0iyZ4yMwfoN2LZmyJyC13MZwGw24I827zz3F6Kti8
-	 sNj9SXiOz/FRt8njlvhha/E66qt9FI5guuzLkwD9JBYdYdVCF7CSpE5hy2sw07Fy3R
-	 NYi6zbfT4NqEQ==
-Date: Sun, 06 Dec 2026 15:06:49 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <-BEhKIOJnG7bGM6taIjvSstdtZyw1Tp4dMnqk1Ty20XoPE0HjoXgquXF-P0Q7O79Lroa15yOIFrZoP-arqnVStBku4oaHh5gEdDpouUbUEM=@protonmail.com>
-In-Reply-To: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: aee5c7eaaa14a43442e4d2db0cd2b0c27f9970ce
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2227C606A31F
+	for <iommu@lists.linux.dev>; Sun,  6 Dec 2026 17:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2227C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso1493085e0c.0
+        for <iommu@lists.linux.dev>; Sun, 06 Dec 2026 09:10:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796577049; x=1797181849;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
+        b=dkNmNfaqyvVqLRLm4K4vfwp8l5BYCltcO/C9dxdxC20snQzdSe/wXRzW7AewUg+Rfy
+         JK326KKGPgPYlzpFX8GmPlFa6CLK4hinzOfgZy3N3E3KjRr9jHGvTjLxuZXNa2VZRjhi
+         9+5DsjS1tPQdQ6uOd0fxabft0X3wQdIzkoZIH03SbASd19U8fXmK49BbusiNwf/Fsfva
+         2C7f+N6X8eVOY4Zq3MaNJ38bYrOFxOadEgMjmObAAb1MQijH0kRzgko/7uew6b52dw9c
+         A+iYjiDpZE2Hzw2UgxtFaJb/Ifkf4TuRndMTFG0l3ULtQ3KwKXRAL+o3K7e1LXH1Tifg
+         UBcw==
+X-Forwarded-Encrypted: i=1; AL+hErE+uZ5jphzDztfzRpGblttHFp9aupDJ1my0I8VgfpAvrJ0w/spYoCBxJ/ezqSIer75QKof5rw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uElPo22GxCa2HjUZ64/KnJf8t0aKcdw7c6SNfMuee1zFrKFSviq
+	yuszQtyG37tx7INbUbdpLxs8UrTHrcrxngE2D4am8qNqJuEQB6S8mFtI3Bf09FEO
+X-Gm-Gg: AZFdTZeyw8BhSp6W0hyTPfImdJnKonGSbAlUxs/4yBvv+YMWKDw93JQKfJEcXG0ny8/
+	Vb7YdyEYShadxEZwZha+dz/V7YTfmT0Jmh/BC2u6IBrFFzuVkF3u8atuGXd6ozAvNl9N8/bl75Q
+	59NICNL3HTVL3fqN4TNZ4VdreIJtSOtXcNDq6vQ/SHKShZGOFq7nsLdY2Q6TacU3UGAtKs91Qge
+	HIh/+sIc2pED5l3H+nTtiRI5jE0T6svKH23qX2BANkWlNkJoe1TwcYAE1puI4abKBYtiZlzksaI
+	XCdfXlQwelY7oFb3xkYocY6ITL+hRwxZ2/wMNg1Zvw/iwwl9qrqo97Zc7wNSEV6AE4WTBuX+jKn
+	KB/H3PVXmZoJ8C7XkXwOlThCbQAUuWjfySHQkRGC36Kzw1vuuRSAnJ/Wre3Is15XDMwM9wldOqh
+	6PQJZwBytFPZK5J5wQNKUFcRgN8HdsBcuiluXvb4l+zRpNFt72eyHMyL+vqvVmSsSUmBGeSmSLG
+	xWmYDaI2MfL+5Q5RWN19tHTf6bZXtZN5HC+oEWTYShGDjF+MFvO48JvVsy+ZFlFi6OHxEQdt1bN
+	X+qXTeQZVArxRLseeTRbiSC7GVmqSoQls3DUofFvZ8QXtnxY3ke89TNm6dYwXvxk8Q==
+X-Received: by 2002:a05:6122:6313:b0:5f0:3389:14ff with SMTP id 71dfb90a1353d-5f0338915e9mr1935000e0c.17.1796577048876;
+        Sun, 06 Dec 2026 09:10:48 -0800 (PST)
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com. [209.85.217.41])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d50987dsm5124461e0c.15.2026.12.06.09.10.48
+        for <iommu@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 09:10:48 -0800 (PST)
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7db1ef651e3so12262137.2
+        for <iommu@lists.linux.dev>; Sun, 06 Dec 2026 09:10:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEiAN1+qdvRDsRUyl1uz2dCLIhZjyIZ5xbIojPdz1+dnRriqviNZt0p+C/tEtKZV9aT83pqWA==@lists.linux.dev
+X-Received: by 2002:a05:6122:179c:b0:5ea:c722:b3a with SMTP id
+ 71dfb90a1353d-5f01cfa71e6mr7880764e0c.7.1796576596615; Sun, 06 Dec 2026
+ 09:03:16 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,80 +80,104 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 18:03:04 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
+X-Gm-Features: Aa3M54okaRYTOYzVCrKLcRHtLjgZ1WFjwdlwXxYT1fu5-sIdY3J6jFlBUyf-FSA
+Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
+Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Karol Wachowski <karol.wachowski@linux.intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Rodrigo Vivi <rodrigo.vivi@intel.com>, Matthew Brost <matthew.brost@intel.com>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Alex Williamson <alex@shazbot.org>, 
+	Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, dri-devel@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+	kvm@vger.kernel.org, iommu@lists.linux.dev, 
+	Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
+	Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
+	Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sunday, December 6th, 2026 at 3:25 PM, Laurence Oberman <loberman@redhat=
-.com> wrote:
-> Hi Tobias, =C5=A0imon,
->=20
-> Thanks Tobias, that settles the scope: with the iGPU disabled the
-> BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
-> superpages work. So the quirk only needs to apply while the iGPU is
-> enabled, which both Bart's versions already do.
->=20
-> =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge t=
-o
-> Rocket Lake: one possible explanation is that the requirement only
-> matters when the igfx VT-d engine itself lacks superpage support, and
-> that differs across generations. On Tobias's Haswell the igfx DRHD
-> reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
-> the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D 2M|1G
-> (cap 1c0000c40660462), and the platform is not affected. If that
-> holds, only generations where the igfx engine lacks superpages and the
-> BIOS left them enabled on the default engine would show the problem.
-> dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
-> enabled would confirm or refute this.
->=20
-> That is also the case for Bart's v2 checking the capabilities rather
-> than CPU or device IDs: it covers any generation with that combination
-> and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
-> the Coffee Lake system: it does not trigger, superpages stay in use
-> (2 MiB leaf PDEs confirmed via domain_translation_struct), and there
-> are no DMAR or ATA errors.
->=20
-> Tobias, on the PCI fixup approach: I don't think running earlier
-> makes a functional difference, since intel_iommu_superpage is only
-> consulted when paging domains are allocated, after intel_iommu_init().
-> The capability check also cannot run from a header fixup: the DRHD
-> device scopes are populated by dmar_dev_scope_init(), which walks the
-> PCI devices after enumeration, so they are not available while the
-> header fixups run. The ID list is precise for Haswell, but would miss
-> other generations if their igfx engines also report SLLPS =3D 0. Small
-> thing: two lines in your diff end with a stray backslash after the
-> comment (0x0A1B and 0x0A1E).
->=20
-> Lu, either approach fixes Tobias's system; it's your call which you
-> prefer.
->=20
-> Regards,
-> Laurence
+Hi Alistair,
 
-Hello Tobias and Laurence,
+On Tue, 1 Dec 2026 at 08:08, Alistair Popple <apopple@nvidia.com> wrote:
+> Currently the sg_table is used by dma-buf exporters to describe the
+> range of physical addresses to map to the DMA API. This is then passed
+> directly back to importers.
+>
+> This is problematic for a number of reasons. It exposes exporter side
+> information to importers and doesn't have the capability to describe
+> memory that isn't backed by struct page which is what MMIO such as PCI
+> BAR needs.
+>
+> Add the dma-shared-buf as a library to handle this. A new type to
+> replace the exporter's sg_table, struct dma_shared_buf, is added
+> to describe a range of physical regions for mapping by the library.
+> dma_shared_buf_map() can then be used to map this for a particular
+> device.
+>
+> The mapping function handles either direct P2P mappings using the PCI
+> peer-to-peer core if a p2pdma provider is listed, or system memory
+> otherwise. This allows dma-buf exporters to use common logic to
+> create mappings instead of open-coding it which is hard to get right,
+> especially for P2P cases with complex routing and IOMMU requirements.
+>
+> This is kept in a file of its own as none of it depends on a DMA-buf and
+> it could be a library elsewhere.
+>
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
 
-I think the issue with the documentation is that they just copy-pasted it. =
-The paragraph says "The processor supports the following added new Intel VT=
--d features", which is straight up wrong when the paragraph is the same for=
- 10 years.
+Thanks for your patch!
 
-I like the solution from Tobias because it should contain (hopefully) all a=
-ffected CPUs. From what I managed to find, it should be all types of Haswel=
-l CPUs and it looks like Tobias listed them all. Otherwise it's very readab=
-le and easily quirkable.
+> +/**
+> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
+> + *                        space
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @priv: For the owner of the list, which is whoever called
+> + *        dma_shared_buf_map() or built the list itself
+> + * @state: IOVA state when the list was linked into a single IOVA
+> + * @attrs: The DMA attributes the list was mapped with
+> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
+> + * @ranges: The DMA addresses covering the memory in order. For a mapped
+> + *          dma_shared_buf that is one entry per range of it, or a single
+> + *          entry when it was linked into one IOVA.
+> + *
+> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
+> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
+> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
+> + */
+> +struct dma_addr_list {
+> +       size_t size;
+> +       unsigned int nr_ranges;
+> +       void *priv;
+> +       struct dma_iova_state state;
+> +       unsigned long attrs;
+> +       bool bus_addr;
+> +       struct dma_addr_range ranges[] __counted_by(nr_ranges);
+> +};
 
-I found that all generations before Haswell (Ivy bridge and older) don't su=
-pport superpages at all and generations newer than Haswell (Broadwell and n=
-ewer) support superpages on both the iGPU VT-d unit and the default VT-d un=
-it. Haswell seems to be the only special one.
+Please keep nr_ranges and bus_addr together, to reduce holes.
 
-I had a solution in mind that would be universal, since the code is current=
-ly written in a way that doesn't work with different size superpages on dif=
-ferent VT-d units. It would check SLLPS on all DMAR units and if their capa=
-bilities wouldn't match, then it would disable superpages. I can't work on =
-this issue fast enough so I'll just let it be. If anybody thinks this might=
- be better I can make it though.
+Gr{oetje,eeting}s,
 
-Thanks to everybody.
+                        Geert
 
-Best regards,
-=C5=A0imon Posp=C3=ADchal
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
