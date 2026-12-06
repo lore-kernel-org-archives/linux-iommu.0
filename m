@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796536663;
-	b=xvK2jMxWMSBxwKh34aNRjyyn1AWy+llle7rcNY8YAXVbRxhrZzmFWs+uxOwEPHEM3gSf
-	 f8xN7exDhDEkVJShoj/Xzlnmbrs/OqbQTZwH07VEXyXD0pPAU0pF1XOQAoSLjd5SI8CAd
-	 lkBmTMyU7zLAdlN7ccRehuuPoWrpIWoYOuW6oRtWUAfpcAnCxkrnge4dMAq/WmoAFIKDg
-	 VpaRUQAy64/xX4Eta5YhOkXOmeAsn8pvWWhS8pMknDPmQH85PtbaDu40PhXDp/YqAwAmy
-	 LiqBkaVQJ0YFf9HG5ibSLB7jVsXlpdQrcUI9c1dgTydzOsWARWl3Htk3DAxOJiXECSA==
+	t=1796536664;
+	b=e+cxGJp5rtG3iGI7Uc1UsrEn5j5OOxpXlE+psb4R+iD5Hx+eGEE26ptT5qtdb9m8+yqp
+	 VjeROopk6pgC3cATnpNDoHrW4ak6J9sCqFZhdgDRGjaiXEHV2yt0GZtLiLeaV2dMQsJkL
+	 +moSQXEqt0lxFdtSn24jyXKMLFYxNG1ZJWGCUydXbPiZhACGFRrd/QHDU51osdyrbmfve
+	 FMuIyKZ/S+7AWytrKXdfJhNxWNt5flh8JEesostFQkf9msEhUSKI42sac9lHUNKMt4+oI
+	 +cP++hlY49Tuyu/76Q5gdJSIhhUY5bHGwjGwaffa6Bi2t9ZXAzZbw/+wP1wJFtYfGjw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536664;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rgGgiwSeYzHiuMXnDDPXJVBfF0vn/KJ0FFg8BqJUXBo=;
-	b=WJxclGaELH9eBKvXU76bwEWljIi2oSO7AR0wk0yA79X322O3zuX71VMccPmXCBOkSQ4i
-	 jvBxttnYYmL9PyM+sXl5/gQs+0XbHEd/bF0t7NWN3VmZghqoSITRLaGOAokuh1kaFNfR2
-	 JTu9bn4BZTqnlkRvWNXX/GQDZclodux+A8jCzObaSv2uqiLkorNeD4S4E6wy4zgMpzMz5
-	 BsHqfO3xnn0V6qBlQEoB6snW+0muyeGW6XIh9fwKw27ACdJH2tEaAmVsFrBEyPOVFeiC9
-	 QQgxokJCceMRyboGFV561bXgUA4BqjjlbNQpLOXC2WZvaqeV3x5RHyoxfUdqIts3/9w==
+	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
+	b=2XjuHM4fAZyrcAUcfjECK1s6an7yilZfz9xu9isoKOyMf1PVBOvFD201QXynKOQJ19wH
+	 /lJOG1iQPYTAcLqCDHSU3qaV7bjIzR2Sq/Df14eN39QQ4JoTWArVBD8eLxk77xmLjFijc
+	 asrq20ybE9bKxqHJAOxgIyGIQHZ0Ell17J2JcXR0iCaclIhxW2AVhsLnzOR7Fm2lDiM2t
+	 LGmmtwLz8jU5lwU8xveso6ow2/Hpf1jWUupKYPNw/RGPvKobvUrhA2NgX3hcwPDNkHPMc
+	 ODLqLM9w3n8HoRFhew1+/v0fc8cIa7JXtmcznbkXKANI0fiVD3JKzzp6lqPwTvWZ5HQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Xq6QyT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uq3HdBlG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C0F60A5BC3;
-	Sun,  6 Dec 2026 05:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4445760A5BE9;
+	Sun,  6 Dec 2026 05:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Xq6QyT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uq3HdBlG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536663;
-	b=xDZXkRatAdH/W5qt4tOyWeN7spyNRYpPB3dW7IOkzv6Q9u4F/EpbaXKrWQDRu+dquQ3T
-	 PTVt09oGKEjR6P/hgnHd5hhNexbuU5OG0ACXVZIWCh0wFgq0en7+QbqO8e1uWyZNDLbp4
-	 tWivkD0wjVsicc8NrdLYkXdNDkmRYdZdMM21WGB7pm9h7a4sYh8Y2vEjCG4Jr+cvUQ/hS
-	 V/J9UpEzy7DR6ZhhnwEltSqL7u1vTxmX9/pfuBJrgH7nyM0Kl6CfKQV1wTlDet2B+V2xI
-	 ySTjTw4EMJGhfJxiS+m/rcJfHBUUy/szwyNxZ3xNtIrYjTsh6byd2WY3c85QwVjvXeQ==
+	t=1796536664;
+	b=cdwgyijnLan1xoWjmKObkTn+Sjt9blZrJTgJQ9818YqYnO8oIFrMKbFTYoO9p1W/vI19
+	 RtOmOUyV+RONEmreFmvQCHuv6eQURTErKYWNm1thG3Ii72CfZH41C9eUQaxkbZRjkIPLz
+	 8Fp1ERjY/J9aEPTCnuMtozSNnz4/bcpyABju8zViltr3X6LkfEVfQdYaS1xHnt84lQADp
+	 0DhtptRiVmvwUHUtF7syFZnsR6uh+1BBAHjuOTowLKogZldietauhJAcjiBHRebGTzEIy
+	 3pFR7m5WYGs2bQXS2wjENGIPmNhw0wwHhed5xaRN/7lDd1CDkmqiiEInfeIdj9abJSA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536663;
+	c=relaxed/relaxed; t=1796536664;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rgGgiwSeYzHiuMXnDDPXJVBfF0vn/KJ0FFg8BqJUXBo=;
-	b=h/PUYNeEBxoVLM2VoZ2/tIV+Te1OrJkqVjHq9GnyM9bH0hh1tL4EevZ8N8gwwrenKkjl
-	 tqzlqxxHxgUEehux/wEZBXmykfM3AIh/hXfaNdprnf4uUSkJNZMMthkwZhKAulKXSVQia
-	 iPgzXFjY1mVJ+fC9OzgppwBoM8SdTlePHT1EkkfX7iBDrdUOuXymNp+4X6RNcmbDVyw9w
-	 5sjdEFo51MvUD7I5UkNQIeUvGsG5Y6gnTbzfMgRHO8SeOjSS/ytwzMVSdeUqMe4DNjPRz
-	 85aTQsv2AJYd6iKgT3AqqzHVBfjVR8pwrYJ5z15JD8ThZeDZLpGCfHrNrbdjwGfs2eA==
+	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
+	b=FtaPfgIuf4jaFwiea8HIymw0PcgVZgXcTgn3BvLiiCVqGu+PC278gS+HVajGadhMn9uB
+	 JhXfN3JVg2aP9Cn7dujyAca4scohg3qLt5tevTNArUQvkoOSL7aAfOVrbFHQUw1bbWgFt
+	 ixhTQoKV/NnVTzd+E/pcE0mxQlzCeZOJ9D/kiaCI4JK2aqzje1SIl+SDEK7jY62dm6H3X
+	 1pkjx0OcJNk/uB4wi/VBNW1sNTo6hNI8U2gtmhglQiDHq1SWmN6ax44cP4zuoKWt3ucJp
+	 9TcCXWTRYd2juIzJzPPvcB0sNelzVAuk304C/H2MRMUJLcPwn/LdAgOMIHt38Ii+jTA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3E9C81F00A18;
-	Sun,  6 Dec 2026 05:57:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8EFF71F00A1C;
+	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536663;
-	bh=rgGgiwSeYzHiuMXnDDPXJVBfF0vn/KJ0FFg8BqJUXBo=;
+	s=k20260515; t=1796536664;
+	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l3Xq6QyT0sg5xAWeqbmDKD7KqCVUBOafCGA0Boah8o4Sfz4peFwmcByPCBETT2oQ2
-	 Os42GTdpQ48bn5ddJ+8PGGw/ZvDGDQbroZbm84G2s7mLQeSGKVv5vHkvaaVZOAaVP+
-	 rp/3i+E7VnJQgYEhGI5jyR1FYV5oOyi+iLj5cFdYO+CDzxqWvVXWffZtzfWtvn1dLl
-	 oVUkSli1zESc3lGunGp2A8IeY55rNaUuawgGNr1bp30VlfIN4hdQjTeQg9HqWeYmhw
-	 en9tPqXqztJ0RppF6kgeEMX6Eyy7AOavGc28KnV8BjRhdeVDRaVG85dDkw4czLs3F1
-	 K/sGlEocOolqQ==
+	b=Uq3HdBlGf0bgJ/q1VB+HZ4Q5KFsuzSr9NgHsqdEJHtt4oMxq18aR1ZLLLxwCy9L4V
+	 OkL9HNAsVziqYTNb9CkoAgIGyccLwgbOJqsBFEouqnUJrQWT+g8Hl406SjyB7CGURy
+	 JlXEEYjcJ6lNcQHrFhJHbBdWxZCnmYkeM0UzCgDZHQJn9KDslC0qvfGd/0wumipvGT
+	 hHZj0xNspzMw12ljrru7uq4jBb0RF81TXF6bL1CNsATWqBQA38O+RQ2x+R1kepfH95
+	 fUDsyQDRTqOtkkeYskIuFmSvXOMuuEcHF9qnmRil/Yn1ZTQjiKOYEuITikyhgQL1x2
+	 8y2x6f7vEXhPQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9BC350647;
+	by lkml.kernel.org (Postfix) with ESMTP id 0BBE95063A;
 	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:51 +0000
-Subject: [PATCH v4 16/18] dt-bindings: media: rockchip-vpu: Add reset-names
+Date: Sun, 06 Dec 2026 05:57:47 +0000
+Subject: [PATCH v4 12/18] iommu/vsi: Deassert the reset lines on probe
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -83,7 +83,7 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-hantro-robust-v4-16-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-12-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -108,11 +108,11 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=915;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=1757;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=4CcLsq1ziNHnpJiobBQhx+OlzcOJfOKtooMHRyEOrCI=;
- b=MCwxewgc8zyNaJmTBY8I4/PJCeIyN+a8Lg/+ZIDDA51U416jogdtLf1EJalPfdT62RcnB1/hG
- ctUQGQjb9mTAlzKOoWjIFZQYE9/laJ2B8+VxEyJCn/eECv+S4aZO+6o
+ bh=7/YPVx4qDegy0I+GiqV2r/FsoZZRHAX+0GSiqjWtgfw=;
+ b=hk64fxfd+9KuGwzr+BOYYha/0GwX56u/WgK6m0mC0sfZID3WtyQ/saERtXPfxRuA8mq3gnkIH
+ OwrGXE8OXMLBs/OBAuEI1ojUM0dY5rTQIgMAheYkXO08/RcR27NT6Rq
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -123,32 +123,60 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The AV1 decoder driver resets only the AXI and APB lines of the core,
-not their bus interfaces. Name the lines so it can pick them.
+The RK3588 AV1 IOMMU shares its reset lines with the decoder, and its
+registers can't be accessed while they are asserted. It writes them on
+attach, before the decoder's probe deasserts the resets.
 
+Deassert the resets on probe. They are released exclusive controls,
+acquired only for that, so the decoder can still use them.
+
+Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- Documentation/devicetree/bindings/media/rockchip-vpu.yaml | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/iommu/vsi-iommu.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/rockchip-vpu.yaml b/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
-index 8c2501634080..533ee3eb20d2 100644
---- a/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
-+++ b/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
-@@ -79,6 +79,13 @@ properties:
-       - description: APB reset line
-       - description: APB bus interface unit reset line
+diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
+index 5dac20b143a5..a3ec2fe5ecd5 100644
+--- a/drivers/iommu/vsi-iommu.c
++++ b/drivers/iommu/vsi-iommu.c
+@@ -33,6 +33,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/reset.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
  
-+  reset-names:
-+    items:
-+      - const: axi
-+      - const: axi-biu
-+      - const: apb
-+      - const: apb-biu
+@@ -669,6 +670,7 @@ MODULE_DEVICE_TABLE(of, vsi_iommu_dt_ids);
+ static int vsi_iommu_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	struct reset_control *resets;
+ 	struct vsi_iommu *iommu;
+ 	int err;
+ 
+@@ -688,6 +690,20 @@ static int vsi_iommu_probe(struct platform_device *pdev)
+ 	if  (iommu->num_clocks < 0)
+ 		return iommu->num_clocks;
+ 
++	/* Shared with the decoder. */
++	resets = devm_reset_control_array_get(dev, RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
++	if (IS_ERR(resets))
++		return PTR_ERR(resets);
 +
- required:
-   - compatible
-   - reg
++	err = reset_control_acquire(resets);
++	if (err)
++		return err;
++
++	err = reset_control_deassert(resets);
++	reset_control_release(resets);
++	if (err)
++		return err;
++
+ 	err = clk_bulk_prepare(iommu->num_clocks, iommu->clocks);
+ 	if (err)
+ 		return err;
 
 -- 
 2.55.0
