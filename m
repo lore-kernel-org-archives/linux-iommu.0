@@ -1,66 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631628;
-	b=DLUu2EkBAbZtpJvXCr8jExJZ/mrn7QpDpXW2e45S9woez/T2OyhrNwGOv8qTk3N7P2e1
-	 OrzluovNFA+v9qfs8zRHoiyIhxuHsXUcou58WWoShW8L0BO67Ldu59647QiaiTuX1rbb4
-	 J2e9A+KzFuOxsXBZRQ1Bs2Itk4E7L21EyVLBqa6H8InEn/WKhJ6zBEagBHqS68y9qNGHn
-	 qaJW39xqNu2Z1T+LBJAvONvqgAWOOIJlv2fu6o5se4UfZ1bi+7j4v3sTKkxnT0iYnyQe6
-	 jl5ZWNLgYSIDl/SMTowQLJpQct+yNG3OZ6aUVelbSmO3n8tETiyX+hI+IGVWEv+MB9A==
+	t=1796635927;
+	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
+	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
+	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
+	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
+	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631628;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=6JQYLUaF+pUe1Db4nm6A+mNb0AKY4cE0zYHp6HRp4Xw=;
-	b=iaWbdp5kRHu+msgju1CIouyG5oufXOZumhMdKcNnbjEJlLV0bHkn+13KyvMtEFb41u3S
-	 gvg5T71ktIqdXXWwVc3r0GnJnRTE5+6qs2cH/lc3lbIVvnYmDKH2VbtM4jRQPHeUEiDxK
-	 kz719n2/9Dw0ugkiKlbFDVnWXPrjphasj38GLGIBhTSo4UBlnkY3pQUeBxb1tXqV2XBOd
-	 RCdhTu+r25uvlBHQA0sIBO7zJEUlh9XVzAT2eH6eB2qM1p5ClzXUnVJY+AtZiZ8bXdwoQ
-	 wj01L631QjArrSP2+4D8pZvjEOPF3d/sSyGxFao8tUbnk6w0donu1Sc/Jn+2T+gdLwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
+	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
+	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
+	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
+	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XxcS0Q9S;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A8AB606A31D
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 08:20:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A8AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
+	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XxcS0Q9S
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207082018euoutp029d5951547f832880f284f43c931e4d0e~u6vA8JqR81572115721euoutp02F
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 08:20:18 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207082018euoutp029d5951547f832880f284f43c931e4d0e~u6vA8JqR81572115721euoutp02F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796631618;
-	bh=6JQYLUaF+pUe1Db4nm6A+mNb0AKY4cE0zYHp6HRp4Xw=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=XxcS0Q9Sk/RzASmqZ+pfeJhfU83a6Jv5EqtCG1L5Mk01eDWOVL1LfQkyuZ4PRcpwt
-	 UdBFpOZVdrgPDxZs2E0jb4vOxpA+5UHn1fhJSW7HyoR8/NTke2zFUBp36fNsWDYzGG
-	 s378qMeS6EIBu+nTsemEmKMNdFeCSOaCsFjFshqM=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921~u6vAt_VI12669826698eucas1p12;
-	Mon,  7 Dec 2026 08:20:18 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207082018eusmtip10e042fff41966771b860fbe1074804d2~u6vAft_rV3055430554eusmtip1a;
-	Mon,  7 Dec 2026 08:20:18 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: iommu@lists.linux.dev (open list:DMA MAPPING HELPERS)
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Yajun Deng <yajun.deng@linux.dev>
-Subject: [PATCH] dma-contiguous: reject missing and empty CMA cmdline
- parameter values
-Date: Mon,  7 Dec 2026 09:20:04 +0100
-Message-ID: <20261207082006.2889138-1-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
+	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796635926;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
+	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
+	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
+	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
+	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
+	 nV7EIgUNxN8fg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
+In-Reply-To: <20261116144103.GU11319@unreal>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
+ <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
+ <20261116144103.GU11319@unreal>
+Date: Mon, 07 Dec 2026 15:01:52 +0530
+Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -70,67 +94,66 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921
-X-EPHeader: CA
-X-CMS-RootMailID: 20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921
-References: <CGME20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921@eucas1p1.samsung.com>
+Content-Type: text/plain
 
-The early parameter parser passes NULL to callbacks when a command-line
-parameter has no equals sign. Passing numa_cma or cma_pernuma without a
-value therefore causes a NULL pointer dereference during early boot.
+Leon Romanovsky <leon@kernel.org> writes:
 
-Reject both missing and empty values for all three CMA related
-parameters before parsing them. Also rely on the early parameter
-parser's malformed option warning instead of printing a second message
-for the 'cma' parameter.
+> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
+>> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
+>> > > +static inline bool
+>> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
+>> > > +{
+>> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
+>> > > +
+>> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
+>> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
+>> > > +}
+>> > > +
+>> > 
+>> > Could you clarify how this series will work alongside device acceptance
+>> > and private-memory access?
+>> > 
+>> > In particular, what should callers of device_cc_accepted() use under
+>> > this model?
+>> 
+>> Who is calling device_cc_accepted? I thought we were keeping that
+>> internal to the DMA PI?
+>> 
+>> > My understanding is that trust describes the operating
+>> > policy, not TDISP acceptance or DMA access to private memory.
+>> 
+>> Right.
+>> 
+>> > Therefore,
+>> > neither FULL nor ADVERSARY alone indicates whether a device can access
+>> > private memory?
+>> 
+>> Right.
+>> 
+>> Once you turn on TDISP you effectively activate DMA, just like turning
+>> on the IOMMU.
+>> 
+>> Userspace then gets to choose how the rest of the system behavess. You
+>> can still run a strict viommu with an adversarial driver even if you
+>> enabled TDISP and can DMA to all memory.
+>> 
+>> I don't know if many people would choose that combination, but it is
+>> there.
+>> 
+>> > You also mention that once a trust level other than DISABLED is set, it
+>> > cannot be changed during the device's lifetime. If a device initially
+>> > operates in ADVERSARY mode and later attestation justifies FULL
+>> > operation, is that transition intentionally unsupported for the existing
+>> > device object? As documented, unbind/rebind and reset preserve the
+>> > committed level.
+>> 
+>> I think it should only be for the duration of a bound driver?
+>
+> For now, I decided to disallow state changes because the IOMMU may outlive the
+> bound device. Unbinding does not fully reset the device, so we must quiesce it
+> to ensure complete security.
+>
 
-Fixes: bf29bfaa5490 ("dma-contiguous: support numa CMA for specified node")
-Closes: https://sashiko.dev/#/bug/linux-0f8b196f-a479-4d59-99de-d062d235cff0
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
- kernel/dma/contiguous.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Can we allow this when the guest has no IOMMU and uses dma-direct instead?
 
-diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-index 90937dc7c627..e44869407ff4 100644
---- a/kernel/dma/contiguous.c
-+++ b/kernel/dma/contiguous.c
-@@ -102,10 +102,8 @@ static phys_addr_t limit_cmdline __initdata;
- 
- static int __init early_cma(char *p)
- {
--	if (!p) {
--		pr_err("Config string not provided\n");
-+	if (!p || !*p)
- 		return -EINVAL;
--	}
- 
- 	size_cmdline = memparse(p, &p);
- 	if (*p != '@')
-@@ -144,6 +142,9 @@ static int __init early_numa_cma(char *p)
- 	phys_addr_t size;
- 	char *s = p;
- 
-+	if (!p || !*p)
-+		return -EINVAL;
-+
- 	while (*s) {
- 		if (sscanf(s, "%lu%n", &node, &count) != 1)
- 			break;
-@@ -172,6 +173,9 @@ early_param("numa_cma", early_numa_cma);
- 
- static int __init early_cma_pernuma(char *p)
- {
-+	if (!p || !*p)
-+		return -EINVAL;
-+
- 	pernuma_size_bytes = memparse(p, &p);
- 	numa_cma_configured = true;
- 	return 0;
--- 
-2.43.0
-
+-aneesh
