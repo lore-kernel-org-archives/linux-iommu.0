@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668083;
-	b=rYTOySfRWbargT7ZoMY6HVBQeBvu1xX+0V0ulddheOdLDIGE2KkUHwCykCHlKMbbMGWP
-	 SgyOq7nXb73/UCTQB27tbh5RFQFBD338CTarQK0OoOMMp+lFA+1QE/0Q5dvyFEatxNrq/
-	 gbQ+c2iqpPus0mZzMYr7YcUitd9NgSvi7PbAlokNm2BDmcsvySQW4WIzkclL/pWRlJNkl
-	 5pAhb39igjG/lld5/S2SCyFV/phxi1H9/TWifvTtZinZOrB2NZwOmWankYetod1V07ty8
-	 nP3kQFYiuoSVFRqymsz17Ke4G4zDKVzWYK/lOXIyymQ+7QuneKT+vJ0Q6AGUslqF6gw==
+	t=1796670171;
+	b=fAB3F8kLBvrFTq5bEXXeocQOBtXIGCMHK10ueKlmZBmO48h2G7n15BnMeoPu/a4pVdPK
+	 twvDxF7EjREyfGj2JHWrATJtqYYn1S1cY1SUbUHuPdzWzQ1tBQySpZtVIxcLkuP1J+9rL
+	 ZSnASZn4QWE/us47iXjnqCaDqIxrcvxKKNpno/KLKgoSke6A7DcAe/rgKYgF9ULP8xWyo
+	 f+HwMNZVAOb320Wi5ee1MnFTT6tdRmnfClnNxXyhT6KtsxWNBPlGXdjn5sSGQbrdxqDc/
+	 ILr7QLGRBRIv1XCog1jtlFcMZ/nZN5CL/g91vXIdd7tjWKV2bzqz71ytSf6JsbQLYzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670171;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JzcwwnteXtyQ/OBJVEyZD4FIfWLeNGCGyUJobsC9wbI=;
-	b=Q1uWqrZnGoD807NgOyaBX077CNGROdnkwAaKBlAWuYgV5gf0okVnM2aDxTzkcpRaYl1Q
-	 APkD3L+Mdwy4888MSIOYc/F/j/sMzl3CC/fu3RhMQcE2qtMS2O6uHDIvFKgWSes2ijEoc
-	 J+4yond5Iq2zKuopspUG/OmyLEjcnSD3x1I32ESEpugoB9FEmrZLooIprK5uJESQM3snd
-	 tOZyQwUax1E90Q0msgVoFsuPlkHQEwM4qW/eUBzj1XDrLGNICHxajvp/MAOhWnhAdzszK
-	 T73uGQOZAnjFmSxJ6FFxkjsNjpu0FnT5nPkp/dU/O94wZnLA4/lPTy+c6Ps21l6w9Kw==
+	bh=TSR687R+/Z02Sb1fqN+J6aNPgA0musY8c5osho0jNL0=;
+	b=mzFK3oZdzu1wB6d9DSUFnrO1AvahSi5sUY6SX99An+9haxXKAW5pYOu35FFfjcG3tGrH
+	 9DLOwIqaiqvkWtgMKWP+cLZZDSBw5hmWNUSulxvMA4eOFyvwU3gS7cbnT3j7POj1uD+/X
+	 1CZquVawUvP0GhbXv5SPhZ8n+nU61EBfLADeoWi+3lVFTIwXbzi6+8u4xMRegYDN0BVJq
+	 MSoZUyJ7IEk0Pll+/mI1d39h3XJ+cQaH/9pIJsmUoTzU5l5qjDbpHOvi1Uz+JTYndXajY
+	 F/WFnOzouh7/37KQaoa9SlHEtx9DdvZtXXbPTh5VnG1R4pEJ7K2a1OHjMYCwenB5WRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADC3cJLy;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6015F606A32D
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 18:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6015F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E8D4606A32D
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 19:02:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E8D4606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADC3cJLy
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
-	Mon,  7 Dec 2026 10:27:58 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 73066143D;
+	Mon,  7 Dec 2026 11:02:46 -0800 (PST)
 Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
-	Mon,  7 Dec 2026 10:27:57 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 116853F632;
+	Mon,  7 Dec 2026 11:02:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
+	t=1796670169; bh=YA5F2ruaarN8hKoipZj5/fenuUIN1oQ1ZIYkVs3wmr4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
-	 WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
-	 Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
-Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
-Date: Mon, 7 Dec 2026 18:27:52 +0000
+	b=ADC3cJLyzEAf+CkP/0+BObvaDbJkBIq3g/ME05epTc2Yl99cw6Z7NKl+j6sR197Un
+	 easjeC4ZgaZ/HTARnXBDoKhj+r/y0kayn3sV2FcE64laCqJk1IC8rIz8O0uKnlnvj0
+	 Tc/gBZnzwNJtsHn31YgBH7hktv96ixjyV/WBHSRE=
+Message-ID: <9ba53be0-ea58-4bba-8b1c-d9b1b508f75c@arm.com>
+Date: Mon, 7 Dec 2026 19:02:19 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -54,196 +54,335 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
- oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
- steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
+To: Alistair Popple <apopple@nvidia.com>,
+ Karol Wachowski <karol.wachowski@linux.intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
+ Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
+ Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, jhubbard@nvidia.com,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
 From: Robin Murphy <robin.murphy@arm.com>
 Content-Language: en-GB
-In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 11:56 am, Guanghui Feng wrote:
-> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-> that returns both the physical address and the length of the maximal
-> physically contiguous mapping starting at a given IOVA, bounded by a
-> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-> traverse large IOVA ranges by actual mapping granularity instead of
-> fixed PAGE_SIZE steps.
+On 01/12/2026 7:06 am, Alistair Popple wrote:
+> Currently the sg_table is used by dma-buf exporters to describe the
+> range of physical addresses to map to the DMA API. This is then passed
+> directly back to importers.
 > 
-> The core IOMMU layer accumulates across entries for drivers that only
-> report single-entry lengths, so callers always get the maximal
-> contiguous range from a single call.
+> This is problematic for a number of reasons. It exposes exporter side
+> information to importers and doesn't have the capability to describe
+> memory that isn't backed by struct page which is what MMIO such as PCI
+> BAR needs.
+> 
+> Add the dma-shared-buf as a library to handle this. A new type to
+> replace the exporter's sg_table, struct dma_shared_buf, is added
+> to describe a range of physical regions for mapping by the library.
+> dma_shared_buf_map() can then be used to map this for a particular
+> device.
+> 
+> The mapping function handles either direct P2P mappings using the PCI
+> peer-to-peer core if a p2pdma provider is listed, or system memory
+> otherwise. This allows dma-buf exporters to use common logic to
+> create mappings instead of open-coding it which is hard to get right,
+> especially for P2P cases with complex routing and IOMMU requirements.
+> 
+> This is kept in a file of its own as none of it depends on a DMA-buf and
+> it could be a library elsewhere.
+> 
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+> 
+> ---
+> 
+> This is supposed to be used as a library for dma-buf exporters/importers
+> so could be moved. I don't love the name so happy for suggestions or
+> alternatives.
+> ---
+>   MAINTAINERS                      |   1 +
+>   drivers/dma-buf/Makefile         |   3 +-
+>   drivers/dma-buf/dma-shared-buf.c | 138 +++++++++++++++++++++++++++++++++++++++
+>   include/linux/dma-shared-buf.h   |  77 ++++++++++++++++++++++
+>   4 files changed, 218 insertions(+), 1 deletion(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 84cb98ef4c49..679986e43aca 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7879,6 +7879,7 @@ F:	include/linux/*fence.h
+>   F:	include/linux/dma-buf.h
+>   F:	include/linux/dma-buf/
+>   F:	include/linux/dma-resv.h
+> +F:	include/linux/dma-shared-buf.h
+>   F:	rust/helpers/dma-resv.c
+>   F:	rust/helpers/dma_fence.c
+>   F:	rust/kernel/dma_buf/
+> diff --git a/drivers/dma-buf/Makefile b/drivers/dma-buf/Makefile
+> index 523731b0f83e..ea24bd1bd75c 100644
+> --- a/drivers/dma-buf/Makefile
+> +++ b/drivers/dma-buf/Makefile
+> @@ -1,6 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   obj-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
+> -	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o
+> +	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o \
+> +	 dma-shared-buf.o
+>   obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+>   obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
+>   obj-$(CONFIG_SYNC_FILE)		+= sync_file.o
+> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
+> new file mode 100644
+> index 000000000000..75ab08828ee8
+> --- /dev/null
+> +++ b/drivers/dma-buf/dma-shared-buf.c
+> @@ -0,0 +1,138 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
+> + * be mapped for whichever device needs to access it.
+> + */
+> +#include <linux/dma-shared-buf.h>
+> +#include <linux/overflow.h>
+> +#include <linux/pci-p2pdma.h>
+> +#include <linux/slab.h>
+> +
+> +/**
+> + * dma_shared_buf_map - Map a dma_shared_buf for a device
+> + * @dev: The device to map for
+> + * @shared_buf: The memory to map
+> + * @dir: Direction of the DMA transfer
+> + *
+> + * A dma_shared_buf with a p2pdma provider goes where the P2P core directs it.
+> + * Bus addresses need no mapping at all, otherwise it is mapped through the host
+> + * bridge like system memory with DMA_ATTR_MMIO. Either way the ranges are
+> + * linked into a single IOVA when @dev has one and mapped one by one otherwise,
+> + * so the result holds one DMA range or one per range of @shared_buf.
+> + *
+> + * Nothing of @shared_buf is referenced once this returns.
+> + *
+> + * Returns: the DMA addresses, to be released with dma_shared_buf_unmap(),
+> + * or a negative error value wrapped into a pointer.
+> + */
+> +struct dma_addr_list *
+> +dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
+> +		   enum dma_data_direction dir)
+> +{
+> +	struct dma_addr_list *addrs;
+> +	size_t mapped = 0;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (WARN_ON(!shared_buf->nr_ranges || shared_buf->nr_ranges > UINT_MAX))
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	addrs = kvzalloc(struct_size(addrs, ranges, shared_buf->nr_ranges),
+> +			 GFP_KERNEL);
+> +	if (!addrs)
+> +		return ERR_PTR(-ENOMEM);
+> +	addrs->size = shared_buf->size;
+> +	addrs->nr_ranges = shared_buf->nr_ranges;
+> +	addrs->attrs = shared_buf->attrs;
+> +
+> +	if (shared_buf->provider) {
+> +		addrs->attrs |= DMA_ATTR_MMIO;
+> +		switch (pci_p2pdma_map_type(shared_buf->provider, dev)) {
+> +		case PCI_P2PDMA_MAP_BUS_ADDR:
+> +			for (i = 0; i < shared_buf->nr_ranges; i++) {
+> +				const struct phys_vec *vec =
+> +					&shared_buf->ranges[i];
+> +
+> +				addrs->ranges[i].addr =
+> +					pci_p2pdma_bus_addr_map(shared_buf->provider,
+> +								vec->paddr);
+> +				addrs->ranges[i].len = vec->len;
+> +			}
+> +			addrs->bus_addr = true;
+> +			return addrs;
+> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
+> +			break;
+> +		default:
+> +			ret = -EINVAL;
+> +			goto err_free;
+> +		}
+> +	}
+> +
+> +	if (dma_iova_try_alloc(dev, &addrs->state, 0, shared_buf->size)) {
+> +		for (i = 0; i < shared_buf->nr_ranges; i++) {
+> +			ret = dma_iova_link(dev, &addrs->state,
+> +					    shared_buf->ranges[i].paddr, mapped,
+> +					    shared_buf->ranges[i].len, dir,
+> +					    addrs->attrs);
+> +			if (ret)
+> +				goto err_iova;
+> +			mapped += shared_buf->ranges[i].len;
+> +		}
+> +		WARN_ON_ONCE(mapped != shared_buf->size);
+> +		ret = dma_iova_sync(dev, &addrs->state, 0, mapped);
+> +		if (ret)
+> +			goto err_iova;
+> +		addrs->ranges[0].addr = addrs->state.addr;
+> +		addrs->ranges[0].len = mapped;
+> +		addrs->nr_ranges = 1;
+> +		return addrs;
+> +	}
+> +
+> +	for (i = 0; i < shared_buf->nr_ranges; i++) {
+> +		dma_addr_t addr = dma_map_phys(dev, shared_buf->ranges[i].paddr,
+> +					       shared_buf->ranges[i].len, dir,
+> +					       addrs->attrs);
+> +
+> +		ret = dma_mapping_error(dev, addr);
+> +		if (ret)
+> +			goto err_unmap;
+> +		addrs->ranges[i].addr = addr;
+> +		addrs->ranges[i].len = shared_buf->ranges[i].len;
+> +	}
+> +	return addrs;
+> +
+> +err_unmap:
+> +	while (i--)
+> +		dma_unmap_phys(dev, addrs->ranges[i].addr, addrs->ranges[i].len,
+> +			       dir, addrs->attrs);
+> +	goto err_free;
+> +err_iova:
+> +	dma_iova_destroy(dev, &addrs->state, mapped, dir, addrs->attrs);
+> +err_free:
+> +	kvfree(addrs);
+> +	return ERR_PTR(ret);
+> +}
+> +
+> +/**
+> + * dma_shared_buf_unmap - Unmap and free the result of dma_shared_buf_map()
+> + * @dev: The device the dma_shared_buf was mapped for
+> + * @addrs: The DMA addresses it was mapped to
+> + * @dir: The direction it was mapped with
+> + */
+> +void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
+> +			  enum dma_data_direction dir)
+> +{
+> +	unsigned int i;
+> +
+> +	if (addrs->bus_addr) {
+> +		; /* Bus addresses: nothing was mapped */
+> +	} else if (dma_use_iova(&addrs->state)) {
+> +		dma_iova_destroy(dev, &addrs->state, addrs->size, dir,
+> +				 addrs->attrs);
+> +	} else {
+> +		for (i = 0; i < addrs->nr_ranges; i++)
+> +			dma_unmap_phys(dev, addrs->ranges[i].addr,
+> +				       addrs->ranges[i].len, dir, addrs->attrs);
+> +	}
+> +	kvfree(addrs);
+> +}
+> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
+> new file mode 100644
+> index 000000000000..53f506e0cc85
+> --- /dev/null
+> +++ b/include/linux/dma-shared-buf.h
+> @@ -0,0 +1,77 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
+> + * be mapped for whichever device needs to access it.
+> + */
+> +#ifndef _LINUX_DMA_SHARED_BUF_H
+> +#define _LINUX_DMA_SHARED_BUF_H
+> +
+> +#include <linux/dma-mapping.h>
+> +#include <linux/types.h>
+> +
+> +struct p2pdma_provider;
+> +
+> +/**
+> + * struct dma_shared_buf - Memory to be DMA mapped, as described by its owner
+> + * @provider: The P2P provider of all of @ranges when they are MMIO, NULL for
+> + *            system memory
+> + * @attrs: DMA attributes to map with, eg. DMA_ATTR_SKIP_CPU_SYNC when the
+> + *         owner looks after CPU cache synchronisation itself. DMA_ATTR_MMIO
+> + *         is added when there is a @provider.
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @ranges: The ranges, in order
+> + */
+> +struct dma_shared_buf {
+> +	struct p2pdma_provider *provider;
+> +	unsigned long attrs;
+> +	size_t size;
+> +	size_t nr_ranges;
+> +	struct phys_vec ranges[] __counted_by(nr_ranges);
+> +};
+> +
+> +/**
+> + * struct dma_addr_range - A run of addresses in a device's DMA address space
+> + * @addr: Start of the run
+> + * @len: Length of the run in bytes
+> + */
+> +struct dma_addr_range {
+> +	dma_addr_t addr;
+> +	size_t len;
+> +};
 
-I can't say I'm much of a fan of churning all the drivers with a fiddly 
-interface which only helps one very specific usage, which most of those 
-drivers will never do anyway...
-
-We already have the pgtable_walk interface in io-pgtable, so why not 
-just generalise that up to the IOMMU API level, and have VFIO accumulate 
-physical ranges with its own callback? Pagetable traversal in general 
-has plenty of potential use-cases - in principle even the exiting 
-read_and_clear_dirty op, except in that case the callback also has to be 
-provided by the pagetable format itself. Plus if you want to make an 
-efficiency argument around reducing the number of IOMMU API calls, then 
-surely having the ability to accumulate multiple physical ranges within 
-a single walk call, without having to restart walking each time, and 
-then make just one combined unmap at the end, is the ultimate?
-
-It would be an op that drivers could optionally implement _instead_ of 
-iova_to_phys (since a generic iova_to_phys implementation based on it 
-would obviously be trivial), so initially you'd only need to bother with 
-the VFIO-relevant drivers, but I could see a complete conversion of all 
-the other "embedded" drivers being of some potential benefit to 
-iommu-dma too.
+We already have an identical struct dma_vec in dmaengine.h to complement 
+phys_vec; I think we could justify hoisting that to types.h next to 
+dma_addr_t itself to complete the symmetry.
 
 Thanks,
 Robin.
 
-> Key design decisions per review feedback:
-> - New callback takes an inclusive last_iova endpoint parameter
-> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
->    preserves the legacy 0-on-failure semantic
-> - generic_pt walker stops at physical discontiguity (like unmap)
-> - phys includes intra-granule offset; length measured from iova
-> - iommufd uses batch_add_pfn_num() with u32 segment clamping
-> - cond_resched() in the core accumulation loop
-> - Zero-length from a backend is treated as a driver bug (fail closed)
+> +/**
+> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
+> + *                        space
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @priv: For the owner of the list, which is whoever called
+> + *        dma_shared_buf_map() or built the list itself
+> + * @state: IOVA state when the list was linked into a single IOVA
+> + * @attrs: The DMA attributes the list was mapped with
+> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
+> + * @ranges: The DMA addresses covering the memory in order. For a mapped
+> + *          dma_shared_buf that is one entry per range of it, or a single
+> + *          entry when it was linked into one IOVA.
+> + *
+> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
+> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
+> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
+> + */
+> +struct dma_addr_list {
+> +	size_t size;
+> +	unsigned int nr_ranges;
+> +	void *priv;
+> +	struct dma_iova_state state;
+> +	unsigned long attrs;
+> +	bool bus_addr;
+> +	struct dma_addr_range ranges[] __counted_by(nr_ranges);
+> +};
+> +
+> +struct dma_addr_list *
+> +dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
+> +		   enum dma_data_direction dir);
+> +void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
+> +			  enum dma_data_direction dir);
+> +
+> +#endif /* _LINUX_DMA_SHARED_BUF_H */
 > 
-> Patches 01-05: Core API, io-pgtable backends, generic_pt
-> Patches 06-23: Per-driver implementations (18 drivers)
-> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
-> Patches 29-33: Remove deprecated wrappers and old ops members
-> 
-> Changes from v3:
-> - API now takes last_iova endpoint (per JGG review)
-> - Core accumulates across entries for non-iommupt drivers
-> - generic_pt walk restructured to stop at discontiguity
-> - phys carries intra-granule offset; length accounts for alignment
-> - Added iommu_iova_range_len() helper for safe inclusive range calc
-> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
-> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
-> - iommufd reader normalizes PA by page_offset after translation
-> - VFIO replay paths converted (no more open-coded merge loops)
-> - iopt_get_phys() converted to single-call
-> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
-> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
-> - KUnit tests added (unaligned/discontig/clamp/unmapped)
-> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
-> - generic_pt scan bounded by last_iova (endpoint early-stop)
-> - BCM2712 top-level leaf no longer triggers false assertion
-> - Legacy ops fallback in first commit for bisectability
-> - commit messages updated to match actual implementation
-> 
-> Changes from v2:
-> - generic_pt accumulates contiguous entries (per JGG)
-> - vfio/iommufd split into independent patches
-> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
-> - Old iova_to_phys removal patches appended (29-32)
-> 
-> Changes from v1:
-> - Error return changed from 0 to PHYS_ADDR_MAX
-> - Invalid domain detection via ops (not domain->type)
-> - iommu_iova_to_phys() becomes thin wrapper
-> - generic_pt uses log2_to_int()
-> - One patch per driver
-> 
-> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
-> - KUnit iommufd_iova_to_phys_length: 4/4 pass
-> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
-> - iommufd_fail_nth: 8/8 pass (fault injection active)
-> - dmesg WARNING/BUG from IOMMU: 0
-> - lockdep violations (PROVE_LOCKING=y): 0
-> - checkpatch --strict: 0 errors, 0 warnings
-> 
-> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
-> 
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> 
-> Guanghui Feng (33):
->    iommu: introduce iova_to_phys_length in iommu_domain_ops
->    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
->    iommu/generic_pt: implement iova_to_phys_length
->    iommu/arm-smmu-v3: implement iova_to_phys_length
->    iommu/arm-smmu: implement iova_to_phys_length
->    iommu/qcom_iommu: implement iova_to_phys_length
->    iommu/apple-dart: implement iova_to_phys_length
->    iommu/ipmmu-vmsa: implement iova_to_phys_length
->    iommu/mtk_iommu: implement iova_to_phys_length
->    iommu/exynos: implement iova_to_phys_length
->    iommu/fsl_pamu: implement iova_to_phys_length
->    iommu/msm: implement iova_to_phys_length
->    iommu/mtk_v1: implement iova_to_phys_length
->    iommu/omap: implement iova_to_phys_length
->    iommu/rockchip: implement iova_to_phys_length
->    iommu/s390: implement iova_to_phys_length
->    iommu/sprd: implement iova_to_phys_length
->    iommu/sun50i: implement iova_to_phys_length
->    iommu/tegra-smmu: implement iova_to_phys_length
->    iommu/virtio: implement iova_to_phys_length
->    iommu/vsi-iommu: implement iova_to_phys_length
->    vfio: use iova_to_phys_length for efficient unmap and replay
->    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
->    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
->    drm/panfrost: switch to iova_to_phys_length
->    drm/panthor: switch to iova_to_phys_length
->    iommu/io-pgtable: selftests switch to iova_to_phys_length
->    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
->    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
-> 
->   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
->   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
->   drivers/iommu/apple-dart.c                    |  24 +-
->   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
->   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
->   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
->   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
->   drivers/iommu/exynos-iommu.c                  |  27 +-
->   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
->   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
->   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
->   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
->   drivers/iommu/io-pgtable-arm.c                |  26 +-
->   drivers/iommu/io-pgtable-dart.c               |  25 +-
->   drivers/iommu/iommu.c                         | 128 ++++++++-
->   drivers/iommu/iommufd/Kconfig                 |  13 +
->   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
->   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
->   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
->   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
->   drivers/iommu/msm_iommu.c                     |  33 ++-
->   drivers/iommu/mtk_iommu.c                     |  26 +-
->   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
->   drivers/iommu/omap-iommu.c                    |  44 +++-
->   drivers/iommu/rockchip-iommu.c                |  19 +-
->   drivers/iommu/s390-iommu.c                    |  31 ++-
->   drivers/iommu/sprd-iommu.c                    |  27 +-
->   drivers/iommu/sun50i-iommu.c                  |  26 +-
->   drivers/iommu/tegra-smmu.c                    |  22 +-
->   drivers/iommu/virtio-iommu.c                  |  19 +-
->   drivers/iommu/vsi-iommu.c                     |  26 +-
->   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
->   include/linux/generic_pt/iommu.h              |  13 +-
->   include/linux/io-pgtable.h                    |  16 +-
->   include/linux/iommu.h                         |  58 ++++-
->   35 files changed, 1218 insertions(+), 298 deletions(-)
-> 
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 
