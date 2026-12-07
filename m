@@ -1,75 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645445;
-	b=V3SvvqUxNgLPRG5AXFo021EwC2PlegYe4PcifAGZ9B0fCiow+bIGN6SMuz7mM59E+WYG
-	 MLOWHTrNZEICDdcZFIEsqwBwDOf6U67q15QlYJm078U2t46LIWGHMcQ/vtS6KCKf6mKYc
-	 vuoYbF9Q0Iz05AAN3D+n3rQb+VXKz9a+oc8qIbTZlc3x94Nze+Qxis0wk1WdXvAee7W33
-	 Ud5lFu+12yGjg+aXabebIz/mfRQS/N4qYg2sFj43g6SfewJyNhKqHCw2JDbXuY2qhwMNp
-	 VsBGCtZGuwzfSsAYqLiWYIcdi0k1wIbf17m9Bma0m4c3U8XyVsOikVk8Gk78bOmm9gw==
+	t=1796648196;
+	b=OUfkezjBbkbxMOcItW8wy1rGAaJ/4F4nMUaMvGXcYOC6f579IY7kZlsAkN7hX3kq2GOr
+	 HIqXKArkV+RdEZi+DCxd6VeRfxOI42/YDFgGL3HbHcEM/kCbhb5qBQIWI4K1NG+Jvf+yj
+	 9HD16LRlgb609TFF9g5Z4MJLrhvlx7gm/V6hVj4H9Ci/6L+h4F20ypgAccLV0CLiDrYI1
+	 9YNMHSi8k3Hate/vpkA1UinM9QaU1bk4rrTSV6zquHw+joMpmkgn6zumzCZiTIF5ejg/p
+	 Qe35C4KcBU9fXUe1ND3C+x9eGSFacWLkfoxFHogcwqDjclnZWeQYb+FwRUEKWyJiTWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645445;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C4P/4jJfBEPaLbOnNdmTTr2yM/PdcoFoVnClbEeDfiE=;
-	b=2FwgDmBg+3a0lnqrdmYDfREh0fqo8kHXJeZQVVP2Un8ihuoixYk5CtB3KXIcQCb4CvHD
-	 SAkH7pUgI9XYdbneyAPMtnQ9QIKjwS+83BQ82OZ0NRAFGRxbtMAcBDxINWI2JzUwxx+6Y
-	 SasYQaAisc2G0MwnvBklHt4alre4eUhmeHdcof1xVtncUffxqJGBFpqMPW6ByEoAaoBer
-	 iSjqxOW2mDD8IyGh56H8l7ZcHF73OGocCnIn5WoEldHtwJx5CTc3Pgm56r3eFOfsFjVfB
-	 uM5pMLEf7vI5StZhaHIxeehF2WKaCCmx7o4L5oHNuRvPES2kRaTGMxoS5X42C9UBqWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648196;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=;
+	b=2IqdIXQGgbTDsIlSDYwIp28f50rIOleQk9W7ySZD/ZrFgE8VYtKfGqJ+DRLvDtciPd/Y
+	 qCKFNSJvYESAhR9hYgOo3/3EubJfnTEol8AA6bTHwcDMg06E6c0L3Cl6VXQ43AZIAAHp9
+	 yQXu+aXp89dZagez60ac3Zeg7OoBP6qcr/++lnXIHUAu2cHQkJXj5bMRaFgJQJuJE5GbQ
+	 fHg3le4zu2OTVgRN7653a4M3iyVOJN9lnUrJHRzo70Q2avDCP6KYi2fXkTeaZUD+WN+cw
+	 UC450IhWe4J6+djkGDzSspk+9fHrkXLpTIOS/GipU72BxYF2wA0gugyjIL84wbERoMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kr8qHAyz;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P0Oe9pID;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bh0SMt51;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1800606A332
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 12:10:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1800606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C46606A32D
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 12:56:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C46606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kr8qHAyz
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 76F70240108
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 13:10:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796645442;
-	bh=C4P/4jJfBEPaLbOnNdmTTr2yM/PdcoFoVnClbEeDfiE=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=kr8qHAyz+paPIDN2bOuytjfTKLNVaRjN1elf9XiRuxh9wDfdAH9BVbvsNF6ge5M8O
-	 b9YUA6Xyr2FZV3+DgfzZo6eTQhw/Rtf1Uc2P1hN8UqR9rs3qty9X+8xwhe+AqmDxZH
-	 v8pBLGGWPCbATKZw5X2LZHVLKGHBLLMOnsmrCdsA4No4TW/Gq6Rzcg68c+B3DwP1VI
-	 hKCpDRXJHmQsSuDmhRqqZKQDPVkn824gE4245mLEv48K1hdtKTDmP9RZL0F4NapBls
-	 IrinoXNokqp+8p07/coXYvxCb4jr1xAbaZFZDYf/WNHxktqWS3ulCGbdHkT0GU99jM
-	 24pf2YG2fNQgg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jjgsq2llzz9rxF;
-	Mon,  7 Dec 2026 13:10:39 +0100 (CET)
-Date: Mon, 07 Dec 2026 12:10:41 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-CC: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- 70sp <70sp@protonmail.com>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>,
- Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: =?US-ASCII?Q?Re=3A_=5BREGRESSION=5D_DMAR_fault_?=
- =?US-ASCII?Q?by_Intel_H97_SATA_controller_?=
- =?US-ASCII?Q?since_=22block=3A_Increase_BLK=5FDE?=
- =?US-ASCII?Q?F=5FMAX=5FSECTORS=5FCAP=22_=286=2E17-rc1=29?=
-In-Reply-To: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info> <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-Message-ID: <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P0Oe9pID;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bh0SMt51
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7B7uJi3530228
+	for <iommu@lists.linux.dev>; Mon, 7 Dec 2026 12:56:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=; b=P0Oe9pIDxS68z8MZ
+	THf4KlAotKEQLB4QVsXGT6sVSQ5bJrBr3854hE92VVeF/F1AVRKNcYuJEvZJzsMA
+	gIrvbDtf5ekOXipj/14HEsuEnMqiz4juJaANwLrOdufzjDW5LHHPnaz2CVMB5le5
+	kCOmx2EZcVpYxr0nHGkGp+vobwPdYMbUvGdaseZrO0faxNFtYwcPU1k1qQhG6eXv
+	NkyQljwCTDDSYEMa+u3bBjq1igXDTLm8n7c8aw+xgu9FlRBN0Ax+cYOVhCx6oYrh
+	uI3HH0TxTVH6XfHpZ1tQel+KXTtVU1g/zd++yBdqhB/Qq3Tl9UwSoGs+MH+VAZgj
+	CnFQRA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh0fb5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 12:56:34 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-387504b29bfso9911838eec.1
+        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 04:56:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796648193; x=1797252993; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=;
+        b=Bh0SMt51/xHZPkwrKWcQpPEDNeyXdbzKPVQ+1mtuAj+IoJU0k02vEnMXWO0Tsphs+V
+         7bzIdPgokdUnAZ5eF2PfJY89r32hUdGiV7k7ATeoK+Tm44dIdaRucWeXXECJo9PYHBNv
+         u9S+9s6mrTdft05r4gK8HERDqrkn5PUWI70b/OsLxkSPeC7137hrKM2xgPNX9Si/1z7D
+         RjlXu5ZlTHRCXJkguxp3YAXKELV8mPV+1U9ReEz4SOr1Zpx1O5ClYleUqhniCmOAJqR5
+         1Kx0i0VKTTLkNXtNVg1+/xOHOxlArZNRnNmI8eCFra3q4Sit30s6xK8BrxcyzPBqVh1l
+         e87Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648193; x=1797252993;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=;
+        b=uK2NEVVjDbgKKI0SbJeNWj/x4qMvnzBlCLMVQgh6v1h9E25TaGU5ImiTAW7AUBi1s1
+         PKLV3aRMQONCefddxB5E8PrQfynsjVzFdeBkSlHIIFCtywg1f1yjzpjLLyLMdLqudmwB
+         VCRkw/0vX9HgYahca1yS9uNY9zaebjms9TrvuGIxBnU2/232JG+ofm+blMsVO577HAfx
+         ZB3w605UoY/5mdEbC5vJK6k3rNmIvEC9NWO0NjUGcEuOB4uW5kvbe+5Rjb/5Nny+ClIR
+         DXZlh4Tp2Ycqb53eixpA6acnFYo2jxdwOOghquh8fHxA2DziSHPhN7omDodeVD6IZA2u
+         lDyg==
+X-Forwarded-Encrypted: i=1; AL+hErE8QEY/cG3qqOw6p4vCx226JfR44SPE91dmDk1cgVzPq0E28Y7/b8nYk0SDr3uUkvOrh8xmFA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uENO/OaSrSr0yoOhmM2icrjvPy73xB8eBhveEevebSIsJNJ4AGx
+	l/IuMzblk0gDfD3ZlPp5WxpGHpQZDlIeXqP2UqVuEyCPkdRRuLsqT3NuTeQIocbNVfdVymk4h61
+	6+pCTggMpW1JHkcliZhrcVOMhnhYxZ9T8L3d/WDbc2fTT5zPB2HKT4dGRqQ==
+X-Gm-Gg: AZFdTZeVZZlxWTKwd80Uuh4dp85BdSGf328Gp0JgsDoUMqw98Its/XfJun49x2WPy+e
+	iP5g70bZt4YdLMzE+zlr054b5lEeiUhHZ722oBVlnHfp0NC2thp56MWZWjRKOoc9sZ/+G7rJ4B4
+	H81Mu+erUb/J7ssbxmm52LCgD8rnXDjBZCyqBOhrTLQ7bNxRPhP25p0A1OaJWNlMsOFeDX5PZZ/
+	j1vpApwgiI250yJSXExO/D674bIYuICXfK/vM0ue8/hmMUekgnpdstnHSrnooO4AGJ4sF+OL4pq
+	SwH4IWIeUOUAGPvlXi5R53jxvdCES0sf2UVmZCaJ9lDOdbjR4uYeJjeAcInnj6TLtv94pqEr0GS
+	igkYmuNN/O7kpLWVPZJz27QvSkQkDFiJfOou+Ved21jz+srAalEkdM7NZ3ZfOEuxatkcecka3OU
+	juko9Z
+X-Received: by 2002:a05:7300:d084:b0:369:21a:dcca with SMTP id 5a478bee46e88-387520dbfe2mr10287793eec.10.1796648193316;
+        Mon, 07 Dec 2026 04:56:33 -0800 (PST)
+X-Received: by 2002:a05:7300:d084:b0:369:21a:dcca with SMTP id 5a478bee46e88-387520dbfe2mr10287741eec.10.1796648192689;
+        Mon, 07 Dec 2026 04:56:32 -0800 (PST)
+Received: from [10.204.101.12] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm40352612eec.6.2026.12.07.04.56.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:56:32 -0800 (PST)
+Message-ID: <f8e6940b-21b8-41a3-8412-7a7521e56d04@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 18:26:22 +0530
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -79,352 +116,174 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+To: Will Deacon <will@kernel.org>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Vasant Hegde <vasant.hegde@amd.com>,
+        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        David Woodhouse <dwmw2@infradead.org>,
+        Lu Baolu <baolu.lu@linux.intel.com>,
+        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Joerg Roedel
+ <jroedel@suse.de>,
+        Srinath Mannam <srinath.mannam@broadcom.com>,
+        Oza Pawandeep <quic_poza@quicinc.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+        linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+        devicetree@vger.kernel.org, kvm@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+        Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
+ <axLKody1BAlHudmx@willie-the-truck>
+Content-Language: en-US
+From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+In-Reply-To: <axLKody1BAlHudmx@willie-the-truck>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: hI4wx9Cui5xgLpS4mDpT5pX9yQhyvfmh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX6U3RpH2p440Z
+ zgbYnT8RgmgJ2bbB3WkGTJyw5x0KKiGWfgXIwSPMSiS8vjzGfxde/Hf5GmOp01d7WQ+5Kzt0GiK
+ ehYZu4EAazHrdrTupHZuQ5r7I4PnSRw=
+X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b16ad02 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=DYWWu7-YpYfHopp4FysA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX9aeyBd7xZfzV
+ isj9Q7Nh/6PAjdI5WPUCeq9IdEjF2JYCLo3v+1mKIilXs79B6U4ovqr27uPcXZfvlgDkFSI3PHn
+ 4HvgZ2V3sWIhEXSOzCKrV+L41s8z9vGpi9UuFYXJIibcDrxhysZDFW89xVtPsdMZeaAv39nMEF5
+ wULCYIPcUQOikKTl4d229/0cAIqTuLSbNDuHFYIodz//NHDGSLyevZIgGVqqQ4mvdQpeSc/1jG0
+ 8V05/WEVNN2WAI4LKBw++IMv86YEGAvNTPmv2cau1JzRoOxzKkRRgf4FngseuqD2itRTjVUK1jN
+ 28o1mKFsboptn5x4BhA/F3kFTsTjkR6XaJtPoqhPnhc6gZ+YGEcXvUCQT8ghGrgqYVoA5GWlDzS
+ QJtufKWZvAdGSKzNsX6z4y/BsD53nPKEXjUP34IMkWjZWTwHpvNB69x1rJJucBwB8LscKHp4UiC
+ 1L8FJmUcJWfc/Qlec5A==
+X-Proofpoint-ORIG-GUID: hI4wx9Cui5xgLpS4mDpT5pX9yQhyvfmh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070041
 
-Am 06=2E12=2E2026 15:25 schrieb Laurence Oberman:
-> On Sun, 2026-12-06 at 13:06 +0000, Tobias Laas wrote:
->> Am 04=2E12=2E2026 14:22 schrieb Laurence Oberman:
->> > On Fri, 2026-12-04 at 12:47 +0000, Tobias Laas wrote:
->> > > Am 4=2E Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis
->> > > <regressions@leemhuis=2Einfo>:
->> > > > On 12/1/26 10:04, Baolu Lu wrote:
->> > > > > I noticed that there is a similar fix here
->> > > > >
->> > > > > https://lore=2Ekernel=2Eorg/linux-iommu/20260929151832=2E80069-=
-1-
->> > > > > johnathanc@novasilicon=2Edev/
->> > > >
->> > > > I might have missed something, but it looks like this is
->> > > > stalled
->> > > > again=2E
->> > > > And no wonder, even I feel uncertain here, as there are
->> > > > multiple
->> > > > threads
->> > > > and fixes (some of them similar) for the problem=2E Will likely
->> > > > be
->> > > > similar
->> > > > for maintainers, so I suspect none will take a closer look at
->> > > > those
->> > > > fixes unless someone re-submits one as the agreed on path
->> > > > forward
->> > > > freshly, containing all Reported-by and Links to earlier
->> > > > discussions
->> > > > (the one from Bart gets close already from what I see, unless I
->> > > > missed/misunderstood something, which is quite possible)=2E
->> > > >
->> > > > Baolu Lu, could you maybe take care of this, given that you
->> > > > authored the
->> > > > culprit, even if that was quite a while ago? Unless somebody
->> > > > has a
->> > > > better idea=2E
->> > > Hi Thorsten,
->> > >
->> > > I am afraid it is not clear yet whether superpages also need to
->> > > be
->> > > disabled when the iGFX is disabled=2E
->> > > Please bear with me=2E I would like to test this over the weekend=
-=2E
->> > >
->> > > Best regards,
->> > > Tobias Laas
->> > >
->> > > > Ciao, Thorsten
->> >
->> > Hi Tobias,
->> >
->> > Thanks, that is a useful thing to settle, because Bart's
->> > generalized
->> > patch keys on the iGPU being present: with the iGPU disabled in
->> > BIOS,
->> > 00:02=2E0 normally disappears and the quirk does not trigger, so
->> > superpages stay enabled=2E
->> >
->> > A suggested test, so the result answers the question directly:
->> >
->> > =C2=A0 1=2E Disable the iGPU in BIOS, boot an unpatched kernel with
->> > =C2=A0=C2=A0=C2=A0=C2=A0 intel_iommu=3Don (no sp_off) and the default=
- 4 MiB cap=2E
->> > =C2=A0 2=2E Capture:
->> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 dmesg | grep -E 'DMAR: (DRHD|dma=
-r[0-9])'
->> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 lspci -s 00:02=2E0
->> > =C2=A0=C2=A0=C2=A0=C2=A0 It would be interesting to see whether the B=
-IOS then drops the
->> > =C2=A0=C2=A0=C2=A0=C2=A0 igfx DRHD entirely and/or changes CAP=2ESLLP=
-S on the remaining
->> > unit=2E
->> Hi Laurence,
->>=20
->> with Bart's patch (v1) applied and the igfx enabled, dmesg | grep
->> DMAR
->> shows:
->> [=C2=A0=C2=A0=C2=A0 0=2E007882] ACPI: DMAR 0x00000000AD612860 0000B8 (v=
-01 INTEL=C2=A0
->> BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
->> 00000001 INTL 00000001)
->> [=C2=A0=C2=A0=C2=A0 0=2E007894] ACPI: Reserving DMAR table memory at [m=
-em
->> 0xad612860-0xad612917]
->> [=C2=A0=C2=A0=C2=A0 0=2E018342] DMAR: IOMMU enabled
->> [=C2=A0=C2=A0=C2=A0 0=2E060021] DMAR: Host address width 39
->> [=C2=A0=C2=A0=C2=A0 0=2E060023] DMAR: DRHD base: 0x000000fed90000 flags=
-: 0x0
->> [=C2=A0=C2=A0=C2=A0 0=2E060028] DMAR: dmar0: reg_base_addr fed90000 ver=
- 1:0 cap
->> c0000020660462 ecap f0101a
->> [=C2=A0=C2=A0=C2=A0 0=2E060032] DMAR: DRHD base: 0x000000fed91000 flags=
-: 0x1
->> [=C2=A0=C2=A0=C2=A0 0=2E060036] DMAR: dmar1: reg_base_addr fed91000 ver=
- 1:0 cap
->> d2008c20660462 ecap f010da
->> [=C2=A0=C2=A0=C2=A0 0=2E060039] DMAR: RMRR base: 0x000000ade9f000 end:
->> 0x000000adeadfff
->> [=C2=A0=C2=A0=C2=A0 0=2E060042] DMAR: RMRR base: 0x000000af000000 end:
->> 0x000000bf1fffff
->> [=C2=A0=C2=A0=C2=A0 0=2E060045] DMAR-IR: IOAPIC id 8 under DRHD base=C2=
-=A0 0xfed91000 IOMMU
->> 1
->> [=C2=A0=C2=A0=C2=A0 0=2E060048] DMAR-IR: HPET id 0 under DRHD base 0xfe=
-d91000
->> [=C2=A0=C2=A0=C2=A0 0=2E060050] DMAR-IR: x2apic is disabled because BIO=
-S sets x2apic
->> opt
->> out bit=2E
->> [=C2=A0=C2=A0=C2=A0 0=2E060051] DMAR-IR: Use 'intremap=3Dno_x2apic_opto=
-ut' to override
->> the
->> BIOS setting=2E
->> [=C2=A0=C2=A0=C2=A0 0=2E060535] DMAR-IR: Enabled IRQ remapping in xapic=
- mode
->> [=C2=A0=C2=A0=C2=A0 2=2E264853] DMAR: No ATSR found
->> [=C2=A0=C2=A0=C2=A0 2=2E264854] DMAR: No SATC found
->> [=C2=A0=C2=A0=C2=A0 2=2E264857] DMAR: Disabling superpages on Haswell w=
-ith integrated
->> graphics
->> [=C2=A0=C2=A0=C2=A0 2=2E264859] DMAR: dmar0: Using Queued invalidation
->> [=C2=A0=C2=A0=C2=A0 2=2E264865] DMAR: dmar1: Using Queued invalidation
->> [=C2=A0=C2=A0=C2=A0 2=2E267816] DMAR: Intel(R) Virtualization Technolog=
-y for Directed
->> I/O
->> [=C2=A0=C2=A0=C2=A0 7=2E969686] i915 0000:00:02=2E0: [drm] DMAR active,=
- disabling use of
->> stolen memory
->> and with the igfx disabled:
->> [=C2=A0=C2=A0=C2=A0 0=2E007714] ACPI: DMAR 0x00000000CE612860 000080 (v=
-01 INTEL=C2=A0
->> BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
->> 00000001 INTL 00000001)
->> [=C2=A0=C2=A0=C2=A0 0=2E007725] ACPI: Reserving DMAR table memory at [m=
-em
->> 0xce612860-0xce6128df]
->> [=C2=A0=C2=A0=C2=A0 0=2E018851] DMAR: IOMMU enabled
->> [=C2=A0=C2=A0=C2=A0 0=2E061424] DMAR: Host address width 39
->> [=C2=A0=C2=A0=C2=A0 0=2E061426] DMAR: DRHD base: 0x000000fed90000 flags=
-: 0x1
->> [=C2=A0=C2=A0=C2=A0 0=2E061432] DMAR: dmar0: reg_base_addr fed90000 ver=
- 1:0 cap
->> d2008c20660462 ecap f010da
->> [=C2=A0=C2=A0=C2=A0 0=2E061435] DMAR: RMRR base: 0x000000cee9f000 end:
->> 0x000000ceeadfff
->> [=C2=A0=C2=A0=C2=A0 0=2E061439] DMAR-IR: IOAPIC id 8 under DRHD base=C2=
-=A0 0xfed90000 IOMMU
->> 0
->> [=C2=A0=C2=A0=C2=A0 0=2E061442] DMAR-IR: HPET id 0 under DRHD base 0xfe=
-d90000
->> [=C2=A0=C2=A0=C2=A0 0=2E061444] DMAR-IR: x2apic is disabled because BIO=
-S sets x2apic
->> opt
->> out bit=2E
->> [=C2=A0=C2=A0=C2=A0 0=2E061445] DMAR-IR: Use 'intremap=3Dno_x2apic_opto=
-ut' to override
->> the
->> BIOS setting=2E
->> [=C2=A0=C2=A0=C2=A0 0=2E061727] DMAR-IR: Enabled IRQ remapping in xapic=
- mode
->> [=C2=A0=C2=A0=C2=A0 2=2E272842] DMAR: No ATSR found
->> [=C2=A0=C2=A0=C2=A0 2=2E272844] DMAR: No SATC found
->> [=C2=A0=C2=A0=C2=A0 2=2E272847] DMAR: dmar0: Using Queued invalidation
->> [=C2=A0=C2=A0=C2=A0 2=2E273427] DMAR: Intel(R) Virtualization Technolog=
-y for Directed
->> I/O
->>=20
->> This means that when the igfx is disabled in the BIOS, it drops the
->> corresponding DMAR unit entirely, but the capabilities stay the same=2E
->>=20
->> > =C2=A0 3=2E Generate large I/O on the SATA SSD (normal boot plus a la=
-rge
->> > =C2=A0=C2=A0=C2=A0=C2=A0 sequential read is enough; with hugepages, e=
-=2Eg=2E
->> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fio --name=3Dsp --filename=3D/de=
-v/sdX --direct=3D1 --readonly \
->> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --rw=3Dr=
-ead --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 \
->> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --ioengi=
-ne=3Dlibaio --runtime=3D30 --time_based
->> > =C2=A0=C2=A0=C2=A0=C2=A0 after echo 64 > /proc/sys/vm/nr_hugepages) a=
-nd check for DMAR
->> > =C2=A0=C2=A0=C2=A0=C2=A0 fault reason 0x0c=2E
->> >
->> > If that is clean, the quirk only needs to apply while the iGPU is
->> > enabled, which matches the datasheet wording and Bart's v2=2E If it
->> > still faults, the quirk would need to key on the platform rather
->> > than
->> > on the presence of the iGPU=2E
->> Yes this is clean: the quirk only needs to apply with the igfx
->> enabled=2E
->> To be honest, among the proposed patches, I like Johnathan's approach
->> (
->> https://lore=2Ekernel=2Eorg/linux-iommu/20260929151832=2E80069-1-johnat=
-hanc@novasilicon=2Edev/
->> =C2=A0
->> ) with the PCI fixup header best, because it runs earlier during boot
->> than =C5=A0imon and Bart's approach:
->> [=C2=A0=C2=A0=C2=A0 0=2E007754] ACPI: DMAR 0x00000000AD612860 0000B8 (v=
-01 INTEL=C2=A0
->> BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
->> 00000001 INTL 00000001)
->> [=C2=A0=C2=A0=C2=A0 0=2E007766] ACPI: Reserving DMAR table memory at [m=
-em
->> 0xad612860-0xad612917]
->> [=C2=A0=C2=A0=C2=A0 0=2E060655] DMAR: Host address width 39
->> [=C2=A0=C2=A0=C2=A0 0=2E060657] DMAR: DRHD base: 0x000000fed90000 flags=
-: 0x0
->> [=C2=A0=C2=A0=C2=A0 0=2E060662] DMAR: dmar0: reg_base_addr fed90000 ver=
- 1:0 cap
->> c0000020660462 ecap f0101a
->> [=C2=A0=C2=A0=C2=A0 0=2E060666] DMAR: DRHD base: 0x000000fed91000 flags=
-: 0x1
->> [=C2=A0=C2=A0=C2=A0 0=2E060670] DMAR: dmar1: reg_base_addr fed91000 ver=
- 1:0 cap
->> d2008c20660462 ecap f010da
->> [=C2=A0=C2=A0=C2=A0 0=2E060673] DMAR: RMRR base: 0x000000ade9f000 end:
->> 0x000000adeadfff
->> [=C2=A0=C2=A0=C2=A0 0=2E060676] DMAR: RMRR base: 0x000000af000000 end:
->> 0x000000bf1fffff
->> [=C2=A0=C2=A0=C2=A0 0=2E060679] DMAR-IR: IOAPIC id 8 under DRHD base=C2=
-=A0 0xfed91000 IOMMU
->> 1
->> [=C2=A0=C2=A0=C2=A0 0=2E060682] DMAR-IR: HPET id 0 under DRHD base 0xfe=
-d91000
->> [=C2=A0=C2=A0=C2=A0 0=2E060684] DMAR-IR: x2apic is disabled because BIO=
-S sets x2apic
->> opt
->> out bit=2E
->> [=C2=A0=C2=A0=C2=A0 0=2E060685] DMAR-IR: Use 'intremap=3Dno_x2apic_opto=
-ut' to override
->> the
->> BIOS setting=2E
->> [=C2=A0=C2=A0=C2=A0 0=2E061156] DMAR-IR: Enabled IRQ remapping in xapic=
- mode
->> [=C2=A0=C2=A0=C2=A0 0=2E209289] pci 0000:00:02=2E0: DMAR: Disabling IOM=
-MU superpages
->> [=C2=A0=C2=A0=C2=A0 2=2E268829] DMAR: No ATSR found
->> [=C2=A0=C2=A0=C2=A0 2=2E268830] DMAR: No SATC found
->> [=C2=A0=C2=A0=C2=A0 2=2E268832] DMAR: dmar0: Using Queued invalidation
->> [=C2=A0=C2=A0=C2=A0 2=2E268838] DMAR: dmar1: Using Queued invalidation
->> [=C2=A0=C2=A0=C2=A0 2=2E271780] DMAR: Intel(R) Virtualization Technolog=
-y for Directed
->> I/O
->> [=C2=A0=C2=A0=C2=A0 7=2E012104] i915 0000:00:02=2E0: [drm] DMAR active,=
- disabling use of
->> stolen memory
->>=20
->> I have adapted it to match all Haswell igfx PCI IDs (see
->> https://elixir=2Ebootlin=2Ecom/linux/v7=2E4-rc2/source/include/drm/inte=
-l/pciids=2Eh#L266
->> =C2=A0
->> ) rather than the host bridge IDs, see below=2E I'd appreciate any
->> feedback or suggestions for improvement=2E
->>=20
->> Best regards,
->> Tobias Laas
->>=20
->> diff --git a/drivers/iommu/intel/iommu=2Ec
->> b/drivers/iommu/intel/iommu=2Ec
->> index 5a2e705a2f2e=2E=2E28ead5dfa009 100644
->> --- a/drivers/iommu/intel/iommu=2Ec
->> +++ b/drivers/iommu/intel/iommu=2Ec
->> [=2E=2E=2E]
->> > I'm building Bart's generalized version now and will confirm it is
->> > a
->> > no-op on a non-affected platform (Coffee Lake, both DRHDs report
->> > SLLPS =3D 2M|1G), as I did for the first version=2E
->> >
->> > Regards,
->> > Laurence
->=20
->=20
-> Hi Tobias, =C5=A0imon,
->=20
-> Thanks Tobias, that settles the scope: with the iGPU disabled the
-> BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
-> superpages work=2E So the quirk only needs to apply while the iGPU is
-> enabled, which both Bart's versions already do=2E
->=20
-> =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge =
-to
-> Rocket Lake: one possible explanation is that the requirement only
-> matters when the igfx VT-d engine itself lacks superpage support, and
-> that differs across generations=2E On Tobias's Haswell the igfx DRHD
-> reports SLLPS =3D 0 (cap c0000020660462)=2E On my Coffee Lake (i7-8700)
-> the igfx DRHD (dmar0, scope 0000:00:02=2E0 only) reports SLLPS =3D 2M|1G
-> (cap 1c0000c40660462), and the platform is not affected=2E If that
-> holds, only generations where the igfx engine lacks superpages and the
-> BIOS left them enabled on the default engine would show the problem=2E
-> dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
-> enabled would confirm or refute this=2E
->=20
-> That is also the case for Bart's v2 checking the capabilities rather
-> than CPU or device IDs: it covers any generation with that combination
-> and skips the rest=2E For what it's worth, I tested v2 on v7=2E4-rc5 on
-> the Coffee Lake system: it does not trigger, superpages stay in use
-> (2 MiB leaf PDEs confirmed via domain_translation_struct), and there
-> are no DMAR or ATA errors=2E
->=20
-> Tobias, on the PCI fixup approach: I don't think running earlier
-> makes a functional difference, since intel_iommu_superpage is only
-> consulted when paging domains are allocated, after intel_iommu_init()=2E
-> The capability check also cannot run from a header fixup: the DRHD
-> device scopes are populated by dmar_dev_scope_init(), which walks the
-> PCI devices after enumeration, so they are not available while the
-> header fixups run=2E The ID list is precise for Haswell, but would miss
-> other generations if their igfx engines also report SLLPS =3D 0=2E Small
-> thing: two lines in your diff end with a stray backslash after the
-> comment (0x0A1B and 0x0A1E)=2E
-Hi Laurent,
+Hi Will,
 
-thank you very much for your support=2E By the way: I have also double che=
-cked when the DMAR errors with fault reason 0x0c first appear, either mount=
-ing the rootfs or running the test you suggested:
-echo 64 > /proc/sys/vm/nr_hugepages
-echo 8192 > /sys/block/sda/queue/max_sectors_kb
-fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly --rw=3Dread =
---bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dlibaio --runtime=3D=
-30 --time_based
+On 12/4/2026 7:43 PM, Will Deacon wrote:
+> On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+>> The IOVA allocator tracks address ranges by page frame number (PFN).
+>> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+>> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+>> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+>> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+>> the PFN are lost.
+>> A reserved region that ends at the top of the address space then gets
+>> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+>> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+>> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+>> bridge windows above 16TiB and the reservation after the last PCI DMA
+>> window hit the same problem.
+>> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+>> clamp the end one PFN below the anchor. The allocator never hands out
+>> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+>> nothing changes there.
+> 
+> Do you have a crash log you could include here?
 
-The relevant commit log is:
-c376a3456d8bef43ec556a98c0a04c35086c2737 iommu/vt-d: Remove domain_update_=
-iommu_cap()
-a98db518dde246e01ead53617dc0a30d6aaa3752 iommu/vt-d: Enhance compatibility=
- check for paging domain attach
-9ecfcac1fe15e097cfd74663bcb8fbeaf3cc2910 iommu/vt-d: Remove unused domain_=
-alloc callback
-7c204426b81822ba768b3a5e5393b1489917fb84 iommu/vt-d: Add domain_alloc_pagi=
-ng support
-8e929cb546ee42c9a61d24fae60605e9e3192354 Linux 6=2E12-rc3v6=2E12-rc3
+There is no crash logs, the patch was raised to address sashiko comments.
 
-I can confirm =C5=A0imon's analysis ( see https://lore=2Ekernel=2Eorg/all/=
-56ce85d5-e0b9-407c-9a86-708111a8a509@linux=2Eintel=2Ecom/ ) that this was i=
-ntroduced in commits c376a3456d8b or a98db518dde2 =2E
-Commit 9ecfcac1fe15e is fine, but at a98db518dde2 the kernel hangs, and c3=
-76a3456d8b shows the familiar patterns with fault reason 0x0c=2E
+> 
+> There is some driver code doing similar things, does that need fixing
+> too? (see e.g. ipu7_get_fw_code_region()).
+> 
 
-Best regards,
-Tobias Laas
-> Lu, either approach fixes Tobias's system; it's your call which you
-> prefer=2E
->=20
-> Regards,
-> Laurence
+ipu7_get_fw_code_region() and ipu7_dma_map_sg() are 2 such apis and they 
+both operates on fixed addresses within 32bit range. Truncation is not 
+possible in those cases, hence they don't need fixing.
+
+>> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+>> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+>> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+>> Reported-by: Sashiko <sashiko-bot@kernel.org>
+>> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+>> Cc: stable@vger.kernel.org
+>> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+>> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+>> ---
+>>   drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>>   1 file changed, 20 insertions(+), 12 deletions(-)
+>>
+>> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+>> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+>> --- a/drivers/iommu/dma-iommu.c
+>> +++ b/drivers/iommu/dma-iommu.c
+>> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>>   	return res_a->res->start > res_b->res->start;
+>>   }
+>>   
+>> +/*
+>> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+>> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+>> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+>> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+>> + */
+>> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
+>> +{
+>> +	u64 lo = start >> iova_shift(iovad);
+>> +	u64 hi = end >> iova_shift(iovad);
+>> +
+>> +	if (lo < ULONG_MAX)
+>> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
+>> +}
+> 
+> I appreciate that you're trying to fix an existing issue here, but the
+> terminology used in the IOVA code is really confusing to me. iova_pfn()
+> shifts a virtual address (the "va" in "iova" to get a pfn, which is
+> completely different to how we think about this on the CPU side where
+> the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+> It would be good to remove iova_pfn() altogether, if we can.
+> 
+
+Agreed, the "pfn" naming is misleading. What the allocator stores in
+pfn_lo/pfn_hi is really a granule index into the IOVA space, not a
+page frame in the CPU sense.
+Removing iova_pfn() completely would also mean converting the other
+users that set up their own iova_domain: host1x, tegra-drm, amdxdna,
+ipu3, ipu6 and ipu7, etc. These sit in gpu, accel and media trees, so 
+I'd prefer to do that as a separate cleanup series instead of holding up 
+this stable fix.
+
+> Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+> long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+> so poor old dma-iommu.c gets caught in the middle a bit here.
+> 
+> Anyway, I think what you have here is fine, I just think that we could
+> probably do more.
+
+Thank you. I'll keep this patch as the minimal stable fix and take up 
+the iova_pfn() cleanup as a follow-up series. Would you be OK to give 
+your Acked-by/Reviewed-by on this one?
+
+Regards,
+Vikash
+
+> 
+> Will
+
