@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679943;
-	b=OTFwSiKHtDYAjIXZw5+8jPuLdiR3TLjv/GJE4vgKJV81qczvCoOOIEJd3Yctdnt1Zp+8
-	 Gcgwka7fhBQmLfDq/7Pzqod2Ya0DreDOySb7giIO/ATn7ZjlgLWsH0d8Zj4rfsxL2gvP1
-	 BcaF5MT/p45uQObYDV5smrYFxakBJKkKdHgV2baBF2yq8Cr2wqBDmOIPIm7H/Ag/8Hzj6
-	 T6xFcOrzIVjVMxNGO+naECLLDhkf4x63V9k5LUsmIDJck1eDO4iePgwCbxSvoDPptzWjR
-	 nS8deAy68yxt9E/fj3zodA2Fbb3vxd54LLII8fWxiWHfIlq9vbNE/1b/UjPMMBlwTdA==
+	t=1796679951;
+	b=YcVyGnMKVGc2/Z98e0r9Pwi5PrVLV6HxmvhnLqDvOvdF3AQ0fR2AZ3Hbqj4ngnayighA
+	 Xd2ly4h+I4ipeCnETqpKeKHqtsoXR7BQxhc7y8K4WXdPw+PeRGWz7dhbjfaCJuDUa5IlS
+	 7J3zZL3Vs4Etd1M25D0XH9+K8govKMMQxsW8R9DPq/SI1fCt8g7dN6TDIUbyycTF1EYuX
+	 e+01JlCrtqSWX1m0WYnf2UdJ1b3G1WD+toG/0BikvsoxhHWeqXB+mKiDIb9xUZD011cpW
+	 B4dmgbtlhVs86AWw4L1PATA1opg8NRUXpq0OnKVZa8WfmxNjNodvOPvoC5ZnlRyBndw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679951;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=wEgdXZSHoW7MF3ByI9nWqaAQx30MWFoLms1ba8cO6D8=;
-	b=ZxGhSUUTXhuVpSz2k4a0mQz8QsXhx0sstfuPN/csDV/kIln9+ngbY2Q1PkQCP8qWHYCl
-	 zp3owU284yU4BMl/+26Ph7VcPYmK6ZoBXzgt03VHvJC4AgUDH0mmlh7VCf2iYjc+Yxm4t
-	 Zyrtc7vYL4SAE0aq96vXjWwWmelZTwEQWZetGRR/6AgOJ3oGki4WWegwDcJMh887OEMPi
-	 VZNrqiuu5KSDgQyGI03VCE9dksPcbKZgUcCJfIRXFhD6TYsua5bblOz5bEo/mNkox6HgP
-	 kRNmuil1tJbD+Mfg6G8Exg+oi/EZxtomzKDUxp8Hjoy7YPZb8cNUJ9to1XMOlS7YTEQ==
+	bh=6WIGZfo+/tjPJraxZSv6/+a4kCO6dRAsNSvkENTo3+c=;
+	b=Ai8SYTnFAaehgBDDaKQk+Csz9Uhx73nIapmlgBgQ22n9uH64i/arvbmF1RIu+QTYvUqx
+	 borpJR7waXH/omMXgSwwnCWe5SqLV8gLHa+EHtpsr78Lu+EL/ZtouK+ukYZYBwpWFuCYN
+	 HYrWf2WdTpTRDTitVtXdMFmhvkG0GQlCNhd5e+RvJkIcdmc3oPQFyKfCJ/LjQ/DgSJRYK
+	 dmfAPYApwPU4gDO10Zepkh06YbZG0cjIY0CkiElKRzlIbt7DjjIuTP41ACBD/+UOmLkZB
+	 cjejn9Eu4TgFQeUvYcvHcEdE4N0zPNBaTpor64AgkKHAVvhI5UQxxPYoYzRrrTv5MQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7m7z2Nh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJUcsn4I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31EE606A32F;
-	Mon,  7 Dec 2026 21:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DF1606A32F;
+	Mon,  7 Dec 2026 21:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7m7z2Nh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90691F00936;
-	Mon,  7 Dec 2026 21:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJUcsn4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E489A1F00936;
+	Mon,  7 Dec 2026 21:45:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679943;
-	bh=wEgdXZSHoW7MF3ByI9nWqaAQx30MWFoLms1ba8cO6D8=;
+	s=k20260515; t=1796679950;
+	bh=6WIGZfo+/tjPJraxZSv6/+a4kCO6dRAsNSvkENTo3+c=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=X7m7z2Nhx3xlsrIyo0el9JPyK/0GfRtekNW6kDItc6lBHEYNASJAH2wglL4Gg9v0D
-	 knmhbTG7m30n34VS3cAw4debXGfne1LG5UqbIJR7v0zm2ctFUDJMSWJYG9/6CQhWEm
-	 sy8DQz0g8zLaCBIiPoSghkFNaasSkWkZ4kQ8TRyD7Bf4xb2qKoItGAKL37PNCNXXi0
-	 VgFrUpN8PLGCNgWg9THO5etAh9hajo/+HakMjOWN4ZiVCna7GH6RCzC28XNBPagX/w
-	 42vC6/+AUeo/0qE0FraQ5CaDBxvwzPbYidpWA/VRtHXILIsP0JoGf16xrmzIREbZZa
-	 7W48A+fSgV+pA==
-Content-Type: multipart/mixed; boundary="===============6239707616706701288=="
+	b=HJUcsn4Isrg3w1ITJ5iDXRmptHSJ20zI14FtZfn6wboB2l9XspL0Nc2yq6d3k4x3H
+	 +to68I+P3llnPWDtRr0sVKosTfYRwAHlBw4FSHDs+uPenOCJC2eEImuSN7EqEmfsNi
+	 74lq7W24IalYhkSAYsSMbeMZE8+i0izMAVnF3gcfsf/ZKvAkc3Oq44sJwdOUnOT49U
+	 525t0cx0mwp0jrzmIMgNDsruCHqohDNI4CkOi5iWnhMYfNOtIXDrxvFL2o0IoEHPj0
+	 bXCjG/NWgBWakqa9zo4bOWzPF+8JLOMMkG/ocNNJC+Nfdqjq+5EJXLcLTQKDCJPH7S
+	 zbCjn/uZyBmig==
+Content-Type: multipart/mixed; boundary="===============5303547049099669808=="
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -49,145 +49,86 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <9283786828e577f3db72edd4a60f8dd150c6e08cbe170334a0d2f3097c577854@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
+Message-Id: <84ee85fadd7b8e4e28e21dd43427ddeb94fd415f9017864afbfbc7d15b97a73b@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 03/12] net: bpf_nic: Add the netdev and the data path
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:45:41 +0000 (UTC)
+Date: Mon,  7 Dec 2026 21:45:48 +0000 (UTC)
 
---===============6239707616706701288==
+--===============5303547049099669808==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> net: bpf_nic: Add the PCI driver
+> net: bpf_nic: Add the netdev and the data path
 
-TL;DR:
-- After a failed fatal PCI error recovery, the restart may never succeed and
-  loop FLR/probe forever
-- Reset path may not lock the upstream bridge's config access; possible
-  unlocked bus-reset warning, not a bug commonly
+TL;DR: Race between bpf_nic_set_link() and a concurrent driver-op failure may
+leave the carrier on while the device is marked failed, so the link reports up
+but all tx frames are dropped, for up to 30 s.
 
-> diff --git a/drivers/net/bpf_nic/pci.c b/drivers/net/bpf_nic/pci.c
+> diff --git a/drivers/net/bpf_nic/netdev.c b/drivers/net/bpf_nic/netdev.c
 > --- /dev/null
-> +++ b/drivers/net/bpf_nic/pci.c
+> +++ b/drivers/net/bpf_nic/netdev.c
 
 [ ... ]
 
-> +/* The caller holds the device lock */
-> +static int bpf_nic_reset(struct bpf_nic *nic)
+> +int bpf_nic_result(struct bpf_nic *nic, const char *op, int ret)
 > +{
-> +	int err;
+> +	if (likely(!ret))
+> +		return 0;
 > +
-> +	pci_cfg_access_lock(nic->pdev);
-> +	err = pci_reset_function_locked(nic->pdev);
-> +	pci_cfg_access_unlock(nic->pdev);
-> +	if (err)
-> +		return err;
-> +	return READ_ONCE(nic->failed) ? -EIO : 0;
+> +	dev_err_ratelimited(&nic->pdev->dev, "%s failed: %d\n", op, ret);
+> +	WRITE_ONCE(nic->failed, true);
+> +	netif_carrier_off(nic->dev);
+> +	return -EIO;
 > +}
-
-This isn't a bug in the common case, but should bpf_nic_reset() also lock
-config access of the upstream bridge?
-
-This locks config access of the function itself, but pci_reset_function()
-from sysfs takes pci_dev_lock() on pci_upstream_bridge() first, while
-pci_reset_function_locked() takes no lock.
-
-For a function whose reset method is "bus", the path is:
-
-__pci_reset_function_locked()
-  pci_reset_bus_function()
-    pci_parent_bus_reset()
-      pci_bridge_secondary_bus_reset(bridge)
-        if (!dev->block_cfg_access)
-            pci_warn_once(dev, "unlocked secondary bus reset via: %pS\n", ...);
-        pcibios_reset_secondary_bus(dev);
-
-The bus method is used for a function that has no FLR, AF FLR or PM reset
-and is alone on its secondary bus.  On such a card the first reset prints
-the "unlocked secondary bus reset" warning, and a concurrent setpci or
-sysfs config write to the bridge can interleave with the reset.  This path
-runs on every attach, update, failure and detach.
-
-mlxsw_pci_reset_at_pci_disable() locks config access on the bridge and the
-device, and vfio_pci_core_disable() uses pci_dev_trylock() on the bridge
-and then on the device.
-
-Since the caller already holds the device lock, would the bridge need a
-trylock (pci_cfg_access_trylock() or pci_dev_trylock())?  A blocking
-pci_cfg_access_lock(bridge) could deadlock against a sysfs
-pci_reset_function() on the same card, which holds the bridge and waits for
-this device's lock.
 
 [ ... ]
 
-> +static pci_ers_result_t bpf_nic_error_detected(struct pci_dev *pdev,
-> +					       pci_channel_state_t state)
+> +__bpf_kfunc void bpf_nic_set_link(struct bpf_nic *nic, bool up, u32 speed)
 > +{
-> +	bpf_nic_suspend(&pdev->dev);
-> +	if (state != pci_channel_io_perm_failure)
-> +		return PCI_ERS_RESULT_CAN_RECOVER;
-> +
-> +	/*
-> +	 * The PCI core does not call resume() after this. But another device
-> +	 * can be the one that failed, so let bpf_nic_work() try a restart.
-> +	 */
-> +	bpf_nic_resume(&pdev->dev);
-> +	return PCI_ERS_RESULT_DISCONNECT;
+> +	nic->speed = speed <= SPEED_1600000 ? speed : 0;
+> +	if (up && !READ_ONCE(nic->failed) && nic->opened)
+> +		netif_carrier_on(nic->dev);
+> +	else
+> +		netif_carrier_off(nic->dev);
 > +}
 
-Can this restart ever succeed after a failed fatal recovery?
+Can the carrier end up on while @failed is set?
 
-Take pcie_do_recovery(dev, pci_channel_io_frozen, ...).
-report_error_detected() sets error_state to frozen and bpf_nic_error_detected()
-votes CAN_RECOVER.  Another device under the same port can make the merged
-status fail (for example an unbound non-bridge function voting
-PCI_ERS_RESULT_NO_AER_DRIVER), which is the "another device can be the one
-that failed" case in the comment.
+bpf_nic_set_link() runs from service() under the instance lock, but
+bpf_nic_result() can run at the same time without that lock, from NAPI
+poll(), from ndo_start_xmit() and from bpf_nic_tx_timeout():
 
-The bus is still reset because state == frozen, the status is not
-RECOVERED, and the core goes to failed: and calls
-report_perm_failure_detected().  That calls error_detected(dev,
-pci_channel_io_perm_failure) but does not write error_state, and since
-bpf_nic never votes NEED_RESET the slot_reset walk (which sets error_state
-to normal) has not run.  So error_state stays pci_channel_io_frozen.
+    CPU0 service() -> bpf_nic_set_link(up)   CPU1 NAPI poll() fails
+    READ_ONCE(nic->failed) == false
+    nic->opened == true
+                                             WRITE_ONCE(nic->failed, true)
+                                             netif_carrier_off(dev)
+    netif_carrier_on(dev)
 
-bpf_nic_resume() clears @suspended, and bpf_nic_can_start() only checks:
+After this, @failed is true and the carrier is on.  bpf_nic_service() stops
+calling service(), bpf_nic_napi_poll() skips poll() and irq_enable(), and
+bpf_nic_xmit() drops every skb without calling bpf_nic_result(), so nothing
+turns the carrier off again until the restart.
 
-    return !nic->suspended && pci_device_is_present(nic->pdev);
+In bpf_nic_work() (pci.c, fe0b6a2fc502), bpf_nic_restart() returns early
+while 'since < nic->pause', and a failed device_trylock() skips the restart
+entirely.  For a driver that keeps failing the pause doubles up to
+BPF_NIC_MAX_PAUSE (30 s), so the link can report up while every transmitted
+frame is dropped.  The tx watchdog ends this early only if a tx queue
+happened to be stopped.
 
-pci_device_is_present() checks for perm_failure only, so this returns true.
-Then bpf_nic_work() -> bpf_nic_restart() -> bpf_nic_reset() ->
-pci_reset_function_locked() does an FLR, and pci_dev_restore() ->
-pci_restore_state() -> __pci_restore_msix_state() writes the MSI-X entries
-through __pci_write_msi_msg() and pci_msix_write_vector_ctrl().  Since
-2e2f69fc8ae2 ("PCI/MSI: Skip MSI/MSI-X programming while the channel is
-offline") both skip the hardware while pci_channel_offline(), so every
-vector stays masked with no address.
+This conflicts with the commit message ("error from an op ... turns the
+carrier off, asks for a reset") and with bpf_nic.rst ("Then the carrier goes
+off").
 
-Later in the series, 2f01d73e1fb5 ("net: bpf_nic: Register the
-struct_ops"), bpf_nic_reg_ok() also refuses every BAR 0 access while
-pci_channel_offline():
-
-    return IS_ALIGNED(offset, size) &&
-           offset < pci_resource_len(nic->pdev, 0) &&
-           !pci_channel_offline(nic->pdev);
-
-So probe() reads all ones and its writes are dropped.  If probe() still
-returns success, no queue interrupt arrives and bpf_nic_tx_timeout() marks
-the driver failed again.  Either way, bpf_nic_work() would repeat the FLR
-plus probe/remove cycle forever with the backoff reaching 30 s, and the
-device never works.  The restart in this branch seems to help only after a
-non-fatal (pci_channel_io_normal) failure.
-
-Would it make sense for bpf_nic_can_start() to also require
-!pci_channel_offline(nic->pdev), as bpf_nic_reg_ok() does, and for the
-comment to be reworded?  pci.c is unchanged through 232d54b71f57, so this
-persists to the end of the series.
+Would it work to re-check @failed after netif_carrier_on() (with the needed
+ordering) and call netif_carrier_off() again if it is now set?  No later
+commit in the series changes bpf_nic_set_link() or bpf_nic_result().
 
 
 ---
@@ -195,4 +136,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============6239707616706701288==--
+--===============5303547049099669808==--
