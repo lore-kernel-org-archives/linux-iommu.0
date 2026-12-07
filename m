@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626061;
-	b=0S+YYCcR/9te308d8Z2eyAhM75zLTvkdoi6xn9eT7i1AO/TAIflui7LA7ezZUWndMWEo
-	 nrUEA1vsLET8ZNsSlX8qydOfPKwOOB4Nl9+q9+7BFsyxcYp0rSwbvE74YmbcZD8Qw39b1
-	 o/kWJnc8N0zn++MNgO2iXQYrXrAK6RFicln6Ur8RayNlMXDp89nljSlH42zyJVXsgz4iY
-	 4P46tonHY/WVAL9S2w9e9BU8+LCATMdrid5uyTivm+V9tZGVQsC/+lie6gK87p4q87Yg0
-	 3xgyL0Lad1X2PNsvLu3S3U8U3fHvyWVGvP0CHwUFKr+gqbyYp5aBQIu2nFsppUokmkA==
+	t=1796626063;
+	b=qI6PcHSb/3qM5eW/GjuIADer+XWMiZX65MqtL7bl35w24rfxwPhTdIFSBWcKb9Jjfjj8
+	 OgsNZi8nci3yxXnTGzAL9x5AF7mjNMH6vf4j1/SSfqRnq9eQAwx/ojhAnZ/tiUf3fDRtt
+	 eWlnxxsuqAws9s/lqnXF4AdihcRDCy1PpKdBxLJccmJfOFaRZ7o3/QKiLuf69j2MVI20H
+	 huynAFnEgJTeKajPAyfCeM/FKj13r7cxXdr6WThrMCwYxAeOQ6fCoNTjou1YII7U8wOv7
+	 K10M9UwzFXyMbd52NnE6uxTsSEaDKf4HmMHETJ7WX2rTj4/NB9tgXK3J4glH+HpHqJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626063;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pc0rCZ/8eCemSelXlATDrX+lTuesXW/LcalEmyHoY2U=;
-	b=YwhEp8275Br7GMaM3ae+8qOrZ2I1zioxm2LpiLE8cABY8s1UMKkr3pEiGY2sfpZhv+Fw
-	 VGmjyfD6iG1OQnrXzkwpwhdNpVJSMobh3TcRpdnjhjHaBWivaH/yWRHcpXZYUQ0u+zLb+
-	 B3fJa2E1ZIfX2MRVWzwkQKKD56Wl1VU7Ku2MoUJc/4Do+D7utJxHhGSw1Ot+LjbOiLpZh
-	 mcZLLisohBWKA8Zs6TqstAHROPO2vo8ofcH9z/XDjBL0J8k2T4RUF01AHWf15VUtzrfmJ
-	 sRkzeS1XwsPwVw3DHKrVAmMLmLtuHzYfv/a4qsKiTZHUVJDdzefJ5wLhPh5zyuYAAlw==
+	bh=BEWhK4W+9SLmzBDCkPXwyPqzwVyGOvdRt1yZwVRwgPc=;
+	b=OqzfppH88LxzWRPXb50c26FiRp0PCN2k0D2fxENBdHhcnFzrxi2L2xlfO2gKJQkIE4U4
+	 Gb/sh06FxNEJ0DuCkMkm29iJ4Gyp9VmdoGKVWYpJqDM5BhDpQl3OSShITdojKCQk+pDf3
+	 lcEOJUF0VDU+ibE9agb+l2CcTSJepHOiZU3PdnO7V5r3pgO1VXVZglFP3HjkeeDBtBCcu
+	 b5Oj7hBO9p0zCwJccokLccFRBqZehOjR5bJBil2XUTKtT4fEQ1DOUe6303fABFVU6WNSG
+	 uX4e8jCGJU+yh+AJ4KPTrmp55LSZiyuhoo8CD1/iQbFyQPKPjDwv+v/0zOc+k5C2XfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZKUxuxV;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hMoyNDeJ;
 	arc=none smtp.remote-ip=192.198.163.10
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CA6606A691
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 06:47:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8CA6606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88690606A695
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 06:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88690606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZKUxuxV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hMoyNDeJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796626061; x=1828162061;
+  t=1796626062; x=1828162062;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=pc0rCZ/8eCemSelXlATDrX+lTuesXW/LcalEmyHoY2U=;
-  b=fZKUxuxV8L/p/UMLqQjRMJxp429h3fMdtvk+mHBC0ElxzU5a1xd2EpfX
-   PJJ9yA8i6UmvfukPUkH90Wcn9UGA0p4l3cPBjQ7v3MNtqSoK+DbU+2q/v
-   CPblBni2cGwC9K5E19DkoFNr9He1Lgf4/SDWN5+e3rOq/J7CQuLNLhZcR
-   Ek/cne0WqteW8ysgELNrstpaQRu4w5fPBsMWwbQg8tU+5uOUdwSaeo93b
-   W3glpf/KTyuFGy/mTEVhtds3CoGYfLT+UROhzh86jIpv9M6I/4tTggfDC
-   xTBsfhmZmkaWzMsNDQ6iKpG1tHpt1KANHUd8hA2tmSXC1ddW9w8rBTDLR
-   A==;
-X-CSE-ConnectionGUID: +1SrM/RgQAy3HYpislQgjg==
-X-CSE-MsgGUID: sCXR+yKiQQGvA4HNcd1BzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5415246"
+  bh=BEWhK4W+9SLmzBDCkPXwyPqzwVyGOvdRt1yZwVRwgPc=;
+  b=hMoyNDeJA4KfZq+tRIJ9IRrR/Z4f62jFZvx3ubjdNPTdiZIoDbtnD3zA
+   lDYyiElXpDxwQGpdR//s/TgB/UwC0AHDU6UjmsiEzBMocEgQpXl9GhISk
+   cDg6+EpnJKNoEJ0BqDrfkRTax1FW/xKz0B8QXsX16I4QZfwmX9lCxOUou
+   gDq1DWkcziJXn+e8N7gKk/05vEpei+Y8XLnynFUM2NYbK7bZ6Juzcr2GV
+   m8/HzQxjA4/B7plS+mYIhO1e8up66zXSMt585PeO4xS7ONkACxd/SzDS5
+   ky1qh+sVNnJeVSuyYH12O6uy8tJlWWLFxKX2kO/5hciR2gMfRtt+FOZnR
+   Q==;
+X-CSE-ConnectionGUID: P3Lv4x3rS0y73i2QiaHMHw==
+X-CSE-MsgGUID: WgeahznzRkSd2p9DiScvEw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5415262"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5415246"
+   d="scan'208";a="5415262"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:47:41 -0800
-X-CSE-ConnectionGUID: z+wx0FLWSE2zxMIm/FqLWA==
-X-CSE-MsgGUID: 9fRqVqaOR1+qCtxy1uFwJw==
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:47:42 -0800
+X-CSE-ConnectionGUID: cV9dgZFsS4iirp2Aq7Z9SA==
+X-CSE-MsgGUID: jmiQcV2cQYWCrSNpshkSKQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14641682"
+   d="scan'208";a="14641694"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 22:47:39 -0800
+  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 22:47:41 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: Joerg Roedel <joro@8bytes.org>
 Cc: Elkin Cruz <elkin@google.com>,
@@ -68,9 +68,9 @@ Cc: Elkin Cruz <elkin@google.com>,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/7] iommu/vt-d: Serialize SVA unbind teardown with intel_mm_release()
-Date: Mon,  7 Dec 2026 14:34:15 +0800
-Message-ID: <20261207063418.2193300-5-baolu.lu@linux.intel.com>
+Subject: [PATCH 5/7] iommu/vt-d: Avoid relying on pci_ats_supported() for rbtree removal
+Date: Mon,  7 Dec 2026 14:34:16 +0800
+Message-ID: <20261207063418.2193300-6-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
 References: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
@@ -85,72 +85,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-intel_mm_release() can run concurrently with an unbind of the same PASID.
-The unbind clears the Present bit, drops iommu->lock and then invalidates
-the PASID cache, IOTLB and device TLB:
+Commit 89436f4f5412 ("iommu/vt-d: Fix WARN_ON in iommu probe path") made
+the device rbtree insertion in intel_iommu_probe_device() conditional on
+pci_ats_supported(). To match, intel_iommu_release_device() only removes
+the device from the rbtree if pci_ats_supported() is still true.
 
-  iommu_sva_unbind_device()              exit_mmap()
-    blocking_domain_set_dev_pasid()        intel_mm_release()
-      intel_pasid_tear_down_entry()
-        pasid_clear_present()
-        spin_unlock(&iommu->lock)
-                                             intel_pasid_tear_down_entry()
-                                               !present && !FPD -> return
-                                           ... free page tables ...
-        ... invalidate caches ...
+That relies on pci_ats_supported() returning the same result at release
+as it did at probe. If it changes in between, the rbtree can retain an
+entry after its device_domain_info has been freed, resulting in a
+use-after-free during a later lookup.
 
-intel_mm_release() then returns before the invalidations complete, and
-exit_mmap() can free the page tables while the IOMMU and the device still
-hold translations that reference them.
+Checking RB_EMPTY_NODE() to track rbtree membership is common in the
+iommu subsystem. Since device_rbtree_remove() safely handles an empty
+node, call it unconditionally in the release path. This makes removal
+depend on the device's actual rbtree membership.
 
-intel_mm_release() walks domain->dev_pasids and tears down each entry
-under domain->lock. Do the same in the blocking attach for an SVA domain:
-tear down the entry with fault_ignore under domain->lock, so that either
-intel_mm_release() completes the invalidations first, or it waits for the
-unbind to complete them.
-
-Fixes: 4f0bdab175d6 ("iommu/vt-d: Make the blocked domain support PASID")
+Fixes: 89436f4f5412 ("iommu/vt-d: Fix WARN_ON in iommu probe path")
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
-Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+Reviewed-by: Pranjal Shrivastava <praan@google.com>
 ---
- drivers/iommu/intel/iommu.c | 10 ++++++++++
- drivers/iommu/intel/pasid.c |  2 +-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ drivers/iommu/intel/iommu.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 5a2e705a2f2e..02d2c97da86b 100644
+index 02d2c97da86b..2a6f932f7f98 100644
 --- a/drivers/iommu/intel/iommu.c
 +++ b/drivers/iommu/intel/iommu.c
-@@ -3699,6 +3699,16 @@ static int blocking_domain_set_dev_pasid(struct iommu_domain *domain,
- {
- 	struct device_domain_info *info = dev_iommu_priv_get(dev);
+@@ -3393,6 +3393,7 @@ static struct iommu_device *intel_iommu_probe_device(struct device *dev)
  
-+	if (old && old->type == IOMMU_DOMAIN_SVA) {
-+		struct dmar_domain *dmar_domain = to_dmar_domain(old);
-+		unsigned long flags;
-+
-+		/* intel_mm_release() must not return before invalidation. */
-+		spin_lock_irqsave(&dmar_domain->lock, flags);
-+		intel_pasid_tear_down_entry(info->iommu, dev, pasid, true);
-+		spin_unlock_irqrestore(&dmar_domain->lock, flags);
-+	}
-+
- 	intel_pasid_tear_down_entry(info->iommu, dev, pasid, false);
- 	iopf_for_domain_remove(old, dev);
- 	domain_remove_dev_pasid(old, dev, pasid);
-diff --git a/drivers/iommu/intel/pasid.c b/drivers/iommu/intel/pasid.c
-index 8a55dc2b4ab1..6a546165e846 100644
---- a/drivers/iommu/intel/pasid.c
-+++ b/drivers/iommu/intel/pasid.c
-@@ -237,7 +237,7 @@ void intel_pasid_tear_down_entry(struct intel_iommu *iommu, struct device *dev,
+ 	info->dev = dev;
+ 	info->iommu = iommu;
++	/* An empty node marks the device as not in the rbtree. */
+ 	RB_CLEAR_NODE(&info->node);
+ 	if (dev_is_pci(dev)) {
+ 		if (ecap_dev_iotlb_support(iommu->ecap) &&
+@@ -3508,8 +3509,7 @@ static void intel_iommu_release_device(struct device *dev)
  	}
  
- 	if (!pasid_pte_is_present(pte)) {
--		if (!pasid_pte_is_fault_disabled(pte)) {
-+		if (!pasid_pte_is_fault_disabled(pte) || fault_ignore) {
- 			spin_unlock(&iommu->lock);
- 			return;
- 		}
+ 	mutex_lock(&iommu->iopf_lock);
+-	if (dev_is_pci(dev) && pci_ats_supported(to_pci_dev(dev)))
+-		device_rbtree_remove(info);
++	device_rbtree_remove(info);
+ 	mutex_unlock(&iommu->iopf_lock);
+ 
+ 	if (sm_supported(iommu) && !dev_is_real_dma_subdevice(dev) &&
 -- 
 2.53.0
 
