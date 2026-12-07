@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649226;
-	b=ih9TcCbIHzrSPXDGZyEup9UZeoypbWAq43fY9cCXi6GnOLEdOcd6i2IF8ArJ0htOgKO+
-	 ixcPE+5oZQ9jipYVfyvsXeHHaw8GeBu2daU82ScLHBKyyay8EeOJk3k+iZ0fmJNSUZHA7
-	 sQ2aXigd7xFDc3U3mhoXrWlIN7FaLJIuvZXnTHXJ8jhpmxI0Ru+G4a1X7U/0AiKcjuzvJ
-	 5wAIatgrskRkTXJhtodO2Jm3H+xKAxxp4eJvk7hf4QRlLR6gNAc2F/jJdZr1HId7XjApC
-	 Eq3wEmTJ5VqgMrMvA/c0ZPON2H3xBF/fusBlNK8gqLJomusIS4zt8EE4aXAqRF4iUkQ==
+	t=1796649280;
+	b=MVUs+lIHLCQ9NFhfvPn88u+zVFA7u+P+83Ubgxk4z7llRgIj2gThWiejYAn5D6aqFESN
+	 XNE+1USptV4iZzrXWu29uFTwEW5874SrvBVel0FQeIv8fd0rQm1jQirYKAWwqAITFl1mb
+	 N09CkizHHTFbHNKvvfFQ20J6Nd/SSYu6T2vjgZmM2FqvR5eP/hV0gLyfGgpexEjx869Ap
+	 5Flfs3RfOycmiYNmW9cR2yDVyPpm/wXFy0ewsMhe8DYmoe+lWKA+J5CmWSbvv3cnxAY/V
+	 swjlrFD/OSO8e8W/n4QngzvF61czAaRoyrghm0QNBa88kk4j159XqhCTRCjL4x5T8Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649226;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xlFga9anJ0Q7Qi5ahjulhTdcmuNb7sUxQaqyoREpaeI=;
-	b=4sgqPM5kXD3E1WAlDLLLt/I37MLE4Xz7vNGnMYZdJM9L+c9OSgRMpefMUpoMI/O1TQwA
-	 Vj4vZ5OD0gsPI1h2jajcvwRTXk2edgeRJqW1TkRoAMAA2i091jXD8yhZxV7Nob2vOEhBL
-	 mZ2wMXccejiq+jUOUNDwylE60CO7gcvsu4If3pydpPZPw6FkSKhp9V+n1Fa+YrYi8PM5Q
-	 1YGYbppY6XH/nvUY7NseEVxvjKHcRTEJT7vGhi0MdJIflxNauXsy8d70gX/CpsJ9g6GR3
-	 9LBaL+mJhXnvQkFYLHXawnCwPw2Pq5yLpeDVF3vkB9XLwprGUcAmuhHznA1dCOJ0jNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649280;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kBvlhAqdlUCll0k+LTiP2qfCmPPSqzCjLEUud9+2NDk=;
+	b=vDISzcpOb49VYHcmisjUB5KetgTdYW89XMPyXouVr4Gq0QIzle1DTMXyonC8o7j2KKNg
+	 74d0Xpmr/MFl/opbcnjC8Uq3fSAXcmDvubw0GQ7DcxA1FBCxw/xtuUNn3So4APj4anLs0
+	 fVD385S6LRzA0Yp2RPsD1BEG2acLeTx9W28+9IdRnqHe6QvUA62sjH1fuEvditOAUjoH2
+	 Y0Iynl+71SxvE76dWrTszQp4infQvT11e/csf/Fsv/OhboO2w3pr8xiBa/1YfS0YbbJwh
+	 GzGVdMnllwjmXxJmsG+h7v1IoGc7/kqZPNzl+oJb08KJLa2pos/hbGSPVWtv+a+ay5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaybzMs5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HHNMbXtk;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0A4606A324;
-	Mon,  7 Dec 2026 13:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3C7606A336
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 13:14:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3C7606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaybzMs5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F241F00936;
-	Mon,  7 Dec 2026 13:13:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649226;
-	bh=xlFga9anJ0Q7Qi5ahjulhTdcmuNb7sUxQaqyoREpaeI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ZaybzMs51fluwtkNFDDDXe9KcZRwtoeR9arNd2ZADWkEQnom70StcYJr6i7z8aEVO
-	 8bSlOgRX7cs6anv36/wnreuyE2WALWDshhb+xNGNB9S+fpiPEIetxUNVNRVVwg/Yim
-	 KxDGO5uxNFmR76BOVNNJadExhFMUTxRQ4u4irp0FvOoDzReAB6L35/ebuDQbuLIblX
-	 QsJj/axl61p21ipj0yvTAxitmj0U1ua6XyKOHzxUsB4/1dTau2pO/6mgs1ztTNDQcr
-	 5lzwWTCpAhrA+vZ265QourpH4i95OQ6zghlOwBkT3nCZC9/SEjm+6fm8/jOJrz2my0
-	 NPQipbql8/BGg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-In-Reply-To: <20261203153644.GA1074888@ziepe.ca>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
- <20261203153644.GA1074888@ziepe.ca>
-Date: Mon, 07 Dec 2026 18:43:29 +0530
-Message-ID: <yq5aa4mhterq.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HHNMbXtk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796649272;
+	bh=ip7moL2X7SmIFsi3RP20glN6jCt0XqwcmkPgGs9AiU4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=HHNMbXtkOQGM93CNoLAs7IOqiK3ul8oVlDNHZ8xk0cQ4KUTn89/SHWpPvVB9NBKxG
+	 cBsMwtRFR7hdO/fb5mJ7n/v/XuqN/X5D8lc6LE1QzeabV7g2x7nAVqY85QSVVSMZfw
+	 30/nuNl79/aEQ5boQipCgHkQ3StaK0JpleZElWSDWZ1N3yJCTqxWhw4d1S1247SF0v
+	 RCVKYICVt2A6N+rXvYSDjtx14jFmh+2XvqPIhBXON1QCctTfyOxE90zkRDdI/Rd3XK
+	 cfw9qTxxztxSY2QxP6ytKcrjwezKoIBEGoT3ylwpxi1B9qiPDnpVxTjBKLlzjv/hQS
+	 M8m6wUOC+hqSg==
+Received: from fedora-25.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 03AF817E03F1;
+	Mon, 07 Dec 2026 14:14:30 +0100 (CET)
+Date: Mon, 7 Dec 2026 14:14:23 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+ alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+ dri-devel@lists.freedesktop.org, dwmw2@infradead.org,
+ iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org, kevin.tian@intel.com,
+ kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, liviu.dudau@arm.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ oliver.yang@linux.alibaba.com, robh@kernel.org, robin.murphy@arm.com,
+ shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
+ suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+ wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
+Subject: Re: [PATCH v4 27/33] drm/panfrost: switch to iova_to_phys_length
+Message-ID: <20261207141423.44f98a0e@fedora-25.home>
+In-Reply-To: <20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+	<20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+	<20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -99,139 +81,48 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Jason Gunthorpe <jgg@ziepe.ca> writes:
+On Mon,  7 Dec 2026 19:56:45 +0800
+Guanghui Feng <guanghuifeng@linux.alibaba.com> wrote:
 
-> On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
->> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
->> > Confidential-computing shared DMA allocations require CMA backing memo=
-ry
->> > to be aligned to the architecture shared-memory granule. Passing expli=
-cit
->> > alignment orders through the DMA allocation stack exposes this derived
->> > constraint to callers and requires separate preferred and mandatory va=
-lues.
->> >
->> > The DMA core already records whether an allocation needs shared backin=
-g in
->> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-cont=
-iguous
->> > entry points and derive the mandatory alignment there before calling C=
-MA.
->> > Preserve the existing alignment clamping for ordinary allocations, whi=
-le
->> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMEN=
-T so
->> > callers can fall back to the page allocator.
->>=20
->> Do we really need to pass the information about required alignment to ev=
-ery
->> low-level allocator? I think that all low-level allocator obey the commo=
-n rule
->> that the buffer is aligned to the nearest power-of-2 larger/equal to the
->> requested size.
->
-> The CMA API is a little weird and doesn't do that..
->
-> dma_alloc_from_contiguous() is probably the wrong API for the users,
-> all of them are doing like this:
->
-> 			page =3D dma_alloc_from_contiguous(NULL, 1 << order,
-> 							 order,
-> 							 false);
->
-> Which effectively makes everything aligned to the size in the first
-> place.=20
->
-> I don't really understand why we have both
->
-> static inline struct page *dma_alloc_contiguous(struct device *dev, size_=
-t size,
-> 		gfp_t gfp, unsigned long attrs)
->
-> And
->
-> static inline struct page *dma_alloc_from_contiguous(struct device *dev,
-> 		size_t count, unsigned int order, unsigned long attrs,
-> 		bool no_warn)
->
-> Can't the atomic pool just use dma_alloc_contiguous with a size
-> instead of the other API?
->
-> I say this because:
->
->> IMHO it would be much easier to ensure that the caller simply aligns the
->> requested buffer size=C2=A0to the shared-memory granule size?
->
-> The overal design of this series is to hide the set_memory_decrypted()
-> inside the allocators.
->
-> So, IMHO, it is a mistake that cma_alloc() or related isn't calling
-> the set_memory_decrypted, and all the remaing calls to
-> cc_make_shared() look misplaced to me because they are not immediately
-> linked to a low level allocator.
->
-> dma_alloc_contiguous() has attrs in this series, and it can be updated
-> to call shared versions of both the plain and CMA allocators and just
-> return already shared memory directly.
->
-> This would eliminate the rest of the open coding of cc_make_shared(),
-> I think.
->
-> With another little fix to allow the NULL dev we can just use it in
-> the atomic pools directly. For example a little helper like this:
->
-> static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_poo=
-l,
-> 					     unsigned int order, gfp_t gfp)
-> {
-> 	unsigned long attrs =3D dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED=
- : 0;
-> 	struct page *page;
-> 	void *addr;
->
-> 	if (cma_in_zone(gfp)) {
-> 		page =3D dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
-> 		if (page)
-> 			return page;
-> 	}
->
-> 	if (dma_pool->cc_shared) {
-> 		addr =3D alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
-> 		return addr ? virt_to_page(addr) : NULL;
-> 	}
->
-> 	return alloc_pages(gfp | __GFP_NOWARN, order);
-> }
->
-> Shows how it would be organized.
->
-> This helper is quite close to what __dma_direct_alloc_pages() does, so
-> perhaps there is some room for further sharing in this twisty maze of
-> allocator paths we have :\
+> Migrate panfrost_mmu to use ops->iova_to_phys_length(ops, iova, iova,
+> NULL) instead of the deprecated ops->iova_to_phys. Only the translation
+> is needed to check whether a heap BO still has a page mapped, so pass
+> NULL as mapped_length to skip the length accumulation.
+> 
+> The failure indication changed from a zero return to PHYS_ADDR_MAX, the
+> condition is updated accordingly.
+> 
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-I can make that switch for the atomic pools. Backing memory successfully
-added to a pool is never released, so we only need to remember whether
-it came from CMA or alloc_cc_shared() locally, for pool expansion failure
-cleanup.
+Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 
-For dma_direct_alloc(), the allocations are freed later. On release, CMA
-backing needs its size rounded to the sharing granule, restored to
-private state, and released to CMA. Buddy backing from alloc_cc_shared()
-needs free_cc_shared(), which restores and releases the entire
-allocation.
+One formatting nit below.
 
-Even if we open-code free_cc_shared(), the backing sizes can differ. CMA
-rounds to the sharing granule, while alloc_cc_shared() rounds further to
-a power-of-two number of pages for the compound allocation.
+> ---
+>  drivers/gpu/drm/panfrost/panfrost_mmu.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> index faa62643caf1..ce159ee3ef75 100644
+> --- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> +++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> @@ -519,7 +519,9 @@ void panfrost_mmu_unmap(struct panfrost_gem_mapping *mapping)
+>  
+>  		if (bo->is_heap)
+>  			pgcount = 1;
+> -		if (!bo->is_heap || ops->iova_to_phys(ops, iova)) {
+> +		if (!bo->is_heap ||
+> +		    ops->iova_to_phys_length(ops, iova, iova,
+> +					     NULL) != PHYS_ADDR_MAX) {
 
-To use the same size when making either allocation private, we would
-also need to round CMA allocations to that power-of-two size. Otherwise,
-we still need to distinguish CMA from buddy backing before freeing it.
+This fits in the 100-char-per-line limit, so let's not wrap it unnecessarily.
 
-I guess we can limit this conversion to the atomic pools for now and
-avoid all the complexity?
+		    ops->iova_to_phys_length(ops, iova, iova, NULL) != PHYS_ADDR_MAX) {
 
--aneesh
+>  			unmapped_page = ops->unmap_pages(ops, iova, pgsize, pgcount, NULL);
+>  			WARN_ON(unmapped_page != pgsize * pgcount);
+>  		}
+
