@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671224;
-	b=BirxeDd+82uGC+jtGWB+sd0fKZ6x+xQ8gNhGr7HZcSjaDbMxuYdymKSokU342DCe9oVe
-	 4q0MXjyg63RFZgEZD8cto8ZB2+0uW5uRBYAKbWdQEbheXMAG72EehoC1ShZnXNQ7qlklu
-	 2bDv1OK/+J+zLylMM/qWPBnD+cU422YnTvscoiZML9q6d3IixLZBxw4DA7tfCXqc7q1Ce
-	 jSPI+GqMAL9K1V0GlT4MKqtw6Pv8CLoa7CQYN45U8yLcC2Tcp7FR8syVj99I7jPlbr6tE
-	 h7+AGO/vHq+c24OMuuu3ayiC8b1fv2nNCgak66VrnGArRjoY8Nrmz8VxQQDk3XB6Glw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671224;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8F5ofoIr23qFV8dOKHnheE99WBcPRtkAPUv3+MEJwVs=;
-	b=fYhEHJ2OrUjQmvRsVf8H23S290cpvj9t7olfH3QVsq/thP+wuIRfX2LoRU5NTqq7oSje
-	 L9FGmmAHVFc++pzIhpvw5Xle1OjuVe799d3r29InODsriRpdzgaUEmI8ZGY7SKETlSIjY
-	 3ohPXExUgU/BKmR02zG+CXUn5PjVqwNs2TbI+F//5JZ0jEJx8lMRi5yzBiJsrZAZM6k8d
-	 PC0p58Fhbc+U7pgbitjBE0TeLWzEH+b9nUMpy3ubmO0qtVbBpD4wr0QJ8RXRZhvdS/UZI
-	 Z4pA8LWTnpi04GvwPgcUdjp0rjngIBtnZ5zvTU4Vkx/VWDSc+glY+tJQoagzgA/dGzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31F23606A333
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 19:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31F23606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796673187;
+	b=qMGfQlSAKIK46QKyCxeVAZpfVT1uqzIyYA1hxdevImUiKBEkRx0oYxgjX4SdLCmfKE3e
+	 fXVJQbyFZiPp3t3u/UkHgYVPkUZxGXTybcOuaMFBAuHKWGOGfFetpomXEuUPn8u2uToqK
+	 eAMO3YR1s4W/Z3diHI/sXJ2fKVWiYWg5F9jgY6GeC1rdvyWtrlsdTP4tzghCL/LTvQN17
+	 xQdBnBv6WQ7ncDgtrFMyNeCI3fTPesuYc7mcE4OKcxvWsyi4hM08HG17BfEEI0TRug4lL
+	 KjKwkY/z34WPZtZ5Q0Mx6Uc9fQf9fYi7tCKlGi4pFAcI68IRf8m0koQ6r7AJLLB+F4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673187;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wZqrt/n4vZlZXwJ1UFRrZKVSm+g6F1IBOCBdlfXgSbU=;
+	b=Uef1McL2swgR/G+W3ub3dm3y/SFb5U+lgnD98LDVWj0YvcXl4NIR1/2fnB8vyEUOMcNI
+	 dUsQ6ojFOO1c5tnzNZr/Ec1FssAPlhtCdCcjVbLu5TU0n4EjQtuoFu4lVu/FAD4lxrqJr
+	 bsoJEuDb5Mwip/fkS+VqPq5q+1gp8G6nPbxUGE2Aa8yOHTg+fT2z41e9NIoZhUqmnA4FF
+	 dz1ZZKqGqN4iH+Rd8TiqAkb9tm5vGKCFG+C8TV2DnImaHx7Pb6S+psJen1KU6T+FpSKOj
+	 MO/P/RpPA1RQ3+IuWP8HgRp6R9eoYQE3DsgKk8EYQL4RXZ+QK+2bkVt+/nSGvhO85pA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qnomwop3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.41
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010041.outbound.protection.outlook.com [52.101.85.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF78606A32D;
+	Mon,  7 Dec 2026 19:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF78606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6916D1476;
-	Mon,  7 Dec 2026 11:20:19 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 36D563F7B4;
-	Mon,  7 Dec 2026 11:20:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796671222; bh=C2Na7JjOtDkXuXgxagsvCTrPuMwv5KnjwkRVnil5V/c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Cgjyl91IwrTxfxCDcQisaT3qsPLWtZhFVf6Fb0NcV4RKejqNIvxvqyVDESNIWfmcE
-	 HbcRzyTVo7bNUvItEPx9vrYxwM4mZDUmpIMh3kLNv8UCY2yUYQb/i212XRaW7H4eGU
-	 6heHTOzdwNETo+x+l3CN0BQYDUtgx+sbr32j6r8g=
-Message-ID: <745926e2-3a17-4695-9590-b1c94095f273@arm.com>
-Date: Mon, 7 Dec 2026 19:20:13 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qnomwop3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MchntIspNgbdJY5YLcCXPS4zcnjzn8g3kddW7dP33YNAY+x6zLRVmDcB+wfbB41xrwgTZJ3Bn4FOM1n/bj6mxvdV/q302a7V918rtD1H4G5CCh0/6fPIuMege6hkeHHdvoMclpJxmJQjQO3XdKCXYGL4eeG8frqSEzmMMKOoOexBdm/8W/DuQJL9hnNwjBzakVv9m63iaQ+/Ft8gPgSP/oqOBmIgcl74yZGzPvNduE9jHMCe7/Piclu2vEYZQ8dON9g1cKKBFQkk3mTcpB1ZXU183BJPbiOeUbBIRZUzc8yAHgKl+V45DBe2o3aJUIe9ZVxeJXWDQ6LbDxsXUyb9PQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wZqrt/n4vZlZXwJ1UFRrZKVSm+g6F1IBOCBdlfXgSbU=;
+ b=fvEE7jJR64HIZxOCSL4BA8yoytnZVTlNDMsZRzYP520mdLVQbhhg8PetJVKJkOBrNjW2GfqdR5iN16uELeZsAXhzxzR4cNNen8nRW2HGiR863Lc4BDth/1lxfY4WnYnFPSvoutz8gkO6/Tqa+YXljp0TJsufK2tta1Ojrmsu+ebd9rEhsb8oK9OTwjzdnxPTdcuhZlyKrAyyx6y6Auxf/KTUm93L4ITXZkse3W3ua6dVxR7O6/+JG+UwC2PttTMuZWVP9h+hn40ae/vzFtOeWb1CX5DXooByfqKsVSHybW7k7AtUdocV46YC832e0xF9jZxlY4e/IPGWbXJ04Kzhew==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=8bytes.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wZqrt/n4vZlZXwJ1UFRrZKVSm+g6F1IBOCBdlfXgSbU=;
+ b=Qnomwop3/4q6YtXuL3qsj8aIrgRusd/wLqy+fcKIQhioTt/RR0eEs3IH+tnMJLpvNzpsQIK5zIILjqLWER68acWj6V3uXPmOi5GHAYPHk4R8Kl2sEdtZeb0gkjM67yMnuFPiHOY048rxR6lBcp9GpSRl3eKgQKw4CpVM3CEaOM8=
+Received: from CH2PR10CA0030.namprd10.prod.outlook.com (2603:10b6:610:4c::40)
+ by LV0PR12MB549960.namprd12.prod.outlook.com (2603:10b6:408:3b6::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
+ 2026 19:53:03 +0000
+Received: from DS4PEPF000001C3.namprd21.prod.outlook.com
+ (2603:10b6:610:4c:cafe::6e) by CH2PR10CA0030.outlook.office365.com
+ (2603:10b6:610:4c::40) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 19:53:03 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ DS4PEPF000001C3.mail.protection.outlook.com (10.167.23.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.0 via Frontend Transport; Mon, 7 Dec 2026 19:53:02 +0000
+Received: from nigeria-2635-os.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 13:53:02 -0600
+From: Ashish Kalra <Ashish.Kalra@amd.com>
+To: Joerg Roedel <joro@8bytes.org>, Herbert Xu <herbert@gondor.apana.org.au>
+CC: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Vasant Hegde
+	<vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, "David S . Miller" <davem@davemloft.net>, "Tom
+ Lendacky" <thomas.lendacky@amd.com>, Michael Roth <michael.roth@amd.com>,
+	Borislav Petkov <bp@alien8.de>, <linux-coco@lists.linux.dev>,
+	<iommu@lists.linux.dev>, <linux-crypto@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 0/3] Fix SNP shutdown failure in amd_iommu_snp_disable()
+Date: Mon, 7 Dec 2026 19:52:45 +0000
+Message-ID: <cover.1796672218.git.ashish.kalra@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,172 +109,70 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 03/16] dma-shared-buf: Add dma_shared_buf_iommu_map()
-To: Alistair Popple <apopple@nvidia.com>,
- Karol Wachowski <karol.wachowski@linux.intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
- Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, jhubbard@nvidia.com,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001C3:EE_|LV0PR12MB549960:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5d033e73-d7a2-40a0-7c97-08df549bb435
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|7416014|18002099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261022105027099003|261021121427099003|261021135927099003|261022075727099003|261102123227099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	lY2se3rVHaxyuSjxpL9J79tp04qvalSXJy5suXCalJRcm+jZSkqzffMqW0c8TVMKbdLttCezn4oEnz7njlB4SKnBwjc6xf6KkwsRFTMS7wmIrJrbqUvEAp2Xrr5wOsVdN7Wf7Op9L/WohGL6UJbzYFaYBCT9dLZ9h+hkpiteFS7fv+DekHCt751Q8+6HkYHIoMr3Oeo92Hg21lmnSBlOHinvXipBi+vmi570WfqPx8xwHZutZYr9srj6EpZECvBUS/7vRPdCawxv/hIVzyWXZl9HrGXvdWT2Vk5TxvdiBpIq0Ah5Xc7IpTMe08yIcaNCotPq2lMaLJ1n86rSBUB3ny7m1xDp5XVhGuwjGgnLrwziKZnqiNCOFtDd/6OQssc7pWGskWPu19xkEqrJxaJjsDc4lDPpQNtw+aKigWk9ZnEVKSp4QEPkV3914Rqxlkqja5vItkM6Ck55Oldn+GIOGOKAvFM+rT4G/qEmBxCKI+FDr8DqyxmjaMNC0Cos3LuHk5ENXGt3cAzeHa+v47evzHF88Ei4oKmdbPI1hayvXae7QqGQdJtpo82z/S96sqon1Wjs7GBGCcZCidKqJR4OUKOFjj6YYw34jduDqRDj476raE3QTiomNW6gtzS81pg9r/0m6Y+YNRYRsgFXKDtChyNtPRkJcqujStdoWxfbnwmvCLco4dIVEkgqvsIdDuIeaFRDwAOrtzXQYlXNhw1Xow==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(7416014)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261021135927099003)(261022075727099003)(261102123227099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	u+sHHaK357uMljEUzg50v5YwSpNmCvobAaenrw1jvykwpuzznXfIsJRBIKyKwZhZmEQOWcxuhmHr+MivzA0NtaJB2hroYA9Ikb58DKqYXKOJhBNKKQDwngtQTuYqYhLVN8UVpiUWn9MJh+BwbOfym3hRWr05Gu1XM2jQ2aEzGsvPYg2PvjgoRbZGLM3uSl1U3UK5rqiAo2FLoOcpoB61EWlTf+AKAgJcQ05H8Pcs5KputARjKoWxstCqKEIeoh952ItCcZYfCGFjNcoHvQyBiL97ph8UTlCIjhm340XiKT3fxmVGHNpqESv64k/hkZPRpr7abGOnUKaFfXe/FaSbQyi7cvgE+KMrCwylR+LQxaeS78QdFa5FdB1OCCPz8rBvlxCH60wwYTC/NR3uR12HN93E9h4RHf+0dD0Hmrvr6fq7Kk4ut89w+JW5pvLAltCp
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:53:02.9390
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5d033e73-d7a2-40a0-7c97-08df549bb435
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS4PEPF000001C3.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB549960
 
-On 01/12/2026 7:06 am, Alistair Popple wrote:
-> dma_shared_buf_map() maps a dma_shared_buf for a device through the DMA
-> API. However a caller such as iommufd manages IOMMU domains itself and
-> has no device to map for. It needs the memory a dma_shared_buf describes
-> programmed into a domain at an IOVA of its choosing.
-> 
-> Add dma_shared_buf_iommu_map() to map a window of a dma_shared_buf into
-> an IOMMU domain. The window is mapped IOMMU_MMIO when the dma_shared_buf
-> has a p2pdma provider. Nothing is left mapped if it fails. There is no
-> matching unmap function as nothing is kept for the mapping, so the
-> caller undoes it with iommu_unmap().
+From: Ashish Kalra <ashish.kalra@amd.com>
 
-It would probably be worth making the guts of this into a general IOMMU 
-API function to map an array of phys_vec, much like iommu_map_sg(). We 
-already have a couple of other places that call iommu_map() in a loop 
-over an array of addresses that should be easy enough to convert to 
-phys_vecs to benefit.
+On systems whose IOMMUs support PPR but not guest translation, SNP
+shutdown (e.g. on ccp module unload) intermittently fails in the IOMMU
+step:
 
-Thanks,
-Robin.
+  AMD-Vi: IOMMU PFN 11b800 not assigned in RMP table
+  ccp 0000:01:00.5: SNP IOMMU shutdown failed
 
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
-> ---
->   drivers/dma-buf/dma-shared-buf.c | 71 ++++++++++++++++++++++++++++++++++++++++
->   include/linux/dma-shared-buf.h   |  4 +++
->   2 files changed, 75 insertions(+)
-> 
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
-> index 75ab08828ee8..d5d179b771f2 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
-> +++ b/drivers/dma-buf/dma-shared-buf.c
-> @@ -4,6 +4,7 @@
->    * be mapped for whichever device needs to access it.
->    */
->   #include <linux/dma-shared-buf.h>
-> +#include <linux/iommu.h>
->   #include <linux/overflow.h>
->   #include <linux/pci-p2pdma.h>
->   #include <linux/slab.h>
-> @@ -136,3 +137,73 @@ void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
->   	}
->   	kvfree(addrs);
->   }
-> +
-> +/**
-> + * dma_shared_buf_iommu_map - Map a window of a dma_shared_buf into an IOMMU
-> + *                            domain
-> + * @shared_buf: The memory to map
-> + * @domain: The domain to program
-> + * @iova: Where in @domain the window starts
-> + * @offset: Where in @shared_buf the window starts
-> + * @size: Length of the window
-> + * @prot: IOMMU_READ/IOMMU_WRITE/... for the mapping. IOMMU_MMIO is added
-> + *        and IOMMU_CACHE removed when @shared_buf is MMIO.
-> + * @gfp: Allocation flags for the page tables
-> + *
-> + * For a caller managing an IOMMU domain itself rather than mapping for a
-> + * device. Nothing is left mapped on failure and nothing of @shared_buf is
-> + * referenced once this returns. The caller undoes the mapping with
-> + * iommu_unmap().
-> + *
-> + * Returns: 0 on success, -EINVAL if the window is outside @shared_buf, or the
-> + * error from iommu_map().
-> + */
-> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
-> +			     struct iommu_domain *domain, unsigned long iova,
-> +			     size_t offset, size_t size, int prot, gfp_t gfp)
-> +{
-> +	unsigned long start_iova = iova;
-> +	const struct phys_vec *vec;
-> +	size_t i;
-> +	int ret;
-> +
-> +	if (offset >= shared_buf->size || size > shared_buf->size - offset)
-> +		return -EINVAL;
-> +
-> +	if (shared_buf->provider) {
-> +		prot &= ~IOMMU_CACHE;
-> +		prot |= IOMMU_MMIO;
-> +	}
-> +
-> +	/* Seek to the range holding @offset, then map up to @size bytes */
-> +	for (i = 0, vec = shared_buf->ranges; i < shared_buf->nr_ranges;
-> +	     i++, vec++) {
-> +		size_t len;
-> +
-> +		if (offset >= vec->len) {
-> +			offset -= vec->len;
-> +			continue;
-> +		}
-> +		if (!size)
-> +			break;
-> +
-> +		len = min(size, vec->len - offset);
-> +		ret = iommu_map(domain, iova, vec->paddr + offset, len, prot,
-> +				gfp);
-> +		if (ret)
-> +			goto err_unmap;
-> +		iova += len;
-> +		size -= len;
-> +		offset = 0;
-> +	}
-> +	if (WARN_ON(size)) {
-> +		ret = -EINVAL;
-> +		goto err_unmap;
-> +	}
-> +	return 0;
-> +
-> +err_unmap:
-> +	if (iova != start_iova)
-> +		iommu_unmap(domain, start_iova, iova - start_iova);
-> +	return ret;
-> +}
-> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
-> index 53f506e0cc85..2a3f6297d23f 100644
-> --- a/include/linux/dma-shared-buf.h
-> +++ b/include/linux/dma-shared-buf.h
-> @@ -9,6 +9,7 @@
->   #include <linux/dma-mapping.h>
->   #include <linux/types.h>
->   
-> +struct iommu_domain;
->   struct p2pdma_provider;
->   
->   /**
-> @@ -73,5 +74,8 @@ dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
->   		   enum dma_data_direction dir);
->   void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
->   			  enum dma_data_direction dir);
-> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
-> +			     struct iommu_domain *domain, unsigned long iova,
-> +			     size_t offset, size_t size, int prot, gfp_t gfp);
->   
->   #endif /* _LINUX_DMA_SHARED_BUF_H */
-> 
+The PPR log is allocated on these systems but never programmed into the
+IOMMU, so the SNP firmware never takes ownership of it, and reclaiming it
+fails whenever it happens to start on a 2MB boundary. The failure also
+leaves the ccp driver with SNP marked as initialized and the SNP panic
+notifier still registered.
+
+Patch 1 only reclaims the IOMMU logs the firmware owns. Patch 2 removes
+the RMP lookup and PSMASH, which are not needed. Patch 3 completes the
+SNP shutdown cleanup in ccp even if the IOMMU step fails.
+
+Tested on Bergamo with repeated ccp/kvm_amd unload/reload cycles across
+multiple boots, where the unpatched kernel failed intermittently.
+
+Ashish Kalra (3):
+  iommu/amd: Reclaim only the IOMMU logs owned by the SNP firmware
+  iommu/amd: Remove the RMP lookup and PSMASH from IOMMU page reclaim
+  crypto/ccp: Complete SNP shutdown cleanup if IOMMU reclaim fails
+
+ drivers/crypto/ccp/sev-dev.c |  7 ++--
+ drivers/iommu/amd/init.c     | 64 +++++++++++++++++-------------------
+ 2 files changed, 35 insertions(+), 36 deletions(-)
+
+
+base-commit: d40169131a939bd22f44888ff15c5ba96d59cdd6
+-- 
+2.43.0
 
