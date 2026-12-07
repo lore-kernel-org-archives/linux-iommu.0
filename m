@@ -1,75 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638759;
-	b=sNZ3DMMD+W0s6+5zMbAdZ2glIyy48F1WPVWia7uR8haj0JVb3XneRtAjGsosTUB5McJP
-	 96EP3tPtmIqATpO8vl/mGFbsvJPQFd5+7/WlTKdyJ4VEGHUMBW4Mv6j6uCnwfjEOxIkUe
-	 meAKWY7sf7F0Qw1DRF++gAsyZ6IeUSji9KYro1wFdcSXPRakfet2PWqU1mUVSKyrt3c1t
-	 NqDM8bpsNlyMmkK/9yh1agAx6zqWsyQH1YNf2IbIedYTrUQCybB4Sed7xvKpoKdgG7dvO
-	 yH8qv4fdQVNx9Q4i+x2VguQxxd9jtFX65ZQkE+Xdm1nFncgqHuzd2ERreFlkkT00BaQ==
+	t=1796644660;
+	b=St72rEbGydjmFlOJJUAhTEnssrwIaUa+JwCNDXTEO9/aZ52DC5N71nsEbTVDWN6Vbhm3
+	 zYXJeyE7O1x1yIhid87pV7etHCeCYfCdXZNlwwxy0efgNy6/w6RZ+Wly32EKIFrqbhhcA
+	 tRoKmh/EGXOSVCiGT+A+NALJBWnKrcBfHsMoC/NNtGPZDaU/wmJtLsuZidV5oF0AE21hT
+	 gV7lGS9s1sCz9qkjt+pjlzL4HGf0w5gn2HSGeAWErChWWv7y+1JU8XyTKFnnT0j9lKPkI
+	 CY5yLWLGlZifnBg7wBiLxlatFMCHpk545ZRiQv/+VRc5ewDtWG1OYHsS11s6txAzBPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638759;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=I7eEaNtc4p6vwRZ6yj5VR6susOfFJQFvXIcKUnXRwqw=;
-	b=HR7ZcFjoht+rg5EQwyJSnPoufkg0aLwmNKDoe0lNlU5DLOvDFMDwQiNHDx1Y63pJsyiR
-	 eRQbOe27U9AKhev/zCM+G0+LYPcabrhkQEvK6/1LUghbhyhGjxqYfAZR5+JUqz6+v/E10
-	 /+2lA6rf6AOTPvYML/82daZPzjkXGucYWPObfrKju5r9GpcY6K9eY48urJSysqJzKLALN
-	 f7xyMB7fgK1grYk/4AKQUy1n+bR2CbyxAb3WqHckvOx0QAfNapgfbnf5O0Ihz4dLrLoSI
-	 K5B4trPiu87Y3TqiURJLwUGsCOKPCpG7ABUmDkarnYN4wZRHd7PQIKQsotZJ+f/5ZlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644660;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TtgnK0oWYhqnep+ROG02B7V7r2NoZXjQlwp6mXdkCrs=;
+	b=2bvAwQ2h564V1V1F/G35mGoBQpUEsn+aHAn/odFDhS4JHGvk2tkABerELd9WM02EDwjt
+	 AD5yUIp5DYN5RMmwPmnYoslaipZ+10+vDjFu1L7iyWE/jsKDbQPOwx9IDhoMXdXt6lFi/
+	 I4K52cu1bCImf1XSAVbaTORRRamw2ZPLVlUzLJSbTpOHFiL4x0PIkB8XK/LcCNneVHMnB
+	 o/3yzxcA9sFVxkVEZ6UhuMeKaIszBlB4zi9stxrTqEi5GWs80LkM7DpC8NtPXYiRpEScd
+	 S5KqgL87/HgOFdML8HouMAtWHtlxAxu0MZKW5bLa7Xgq4qwZxZf7I4CjizJQRx7UoQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=P5tyc3Vc;
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BpvSY00E;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5185D606A31D
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 10:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5185D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEA8606A335
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 11:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BEA8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=P5tyc3Vc
-DKIM2-Signature:  i=1; m=1; t=1796638756;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
- d=web.de;
- s=s29768273:rsa-sha256:feRLMt6FoztH9dDLB3MoK56okGg5
-   unBnxRucMb/XqJ00QoKIfZ9G6RGAYc11SiLJkESTRvSt8Xsv2X1Udz6P2STu2RrLscMwkrui99P
-   oqBkUREHAwzuDSHM/z0az7MDyRG7tmjZy0WFv4hbxuB8oFJ0OoOA4Uh2Rl2b92xbvFusNzGIvQA
-   ZNKB0GNjWhj4QXQoYAGB5bphaf6hlhgxCqqj1cD2O4QYIzyC4tses/wzk6pwapcMtq85+Jxm8s5
-   4xg4YMgrtf0rEiNwLu/YHMsI+Ek3uw9W2MhEjh9cofE+4TzDzAqFfGhhBImqSL7tC6SAKevsuvA
-   lPfkIrVHPpjMyw==;
-Message-Instance:  m=1;
- h=sha256:
-   T99uxnWkeFdAw5acWT9XJFJCZHmvrz5ffRB4TWLpPkw=:
-   ZHRZvmuMcoDMDVnxfIEm7C4DGxWJVMiszx7XeiCvzy0=,
-  sha512:
-   fcPZwC80L5QuXHng84BqS8FvsIPbyqkkA5dQLabFgOSN3GvY14im8STh2pwihtpx6OzDip++rf3M4euex+LpgQ==:
-   82BOwsvuPWIZLDoS3PWobqlUV6xZGx3m5VM/bUmQas+JRotZpHM650LbkX5C+poRnh2EHvKfyM1BuWRDj04JJg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796638740; x=1797243540; i=markus.elfring@web.de;
-	bh=I7eEaNtc4p6vwRZ6yj5VR6susOfFJQFvXIcKUnXRwqw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=P5tyc3Vc4hWRaBBPBPmbXWvq/O/9iF76Mp3QwfroqBqFHgolUIjMO+WuTk5VDMOq
-	 llXOjme0uk9B/C2UsQTTO+7CblxIVQx2m/INGSTIXbPACdPbixdvTJBOFAKtkw1Ya
-	 n+AlV4lH/hC30C+5cOuRoyVmZqWEWRsIjnCFRsiWQvxFOtIy7p832QVkeksSJ5H1M
-	 /qdfWF2P5DjnGO0NThl0+sprKnBk8gZ4d3gs8JmyiD+p0T0C2VrDq42DVDk7GOZGy
-	 mEK41zaWYvUgQoL7yc3zQo4l83UENGYqsQvlaEgzvzzwU+bmUgcjkm75CM8Sv4Niq
-	 kSE+1StPYt+MH9whdQ==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1M6YJ1-1xYb411EWf-00BjjJ; Mon, 07
- Dec 2026 11:19:00 +0100
-Message-ID: <44c8f63a-f058-4078-82df-f3cdbf5514b0@web.de>
-Date: Mon, 7 Dec 2026 11:18:56 +0100
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BpvSY00E
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796644654; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=TtgnK0oWYhqnep+ROG02B7V7r2NoZXjQlwp6mXdkCrs=;
+	b=BpvSY00E71PY4RXTVAO2il3AT66WMH/svE43qBhr+ASj01R04q3RAN4s6ehmJCH965nRYMMyaB6T6I3DDCZWAojVBD4iwYPO15l9xBQraeuKd1X6773Y3UE68BuhgaYRuqO5kLYI6Vl4tgEKlnM7XnG0/i++FYY9J9Dcsq9k1gI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVptLa_1796644611;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVptLa_1796644611 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 19:57:31 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: guanghuifeng@linux.alibaba.com
+Cc: adrian.larumbe@collabora.com,
+	airlied@gmail.com,
+	alex@shazbot.org,
+	alikernel-developer@linux.alibaba.com,
+	baolu.lu@linux.intel.com,
+	boris.brezillon@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	dwmw2@infradead.org,
+	iommu@lists.linux.dev,
+	jgg@ziepe.ca,
+	joro@8bytes.org,
+	kevin.tian@intel.com,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	liviu.dudau@arm.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	oliver.yang@linux.alibaba.com,
+	robh@kernel.org,
+	robin.murphy@arm.com,
+	shiyu.zsq@linux.alibaba.com,
+	steven.price@arm.com,
+	suravee.suthikulpanit@amd.com,
+	tzimmermann@suse.de,
+	wei.guo.simon@linux.alibaba.com,
+	will@kernel.org,
+	xlpang@linux.alibaba.com
+Subject: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient contiguous range queries
+Date: Mon,  7 Dec 2026 19:56:18 +0800
+Message-ID: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -79,154 +87,153 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
- =?UTF-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>,
- Kevin Tian <kevin.tian@intel.com>
-Cc: LKML <linux-kernel@vger.kernel.org>,
- Ahmed Abdelfattah <me@ahmedabdelfattah.dev>, Elkin Cruz <elkin@google.com>,
- Runyu Xiao <runyu.xiao@seu.edu.cn>
-References: <20261207063418.2193300-5-baolu.lu@linux.intel.com>
-Subject: Re: [PATCH 4/7] iommu/vt-d: Serialize SVA unbind teardown with
- intel_mm_release()
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261207063418.2193300-5-baolu.lu@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:8rFd6nAj7yZ3U71BCC3vtaOeBQXF+IC0zpeNJJ2dfoLENRPH2fu
- OMGuBgsVNrkLQekXMPikxLesBe27Gx8n2HTihmfVgYDvhGWzWhweV74gl3fAjmce1Hqdw40
- e0MmvER4qniXcJMCdALBpD634LHp1CDcmFrhpHiWGyieRfQULx2ZjyMVi6Ep015iiahafRs
- 4wXJAseiSaM0ob1NB8/lw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:gKK6N5ZwBx0=;B4vs9cn4IqVtqqqGT3P43kEHqWn
- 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
+Content-Transfer-Encoding: 8bit
 
-=E2=80=A6
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -3699,6 +3699,16 @@ static int blocking_domain_set_dev_pasid(struct i=
-ommu_domain *domain,
->  {
->  	struct device_domain_info *info =3D dev_iommu_priv_get(dev);
-> =20
-> +	if (old && old->type =3D=3D IOMMU_DOMAIN_SVA) {
-> +		struct dmar_domain *dmar_domain =3D to_dmar_domain(old);
-> +		unsigned long flags;
-> +
-> +		/* intel_mm_release() must not return before invalidation. */
-> +		spin_lock_irqsave(&dmar_domain->lock, flags);
-> +		intel_pasid_tear_down_entry(info->iommu, dev, pasid, true);
-> +		spin_unlock_irqrestore(&dmar_domain->lock, flags);
-> +	}
-> +
->  	intel_pasid_tear_down_entry(info->iommu, dev, pasid, false);
-=E2=80=A6
+This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+that returns both the physical address and the length of the maximal
+physically contiguous mapping starting at a given IOVA, bounded by a
+caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+traverse large IOVA ranges by actual mapping granularity instead of
+fixed PAGE_SIZE steps.
 
-Under which circumstances would you become interested to apply a statement
-like =E2=80=9Cguard(spinlock_irqsave)(&dmar_domain->lock);=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/spinlock.h#=
-L642-L645
+The core IOMMU layer accumulates across entries for drivers that only
+report single-entry lengths, so callers always get the maximal
+contiguous range from a single call.
 
-Regards,
-Markus
+Key design decisions per review feedback:
+- New callback takes an inclusive last_iova endpoint parameter
+- Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
+  preserves the legacy 0-on-failure semantic
+- generic_pt walker stops at physical discontiguity (like unmap)
+- phys includes intra-granule offset; length measured from iova
+- iommufd uses batch_add_pfn_num() with u32 segment clamping
+- cond_resched() in the core accumulation loop
+- Zero-length from a backend is treated as a driver bug (fail closed)
+
+Patches 01-05: Core API, io-pgtable backends, generic_pt
+Patches 06-23: Per-driver implementations (18 drivers)
+Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
+Patches 29-33: Remove deprecated wrappers and old ops members
+
+Changes from v3:
+- API now takes last_iova endpoint (per JGG review)
+- Core accumulates across entries for non-iommupt drivers
+- generic_pt walk restructured to stop at discontiguity
+- phys carries intra-granule offset; length accounts for alignment
+- Added iommu_iova_range_len() helper for safe inclusive range calc
+- Zero-length backend response fails closed (no PAGE_SIZE fallback)
+- iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
+- iommufd reader normalizes PA by page_offset after translation
+- VFIO replay paths converted (no more open-coded merge loops)
+- iopt_get_phys() converted to single-call
+- arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
+- mtk_iommu_v1 checks F_DESC_VALID before PA extraction
+- KUnit tests added (unaligned/discontig/clamp/unmapped)
+- IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
+- generic_pt scan bounded by last_iova (endpoint early-stop)
+- BCM2712 top-level leaf no longer triggers false assertion
+- Legacy ops fallback in first commit for bisectability
+- commit messages updated to match actual implementation
+
+Changes from v2:
+- generic_pt accumulates contiguous entries (per JGG)
+- vfio/iommufd split into independent patches
+- iommufd selftest, io-pgtable selftests, panfrost/panthor added
+- Old iova_to_phys removal patches appended (29-32)
+
+Changes from v1:
+- Error return changed from 0 to PHYS_ADDR_MAX
+- Invalid domain detection via ops (not domain->type)
+- iommu_iova_to_phys() becomes thin wrapper
+- generic_pt uses log2_to_int()
+- One patch per driver
+
+Test results (7.4.0-rc5+, x86_64, Intel VT-d):
+- KUnit iommufd_iova_to_phys_length: 4/4 pass
+- iommufd selftest: 246/246 pass (241 pass, 5 skip)
+- iommufd_fail_nth: 8/8 pass (fault injection active)
+- dmesg WARNING/BUG from IOMMU: 0
+- lockdep violations (PROVE_LOCKING=y): 0
+- checkpatch --strict: 0 errors, 0 warnings
+
+Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+
+Guanghui Feng (33):
+  iommu: introduce iova_to_phys_length in iommu_domain_ops
+  iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+  iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
+  iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
+  iommu/generic_pt: implement iova_to_phys_length
+  iommu/arm-smmu-v3: implement iova_to_phys_length
+  iommu/arm-smmu: implement iova_to_phys_length
+  iommu/qcom_iommu: implement iova_to_phys_length
+  iommu/apple-dart: implement iova_to_phys_length
+  iommu/ipmmu-vmsa: implement iova_to_phys_length
+  iommu/mtk_iommu: implement iova_to_phys_length
+  iommu/exynos: implement iova_to_phys_length
+  iommu/fsl_pamu: implement iova_to_phys_length
+  iommu/msm: implement iova_to_phys_length
+  iommu/mtk_v1: implement iova_to_phys_length
+  iommu/omap: implement iova_to_phys_length
+  iommu/rockchip: implement iova_to_phys_length
+  iommu/s390: implement iova_to_phys_length
+  iommu/sprd: implement iova_to_phys_length
+  iommu/sun50i: implement iova_to_phys_length
+  iommu/tegra-smmu: implement iova_to_phys_length
+  iommu/virtio: implement iova_to_phys_length
+  iommu/vsi-iommu: implement iova_to_phys_length
+  vfio: use iova_to_phys_length for efficient unmap and replay
+  iommufd: use iova_to_phys_length for efficient unmap and phys lookup
+  iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
+  drm/panfrost: switch to iova_to_phys_length
+  drm/panthor: switch to iova_to_phys_length
+  iommu/io-pgtable: selftests switch to iova_to_phys_length
+  iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
+  iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+  iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
+  iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
+
+ drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
+ drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
+ drivers/iommu/apple-dart.c                    |  24 +-
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
+ .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
+ drivers/iommu/exynos-iommu.c                  |  27 +-
+ drivers/iommu/fsl_pamu_domain.c               |  30 ++-
+ drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
+ drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
+ drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
+ drivers/iommu/io-pgtable-arm.c                |  26 +-
+ drivers/iommu/io-pgtable-dart.c               |  25 +-
+ drivers/iommu/iommu.c                         | 128 ++++++++-
+ drivers/iommu/iommufd/Kconfig                 |  13 +
+ drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
+ drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
+ drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
+ drivers/iommu/ipmmu-vmsa.c                    |  11 +-
+ drivers/iommu/msm_iommu.c                     |  33 ++-
+ drivers/iommu/mtk_iommu.c                     |  26 +-
+ drivers/iommu/mtk_iommu_v1.c                  |  23 +-
+ drivers/iommu/omap-iommu.c                    |  44 +++-
+ drivers/iommu/rockchip-iommu.c                |  19 +-
+ drivers/iommu/s390-iommu.c                    |  31 ++-
+ drivers/iommu/sprd-iommu.c                    |  27 +-
+ drivers/iommu/sun50i-iommu.c                  |  26 +-
+ drivers/iommu/tegra-smmu.c                    |  22 +-
+ drivers/iommu/virtio-iommu.c                  |  19 +-
+ drivers/iommu/vsi-iommu.c                     |  26 +-
+ drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
+ include/linux/generic_pt/iommu.h              |  13 +-
+ include/linux/io-pgtable.h                    |  16 +-
+ include/linux/iommu.h                         |  58 ++++-
+ 35 files changed, 1218 insertions(+), 298 deletions(-)
+
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+-- 
+2.43.7
+
