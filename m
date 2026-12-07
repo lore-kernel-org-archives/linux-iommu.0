@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679951;
-	b=YcVyGnMKVGc2/Z98e0r9Pwi5PrVLV6HxmvhnLqDvOvdF3AQ0fR2AZ3Hbqj4ngnayighA
-	 Xd2ly4h+I4ipeCnETqpKeKHqtsoXR7BQxhc7y8K4WXdPw+PeRGWz7dhbjfaCJuDUa5IlS
-	 7J3zZL3Vs4Etd1M25D0XH9+K8govKMMQxsW8R9DPq/SI1fCt8g7dN6TDIUbyycTF1EYuX
-	 e+01JlCrtqSWX1m0WYnf2UdJ1b3G1WD+toG/0BikvsoxhHWeqXB+mKiDIb9xUZD011cpW
-	 B4dmgbtlhVs86AWw4L1PATA1opg8NRUXpq0OnKVZa8WfmxNjNodvOPvoC5ZnlRyBndw==
+	t=1796679947;
+	b=YDE5DLPhNpkt6u+McnKX0ROY9izSt831G1tekUDRn6TY8Rjo6sp4qD218L9dEq0bLEVW
+	 A2Lfws+Zlo9QLOrNs63dOfaURq+gmyYzhukhgyfKPRrH4rli7ydwI32r9NfwmpSjdhDop
+	 CIDxxvaq94of7IXr8Ap6ABLPqKStaLuyzC4M+zpj83f6hbbBbi3tjKDPtlS/SjE0PAlTx
+	 b5WKCIH9zj0O4INs9U3Aoc9Yh/0sN3NkFDTH7nDTbjsyWSVHkbq+rMwxHx79+anHrFchI
+	 Vhz6MFS9i1X7WZeNX3V9q7C3W/aTS+4wEi9p1nA7Lh3+A+aBhgCUhPh+X9yrrTYWcrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679947;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=6WIGZfo+/tjPJraxZSv6/+a4kCO6dRAsNSvkENTo3+c=;
-	b=Ai8SYTnFAaehgBDDaKQk+Csz9Uhx73nIapmlgBgQ22n9uH64i/arvbmF1RIu+QTYvUqx
-	 borpJR7waXH/omMXgSwwnCWe5SqLV8gLHa+EHtpsr78Lu+EL/ZtouK+ukYZYBwpWFuCYN
-	 HYrWf2WdTpTRDTitVtXdMFmhvkG0GQlCNhd5e+RvJkIcdmc3oPQFyKfCJ/LjQ/DgSJRYK
-	 dmfAPYApwPU4gDO10Zepkh06YbZG0cjIY0CkiElKRzlIbt7DjjIuTP41ACBD/+UOmLkZB
-	 cjejn9Eu4TgFQeUvYcvHcEdE4N0zPNBaTpor64AgkKHAVvhI5UQxxPYoYzRrrTv5MQQ==
+	bh=Sp6OjO9Stv7+6nrkIRu8TrgDD8Ecr2Du7B2cncJLs54=;
+	b=tZ9TJaK96Bf4PVVhrzawIOut5l3PmfXJyZh7eE9BwIZN/ANjsmIC2nsdeV3uX66SPYnY
+	 3HKmkv+E1iyzXX/q0nVrSJvS0TpBQAEEgRLoDX2Vbwo99hMKUJY3bcYihi+CMiqvDTZiT
+	 vnmCOq6bgxPl/t2peBqOrjGxilu0VegB/ioI0ocYy1e6c6FpqzbLrN1g96Q6aEUgUa4Wa
+	 1YFyCdT57f9QPa0oFfj5lOGkj7SlCXujUpU3yU8F/+RS+SKcHZYv6b+OVzyHHEDvcmZEq
+	 Vio8hxcOF/9aqVtJ/hKIx8OoNkLPh/pH7I4xHoaVHAIRURcy4DzY6npDUCT2GB2CiUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJUcsn4I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mK/yJf6s";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DF1606A32F;
-	Mon,  7 Dec 2026 21:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD24606A31C;
+	Mon,  7 Dec 2026 21:45:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJUcsn4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E489A1F00936;
-	Mon,  7 Dec 2026 21:45:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mK/yJf6s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E81F1F00A10;
+	Mon,  7 Dec 2026 21:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679950;
-	bh=6WIGZfo+/tjPJraxZSv6/+a4kCO6dRAsNSvkENTo3+c=;
+	s=k20260515; t=1796679947;
+	bh=Sp6OjO9Stv7+6nrkIRu8TrgDD8Ecr2Du7B2cncJLs54=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=HJUcsn4Isrg3w1ITJ5iDXRmptHSJ20zI14FtZfn6wboB2l9XspL0Nc2yq6d3k4x3H
-	 +to68I+P3llnPWDtRr0sVKosTfYRwAHlBw4FSHDs+uPenOCJC2eEImuSN7EqEmfsNi
-	 74lq7W24IalYhkSAYsSMbeMZE8+i0izMAVnF3gcfsf/ZKvAkc3Oq44sJwdOUnOT49U
-	 525t0cx0mwp0jrzmIMgNDsruCHqohDNI4CkOi5iWnhMYfNOtIXDrxvFL2o0IoEHPj0
-	 bXCjG/NWgBWakqa9zo4bOWzPF+8JLOMMkG/ocNNJC+Nfdqjq+5EJXLcLTQKDCJPH7S
-	 zbCjn/uZyBmig==
-Content-Type: multipart/mixed; boundary="===============5303547049099669808=="
+	b=mK/yJf6sjDXbGY3m9BqPuiJuYpmCMrCe9zKcUIowKWj23zLar/DnKw0l4fEPwLgc0
+	 vmu50S91nIjF6XfOQa7x8o0ZUCWLUJA9h08HwYj4Or2WHHCTl4YohdQssWFPumKXV5
+	 v8BQceZsrpsAXN187lnJ18ALjG7uY7FqK4aHefcduBbsdWZfYfbOvPm9pYAKMm8eFh
+	 NgvnO8EEqcwgqNk5VUs9ONlBHkruvCC18Y4tPEw5dBWVX4WYzNJ1U1j+BLvDUEUI9a
+	 g5NzgVOrlsJOkCBa6iFV+swkIZ6N+snUhVKNP7okv0/W5GhjvkobwnqYcTxW6wZOh7
+	 Mv9f7yaH7dYpw==
+Content-Type: multipart/mixed; boundary="===============5003240589823932978=="
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -49,86 +49,76 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <84ee85fadd7b8e4e28e21dd43427ddeb94fd415f9017864afbfbc7d15b97a73b@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-4-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 03/12] net: bpf_nic: Add the netdev and the data path
+Message-Id: <906d42c06053225f9d62562e9b47b48419b188c9a515e3e4b68f636a8e113a5a@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-7-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-7-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 06/12] net: bpf_nic: Add the loader and what drivers share
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:45:48 +0000 (UTC)
+Date: Mon,  7 Dec 2026 21:45:45 +0000 (UTC)
 
---===============5303547049099669808==
+--===============5003240589823932978==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> net: bpf_nic: Add the netdev and the data path
+> net: bpf_nic: Add the loader and what drivers share
 
-TL;DR: Race between bpf_nic_set_link() and a concurrent driver-op failure may
-leave the carrier on while the device is marked failed, so the link reports up
-but all tx frames are dropped, for up to 30 s.
+TL;DR: Default build of drivers/net/bpf_nic/progs writes bpftool and bpf_nic_*
+binaries into the source tree; no .gitignore covers them, so they could be
+committed by accident. Nit-level build hygiene.
 
-> diff --git a/drivers/net/bpf_nic/netdev.c b/drivers/net/bpf_nic/netdev.c
+> diff --git a/drivers/net/bpf_nic/progs/Makefile b/drivers/net/bpf_nic/progs/Makefile
+> new file mode 100644
+> index 000000000000..56a021fb88f7
 > --- /dev/null
-> +++ b/drivers/net/bpf_nic/netdev.c
+> +++ b/drivers/net/bpf_nic/progs/Makefile
+> @@ -0,0 +1,42 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Build each NIC driver in BPF into a binary that loads it:
+> +#
+> +#   igb.bpf.c --> igb.bpf.o --> igb.bpf.o.skel --+--> bpf_nic_igb
+> +#                                       load.c --+
+> +#
+> +# make -C drivers/net/bpf_nic/progs [OUTPUT=dir] [CLANG=clang] [CROSS_COMPILE=]
+> +srctree := $(abspath ../../../..)
+> +out := $(abspath $(or $(OUTPUT),.))
+> +tools := $(out)/bpftool/bootstrap
 
 [ ... ]
 
-> +int bpf_nic_result(struct bpf_nic *nic, const char *op, int ret)
-> +{
-> +	if (likely(!ret))
-> +		return 0;
+> +$(out)/bpf_nic_%: $(out)/%.bpf.o load.c
+> +	$(tools)/bpftool gen skeleton -L $< name drv > $<.skel
+> +	$(CC) $(CFLAGS) -O2 -Wall -I$(srctree)/tools/include $(INCLUDES) \
+> +		-DSKEL='"$<.skel"' load.c $(LDFLAGS) -o $@
 > +
-> +	dev_err_ratelimited(&nic->pdev->dev, "%s failed: %d\n", op, ret);
-> +	WRITE_ONCE(nic->failed, true);
-> +	netif_carrier_off(nic->dev);
-> +	return -EIO;
-> +}
+> +# bpftool runs on the host. Keep the flags of the target away from it.
+> +MAKEOVERRIDES :=
+> +$(tools)/bpftool:
+> +	mkdir -p $(@D)
+> +	CFLAGS= LDFLAGS= $(MAKE) -C $(srctree)/tools/bpf/bpftool \
+> +		OUTPUT=$(out)/bpftool/ SKIP_CRYPTO=1 bootstrap
 
-[ ... ]
+Without OUTPUT=, the documented build ("make -C drivers/net/bpf_nic/progs")
+writes into the source directory, and out defaults to ".".
 
-> +__bpf_kfunc void bpf_nic_set_link(struct bpf_nic *nic, bool up, u32 speed)
-> +{
-> +	nic->speed = speed <= SPEED_1600000 ? speed : 0;
-> +	if (up && !READ_ONCE(nic->failed) && nic->opened)
-> +		netif_carrier_on(nic->dev);
-> +	else
-> +		netif_carrier_off(nic->dev);
-> +}
+The bpftool rule above puts the whole bootstrap tree in
+drivers/net/bpf_nic/progs/bpftool/: the bootstrap/bpftool binary, the
+installed libbpf headers, *.d files, FEATURE-DUMP.bpftool and feature/.
+The $(out)/bpf_nic_% rule also leaves binaries such as bpf_nic_igb there.
 
-Can the carrier end up on while @failed is set?
+The top-level .gitignore covers *.o, *.o.* and *.a, so the .bpf.o and
+.bpf.o.skel files are ignored.  It does not match *.d, the headers, the
+bpftool binary or bpf_nic_*.  tools/bpf/bpftool/.gitignore lists these
+artifacts, but it only applies under tools/bpf/bpftool/.
 
-bpf_nic_set_link() runs from service() under the instance lock, but
-bpf_nic_result() can run at the same time without that lock, from NAPI
-poll(), from ndo_start_xmit() and from bpf_nic_tx_timeout():
+After the igb driver lands, a default build leaves these as untracked files
+in the kernel tree, where they can be committed by accident.  No later
+commit in the series adds a .gitignore for drivers/net/bpf_nic/progs/.
 
-    CPU0 service() -> bpf_nic_set_link(up)   CPU1 NAPI poll() fails
-    READ_ONCE(nic->failed) == false
-    nic->opened == true
-                                             WRITE_ONCE(nic->failed, true)
-                                             netif_carrier_off(dev)
-    netif_carrier_on(dev)
-
-After this, @failed is true and the carrier is on.  bpf_nic_service() stops
-calling service(), bpf_nic_napi_poll() skips poll() and irq_enable(), and
-bpf_nic_xmit() drops every skb without calling bpf_nic_result(), so nothing
-turns the carrier off again until the restart.
-
-In bpf_nic_work() (pci.c, fe0b6a2fc502), bpf_nic_restart() returns early
-while 'since < nic->pause', and a failed device_trylock() skips the restart
-entirely.  For a driver that keeps failing the pause doubles up to
-BPF_NIC_MAX_PAUSE (30 s), so the link can report up while every transmitted
-frame is dropped.  The tx watchdog ends this early only if a tx queue
-happened to be stopped.
-
-This conflicts with the commit message ("error from an op ... turns the
-carrier off, asks for a reset") and with bpf_nic.rst ("Then the carrier goes
-off").
-
-Would it work to re-check @failed after netif_carrier_on() (with the needed
-ordering) and call netif_carrier_off() again if it is now set?  No later
-commit in the series changes bpf_nic_set_link() or bpf_nic_result().
+Could a drivers/net/bpf_nic/progs/.gitignore list /bpftool/ and
+/bpf_nic_*?
 
 
 ---
@@ -136,4 +126,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============5303547049099669808==--
+--===============5003240589823932978==--
