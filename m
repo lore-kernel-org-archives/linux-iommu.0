@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679000;
-	b=hHOSOiQxhiWR8u2Dm+acHO1ubofhLqxYIkoeso37AOjDZNa215q74H1MT0a3FKrw6vpd
-	 dwIyiTpe7aaNhgBKjb2m9rLc5hf7j6pxVkNSO8cdGS92QoeaLuZ8k117ouMo0m5mg0UC2
-	 G5BzzK/msiFiv4yAhAEsIeGiy5G+6h+JPs86HFFCdUd7DMds4jnUWeafll4DNmUB4SJGS
-	 VhW3AHaGsViJXfbtl0KMp60vvKFF5cCTWXLU2gsS+Kp/ZLyolspkdw2ZTkxGrXF45zGTC
-	 krM5l16Oz9w8NONTou73Ma3lHyYpZD+0NynQfXby7HOX1SYCRxyigcle7d3vqO2pdFA==
+	t=1796678996;
+	b=Bi2DQZp9ER6A2tmT73nPL/VALX+DK8LDAHyyfvJY6Yptey09jqlOZ44vlh/dq/+d4D63
+	 BJFiDddvJg/xKeBXzOXqxcSgp6f0POVGe3MMKANQx/B7efxI0i07uqqmJBnhU05W2iLPf
+	 lFCZ9XQ+51g57Ox3vjifdHEeM7Pcn0LoDtZibR9Of0j4wbo9zTp2I8mU/4y1WJ+l50kQb
+	 0XyP3mYr1z53fHxaU1fNh3ukIszSjB1SePkxSpz7+UNK4JW0M1/Qa/9RXdp2PzqQZQ9+J
+	 kz26w8jOpJl0a3GaeHWBI9cU05WPUbRgGuFj/SgFzoWFSBAWYDI71pW7yeXUur1kMgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678996;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=mk3pprF3F9a7STbxnnjUXNkQMjG7Zk9gN3uKKSbC0KM=;
-	b=k3ANM7hpH/lad7kn9CYtdGDQpfip4yfDMdsmWD73CLg7mIZD+fl9C+1zyGR1x3UChKFI
-	 Ks9Zj2NEOVDfqyquTUyQ7sIG1YXnmcEMQQqhZNiLc7HZ1UneYOkOD4okI85eUvPHI63g/
-	 aEN50rXWTfBgVnRpooJENiRuEc/E2iEOpeoBvAauIpfBNBq/hrkIa+qKSIN7kAjAN2zX1
-	 00YBcZhOEXS4ZlMU+Lt2RmSU8aUEb9q+vpwCQb13vSPQcD0RuEwjXMdcFqpUweQLyzzZd
-	 GvqKRGRIXycKIJeqD2dc1QUr6drhPlpw1f1RL7L2mIyPMHLtjPwYujhZOabF6wnHvbw==
+	bh=t/lLx31FurEjCUdN54yt4EVCUcYrkHXQ26vAdkaFxD0=;
+	b=x8TaiA8VrSmiAU1pFotT9aGTlgf88dAzNLzbe0zj6OWB8fxTw1e0Y0twz6xeneapNKt/
+	 BJ2xq+1oLa4CRG1fj/6TfWWf+ChiEhVrCYk9A1Kt8kIT9MuzNxIjDIkUKgGABTpeOzMCA
+	 hF7Unxsb7wx9QOey4feRewcDNVD3ep0vSTnJfPLfIKsuyEx/qNBVGmi52sObDaC1Nh4bP
+	 jO1bki1w54TKNXLBIEd5HM6oIyFegTGJ6742ANZ4146WmmFAQ67qZrhR4HQUQeE/E7+Gg
+	 B5egsqkPu+U8mPZjMne0rXJ16Cl0JfT20q6tB9KtutJR0+KKcVt9YJDUPMOtfffgcLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Xx7adE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9fGE46V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546A6606A31C;
-	Mon,  7 Dec 2026 21:30:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0254606A32D;
+	Mon,  7 Dec 2026 21:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Xx7adE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590A31F00A04;
-	Mon,  7 Dec 2026 21:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9fGE46V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD061F00A04;
+	Mon,  7 Dec 2026 21:29:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679000;
-	bh=mk3pprF3F9a7STbxnnjUXNkQMjG7Zk9gN3uKKSbC0KM=;
+	s=k20260515; t=1796678996;
+	bh=t/lLx31FurEjCUdN54yt4EVCUcYrkHXQ26vAdkaFxD0=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=a6Xx7adE3JapDJpIw6777NCL82DvTD+Rk0bUMYzeSdXcOhcBKu2Pyyu5/ghYNA2OR
-	 cmzwmOxEFlh9GqgYDzrQaIsRO8XO1w1nwnhFlL0g/GG5uPmUu4SJ736PLhJr1WvzeH
-	 oJTGYCC3cUIojtho2Vq8lwg+jDj/AZ/p86UqitAnvyY+NwGmYLT1bA94yQd2s2f6mt
-	 wMU011lXfXh/YYv/0b7SsAGYjUNye5Ur+nA9tRJcYowK4KsPZlLYwFshccWFOdul2R
-	 P9u3xLxLcTQ7FSFOISaqOmUAj9OhAGbQstKc2fwF/PDbbmMRve9iPyTr3dMCZT1S74
-	 hHkdUU9n/EgFQ==
-Content-Type: multipart/mixed; boundary="===============5838660633897250981=="
+	b=H9fGE46VKlihZQw0MZ79yzuvb055Rjs5E1j4q965GKNVlpcAmy+nszZsPMNvpO4ZM
+	 yfjPuOiApK428Qaqd2hyBrsPIRV0xQ8WiTD2l/UsU75ZrJ1oYHrLHdxTKgTiwXZvDp
+	 JaFJ3i/uYW1w4DYVehU6yEO4nB2DMiVcOHnofb9btcJIFJ+rkieWigdj79KbezkulV
+	 mHERKSa6+gCGX0RWf2z2kpl+REA6tU83XvgxlvTsJ6HbCEt5mSmt2Qmkn67J0U1Iiy
+	 X1tPBd6xgDTfuZ6/M+NSejVXhqRdmlFN1g4ihTbdGUGd1cD4oEI/TQze2LgWmEx4m/
+	 QXXX7fxPLIwqQ==
+Content-Type: multipart/mixed; boundary="===============0121001818993136467=="
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -49,116 +49,69 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <1789a3bb515850e10f829211a50cd9973a958794ae614eddd2bab2fcd412ac6e@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 02/12] net: bpf_nic: Let a device reach the arena and nothing else
+Message-Id: <eadacf23dd138f0d9c9361f2078d47729c90699d7cf121120d825b1c7cc0609f@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 01/12] net: bpf_nic: Define the interface of NIC drivers in BPF
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:29:58 +0000 (UTC)
+Date: Mon,  7 Dec 2026 21:29:54 +0000 (UTC)
 
---===============5838660633897250981==
+--===============0121001818993136467==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> net: bpf_nic: Let a device reach the arena and nothing else
+> net: bpf_nic: Define the interface of NIC drivers in BPF
 
-TL;DR:
-- bpf_nic_dma_unmap_all() page_ref_count() > 2 may wrongly uncharge arena
-  pages shared by devices or user mappings, or skip socket-held ones
-- isolation check may miss IOMMU_RESV_DIRECT_RELAXABLE identity mappings, so a
-  bad descriptor could reach RMR/RMRR memory
+TL;DR: Documentation only: the bpf_nic.rst irq_enable() flow and
+CONFIG_BPF_NIC requirements look incomplete versus later patches (busy-round
+exit, napi_complete_done() false, PREEMPT_RT, unwinder).
 
-> diff --git a/drivers/net/bpf_nic/dma.c b/drivers/net/bpf_nic/dma.c
+> diff --git a/Documentation/networking/bpf_nic.rst b/Documentation/networking/bpf_nic.rst
 > new file mode 100644
 > --- /dev/null
-> +++ b/drivers/net/bpf_nic/dma.c
+> +++ b/Documentation/networking/bpf_nic.rst
 
 [ ... ]
 
-> +int bpf_nic_check_isolation(struct pci_dev *pdev)
-> +{
-[ ... ]
-> +	else if (dev->iommu->require_direct)
-> +		why = "the platform has mapped memory for it";
+> +    irq_enable()    ------->   enable the interrupt
+> +
+> +The stack runs after poll() has returned. There is one irq_enable() for a round
+> +of NAPI, when no work is left.
 
-The commit message says the driver refuses a card "for which the platform
-has mapped other memory".  Does this test cover all of the platform
-mappings?
+Is this description complete?  In bpf_nic_napi_poll() (txrx.c, later in the
+series), after BPF_NIC_BUSY_ROUNDS (1024) full-budget rounds, or when the CPU
+is dying, the code does:
 
-dev->iommu->require_direct is only set for IOMMU_RESV_DIRECT regions.  In
-iommu_create_device_direct_mappings():
+    work--;
 
-    if (entry->type == IOMMU_RESV_DIRECT)
-        dev->iommu->require_direct = 1;
+and falls through to napi_complete_done() and ops->irq_enable() even though
+work is left.
 
-    if ((entry->type != IOMMU_RESV_DIRECT &&
-         entry->type != IOMMU_RESV_DIRECT_RELAXABLE) ||
-        !iommu_is_dma_domain(domain))
-        continue;
-    ... iommu_map(domain, addr - map_size, addr - map_size, ...)
+Also, no irq_enable() is issued when napi_complete_done() returns false.
 
-IOMMU_RESV_DIRECT_RELAXABLE regions are identity-mapped into the DMA domain
-as well, but they do not set require_direct.  bpf_nic keeps the default
-DMA domain (iommu_is_dma_domain() is required above, and bpf_nic_attach()
-uses dma_iova_try_alloc() on it), so those mappings stay live.
-
-Such regions come from IORT RMR nodes with ACPI_IORT_RMR_REMAP_PERMITTED on
-ARM64, and from RMRRs of USB and graphics functions on Intel.  For such a
-card every check passes, yet a wrong address in a descriptor can reach the
-RMR/RMRR memory instead of faulting in the IOMMU.
-
-Should this also refuse devices that have IOMMU_RESV_DIRECT_RELAXABLE
-regions, for example by walking iommu_get_resv_regions() for both direct
-types?
+ops.h says irq_enable() runs "at once if it has work", so should the text
+cover these cases?
 
 [ ... ]
 
-> +void bpf_nic_dma_unmap_all(struct bpf_nic *nic)
-> +{
-> +	static DEFINE_MUTEX(uncharge_lock);	/* devices can share pages */
-[ ... ]
-> +	xa_for_each(&nic->dma_pages, index, page) {
-> +		/*
-> +		 * A socket can still hold this page. Uncharge it, so that the
-> +		 * cgroup does not pay for it and for the next driver too.
-> +		 */
-> +		if (page_ref_count(page) > 2)
-> +			memcg_kmem_uncharge_page(page, 0);
-> +		put_page(page);
-> +	}
+> +Loading a driver
+> +================
+> +
+> +The kernel needs CONFIG_BPF_NIC, on x86-64 or arm64. The PCI function needs:
 
-Is a fixed threshold of page_ref_count(page) > 2 right here?  It assumes
-exactly one arena reference and one bpf_nic reference, and treats any
-extra reference as a socket.
+Is this requirement complete?  The Kconfig added later in the series
+(drivers/net/bpf_nic/Kconfig) makes BPF_NIC depend on:
 
-If two devices have mapped the same arena page (the uncharge_lock comment
-says devices can share pages), the count is 1 (arena) + 1 (device A) + 1
-(device B) = 3.  At A's reset this calls memcg_kmem_uncharge_page() although
-no socket holds the page.  The page is still owned by the arena and mapped
-by B, and memcg_data is cleared, so the later free in arena_free_pages()
-does not uncharge it.
+    BPF_SYSCALL && BPF_JIT && DEBUG_INFO_BTF
+    INET && PCI_MSI && IOMMU_DMA && !PREEMPT_RT
+    (X86_64 && UNWINDER_ORC) || ARM64_CONTPTE
 
-arena_vm_fault() also takes a reference for each user space mapping of an
-arena page, so a DMA page touched by user space (the drivers use
-BPF_F_MMAPABLE arenas) is uncharged the same way.
-
-The opposite case also looks possible.  The commit message says "bpf_nic
-holds a reference to each mapped page, even if the driver frees the page".
-If the driver freed a mapped page, for example in remove(), and one unread
-skb frag still holds it, the count is 1 (bpf_nic) + 1 (socket) = 2.  The
-page is not uncharged, which is the case the commit message describes:
-
-> Otherwise sockets that nobody reads fill the cgroup of the driver, until
-> its probe() runs out of memory.
-
-Could the decision use a known count of owners instead of a fixed
-threshold, for example by checking whether the page is still in the arena
-with vmalloc_to_page(arena + offset) == page and counting how many bpf_nic
-mappings hold it?  The same "== 2" assumption is reused later in
-bpf_nic_rx_busy() in txrx.c.
+An x86-64 kernel with the frame-pointer unwinder, or with PREEMPT_RT, matches
+the text but cannot enable the option.  The loader error "the kernel lacks
+CONFIG_BPF_NIC or a kfunc" would then point the reader at the wrong cause.
 
 
 ---
@@ -166,4 +119,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============5838660633897250981==--
+--===============0121001818993136467==--
