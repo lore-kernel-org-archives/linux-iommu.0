@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796665498;
-	b=W9IHv9JG6np4lbzj2y2IJjjKr7cAmbQ/0IO5HuB/S+j2D4qThpu8BGKVHGdRn5ILoQWm
-	 mVIUn2B35k/1f9M37C9yuXctp/wKNpJWUPtV0Z2RUiyAmMEggD50C90dD1KYhzEFGdEnm
-	 KLvP+GFiyhLSIy0qxw4e1hnmsllGSJhSsr61cQJM829z0zqgnMc2RZ2t1ROLFA/MyzWuk
-	 WLz1A/a/Mw86MQJlJiERA2zX+1s45Lrho3W/DAdUoCd2SFkPCatXuhkQ0yjdBsoYcQlb6
-	 /Hl+VxnMmW/RXseKWYpejS6WUSFSSxhlCOeMEMtg46YlQmQzivFroNyX2vuOFVyYWlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665498;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7CVNFb5ZmgkBJCYidE9HSTtvDyQIwTbtBIWQCwMJvoQ=;
-	b=FNCyeRX5T7XdeHqF2lrWeHijx8AG6Nf8/ygnm8LzzVK4owbrAqZQcNLwsFRiWeXfVjyA
-	 2Vl3NYqr++lILvKGPR9SPuC92BLFC1HPRXcH4P2FTH5awOFo9jUNI42B2sv7aN8inOQ7z
-	 iL3rzCYKaaxNCLn1925KRA62uKrzRUtTSp+N+I1vhPSmo1Mp0dsy+eEVg6/ghP0GIiTAX
-	 4RgbYKScZc81ZiXxGdV/AFTG65cqiw1aUAwAv0FCrvDb4eFV+1xeQ8YLpVDujgtmZFIpn
-	 l9n5CR2Qj73A3TkA7UuwJ1GfaidExhQaqxZesaHAQChQl7vX+HWcX7qEAxO2j5zJQDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lUjzkLre;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.36
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012036.outbound.protection.outlook.com [40.107.209.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B44606A31D;
-	Mon,  7 Dec 2026 17:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B44606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796668083;
+	b=rYTOySfRWbargT7ZoMY6HVBQeBvu1xX+0V0ulddheOdLDIGE2KkUHwCykCHlKMbbMGWP
+	 SgyOq7nXb73/UCTQB27tbh5RFQFBD338CTarQK0OoOMMp+lFA+1QE/0Q5dvyFEatxNrq/
+	 gbQ+c2iqpPus0mZzMYr7YcUitd9NgSvi7PbAlokNm2BDmcsvySQW4WIzkclL/pWRlJNkl
+	 5pAhb39igjG/lld5/S2SCyFV/phxi1H9/TWifvTtZinZOrB2NZwOmWankYetod1V07ty8
+	 nP3kQFYiuoSVFRqymsz17Ke4G4zDKVzWYK/lOXIyymQ+7QuneKT+vJ0Q6AGUslqF6gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668083;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JzcwwnteXtyQ/OBJVEyZD4FIfWLeNGCGyUJobsC9wbI=;
+	b=Q1uWqrZnGoD807NgOyaBX077CNGROdnkwAaKBlAWuYgV5gf0okVnM2aDxTzkcpRaYl1Q
+	 APkD3L+Mdwy4888MSIOYc/F/j/sMzl3CC/fu3RhMQcE2qtMS2O6uHDIvFKgWSes2ijEoc
+	 J+4yond5Iq2zKuopspUG/OmyLEjcnSD3x1I32ESEpugoB9FEmrZLooIprK5uJESQM3snd
+	 tOZyQwUax1E90Q0msgVoFsuPlkHQEwM4qW/eUBzj1XDrLGNICHxajvp/MAOhWnhAdzszK
+	 T73uGQOZAnjFmSxJ6FFxkjsNjpu0FnT5nPkp/dU/O94wZnLA4/lPTy+c6Ps21l6w9Kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6015F606A32D
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 18:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6015F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lUjzkLre
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fPeKs57W/AjAa0ZTn1z82a/sKm9BVs7BlrTBB2QP6nzg8dm0/QtfyUzv5Q/zVRlZUGx2qgW6HGtgE95LNmLJRsO/9GxX/CS6gGJskoXZQGlligpYrS1Gvv+aYe2IuPbxryFd996/SB50JJ+6ceBn+porjzQAl1EgfOUadb4rbWwBSOEdjvP7dGxCtiAlf/hC16Yc8t5hYX8sebfDuvcWZPER7X+OCK5vYGuV3PVbcrYUOieDcvpR87E+V0uiqJsSOt83kbdkZuDXfmxrkZF8QLpYUVdddJFle2G60C+tZQq6US/TGneBVQj3QPVze8U4scVB4en83UVHcc3rlJyYxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7CVNFb5ZmgkBJCYidE9HSTtvDyQIwTbtBIWQCwMJvoQ=;
- b=NOU1J+o8kc3doP3VjwwB5NFtV2zX0kDGSc0gNVLjAvA6tpDcZmWR1s1AZY3kp9xFXGqXvkbFuUQsiID8Dc6bnUsmfsMf2ZLR0DJGRaBs7GjpXJCP1Xr4hm65SGJGrERmdTJCB7VwlqiQpUAcNtgGhQ2214v7HcYLmZ4vgDLV7vwEQs7G+AExvzgGHdDXYSZpkK3oWVgPb8G9EeKZ7G0ZG1ZHcAifwvmQwG8Ly2QUgtuX2616pb5EsTqMkhqJGBz2tXV6BvsFoeUcxW6AYxEysBaoL2zsftpenKPVFiRIns6KEy1bwP5n0MBkcYI1DRUuzyAZ3doZcMCeLidxcSB1dQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7CVNFb5ZmgkBJCYidE9HSTtvDyQIwTbtBIWQCwMJvoQ=;
- b=lUjzkLre8TYc3oNrK5yxDWQ00xZeUne0Qz+a5tTRjCLyzA21Cl/BLyeKqAzutR95DjMOI/7OU99MSNPPO2rBC0PpZW1DfiREUcQQbX5sNYxYMJ9wG7HTnDm/uwMMbNBEW+mQhqa6LX1QgEB6Ig/+TtQfQoAmrleqvsqgbsKKrqi+tIAGpKMDFN0Sf2xJ5ONemxVExxsaNbMgj7UfMcg2UTDpfiH9IzjP1njfGBoDg5JIlVYamwZmAxLxyIhjJQii9+9uCRAF4kcAvJqEVa66Q0rsf9X64AewccvhQSbEHMmE3jfZ9Y+P2Tmuvg35+7ZAm0IyENZIPaNnEVRjhe9DaA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by IA1PR12MB8262.namprd12.prod.outlook.com
- (2603:10b6:208:3f6::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 17:44:52 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 17:44:52 +0000
-Date: Mon, 7 Dec 2026 13:44:51 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>,
-	David Matlack <dmatlack@google.com>,
-	John Garry <john.garry@arm.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, patches@lists.linux.dev,
-	Pranjal Shrivastava <praan@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v3 08/13] iommupt/armv8: Implement the iommu specific
- components
-Message-ID: <20261207174451.GD17448@nvidia.com>
-References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <8-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <axMr20tSwAkfO/8j@nvidia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axMr20tSwAkfO/8j@nvidia.com>
-X-ClientProxiedBy: MN0P222CA0030.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:208:531::32) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
+	Mon,  7 Dec 2026 10:27:58 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
+	Mon,  7 Dec 2026 10:27:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
+	 WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
+	 Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
+Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+Date: Mon, 7 Dec 2026 18:27:52 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -106,168 +53,197 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA1PR12MB8262:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1a62bbaa-cc38-449d-3247-08df5489cc4d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|18002099003|22082099003|10067099003|56012099006|261026121527099003|261021135927099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	8Y+P5XcXVIJSfQ476LI0AgYj6KhHq/ebPrOv9AIYdoNRLO0rZYn2/1lIUf5Sv1YFZbwTjGWsIoa5QrsZILD5zoAHe2r4M3PpGyg2Ef3xy/hU47/sCq1WkheRohKznO6E8mDnHni9cD2eyMpf2viSoqmNqqBFj0fL3yKLafB1tewZA8yGuevPvtmSGVlYJX+LSsQD217L/LNA/IfjD4GLgxoR9b1XTzCtYHBp+5u/JATlREI9zDYqszq+bh3VbvFZntewMtk1+Orv1wQiu8q9q9U3fyUZsrc/LfZh3YLED+3EuUKBd1VceS0l2svPfLwRTnCg5V4txCO+/+4MtvwiM5LpdEvZEt8QtehR74WpOea2VmGakwHMo1zZyMjsWXzGufxRnkg7sbGXAwL2q49AWOgJS3bk6q+SsjYOlslYdT/kYsPdKlAZOYTlzis6+bfoTfAFi+Iicd2qgkXsuf/FWUnbv8/VwukPiU6ozQpKaMIyXWMBb8pBu3d0xMEtS5vtL2F0u3T7PdknpFTQvaCOSLDwJgMUESL+45csFv4OE/hky9OMcvYQ8lLuw71DTpHoEkl0ldP96QVnAuapI0wl5at4YF5NRFvy8WKelwTsMQotTcPWM3ckJzbU4mlSWKf1QsrH2TxLY4e2l/H0TugHKhjtiEp6RWp9UxP1BGnt5Qs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261021135927099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?nWXc6Tf43JS6aIcCrxw5iUC242U6aOeKfhBQ8HNWjw4Ra7roOitgtglqJgvy?=
- =?us-ascii?Q?lju0a++l+1siQCwHBe0ZFKM3QngO2swtctD5i0AqK4Q+GasZ4mxyQU8NYerG?=
- =?us-ascii?Q?/tJIQ740Hrv8GUGS2H0u8ownme/pue1N0Ck3tg/wW/T5U3OrxKqkTa2dCVYw?=
- =?us-ascii?Q?rBj4FMT1Cn9b74Z4/q+2+IIFaO3Hf2axfctG8XtCJRMUKapu4GU0iJPBn2nY?=
- =?us-ascii?Q?Nb40z2N3OHp9boFrRtHgFU6ClqpnhDZIHudVCaRex2f3dAhXLoGFhjQ+eNIX?=
- =?us-ascii?Q?oTQjVSfWq4xgN2L6LW7QFIWi1M6ooXqz93tjG7Lsk7bHRqUzml0t1WwE+rRa?=
- =?us-ascii?Q?DRU7PxhxIaALO6EyUw+1GGPwMmr2j8Iy/tURUCv21WLeu/8OcGKXveVMD9TC?=
- =?us-ascii?Q?TSj2WJtEIl+nVcrKLd0j5mOIhEUAD2RenmegoqIaYFcT9Qd7qfjckX4GvE4J?=
- =?us-ascii?Q?wj5oxWKSDWmP47NE9p2JUB3Xj8MzP7d2GPfCwtY5cfe/sDJuTuFM9SJjgc6B?=
- =?us-ascii?Q?CbVsZr368gBP8ztr88nnjfcjJ/Eve3gtTgnbS5WQOy/rEkUXZ5D8kAspw60C?=
- =?us-ascii?Q?j5mgnNJP3O8vMmnaJhbRMbRrVeVwgT6zNurZGYEWKdEXQgFwcot9nfmHX/VT?=
- =?us-ascii?Q?EMBuSXMYzOnAtmCf6LApc7T9cRAs0WPZOdtFJDsRqYdbipcirTNdHpL4iXyX?=
- =?us-ascii?Q?CvgBSnY18rCqFs8jjptSZhOC2prorWvRSnjjy9Z5fTl4Ii0Ccjrd/2QjrTQ4?=
- =?us-ascii?Q?ssnWYd+1sFigTHDx+ACPQRUwxzMveiCfTxW2OICxULVJHelUkaFCmvSfr3UW?=
- =?us-ascii?Q?FSKqDpe5GqXaaz13gQhLlaRTMozvKC//yKZ65bMiD4KGEdl35yMvCwmmFGGR?=
- =?us-ascii?Q?Kbj8lQNtfECEPDwN/jainXSwW6SF/iuYQZlaJEWWu50KcADiLITis/4oi42z?=
- =?us-ascii?Q?GUEjLkfiCpkOzvCtk2YbDsxErGNGQYPkDE3rAK9c+oIqLz30G7UCWp+FaXF3?=
- =?us-ascii?Q?jshZj1Y2J2qMw8mvpkxymBHEKpaiLDqe/eLByZ7KDZBDb+tB9ZH/jjrT5ymp?=
- =?us-ascii?Q?7atmETP6tiisG5FEnsmgzbEZM8HPU64oBAMNDcpATNl4Qzqro2G4SfNk//YM?=
- =?us-ascii?Q?iiFhcIx2WifEggd38by0h4NlwLBYngUFN18scLkxsGk59HTBCZxo9kl2kEI5?=
- =?us-ascii?Q?vhXGa86yb0KN8YISLkGOx3C28IJJmypqaYmuSsgA7StF9RBPQT8cNZsLD92B?=
- =?us-ascii?Q?hC8nqnz0LXS7kZztNHI41KgPvnmp98fgXcBIXg5zPec6eE0dl0gYoIhW3eCp?=
- =?us-ascii?Q?VD0dzwB1DBS4dajlXw+7g8q2uCof2yI8IKC8aZBso2b7cATmLLu7I/P7s1Tx?=
- =?us-ascii?Q?MQ9HYogGEZZSrr9qfu2JMJUj5iz6j3Sl8WAMrURN2kfgM1/p69xwg2x30Td4?=
- =?us-ascii?Q?UthfzFgyNnSvcc5y2LcCjXyF1MzYpRCgJJFYD/96HkTgjSnsV2Dll9PpmUWs?=
- =?us-ascii?Q?vJ97dAqQyw7E/Xq0wjSbryKcMLFPz54InqphOZ10hQo7H919gA38ga6umzrI?=
- =?us-ascii?Q?T1c7CAMw0SvPNx6JxwNmVUrU8dSspcXJjN2gWELAftd+qiEnUCBtG+Owoe75?=
- =?us-ascii?Q?AVP6M9QvMDyRBBMNv9Qyi53B1uJZryJN0mTWIHNY1W8myiZcVBasXNpOvIi5?=
- =?us-ascii?Q?/F0Utl7tUoF634NkLa+nHSZlfnGuD3IYeG6xRZTY2TdDLWMF?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1a62bbaa-cc38-449d-3247-08df5489cc4d
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 17:44:52.6080
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EsgR2t8BDUpzunIuHeYQrBDpQ6vWtcugp6vjOvam3Q3pNTu55eJqja0hPbvLAYfQ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8262
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
+ contiguous range queries
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+ alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+ boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
+ dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
+ kevin.tian@intel.com, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
+ steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+ wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 01:08:43PM -0800, Nicolin Chen wrote:
-> > +static inline void armv8pt_s2_validate_level(unsigned int top_level,
-> > +					     unsigned int tgsz_lg2,
-> > +					     unsigned int vasz_lg2, bool lpa2)
-> > +{
-> > +	unsigned int max_top_level;
-> > +
-> > +	switch (tgsz_lg2) {
-> > +	case SZLG2_4K:
-> > +		if (lpa2)
-> > +			max_top_level =
-> > +				vasz_lg2 >= 52 ?
-> > +					ARMLn1 :
-> > +					(vasz_lg2 >= 44 ? ARML0 : ARML1);
-> > +		else
-> > +			max_top_level = vasz_lg2 >= 44 ? ARML0 : ARML1;
-> > +		break;
-> > +	case SZLG2_16K: /* ARM level 1 requires PA >= 42 */
-> > +		max_top_level = vasz_lg2 >= 42 ? ARML1 : ARML2;
+On 07/12/2026 11:56 am, Guanghui Feng wrote:
+> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+> that returns both the physical address and the length of the maximal
+> physically contiguous mapping starting at a given IOVA, bounded by a
+> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+> traverse large IOVA ranges by actual mapping granularity instead of
+> fixed PAGE_SIZE steps.
 > 
-> max_top_level can be 0 in 16K when vasz_lg2 >= 52.
+> The core IOMMU layer accumulates across entries for drivers that only
+> report single-entry lengths, so callers always get the maximal
+> contiguous range from a single call.
 
-Yeah, I fixed it to
+I can't say I'm much of a fan of churning all the drivers with a fiddly 
+interface which only helps one very specific usage, which most of those 
+drivers will never do anyway...
 
-+       case SZLG2_16K:
-+               if (lpa2 && vasz_lg2 >= 52)
-+                       max_top_level = ARML0;
-+               else
-+                       max_top_level = vasz_lg2 >= 42 ? ARML1 : ARML2;
-                break;
+We already have the pgtable_walk interface in io-pgtable, so why not 
+just generalise that up to the IOMMU API level, and have VFIO accumulate 
+physical ranges with its own callback? Pagetable traversal in general 
+has plenty of potential use-cases - in principle even the exiting 
+read_and_clear_dirty op, except in that case the callback also has to be 
+provided by the pagetable format itself. Plus if you want to make an 
+efficiency argument around reducing the number of IOMMU API calls, then 
+surely having the ability to accumulate multiple physical ranges within 
+a single walk call, without having to restart walking each time, and 
+then make just one combined unmap at the end, is the ultimate?
 
-> > +	/*
-> > +	 * R_SRKBC: For the 4KB granule, an initial lookup level of 3 is
-> > +	 * only supported if FEAT_TTST is implemented. See Table D8-9 and
-> > +	 * Table D8-24. FEAT_TTST is not supported.
-> > +	 */
-> > +	if (pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) &&
-> > +	    tgsz_lg2 == SZLG2_4K && levels == 1)
-> > +		return -EINVAL;
-> > +
-> > +	/*
-> > +	 * D8.2.2: Always use the S2 concatenated tables feature (I_TDMHR)
-> > +	 * to fold a top level of up to 16 tables into the next lower
-> > +	 * level. Since FEAT_TTST is not supported single level cannot be
-> > +	 * selected here either. Notice that there are a number of cases
-> > +	 * in the spec that require concatenated tables (eg R_DXBSH),
-> > +	 * since this always uses them it is OK. See commit 4dcac8407fe1
-> > +	 * ("iommu/io-pgtable-arm: Fix stage-2 concatenation with 16K")
-> > +	 */
-> > +	if (!pt_feature(&armv8pt->common, PT_FEAT_DYNAMIC_TOP) &&
-> > +	    pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) && levels > 1) {
-> > +		unsigned int topsz_lg2 =
-> > +			vasz_lg2 - (tgsz_lg2 + (tgsz_lg2 - ilog2(sizeof(u64))) *
-> > +						       (levels - 1));
-> > +		if (topsz_lg2 <= ilog2(16))
-> > +			levels--;
-> > +	}
-> 
-> Should we move the "levels == 1" test (R_SRKBC) after concatenation?
-
-Yes, very good catch
-
-> > +	if (pt_feature(common, PT_FEAT_ARMV8_S2)) {
-> > +		/*
-> > +		 * STE S2SL0/S2SL2: Starting level in VTCR_EL2.SL0/SL2
-> > +		 * encoding. Table from D24.2.210 SL0:
-> > +		 *
-> > +		 * 4K:  top_level  ARMLx    S2SL0  S2SL2
-> > +		 *      1          ARML2    0      0
-> > +		 *      2          ARML1    1      0
-> > +		 *      3          ARML0    2      0
-> > +		 *      4          ARMLn1   0      1      (FEAT_LPA2)
-> > +		 *
-> > +		 * 16K/64K:
-> > +		 *      0          ARML3    0
-> > +		 *      1          ARML2    1
-> > +		 *      2          ARML1    2
-> 
-> Is this missing (or on purpose):
-> 		 *      3          ARML0    3 (16K; FEAT_LPA2)
-> ?
-
-Just more missed LPA special cases..
-
-> > +		 */
-> > +		info->s2.sl2 = 0;
-> > +		if (tgsz_lg2 == SZLG2_4K) {
-> > +			if (top_range->top_level == ARMLn1) {
-> > +				info->s2.sl0 = 0;
-> > +				info->s2.sl2 = 1;
-> > +			} else {
-> > +				info->s2.sl0 = top_range->top_level - 1;
-> 
-> Though it's not in the list above, top_level can be 0 (ARML3) for
-> 4K, right? Would 0 - 1 underflow here?
-
-It can't, without FEAT_TTST which isn't supported. The init function
-blocks it. It is why it is not in the list
-
-> > +	[11] = { .tgsz_lg2 = 14,
-> > +		 .common.features = BIT(PT_FEAT_ARMV8_S2),
-> > +		 .common.hw_max_oasz_lg2 = 40,
-> > +		 .common.hw_max_vasz_lg2 = 40 },
-> > +};
-> 
-> Would it be worth adding a 52-bit coverage with PT_FEAT_ARMV8_LPA2?
-
-I left them out because we don't have any users right now
+It would be an op that drivers could optionally implement _instead_ of 
+iova_to_phys (since a generic iova_to_phys implementation based on it 
+would obviously be trivial), so initially you'd only need to bother with 
+the VFIO-relevant drivers, but I could see a complete conversion of all 
+the other "embedded" drivers being of some potential benefit to 
+iommu-dma too.
 
 Thanks,
-Jason
+Robin.
+
+> Key design decisions per review feedback:
+> - New callback takes an inclusive last_iova endpoint parameter
+> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
+>    preserves the legacy 0-on-failure semantic
+> - generic_pt walker stops at physical discontiguity (like unmap)
+> - phys includes intra-granule offset; length measured from iova
+> - iommufd uses batch_add_pfn_num() with u32 segment clamping
+> - cond_resched() in the core accumulation loop
+> - Zero-length from a backend is treated as a driver bug (fail closed)
+> 
+> Patches 01-05: Core API, io-pgtable backends, generic_pt
+> Patches 06-23: Per-driver implementations (18 drivers)
+> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
+> Patches 29-33: Remove deprecated wrappers and old ops members
+> 
+> Changes from v3:
+> - API now takes last_iova endpoint (per JGG review)
+> - Core accumulates across entries for non-iommupt drivers
+> - generic_pt walk restructured to stop at discontiguity
+> - phys carries intra-granule offset; length accounts for alignment
+> - Added iommu_iova_range_len() helper for safe inclusive range calc
+> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
+> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
+> - iommufd reader normalizes PA by page_offset after translation
+> - VFIO replay paths converted (no more open-coded merge loops)
+> - iopt_get_phys() converted to single-call
+> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
+> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
+> - KUnit tests added (unaligned/discontig/clamp/unmapped)
+> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
+> - generic_pt scan bounded by last_iova (endpoint early-stop)
+> - BCM2712 top-level leaf no longer triggers false assertion
+> - Legacy ops fallback in first commit for bisectability
+> - commit messages updated to match actual implementation
+> 
+> Changes from v2:
+> - generic_pt accumulates contiguous entries (per JGG)
+> - vfio/iommufd split into independent patches
+> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
+> - Old iova_to_phys removal patches appended (29-32)
+> 
+> Changes from v1:
+> - Error return changed from 0 to PHYS_ADDR_MAX
+> - Invalid domain detection via ops (not domain->type)
+> - iommu_iova_to_phys() becomes thin wrapper
+> - generic_pt uses log2_to_int()
+> - One patch per driver
+> 
+> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
+> - KUnit iommufd_iova_to_phys_length: 4/4 pass
+> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
+> - iommufd_fail_nth: 8/8 pass (fault injection active)
+> - dmesg WARNING/BUG from IOMMU: 0
+> - lockdep violations (PROVE_LOCKING=y): 0
+> - checkpatch --strict: 0 errors, 0 warnings
+> 
+> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+> 
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> 
+> Guanghui Feng (33):
+>    iommu: introduce iova_to_phys_length in iommu_domain_ops
+>    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+>    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
+>    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
+>    iommu/generic_pt: implement iova_to_phys_length
+>    iommu/arm-smmu-v3: implement iova_to_phys_length
+>    iommu/arm-smmu: implement iova_to_phys_length
+>    iommu/qcom_iommu: implement iova_to_phys_length
+>    iommu/apple-dart: implement iova_to_phys_length
+>    iommu/ipmmu-vmsa: implement iova_to_phys_length
+>    iommu/mtk_iommu: implement iova_to_phys_length
+>    iommu/exynos: implement iova_to_phys_length
+>    iommu/fsl_pamu: implement iova_to_phys_length
+>    iommu/msm: implement iova_to_phys_length
+>    iommu/mtk_v1: implement iova_to_phys_length
+>    iommu/omap: implement iova_to_phys_length
+>    iommu/rockchip: implement iova_to_phys_length
+>    iommu/s390: implement iova_to_phys_length
+>    iommu/sprd: implement iova_to_phys_length
+>    iommu/sun50i: implement iova_to_phys_length
+>    iommu/tegra-smmu: implement iova_to_phys_length
+>    iommu/virtio: implement iova_to_phys_length
+>    iommu/vsi-iommu: implement iova_to_phys_length
+>    vfio: use iova_to_phys_length for efficient unmap and replay
+>    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
+>    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
+>    drm/panfrost: switch to iova_to_phys_length
+>    drm/panthor: switch to iova_to_phys_length
+>    iommu/io-pgtable: selftests switch to iova_to_phys_length
+>    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
+>    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+>    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
+>    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
+> 
+>   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
+>   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
+>   drivers/iommu/apple-dart.c                    |  24 +-
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
+>   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
+>   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
+>   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
+>   drivers/iommu/exynos-iommu.c                  |  27 +-
+>   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
+>   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
+>   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
+>   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
+>   drivers/iommu/io-pgtable-arm.c                |  26 +-
+>   drivers/iommu/io-pgtable-dart.c               |  25 +-
+>   drivers/iommu/iommu.c                         | 128 ++++++++-
+>   drivers/iommu/iommufd/Kconfig                 |  13 +
+>   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
+>   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
+>   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
+>   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
+>   drivers/iommu/msm_iommu.c                     |  33 ++-
+>   drivers/iommu/mtk_iommu.c                     |  26 +-
+>   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
+>   drivers/iommu/omap-iommu.c                    |  44 +++-
+>   drivers/iommu/rockchip-iommu.c                |  19 +-
+>   drivers/iommu/s390-iommu.c                    |  31 ++-
+>   drivers/iommu/sprd-iommu.c                    |  27 +-
+>   drivers/iommu/sun50i-iommu.c                  |  26 +-
+>   drivers/iommu/tegra-smmu.c                    |  22 +-
+>   drivers/iommu/virtio-iommu.c                  |  19 +-
+>   drivers/iommu/vsi-iommu.c                     |  26 +-
+>   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
+>   include/linux/generic_pt/iommu.h              |  13 +-
+>   include/linux/io-pgtable.h                    |  16 +-
+>   include/linux/iommu.h                         |  58 ++++-
+>   35 files changed, 1218 insertions(+), 298 deletions(-)
+> 
+> 
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+
