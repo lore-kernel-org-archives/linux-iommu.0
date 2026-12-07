@@ -1,79 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650875;
-	b=dl2tegwVMK08m+x8L9mfLuA7G8W6BKai54O6eN0VnyPfqqRQd7h32j4aiI41akozrPLZ
-	 1L6yLvaS07f86w3n4iQkxzOfwkfFkvVfK3L2I34xAsOuS4P0u82GSirHH+ym+eMqvRYs7
-	 JKkTfuDxeUT8IzsVmkynGQ4Fe0BkxQLQ9NAnsA5wY59sgWwEr5eEUeg9cqS9notzLWmZ7
-	 KP6jtXfWfmNrV8QNm8wNUgVLBIboFET8q/dTiN2MldjdBtXRaiQq86gWybXVsYQvlImsN
-	 kpQndh+PVmJrI7+Xi+shDUu83TwIJpC0GO6HflQIrNqGkukzKyNZLHAj0kbDdU8UO2g==
+	t=1796655346;
+	b=2vSS3xx9LAxJuZ0k2m3DtEn4HT2MOQj/9kN+5BbS8yXYIR2D2HGbV8xu4dsWiRtDCNQO
+	 uQi4cERuuwpWUdgRT3YhjFizVs0uKH4vPZLF7MoGNpxJYCgvFGG8GcYyHVzZYQL7gBFNo
+	 kxv/DZwMr1k4ZALivn5/1Jg6qjacFDtgOAGd9qsnnLo9tvWxhoUHn2Og3vfHFvMckb54w
+	 SLolEOghpNt4yf38FSO+2QA8m8HHvx5sdMdEy/mHWd5I11Gv3xhwy3C6Lm2pAWNgHcunV
+	 lzAep+BteoIqSZdUI2AsbUsyqBbcq+0YT4+Hh34t9JpCBRwHnaRnH40+/Lt3+MZCTQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650875;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=jkZ5LqQH8QAxajxLWXcxCOkN1cc/C5i0EAZFA4OqGSs=;
-	b=NShxInRI8RBlSR4dDA53c1ObH/ka1iRou0qGpNYlW/16fRxtyboZ7H9atxsK1xA1YHM/
-	 cYkzFn8RmVFs+SHoNg9IcMvlNmW2kQMxsqd36/VsQpExe0F/lRYxD7qRXa1ebAe22QdYV
-	 17CmZekflQgT3nTEVzfpwrCpLhHwdecv7GJX6Ubk353/Ge9pxBssUonl9/plO/XoT6pzB
-	 OoACeQ4ilIQcSEw+9KOFWvOgwyhZdLx8zOb6NjKBdU5QguGy4kYS2Egh6gSrmtCGSNyOS
-	 12WOWKXWix1GKdkdcn67cToN43IwZxnYCp3/5MxYBWYzwqKACNb8vIErnXcnDXa7djA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655346;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/dDBLqrx0NJwD8nyFuIe8BStCuwG7bGrGNjc5sp1c+E=;
+	b=0XDQvb9ueGAaGYqbG8KiGVp9Y20UmVvTcqwh0c23I2C8TWhoIi9rCv+m1491xlcvboD9
+	 qog21WxjHJWatKDXbDU92R+KiIf1AncIehdD6SY/VQWZiJ/7vR4EYc8YAo+4KN5xDcund
+	 yrwo7wHkZz0SncxairqXHX3fcYN61B6mazSqhwXpuLLFy/1AelAE+8GQOHGyrASf5uPZY
+	 lfJM00PfMH041LvdjsymPYO2tQA5m+XmWq4TvCzYQzXLUaRrW9VEHoUijnF4lzeL3tW07
+	 l2fE6JFj6BACiKvDW6t8CLBQC+oS8MeOJ0LNRwSYrtoUCLHoMa4aVYFALaJ4ZfZCnBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SWHlc2sb;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OJglhKTN;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57230606A685;
-	Mon,  7 Dec 2026 13:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57230606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6B0606A691
+	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 14:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE6B0606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SWHlc2sb
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7APqhO1527233;
-	Mon, 7 Dec 2026 13:41:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=jkZ5LqQH8QAxajxLWXcxCOkN
-	1cc/C5i0EAZFA4OqGSs=; b=SWHlc2sbvWi9Q1gfwqbnTq1KFNNBHnCaFd2trszw
-	RBRX3zM4ORsvzPffqU3O5urOClsDH445pfqLiETwj1zOpWj1oAkOx65HvkX4IuqF
-	Em8JkRTKDUYhM/HtcfMocCc5Ch8kPAb9jlQhPpwBidDaCstCvY2YtHvvSRsbaLRc
-	El1zia4qbx8iLstaL7TD3PzTy1E8VwHWLdtCxIh/7mcxp2iMHpx98rsaHSxh2sG9
-	+AH4ja6l0TKHrYUDDVnl/P68u9JJwxxn1qv3bi25NkCL5j83yxjcrOCOVmYb4kca
-	MVDmRuka/zFqUKiqc/eCrjTN23oTHNCaabT1VlCaG9mFlQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsgr94-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:41:00 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7Dewpb3588614;
-	Mon, 7 Dec 2026 13:40:58 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.243.199])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B7DevPh3588607
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:40:57 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4253010)
-	id A199E604; Mon,  7 Dec 2026 19:10:57 +0530 (+0530)
-Date: Mon, 7 Dec 2026 19:10:57 +0530
-From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        Prakash Gupta <prakash.gupta@oss.qualcomm.com>
-Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
- and prot masking
-Message-ID: <20261207134057.yngkc63jhirbg5zn@hu-bibekkum-hyd.qualcomm.com>
-References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
- <cc994cf3-0b04-4a4d-8160-c5a823edafff@arm.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OJglhKTN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796655342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/dDBLqrx0NJwD8nyFuIe8BStCuwG7bGrGNjc5sp1c+E=;
+	b=OJglhKTN38RfP4EcynvmRSiNpJwEvxqvbba/CU76/UfP6qCC5iF8xc9RrjobQYwEMpxgzR
+	S4kQLoa4SBeTrPzMbsqNiqUH4XTAxrzDXOHHPbFleXEvVal5sBVCpGNdbXOoafhmTpWnFe
+	+UBtuSnzs4Oj8XCgU7j1EX9dt6lIIiI=
+X-MC-Rep: binary re single
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
+ [209.85.221.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-178-GByfw4TQMueTENKYBCfxqw-1; Mon, 7 Dec 2026 14:55:39 +0000
+X-MC-Unique: GByfw4TQMueTENKYBCfxqw-1
+X-Mimecast-MFC-AGG-ID: GByfw4TQMueTENKYBCfxqw_1796655339
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f027512d09so1688684e0c.1
+        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 06:55:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655339; x=1797260139;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/dDBLqrx0NJwD8nyFuIe8BStCuwG7bGrGNjc5sp1c+E=;
+        b=cAeup0MOpfjEn52V0vENoHB9fLe60F/0HRHD4Mqe94E/cbK+iw6Fh+uYC7OyYebGWP
+         53dJK6QTfnme5uG5tDyHXdOx5BwCc+eeFNXiVdF2VvSa5vie9c/ynvto/JaMnsJwbNlR
+         l6UJFLSzhMR0xyW+UUFIwTvbi1apQZBL69w1gajvBnUv+hFoljfPPfQy+ck5+KRK7uJE
+         l79Pqr/50+LQCRIpBJP2r54MKULjGYam3V2wR+MOujqM5y3YI+6AQHLSzItg8+zKePKU
+         gJmavaXRyzlW8sadBs0SG1Y1LpG9efXGK/Kff8b6JhT5/ru/JYOFAGWBu8Lj/wZsKXCB
+         1L7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHw3dFohc7dQf6IYDE0MdiLbciIhm/08z3nB3tIQeAe+kEylzlUxqQBAS4YYTOLzfKbRgaX/A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHE8hrOjiAVUDP66dvKzS2dwz8vp2o7QuCfVrACmtI+EFcTJ3M2
+	TFCuJifEy6zuSUxhr7zZvEt9YGrG/55LwiqLiUzvsLjUGEafbEbry1CULlp+VEHi7+D5d6enXC6
+	Ou0O5rjiHb+iEhrwLT8g0q21M5xYKSrQtHIkW4fO4PFhs0JxB/n3dVxcI
+X-Gm-Gg: AZFdTZd7ik8ccpvtofn4hS/OPMQeoLJETcHOvBLOO212KBT+J+R9GUK86jxClGSmOGL
+	WrGo52JO3fbvl7XzvM+kfTTYqaGbzjPre7bWxVWmFSXhdbSgHMQ2YmQgFQ3nQ7SwHlPERGK90EO
+	pre8aZrexQf3GKbQ2iUztI9s2DQU6hbPBNp0sl+LTKVQEDXMwPrZpxhtP96gdIjh08dN4I44mbj
+	WjPk0eYMLGQ5PnCI8zsXkQrpauRMLV0XcYKg2Tau1La07ROG5BosWBXxDcdl7iIAKjLSiQ4tCy5
+	NM5k9gU5CtyM4QGsQcyEzFxUNIYFlSgFWuDHKo4SNrdyaW0+mRuDCwMsi4RoYd0xvMQzwZ48qC1
+	rX4W/V2OvQIbs03W4ksBPSc2wRiFEFRu7x3t4IHg+7Oa9wkR+zqcZvQZEBZyHHGf57vYrdAhLDn
+	MkGldb9DEYkrB5LSYCPNiaCnIxcWK8LbL6DdeStoqCriyLZWHyvkUOT58dBYLA2CW0wlPi6jM=
+X-Received: by 2002:a05:6122:d1b:b0:5f0:464f:32d3 with SMTP id 71dfb90a1353d-5f0464f3ab0mr326213e0c.11.1796655339104;
+        Mon, 07 Dec 2026 06:55:39 -0800 (PST)
+X-Received: by 2002:a05:6122:d1b:b0:5f0:464f:32d3 with SMTP id 71dfb90a1353d-5f0464f3ab0mr326175e0c.11.1796655338405;
+        Mon, 07 Dec 2026 06:55:38 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d1fe5a2sm6086031e0c.2.2026.12.07.06.55.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:55:37 -0800 (PST)
+Message-ID: <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+From: Laurence Oberman <loberman@redhat.com>
+To: Tobias Laas <tobias.laas@posteo.de>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu
+ <baolu.lu@linux.dev>,  Bart Van Assche <bvanassche@acm.org>, Lu Baolu
+ <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+ <joro@8bytes.org>, 70sp <70sp@protonmail.com>, Damien Le Moal
+ <dlemoal@kernel.org>,  Jens Axboe <axboe@kernel.dk>,
+ regressions@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org,  David Woodhouse <dwmw2@infradead.org>, Will
+ Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,  Johnathan
+ Chan <johnathanc@novasilicon.dev>
+Date: Mon, 07 Dec 2026 09:55:33 -0500
+In-Reply-To: <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+	 <awSs5Cw3hFkf4O4T@ryzen>
+	 <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
+	 <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
+	 <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
+	 <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
+	 <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
+	 <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
+	 <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
+	 <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+	 <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
+	 <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com>
+	 <8be5db5c24af59ff7f83a1b9de978953@posteo.de>
+	 <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
+	 <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de>
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -83,418 +130,442 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <cc994cf3-0b04-4a4d-8160-c5a823edafff@arm.com>
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0NCBTYWx0ZWRfXydCCxihebb5I
- dX3GihVGrjkKfE0hKBvFOUyF4NybmzeYc1U3j5zPitzKSRqBJRvNEhMwQFdZvM+wKDH1Qki7QYs
- TLCnCNlW+lNxKCIjWouvhxL3OWTC7Io=
-X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b16b76d cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=NEAV23lmAAAA:8
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=8rWy6zfcAAAA:8 a=FMlHbLBHiACPmYERm5oA:9
- a=CjuIK1q_8ugA:10 a=YjdVzJdQTyZRADMV7wFX:22
-X-Proofpoint-ORIG-GUID: Oz1g1CncmmdV_psl8ZqRo5ljVOgEwmAM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0NCBTYWx0ZWRfXzuapRN5x88uH
- Cs8qvytlCLus5uRkj/p5J546K9YDluCHnY7IQAp34ewFJiyKpQJ07qv0QQX9TpJ1rU5wl7QRDv7
- oe5CWyYcoUdZbWYmz3b+UAoKtw/DJbgjAvjVhg3hmdIkTBfgrjaLslBvzDjH6RJnL+zwPIo4vLj
- S5088TT/Lql/z3jQdvJXUyU2tKzMxuCSxylVAqu8jg4jo22k/BU+Q51SOmDgkmA7eT0b0na1TNR
- hiikBrOE9BiVfJm7p8HNtWob115DGSZhFDVkIJgGITiCYuEZKu0zXYqUZtuNsNn6qft6yIC+FP0
- f8hNm2Vzx7hxlIT08CnoOtc+EEgoatauOijcraPvtE0WK/13am+cpxtGR2TB0a4k74Cv0c0GFmO
- KkEaNC5pGYo5xI047QAsG3/rA2xiZ/HhZN/N8J5YFpUtBsd7Gf10c3kfzp6b+Xz9g8NbaWG0rxx
- Wl2zceyMNMqX0cU8y7A==
-X-Proofpoint-GUID: Oz1g1CncmmdV_psl8ZqRo5ljVOgEwmAM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070044
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: D1etyj7RQynWIKl0DvCsBa0e5sL0yt7OTGpd2bdHEEw_1796655339
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Dec 01, Robin Murphy wrote:
->On 2026-12-01 3:56 pm, Bibek Kumar Patro wrote:
->>An SMMU can expose non-coherent translation interfaces while cache
->>coherency is managed outside the IOMMU driver. Such instances do not set
->>ARM_SMMU_FEAT_COHERENT_WALK, causing arm_smmu_capable() to reject
->>IOMMU_CAP_CACHE_COHERENCY and preventing VFIO and iommufd binding.
->>
->>iommufd also sets IOMMU_CACHE for its mappings. On a non-coherent
->>interconnect, io-pgtable translates this into Normal WB-RA-WA,
->>Inner-Shareable attributes that request snoops the interconnect cannot
->>provide.
->>
->>Add implementation hooks for overriding capability queries and masking
->>unsupported protection flags. Apply the protection mask only when
->>ARM_SMMU_FEAT_COHERENT_WALK is absent, preserving the existing behavior
->>for coherent instances.
->
->Heck no. If you want an unsafe VFIO mode that allows userspace to 
->abuse a lack of coherency to leak stale kernel data from 
->newly-allocated pages, propose a VFIO interface for that. Do not hack 
->individual IOMMU drivers to just lie and claim somethning is safe that 
->isn't.
->
+On Mon, 2026-12-07 at 12:10 +0000, Tobias Laas wrote:
+> Am 06.12.2026 15:25 schrieb Laurence Oberman:
+> > On Sun, 2026-12-06 at 13:06 +0000, Tobias Laas wrote:
+> > > Am 04.12.2026 14:22 schrieb Laurence Oberman:
+> > > > On Fri, 2026-12-04 at 12:47 +0000, Tobias Laas wrote:
+> > > > > Am 4. Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis
+> > > > > <regressions@leemhuis.info>:
+> > > > > > On 12/1/26 10:04, Baolu Lu wrote:
+> > > > > > > I noticed that there is a similar fix here
+> > > > > > >=20
+> > > > > > > https://lore.kernel.org/linux-iommu/20260929151832.80069-1
+> > > > > > > -
+> > > > > > > johnathanc@novasilicon.dev/
+> > > > > >=20
+> > > > > > I might have missed something, but it looks like this is
+> > > > > > stalled
+> > > > > > again.
+> > > > > > And no wonder, even I feel uncertain here, as there are
+> > > > > > multiple
+> > > > > > threads
+> > > > > > and fixes (some of them similar) for the problem. Will
+> > > > > > likely
+> > > > > > be
+> > > > > > similar
+> > > > > > for maintainers, so I suspect none will take a closer look
+> > > > > > at
+> > > > > > those
+> > > > > > fixes unless someone re-submits one as the agreed on path
+> > > > > > forward
+> > > > > > freshly, containing all Reported-by and Links to earlier
+> > > > > > discussions
+> > > > > > (the one from Bart gets close already from what I see,
+> > > > > > unless I
+> > > > > > missed/misunderstood something, which is quite possible).
+> > > > > >=20
+> > > > > > Baolu Lu, could you maybe take care of this, given that you
+> > > > > > authored the
+> > > > > > culprit, even if that was quite a while ago? Unless
+> > > > > > somebody
+> > > > > > has a
+> > > > > > better idea.
+> > > > > Hi Thorsten,
+> > > > >=20
+> > > > > I am afraid it is not clear yet whether superpages also need
+> > > > > to
+> > > > > be
+> > > > > disabled when the iGFX is disabled.
+> > > > > Please bear with me. I would like to test this over the
+> > > > > weekend.
+> > > > >=20
+> > > > > Best regards,
+> > > > > Tobias Laas
+> > > > >=20
+> > > > > > Ciao, Thorsten
+> > > >=20
+> > > > Hi Tobias,
+> > > >=20
+> > > > Thanks, that is a useful thing to settle, because Bart's
+> > > > generalized
+> > > > patch keys on the iGPU being present: with the iGPU disabled in
+> > > > BIOS,
+> > > > 00:02.0 normally disappears and the quirk does not trigger, so
+> > > > superpages stay enabled.
+> > > >=20
+> > > > A suggested test, so the result answers the question directly:
+> > > >=20
+> > > > =C2=A0 1. Disable the iGPU in BIOS, boot an unpatched kernel with
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0 intel_iommu=3Don (no sp_off) and the defau=
+lt 4 MiB cap.
+> > > > =C2=A0 2. Capture:
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 dmesg | grep -E 'DMAR: (DRHD|d=
+mar[0-9])'
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 lspci -s 00:02.0
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0 It would be interesting to see whether the=
+ BIOS then drops
+> > > > the
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0 igfx DRHD entirely and/or changes CAP.SLLP=
+S on the
+> > > > remaining
+> > > > unit.
+> > > Hi Laurence,
+> > >=20
+> > > with Bart's patch (v1) applied and the igfx enabled, dmesg | grep
+> > > DMAR
+> > > shows:
+> > > [=C2=A0=C2=A0=C2=A0 0.007882] ACPI: DMAR 0x00000000AD612860 0000B8 (v=
+01 INTEL=C2=A0
+> > > BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
+> > > 00000001 INTL 00000001)
+> > > [=C2=A0=C2=A0=C2=A0 0.007894] ACPI: Reserving DMAR table memory at [m=
+em
+> > > 0xad612860-0xad612917]
+> > > [=C2=A0=C2=A0=C2=A0 0.018342] DMAR: IOMMU enabled
+> > > [=C2=A0=C2=A0=C2=A0 0.060021] DMAR: Host address width 39
+> > > [=C2=A0=C2=A0=C2=A0 0.060023] DMAR: DRHD base: 0x000000fed90000 flags=
+: 0x0
+> > > [=C2=A0=C2=A0=C2=A0 0.060028] DMAR: dmar0: reg_base_addr fed90000 ver=
+ 1:0 cap
+> > > c0000020660462 ecap f0101a
+> > > [=C2=A0=C2=A0=C2=A0 0.060032] DMAR: DRHD base: 0x000000fed91000 flags=
+: 0x1
+> > > [=C2=A0=C2=A0=C2=A0 0.060036] DMAR: dmar1: reg_base_addr fed91000 ver=
+ 1:0 cap
+> > > d2008c20660462 ecap f010da
+> > > [=C2=A0=C2=A0=C2=A0 0.060039] DMAR: RMRR base: 0x000000ade9f000 end:
+> > > 0x000000adeadfff
+> > > [=C2=A0=C2=A0=C2=A0 0.060042] DMAR: RMRR base: 0x000000af000000 end:
+> > > 0x000000bf1fffff
+> > > [=C2=A0=C2=A0=C2=A0 0.060045] DMAR-IR: IOAPIC id 8 under DRHD base=C2=
+=A0 0xfed91000
+> > > IOMMU
+> > > 1
+> > > [=C2=A0=C2=A0=C2=A0 0.060048] DMAR-IR: HPET id 0 under DRHD base 0xfe=
+d91000
+> > > [=C2=A0=C2=A0=C2=A0 0.060050] DMAR-IR: x2apic is disabled because BIO=
+S sets
+> > > x2apic
+> > > opt
+> > > out bit.
+> > > [=C2=A0=C2=A0=C2=A0 0.060051] DMAR-IR: Use 'intremap=3Dno_x2apic_opto=
+ut' to
+> > > override
+> > > the
+> > > BIOS setting.
+> > > [=C2=A0=C2=A0=C2=A0 0.060535] DMAR-IR: Enabled IRQ remapping in xapic=
+ mode
+> > > [=C2=A0=C2=A0=C2=A0 2.264853] DMAR: No ATSR found
+> > > [=C2=A0=C2=A0=C2=A0 2.264854] DMAR: No SATC found
+> > > [=C2=A0=C2=A0=C2=A0 2.264857] DMAR: Disabling superpages on Haswell w=
+ith
+> > > integrated
+> > > graphics
+> > > [=C2=A0=C2=A0=C2=A0 2.264859] DMAR: dmar0: Using Queued invalidation
+> > > [=C2=A0=C2=A0=C2=A0 2.264865] DMAR: dmar1: Using Queued invalidation
+> > > [=C2=A0=C2=A0=C2=A0 2.267816] DMAR: Intel(R) Virtualization Technolog=
+y for
+> > > Directed
+> > > I/O
+> > > [=C2=A0=C2=A0=C2=A0 7.969686] i915 0000:00:02.0: [drm] DMAR active, d=
+isabling
+> > > use of
+> > > stolen memory
+> > > and with the igfx disabled:
+> > > [=C2=A0=C2=A0=C2=A0 0.007714] ACPI: DMAR 0x00000000CE612860 000080 (v=
+01 INTEL=C2=A0
+> > > BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
+> > > 00000001 INTL 00000001)
+> > > [=C2=A0=C2=A0=C2=A0 0.007725] ACPI: Reserving DMAR table memory at [m=
+em
+> > > 0xce612860-0xce6128df]
+> > > [=C2=A0=C2=A0=C2=A0 0.018851] DMAR: IOMMU enabled
+> > > [=C2=A0=C2=A0=C2=A0 0.061424] DMAR: Host address width 39
+> > > [=C2=A0=C2=A0=C2=A0 0.061426] DMAR: DRHD base: 0x000000fed90000 flags=
+: 0x1
+> > > [=C2=A0=C2=A0=C2=A0 0.061432] DMAR: dmar0: reg_base_addr fed90000 ver=
+ 1:0 cap
+> > > d2008c20660462 ecap f010da
+> > > [=C2=A0=C2=A0=C2=A0 0.061435] DMAR: RMRR base: 0x000000cee9f000 end:
+> > > 0x000000ceeadfff
+> > > [=C2=A0=C2=A0=C2=A0 0.061439] DMAR-IR: IOAPIC id 8 under DRHD base=C2=
+=A0 0xfed90000
+> > > IOMMU
+> > > 0
+> > > [=C2=A0=C2=A0=C2=A0 0.061442] DMAR-IR: HPET id 0 under DRHD base 0xfe=
+d90000
+> > > [=C2=A0=C2=A0=C2=A0 0.061444] DMAR-IR: x2apic is disabled because BIO=
+S sets
+> > > x2apic
+> > > opt
+> > > out bit.
+> > > [=C2=A0=C2=A0=C2=A0 0.061445] DMAR-IR: Use 'intremap=3Dno_x2apic_opto=
+ut' to
+> > > override
+> > > the
+> > > BIOS setting.
+> > > [=C2=A0=C2=A0=C2=A0 0.061727] DMAR-IR: Enabled IRQ remapping in xapic=
+ mode
+> > > [=C2=A0=C2=A0=C2=A0 2.272842] DMAR: No ATSR found
+> > > [=C2=A0=C2=A0=C2=A0 2.272844] DMAR: No SATC found
+> > > [=C2=A0=C2=A0=C2=A0 2.272847] DMAR: dmar0: Using Queued invalidation
+> > > [=C2=A0=C2=A0=C2=A0 2.273427] DMAR: Intel(R) Virtualization Technolog=
+y for
+> > > Directed
+> > > I/O
+> > >=20
+> > > This means that when the igfx is disabled in the BIOS, it drops
+> > > the
+> > > corresponding DMAR unit entirely, but the capabilities stay the
+> > > same.
+> > >=20
+> > > > =C2=A0 3. Generate large I/O on the SATA SSD (normal boot plus a
+> > > > large
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0 sequential read is enough; with hugepages,=
+ e.g.
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fio --name=3Dsp --filename=3D/=
+dev/sdX --direct=3D1 --readonly
+> > > > \
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --rw=
+=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 \
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --ioen=
+gine=3Dlibaio --runtime=3D30 --time_based
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0 after echo 64 > /proc/sys/vm/nr_hugepages)=
+ and check for
+> > > > DMAR
+> > > > =C2=A0=C2=A0=C2=A0=C2=A0 fault reason 0x0c.
+> > > >=20
+> > > > If that is clean, the quirk only needs to apply while the iGPU
+> > > > is
+> > > > enabled, which matches the datasheet wording and Bart's v2. If
+> > > > it
+> > > > still faults, the quirk would need to key on the platform
+> > > > rather
+> > > > than
+> > > > on the presence of the iGPU.
+> > > Yes this is clean: the quirk only needs to apply with the igfx
+> > > enabled.
+> > > To be honest, among the proposed patches, I like Johnathan's
+> > > approach
+> > > (
+> > > https://lore.kernel.org/linux-iommu/20260929151832.80069-1-johnathanc=
+@novasilicon.dev/
+> > > =C2=A0
+> > > ) with the PCI fixup header best, because it runs earlier during
+> > > boot
+> > > than =C5=A0imon and Bart's approach:
+> > > [=C2=A0=C2=A0=C2=A0 0.007754] ACPI: DMAR 0x00000000AD612860 0000B8 (v=
+01 INTEL=C2=A0
+> > > BDW=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
+> > > 00000001 INTL 00000001)
+> > > [=C2=A0=C2=A0=C2=A0 0.007766] ACPI: Reserving DMAR table memory at [m=
+em
+> > > 0xad612860-0xad612917]
+> > > [=C2=A0=C2=A0=C2=A0 0.060655] DMAR: Host address width 39
+> > > [=C2=A0=C2=A0=C2=A0 0.060657] DMAR: DRHD base: 0x000000fed90000 flags=
+: 0x0
+> > > [=C2=A0=C2=A0=C2=A0 0.060662] DMAR: dmar0: reg_base_addr fed90000 ver=
+ 1:0 cap
+> > > c0000020660462 ecap f0101a
+> > > [=C2=A0=C2=A0=C2=A0 0.060666] DMAR: DRHD base: 0x000000fed91000 flags=
+: 0x1
+> > > [=C2=A0=C2=A0=C2=A0 0.060670] DMAR: dmar1: reg_base_addr fed91000 ver=
+ 1:0 cap
+> > > d2008c20660462 ecap f010da
+> > > [=C2=A0=C2=A0=C2=A0 0.060673] DMAR: RMRR base: 0x000000ade9f000 end:
+> > > 0x000000adeadfff
+> > > [=C2=A0=C2=A0=C2=A0 0.060676] DMAR: RMRR base: 0x000000af000000 end:
+> > > 0x000000bf1fffff
+> > > [=C2=A0=C2=A0=C2=A0 0.060679] DMAR-IR: IOAPIC id 8 under DRHD base=C2=
+=A0 0xfed91000
+> > > IOMMU
+> > > 1
+> > > [=C2=A0=C2=A0=C2=A0 0.060682] DMAR-IR: HPET id 0 under DRHD base 0xfe=
+d91000
+> > > [=C2=A0=C2=A0=C2=A0 0.060684] DMAR-IR: x2apic is disabled because BIO=
+S sets
+> > > x2apic
+> > > opt
+> > > out bit.
+> > > [=C2=A0=C2=A0=C2=A0 0.060685] DMAR-IR: Use 'intremap=3Dno_x2apic_opto=
+ut' to
+> > > override
+> > > the
+> > > BIOS setting.
+> > > [=C2=A0=C2=A0=C2=A0 0.061156] DMAR-IR: Enabled IRQ remapping in xapic=
+ mode
+> > > [=C2=A0=C2=A0=C2=A0 0.209289] pci 0000:00:02.0: DMAR: Disabling IOMMU=
+ superpages
+> > > [=C2=A0=C2=A0=C2=A0 2.268829] DMAR: No ATSR found
+> > > [=C2=A0=C2=A0=C2=A0 2.268830] DMAR: No SATC found
+> > > [=C2=A0=C2=A0=C2=A0 2.268832] DMAR: dmar0: Using Queued invalidation
+> > > [=C2=A0=C2=A0=C2=A0 2.268838] DMAR: dmar1: Using Queued invalidation
+> > > [=C2=A0=C2=A0=C2=A0 2.271780] DMAR: Intel(R) Virtualization Technolog=
+y for
+> > > Directed
+> > > I/O
+> > > [=C2=A0=C2=A0=C2=A0 7.012104] i915 0000:00:02.0: [drm] DMAR active, d=
+isabling
+> > > use of
+> > > stolen memory
+> > >=20
+> > > I have adapted it to match all Haswell igfx PCI IDs (see
+> > > https://elixir.bootlin.com/linux/v7.4-rc2/source/include/drm/intel/pc=
+iids.h#L266
+> > > =C2=A0
+> > > ) rather than the host bridge IDs, see below. I'd appreciate any
+> > > feedback or suggestions for improvement.
+> > >=20
+> > > Best regards,
+> > > Tobias Laas
+> > >=20
+> > > diff --git a/drivers/iommu/intel/iommu.c
+> > > b/drivers/iommu/intel/iommu.c
+> > > index 5a2e705a2f2e..28ead5dfa009 100644
+> > > --- a/drivers/iommu/intel/iommu.c
+> > > +++ b/drivers/iommu/intel/iommu.c
+> > > [...]
+> > > > I'm building Bart's generalized version now and will confirm it
+> > > > is
+> > > > a
+> > > > no-op on a non-affected platform (Coffee Lake, both DRHDs
+> > > > report
+> > > > SLLPS =3D 2M|1G), as I did for the first version.
+> > > >=20
+> > > > Regards,
+> > > > Laurence
+> >=20
+> >=20
+> > Hi Tobias, =C5=A0imon,
+> >=20
+> > Thanks Tobias, that settles the scope: with the iGPU disabled the
+> > BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS,
+> > and
+> > superpages work. So the quirk only needs to apply while the iGPU is
+> > enabled, which both Bart's versions already do.
+> >=20
+> > =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge
+> > to
+> > Rocket Lake: one possible explanation is that the requirement only
+> > matters when the igfx VT-d engine itself lacks superpage support,
+> > and
+> > that differs across generations. On Tobias's Haswell the igfx DRHD
+> > reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
+> > the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D
+> > 2M|1G
+> > (cap 1c0000c40660462), and the platform is not affected. If that
+> > holds, only generations where the igfx engine lacks superpages and
+> > the
+> > BIOS left them enabled on the default engine would show the
+> > problem.
+> > dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
+> > enabled would confirm or refute this.
+> >=20
+> > That is also the case for Bart's v2 checking the capabilities
+> > rather
+> > than CPU or device IDs: it covers any generation with that
+> > combination
+> > and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
+> > the Coffee Lake system: it does not trigger, superpages stay in use
+> > (2 MiB leaf PDEs confirmed via domain_translation_struct), and
+> > there
+> > are no DMAR or ATA errors.
+> >=20
+> > Tobias, on the PCI fixup approach: I don't think running earlier
+> > makes a functional difference, since intel_iommu_superpage is only
+> > consulted when paging domains are allocated, after
+> > intel_iommu_init().
+> > The capability check also cannot run from a header fixup: the DRHD
+> > device scopes are populated by dmar_dev_scope_init(), which walks
+> > the
+> > PCI devices after enumeration, so they are not available while the
+> > header fixups run. The ID list is precise for Haswell, but would
+> > miss
+> > other generations if their igfx engines also report SLLPS =3D 0.
+> > Small
+> > thing: two lines in your diff end with a stray backslash after the
+> > comment (0x0A1B and 0x0A1E).
+> Hi Laurent,
+>=20
+> thank you very much for your support. By the way: I have also double
+> checked when the DMAR errors with fault reason 0x0c first appear,
+> either mounting the rootfs or running the test you suggested:
+> echo 64 > /proc/sys/vm/nr_hugepages
+> echo 8192 > /sys/block/sda/queue/max_sectors_kb
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly --rw=3Dread=
+ --
+> bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dlibaio --runtime=3D=
+30 --
+> time_based
+>=20
+> The relevant commit log is:
+> c376a3456d8bef43ec556a98c0a04c35086c2737 iommu/vt-d: Remove
+> domain_update_iommu_cap()
+> a98db518dde246e01ead53617dc0a30d6aaa3752 iommu/vt-d: Enhance
+> compatibility check for paging domain attach
+> 9ecfcac1fe15e097cfd74663bcb8fbeaf3cc2910 iommu/vt-d: Remove unused
+> domain_alloc callback
+> 7c204426b81822ba768b3a5e5393b1489917fb84 iommu/vt-d: Add
+> domain_alloc_paging support
+> 8e929cb546ee42c9a61d24fae60605e9e3192354 Linux 6.12-rc3v6.12-rc3
+>=20
+> I can confirm =C5=A0imon's analysis ( see
+> https://lore.kernel.org/all/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.in=
+tel.com/
+> =C2=A0) that this was introduced in commits c376a3456d8b or a98db518dde2 =
+.
+> Commit 9ecfcac1fe15e is fine, but at a98db518dde2 the kernel hangs,
+> and c376a3456d8b shows the familiar patterns with fault reason 0x0c.
+>=20
+> Best regards,
+> Tobias Laas
+> > Lu, either approach fixes Tobias's system; it's your call which you
+> > prefer.
+> >=20
+> > Regards,
+> > Laurence
+> >=20
+Hi Tobias and others
 
-Agree though, this is a hack which is to start a discussion.
-Instead of lying about the device coherency, maybe
-we can a introduce a new IOMMU_CAP_NONCOHERENT_USER_MANAGED
-capability along with a vfio ioclt VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE
-so to let userspace manage coherency.
+Thanks for bisecting it, that matches the Fixes: c376a3456d8b tag in
+Bart's patches. The hang at a98db518dde2 looks like an intermediate
+state within that series rather than a separate problem.
 
-And for the leak stale kernel data concern,  
-arch_sync_dma_for_device() should be called for each pages as it's mapped,
-where coherency is managed through userspace
-(indicated through hwpt->user_managed_coherent, set whenever
-IOMMU_CAP_NONCOHERENT_USER_MANAGED apability is used)
+To try to summarize where this stands, as I read the thread:
 
-something along similar lines...
+  - Root cause: on Haswell with the iGPU enabled, the igfx DRHD has
+    no superpage support but the BIOS leaves CAP.SLLPS set on the
+    default DRHD. Since c376a3456d8b (v6.13) superpages are no longer
+    masked across DRHDs, and since 9b8b84879d4a (v6.17) block I/O
+    produces 2 MiB mappings by default, which exposes it.
+  - Scope: only with the iGPU enabled (Tobias's test with the iGPU
+    disabled is clean).
+  - Workaround: intel_iommu=3Don,sp_off.
+  - Fix: a quirk disabling superpages in that configuration. There
+    are three variants on the list (Bart's capability check,
+    Johnathan's/Tobias's PCI fixup by device ID, =C5=A0imon's), all of
+    which fix Tobias's system.
 
---- a/include/linux/iommu.h
-+++ b/include/linux/iommu.h
-@@ enum iommu_cap {
-         IOMMU_CAP_PCI_ATS_SUPPORTED,
-+       /* let userspace opt to manage coherency */
-+       IOMMU_CAP_NONCOHERENT_USER_MANAGED,
-  };
+Remaining steps, as I see them:
 
---- a/include/uapi/linux/vfio.h
-+++ b/include/uapi/linux/vfio.h
-@@
-+/* to be used with VFIO_DEVICE_FEATURE_SET. to revoke close the device fd */
-+#define VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE 16
+  1. Lu: pick the preferred variant.
+  2. =C5=A0imon or Bart (Lu asked =C5=A0imon to repost formally): post it a=
+s a
+     proper [PATCH] with Fixes: c376a3456d8b, Cc: stable, and the
+     Reported-by/Closes tags for both reports.
+  3. Tobias: confirm the final version on the Haswell system.
 
---- a/drivers/iommu/iommufd/device.c
-+++ b/drivers/iommu/iommufd/device.c
-@@ iommufd_bind_iommu(struct iommufd_device *idev,
-+                             bool user_managed_coherency)
-  {
--       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY))
--               return -EINVAL;
-+       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY)) {
-+               if (!user_managed_coherency ||
-+                   !device_iommu_capable(dev, IOMMU_CAP_NONCOHERENT_USER_MANAGED))
-+                       return -EINVAL;
-+               idev->user_managed_coherency = true;
-+       }
+I'll check the final version is a no-op on my Coffee Lake system
+when it's posted, and pick it up for our downstream backports once
+merged. Otherwise I'll step back and leave the rest to the IOMMU
+folks.
 
---- a/drivers/iommu/iommufd/hw_pagetable.c
-+++ b/drivers/iommu/iommufd/hw_pagetable.c
-@@ iommufd_hwpt_paging_alloc()
-         hwpt->pasid_compat = flags & IOMMU_HWPT_ALLOC_PASID;
-+       hwpt->user_managed_coherency = idev->user_managed_coherency;
-
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ batch_to_domain()
-+               if (batch->kind != BATCH_MMIO && domain->iommufd_hwpt &&
-+                   domain->iommufd_hwpt->user_managed_coherency) {
-+                       arch_sync_dma_for_device(cur_phys, next_iova - iova,
-+                                                DMA_BIDIRECTIONAL);
-+                       arch_sync_dma_flush();
-+               }
-                 if (disable_large_pages)
-                         rc = batch_iommu_map_small(domain, iova, cur_phys, ...
-
-there may be other iommu_map() sites in iommufd 
-that would need the same treatment though.
-
-Is this interface similar to what you had in mind?
-lmk your thoughts.
-
-Thanks & regards,
-Bibek
-
->Thanks,
->Robin.
->
->>Wire the hooks into qcom_smmu_500_impl and mask IOMMU_CACHE for
->>non-coherent instances. Export arm_smmu_capable() for use as the default
->>fallback.
->>
->>Signed-off-by: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
->>Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
->>---
->>On QCOM devices that are not DMA-coherent: the interconnect between
->>the device and memory does not keep CPU caches and device-visible memory
->>consistent. Such a device can still support valid IOMMU translation
->>and isolation, but the current VFIO/iommufd capability check requires
->>IOMMU_CAP_CACHE_COHERENCY, which these devices cannot report, so they
->>fail to bind. This is not specific to any one userspace framework;
->>any userspace driver capable of performing the required cache
->>maintenance faces the same restriction.
->>
->>                   USERSPACE  (setup, one-time)
->>     +---------------------------------------------------+
->>     |              Userspace device driver              |
->>     +---------------------------------------------------+
->>         Discover / request              Request DMA
->>         non-coherent mode                mapping
->>              |                              |
->>              +--------------+   +-----------+
->>                             |   |
->>                    ioctl(VFIO / iommufd)
->>   -------------------------|----- USER / KERNEL --------
->>                             v
->>       +-------------------------------------------------+
->>       | VFIO / iommufd device binding                   |
->>       |  - authorize userspace-managed coherency (*)    |
->>       |  - pin pages, build DMA mapping                 |
->>       +-------------------------------------------------+
->>                             |
->>                  Programs translation and
->>                  access permissions
->>                             v
->>                       +--------------+
->>                       |     SMMU     |
->>                       |  IOVA -> PA  |
->>                       +--------------+
->>
->>       (*) Only required when the device is not DMA-coherent;
->>           coherent devices bind without this step.
->>
->>               USERSPACE  (steady state, per operation)
->>     +---------------------------------------------------+
->>     |              Userspace device driver              |
->>     +---------------------------------------------------+
->>         CPU load/store +              (DMA proceeds using
->>         DC CVAC / DC CIVAC             the mapping built
->>         - no further ioctl             above)
->>              |                              |
->>              v                              v
->>       +----------------+          +----------------------+
->>       |  CPU / CPU     |          |  Device -> SMMU ->   |
->>       |  cache         |          |  memory (translated  |
->>       |                |          |  DMA access)         |
->>       +-------+--------+          +----------+-----------+
->>               |                              |
->>               +---------------+--------------+
->>                               |
->>                               v
->>                   +-------------------------+
->>                   |  Memory / interconnect  |
->>                   +-------------------------+
->>
->>Where coherency needs to be applied:
->>
->>  - Before the device reads CPU-written data (including descriptor
->>    fields), the CPU must clean those cache lines, ordered ahead of
->>    publishing ownership (e.g. before a doorbell write).
->>  - Before the CPU reads device-written data or status/descriptor
->>    updates, it must invalidate its stale cache lines over that
->>    region.
->>  - Cache-line-shared objects cannot be blindly cleaned or
->>    invalidated while a neighbor on the same line is device-owned.
->>
->>How coherent DMA handles this inherently:
->>
->>A DMA-coherent device sits on an interconnect that snoops CPU caches,
->>so hardware keeps the CPU-cache and device-visible views consistent
->>without software cache maintenance. "dma-coherent" in firmware
->>describes this hardware property; it does not create it, and
->>declaring it on hardware that lacks it suppresses required
->>maintenance and causes stale reads. Coherent DMA still needs memory
->>barriers around ownership handoff - only the cache clean/invalidate
->>step becomes unnecessary.
->>
->>IOMMU_CACHE is a separate, page-table-level attribute: it tells the
->>IOMMU what memory type and shareability to encode in a mapping, not
->>whether the device's DMA is cache-coherent. It must not be set on an
->>interconnect that cannot honor those attributes, regardless of
->>whether the device is DMA-coherent.
->>
->>Existing alternatives fall short of a native, isolated userspace
->>driver:
->>
->>  - AF_XDP: DMA sync stays in the kernel driver path; no native
->>    userspace driver with direct device access.
->>  - Generic UIO: MMIO/interrupt access only, no VFIO/iommufd-style
->>    IOVA mapping and isolation ABI.
->>  - VFIO no-IOMMU and out-of-tree non-cacheable remapping both drop
->>    IOMMU isolation or rely on an unsuitable production ABI:
->>    (https://github.com/nxp-qoriq/dpdk-extras/tree/main/linux/kpage_ncache)
->>
->>VFIO/iommufd is not merely a conduit to the SMMU. It is the only
->>kernel mechanism giving userspace an isolated, pinned DMA mapping,
->>it owns the IOMMU_CAP_CACHE_COHERENCY check that blocks binding
->>today, and it sets the IOMMU page-table memory-type attributes for
->>the mapping - a kernel-only operation independent of what userspace
->>later does for its own cache lines. Any per-device opt-in
->>authorization has to live in VFIO/iommufd's binding lifecycle for
->>the same reason: it is the only place that decides whether the
->>device is exposed to userspace at all.
->>
->>This proposal -
->>1. Keeps IOMMU page-table-walk coherency kernel-owned, unrelated to
->>    device DMA coherency.
->>2. Targets the VFIO/iommufd binding check, which requires
->>    cache-coherent DMA operation even for a device that supports valid
->>    translated, isolated DMA. Removing the check alone is insufficient,
->>    since the kernel must still mask mapping attributes (such as
->>    IOMMU_CACHE) that the interconnect cannot honor.
->>3. Needs a handshake so the kernel confirms and authorizes userspace
->>    coherency handling per device, instead of silently assuming
->>    coherence.
->>
->>The attached patch implements only the SMMU side of point 2 above:
->>the capability override and IOMMU_CACHE masking. It does not
->>implement the opt-in handshake of point 3, or any userspace-side
->>cache maintenance (the CPU/cache path shown above) - that remains the
->>userspace driver's responsibility once authorized, as illustrated
->>by the examples below. This RFC is asking for direction on that
->>handshake before it is written.
->>
->>We are seeking feedback on an explicit, per-device opt-in model:
->>1. No change for devices/drivers using coherent DMA.
->>2. VFIO/iommufd exposes whether a device needs userspace-managed
->>    coherency.
->>3. Userspace explicitly requests and is authorized for that mode
->>    before binding.
->>4. Without authorization, today's behavior and failure mode are
->>    unchanged.
->>5. Once authorized, the userspace driver owns all DMA-buffer and
->>    descriptor cache maintenance for that device.
->>
->>Two examples of the userspace-side mechanism (neither implements
->>this opt-in contract, and this RFC is not DPDK-specific):
->>  - DPDK stmmac PMD, ARM64 DC CVAC/DC CIVAC at ownership transitions,
->>    under review:
->>    https://lore.kernel.org/all/20261114145539.2470711-1-pkiran@qti.qualcomm.com/
->>  - enetfec (DPDK + UIO) cache maintenance:
->>    https://mails.dpdk.org/archives/dev/2025-October/325443.html
->>
->>To conclude, the intended outcome is not a general coherency bypass.
->>It is a narrowly scoped, explicit, per-device contract that preserves
->>IOMMU translation and isolation while allowing an authorized userspace
->>driver to manage DMA-buffer coherency on hardware that cannot provide
->>coherent DMA transactions.
->>---
->>  drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
->>  drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
->>  drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++++++
->>  3 files changed, 57 insertions(+), 1 deletion(-)
->>
->>diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
->>index 795e8ec7e8fa..264f554ea7d3 100644
->>--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
->>+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
->>@@ -608,6 +608,20 @@ static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
->>  	return ret;
->>  }
->>+static bool qcom_smmu_500_capable(struct device *dev, enum iommu_cap cap)
->>+{
->>+	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->>+
->>+	switch (cap) {
->>+	case IOMMU_CAP_CACHE_COHERENCY:
->>+		if (!(cfg->smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
->>+			return true;
->>+		fallthrough;
->>+	default:
->>+		return arm_smmu_capable_default(dev, cap);
->>+	}
->>+}
->>+
->>  static const struct arm_smmu_impl qcom_smmu_v2_impl = {
->>  	.init_context = qcom_smmu_init_context,
->>  	.cfg_probe = qcom_smmu_cfg_probe,
->>@@ -623,6 +637,8 @@ static const struct arm_smmu_impl qcom_smmu_500_impl = {
->>  	.reset = arm_mmu500_reset,
->>  	.write_s2cr = qcom_smmu_write_s2cr,
->>  	.tlb_sync = qcom_smmu_tlb_sync,
->>+	.capable = qcom_smmu_500_capable,
->>+	.prot_mask = IOMMU_CACHE,
->>  #ifdef CONFIG_ARM_SMMU_QCOM_DEBUG
->>  	.context_fault = qcom_smmu_context_fault,
->>  	.context_fault_needs_threaded_irq = true,
->>diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
->>index 798ab2ed5369..324a9e729112 100644
->>--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
->>+++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
->>@@ -1271,6 +1271,11 @@ static int arm_smmu_map_pages(struct iommu_domain *domain, unsigned long iova,
->>  	if (!ops)
->>  		return -ENODEV;
->>+	/* Non-coherent walkers cannot safely use cacheable page-table attributes. */
->>+	if (smmu->impl && smmu->impl->prot_mask &&
->>+	    !(smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
->>+		prot &= ~smmu->impl->prot_mask;
->>+
->>  	arm_smmu_rpm_get(smmu);
->>  	ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot, gfp, mapped);
->>  	arm_smmu_rpm_put(smmu);
->>@@ -1394,7 +1399,7 @@ static phys_addr_t arm_smmu_iova_to_phys(struct iommu_domain *domain,
->>  	return ops->iova_to_phys(ops, iova);
->>  }
->>-static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
->>+bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap)
->>  {
->>  	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->>@@ -1416,6 +1421,17 @@ static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
->>  	}
->>  }
->>+bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
->>+{
->>+	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->>+
->>+	if (cfg->smmu->impl && cfg->smmu->impl->capable)
->>+		return cfg->smmu->impl->capable(dev, cap);
->>+
->>+	return arm_smmu_capable_default(dev, cap);
->>+}
->>+EXPORT_SYMBOL_GPL(arm_smmu_capable);
->>+
->>  static
->>  struct arm_smmu_device *arm_smmu_get_by_fwnode(struct fwnode_handle *fwnode)
->>  {
->>diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
->>index 26d2e33cd328..edeb08fb33cf 100644
->>--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
->>+++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
->>@@ -455,8 +455,32 @@ struct arm_smmu_impl {
->>  	void (*write_s2cr)(struct arm_smmu_device *smmu, int idx);
->>  	void (*write_sctlr)(struct arm_smmu_device *smmu, int idx, u32 reg);
->>  	void (*probe_finalize)(struct arm_smmu_device *smmu, struct device *dev);
->>+	/**
->>+	 * @capable: Per-implementation override for iommu_cap queries.
->>+	 *
->>+	 * When set, arm_smmu_capable() calls this hook instead of the
->>+	 * default COHERENT_WALK / DEV_DMA_COHERENT feature check. The
->>+	 * hook receives the full arm_smmu_master_cfg so it can inspect
->>+	 * smmu->features (e.g. ARM_SMMU_FEAT_COHERENT_WALK) to decide
->>+	 * whether to override or delegate back to arm_smmu_capable().
->>+	 */
->>+	bool (*capable)(struct device *dev, enum iommu_cap cap);
->>+	/**
->>+	 * @prot_mask: IOMMU_* protection bits to clear in
->>+	 * arm_smmu_map_pages() before the flags reach io-pgtable.
->>+	 *
->>+	 * Applied only when ARM_SMMU_FEAT_COHERENT_WALK is absent on the
->>+	 * SMMU instance, so coherent platforms that share the same impl
->>+	 * are not affected. Non-coherent instances set IOMMU_CACHE here
->>+	 * to prevent arm_lpae_prot_to_pte() from selecting WB+IS
->>+	 * attributes on an interconnect that cannot honour them.
->>+	 */
->>+	int prot_mask;
->>  };
->>+bool arm_smmu_capable(struct device *dev, enum iommu_cap cap);
->>+bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap);
->>+
->>  #define INVALID_SMENDX			-1
->>  #define cfg_smendx(cfg, fw, i) \
->>  	(i >= fw->num_ids ? INVALID_SMENDX : cfg->smendx[i])
->>
->>---
->>base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
->>change-id: 20261201-vfio_non_coherent-7ad5a9908d1e
->>
->>Best regards,
->>--
->>Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
->>
->
+Regards,
+Laurence
