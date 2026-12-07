@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678996;
-	b=Bi2DQZp9ER6A2tmT73nPL/VALX+DK8LDAHyyfvJY6Yptey09jqlOZ44vlh/dq/+d4D63
-	 BJFiDddvJg/xKeBXzOXqxcSgp6f0POVGe3MMKANQx/B7efxI0i07uqqmJBnhU05W2iLPf
-	 lFCZ9XQ+51g57Ox3vjifdHEeM7Pcn0LoDtZibR9Of0j4wbo9zTp2I8mU/4y1WJ+l50kQb
-	 0XyP3mYr1z53fHxaU1fNh3ukIszSjB1SePkxSpz7+UNK4JW0M1/Qa/9RXdp2PzqQZQ9+J
-	 kz26w8jOpJl0a3GaeHWBI9cU05WPUbRgGuFj/SgFzoWFSBAWYDI71pW7yeXUur1kMgA==
+	t=1796679004;
+	b=RkBuP6pDjPQv9HAvB6Q3MiIzeGfEQ7pAGe4s2yokdP9T7oMp3vdg4hKbSeLcYHPUMcR8
+	 2/TqiYk4iaJssofoJZ4vTrJxC0iOnV/dCjPXoDPkztv68BqJLbUeULtaGhU7LBfjldYvv
+	 L1MsMSC8zFYevB/1aFW4/1Ov3y2BkNB/b6UrpLzGAbI7ZKxuxhdvxjEu+p0szmF4CgcAh
+	 6gMiI0oS5tyBcRi3+r0xfQwRb0rjzIoPS4XMRVNDOfD0NVHMTiesarHtcV1WSd3Aj8Jei
+	 FVOLvf+Jjf+jHAmTN1459UgmReol3UGoeg1UGIzifBzQhKKAMrS1byPdRzoO8EpAtkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679004;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=t/lLx31FurEjCUdN54yt4EVCUcYrkHXQ26vAdkaFxD0=;
-	b=x8TaiA8VrSmiAU1pFotT9aGTlgf88dAzNLzbe0zj6OWB8fxTw1e0Y0twz6xeneapNKt/
-	 BJ2xq+1oLa4CRG1fj/6TfWWf+ChiEhVrCYk9A1Kt8kIT9MuzNxIjDIkUKgGABTpeOzMCA
-	 hF7Unxsb7wx9QOey4feRewcDNVD3ep0vSTnJfPLfIKsuyEx/qNBVGmi52sObDaC1Nh4bP
-	 jO1bki1w54TKNXLBIEd5HM6oIyFegTGJ6742ANZ4146WmmFAQ67qZrhR4HQUQeE/E7+Gg
-	 B5egsqkPu+U8mPZjMne0rXJ16Cl0JfT20q6tB9KtutJR0+KKcVt9YJDUPMOtfffgcLg==
+	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
+	b=n8DKAFv4msUR7qoNmXtin2fSWengSd4VDsosjREv1aKpnyNMUNXash3fC1OZ8WKXChug
+	 VRlEm9z6AseVr2UxDwP+oDVueulxQMfPDo8M+jqrdFqQNxVqs6A/lq3dlOVq/KJ6xcC0D
+	 iHkJx47KyRh2VvTJEv6TKPthQ4ERPNNSLvQrQOLNo9K2A4B3nGk98thNr8aKKyITbPa0j
+	 vD4LHItUp8X6JW789ud2xNv/e6jC/lEXvPa5PG7S2MiyIPd/XpoeCtCnlvZycq+cnfNmp
+	 8oFWH3CbQn26k/UxrRWNHVqFa2XBoehqgg4zwDRwZAQ2Cf99hjieyMAnGmfK+caYOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9fGE46V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0254606A32D;
-	Mon,  7 Dec 2026 21:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A9F606A31D;
+	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9fGE46V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD061F00A04;
-	Mon,  7 Dec 2026 21:29:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1D61F00A10;
+	Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678996;
-	bh=t/lLx31FurEjCUdN54yt4EVCUcYrkHXQ26vAdkaFxD0=;
+	s=k20260515; t=1796679004;
+	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=H9fGE46VKlihZQw0MZ79yzuvb055Rjs5E1j4q965GKNVlpcAmy+nszZsPMNvpO4ZM
-	 yfjPuOiApK428Qaqd2hyBrsPIRV0xQ8WiTD2l/UsU75ZrJ1oYHrLHdxTKgTiwXZvDp
-	 JaFJ3i/uYW1w4DYVehU6yEO4nB2DMiVcOHnofb9btcJIFJ+rkieWigdj79KbezkulV
-	 mHERKSa6+gCGX0RWf2z2kpl+REA6tU83XvgxlvTsJ6HbCEt5mSmt2Qmkn67J0U1Iiy
-	 X1tPBd6xgDTfuZ6/M+NSejVXhqRdmlFN1g4ihTbdGUGd1cD4oEI/TQze2LgWmEx4m/
-	 QXXX7fxPLIwqQ==
-Content-Type: multipart/mixed; boundary="===============0121001818993136467=="
+	b=PhepECVEmwCP6aAnFY4PApf8YL0EGHD79FLT4b9OfVa2w3xY5LdIuG6AqZrafXtOI
+	 BD/DAmebInW05h99SLkLFvzjXDPGtJsPM4eRM+DczhrgirZD4wEJ+TpNQ2Sgx7HXsd
+	 Xf97UZfTHxGfCn1F30xg2jhj6t8XKSl42FGYxvZGuUaBfJWbscRqwARiK7S5pKvLqk
+	 0pPJCivQWoEKTDZpUiQ7Crar/LP7AZoRC3jrXsI9E9TIMyoAkwdIlKtcV6g8QpZ3go
+	 99yClpgb27VCI5zOSkRCDZp5Yg6ZtCt6rHz0t6VrtpZsYIErKGs87dGdiEThLqe9Da
+	 EHL3p3xWWL/gA==
+Content-Type: multipart/mixed; boundary="===============2343720894969371418=="
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -49,69 +49,75 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <eadacf23dd138f0d9c9361f2078d47729c90699d7cf121120d825b1c7cc0609f@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 01/12] net: bpf_nic: Define the interface of NIC drivers in BPF
+Message-Id: <c4f503f1d4733fd99a8c6a65d4c70f0e0cba1582ed3ada48b5474b2f5f049df1@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 09/12] selftests: drv-net: Test bugs in a NIC driver in BPF
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:29:54 +0000 (UTC)
+Date: Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
 
---===============0121001818993136467==
+--===============2343720894969371418==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> net: bpf_nic: Define the interface of NIC drivers in BPF
+> selftests: drv-net: Test bugs in a NIC driver in BPF
 
-TL;DR: Documentation only: the bpf_nic.rst irq_enable() flow and
-CONFIG_BPF_NIC requirements look incomplete versus later patches (busy-round
-exit, napi_complete_done() false, PREEMPT_RT, unwinder).
+TL;DR: Selftest issue, not a kernel bug: bpf_nic.sh fails instead of skipping
+when the IOMMU or interrupt remapping is missing, so the driver is refused
+with -EPERM. Should it skip?
 
-> diff --git a/Documentation/networking/bpf_nic.rst b/Documentation/networking/bpf_nic.rst
-> new file mode 100644
+> diff --git a/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
+> new file mode 100755
 > --- /dev/null
-> +++ b/Documentation/networking/bpf_nic.rst
+> +++ b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
 
 [ ... ]
 
-> +    irq_enable()    ------->   enable the interrupt
-> +
-> +The stack runs after poll() has returned. There is one irq_enable() for a round
-> +of NAPI, when no work is left.
-
-Is this description complete?  In bpf_nic_napi_poll() (txrx.c, later in the
-series), after BPF_NIC_BUSY_ROUNDS (1024) full-budget rounds, or when the CPU
-is dying, the code does:
-
-    work--;
-
-and falls through to napi_complete_done() and ops->irq_enable() even though
-work is left.
-
-Also, no irq_enable() is issued when napi_complete_done() returns false.
-
-ops.h says irq_enable() runs "at once if it has work", so should the text
-cover these cases?
+> +	begin "load"
+> +	if ! load igb; then
+> +		echo "The driver does not start on $NIC, see dmesg"
+> +		exit "$ksft_fail"
+> +	fi
 
 [ ... ]
 
-> +Loading a driver
-> +================
-> +
-> +The kernel needs CONFIG_BPF_NIC, on x86-64 or arm64. The PCI function needs:
+> +if [ ! -e "$IGB/$NIC/net" ] || [ ! -e "$IGB/$PEER/net" ] ||
+> +   [ ! -e /sys/bus/pci/drivers/bpf_nic ]; then
+> +	log_test_skip "needs CONFIG_BPF_NIC, and two igb cards in NIC and PEER"
+> +	exit "$EXIT_STATUS"
+> +fi
+> +require_command socat
 
-Is this requirement complete?  The Kconfig added later in the series
-(drivers/net/bpf_nic/Kconfig) makes BPF_NIC depend on:
+this isn't a bug, but should a missing IOMMU setup be a skip here rather
+than a failure?
 
-    BPF_SYSCALL && BPF_JIT && DEBUG_INFO_BTF
-    INET && PCI_MSI && IOMMU_DMA && !PREEMPT_RT
-    (X86_64 && UNWINDER_ORC) || ARM64_CONTPTE
+The skip check above covers CONFIG_BPF_NIC, the two igb cards and socat,
+but not the IOMMU setup.  bpf_nic_check_isolation() in
+drivers/net/bpf_nic/dma.c refuses the card with -EPERM when no IOMMU
+translates its DMA, or when its interrupts are not remapped.  That
+happens with a boot without intel_iommu=on, a QEMU run without
+-device intel-iommu,intremap=on, or a kernel without CONFIG_IRQ_REMAP
+(CONFIG_BPF_NIC does not depend on it).
 
-An x86-64 kernel with the frame-pointer unwinder, or with PREEMPT_RT, matches
-the text but cannot enable the option.  The loader error "the kernel lacks
-CONFIG_BPF_NIC or a kfunc" would then point the reader at the wrong cause.
+In those cases load igb fails in setup(), which runs exit "$ksft_fail",
+and run_one() records 'not ok' for a missing feature.
+
+A subsystem pattern for selftests flags this: exiting with a status other
+than KSFT_SKIP when a feature or config option is missing breaks the
+"unconfigured" rule in Documentation/dev-tools/kselftest.rst.
+
+Mitigating points: the directory is in SKIP_TARGETS, the test only runs
+when NIC and PEER name two igb cards, the header asks for intel_iommu=on
+and intremap=on, and the failure message points to dmesg.  With no IOMMU
+the card is refused before any buggy driver runs, so nothing unstable
+happens.
+
+Could a check before setup() skip with $ksft_skip, for example by looking
+for $PCI/$NIC/iommu_group, or by testing whether the refusal message
+appears in the log?
 
 
 ---
@@ -119,4 +125,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============0121001818993136467==--
+--===============2343720894969371418==--
