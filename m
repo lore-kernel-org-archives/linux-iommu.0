@@ -1,87 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678522;
-	b=u3Dn71y9WsOzqHvjMoHXA3Xndpcr/sulwZzxRCx1qwOYQYXfNpOJfn3bF28tnfDvVh6H
-	 0GnFKyFcg3IthgPGZ8DTc0yvrdB3yI+rPaFakxnccOieSDulN1ouW15ztcvss2WJ+LVlm
-	 HN3SoizydRkcq8czUtVbB0bCJSiRwDMmzouTNJ658OUIwI9r0E89f8duwVAQWicPKclWL
-	 vwVwa4HGrCi2AwrvuW/asTLy6xvK4PEdMqCci9WcDU4g0FCVd8Ru6PtRmwZIo7SuCyyXo
-	 9jMV2jjtHe5GevTEeX9jVEupvxKJY+oAQ+bOzk/Q0QhW7kHLlZ0NfFWDMc6Ee/0uuAQ==
+	t=1796679000;
+	b=hHOSOiQxhiWR8u2Dm+acHO1ubofhLqxYIkoeso37AOjDZNa215q74H1MT0a3FKrw6vpd
+	 dwIyiTpe7aaNhgBKjb2m9rLc5hf7j6pxVkNSO8cdGS92QoeaLuZ8k117ouMo0m5mg0UC2
+	 G5BzzK/msiFiv4yAhAEsIeGiy5G+6h+JPs86HFFCdUd7DMds4jnUWeafll4DNmUB4SJGS
+	 VhW3AHaGsViJXfbtl0KMp60vvKFF5cCTWXLU2gsS+Kp/ZLyolspkdw2ZTkxGrXF45zGTC
+	 krM5l16Oz9w8NONTou73Ma3lHyYpZD+0NynQfXby7HOX1SYCRxyigcle7d3vqO2pdFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=3B56z8mMFf1Pg/r7fBNkBKqoMlWf0QxbpPJ8IjfGW7k=;
-	b=pgxP4bQ+76DRIvNF+aYuSBBfEDczSjm2sY/nGmU1I/KpP9RmoMa7pz4BC2Q6I/hUdUiR
-	 YvH/9dxuMfCV3g4dBYA6DhTKaVEFsgiSP3M3Zl4sykuhNmGZt8+7zH0TpiVwyB/Fw4tVn
-	 ejsoef3bFgfkgyy6TTsKPEFzMX9hugf7XZHBNku8xjJNTqxbXxfKjtNyK2Kd/l5sr/cHq
-	 PMZwiZz1xi1xVhzna2dpl/0d1bkilJwSJUkvu+NihWPPGd72+GEPjgDjOafg19VYgr6DT
-	 lISuPto850QRMAPqH2sOhcmcUlYY/MBpp2/+/GnMmCqYk6iHwXUAx1lVdU11frOYcwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679000;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=mk3pprF3F9a7STbxnnjUXNkQMjG7Zk9gN3uKKSbC0KM=;
+	b=k3ANM7hpH/lad7kn9CYtdGDQpfip4yfDMdsmWD73CLg7mIZD+fl9C+1zyGR1x3UChKFI
+	 Ks9Zj2NEOVDfqyquTUyQ7sIG1YXnmcEMQQqhZNiLc7HZ1UneYOkOD4okI85eUvPHI63g/
+	 aEN50rXWTfBgVnRpooJENiRuEc/E2iEOpeoBvAauIpfBNBq/hrkIa+qKSIN7kAjAN2zX1
+	 00YBcZhOEXS4ZlMU+Lt2RmSU8aUEb9q+vpwCQb13vSPQcD0RuEwjXMdcFqpUweQLyzzZd
+	 GvqKRGRIXycKIJeqD2dc1QUr6drhPlpw1f1RL7L2mIyPMHLtjPwYujhZOabF6wnHvbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Xx7adE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC201606A32D
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 21:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC201606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c554de631e7so281513666b.2
-        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 13:21:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796678515; x=1797283315; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3B56z8mMFf1Pg/r7fBNkBKqoMlWf0QxbpPJ8IjfGW7k=;
-        b=bXX5Osq4nJxIWP956Gphf45vIihjW1fwYFauT8WFzGB/g3V4vYc4AgAA3LkpidYy6+
-         FiDhEe9QhSRnjHJxv9dCugU7rpoWwscCEgw6nEGf2RPDVCcAeLiyBtHAD44V0K/z36YX
-         qZnVXVaBEsrQgIqrl0VbnYKDxFxTKZXDT8Q3A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678515; x=1797283315;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3B56z8mMFf1Pg/r7fBNkBKqoMlWf0QxbpPJ8IjfGW7k=;
-        b=nBnnoDtQvA064hdDA6JctBSbyKDdcDQybjLZIs1wiZauQt5k6ooSMnUSbFBFTlqObi
-         QPZFo57NUAr3RAsNXEqExeoMpSXi+MXLjQhZFOP/tW7kEOnRUUnvIV4c+GkwskNP72on
-         7+TUTgvt6mM/onm0VCWM6q05LbrjgE3YgJbuFInceynYCLniv2vn/UUipDeg5VFF+exn
-         /l9d254HCvo4WbvnBFxBeqb/eCknw68/U4ZmjBGPSysk4QM5DqS64nBDYmQTmYGNiYJ8
-         rtK+ac5Ib6Uep3904EIiF/zt+rxWMslkxrRkwaBWdjt8HpS5xWF5cHQyn0E+BRobvlHs
-         kK/A==
-X-Forwarded-Encrypted: i=1; AL+hErFj73jTsVgYQxpT82xDFiG1+eUIdBNuFXUz0+1izli5phBrYlw9xiuuvK0lLsUDx5XGhXg2MQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9iJDSeHPki03+9sVR4SsHXfAL4MDhp24OB0aUiiqmyfkauFsD4
-	csK+xjuFuR7h0CCcSVNMehfBJ2uR9Mk5KjEGEgnrVfQgLwBX5aw5cSwmAjSBrDEB9Tkt9RFsbSa
-	zXt2y6Ho=
-X-Gm-Gg: AZFdTZdRhkqWojct/X+XzklsfK9w+fRU+IJBEfnhcTtdcQYb4BV3FMxLREtH2UnsAGL
-	FklCT+OZkYkxI0F4BVcucpXLMEEjvREek4AZxAglpooCAgzE4XOlDSZ507G4iMoWUsCl9u0kHp/
-	PCncQOz1d968s+Z191ftkv06rbpWLH4z2m7gbn6LqJ4Z24ueLVb0d7N1TRKB03A4+HpfzSQJFuc
-	NUGr7SDCSoFJCBP1Smqy8qMOKe1GoTe95PQj/FUKg76//UdpJYfBBijllrIi9LTm7QrzusFOMNN
-	skzmyXOS6qIUrbC68KKjy/8Jv9FnRZKaJFidNxkQOJGVO0wtv3O7htSeDBPxAAk0VKyTBBQU1U6
-	o4JAwhQA/ZJWeM8mgHkBactX8nZwMeYytKsPmsl8VDuoeoXQGkr/278qDnd9v2Cs+oCj8//LPnO
-	scu04sY6dF0L+uOhIWtldIqYK+tNv4YO/Zt/YjnbqoXO+Q4H6n8im7uG08qLMKHlzzV4tH7h1RV
-	JkypOIlBF1tLrMmocRn1XcmmlNgmfj3g65Lxgngy7ViJLpzEL5lXyotmu5pywLyMzCtUQgCTQ+c
-	7R0pIdQhkfqj1/KnvXrM2Q1XpvocMaPJ4BMbzV6tLDZL9ipCyH7HfhsvZI5OMcppekjsyh7EH2O
-	j5A==
-X-Received: by 2002:a17:907:1b1d:b0:c3f:c878:7c1d with SMTP id a640c23a62f3a-c5262187a6cmr780133966b.9.1796678515197;
-        Mon, 07 Dec 2026 13:21:55 -0800 (PST)
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com. [209.85.218.53])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5546d69674sm209364266b.26.2026.12.07.13.21.54
-        for <iommu@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:21:54 -0800 (PST)
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c52640e8b95so497657166b.1
-        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 13:21:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHhfhom/OpaBCCkHxyC5gxN8/scAxHpBJSUO7j7U6RiC1l/XtRnhaV9OfiU6FNzXTlc+oeszQ==@lists.linux.dev
-X-Received: by 2002:a17:907:9282:b0:c55:4874:e8f2 with SMTP id
- a640c23a62f3a-c554874eab7mr406991366b.15.1796678514393; Mon, 07 Dec 2026
- 13:21:54 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546A6606A31C;
+	Mon,  7 Dec 2026 21:30:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Xx7adE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590A31F00A04;
+	Mon,  7 Dec 2026 21:29:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679000;
+	bh=mk3pprF3F9a7STbxnnjUXNkQMjG7Zk9gN3uKKSbC0KM=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=a6Xx7adE3JapDJpIw6777NCL82DvTD+Rk0bUMYzeSdXcOhcBKu2Pyyu5/ghYNA2OR
+	 cmzwmOxEFlh9GqgYDzrQaIsRO8XO1w1nwnhFlL0g/GG5uPmUu4SJ736PLhJr1WvzeH
+	 oJTGYCC3cUIojtho2Vq8lwg+jDj/AZ/p86UqitAnvyY+NwGmYLT1bA94yQd2s2f6mt
+	 wMU011lXfXh/YYv/0b7SsAGYjUNye5Ur+nA9tRJcYowK4KsPZlLYwFshccWFOdul2R
+	 P9u3xLxLcTQ7FSFOISaqOmUAj9OhAGbQstKc2fwF/PDbbmMRve9iPyTr3dMCZT1S74
+	 hHkdUU9n/EgFQ==
+Content-Type: multipart/mixed; boundary="===============5838660633897250981=="
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -91,45 +49,121 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
-In-Reply-To: <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 7 Dec 2026 13:21:38 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wjhFNqv9CYa8FVhsZeQ5MHysk9Far4ONPK-YQ_cWZfWzA@mail.gmail.com>
-X-Gm-Features: Aa3M54rxts77YmihJ1oOBuzdQuMchRGzOTRn1IpkXnB4o_Z0NlFCcEuxCWhI_B0
-Message-ID: <CAHk-=wjhFNqv9CYa8FVhsZeQ5MHysk9Far4ONPK-YQ_cWZfWzA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org, 
-	iommu@lists.linux.dev, gregkh@linuxfoundation.org, kuba@kernel.org, 
-	bhelgaas@google.com, robin.murphy@arm.com, saeedm@nvidia.com, 
-	leonro@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com
-Content-Type: text/plain; charset="UTF-8"
+Message-Id: <1789a3bb515850e10f829211a50cd9973a958794ae614eddd2bab2fcd412ac6e@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 02/12] net: bpf_nic: Let a device reach the arena and nothing else
+From: bot+bpf-ci@kernel.org
+To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 21:29:58 +0000 (UTC)
 
-This looks interesting, but does bpf really have to have this
-disgusting pattern where you have typeless initializers?
+--===============5838660633897250981==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-It's not the 80's any more. We use proper types. Why can't bpf structs do it?
+> net: bpf_nic: Let a device reach the arena and nothing else
 
-Having to cast to 'void *' is a sign o fa design problem. Could
-whatever design that forces this be improved on?
+TL;DR:
+- bpf_nic_dma_unmap_all() page_ref_count() > 2 may wrongly uncharge arena
+  pages shared by devices or user mappings, or skip socket-held ones
+- isolation check may miss IOMMU_RESV_DIRECT_RELAXABLE identity mappings, so a
+  bad descriptor could reach RMR/RMRR memory
 
-            Linus
+> diff --git a/drivers/net/bpf_nic/dma.c b/drivers/net/bpf_nic/dma.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/dma.c
 
-On Mon, 7 Dec 2026 at 13:00, Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> +SEC(".struct_ops.link")
-> +struct bpf_nic_ops driver = {
-> +       .device         = "none",       /* the loader sets it */
-> +       .probe          = (void *)igb_probe,
-> +       .remove         = (void *)igb_remove,
-> +       .open           = (void *)igb_open,
-> +       .close          = (void *)igb_close,
-> +       .configure      = (void *)igb_configure,
-> +       .service        = (void *)igb_service,
-> +       .xmit           = (void *)igb_xmit,
-> +       .tx_flush       = (void *)igb_tx_flush,
-> +       .poll           = (void *)igb_poll,
-> +       .irq_enable     = (void *)igb_irq_enable,
-> +};
+[ ... ]
+
+> +int bpf_nic_check_isolation(struct pci_dev *pdev)
+> +{
+[ ... ]
+> +	else if (dev->iommu->require_direct)
+> +		why = "the platform has mapped memory for it";
+
+The commit message says the driver refuses a card "for which the platform
+has mapped other memory".  Does this test cover all of the platform
+mappings?
+
+dev->iommu->require_direct is only set for IOMMU_RESV_DIRECT regions.  In
+iommu_create_device_direct_mappings():
+
+    if (entry->type == IOMMU_RESV_DIRECT)
+        dev->iommu->require_direct = 1;
+
+    if ((entry->type != IOMMU_RESV_DIRECT &&
+         entry->type != IOMMU_RESV_DIRECT_RELAXABLE) ||
+        !iommu_is_dma_domain(domain))
+        continue;
+    ... iommu_map(domain, addr - map_size, addr - map_size, ...)
+
+IOMMU_RESV_DIRECT_RELAXABLE regions are identity-mapped into the DMA domain
+as well, but they do not set require_direct.  bpf_nic keeps the default
+DMA domain (iommu_is_dma_domain() is required above, and bpf_nic_attach()
+uses dma_iova_try_alloc() on it), so those mappings stay live.
+
+Such regions come from IORT RMR nodes with ACPI_IORT_RMR_REMAP_PERMITTED on
+ARM64, and from RMRRs of USB and graphics functions on Intel.  For such a
+card every check passes, yet a wrong address in a descriptor can reach the
+RMR/RMRR memory instead of faulting in the IOMMU.
+
+Should this also refuse devices that have IOMMU_RESV_DIRECT_RELAXABLE
+regions, for example by walking iommu_get_resv_regions() for both direct
+types?
+
+[ ... ]
+
+> +void bpf_nic_dma_unmap_all(struct bpf_nic *nic)
+> +{
+> +	static DEFINE_MUTEX(uncharge_lock);	/* devices can share pages */
+[ ... ]
+> +	xa_for_each(&nic->dma_pages, index, page) {
+> +		/*
+> +		 * A socket can still hold this page. Uncharge it, so that the
+> +		 * cgroup does not pay for it and for the next driver too.
+> +		 */
+> +		if (page_ref_count(page) > 2)
+> +			memcg_kmem_uncharge_page(page, 0);
+> +		put_page(page);
+> +	}
+
+Is a fixed threshold of page_ref_count(page) > 2 right here?  It assumes
+exactly one arena reference and one bpf_nic reference, and treats any
+extra reference as a socket.
+
+If two devices have mapped the same arena page (the uncharge_lock comment
+says devices can share pages), the count is 1 (arena) + 1 (device A) + 1
+(device B) = 3.  At A's reset this calls memcg_kmem_uncharge_page() although
+no socket holds the page.  The page is still owned by the arena and mapped
+by B, and memcg_data is cleared, so the later free in arena_free_pages()
+does not uncharge it.
+
+arena_vm_fault() also takes a reference for each user space mapping of an
+arena page, so a DMA page touched by user space (the drivers use
+BPF_F_MMAPABLE arenas) is uncharged the same way.
+
+The opposite case also looks possible.  The commit message says "bpf_nic
+holds a reference to each mapped page, even if the driver frees the page".
+If the driver freed a mapped page, for example in remove(), and one unread
+skb frag still holds it, the count is 1 (bpf_nic) + 1 (socket) = 2.  The
+page is not uncharged, which is the case the commit message describes:
+
+> Otherwise sockets that nobody reads fill the cgroup of the driver, until
+> its probe() runs out of memory.
+
+Could the decision use a known count of owners instead of a fixed
+threshold, for example by checking whether the page is still in the arena
+with vmalloc_to_page(arena + offset) == page and counting how many bpf_nic
+mappings hold it?  The same "== 2" assumption is reused later in
+bpf_nic_rx_busy() in txrx.c.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
+--===============5838660633897250981==--
