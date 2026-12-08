@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722577;
-	b=Nprvo+32BUfNzVtmrk7DKVCSGt7KtOwriqynIIE/5LOMGz5Fgj/C5gIIQYOoPD0Z7UeC
-	 stSG9mrN4pzTP8vIJCw6t314N82lAWCRjdX0WK8j7XFJ0VIjbRJzkfe2WfXXmWS8Ep5K+
-	 zGbVwJYd2us0e7xteva6aalKOXAhdfF1LpXcS8MqxaRIGCiVexsEYAC+b9AKNuyY6igHi
-	 gtHRxd9sH7ZMgpT0P7sitg7MYJwBZCSrQJgm+hzr/3Lio1iYq5NIRR459cYF0pN9+Ru5J
-	 DHGGjxPqXYuzhelZ11RThNyJfpoSiASYlt4yoGkWtzEFpxwwXHuzx++fQk3ktTl5SBw==
+	t=1796723090;
+	b=dNGYgPNy/sH+tR2s71kDDMMzyKHF62579KDgEj3EMfyr/4DJOZl2HlLnrGmdcJP2Akj5
+	 YsqurN/cuFqAVjVoG8BnPQmkKpKxoLY+YCGZjOAHGgD+LAlJsAk5iFdTz2mMdgH9gzsZv
+	 eJmQkrhyOSMvbsyyJwLNaux8tWQ6dQ6zAKFgSs3OZ3sXXPocn7ZjUNtmbrGzmwUm8g61g
+	 QThYnW1pxgimosBbOB3IKaVp1pz3xJs7r7VeT0vtQNfoNAdykWzvgsFQoT0IHzdl1XLaK
+	 IwKC5ASHXkr26qyhvScbMrejvTSx7xOj6maLKZI3LPKfN0vP6hhY6aRKjeqjPuuWAqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722577;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dPTRTvwwbtLmPpIL7iVD/22wRUVRGMh1/WRjDEJ0VwU=;
-	b=WdheTAUvOtiwG6owf0N5hh/vdBHUJG5fBcUlXRG6gNsW5y5LBEvu0VRypTRGDTatYG2W
-	 f25VsTF5eIzBiv9SxzLcYJxPBBDRuktEI4gt6+eauHyeL17JbbunembT+MdoZWhbbu/uR
-	 jdg4a1EY7GTAFjuRYWVaNBHhjfJX3LRdqlEpJtGLMu65J4YId2lx77TEhtpbxW7qb8WJ0
-	 LzMznfHje00D/jNrfF549AX2/MrdAS3sTnqWiJfs8XUcUqLtPx/t6T2MZMNvy3twQDzTo
-	 IY+Yyr1gfc0eS/48bemWOvp1vyLEv6IjvpW9K37WB9mDCHLxS4cysStmNPFuCG+sYHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723090;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c361/oLMwHOwpanxvd5n/2YdXMM1RwzY+dEs/dExQ6w=;
+	b=p+TKjHazUg/X/aYjkTnP/CIKF0GsN6u064ppYgjwM15GVVJ35QTWY1wTQHclnvbyCAiy
+	 dMwQ1nWT7fVl9I/p739eTK/ETYramFrSGlI3K5TtpnSu4GD7B+wgXQXNBCVMYs6mkgAu+
+	 5eON9KKAiRFTyO+RjyS0DLaQciTbqsVi8gbyf/Znug5hlb3ei4Zcuj3lI/fsSn4w7YAy5
+	 IkaVRFv85iDMSWEFljxV1/JovXbxDwQk6K84l8vi+HtFQUazIK4CDhqC85IO3Z03eVSvi
+	 0sAXVhIHeRarTtKW6NBFXVa4w4QTUiwxu53OeE8XmB/G2FfpshHWHbPWBcY3K0UVOWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=U+prsuuD;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iBUjs4g+;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5163606A334
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 09:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5163606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10157606A31D
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 09:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10157606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=U+prsuuD
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796722569; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dPTRTvwwbtLmPpIL7iVD/22wRUVRGMh1/WRjDEJ0VwU=;
-	b=U+prsuuDZOhFCDmlJ400FU4W8uEc3j3uDzQRcTSRXztk4ErPyPu3EM6k6gQ/Xoz5DGZCL13faas2nCCFDmgSXMhiRjqbLrOWG4MUVIvcYU+1+q7rH3ni5EPINoXwto0oY2rpIQaGKu2UznuLySTWoX3yWjmYhLj2A4maUb7T4M4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R391e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGi27DD_1796722568;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGi27DD_1796722568 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 17:36:08 +0800
-From: Guixin Liu <kanie@linux.alibaba.com>
-To: Joerg Roedel <joro@8bytes.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>
-Cc: iommu@lists.linux.dev
-Subject: [PATCH 0/2] iommu/amd: Fix the level-1 table leak and the page accounting of GCR3 tables
-Date: Tue,  8 Dec 2026 17:36:01 +0800
-Message-ID: <20261208093603.488200-1-kanie@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iBUjs4g+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796723181;
+	bh=c361/oLMwHOwpanxvd5n/2YdXMM1RwzY+dEs/dExQ6w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=iBUjs4g+uRoAnmNqC5znAUDhm9xkVzMbNbxpe1EiRSKHidWaIzdOaOgZyBvaano2+
+	 8tlWrJ9lXkKsA4lH9ZEImaE85ymXTRU5triJCVtJxlvrGOMHdMWWr6CYnpuBSdF8+P
+	 0UoCWBfY8zFwJcdAzmstbCRX9ezsiLIDo15Edv/9mQvDyb8vVpk45IQvMqWxEwEnYm
+	 rBQOirnKLZEuEsuN+ALREvalTxVkPoHaFIbIU5tw7wMMQy2Vy3/xdoovmztavw1cVQ
+	 KrAjNOOUIbRP2bOkhHhSCEZUmzEJz5Hnrpisf2fUevEDWDmcYjdtQmRXXrCqA1fMoF
+	 OXWoZ1Ri7JL5w==
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com,
+	steven.price@arm.com,
+	liviu.dudau@arm.com,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	gary.yang@cixtech.com,
+	fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com,
+	aliceryhl@google.com,
+	p.zabel@pengutronix.de,
+	daniel@fooishbar.org
+Cc: akash.goel@arm.com,
+	karunika.choo@arm.com,
+	lukas.zapolskas@arm.com,
+	chris.diamand@arm.com,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com,
+	cunyuan.liu@cixtech.com
+Subject: [PATCH v4 0/6] Add initial Mali GPU support for CIX Sky1
+Date: Tue,  8 Dec 2026 17:44:14 +0800
+Message-ID: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,32 +86,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GCR3 table of a device that supports more than 2^18 PASIDs has three
-levels, and the lower two are allocated on demand. Tearing such a table
-down goes wrong in two places. The level-1 tables are never freed, so
-each detach leaks 4 KiB for every level-1 table that had been allocated.
-The lower levels are also allocated with get_zeroed_page() and freed with
-iommu_free_pages(), which drops them from nr_iommu_pages although they
-were never added to it.
+This series adds initial support for the Mali GPU on CIX Sky1 and
+enables it on the Radxa Orion O6 board.
 
-The first patch moves the allocation to iommu_alloc_pages_sz(). The
-second frees the level-1 tables with iommu_free_pages().
+The series is based on drm-misc-next (commit 215a33db8347).
 
-Note for stable: the two patches have to be backported together. Patch 2
-depends on the allocation change of patch 1. On its own, on a tree where
-the lower levels are still allocated with get_zeroed_page(), it makes
-iommu_free_pages() subtract the level-1 tables from nr_iommu_pages
-although nothing added them. The Fixes: tag of patch 2 is much older than
-that of patch 1, so the stable scripts may pick patch 2 alone for kernels
-that never get patch 1. Please take both or neither.
+The GPU requires an external reset before the driver first accesses
+the hardware. Add optional reset support to Panthor to perform this
+reset during initialization.
 
-Guixin Liu (2):
-  iommu/amd: Account the lower-level GCR3 table pages in nr_iommu_pages
-  iommu/amd: Free the level-1 tables when freeing a GCR3 table
+This initial version keeps the PM firmware default clock settings and
+disables devfreq via struct panthor_soc_data. It does not read firmware
+OPPs or request a performance level. The clocks remain provided by
+SCMI. On the tested board, the core clock is 1000 MHz. No devfreq
+governor or GPU cooling device is registered in this configuration.
 
- drivers/iommu/amd/iommu.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+On Sky1, devices on the MMHUB bus (such as the display controller)
+cannot access the system-level cache (SLC). Without special handling,
+GPU display output is corrupted. Following review feedback on v3, drop
+the DT-based SYSC_ALLOC configuration and use Page-Based Hardware
+Attributes (PBHA) instead:
+  - Extend ARM_64_LPAE_S1 in io-pgtable-arm to support 4-bit PBHA in
+    PTE bits [62:59].
+  - When imported_bo_no_sysc is set in struct panthor_soc_data,
+    configure SYSC_PBHA_OVERRIDE3 before L2 power-on so PBHA=15 uses
+    the NEVER_ALLOC policy.
+  - On user VMs (excluding the firmware MCU VM), set PBHA=15 only for
+    imported dma-bufs (drm_gem_is_imported()), so they bypass the SLC
+    while keeping GPU L2 caching. Normal GPU buffers keep PBHA=0 and
+    continue to use the SLC as usual.
 
+With the arm,sysc-alloc property removed from DT, the Sky1 binding
+patch matches v2 again and Conor Dooley's Acked-by is restored.
+
+The series contains six patches:
+[1/6] iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
+[2/6] drm/panthor: Add optional external reset support
+[3/6] drm/panthor: Support disabling system cache for imported BOs
+[4/6] dt-bindings: gpu: Add CIX Sky1 Mali support
+[5/6] drm/panthor: Add CIX Sky1 compatible
+[6/6] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+
+Tested on Radxa Orion O6:
+  - Driver probe and offscreen rendering with pixel readback
+  - SYSC_PBHA_OVERRIDE3 register readback and PTE PBHA check
+  - kmscube and glmark2 at 1080p (using local Komeda display support)
+  - Runtime suspend and resume
+
+Changes in v4:
+  - Rebase onto drm-misc-next and use devfreq_disabled in
+    panthor_soc_data instead of the v3 no-OPP fallback patch.
+  - Drop the arm,sysc-alloc DT binding and SYSC_ALLOC policy register
+    support.
+  - Add PBHA support to io-pgtable-arm and bypass the SLC for imported
+    dma-bufs on Sky1 via SYSC_PBHA_OVERRIDE3 and PBHA=15.
+  - Restore the v2 Sky1 dt-bindings patch and Conor Dooley's Acked-by.
+
+Changes in v3:
+  - Split optional reset, no-OPP operation and system-cache support into
+    separate patches, as suggested by Liviu Dudau.
+  - Move system-cache policies to DT and use separate read/write values,
+    as suggested by Liviu Dudau and Daniel Stone.
+  - Drop Conor Dooley's Acked-by because the Sky1 binding added
+    arm,sysc-alloc.
+
+Changes in v2:
+  - Use devm_reset_control_get_optional_exclusive() unconditionally,
+    remove the redundant NULL check before reset_control_reset(), and
+    drop needs_external_reset, as suggested by Philipp Zabel.
+  - Add Conor Dooley's Acked-by to the then-unchanged binding patch.
+
+Link to v3:
+https://lore.kernel.org/all/20261119123850.2994625-1-cunyuan.liu@cixtech.com/
+Link to v2:
+https://lore.kernel.org/all/20261109120902.125242-1-cunyuan.liu@cixtech.com/
+Link to v1:
+https://lore.kernel.org/all/20261106104735.1651267-1-cunyuan.liu@cixtech.com/
+
+
+Best regards,
+Cunyuan
+
+Cunyuan Liu (6):
+  iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
+  drm/panthor: Add optional external reset support
+  drm/panthor: Support disabling system cache for imported BOs
+  dt-bindings: gpu: Add CIX Sky1 Mali support
+  drm/panthor: Add CIX Sky1 compatible
+  arm64: dts: cix: Add GPU support for Sky1 Orion O6
+
+ .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
+ arch/arm64/boot/dts/cix/sky1-orion-o6.dts     |  4 ++
+ arch/arm64/boot/dts/cix/sky1.dtsi             | 16 ++++++
+ drivers/gpu/drm/panthor/panthor_device.c      | 13 +++++
+ drivers/gpu/drm/panthor/panthor_device.h      | 11 ++++
+ drivers/gpu/drm/panthor/panthor_drv.c         |  6 +++
+ drivers/gpu/drm/panthor/panthor_gpu.c         | 17 +++++++
+ drivers/gpu/drm/panthor/panthor_gpu_regs.h    | 14 +++++
+ drivers/gpu/drm/panthor/panthor_hw.h          | 33 ++++++++++++
+ drivers/gpu/drm/panthor/panthor_mmu.c         |  7 +++
+ drivers/iommu/io-pgtable-arm.c                | 21 +++++++-
+ include/linux/io-pgtable.h                    | 13 +++++
+ 12 files changed, 205 insertions(+), 1 deletion(-)
+
+
+base-commit: 215a33db83473a5e9826301b7648084d1568092d
 -- 
-2.43.7
+2.53.0
 
