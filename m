@@ -1,113 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759054;
-	b=erzehOmOnDfn4XuOaseHaZ+F843Vd3QWLSn7oVJRo974xB4VpYhvQafj2BCiW0nVm0mE
-	 AujuohAIlm53gRr7J8HciMxJMJcsQ9aARDfstFbooon0biO6zzLzeo9+YNb5T9Y83kVPt
-	 g4tkH6lK5kue7qDFdBHLWcDJDpiiFiKb44IsStce1ge660oapI15ZR42TPPL18N7zjzHG
-	 cr21SbK8oi/ht8u8eydVnT9jKriiDjrrXqFJCzd8cHbFqztC1DLwrP7N6kHsoLno6N83G
-	 hkdAwVNOZTvPWINpH62ww0QrAfvYl8cbAaxvR7RjYnSspXqlZmBC0fLZ3VHzm+jWBWw==
+	t=1796759197;
+	b=bqV+J+KTgriWB7soOnV0SPyc0LaGhu7PopOPDx4yF8mn+0oOf5F72xf3XddBEil75SVe
+	 8NHsNyFD8UcnHsrQjN0Ijen4+VSryvHvmnuSKMq/4eJNTbk011HjLIVgNuQ6cuS9uo1EV
+	 +6Lk3WfDjZ62BRNdKKjnE6AiqNajaUzaRfwt5/tua0sqqFXpIu+qTon7cw7hrFXGy93DZ
+	 1fHmwzm+yMB/J4tu6ZHecH9CaZo+2LURvNw0pOl1cox+qv1QZSReSwnS43D4c8uY6iOT1
+	 7SAc0Ak8P/tbhzv7coGu2I79ml3upRK3DGfASkmvVje0H/xw5Ey6HwOe2Rr8/V+1c+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-	b=UhEQq86fOf/IpQ70pL1alyPHcmEe0X1vK9CMqYws6O86JJTWJNVfS4PLqs8uDvWUkjsH
-	 bl+rBmGq3lI26r0+88oqRDynmWRf6Ocp7gVehdbJ150KpBrl3WCaNtCDNUBJlLSgG4JLG
-	 /RfY3uNU63w+DuRHPmRml7+CKkZ5bwlWoC+c2/ggm4qyOUi+BX6j61u87A1InVTcSaFlU
-	 1InERhptNbXHmF3ifptOXd36SlHAJ4oJmjA25fBgiLQZpdvwjLFg8b8aQjqdJMKB+82QJ
-	 7zw95JP2DGJtQ/gi0mkIDzF2FQlJuPINBmL2T/ENRDUORyUjfoDTEI7zPr8lfkKe63Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759197;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=11Y59W8MNmOZT8T+u6JIFE0jFTn6Ejd4brRGtWP1Jj8=;
+	b=BJ2MgFKcsemH1tCRLBgq1pUlQ/zN5c1QRVhqK/W/HYzjt+/4GB8W3ghq5JkEjG750zHU
+	 tPQP15YV23LzbriDR45j19aV1iDVab1TkVokqW71oyrI5SOsvy4IKs6LYaC1+yhqznOvF
+	 Q/NfGUOPG5NZgBcQ8/HmG2BXgBnYgYtAC9whvk1xNxoZJzssrnSk97kM2+fn9SqhqSCmx
+	 ZUeDw8xsPDrhlQunOJqQrYvG/W6u0iEzPmJuDyXJgAWdC+So+Foi1KMea01cLhcvTo8qK
+	 Q0s3jOmVcss4DA17Iw4quoycLjPGCxAF+Bx9KSw5Hkqklpfr7YZmurIy63DwTCPxlaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nSLfsf1g;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A07606A32F
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 19:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A07606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="X9C2Zva/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6C0B606A31D;
+	Tue,  8 Dec 2026 19:46:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C0B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nSLfsf1g
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-91e7fc8265aso2238186d6.0
-        for <iommu@lists.linux.dev>; Tue, 08 Dec 2026 11:44:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796759052; x=1797363852; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-        b=nSLfsf1g1EDuqQzU38wlSvPj79FVV54cIwKYAYJgiPLxcbPibo09mrDwoYIkYyUH/L
-         lfTYQcRQavyxJ5Tu3EQUEYpmYu68eeA2WRITNPxOXO/GySs9c6+A9T0gGRXzLlWFcB9c
-         DNsqSB96CCaghKwPSxP83KjBZCIBU4Il8Xh0Hxc1Qm0ATqOXrd+u3+3uIgt0asusdO/4
-         gitaj/crqrISMYV2qwkH4/gH0BsdYaOgnV1PmLtjWY5CvVGBWDvyMrDaeCMrqMKJRVDJ
-         Jq5wczMhH3GEOUxn+2qr9D4J4wN/5WPF5Gj6I6MQPEx1thB2J1z925t0yfjYq1LtoE7B
-         HiYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759052; x=1797363852;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-        b=TEjy1LbgG4Uipf5KYtYG2d/lY38kH819u4SKciNO5JaLglXOtPLVe4E1haHIyEaT/w
-         MILBA0VxFMBntLDntut1X5k9qeUyubnOumLSXxJ2KVC/o9xM7lLZ1+2Czl5wvMoPph1e
-         tnPIjfZqSvlTSkerQ2GQfbn76NVs5S9am3IfQFFw4D6HRybPWqivaxv2OpjW2QY/CgMb
-         OPWAbAnD810M6qbPa14AczfIc29wi2Z+rUPWKvLcVO4O0jBRl0fGPFNUZTJxEAa7y2hS
-         aqJO6R93HRZy68kfJB9pZyreoAKMSIoV6OAHUCM+S+oieIY021SHdQ9tzaAmCv3pZ+sL
-         od3g==
-X-Forwarded-Encrypted: i=1; AL+hErGBLNuLhOkWOQCD9t0Ah7rX88zENsbijXlKoVRL8rHIcgKJzF4UlEczvCCs+pAvmZQfSfJArg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHLDseZYAlYH2XBgqoI0qYMErrrQJt6bkyiYBh+34P53G+/rvLs
-	Z+PbnRF4D8Up4/O1YfkFXlLUfI2bulZhFDgXsw1nA94bYFiRMH0LjNXXMJgAgPiOXmE=
-X-Gm-Gg: AZFdTZeIXcu+5CwUOEUfplo+RH+cFLRduTzS+XAISRI3Lkxy1423ZVkbT/lPXDwcDsm
-	mIttslkjHV1EASFmzF9Yqc49ownB5HAAqnC7shFh11iIaLrzB3sVlFLKUPxYIOFvtSl3Z2/OpX0
-	tE8u7mYi4iYdZfK27z/R1hiw4GIcsY1D5o0Pl37vKply9qWZ8uNeIvnKoTvSNpeqqaB4k7d5OPO
-	SdftC6ZCyRZ6UtPBuhUolroIvPrC2vvF7AOF4CiNK0/Ls+G9msfAhXktRB9tytGgIpoVsNW43PR
-	AqrwoNvOAed9or7Bwg16hKzNdcqKIxh1j4adlVaHG/Oju5KnmarPw1DcweGiP5FWxjzomMV63Rn
-	6W3gfPLSVElrJNiE9/YrQh+Ss6nAD0FfeV0RQOJ7utFd4lVpalcQKBTM1rfKU2vmU7VwhxbQuiy
-	ccd5NkztTCKZgRcINcVBZOnk9S+MOHPCRf5DrlsOb/A2/u7mNshbGpaQuFGjsIE/lKhrkvy3pPq
-	IMEv95+2D363zK4T6kFPEIDJplHe2aKSbG9SIZ/k5WGnEjGyDaKNkcgMJHq31V2JXSqfgqX6Yde
-	ux58OcUVmv8xKheaomSuorEk3ickyDqUVYZL048gs6EVKu9+CQ9+/cczm9S5wO/WHqk62dJ0rOQ
-	aGNXYBsE3
-X-Received: by 2002:a05:6214:3186:b0:921:d4c4:9e6b with SMTP id 6a1803df08f44-923c36e16d5mr2594936d6.58.1796759052561;
-        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm2269136d6.40.2026.12.08.11.44.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xb16h-00000004fJ2-1Kag;
-	Tue, 08 Dec 2026 15:44:11 -0400
-Date: Tue, 8 Dec 2026 15:44:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
-	kevin.tian@intel.com, kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
-	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
-	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com, will@kernel.org,
-	xlpang@linux.alibaba.com, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <20261208194411.GZ1074888@ziepe.ca>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
- <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X9C2Zva/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 338EB1476;
+	Tue,  8 Dec 2026 11:46:33 -0800 (PST)
+Received: from [10.57.91.164] (unknown [10.57.91.164])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5EC0A3F632;
+	Tue,  8 Dec 2026 11:46:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796759195; bh=2xgPllevxds09BxF1zjJhDbBMpMvwnjX/VvAJetbjRk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=X9C2Zva/y+fflloGOhTsMAbu0MApd/jjO4KrUEUYNWSM0r5GO9InxmB0ahgc5ttVZ
+	 PlsqS6DfypawnmJlwD4AQCMDvxVlCmmYvzmr8pnjxf2nhY+2uE6hB94ZLdAZ4ta7Yq
+	 7m77QqCKdLM76FfvLcvp/wVqcWMheHVmIKv/7Clc=
+Message-ID: <84d6edb4-b85c-405d-b22c-693d4ea5451a@arm.com>
+Date: Tue, 8 Dec 2026 19:46:31 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -117,41 +53,190 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: iommu/vt-d: data corruption, AHCI gets IOVAs inside its RMRR (HP
+ Gen8)
+To: Pe3k <pe3cek@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>
+Cc: iommu@lists.linux.dev, David Woodhouse <dwmw2@infradead.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
+ regressions@lists.linux.dev, Jerry Snitselaar <jsnitsel@redhat.com>
+References: <CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com>
+ <3304e166-c2e6-4bda-bc75-46ca73f836e1@linux.intel.com>
+ <CAGvcwsDMECLevqiy5iY2LOpPAoFknYVp+bJ+HDX8YemdzeUJCA@mail.gmail.com>
+ <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
+On 2026-12-08 5:20 pm, Pe3k wrote:
+> Hi Baolu, Robin,
+> 
+> A gentle ping on this one. The one-line change in iommu_dma_init_domain()
+> (Jerry's 2024 patch, Cc'd now) fixed the silent data corruption on my
+> Gen8, as reported on 27 Nov; I have not seen a patch posted since.
+> 
+> Is there a direction you would accept? If Robin's late-joiner concern is
+> the blocker, would it be enough to reserve the regions only while the
+> domain has no mappings yet, and to warn (or refuse the attach) when a
+> device with reserved regions joins a domain that is already in use?
 
-> There's a further idea I had in mind but didn't mention, but chatting with
-> Mostafa earlier apparently he's been thinking about too, is that for
-> iommu_dma_unmap() and probably various other "do the thing for every PA we
-> want to unmap" cases we'd rather not have an extra walk at all, if only we
-> could give this same "walk" callback to iommu_unmap() itself, to call for
-> each PTE as it's removed. Plus that starts to look quite attractive for all
-> those partial-unmap-failure handling cases to be able to inherently know
-> that they have definitely done the thing for whatever was unmapped, and not
-> done it for what wasn't...
+Yeah, the trouble is that "already in use" turns out to be quite hard to 
+reliably determine at the domain level without some kind of flag or 
+refcount that then keeps undesirably serialising users long after it's 
+stopped being meaningful.
 
-So Fred was working on this:
+As I think I've said at least once before on one of these threads, the 
+real problem is that iommu_dma_init_domain() is still a relic of when 
+iommu-dma was a helper library for arch code... There's an awkward mix 
+of per-domain and per-client-device stuff in there that wants to be 
+carefully untangled (e.g. I think iommu_dma_init_options() might really 
+be domain scope even though it's looking up in a device?) so that it can 
+now be tied in to the appropriate points of the current 
+iommu_setup_default_domain() flow. At that point we should finally be in 
+a position to know whether we are in the deferred setup path via 
+bus_set_iommu(), or the hotplug/notifier path, although looking at the 
+latter, I thought we warned when hotplugging a device with RESV_DIRECT 
+into an existing domain where they may conflict, but apparently not :/
 
-https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
+Thanks,
+Robin.
 
-Should we try and focus on that instead?
+> 
+> The spare machine is still set up, so I can test any patch within a day
+> or two.
+> 
+> Thanks,
+> Peter
+> 
+> On Fri, Nov 27, 2026 at 11:13 AM Pe3k <pe3cek@gmail.com> wrote:
+>>
+>> added regressions@lists.linux.dev
+>> removed linux-ide@vger.kernel.org
+>>
+>> Hi Baolu,
+>>
+>> Thanks, that is the same bug, and Renato's analysis matches what I see.
+>> In case you missed it in the other branch of this thread: I bisected it
+>> to c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu
+>> ops"). Its parent c062db039f40 is clean, and so is 5.10. Before that
+>> commit, VT-d reserved the RMRRs in the IOVA space itself.
+>>
+>> I tested the one-line change on the spare Gen8: v7.4-rc4 plus
+>>
+>> - return 0;
+>> + return iova_reserve_iommu_regions(dev, domain);
+>>
+>> in the already-initialised branch of iommu_dma_init_domain(). Same
+>> setup as before: intel_iommu=on, translated default domain (group 10 is
+>> DMA-FQ with 00:1f.0 and 00:1f.2), 6 parallel copies of a 10 GiB file,
+>> and an iommu:map trace filtered to 0xf1f7e000-0xf1f94fff.
+>>
+>>    v7.4-rc4 + patch, two boots: clean both times. 0 of 6 copies bad,
+>>        no DMAR errors, no failed ATA commands, no WARN, and the trace
+>>        shows no mapping inside the RMRR.
+>>    v7.4-rc4 unpatched, same machine and load: 1 of 6 copies bad (8 MiB
+>>        of zeros), 64 failed commands with "Emask 0x40 (internal error)"
+>>        (40 READ, 24 WRITE FPDMA QUEUED), and the trace shows
+>>        iova=0xf1f7e000 size=0 from iommu_dma_map_sg <= ata_qc_issue.
+>>
+>> So the change fixes this machine. I know Robin's concern from the 2024
+>> thread (Jerry Snitselaar's patch, same change), that a device may join
+>> after the domain is already in use, when reserve_iova() is no longer
+>> safe. This test does not cover that case. On this machine both
+>> functions are added to the group in bus_iommu_probe(), before any of
+>> them has DMA ops or a driver.
+>>
+>> I can test further patches on this machine.
+>>
+>> Thanks,
+>> Peter
+>>
+>> On Fri, Nov 27, 2026 at 6:38 AM Baolu Lu <baolu.lu@linux.intel.com> wrote:
+>>>
+>>> On 11/25/26 02:08, Pe3k wrote:
+>>>> Hi,
+>>>>
+>>>> On the HP ProLiant MicroServer Gen8 (Xeon E3-1265L V2, C204, BIOS J06
+>>>> 04/04/2019) the AHCI controller is handed IOVAs inside an RMRR that the
+>>>> firmware declares for it. With the default translated DMA domain this
+>>>> corrupts disk data on every boot under write load. iommu=pt avoids it.
+>>>> Seen on two machines of this model, on 6.12.118, 7.3.4 and 7.4-rc4.
+>>>>
+>>>> Topology
+>>>> --------
+>>>> 00:1f.0 ISA bridge [8086:1c54] and 00:1f.2 AHCI [8086:1c02] share IOMMU
+>>>> group 10 (DMA-FQ), probed in that order. The group's reserved_regions
+>>>> include "0xf1f7e000 0xf1f94fff direct". The DMAR RMRRs covering that
+>>>> range list 00:1f.2 in their device scope, but not 00:1f.0.
+>>>>
+>>>> 6.12.118 (default cmdline)
+>>>> --------------------------
+>>>> Once per boot, ~20 min into sustained writes, 23 errors (21 + 2):
+>>>>
+>>>>     DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
+>>>>
+>>>> from AHCI writeback (ata_qc_issue -> iommu_dma_map_sg). Each one is a
+>>>> 4 KiB page that reaches the disk with wrong content: mostly zeros, some
+>>>> with firmware data from the RMRR. No I/O error is reported.
+>>>>
+>>>> 7.3.4 and 7.4-rc4 (default cmdline)
+>>>> -----------------------------------
+>>>> No DMAR errors. Instead 64-84 writes per boot fail before reaching the
+>>>> device:
+>>>>
+>>>>     ata2.00: failed command: WRITE FPDMA QUEUED
+>>>>     ... res 40/00:00:00:00:00/00:00:00:00:00/00 Emask 0x40 (internal error)
+>>>>
+>>>> followed by I/O errors and 4-8 MiB of zeros in written files. In one
+>>>> 7.3.4 run the machine also took an NMI (iLO: "Unrecoverable System
+>>>> Error (NMI)"). An iommu:map trace filtered to the RMRR shows the cause:
+>>>>
+>>>>     map: IOMMU: iova=0x00000000f1f7e000 - 0x00000000f1f7e000
+>>>> paddr=0x00000001c94d6000 size=0
+>>>>      => iommu_map_nosync <= iommu_map_sg <= iommu_dma_map_sg
+>>>>      <= dma_map_sg_attrs <= ata_qc_issue
+>>>>
+>>>> With iommu=pt both 6.12 and 7.3.4 run clean.
+>>>>
+>>>> Suspected cause (not verified in the source)
+>>>> --------------------------------------------
+>>>> The domain's IOVA reservations seem to come from the device that
+>>>> initialises it (00:1f.0, no RMRR). When 00:1f.2 joins the domain, its
+>>>> RMRRs are identity-mapped but never reserved in the IOVA allocator.
+>>>>
+>>>> Reproducer
+>>>> ----------
+>>>> Fresh boot, ext4 on an AHCI disk, 6 parallel cp of a 10 GiB random
+>>>> file, sync, drop_caches, compare hashes. Fails within ~25 minutes.
+>>>>
+>>>> I can test patches on a spare machine of this model. Full logs, the
+>>>> DMAR table and traces are available on request.
+>>>>
+>>>> I used Claude Code to run the tests, analyse the
+>>>> logs and draft this report. The results and logs are from my own
+>>>> machines, and I have reviewed the report.
+>>>
+>>> This seems to have been root-caused in this thread:
+>>>
+>>> https://lore.kernel.org/linux-iommu/02b201dd5ea3$02b88430$08298c90$@machelett.com/
+>>>
+>>> A fix patch has also been posted:
+>>>
+>>> https://lkml.iu.edu/2411.1/00575.html
+>>>
+>>> Perhaps you could give that patch a try?
+>>>
+>>> Thanks,
+>>> baolu
+>>
+>>
+>>
+>> --
+> 
+> 
+> 
+> --
 
-Guanghui, I forget your motivation, does Fred's approach help you too?
-
-I think the API design here is a useful one to offer from the core
-
-+extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
-+					     dma_addr_t iova,
-+					     dma_addr_t last_iova,
-+					     size_t *mapped_length);
-
-But with Fred's version you wouldn't need this.
-
-The upside here compared to Fred's series is that it is much easier to
-retrofit iommu_iova_to_phys_length() into older drivers and to provide a
-helper that uses existing drivers.
-
-Jason
