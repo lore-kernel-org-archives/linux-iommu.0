@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712453;
-	b=GdqusXk9KO7zYsMUxfcKoICrG5BmOJndgRp0TjwCtenZ2zCp73PVRa+5pJwg+IoyvPSo
-	 HQPYNRbsPzakuYtiLWw5wMvUYDerMayjMeTdzWDBK39uJHC+whx2191JHRuGj4ib7/X+s
-	 18bNtD9IogXxHfj8Kde+f2WRvAYEEgtj7dq3a7Vg/TQJ8t6vqT5aP6m8vhwYQr5veVWAr
-	 GTIUuoSzohqrwoOl+1QB8K3FC6feFstBDAi5uWU9rRvjpDpF67QgZ3tCuDDSHlIk9aebo
-	 k5OizpYcPP511qlb2vm9rzfR9UVYqX3n0GXdtksXdLWCXGKDn0EhBHiBvvpTz/Rgppw==
+	t=1796717637;
+	b=bfc6F6BMfLsH3NgjX0TQpspgaXAlkFDg9FhbRUAAz7MwiS5WYWOWk7g1mdZJmmUWp6Dd
+	 DkRcqUJ6vIuSD5MUUeE2jcpcwGBtz0j5wUCgQ0w8JmEqbXk/3YMz7NeCHXt3r2I9Ixd0s
+	 +2xJ4+U4yAeGyPSohqSZkHMHwNlf6xWDLsQhjNmEGrRFAheMXVVndjZEkbtasm1TpPxFz
+	 kHzozqCEOPaFChKP4Q1WHKytA9ecgPo2rj6WwPCjkR3vZ21oT0THL360FX//k0/X73TP+
+	 aSJIH0pGayjBI6Ny8I24Pck7YESko/PT9VXJbZOlOEkDNxXE+0v3RxQZChQS++3yClw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712453;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717637;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=35rmBIuOBEgHPbiMN385h++vKGnAYPd0jl67WOPioUQ=;
-	b=Ak6lCA7tgPpU3oLK2/6r7dAfY1rkbH5t+8Uxv/x9y+61Hn5ds4Wz7XbeNl44CzpktMeS
-	 kBkb+cHbZEWytbHWUu/zsQG5zv9kk/d3rRnR3z1ikTMUQVcvJj8TR+k9/kXamBmjWQInh
-	 59NxLA4VDYeP3n8e01Yyi1h3bjmd3zaQsqXUzmKSZFKZS/8VqHNH7x05puoZ2MSUb91EJ
-	 T97j3MnY61jC24qlU0g57Bm/vcS7fg5pXA/Kpic/iceQN2vBMwSYHl13OiAUW5Jv0LkN2
-	 7ui0SBiXEtkaY9gxx6UZTnCrQvAV6KE4f/JRFg0+TrMBPWtqxzC5vyuueC5rvbkZOEA==
+	bh=5WYXik36l5vxo1t9XFVPk4lOH8qwWfFm3PQPQEntp5o=;
+	b=cLHffhOxOIv7Kdoq/5HIAB5NgVaTf0XkffV1pAusKdZUpo6++bmg112g8ZwRy6nPzwpT
+	 OYy8OqCohW8e/A5VSFps1RbMqamWvfWJnTX6mfjQU2gGT/1iV+S3oQwRXwQLRQ3roP91U
+	 9LYJx1gfZbUovHT0kfb8vQJE8B+50cQShL3nj8ZBLATTieK28ZpwIXObKkGdOE4cZt+2l
+	 YkWVOc+u28T4tltfHOHaXu5w+dRF9TSkBfe5NNo9dtOLTgnvv4WKxOTC8lR+Oe+5JoiLT
+	 pTN/Rq3NsZWZM8NRjKnw4kv+gbbwn4qpv1mgQ6L/iwoPv5qYTVtadCHEqpJARstzroA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OCFw/Au+";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lU9ehDyW;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63824606A33E
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 06:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63824606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7FE606A333
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7FE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OCFw/Au+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796712452; x=1828248452;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=35rmBIuOBEgHPbiMN385h++vKGnAYPd0jl67WOPioUQ=;
-  b=OCFw/Au+5EOTQFAa76d379RJsUGjpAZ1FhSfX2Xm29UUOFNhJbsyWZTc
-   Cz3WFTkt1VoyP9puCZE6on/eqt4S1yG80uTTIREApBvrieTSicgtzDW/d
-   IUtvOwKviwYQurJGOix1Y3x+/byR0kDD0LzbhN0advLKvCPtVf9Io+ns8
-   MFEHWaNYbq39iTG5WqtHjJsgBkOQX6PmYRa9Vb9ItpeoxEqnSfm4NB7nY
-   s/aVZRWjEL+LX4plwpoDP6+ZmP49TS9gSKGqggzUvu7xowE/8WZ6noumk
-   kAGmHcSrtiSDaQhLCrPWfgkR5bo4Ny5CHVq2FJCDaQZGczAmiUN63zkKN
-   w==;
-X-CSE-ConnectionGUID: jbTNKEX3SbWf7735L4iI+Q==
-X-CSE-MsgGUID: JIKRe8UMTxqD7bMOhhYN4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543204"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5543204"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:31 -0800
-X-CSE-ConnectionGUID: gxOQWJMzSrKaVnDysv7L+A==
-X-CSE-MsgGUID: Zfy5RyacQVipDiApMZRIDw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15194172"
-Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:25 -0800
-From: Kris Pan <kris.pan@intel.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Kris Pan <kris.pan@intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Radu Rendec <radu@rendec.net>,
-	Joerg Roedel <joro@8bytes.org>,
-	Steve Wahl <steve.wahl@hpe.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-hyperv@vger.kernel.org
-Subject: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
-Date: Tue,  8 Dec 2026 14:44:09 +0800
-Message-ID: <20261208064413.1613273-5-kris.pan@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208064413.1613273-1-kris.pan@intel.com>
-References: <20261208064413.1613273-1-kris.pan@intel.com>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lU9ehDyW
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id D500324010C
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 09:13:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796717627;
+	bh=5WYXik36l5vxo1t9XFVPk4lOH8qwWfFm3PQPQEntp5o=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=lU9ehDyWdRiLLR4g0r5H8Qwy1Tda8r9JCq8rPedpRvt3Jqmve+7i93U0Dh4gNNKFk
+	 dtgtq0SdzMFFxdWDAM5aRSWMwvm/UzdVQg33MQZtKuja1FFyKkvD8rv+gI6g2BEBUG
+	 kBaarEFs3zMVGyHGqeOCiyPXMobtXqk8oxRHREwA+lZfXUMMcOcz8axPmViVSqJTKc
+	 /YUbP1NKA7MZfhWqIANGJv9U6GL+9PlkjXkLaItxLwXMq97xoHQXvwxlDP///slFXT
+	 Xasf00LTI15M0qCUZU+dLp96oQNJQBF0b099WbrEoY6xujovNLDbx/IWySYyyT7WEe
+	 7vOWBezoT0aHA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jkBZ05Y2tz9rxV;
+	Tue,  8 Dec 2026 09:13:44 +0100 (CET)
+Date: Tue, 08 Dec 2026 08:13:47 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Johnathan Chan <johnathanc@novasilicon.dev>, 70sp <70sp@protonmail.com>
+CC: Laurence Oberman <loberman@redhat.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ regressions@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>,
+ Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: =?US-ASCII?Q?Re=3A_=5BREGRESSION=5D_DMAR_fault_?=
+ =?US-ASCII?Q?by_Intel_H97_SATA_controller_?=
+ =?US-ASCII?Q?since_=22block=3A_Increase_BLK=5FDE?=
+ =?US-ASCII?Q?F=5FMAX=5FSECTORS=5FCAP=22_=286=2E17-rc1=29?=
+In-Reply-To: <7ba600ae-656b-4bb8-af69-cf28c022b1e1@slotpi09m36>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com> <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de> <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com> <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com> <7ba600ae-656b-4bb8-af69-cf28c022b1e1@slotpi09m36>
+Message-ID: <10E793F0-D57B-4F28-A449-DA5C8BFC9E1A@posteo.de>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -104,564 +78,298 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-x86_vector_activate() allocates an initial APIC vector before
-irq_setup_affinity() runs, so the initial target can be a runtime
-isolated CPU even though later affinity updates are filtered.
+Am 08=2E12=2E2026 03:54 schrieb Johnathan Chan:
+> On 07=2E12=2E2026 16:01, =C5=A0imon Posp=C3=ADchal wrote:
+>> Tobias should post it formally since he made the final touches=2E If he
+>> doesn't want to, I'll be happy to do it=2E
+>=20
+> Hi all,
+>=20
+> Thanks everyone for pushing this forward, and Tobias especially for
+> the testing and the bisect=2E
+>=20
+> Tobias, I agree: please go ahead and post it, and treat my earlier
+> patch as superseded by yours=2E
+>=20
+> =C5=A0imon, thanks for offering=2E If Tobias would rather not send it, I=
+'m
+> also happy to post it as a v2 with his ID list and the corrected
+> Fixes: tag, with Tobias as Co-developed-by (Tobias, I'd need your
+> Signed-off-by then)=2E Whichever of us Tobias prefers is fine with me=2E
+>=20
+> Tobias, your bisect also shows that my Fixes: tag was wrong=2E It
+> should be c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()"),
+> as Bart's patches already have=2E That commit removed the recomputation
+> that limited a domain's superpage level to what all DMAR units
+> support=2E The changelog of my patch also blames 7c204426b818, so that
+> paragraph needs the same correction if you reuse it=2E
+>=20
+> Since your version builds on mine, you're welcome to add these above
+> your own Signed-off-by:
+>=20
+>     Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+>     Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+>=20
+> but I'm happy either way=2E If you keep my code or changelog text,
+> please carry over the Assisted-by: LLM tag from my patch too=2E
 
-Evaluate the policy from the descriptor's own irq_data, the outermost
-level on the device side, so the filterability walk sees the
-intermediate domains.  x86_vector_activate() runs with the vector
-level's irq_data (the root, whose parent_data is NULL), so resolve the
-descriptor's own irq_data first and gate the filtered fallbacks on the
-same check.
+Hi Johnathan, hi =C5=A0imon,
 
-Use the shared isolation selection helper for the initial vector, then
-try the node-local and global online fallbacks with only the
-runtime-isolated CPUs removed before the upstream unfiltered ones.  An
-explicit request whose filtered mask has no vector left is retried with
-the full request before any CPU outside it; an automatic placement
-keeps the filtered fallback and may relocate.  Boot-time
-isolcpus=domain CPUs stay valid fallback targets, and an isolated CPU
-in the local node is not picked while a housekeeping CPU exists
-elsewhere.
+thanks=2E I have prepared the patch below and would be happy to send it ou=
+t=2E =C5=A0imon, are you fine if I add
+Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+?
+Best regards,=20
+Tobias Laas
 
-Opt lapic_controller into IRQCHIP_AFFINITY_FILTERABLE and mark the
-forwarding levels above it IRQCHIP_AFFINITY_PASSTHROUGH: the x86
-IO-APIC, MSI, HPET and UV chips, and the Intel VT-d, AMD-Vi and Hyper-V
-interrupt-remapping chips.  They program their routing state from the
-mask they are handed and never re-derive the delivery target from the
-recorded request; without them the walk would disable filtering on
-every machine which boots with VT-d or AMD-Vi.
+iommu/vt-d: Disable superpages on Haswell when integrated graphics is enab=
+led
 
-Device MSI chips behind DMAR/AMDVI take the core's default forwarder,
-which the core marks when it installs it.  The generic
-irq_chip_set_affinity_parent() forwarder needs no mark, so the Hyper-V
-PCI MSI parents stay filterable.  The Hyper-V synthetic IOAPIC chip is
-not a pure forwarder: hyperv_ir_set_affinity() only accepts CPUs in
-ioapic_max_cpumask, i.e. 8-bit APIC IDs, and the isolation fallback can
-relocate an automatic request outside that range, so it is deliberately
-left unmarked and its chain stays unfiltered.
+Intel Haswell client processors have two DMAR units, one for the
+integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
+the latter supports superpages, they must be disabled when the integrated
+graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
+volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+and 329001-007), the BIOS is required to disable superpages in this case,
+but unfortunately some implementations don't=2E
 
-A re-activation which has to move the vector because its previous
-target is now isolated schedules the cleanup of the old vector itself.
-Activation runs while the interrupt is shut down, so no interrupt can
-arrive on the old vector to complete the move from its ack path, and
-the interrupt-remapping chips do not run their set_affinity wrapper
-either; the old vector would otherwise leak and leave every later
-set_affinity at -EBUSY.
+This can result in DMAR faults like:
+DMAR: DRHD: handling fault status reg 3
+DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
+0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 
-activate_reserved() suppresses its vector-exhaustion warning when an
-automatic placement ended up on a valid housekeeping CPU outside its
-request; a genuine -ENOSPC fallback and an unfiltered chain still warn.
+Before v6=2E13-rc1, the superpage level used was the smallest common
+denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
+reports SLLPS =3D 0, superpages were not used when the integrated graphics
+was enabled=2E In this case, the BIOS only exposes one DMAR unit=2E
 
-Allocate the isolation mask only when CONFIG_CPU_ISOLATION is enabled.
-arch_early_irq_init() has no error path, so a failed allocation
-disables x86 IRQ isolation filtering and logs an error.
+Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+changed this by determining the supported superpage level independently
+for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
+mappings even though the graphics DMAR unit does not support them,
+resulting in the faults described above=2E
 
-Signed-off-by: Kris Pan <kris.pan@intel.com>
----
- arch/x86/kernel/apic/io_apic.c          |   6 +-
- arch/x86/kernel/apic/msi.c              |  17 +-
- arch/x86/kernel/apic/vector.c           | 216 ++++++++++++++++++++++--
- arch/x86/kernel/hpet.c                  |   3 +-
- arch/x86/platform/uv/uv_irq.c           |   1 +
- drivers/iommu/amd/init.c                |   3 +-
- drivers/iommu/amd/iommu.c               |   1 +
- drivers/iommu/hyperv/hv-irq-remap-x86.c |   1 +
- drivers/iommu/intel/irq_remapping.c     |   2 +
- include/linux/irq.h                     |   6 +
- kernel/irq/isolation.c                  |   5 +
- 11 files changed, 243 insertions(+), 18 deletions(-)
+Various non-graphics devices can trigger these when intel_iommu=3Don,
+including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
 
-diff --git a/arch/x86/kernel/apic/io_apic.c b/arch/x86/kernel/apic/io_apic.c
-index 7d7175d012288..d5f0c78bcb6f8 100644
---- a/arch/x86/kernel/apic/io_apic.c
-+++ b/arch/x86/kernel/apic/io_apic.c
-@@ -1860,7 +1860,8 @@ static struct irq_chip ioapic_chip __read_mostly = {
- 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
- 	.irq_get_irqchip_state	= ioapic_irq_get_chip_state,
- 	.flags			= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MOVE_DEFERRED |
--				  IRQCHIP_AFFINITY_PRE_STARTUP,
-+				  IRQCHIP_AFFINITY_PRE_STARTUP |
-+				  IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static struct irq_chip ioapic_ir_chip __read_mostly = {
-@@ -1874,7 +1875,8 @@ static struct irq_chip ioapic_ir_chip __read_mostly = {
- 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
- 	.irq_get_irqchip_state	= ioapic_irq_get_chip_state,
- 	.flags			= IRQCHIP_SKIP_SET_WAKE |
--				  IRQCHIP_AFFINITY_PRE_STARTUP,
-+				  IRQCHIP_AFFINITY_PRE_STARTUP |
-+				  IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static inline void init_IO_APIC_traps(void)
-diff --git a/arch/x86/kernel/apic/msi.c b/arch/x86/kernel/apic/msi.c
-index da5f44a80313f..30ba0f545a8c2 100644
---- a/arch/x86/kernel/apic/msi.c
-+++ b/arch/x86/kernel/apic/msi.c
-@@ -213,11 +213,23 @@ static bool x86_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
- 		/* Only the vector domain can have the ANY token */
- 		if (WARN_ON_ONCE(domain != real_parent))
- 			return false;
-+		/*
-+		 * This level installs its own forwarder, so it carries the
-+		 * PASSTHROUGH mark itself; the mark which the core adds
-+		 * only covers the levels which take the default.
-+		 */
- 		info->chip->irq_set_affinity = msi_set_affinity;
--		info->chip->flags |= IRQCHIP_MOVE_DEFERRED;
-+		info->chip->flags |= IRQCHIP_MOVE_DEFERRED |
-+				     IRQCHIP_AFFINITY_PASSTHROUGH;
- 		break;
- 	case DOMAIN_BUS_DMAR:
- 	case DOMAIN_BUS_AMDVI:
-+		/*
-+		 * The device MSI chip takes the core's default forwarder.
-+		 * msi_domain_update_chip_ops() installs
-+		 * msi_domain_set_affinity() and marks it PASSTHROUGH in
-+		 * the same step, so this level needs no mark of its own.
-+		 */
- 		break;
- 	default:
- 		WARN_ON_ONCE(1);
-@@ -317,7 +329,8 @@ static struct irq_chip dmar_msi_controller = {
- 	.irq_compose_msi_msg	= dmar_msi_compose_msg,
- 	.irq_write_msi_msg	= dmar_msi_write_msg,
- 	.flags			= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MOVE_DEFERRED |
--				  IRQCHIP_AFFINITY_PRE_STARTUP,
-+				  IRQCHIP_AFFINITY_PRE_STARTUP |
-+				  IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static int dmar_msi_init(struct irq_domain *domain,
-diff --git a/arch/x86/kernel/apic/vector.c b/arch/x86/kernel/apic/vector.c
-index bddc544653999..3e0dcfd507197 100644
---- a/arch/x86/kernel/apic/vector.c
-+++ b/arch/x86/kernel/apic/vector.c
-@@ -9,6 +9,8 @@
-  */
- #include <linux/interrupt.h>
- #include <linux/irq.h>
-+#include <linux/irqdesc.h>
-+#include <linux/sched/isolation.h>
- #include <linux/seq_file.h>
- #include <linux/init.h>
- #include <linux/compiler.h>
-@@ -41,6 +43,24 @@ struct irq_domain *x86_vector_domain;
- EXPORT_SYMBOL_GPL(x86_vector_domain);
- static DEFINE_RAW_SPINLOCK(vector_lock);
- static cpumask_var_t vector_searchmask;
-+#ifdef CONFIG_CPU_ISOLATION
-+static cpumask_var_t vector_isolation_mask;
-+
-+/*
-+ * Return the scratch mask for the runtime IRQ isolation filter, or NULL
-+ * when CPU isolation is disabled or the mask could not be allocated.
-+ */
-+static struct cpumask *irq_isolation_scratch(void)
+The issue becomes easier to trigger with commit 9b8b84879d4a ("block:
+Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
+max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
+ed
+for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
+ problem
+on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+connected to the Intel AHCI controller due to DMAR faults=2E
+
+The issue can also be reproduced with the following commands:
+echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+                                                # v6=2E17-rc1
+echo 64 > /proc/sys/vm/nr_hugepages
+fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
+baio \
+	--runtime=3D30 --time_based
+
+Since passing intel_iommu=3Don,sp_off avoids the problem, disable superpag=
+es
+early during boot with a PCI fixup when a Haswell integrated graphics
+device is present (with IDs from include/drm/intel/pciids=2Eh )=2E
+
+The issue appears to be limited to Haswell client processors: earlier
+Intel Core generations do not support superpages in their IOMMUs, while
+both DMAR units support superpages starting with Broadwell=2E
+
+Tested on a ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
+i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
+
+Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
+vasilicon=2Edev
+Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
+inux=2Eintel=2Ecom
+Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Reported-by: Aigeus <info@aigeus=2Enet>
+Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
+o=2Ede
+Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
+Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
+Suggested-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Link: https://askubuntu=2Ecom/q/1565093
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
+Link: https://bugs=2Edebian=2Eorg/1112627
+Link: https://github=2Ecom/omacom/omarchy/issues/12550
+Assisted-by: LLM
+Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Tested-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Cc: stable@vger=2Ekernel=2Eorg
+
+diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
+index 5a2e705a2f2e=2E=2E28ead5dfa009 100644
+--- a/drivers/iommu/intel/iommu=2Ec
++++ b/drivers/iommu/intel/iommu=2Ec
+@@ -4143,6 +4143,76 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
+0, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
+
++static void quirk_iommu_no_superpage(struct pci_dev *dev)
 +{
-+	return cpumask_available(vector_isolation_mask) ?
-+	       vector_isolation_mask : NULL;
-+}
-+#else
-+static inline struct cpumask *irq_isolation_scratch(void)
-+{
-+	return NULL;
-+}
-+#endif
- static struct irq_chip lapic_controller;
- static struct irq_matrix *vector_matrix;
- #ifdef CONFIG_SMP
-@@ -284,11 +304,50 @@ static int assign_irq_vector(struct irq_data *irqd, const struct cpumask *dest)
- 	return ret;
- }
- 
-+/*
-+ * The isolation policy is evaluated from the descriptor's own irq_data,
-+ * the outermost level on the device side: the filterability walk then
-+ * follows parent_data to the delivery chip.  x86_vector_activate() runs
-+ * with the vector level's irq_data (the root; its parent_data is NULL), so
-+ * a walk from there would only see the vector chip and bypass the
-+ * FILTERABLE/PASSTHROUGH contract of the intermediate domains.
-+ */
-+static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
-+{
-+	struct irq_desc *desc = irq_data_to_desc(irqd);
-+
-+	return desc ? &desc->irq_data : irqd;
++	if (risky_device(dev))
++		return;
++	pci_info(dev, "Disabling IOMMU superpages\n");
++	intel_iommu_superpage =3D 0;
 +}
 +
-+static const struct cpumask *
-+irq_isolation_affinity_mask(struct irq_data *data)
-+{
-+	const struct cpumask *affmsk = irq_data_get_affinity_mask(data);
-+	struct cpumask *scratch = irq_isolation_scratch();
++/* Haswell requires superpages to be disabled when integrated graphics is=
+ enabled */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A02, quirk_iommu_no_supe=
+rpage); /* ULT GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A06, quirk_iommu_no_supe=
+rpage); /* ULT GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0A, quirk_iommu_no_supe=
+rpage); /* ULT GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0B, quirk_iommu_no_supe=
+rpage); /* ULT GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0E, quirk_iommu_no_supe=
+rpage); /* ULX GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0402, quirk_iommu_no_supe=
+rpage); /* GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0406, quirk_iommu_no_supe=
+rpage); /* GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040A, quirk_iommu_no_supe=
+rpage); /* GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040B, quirk_iommu_no_supe=
+rpage); /* GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040E, quirk_iommu_no_supe=
+rpage); /* GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C02, quirk_iommu_no_supe=
+rpage); /* SDV GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C06, quirk_iommu_no_supe=
+rpage); /* SDV GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0A, quirk_iommu_no_supe=
+rpage); /* SDV GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0B, quirk_iommu_no_supe=
+rpage); /* SDV GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0E, quirk_iommu_no_supe=
+rpage); /* SDV GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D02, quirk_iommu_no_supe=
+rpage); /* CRW GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D06, quirk_iommu_no_supe=
+rpage); /* CRW GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0A, quirk_iommu_no_supe=
+rpage); /* CRW GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0B, quirk_iommu_no_supe=
+rpage); /* CRW GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0E, quirk_iommu_no_supe=
+rpage); /* CRW GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A12, quirk_iommu_no_supe=
+rpage); /* ULT GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A16, quirk_iommu_no_supe=
+rpage); /* ULT GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1A, quirk_iommu_no_supe=
+rpage); /* ULT GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1B, quirk_iommu_no_supe=
+rpage); /* ULT GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1E, quirk_iommu_no_supe=
+rpage); /* ULX GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0412, quirk_iommu_no_supe=
+rpage); /* GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0416, quirk_iommu_no_supe=
+rpage); /* GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041A, quirk_iommu_no_supe=
+rpage); /* GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041B, quirk_iommu_no_supe=
+rpage); /* GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041E, quirk_iommu_no_supe=
+rpage); /* GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C12, quirk_iommu_no_supe=
+rpage); /* SDV GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C16, quirk_iommu_no_supe=
+rpage); /* SDV GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1A, quirk_iommu_no_supe=
+rpage); /* SDV GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1B, quirk_iommu_no_supe=
+rpage); /* SDV GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1E, quirk_iommu_no_supe=
+rpage); /* SDV GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D12, quirk_iommu_no_supe=
+rpage); /* CRW GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D16, quirk_iommu_no_supe=
+rpage); /* CRW GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1A, quirk_iommu_no_supe=
+rpage); /* CRW GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1B, quirk_iommu_no_supe=
+rpage); /* CRW GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1E, quirk_iommu_no_supe=
+rpage); /* CRW GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A22, quirk_iommu_no_supe=
+rpage); /* ULT GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A26, quirk_iommu_no_supe=
+rpage); /* ULT GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2A, quirk_iommu_no_supe=
+rpage); /* ULT GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2B, quirk_iommu_no_supe=
+rpage); /* ULT GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2E, quirk_iommu_no_supe=
+rpage); /* ULT GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0422, quirk_iommu_no_supe=
+rpage); /* GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0426, quirk_iommu_no_supe=
+rpage); /* GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042A, quirk_iommu_no_supe=
+rpage); /* GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042B, quirk_iommu_no_supe=
+rpage); /* GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042E, quirk_iommu_no_supe=
+rpage); /* GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C22, quirk_iommu_no_supe=
+rpage); /* SDV GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C26, quirk_iommu_no_supe=
+rpage); /* SDV GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2A, quirk_iommu_no_supe=
+rpage); /* SDV GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2B, quirk_iommu_no_supe=
+rpage); /* SDV GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2E, quirk_iommu_no_supe=
+rpage); /* SDV GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D22, quirk_iommu_no_supe=
+rpage); /* CRW GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D26, quirk_iommu_no_supe=
+rpage); /* CRW GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2A, quirk_iommu_no_supe=
+rpage); /* CRW GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2B, quirk_iommu_no_supe=
+rpage); /* CRW GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2E, quirk_iommu_no_supe=
+rpage); /* CRW GT3 reserved */
 +
-+	if (!scratch || !irq_isolation_active() || !irqd_can_balance(data) ||
-+	    irqd_affinity_is_managed(data))
-+		return affmsk;
-+
-+	lockdep_assert_held(&vector_lock);
-+	if (irq_isolation_select_mask(data, affmsk, scratch))
-+		affmsk = scratch;
-+	return affmsk;
-+}
-+
- static int assign_irq_vector_any_locked(struct irq_data *irqd)
- {
-+	bool isolate, node_tried = false;
-+	const struct cpumask *affmsk;
-+	struct cpumask *scratch;
-+	struct irq_data *policy;
-+	int node;
-+
-+	policy = irq_isolation_policy_data(irqd);
- 	/* Get the affinity mask - either irq_default_affinity or (user) set */
--	const struct cpumask *affmsk = irq_data_get_affinity_mask(irqd);
--	int node = irq_data_get_node(irqd);
-+	affmsk = irq_isolation_affinity_mask(policy);
-+	scratch = irq_isolation_scratch();
-+	node = irq_data_get_node(irqd);
- 
- 	if (node != NUMA_NO_NODE) {
- 		/* Try the intersection of @affmsk and node mask */
-@@ -302,13 +361,73 @@ static int assign_irq_vector_any_locked(struct irq_data *irqd)
- 	if (!assign_vector_locked(irqd, vector_searchmask))
- 		return 0;
- 
--	if (node != NUMA_NO_NODE) {
--		/* Try the node mask */
--		if (!assign_vector_locked(irqd, cpumask_of_node(node)))
-+	isolate = scratch && irq_isolation_active() &&
-+		  irq_isolation_can_filter(policy) &&
-+		  !irqd_affinity_is_managed(policy) && irqd_can_balance(policy);
-+
-+	/*
-+	 * An explicit request is authoritative: if the filtered mask has
-+	 * no vector left, try the full request before any CPU outside it.
-+	 * An automatic placement may relocate to the housekeeping set.
-+	 */
-+	if (isolate && !irq_isolation_affinity_auto(policy) &&
-+	    affmsk != irq_data_get_affinity_mask(policy)) {
-+		cpumask_and(vector_searchmask,
-+			    irq_data_get_affinity_mask(policy),
-+			    cpu_online_mask);
-+		if (!assign_vector_locked(irqd, vector_searchmask))
- 			return 0;
- 	}
- 
--	/* Try the full online mask */
-+	/*
-+	 * Take a single snapshot of the runtime isolated set for both
-+	 * fallbacks below.  Reading it twice could observe two different
-+	 * isolation states, and the scratch buffer is no longer needed by
-+	 * @affmsk at this point.
-+	 */
-+	if (isolate) {
-+		rcu_read_lock();
-+		housekeeping_runtime_isolated(scratch);
-+		rcu_read_unlock();
-+	}
-+
-+	if (node != NUMA_NO_NODE && isolate) {
-+		/*
-+		 * Only runtime-isolated CPUs are excluded here.  Boot-time
-+		 * isolcpus=domain CPUs must stay valid fallback targets,
-+		 * exactly as without runtime isolation.
-+		 */
-+		cpumask_andnot(vector_searchmask, cpumask_of_node(node),
-+			       scratch);
-+		/*
-+		 * When the node has no runtime-isolated CPU this is the same
-+		 * mask as the upstream attempt further down; do not scan it
-+		 * twice.
-+		 */
-+		node_tried = cpumask_equal(vector_searchmask,
-+					   cpumask_of_node(node));
-+		if (!cpumask_empty(vector_searchmask) &&
-+		    !assign_vector_locked(irqd, vector_searchmask))
-+			return 0;
-+	}
-+
-+	if (isolate) {
-+		cpumask_andnot(vector_searchmask, cpu_online_mask, scratch);
-+		if (!cpumask_empty(vector_searchmask) &&
-+		    !assign_vector_locked(irqd, vector_searchmask))
-+			return 0;
-+	}
-+
-+	/*
-+	 * The filtered targets are exhausted, or isolation does not apply.
-+	 * Retry the upstream unfiltered targets, but only after the
-+	 * filtered global set: an isolated CPU in the local node must not
-+	 * be preferred over a housekeeping CPU elsewhere.
-+	 */
-+	if (node != NUMA_NO_NODE && !node_tried) {
-+		if (!assign_vector_locked(irqd, cpumask_of_node(node)))
-+			return 0;
-+	}
- 	return assign_vector_locked(irqd, cpu_online_mask);
- }
- 
-@@ -402,6 +521,48 @@ static void x86_vector_deactivate(struct irq_domain *dom, struct irq_data *irqd)
- 	raw_spin_unlock_irqrestore(&vector_lock, flags);
- }
- 
-+/*
-+ * An automatic placement which lost every online target is relocated to
-+ * the housekeeping set on purpose, so its effective affinity can be
-+ * outside the requested mask without vector space being exhausted.  The
-+ * suppression is limited to that case: the chain has to be filterable
-+ * and balanceable, and the request itself must have no online,
-+ * non-isolated CPU left.  A genuine -ENOSPC fallback on a filterable
-+ * chain, and every relocation of an unfiltered or non-balanceable
-+ * interrupt, still warns.
-+ */
-+static bool vector_isolation_relocated(struct irq_data *irqd)
-+{
-+	const struct cpumask *eff = irq_data_get_effective_affinity_mask(irqd);
-+	const struct cpumask *req;
-+	struct irq_data *policy;
-+	bool relocated = false;
-+	unsigned int cpu;
-+
-+	policy = irq_isolation_policy_data(irqd);
-+	req = irq_data_get_affinity_mask(policy);
-+
-+	if (!irq_isolation_active() || !irq_isolation_affinity_auto(policy) ||
-+	    irqd_affinity_is_managed(policy) ||
-+	    !irq_isolation_can_filter(policy) || !irqd_can_balance(policy) ||
-+	    cpumask_empty(eff))
-+		return false;
-+
-+	rcu_read_lock();
-+	if (!cpumask_intersects(eff, cpu_online_mask) ||
-+	    housekeeping_runtime_isolated_intersects(eff))
-+		goto out;
-+
-+	for_each_cpu_and(cpu, req, cpu_online_mask) {
-+		if (!housekeeping_runtime_isolated_cpu(cpu))
-+			goto out;
-+	}
-+	relocated = true;
-+out:
-+	rcu_read_unlock();
-+	return relocated;
-+}
-+
- static int activate_reserved(struct irq_data *irqd)
- {
- 	struct apic_chip_data *apicd = apic_chip_data(irqd);
-@@ -425,8 +586,10 @@ static int activate_reserved(struct irq_data *irqd)
- 	 * Check to ensure that the effective affinity mask is a subset
- 	 * the user supplied affinity mask, and warn the user if it is not
- 	 */
--	if (!cpumask_subset(irq_data_get_effective_affinity_mask(irqd),
--			    irq_data_get_affinity_mask(irqd))) {
-+	if (!ret &&
-+	    !cpumask_subset(irq_data_get_effective_affinity_mask(irqd),
-+			    irq_data_get_affinity_mask(irqd)) &&
-+	    !vector_isolation_relocated(irqd)) {
- 		pr_warn("irq %u: Affinity broken due to vector space exhaustion.\n",
- 			irqd->irq);
- 	}
-@@ -463,21 +626,39 @@ static int x86_vector_activate(struct irq_domain *dom, struct irq_data *irqd,
- {
- 	struct apic_chip_data *apicd = apic_chip_data(irqd);
- 	unsigned long flags;
-+	bool moved = false;
- 	int ret = 0;
- 
- 	trace_vector_activate(irqd->irq, apicd->is_managed,
- 			      apicd->can_reserve, reserve);
- 
- 	raw_spin_lock_irqsave(&vector_lock, flags);
--	if (!apicd->can_reserve && !apicd->is_managed)
-+	if (!apicd->can_reserve && !apicd->is_managed) {
- 		assign_irq_vector_any_locked(irqd);
--	else if (reserve || irqd_is_managed_and_shutdown(irqd))
-+		moved = apicd->move_in_progress;
-+	} else if (reserve || irqd_is_managed_and_shutdown(irqd)) {
- 		vector_assign_managed_shutdown(irqd);
--	else if (apicd->is_managed)
-+	} else if (apicd->is_managed) {
- 		ret = activate_managed(irqd);
--	else if (apicd->has_reserved)
-+	} else if (apicd->has_reserved) {
- 		ret = activate_reserved(irqd);
-+	}
- 	raw_spin_unlock_irqrestore(&vector_lock, flags);
-+	/*
-+	 * The activation may have moved the vector away from a CPU which
-+	 * runtime isolation took over.  This runs while the interrupt is
-+	 * shut down, so no interrupt may arrive on the old vector and
-+	 * complete the move from the ack path; the remapped chips which
-+	 * complete it from their set_affinity wrapper do not run that
-+	 * wrapper during activation either.  Schedule the cleanup so the
-+	 * old vector does not leak; a later set_affinity can still see
-+	 * -EBUSY until the timer frees it, but the leak no longer leaves
-+	 * every call at -EBUSY.  The cleanup is deferred to the old CPU's
-+	 * timer and waits for its IRR to drain, so the activation's IRTE
-+	 * or MSI message update completes before the vector is freed.
-+	 */
-+	if (moved)
-+		vector_schedule_cleanup(&apicd->hw_irq_cfg);
- 	return ret;
- }
- 
-@@ -808,6 +989,16 @@ int __init arch_early_irq_init(void)
- 	irq_set_default_domain(x86_vector_domain);
- 
- 	BUG_ON(!alloc_cpumask_var(&vector_searchmask, GFP_KERNEL));
-+#ifdef CONFIG_CPU_ISOLATION
-+	if (!zalloc_cpumask_var(&vector_isolation_mask, GFP_KERNEL)) {
-+		pr_err("x86/apic: Failed to allocate the IRQ isolation mask\n");
-+		/*
-+		 * Without the scratch mask the vector fallback cannot
-+		 * honour the filter, so do not advertise the contract.
-+		 */
-+		lapic_controller.flags &= ~IRQCHIP_AFFINITY_FILTERABLE;
-+	}
-+#endif
- 
- 	/*
- 	 * Allocate the vector matrix allocator data structure and limit the
-@@ -1036,6 +1227,7 @@ static struct irq_chip lapic_controller = {
- 	.irq_compose_msi_msg		= x86_vector_msi_compose_msg,
- 	.irq_force_complete_move	= apic_force_complete_move,
- 	.irq_retrigger			= apic_retrigger_irq,
-+	.flags				= IRQCHIP_AFFINITY_FILTERABLE,
- };
- 
- #ifdef CONFIG_SMP
-diff --git a/arch/x86/kernel/hpet.c b/arch/x86/kernel/hpet.c
-index 8dc7b710e1250..dcbf33e15774c 100644
---- a/arch/x86/kernel/hpet.c
-+++ b/arch/x86/kernel/hpet.c
-@@ -511,7 +511,8 @@ static struct irq_chip hpet_msi_controller __ro_after_init = {
- 	.irq_set_affinity = msi_domain_set_affinity,
- 	.irq_retrigger = irq_chip_retrigger_hierarchy,
- 	.irq_write_msi_msg = hpet_msi_write_msg,
--	.flags = IRQCHIP_SKIP_SET_WAKE | IRQCHIP_AFFINITY_PRE_STARTUP,
-+	.flags = IRQCHIP_SKIP_SET_WAKE | IRQCHIP_AFFINITY_PRE_STARTUP |
-+		 IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static int hpet_msi_init(struct irq_domain *domain,
-diff --git a/arch/x86/platform/uv/uv_irq.c b/arch/x86/platform/uv/uv_irq.c
-index 4f200ac96ce08..8f810259092f0 100644
---- a/arch/x86/platform/uv/uv_irq.c
-+++ b/arch/x86/platform/uv/uv_irq.c
-@@ -70,6 +70,7 @@ static struct irq_chip uv_irq_chip = {
- 	.irq_unmask		= uv_noop,
- 	.irq_eoi		= apic_ack_irq,
- 	.irq_set_affinity	= uv_set_irq_affinity,
-+	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static int uv_domain_alloc(struct irq_domain *domain, unsigned int virq,
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index 58f63298493b4..9d910b0a6b1b2 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -2586,7 +2586,8 @@ static struct irq_chip intcapxt_controller = {
- 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
- 	.irq_set_affinity       = intcapxt_set_affinity,
- 	.irq_set_wake		= intcapxt_set_wake,
--	.flags			= IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_MOVE_DEFERRED,
-+	.flags			= IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_MOVE_DEFERRED |
-+				  IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static const struct irq_domain_ops intcapxt_domain_ops = {
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 0f04013f590d4..9705831adef37 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -4285,6 +4285,7 @@ static struct irq_chip amd_ir_chip = {
- 	.irq_set_affinity	= amd_ir_set_affinity,
- 	.irq_set_vcpu_affinity	= amd_ir_set_vcpu_affinity,
- 	.irq_compose_msi_msg	= ir_compose_msi_msg,
-+	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static const struct msi_parent_ops amdvi_msi_parent_ops = {
-diff --git a/drivers/iommu/hyperv/hv-irq-remap-x86.c b/drivers/iommu/hyperv/hv-irq-remap-x86.c
-index 4963c9ce05dc5..545529209d43f 100644
---- a/drivers/iommu/hyperv/hv-irq-remap-x86.c
-+++ b/drivers/iommu/hyperv/hv-irq-remap-x86.c
-@@ -256,6 +256,7 @@ static struct irq_chip hyperv_root_ir_chip = {
- 	.irq_ack		= apic_ack_irq,
- 	.irq_set_affinity	= hyperv_root_ir_set_affinity,
- 	.irq_compose_msi_msg	= hyperv_root_ir_compose_msi_msg,
-+	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static int hyperv_root_irq_remapping_alloc(struct irq_domain *domain,
-diff --git a/drivers/iommu/intel/irq_remapping.c b/drivers/iommu/intel/irq_remapping.c
-index 25c26f706984a..c9483bb0c6961 100644
---- a/drivers/iommu/intel/irq_remapping.c
-+++ b/drivers/iommu/intel/irq_remapping.c
-@@ -1282,6 +1282,7 @@ static struct irq_chip intel_ir_chip = {
- 	.irq_set_affinity	= intel_ir_set_affinity,
- 	.irq_compose_msi_msg	= intel_ir_compose_msi_msg,
- 	.irq_set_vcpu_affinity	= intel_ir_set_vcpu_affinity,
-+	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- /*
-@@ -1326,6 +1327,7 @@ static struct irq_chip intel_ir_chip_post_msi = {
- 	.irq_set_affinity	= intel_ir_set_affinity,
- 	.irq_compose_msi_msg	= intel_ir_compose_msi_msg,
- 	.irq_set_vcpu_affinity	= intel_ir_set_vcpu_affinity,
-+	.flags			= IRQCHIP_AFFINITY_PASSTHROUGH,
- };
- 
- static void fill_msi_msg(struct msi_msg *msg, u32 index, u32 subhandle)
-diff --git a/include/linux/irq.h b/include/linux/irq.h
-index 48a5a1d865edf..3c64b19313a1a 100644
---- a/include/linux/irq.h
-+++ b/include/linux/irq.h
-@@ -655,6 +655,7 @@ extern int irq_set_vcpu_affinity(unsigned int irq, void *vcpu_info);
- #ifdef CONFIG_CPU_ISOLATION
- bool irq_isolation_active(void);
- bool irq_isolation_can_filter(struct irq_data *data);
-+bool irq_isolation_affinity_auto(struct irq_data *data);
- bool irq_isolation_select_mask(struct irq_data *data,
- 			       const struct cpumask *src,
- 			       struct cpumask *out);
-@@ -666,6 +667,11 @@ static inline bool irq_isolation_can_filter(struct irq_data *data)
- 	return false;
- }
- 
-+static inline bool irq_isolation_affinity_auto(struct irq_data *data)
-+{
-+	return false;
-+}
-+
- static inline bool irq_isolation_select_mask(struct irq_data *data,
- 					     const struct cpumask *src,
- 					     struct cpumask *out)
-diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
-index c5cda68e7af84..a8fc2c3e2bd36 100644
---- a/kernel/irq/isolation.c
-+++ b/kernel/irq/isolation.c
-@@ -26,6 +26,11 @@ bool irq_isolation_active(void)
- 	return static_branch_unlikely(&irq_isolation_key);
- }
- 
-+bool irq_isolation_affinity_auto(struct irq_data *data)
-+{
-+	return irq_affinity_is_auto(irq_data_to_desc(data));
-+}
-+
- /*
-  * Return true when @mask contains a CPU of @node.  cpumask_of_node() is
-  * cleared for the CPUs of a node when they go offline, so a request which
--- 
-2.43.0
+ #define GGC 0x52
+ #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+ #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
 
+
+
+
+> In case they're useful, here are two other reports of the same 0x0c
+> fault (HD Audio on an ASRock Z97 board, and a dGPU plus AHCI SSD on a
+> Crystal Well MacBook Pro):
+>=20
+>     https://bugs=2Edebian=2Eorg/1112627 (archived, no fix)
+>     https://github=2Ecom/omacom/omarchy/issues/12550 (open)
+>=20
+> Once it's posted I'll test it on my i5-4690K (Z97, iGPU 8086:0412
+> enabled, AHCI) and reply with a Tested-by=2E
+>=20
+> Thanks,
+> Johnathan
