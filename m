@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726293;
-	b=E/mkdgCFeAuBKlNZFeBCSo3ZximUK8iFlI7eJaFPl25iPnaIpM2XmX93/Eaf16GTzLJr
-	 K5GfXdJhhyn62InG/BR566TdmpGOSqLwySo2plq9RQuYi2amrUjLgLaXZMP3Sid7p7BYs
-	 b66gseTKTZz6zLWfSYwbE7Yu/eh/un001CVJ8ZTq0IJvYlpy0z/KGBYf9spX8q8rVcxpi
-	 8GDBvhuL+jnIkk74KMzadrkbtfW2/VTjvszDf5OFOIeU9YP1N/ollEOi2pIMJXIizEVgw
-	 W+NgAW29IHxhmC9szaHA+WZKMrkxD38KidvsQMCL6Sq6/lFJejAGdTMW0kdtwhMey1g==
+	t=1796727535;
+	b=xH8iUXeyinbqo7S9CRqbzLeM9s6uxQOuRpqgdFTNKXuHQF5LCGHsNaKzPPv/ra91RDoh
+	 HUDLz6K6qi91Mkguo+9XRUkKIeKdwYQrJMFhRss2jU/k0AcujBhhYnG/0+qxya/mZysqa
+	 kKTXMEAQTwoyKNeQ+75INa9+ZPfWnTIb615Cm5ReiEWZ50ewc7aAurirQfVeQ71vJPKig
+	 UHG0gTVmaCxNJZA0/kd1xHXp1a4vh2VQPpixiehxr0Rg1JIaE9oaD8FNIWP1MMIap4ePm
+	 2/kjgW7/0ekOcn4lBJ0zrVGtr0vaqco7ln3bBNpyes4Ks6V0XXjua2mnTdckhX0B/fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726293;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
-	b=45gmLUTW0riOkluXqFeR2FAGN1RS73od3aEuro6zbthsrBMersLq03TJoaYSyB8w3zYW
-	 kRM85GWO2y1PJ0ryyXAwrN14Nm4qBjIozcqiySSxZ6NJ1wfjqsLLEi1lbVbsdOlw4XK8S
-	 ETvpMNwPHdohqDKtGeSoyBqohTJdxovylD5UxBTeL6WkUz4Fgc2Wx1TISUJ2ynzY81mcx
-	 uj+dcHLx8jnS5scSCeWHvc3n3Vz5Udulv1cPCG175AU5+AI2FoAU5GYmql9OZQNVdwHl7
-	 FpAezKev9q/HMq2rKDT9iug7Z8sGp3DRazZLh2rBx50q6/SZkSF+O+PkSzftxr4a7NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727535;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eoLeAm0vt9G8GuQFrafotNq/howTaB4MMyhZBJ7EdPE=;
+	b=aVjg2N0JL/mCx5TY9coyy3x8Eiqfyb+LEPcLIbCDqdM9llkDzCT9zjz1Q74x9ADPB/Bn
+	 MiN/YJrpD3yw/jjueIQVfVQmiYE8OZVU34YQ4Yd+BXrDBsY9RbsS70eJbiagyDRcAYBpD
+	 fHvFCfxJeMKlpUKQAM8dZBhwpLXODIUr8rBZWK7jZwkv3QsWCFzr215jbnOkv/iMCTkMa
+	 SW6XxcC4BNNvFWLRZV07W2rbi/kdZwcQ4oS/n68dihueCiQVl1pwRP/FXZllBm/wDU2w3
+	 CmxJY+FZlvR7fiW4DqtY624U5OXDDMjGoW08nB5RBdsYm0LQQR2QD++gRpMluhj3YQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="GhK/WwDs";
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=gofr9S3h;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A696606A32D;
-	Tue,  8 Dec 2026 10:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A696606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC620606A32F;
+	Tue,  8 Dec 2026 10:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC620606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GhK/WwDs
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S;
-	Tue,  8 Dec 2026 10:38:05 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796726285;
-	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=GhK/WwDs7KLC51wDe6mtDNcNxAHnlvBadzAc43PNIEHMkzs36SRn2ZbS1lYM/MTpa
-	 SwiZExndDVCgpkSn+jdOmMAH7AtTM65LpdyeSj104Tcu5mS/FgAEM8fZzQsQuIhlec
-	 GKkkQAGAJmTvsgBTKEU9uNAfqky8IJjZlCkAddVQ=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103804eucas1p1fc011014526369da246585c4adb8b522~vQQlhefIK2523425234eucas1p1-;
-	Tue,  8 Dec 2026 10:38:04 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103803eusmtip236c0da9d43ae7d910faa4e726168d50e~vQQjz8SJ82613026130eusmtip2c;
-	Tue,  8 Dec 2026 10:38:02 +0000 (GMT)
-Message-ID: <397762e6-7cb9-4aa7-bc7b-62274c757376@samsung.com>
-Date: Tue, 8 Dec 2026 11:38:02 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=gofr9S3h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796727531; x=1796986731;
+	bh=eoLeAm0vt9G8GuQFrafotNq/howTaB4MMyhZBJ7EdPE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=gofr9S3hJmfCWjQhRPP0XtFgFWdssTZFDpptKpltlRm4wD23l7pa3DuIK43bbyoFB
+	 8hFuJYOfGRnUzd2AqWCqDzIKAV+anzEMDEW9M3IxqD4QpKhsoc036sd11ZWP7c3akn
+	 t8tt+VOJeLjEIIO9NZhEk0nuSzEw+6AfOMQJv0cn47HzUVupgWCRBWn/bfZfYi4tHX
+	 YcajfORoRmX/dbn/tgpRSjztJEU52t0KnWJT4WTGzlKcHRJ23oCum1ByWOOncTBZ+l
+	 vbg6H4QSEl/ENTzBYz/hiq4T0TDnEWUfB2Zj0UCBWnpu89tLAEqU7eKKq4fEi0tlO0
+	 dpooOG5VzJiyA==
+Date: Tue, 08 Dec 2026 10:58:47 +0000
+To: Tobias Laas <tobias.laas@posteo.de>
+From: 70sp <70sp@protonmail.com>
+Cc: Johnathan Chan <johnathanc@novasilicon.dev>, Laurence Oberman <loberman@redhat.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <yLWmSi8HaPDvUVIX3KtSjCcST1xCLjJ1XlPOKbNt_xnXWOBS3YFde5fXqrcERVQP_Bb08w0nyGsEvIytGaUerHPrb3nDNcf6zWk30gse1Os=@protonmail.com>
+In-Reply-To: <10E793F0-D57B-4F28-A449-DA5C8BFC9E1A@posteo.de>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com> <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de> <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com> <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com> <7ba600ae-656b-4bb8-af69-cf28c022b1e1@slotpi09m36> <10E793F0-D57B-4F28-A449-DA5C8BFC9E1A@posteo.de>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: b11710b4263646db00ae986aee0da0be0396ce39
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,70 +64,325 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-To: Wandun <chenwandun1@gmail.com>, robh@kernel.org
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
-	pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
-	ruanjinjie@huawei.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
-	kexec@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	baoquan.he@linux.dev, rppt@kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261208103804eucas1p1fc011014526369da246585c4adb8b522
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
-X-EPHeader: CA
-X-CMS-RootMailID: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
-References: <20261208024932.2843062-1-chenwandun1@gmail.com>
-	<20261208024932.2843062-8-chenwandun1@gmail.com>
-	<CGME20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0@eucas1p1.samsung.com>
-	<06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 08.12.2026 03:59, Wandun wrote:
-> On 12/8/26 10:49, Wandun Chen wrote:
->> From: Wandun Chen <chenwandun@lixiang.com>
->>
->> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
->> kdump can omit them from the vmcore.
->>
->> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
->> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
->> ELF headers do not pay the cost of splitting memblock.memory entries
->> at NODUMP boundaries.
->>
->> Mark the regions from an early initcall, after iomem resource
->> registration, KASAN initialization, and arm64 pKVM setup have
->> completed. This addresses the boot-time issues reported in [1].
->>
->> The main reason to use early_initcall() instead of any other initcalls
->> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
->> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
->> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
->> as early as possible in the initcall sequence.
-> Hi Rob, Marek,
->
-> This patch was reworked since the version you reviewed: the marking
-> now runs from an early_initcall instead of unflatten_device_tree().
-> I dropped your Reviewed-by and Acked-by accordingly, could you take
-> another look when you get a chance?
+On Tuesday, December 8th, 2026 at 9:13 AM, Tobias Laas <tobias.laas@posteo.=
+de> wrote:
 
-It's fine from of_reserved_mem perspective.
+> Am 08.12.2026 03:54 schrieb Johnathan Chan:
+> > On 07.12.2026 16:01, =C5=A0imon Posp=C3=ADchal wrote:
+> >> Tobias should post it formally since he made the final touches. If he
+> >> doesn't want to, I'll be happy to do it.
+> >
+> > Hi all,
+> >
+> > Thanks everyone for pushing this forward, and Tobias especially for
+> > the testing and the bisect.
+> >
+> > Tobias, I agree: please go ahead and post it, and treat my earlier
+> > patch as superseded by yours.
+> >
+> > =C5=A0imon, thanks for offering. If Tobias would rather not send it, I'=
+m
+> > also happy to post it as a v2 with his ID list and the corrected
+> > Fixes: tag, with Tobias as Co-developed-by (Tobias, I'd need your
+> > Signed-off-by then). Whichever of us Tobias prefers is fine with me.
+> >
+> > Tobias, your bisect also shows that my Fixes: tag was wrong. It
+> > should be c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")=
+,
+> > as Bart's patches already have. That commit removed the recomputation
+> > that limited a domain's superpage level to what all DMAR units
+> > support. The changelog of my patch also blames 7c204426b818, so that
+> > paragraph needs the same correction if you reuse it.
+> >
+> > Since your version builds on mine, you're welcome to add these above
+> > your own Signed-off-by:
+> >
+> >     Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> >     Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> >
+> > but I'm happy either way. If you keep my code or changelog text,
+> > please carry over the Assisted-by: LLM tag from my patch too.
+>=20
+> Hi Johnathan, hi =C5=A0imon,
+>=20
+> thanks. I have prepared the patch below and would be happy to send it out=
+. =C5=A0imon, are you fine if I add
+> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> ?
+> Best regards,
+> Tobias Laas
+>=20
+> iommu/vt-d: Disable superpages on Haswell when integrated graphics is ena=
+bled
+>=20
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). While
+> the latter supports superpages, they must be disabled when the integrated
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this case,
+> but unfortunately some implementations don't.
+>=20
+> This can result in DMAR faults like:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+>=20
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS =3D 0, superpages were not used when the integrated graphic=
+s
+> was enabled. In this case, the BIOS only exposes one DMAR unit.
+>=20
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+>=20
+> Various non-graphics devices can trigger these when intel_iommu=3Don,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+>=20
+> The issue becomes easier to trigger with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be use=
+d
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers th=
+e problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+>=20
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                 # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+>     --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dl=
+ibaio \
+> =09--runtime=3D30 --time_based
+>=20
+> Since passing intel_iommu=3Don,sp_off avoids the problem, disable superpa=
+ges
+> early during boot with a PCI fixup when a Haswell integrated graphics
+> device is present (with IDs from include/drm/intel/pciids.h ).
+>=20
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+>=20
+> Tested on a ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+>=20
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasil=
+icon.dev
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linu=
+x.intel.com
+> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.d=
+e
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Suggested-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Tested-by: Tobias Laas <tobias.laas@posteo.de>
+> Cc: stable@vger.kernel.org
+>=20
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..28ead5dfa009 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -4143,6 +4143,76 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e=
+30, quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
+>=20
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +=09if (risky_device(dev))
+> +=09=09return;
+> +=09pci_info(dev, "Disabling IOMMU superpages\n");
+> +=09intel_iommu_superpage =3D 0;
+> +}
+> +
+> +/* Haswell requires superpages to be disabled when integrated graphics i=
+s enabled */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A02, quirk_iommu_no_sup=
+erpage); /* ULT GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A06, quirk_iommu_no_sup=
+erpage); /* ULT GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0A, quirk_iommu_no_sup=
+erpage); /* ULT GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0B, quirk_iommu_no_sup=
+erpage); /* ULT GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0E, quirk_iommu_no_sup=
+erpage); /* ULX GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0402, quirk_iommu_no_sup=
+erpage); /* GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0406, quirk_iommu_no_sup=
+erpage); /* GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040A, quirk_iommu_no_sup=
+erpage); /* GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040B, quirk_iommu_no_sup=
+erpage); /* GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040E, quirk_iommu_no_sup=
+erpage); /* GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C02, quirk_iommu_no_sup=
+erpage); /* SDV GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C06, quirk_iommu_no_sup=
+erpage); /* SDV GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0A, quirk_iommu_no_sup=
+erpage); /* SDV GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0B, quirk_iommu_no_sup=
+erpage); /* SDV GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0E, quirk_iommu_no_sup=
+erpage); /* SDV GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D02, quirk_iommu_no_sup=
+erpage); /* CRW GT1 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D06, quirk_iommu_no_sup=
+erpage); /* CRW GT1 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0A, quirk_iommu_no_sup=
+erpage); /* CRW GT1 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0B, quirk_iommu_no_sup=
+erpage); /* CRW GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0E, quirk_iommu_no_sup=
+erpage); /* CRW GT1 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A12, quirk_iommu_no_sup=
+erpage); /* ULT GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A16, quirk_iommu_no_sup=
+erpage); /* ULT GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1A, quirk_iommu_no_sup=
+erpage); /* ULT GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1B, quirk_iommu_no_sup=
+erpage); /* ULT GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1E, quirk_iommu_no_sup=
+erpage); /* ULX GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0412, quirk_iommu_no_sup=
+erpage); /* GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0416, quirk_iommu_no_sup=
+erpage); /* GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041A, quirk_iommu_no_sup=
+erpage); /* GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041B, quirk_iommu_no_sup=
+erpage); /* GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041E, quirk_iommu_no_sup=
+erpage); /* GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C12, quirk_iommu_no_sup=
+erpage); /* SDV GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C16, quirk_iommu_no_sup=
+erpage); /* SDV GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1A, quirk_iommu_no_sup=
+erpage); /* SDV GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1B, quirk_iommu_no_sup=
+erpage); /* SDV GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1E, quirk_iommu_no_sup=
+erpage); /* SDV GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D12, quirk_iommu_no_sup=
+erpage); /* CRW GT2 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D16, quirk_iommu_no_sup=
+erpage); /* CRW GT2 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1A, quirk_iommu_no_sup=
+erpage); /* CRW GT2 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1B, quirk_iommu_no_sup=
+erpage); /* CRW GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1E, quirk_iommu_no_sup=
+erpage); /* CRW GT2 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A22, quirk_iommu_no_sup=
+erpage); /* ULT GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A26, quirk_iommu_no_sup=
+erpage); /* ULT GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2A, quirk_iommu_no_sup=
+erpage); /* ULT GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2B, quirk_iommu_no_sup=
+erpage); /* ULT GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2E, quirk_iommu_no_sup=
+erpage); /* ULT GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0422, quirk_iommu_no_sup=
+erpage); /* GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0426, quirk_iommu_no_sup=
+erpage); /* GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042A, quirk_iommu_no_sup=
+erpage); /* GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042B, quirk_iommu_no_sup=
+erpage); /* GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042E, quirk_iommu_no_sup=
+erpage); /* GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C22, quirk_iommu_no_sup=
+erpage); /* SDV GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C26, quirk_iommu_no_sup=
+erpage); /* SDV GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2A, quirk_iommu_no_sup=
+erpage); /* SDV GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2B, quirk_iommu_no_sup=
+erpage); /* SDV GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2E, quirk_iommu_no_sup=
+erpage); /* SDV GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D22, quirk_iommu_no_sup=
+erpage); /* CRW GT3 desktop */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D26, quirk_iommu_no_sup=
+erpage); /* CRW GT3 mobile */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2A, quirk_iommu_no_sup=
+erpage); /* CRW GT3 server */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2B, quirk_iommu_no_sup=
+erpage); /* CRW GT3 reserved */
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2E, quirk_iommu_no_sup=
+erpage); /* CRW GT3 reserved */
+> +
+>  #define GGC 0x52
+>  #define GGC_MEMORY_SIZE_MASK=09(0xf << 8)
+>  #define GGC_MEMORY_SIZE_NONE=09(0x0 << 8)
+>=20
+>=20
+>=20
+>=20
+> > In case they're useful, here are two other reports of the same 0x0c
+> > fault (HD Audio on an ASRock Z97 board, and a dGPU plus AHCI SSD on a
+> > Crystal Well MacBook Pro):
+> >
+> >     https://bugs.debian.org/1112627 (archived, no fix)
+> >     https://github.com/omacom/omarchy/issues/12550 (open)
+> >
+> > Once it's posted I'll test it on my i5-4690K (Z97, iGPU 8086:0412
+> > enabled, AHCI) and reply with a Tested-by.
+> >
+> > Thanks,
+> > Johnathan
+>=20
 
-Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Hello,
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+I really appreciate the offer to also be included. Yes, you may include me =
+and thank you very much.
 
+The patch note you wrote is really good. Summarizes our findings perfectly.=
+ Basically every useful information is in there.
+
+I am really glad that we managed to shed more light on this. Also, it's gre=
+at that this actually got somewhere, when I started my regression thread, i=
+t seemed like I was the only one with this.
+
+I am sorry that I messed up Johnathan's name in my last message.
+
+Thanks to everybody who wrote anything in these regression threads.
+
+I hope this is the good ending and won't backfire one day in some unforesee=
+n circumstances.
+
+Best regards,
+=C5=A0imon Posp=C3=ADchal
