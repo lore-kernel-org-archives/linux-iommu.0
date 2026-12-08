@@ -1,99 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697579;
-	b=uWXQhMgNvZKwrn35DqllZFqoI03vPjtZq5U6PAKoFIcpHKa+fgp5aBvonC5AFu59JwNe
-	 GD/0DaMrKbGCtfVm1EVGH5e5zPXmvzdCO3t4d0YvOSk7PdAGoGzZMui310a4Az9A86us6
-	 JciR7NCMB2AnvzgCIYTwXZ/TnbiK6MLCKXJ1J2dJL51CuF25fATdMf1+XFcF9ygK63XDg
-	 GtvDWjSg7pvKrnU3Q3MiaHu7DqDcPprmofahgCQYr1bB/MJXFT85ARSaN6vZ8XFn8NdAI
-	 xvRGzgyvt/QFEsewTGxfWdLw74tOrSXN/MOiqd9f9e0wR/iqakn1dKBguZ5YmubGqbw==
+	t=1796698191;
+	b=5KD/7jN7jRurNwedUM4oo/wah8cPwMcAQeziID4NrMdKTRcBCuayQR2EkWgAvrVQr2x6
+	 X0NBsEiKNb6Chk9S0vDOFmWIuYTPX/4qmdXaL360dVfCHxIxHURu3kOVm+fZ1GDmbesqF
+	 gBgdAXrklJ3JBrXV+aSeRaurZss7p1mEgJ+95vn3j7hDgYVbg6gL0Y3REFycbVfV+8ISe
+	 hqWbEEwvlUZ3ZjyGcvpPMlblBJaQeb+UT4atKBUV160XbEISKSNZwDlc+kO6FeMPPZs9g
+	 EtkkTlAy/m8fS5Nzs4mK2KbCXB7SkPujN0N8Ypl5lfXfkvyRirqkQ9JcJIMJkTKjYvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=InF6ZB4gHpgdI5RaL2MJuxhEtOEa0Nls1SYEr2VJNi4=;
-	b=eyePonZcxN1HcQElogSXyTj437RoecZcrUzfBBJqDQeI0wWY0i2APct+xrAkhD9r36VS
-	 IxJqWLgAbW3MJzhWsxzX4heN1Sv3Jmvt0CVHsHBpoar9ZU6YHNnTfD4dKgxgeE7QP+axd
-	 nMUuPgW/bFSEPOwTg3c1eNUxcQMB0fgdLBK62k4xCQXAkE5Ncr/4Vj147jGuQAOTpEEsS
-	 BmaWzJQitCWht7+lsxbo6yQVYXV50akkkb82QOGQ0diZ8xrCuTFDBhEcywO6oDLPYXtPI
-	 SFwnb+eG5qYcYXZA1Q7/8no8oboVE3jQufDA4EyPxtQqbaVizjBXhykNXJh2/5rTl3w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+	b=L9yZ7i8WyDph/dEiqYsHj+jkCAfnxurD6ZJPIwYE2i18sF8z8MbuOEqC1G+rXPooFXep
+	 d5fi4WA7SlsEkzy3DYoPvnJNS10P8dsWqShsmIcYXB0tjvUG9U0foQ3AfjI/XW22SWH2J
+	 LuOuDGlOEGOeBZPOUrl3MOK1nwXUBjOypL9XIqg+orKz1TxJHiU0LQ+VgMiX9oBiaeds/
+	 XeYCw5aP/cGfsoUpZFzRKn7NcCQ9lNDO1n+FSmK1eVuEQZNGFJeJJSG87Bqju0Tc+hH0q
+	 T4vNIOxTmY2H2WP3yGgs8ilRwhI3vpy3fXlM2Yzbwl1ZQqhp+twHSUIV+X0DnVkJGsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVnEfZcm;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaGpO9Qa;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B778D606A31D
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 02:39:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B778D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B2D606A330
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 02:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B2D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVnEfZcm
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f02f04a426so31674925ad.1
-        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 18:39:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaGpO9Qa
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b5aabaaf5cso1294297a91.1
+        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 18:49:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796697578; x=1797302378; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=InF6ZB4gHpgdI5RaL2MJuxhEtOEa0Nls1SYEr2VJNi4=;
-        b=fVnEfZcmwRBo5MGqP2Z9mJALRH8c7qDex0qvpQKImMw4eV6RhdQUeInCqKxKa3pehS
-         FGtCR/y+5fsdFT9MRRlXhmTSCc5viWEMsYJTeoj0YhrJhgid5rOL8gPQb7/dWIs5omcH
-         l4d2y+BVQxUPAh8x8FamKi1XyWomsbnfFOjXeSFFDBPYVgyZCYmKliafovl3qDHH3C8P
-         6wAOlgcBraq5pOY7OXgIvGGtjP4QtUf51XLLwU3NCNWOu8TnUHjBOBpHNzN+tZ1nAcH0
-         HUzzXSrq04qvdMn9SBbuIJp8qzPg4oD8XmcvJRbU7qzXEnkNGP4aOHiGu1lIPEAn2j2Q
-         3g1Q==
+        d=gmail.com; s=20260707; t=1796698190; x=1797302990; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=EaGpO9QaHM205yH6LywdmV3SFm0UHoObF2oxAeacO46u1PQLDx7upcrfzL5TiD6aLE
+         C686uNJIBrn7kojcr7TcQXH0+45AWuFKE9Gueuij2BVbpP894w5nZY5ZZiba2nC7oxTN
+         GM4IGOZiN3/gomIiGjHevW3JLqCi9SwydGPwoCezNDF0GO2FagdlbIFlWza1g8su7eVX
+         AHsCyg3WjLmMbiOgBQq6BU4rZsRGAe7Yc/imN8zqGTdybuO9ABHUlWgY7rD6RRd0HzkF
+         w/dVO+5quahEYakOIjf0bUAM6WnolDoMg9jsZTfTN9HQWBtNCPwCtYyKqLjx4vFdV6bJ
+         aMmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796697578; x=1797302378;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=InF6ZB4gHpgdI5RaL2MJuxhEtOEa0Nls1SYEr2VJNi4=;
-        b=ejljiyqLbGwiHk0PtDFdQ0O493Hf6NXhvKa1RINtcz2/2baThqoTHxzh1n7pNO4bVs
-         4lPuclPlwn6yHNNZi0KCDFqozcFhrYCiO89XzKrYSAZ9Sp/FwmaLOsWzYzixVhUpSUL4
-         N7Oe8u3KJxAi2b0oDhsVZJJLd9+aa9fn3+3BTNgmc1YhQD8aJtf9XFx4HbMi54wIuJ2z
-         sm6i6dHUIfk+igjpD9WSoBhnS770OCPcGLnebcjDUlxTCQu5Op+9BEI/4AdasD+aGqgz
-         M0PEHu40A7HMNP1MruaeODGuEPUe/wUSbEBJdwb/+6hMooPYXQdt6vP3rGUAW8tHi/dO
-         VBCA==
-X-Forwarded-Encrypted: i=1; AL+hErGLepEpWDScW5y/yFuEOTUjQOvGPLEXVD6C4oKw7BICOT6AF4iLp4RS7WWYqfrHpvDT00lz2w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH5MjijbeifaBP6Nxs87wofJ3cgUGKuMNXsUl7fQ37pDljD5msv
-	SU7vtcaB0TSUqpUInd06KY+gvTKfRGdKvXMRb1l8gM6v7cMbXw+mraLH
-X-Gm-Gg: AZFdTZcnDyr+eJHUMwqK1GO+vsfODokaIEC9AQ8djVJd3cWh9tkAst2Y6JglaxF7a0Z
-	HHjXQoDnsj/0ltFuZeJ8Z6EVprwmyiPhbAkJMSwzvNHYBlBZylivTGW9JdOVKYUIXBuLk2dreYz
-	gjUzGeAR00kFItJoInm9UgQz6rgKkNHFri+E0fbKF4laA/FyFbi0INUZMG3RIcL1wggMqftcGeu
-	Lwb507UoQwRkm7NCfKefuEiY1fTSshVKHIg+qKcKbrwkMryAPYgnF8HpUfgRh+USZ2JRsg9QVKx
-	W5TLiMtptw854Psv8XHNhPEXq1WF1XgqL7N2Sjr4mOqB9Xz1cgkcgGaETpCS8jRlYLTnpB9vrac
-	rLg3bKkQKrJ2qyYy+Dluxp295SrzKig9CZV6MJXBf/zYwfN2M6ojAH7pWrUp5Z2JmnqMAzKumHh
-	jGpobN2x6z+U6N+wlurz0CL+eMW/OZ3VBok3J1wHNB+EhPpewpnFzEo8v1rgEIM2JAu1/BAFy7O
-	jioUPuX9HKPllgrD4eDAEj764goWTFlJQuuOOazoa0fh0y0NkzohPscAeo0GLya3/AAu+YwJQJo
-	MQrcNuRS/BnvlYK9Ro3QH3hntFMRWRF7Qf1NxKbdU4f1UNDTX0FC5dL1zkczJpccRrH6Ra0X8GC
-	LD8V8Hy6vmO5wPywjhjX5Q35rN6txiAsZo8M=
-X-Received: by 2002:a17:90b:590f:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b5e06846a0mr11252156a91.39.1796697577991;
-        Mon, 07 Dec 2026 18:39:37 -0800 (PST)
-Received: from localhost ([153.61.198.243])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca88sm1772838a91.3.2026.12.07.18.39.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 18:39:37 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 02:39:36 +0000
-Message-Id: <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
-Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <kuba@kernel.org>, <bhelgaas@google.com>,
- <robin.murphy@arm.com>, <saeedm@nvidia.com>, <leonro@nvidia.com>,
- <tariqt@nvidia.com>, <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Greg KH" <gregkh@linuxfoundation.org>
-In-Reply-To: <2026120844-marlin-abroad-828f@gregkh>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-5-alexei.starovoitov@gmail.com> <2026120844-marlin-abroad-828f@gregkh>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796698190; x=1797302990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=RRptWxSeQgKmAmgcOPLXTLFxeNdEEGUmP2tYTyJ+pYYCYUeKPTz8mYBv1IHcT/SKoW
+         0DpkN0TuP+h+vEwmmdss9WLUFLQe/Ck6wstjfPY1XTs9tqBlPIH1olOlZ0g64E3Y5IHp
+         +limiXNUa1gNNIPp9uYQIQeE/E7qQmIDuDKGbcoXla+caI5KsXsrW+0qXVOGd7JhEBFg
+         9vag3ax3aiYykRvG/svDrxJkiCXB9U0mmRJHwhTLobHg5aUxRKl0cMpaXg2oqSxqVQBO
+         ZJW8EqsS/iZ9ot7Dld8WaYH+zbgoKU31hrKCNgpcR4WE7HxX1AxD+u7vloAUzfwbddxi
+         s/rw==
+X-Forwarded-Encrypted: i=1; AL+hErE2tFuh5Novpk9x4w4RqG3HCc4/YKpX2wk78qmALoVrLJ7Rjyt8r6Y0TZdPIb5VtQEdJm2M5A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFRC24vHqgKF+rOjuwQR3pgvwWXXAKa1NXr3ompItaaiBgwICFU
+	8tCj8cRPz7m8JwzOsGxCQ6GaU/Ceg5t8VD4Jmyf5uMBMHblL1e/dEbpj
+X-Gm-Gg: AZFdTZdQt1OBj9Ha+KkhSuDnJbP3gp/3B8GOFz0QhtSpPsR8StN8ouJkIGK1GK+9Ynm
+	D6ES8I+128JD41E/J4JqUbxFZazdD9dnVz5RvPJ9lY7r1jv+KqSDNy1pO9DyUXavvxKDjK0IwSs
+	D/wOBzs8y3bEg8KAeqBIOYEn9g/KU5W6932y7Qi1/lH0r7SC9N5rVmajzzLzo0fcLT4W2KlwLy6
+	cdfZMuxQc5HusJJ/prxbAyLR5FOv/ZWwfuN9I+tCfR3rwX1y6t67QcSR+0J/2W9yPk7CSKNR1v2
+	w5dYgYW4llOrk8A/ofq1ZU9g4kYeGnsHrEpJG34ScF14c51oa9jctweJsRuC3jME4ZNXdC98ul+
+	/FfVPLfVQWqcT5MBrZEuk+oYTCCb61hh3Is4QSHn5OmVU3XecEnz1JoGaZKcovGUiPkeZje8fpi
+	aDX5YgAHo9Xq+TQguhLhj8YeaneOyUV07CTz9jEyyDts+u5CMwosJazSeYTWKzI9CP0165YTqwO
+	MUYGPdxieCpzZ3AuB95ABSs8GfL6iX2AP5T0cN+lCmyV6MGxhC/TK6o/HKSUeoIrpkxckarqZYG
+	ErQyOLiI1O4Gmg4u9+o6GowxVUDwIUPBb6yw5OyOvKI=
+X-Received: by 2002:a17:90b:1b0a:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b5e066f000mr10356825a91.61.1796698189546;
+        Mon, 07 Dec 2026 18:49:49 -0800 (PST)
+Received: from intel.company.local ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.49.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 18:49:48 -0800 (PST)
+From: Wandun Chen <chenwandun1@gmail.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	robh@kernel.org,
+	baoquan.he@linux.dev,
+	rppt@kernel.org,
+	m.szyprowski@samsung.com
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	chenhuacai@kernel.org,
+	kernel@xen0n.name,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	saravanak@kernel.org,
+	akpm@linux-foundation.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	ruirui.yang@linux.dev,
+	robin.murphy@arm.com,
+	ruanjinjie@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev
+Subject: [PATCH v11 0/8] kdump: reduce vmcore size and capture time
+Date: Tue,  8 Dec 2026 10:49:24 +0800
+Message-ID: <20261208024932.2843062-1-chenwandun1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -103,54 +125,113 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 04:01 PM Greg KH <gregkh@linuxfoundation.org> wrote:
->> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
->> of devices, and binds through driver_override.
->
-> Ugh, really?  We are trying to get rid of driver_override and want to
-> taint when that happens.  Please use a real pci device table, that way
-> you get all the proper functionality of autoloading and the like.
+From: Wandun Chen <chenwandun@lixiang.com>
 
-I cut autoloading out of v1 to minimize the diff.
-I didn't realize driver_override is frowned upon.
-Will drop and use real pci table.
+On SoCs that carve out large firmware-owned reserved memory (GPU,
+camera ISP, ...), kdump currently dumps those carveouts as part of
+system RAM even though their contents are firmware state that is not
+useful for kernel crash analysis.
 
-Say, vmlinux ships with two drivers: mlx5_core and bpf-mlx5.
-The question is which driver takes the card.
-xe and i915 had the same problem, so I'm thinking to do what xe did:
+ACPI systems already filter reserved memory out of the vmcore through
+their existing path: firmware reports those carveouts as unusable in
+the EFI memory map, they get MEMBLOCK_NOMAP set in memblock.memory
+(is_usable_memory(), efi-init.c), and the ELF header builder has
+always skipped nomap regions; only DT-based systems currently fail
+to filter these regions, which is what this series addresses.
 
-  bpf_nic.force_probe=0000:01:00.0       this PCI function
-  bpf_nic.force_probe=pci:15b3:a2dc      all devices with this ID
-  bpf_nic.force_probe=*                  all devices in the table
+This series introduces a MEMBLOCK_NODUMP flag (suggested by Rob) in
+memblock to filter reserved memory on DT-based architectures. A new
+flag is needed because MEMBLOCK_NOMAP can only express regions without
+a linear mapping, while MEMBLOCK_NODUMP can filter regions that are
+linearly mapped. Reserved regions are marked MEMBLOCK_NODUMP by default
+so kdump omits them; reusable CMA regions are different because their
+pages are handed back to the buddy allocator and may carry crash-relevant
+data.
 
-It can be a comma separated list with kconfig default.
-bpf_nic_probe() will be built into vmlinux and gets to probe the device first:
-- if bpf_nic.force_probe -> load bpf_prog
-- else -> ENODEV, mlx5_core takes the device
+Since the reserved memory regions are filtered out, the vmcore is
+smaller in size and faster to produce.
 
-By default the list is empty and mlx5_core takes all devices.
+The series is based on linux-next and is organized as follows:
 
-> Otherwise you are attempting to do all of that in userspace and that's
-> only going to cause problems in the long term (i.e. look at the mess
-> that dpdk and virtio does with overrides...)
+Patches 1-3: Preparation and bugfixes: switch riscv crash_mem to
+             memblock, fold the duplicated per-arch memblock walks
+             into the weak defaults, and serialize crash header
+             preparation against memory hotplug.
+Patches 4-7: NODUMP infrastructure: switch crash_core to
+             for_each_mem_region(), introduce the MEMBLOCK_NODUMP
+             flag, add a dumpable flag to struct reserved_mem, and
+             mark /reserved-memory entries with MEMBLOCK_NODUMP.
+Patch 8:     Skip MEMBLOCK_NODUMP regions when building the vmcore
+             ELF header.
 
-I don't quite get the dpdk concern. People used it forever and
-will keep using it. The only way linux can compete is to be better:
-more flexible, faster, etc.
+v10 -> v11:
+1. Patch 7: reworked per Sashiko review feedback [1], the marking now
+   runs from an early_initcall instead of unflatten_device_tree(), so
+   the boot-time memblock walkers (KASAN, pKVM on arm64, iomem resource
+   registration) no longer observe the NODUMP splits, The Reviewed-by
+   and Acked-by from earlier versions are dropped accordingly.
 
-I doubt bpf-nic will eat dpdk's lunch. There will be user space networking
-anyway, but it will make it a lot less appealing.
-The key advantage of dpdk is NIC in userpsace, so it doesn't crash the kernel.
-That's what bpf_nic is aiming at: safe(r) NIC drivers.
-They will be built into vmlinux as light skeleton,
-so users get them out of the box and enable with bpf_nic.force_probe.
+2. Patches 2, 3: minor fixes per review feedback (commit message
+   wording, header file ordering).
 
-But the bugs will be found and we need to fix them in minutes without
-affecting user space (1 second to replace the bpf_nic is imo amazing
-result). This bpf_nic_mlx5 user space binary will do BPF_LINK_UPDATE
-to replace bpf progs and won't touch PCI.
+3. Rebase on the latest linux-next and collect Reviewed-by tag.
 
-dpdk folks might be able to do such 'live NIC upgrade' too one day,
-but they don't have it today and that's where good-ol-linux takes the edge.
+[1] https://sashiko.dev/#/message/sashiko-outbox-238578@kernel.org
+
+
+v9 --> v10:
+1. Rebased on the latest linux-next, which includes the
+   reserved-memory rework.
+2. Patch 7: fix two issues found by Sashiko [2], by skipping
+   the NODUMP marking entirely when early reservation fail
+   and clamping the marked range to page boundaries.
+   The changes only tighten the conditions for marking NODUMP
+   and the overall logic is unchanged, so the Acked-by and
+   Reviewed-by tags are kept -- Marek, Rob, please let me know
+   if you disagree and I will drop them.
+3. The remaining x86-specific race in patch 3 found by Sashiko [3]
+   (Xen balloon inserting a System RAM resource outside
+   device_hotplug_lock) is pre-existing, and fixing it depends on
+   resolving other pre-existing issues first, so it will be sent
+   separately.
+
+[2] https://sashiko.dev/#/message/sashiko-outbox-181183@kernel.org
+[3] https://sashiko.dev/#/message/sashiko-outbox-181179@kernel.org
+
+v8: https://lore.kernel.org/lkml/20261016061549.4181390-1-chenwandun1@gmail.com/
+v7: https://lore.kernel.org/lkml/20260922084256.1515554-1-chenwandun1@gmail.com/
+v6: https://lore.kernel.org/lkml/20260902073116.802752-1-chenwandun1@gmail.com/
+v5: https://lore.kernel.org/lkml/20260806093519.2907771-1-chenwandun1@gmail.com/
+v4: https://lore.kernel.org/lkml/20260630074715.4126796-1-chenwandun1@gmail.com/
+
+Wandun Chen (8):
+  riscv: build crash_mem ranges from memblock instead of resource tree
+  crash_core: fold duplicated memblock arch hooks into the weak default
+  crash_core: serialize crash header preparation against hotplug
+  crash_core: replace for_each_mem_range() with for_each_mem_region()
+  memblock: introduce MEMBLOCK_NODUMP flag
+  of: reserved_mem: add dumpable flag to opt-in vmcore
+  of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+  crash_core: skip MEMBLOCK_NODUMP regions when building vmcore ELF
+    header
+
+ arch/arm64/kernel/machine_kexec_file.c     | 29 ------------
+ arch/loongarch/kernel/machine_kexec_file.c | 27 -----------
+ arch/riscv/Kconfig                         |  2 +-
+ arch/riscv/kernel/crash.c                  |  2 +-
+ arch/riscv/kernel/machine_kexec_file.c     | 33 --------------
+ arch/x86/kernel/crash.c                    |  2 +-
+ drivers/of/of_reserved_mem.c               | 29 ++++++++++++
+ include/linux/crash_core.h                 |  2 +
+ include/linux/memblock.h                   |  9 ++++
+ include/linux/of_reserved_mem.h            |  1 +
+ kernel/crash_core.c                        | 53 +++++++++++++++++++++-
+ kernel/dma/contiguous.c                    |  1 +
+ mm/memblock.c                              | 16 +++++++
+ 13 files changed, 112 insertions(+), 94 deletions(-)
+
+-- 
+2.43.0
 
