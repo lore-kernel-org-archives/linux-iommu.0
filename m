@@ -1,68 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686118;
-	b=atkXx0YxfpkZCj7htANoLOZ/EoTDgBTAsfVE4GOFn4rcSkJK0/HctiWDeFwaWa55Wmsu
-	 obAirbZEnD3YV7e8wWnfyARTvgzwnSYEgZBx3ZRMMvylIkNBxT080QmXO2sVNT7qIAept
-	 qQv2C1PdnOJeUeCjwqA80H+ZsP7W29bBasMAIY2X3DQLBuDhw72qXMzaovBbSjNi7Fdg1
-	 RvZBPv15T/4RalPrtaQngEwWRFfEMHrvPX+342PJ56z714nV/wydsDq6rH00MHBvranU3
-	 jfJ9jIaEk+EMWcA77CV0uMBsRKkgrjLWI9E6ju44UVrh9FeQFcLzfmx6N0IzngpgVSg==
+	t=1796688091;
+	b=Pz1wUY3akvj+TdZwnvFVTWX3igdwm7OL/dEzZ2FCxG0CzNnex6C8DERwaXZlH3awid5B
+	 tZuHvCBUz9wazHQWieNBzrFTX9NB3LKW9IpZpdvQD68iOlBiT6cH2MRUU7eR9JdwxT5Eo
+	 5s0GRYEqRsGzqUd239ydSzMy8OZQf+yCacE+S+w4RJKX9RKvTo09MYXqYI19mz8TEPRvF
+	 PIlbTIOLE5cAicRi3MxC7ztgGWq5f1LOZobrXavrfWgLwSnkssbeXGAgN8ZNz/BLvFM2w
+	 L/3s264VGOnBrfsa4ouifIgnvq9uB1Ixe7hqAj4ZJU97sadn8JHaA3xv3vuNNYKTv8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686118;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rAQ0NhiTmBCudPJ9rIW2btsZr4Gaq4wHTKgBYny9XdY=;
-	b=l75qhXnFBDSUc37OpzAE996RE+gtHNLvGnFJxcko/y9bUDDNMp/LcXtIFa90ZRwVI51p
-	 ylgJ0HdqX9H0j/5uCioglBeFG3f1fFWB7+4EMH2piRS0uRXeWbmsEmJu1JIA99igfbo0J
-	 bhXmTwi6vBFlz2rtFs0D78QmaZAcy0A2hS3n2PQUKM81g+n/+nJum7jkVGG21YwnsUDur
-	 fObJcEA4+vB0ZSXkOWHEyrezXWqhrmT8bBJUXosZ1O1hMEjqooOVj11C6pJSHaVdZOXUa
-	 P5gfvCNpOPaGToZJcS2ZMvcZaK1G7V3ylohyHrQcQ5nrry7v91wsHmxNpuuxKVr7KLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688091;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
+	b=0iVezgy+hkZKP60M24/qLxNXTaizvAyekbQUeKMZaZak2D4t140UJ2yf0TtFhNfjigLP
+	 XiBtWNpt4jq/8lwSS3gtYV4sbCSpRcMDiM8gif1HxNjuKtWErVoqUNqZtKsXlJRgO9sqh
+	 71JIC+lKM3zeEe1cyq/DRgyY3J28i9M8nAWBXca04LanA8MQSwniUhLJhvKnXuSxaGOGW
+	 FPBBc4+3ikJHgLpxmZjQqGkSDqV28p9eASMW79KRQMODgButA4iBrNZXSRBw3RDcAARjd
+	 oblWuSsoFmwu4/RcG68uCGuiEn98aj6Vgg6prJcpsOpHnCSYbzflQwWNvE8t6yheGFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ik2Ir4pi;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O2HBINNt;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB93B606A32D
-	for <iommu@lists.linux.dev>; Mon,  7 Dec 2026 23:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB93B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B66606A32F
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 00:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B66606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ik2Ir4pi
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O2HBINNt
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-53664b4860bso42257641cf.1
+        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 16:01:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796686118; x=1828222118;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=rAQ0NhiTmBCudPJ9rIW2btsZr4Gaq4wHTKgBYny9XdY=;
-  b=Ik2Ir4pirDq0CS+JKaSfpvqn11cg4aA0BvUq/0B8QVOl+LCFThLsfSGL
-   aSxX7Ry15eO+mLuicnP9WetRMh/XcEtnyFc0++9KABUrwEbshsL5HBQxq
-   9x2sl3RtW47CDgPHXgmTk9RzcRL9b3CXUNJz39jYL8SI2d1xOygCCfqKa
-   KY2xSukeA/naJpG8AL0shMudUO59MvNksECf7u6xlM0xJ0qM2CSdLMEQ4
-   D22lekV6RFxOMn8O+jG+2jkkj6vxMrESBf+SCiNMJW6DFe5cQgG7SOmkc
-   34yG8IA2Iry2nRfC3FzanFAmd9mKtxGngPt0r/iEQcwS24jgW5PMrYOci
-   A==;
-X-CSE-ConnectionGUID: LMGlvMBOQR+5InUeeVZedw==
-X-CSE-MsgGUID: V1WABH61S8e/AomLJsAQ0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5635267"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5635267"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:28:37 -0800
-X-CSE-ConnectionGUID: EMqToZ6kROav+h9a94InqA==
-X-CSE-MsgGUID: lpo+NSvOSpy3sX7T4lZJoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14948127"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:28:36 -0800
-Message-ID: <f4380fcc-ff07-47ab-b34f-b8af4f0ee767@linux.intel.com>
-Date: Tue, 8 Dec 2026 07:28:33 +0800
+        d=ziepe.ca; s=google; t=1796688090; x=1797292890; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
+        b=O2HBINNtmEaYC5qKWvW01kEK5uZMwCHLR12TscqHwNbLz6ohpsUjIS62c8uwt5xJkV
+         72+4u4MBdbKi5STygWaeZutdMRxbRFKbeqYruZkUt+6sux1Cbvr1iTsvRprD0i8TL2jt
+         k9XJj/01Lz4wRpvEGP1FWAm9XixUddP3vGfkeg3hVoyYlhG+MtowNQIJbZpxcUV3kJEr
+         hIHq+7mhwbLMTHcKurdtuA6loubSwbARFEntOcFz0OPe438ANQHSZtyu7ELVemRS2i4F
+         G2QXPw4NJ9rG8u0ChBy8XQRjGwtnGjcsBXIpMoLzONa9/UCSB6oVsMuny/tZVDejx1h3
+         VTjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796688090; x=1797292890;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
+        b=Q133+I7iR0ym7D17xQ6wQyfh2Y8sKmmnx2hRXBRGAKM6Vnc1oMnWgtXaBs21tSSP38
+         RRRQ6GCaW0v7iPFMtz2sLKBPSv6vdAaMk7+2UQRk6qHlQTCCGZhF9KCiR5qtI8jSKjCn
+         6mcCKdi/ZaSfdC/ao06BcLrntVllG2wvLsovLCrQhyhMMi/Ml+5EveVfKL743L//Xsrn
+         5e/MiBIKAc+vhuRCCpOJsN0mmzsn6C/GEkmUZcPb68p/eXk/G2KPrkbFaHddcoGgM94A
+         YYtoX/ttwq1XAtx9FesK4QRwagy8vE17+ojInGipNBntjAQiTYTjLHC5PhVakAkIbu69
+         TYew==
+X-Forwarded-Encrypted: i=1; AL+hErFK+vv13ppR5fzammAxbWaO8Bt4y6j30BgbIHMl5ejZZKJf5aXeb4AmKbNC5MmbDxU8UQSaUg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+XJEytMLyWN5dy4GeKPUcXF5fqmJUuNtAFJxU1g2hzCDq7gRmT
+	SWM/dfMIbVXzfGqYZ2kpnk57JyCUVJanFwS6jNp97ca8zKhatGkqIpo0sJTFeKgaC/w=
+X-Gm-Gg: AZFdTZfyPyg10ESlStc4ZG+EyE0/xrUR/c5OzE7rC7Bj2/bVDFSrgrxVV8FtQDG+bvT
+	FjoKMdWVu5inrHvjKzuB6AD8MzjizKyzXg0Y0ELvn7SYWgJkyBSwRQMhvPHZfL4e+1RqQ5PEyFc
+	JjhUtU5gYvV7vhZ+mvfgYHD/13MAOJCjM/wpRJhm9AP4BDcVCA1im7c7SIa3SKfJ3BM+pq2d1qK
+	0hRlENtvjOyJ/rNlC0+x6lpKbpVb2pqvEuoJs0utJXwISYKs5bZY8bgLLnidEVi1psMo8xiGWCJ
+	oFMV1U/3BGiCFsntSu8zLv5SuUXB22XW53w7pTAE6vBJB3NSUAgaOQ2gWK2BOd7Lbjs2ffkuJpk
+	6C7V7PRhV4iyJxLzUl/UxV0J9rVCj4uOI76tDlRR7llujgSruOU3nGCGhvht/+Q8vZ4GDVO8V2n
+	TxyTq0v4fJfD3g6naMKjdYj/qODEJsWdaEo38m2j5qwkn1qNNiTBVhfhSTXCwedEA2gdQnB7fE3
+	i2dYASMhUOhFWqSTCFsFHA7sR3EnEqEM12zF8XOeSJVUuSdee7IENMe35LVzvGz/gZ2oN0CxNMt
+	VpEh8tw/hjr5hLXbZXxy5XMPALlT7vpcHfGl9+Au7gLTcuzEd7aHzf04jlvKJv14boDCm6+56oG
+	XU/8lPcXE
+X-Received: by 2002:a05:622a:a19:b0:55d:846f:ca79 with SMTP id d75a77b69052e-55e38d73324mr190205291cf.55.1796688089859;
+        Mon, 07 Dec 2026 16:01:29 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05b6264sm101372636d6.43.2026.12.07.16.01.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 16:01:28 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xaie7-00000001Zcv-3Q8H;
+	Mon, 07 Dec 2026 20:01:27 -0400
+Date: Mon, 7 Dec 2026 20:01:27 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
+	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
+	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
+	kevin.tian@intel.com, kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
+	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
+	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+	wei.guo.simon@linux.alibaba.com, will@kernel.org,
+	xlpang@linux.alibaba.com
+Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
+ contiguous range queries
+Message-ID: <20261208000127.GQ1074888@ziepe.ca>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,34 +115,65 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Elkin Cruz <elkin@google.com>,
- Ahmed Abdelfattah <me@ahmedabdelfattah.dev>,
- Runyu Xiao <runyu.xiao@seu.edu.cn>, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/7] iommu/vt-d: Set up scalable mode context entries for
- DMA aliases
-To: Joerg Roedel <joro@8bytes.org>
-References: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
- <20261207063418.2193300-3-baolu.lu@linux.intel.com>
- <6daefcdf-7b16-480c-b650-70ab3d0bc45f@linux.intel.com>
- <axZiiaVsQr4TJRRH@8bytes.org>
- <c1f6ecef-1fae-473e-ba98-584409bfc32a@linux.intel.com>
- <axZrNOie95viMVPz@8bytes.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <axZrNOie95viMVPz@8bytes.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
 
-On 12/7/2026 4:16 PM, Joerg Roedel wrote:
-> On Mon, Dec 07, 2026 at 03:43:07PM +0800, Baolu Lu wrote:
->> Not needed. This is a pre-existing issue, and we still need some time to
->> discuss it before merging.
-> Alright, these changes are now applied. Please send me the fix as soon as it is
-> ready.
+On Mon, Dec 07, 2026 at 06:27:52PM +0000, Robin Murphy wrote:
+> On 07/12/2026 11:56 am, Guanghui Feng wrote:
+> > This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+> > that returns both the physical address and the length of the maximal
+> > physically contiguous mapping starting at a given IOVA, bounded by a
+> > caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+> > traverse large IOVA ranges by actual mapping granularity instead of
+> > fixed PAGE_SIZE steps.
+> > 
+> > The core IOMMU layer accumulates across entries for drivers that only
+> > report single-entry lengths, so callers always get the maximal
+> > contiguous range from a single call.
+> 
+> I can't say I'm much of a fan of churning all the drivers with a fiddly
+> interface which only helps one very specific usage, which most of those
+> drivers will never do anyway...
 
-Sure. Thank you!
+IIRC the DMA API had one of these loops too, so I think is it more
+broad that just vfio.
 
-Thanks,
-baolu
+> We already have the pgtable_walk interface in io-pgtable, so why not just
+> generalise that up to the IOMMU API level, and have VFIO accumulate physical
+> ranges with its own callback?
+
+I wanted to do this additionally.
+
+> reducing the number of IOMMU API calls, then surely having the ability to
+> accumulate multiple physical ranges within a single walk call, without
+> having to restart walking each time, and then make just one combined unmap
+> at the end, is the ultimate?
+
+It is, but it is more tricky since you have to journal the ranges and
+then be able to restart your walk. Or maybe unmap can be done inside
+the walk without disturbing it, or something.
+
+Not sure how much benefit it brings, many vfio cases are large page
+and just being able to read the large page alone is already a huge
+optimization.
+
+Even if we had a walker I'd still want to offer a better interface for
+getting back the iova with a size since that seems to be a common ask
+and is easy to use.
+
+> obviously be trivial), so initially you'd only need to bother with the
+> VFIO-relevant drivers, but I could see a complete conversion of all the
+> other "embedded" drivers being of some potential benefit to iommu-dma too.
+
+You see a use case there for walking?
+
+That said, I'm also not keen on seeing all the drivers converted like
+this. It is interesting to look at, and maybe fine, but we should
+start out smaller by adding the new API and then implementing in on
+top of the existing ops, and then optimizing it, possibly only in
+iommupt..
+
+Then if we add the walk op the call just becomes implemented that way.
+
+Jason
