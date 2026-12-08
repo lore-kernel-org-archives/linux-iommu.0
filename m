@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701098;
-	b=AUqbNMrS994adRl/z4ehxy89Wn7dm5KVjtVwov4PPtFFk/M0ZTaLIHnfjBAF1mDBtNO1
-	 iOfKqpTmXcKEb61TPf92xgmHQB3akg8dkgU4UgGvHgQosVPkazgP6D31vUQo6F6EM/4co
-	 UgHBMp6mZ/yfPVI6i6gy8AbJfcSeKUS/0vLAiS6ojcRKbn0OX1JOQWzX09u/dDSSQCM1U
-	 ow3JweLrFsWDdqRqXeJvDrG0HURDnqqM27TQ6dCf8k5dJyt9KH1I128G+VvyD2IrWlH/C
-	 VOIvB7yE83BbaE3aJAFwCPeQmlmN+makUFu04ylGQ1RVuqTwtRoQvYEXKDzfeubuQ/w==
+	t=1796705100;
+	b=BVs6zR+wBe3XZhZi6HNjpFtpxjhQb5g5iU6oplgxGCc7EBefWhVRnKA6Lmdyma/T/8om
+	 bx1xbTY2VONdSL5obfNcTNL3s0oRs7XatkHcx/axbNMQFULIVknN/hXuxkkM6rkk748L2
+	 mMfm97fkoT+vJVCwWky/1OhhfRTlkIEDDulV3cGf9OSYjkt21julqXHmXi3cgsVIf2clT
+	 wbRjUAAp2zjKh0uLYYVt+qhBSZr3SqyaKj4Rq4KnFNL1MMg9G6sXGShaX5kU60IQt6Yjd
+	 x+OATc3MnEsKU6w+pK49/dzjqGHKQqmJbf7OwNG1MoLb8yNfUWDmJD5EKQZAtxz7fcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701098;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=lcxRUU0Mp2e0lv9XgCSWQmDVJxSN6t5KKo4su3Znri0=;
-	b=rmvGp8QoF3gqnn0Ux/avqHnD0wehhlbhYn0NW9ex5ACg8OcFz5OnMxlpzsJN6JuD+ZJx
-	 Z4/Clfu6bXFY/5zil0k11svpdrYTvdpMJ72TtIYhaocHg5mUyMbGVORaW8gASZErWnZ1N
-	 Qy4cWpCA/usHf6lTjQfJ8TG7siX1y8wzj/GsZSgGJTm0d7/fdqrAhnlhChy68Zk4vRAN6
-	 BsmOeyhgktCAhqEsCUsRYRXHj1oCuQtJ6P2xzy23gIvCmu3dNn8uFVcglvWTKPQ0lLwvd
-	 lEEa+REuml/ttjdd9BRsAU/W2SJIEsSp87Le31oNowyznzZCI7D+cqMYj52WfmEyqIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705100;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2M8tA2X05k4wvATHVt3pHkUJFIYGDElGH09ukQJZsWA=;
+	b=TeQ0H0UP+vgV3E50oIyHB8YWNsm8X8nGTikkQ0M3SkFeHUmm4N5nnAnt7UZWwjW67d4x
+	 NqBAh94vGzPf4ik9jg0MFrccKF5dujWD+zEMDdZLnDicSHPvt7B2RBR3YHAq3pGdf4iV7
+	 n2kI0nPrPBulXcTr3l0uAxsdPFCbuJNLMr1cAvWv/6z9xMDyfa/Z5TcqlCRc0+0NAfCer
+	 kbuvXDXBlxTzsFHqhqPx2noF8iKdD0qUU/T3eshmjmTa2jn+KfJb311+lCpypQxPP3gve
+	 QLpThwoxhedb/HI88lN8rsHGLmq+QRVIeOA6nIzFsSWucCFtHd2cDUXYj/rVGo+rUeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=dFKd7egt;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7PQDC6m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A9D606A31D
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 03:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A9D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E199606A32D;
+	Tue,  8 Dec 2026 04:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=dFKd7egt
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=lcxRUU0Mp2e0lv9XgCSWQmDVJxSN6t5KKo4su3Znri0=; b=dFKd7e
-	gtLYJbc3QDj/sAqcXQnCWDrhrmqigtD3c6hcoKgTt75H6IvUzbe1ihzU2AiJ6EsSNVzxzVzrxDrqr
-	G0IxBxl8miz1EtOOx+GkxWH8+rr4cRUrs7+/dWESVGLW6WVrRidMTLQEGNQXnXZakA0L7WZAZsKMx
-	w9vYepY/SQ6u2PH2EtJSiAd6RoaLWg2RcwITwWMPTp0OFWYginSIAYJzkbb2fwYs/SmIyp5uy9ias
-	C+sRU1opND5VEPijTVUt95KuIHJxhMxvNRVFKimMDYKFOSQhpJVRKYl67bxxJ8RM4aN/pGfL5TOwa
-	sbVSf0TpEpXcsLVHZ1Zj3wwks+Ng==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xam1r-00000003Frf-2DYg;
-	Tue, 08 Dec 2026 03:38:11 +0000
-Message-ID: <706d7850077aa3add318581df6e736d4cb2bcaf3.camel@surriel.com>
-Subject: Re: [BUG] iommu/iova: millisecond IRQ latency after HIP host-memory
- allocations
-From: Rik van Riel <riel@surriel.com>
-To: Jorge Corte-Real Palma Dias <jorge.palmadias@gmail.com>, 
-	robin.murphy@arm.com, iommu@lists.linux.dev
-Cc: joro@8bytes.org
-Date: Mon, 07 Dec 2026 22:38:11 -0500
-In-Reply-To: <CA+JtMhFKuO7gbiNthteMk92GnHJk4FGL3upO3cUNbqnkKxWHxw@mail.gmail.com>
-References: 
-	<CA+JtMhFKuO7gbiNthteMk92GnHJk4FGL3upO3cUNbqnkKxWHxw@mail.gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7PQDC6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1FE1F00A04;
+	Tue,  8 Dec 2026 04:44:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796705100;
+	bh=2M8tA2X05k4wvATHVt3pHkUJFIYGDElGH09ukQJZsWA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d7PQDC6mq64MRB5bJx01G4Lt11zTUm8LBj9FwNdleV20Ej4ZQfeVPAqrIII0l0e/3
+	 jV09gUMUASv2t905+E3xqOPKMaQKhp+PgackX3+SjBKSY018m+phVw2MsX6ypYW43l
+	 7Dv54mNnzf3+yEf+CVAwMRDmoPtyBLnyYmIUeJOg=
+Date: Tue, 8 Dec 2026 13:44:53 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
+	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
+Message-ID: <2026120810-triumph-email-a8ab@gregkh>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
+ <2026120844-marlin-abroad-828f@gregkh>
+ <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -96,39 +59,62 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
 
-On Tue, 2026-12-08 at 03:15 +0000, Jorge Corte-Real Palma Dias wrote:
-> Hello,
-> I have experienced persistent desktop and audio stalls after local
-> GPU inference workloads using Strata and llama.cpp on an RX 7900 XTX.
-> During the investigation, a timerlat capture recorded 82.957 ms IRQ
-> latency returning through alloc_iova() in the AMDGPU DMA mapping
-> path.
->=20
+On Tue, Dec 08, 2026 at 02:39:36AM +0000, Alexei Starovoitov wrote:
+> On Mon, Dec 07, 2026 at 04:01 PM Greg KH <gregkh@linuxfoundation.org> wrote:
+> >> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
+> >> of devices, and binds through driver_override.
+> >
+> > Ugh, really?  We are trying to get rid of driver_override and want to
+> > taint when that happens.  Please use a real pci device table, that way
+> > you get all the proper functionality of autoloading and the like.
+> 
+> I cut autoloading out of v1 to minimize the diff.
+> I didn't realize driver_override is frowned upon.
+> Will drop and use real pci table.
 
-> The existing IOVA allocator work, including Rik van Riel's Maple Tree
-> v5 series and the October 9 hardware validation results, appears
-> particularly relevant:
-> https://lore.kernel.org/all/20260818152505.1057922-1-riel@surriel.com/
-> https://lists.openwall.net/linux-kernel/2026/10/09/755
-> Does this behaviour correspond to the known IOVA allocator latency
-> problem?
+Great!
 
-Those patches were developed exactly to solve the kind
-of issue you are running into.
+> Say, vmlinux ships with two drivers: mlx5_core and bpf-mlx5.
+> The question is which driver takes the card.
+> xe and i915 had the same problem, so I'm thinking to do what xe did:
+> 
+>   bpf_nic.force_probe=0000:01:00.0       this PCI function
+>   bpf_nic.force_probe=pci:15b3:a2dc      all devices with this ID
+>   bpf_nic.force_probe=*                  all devices in the table
+> 
+> It can be a comma separated list with kconfig default.
+> bpf_nic_probe() will be built into vmlinux and gets to probe the device first:
+> - if bpf_nic.force_probe -> load bpf_prog
+> - else -> ENODEV, mlx5_core takes the device
+> 
+> By default the list is empty and mlx5_core takes all devices.
 
-I would like to figure out what I should be doing to get
-those improvements merged into the kernel.
+Yeah, this has been an "issue" for 25+ years, ever since we added
+autoloading of modules.  We've never really come up with a solid general
+solution, sorry.
 
-Are we waiting on maple tree changes?
+But yes, that seems sane to do.
 
-Should I change it back to an augmented rbtree, but
-propagating up only the maximum power of two aligned
-size, to make it easier to keep allocations of different
-sizes packed in the iova space?
+> > Otherwise you are attempting to do all of that in userspace and that's
+> > only going to cause problems in the long term (i.e. look at the mess
+> > that dpdk and virtio does with overrides...)
+> 
+> I don't quite get the dpdk concern. People used it forever and
+> will keep using it. The only way linux can compete is to be better:
+> more flexible, faster, etc.
 
-Robin, what can I do for the iova alloc changes to
-make progress?
+Ah, no, sorry, I was just trying to compare this to the fact that dpdk
+uses the 'unbind' sysfs attribute to rip away a driver from a device and
+take it over.  I'm all for what you are doing here, it looks both crazy,
+and very cool, nice work.  No objection from me at all, it's interesting
+to watch how a bpf program can control a PCI device.  If this lands I
+can see other types of drivers being able to also do much the same, very
+nice work.
 
---=20
-All Rights Reversed.
+thanks,
+
+greg k-h
