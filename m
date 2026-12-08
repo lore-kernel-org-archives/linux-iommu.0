@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698218;
-	b=xQG/ZPx3l25a/6++Vjf1Yxq9PDOheMUTn2mD3ryIB9yGRRrLohSQgW3bZs99M7wF5HHS
-	 sFSkAfC5Lt/ajoM18uw2FPkuSaBV4klmQ+9oTAvfkJqgO7ckEtPGZgVBPMT+liH1XQR+L
-	 MIyk7SnmLAS3qx66HGtL++MXUhtHSoMu74gjkDtQ3P/SfbzEXRvYrQy37bgm3E7pGpMbi
-	 YSkM2JbAUWlrwr5PY/BX+/v2w8E7z7rm0AlmjWe1YBzOXOZ7XRsppjxTwX8pohrHHj3XV
-	 smrvBMoxpECWM/OgcAoO9Xh0SOiJOofVGs6OaqjkgAooTKgFWk7gyjat5NfinS0k/4g==
+	t=1796698230;
+	b=FcpAa+RckmfpPRTnAQ3+bQVfBttgek66Q9IsoVaPNuUridBeCFgnltDs4CfQHZ9E13TH
+	 YtFRCzDUJFfmxpguE8GOKi4uNfnNv1ICexPUfcJxMymBFKPx0V8FR4eVG2ANVqG1Cr3AJ
+	 V8mW+dmEAb5U0NdkDPMhhVrmxjd6cVMak0HB43S/yWSB+N88ZVOPBk1DoSL/RgUgX2Mcc
+	 fL2xqRj2h9nad9Y7nMQuYnHD30wm802YqCH77yRn/9lWqH2GsDTjruRGZGKyj+Cwn0vnl
+	 4NUTAkI075TQop6PW8/i+eBlMv7J8g9vHmm72WsS+fzuOD0Nwx7DTetddCAFPHoSDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rsgagqZ48Fp56btvuhIXw4Jxwlw6ssXYkTMNzBv7coA=;
-	b=h3CHov3yWOWaQvRQtfwJN6bWDXHrrxrZJ1tGQ6675N/wulLHo6cQPIQFAKURwll+rWBT
-	 rw7yNiA+cD20FLzj1+p3lm1miy1pX68wVRV+QPsJGSxHpYBe3DbiCfhWMOVe7AUBWvHur
-	 qSYgF14SBZVr4tuk6ip6wnRz6kUb0anw8x+O0EioRetqbBOEtLKJogOsqdenTFON+WBsq
-	 xH2z2n9R+ABRFGxVM+SYRJabuEs4OQ+3XBI2G40NrLUBKAnUR4H9hP0Zg7hRaR8jGd4GI
-	 AhmFwjNKlaql5C/Z4I/0tD3HtEe6yDhIYZNKly5hUJ3JSNs9sm76xvk4cGBTdjQixrA==
+	bh=m/W+fMcP6T4xFC8T1bwtRqfnvX7rUXHgJjVzS6qC9SE=;
+	b=qR9KuukDzTUnK9yPvWKS0ghdib0lOJK31rUE9/wQUEW8Iv6vFAKDR2qOKAgTZOVzD0z5
+	 hpR6QrtymGR4Cm8v39B9BSMumrlxGW5UJlLFWqX0dxIo6jCN9EvYSGM8oyOwWL420lHvZ
+	 Kg9ibWKeU4n9MC3o+R+Ein1jfwhi6RawGjrEjJj3h2iFH1aFqKyezgJd98M9bWLwbwZ0s
+	 yGVmFp5gTAQYcUPcii/SEcEF49xnaT87TPIrdyhN1bVagjVTDxsMoOqP9gVBJTD3rDIdr
+	 gdtemfqKDKxcwrFbvWTdb7JOFK304NhP9D5FHySGpBKtw4B5wN5xh7fvqIT4awyAlGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBWZaaVT;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSjcGVXi;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4A2606A6A7
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 02:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4A2606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84F7606A6A6
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 02:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84F7606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JBWZaaVT
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1910254a91.1
-        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 18:50:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSjcGVXi
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b094d5f1b4so77029a91.0
+        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 18:50:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698216; x=1797303016; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796698229; x=1797303029; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rsgagqZ48Fp56btvuhIXw4Jxwlw6ssXYkTMNzBv7coA=;
-        b=JBWZaaVTcdMvp6JzdzhyytblaNbZim+K5RYRUp1TkRkLGroUY8uxzpH7rNWyCRxpc1
-         E2PiC2BhJwU0PwHNXeFeqhStBYlTOielxDiFj05wyBv6zkyxYlDQ8Or5/Z+5u53Kbj6l
-         7Nbn08sb4N1mwUUyW9YdSLjwut3MTtU2aDL2Bz5Yxc2rUWcaNydKMElTDL2LFA2/xkNK
-         Q7LT8wKMrars0PgzyJGOXfXQHWXbFEEBiDVcwgHt1xT6vW1ofJoERBRJom2Ld5XmIvQY
-         My9xiQtjsiaKYmAdgrNIfICxIOTJqlsER3ASBzeD+c+cG3s1PfFtb+a9khVmrkz5foem
-         A4DQ==
+        bh=m/W+fMcP6T4xFC8T1bwtRqfnvX7rUXHgJjVzS6qC9SE=;
+        b=pSjcGVXioJ3YiLBR4JtPUG6wMJNqKZ9jXxZIKoWOFXMXLlKsGMM3Q2beQn2GiNZbJg
+         WSdKXgNI4722sdUIXo7XbeYiVeZ8GqDWNEQiUSF50nipTySTn0BcDCRbPgl7xx1J7sQ+
+         GyZYhsy4Yz51rEqHl5y6m7dCGKTG7egunE1qNPX5bXcfh0BWbDVKaOTS9m6iYYFwv/It
+         LXZjsuDrltimZa5oKF71YALnoJtBDreeMKIhjk1QKV2cueLKy2d9pQgaKCSx9BCJhQK+
+         vOsWsBu+qnETsQQlTTBBaZnF/aExqk5vkMqHMzuANf/IDyhUqbDAgbiedFPDbRA06Iyb
+         chZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698216; x=1797303016;
+        d=1e100.net; s=20260707; t=1796698229; x=1797303029;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rsgagqZ48Fp56btvuhIXw4Jxwlw6ssXYkTMNzBv7coA=;
-        b=zo5fHRvHDnXqZPMo3e7a3kQLPDcSdJci8wq89WcLZtCbhB3RYIrVgvGaXfNM4c8m1G
-         vdXN/8ma2vH/sGkuo8XD2BRwQe3CVn5FcqqOvZBP9p/ngJTPZksa7C4u2c0jfz/V4VhV
-         Ij606NU6tq1XYtLmoS6fvta5j6fAcG050dlKkxQSoMIm6rn8r21ACZzWxIHgwt41L99f
-         UAVjFkXrVba1iqsf2fyAFTmg3j64UE/yrlVOfmAQXjDpBPcnYvM1gBP3RxNq//GWDmIs
-         lkFnxAC3h5rTT64znxsN08O1RYYxRpHc1h1OCJc1a1a0+skNIEiFyodOAnwwiuW/2apI
-         1VWg==
-X-Forwarded-Encrypted: i=1; AL+hErExRzahwV40mKI+NZNrYV3qzmng60m9z5SPGDGy45Brkc3KeqBb6IgWq5iMhdCUj8FAN3PiYg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFENNJEwwhQ//SINe98emuwkH5MnAzkeoBzjl0RkbyKKPVtP2gD
-	DWn9DXmjBeOVSGbSirPrW22Eee7/v79WyAB5TR8wav1eLHkI2KcLbBj5
-X-Gm-Gg: AZFdTZf8I5GlkpDRuyQrjSbEm1J/RsLxyv7dcREgLzYqfUgfI7dkGAXeNUvvHaA/MwG
-	Y961ddvf9oRYqaFCvNh3Uz6UtkRRp9duK0Z8moeE01ejh2mcNRqOA1AAypfQzNTRhcHdhraNMVM
-	PSiOqiaoNbVp3XDvjQMhcwiBw+YX0RCijUpxr17DwbO+Qr5QqatI6+pEgHqc/li7h6qVcyzDZxc
-	ec6HQErrsL1xxn2znJKiU7pd/lrIj7btVnSIYIB2ZxS+OU2Vj0pZasP/dN4ddxmUdG8Af3OS5j7
-	Qu4VvX8Ppkkqb6FwZKtAo7YgQyfezcnbQy0DEhfabWDUwabnggybD7Pnt2DWirfor9t0IhND3W0
-	3b6qVRVAAh2sPszW0duE4cxjEnoT+OTp2a9HlX0dywJd1iB18bnsPoPH754+rVEW3CbdpSPBLfl
-	xHC6j+0OYurV0UvIOgEeoNUUS+HdtP4ccbCIQiJKx5SzZYlkhYyltldNsMXgqo4aO+Cizh2XXjF
-	K3KBBMpoiKTiXPH+Wn+Qvs44w+tFdDwIX1tweB0eOGV1XAK3ll+FzF0a4SvcT55XnTCzK1WEMgM
-	DcwRQlPoqqnPaMs6sTvv/v7g2LbyrgE7rxyghhH09kU=
-X-Received: by 2002:a17:90b:1a84:b0:3aa:6b5d:a00a with SMTP id 98e67ed59e1d1-3b5e069989bmr12086305a91.53.1796698216372;
-        Mon, 07 Dec 2026 18:50:16 -0800 (PST)
+        bh=m/W+fMcP6T4xFC8T1bwtRqfnvX7rUXHgJjVzS6qC9SE=;
+        b=GYzTkzIowyy7RncjKK8En5SZgZr8qojjSBqNQBWVVWfqpJzc/ynRSXbmTrNnazZA1P
+         +SEbhWr320l7MnQ+hFGpaGIdddhoTVrkiyt/+qROP6+Fd3R4StUndWg3nSIHHuLmeyAZ
+         6F2KKoc4Fn+lOc2m0zWJqqBCABAsGu01liZFKgLbfEo4ciBwxdd6hZ1ujn6HNNVOJOc2
+         1Yyto77e2Tq9cTXzDteVLST7vRTywPFBPaFe21m9Ky5/r0Hks3629xnJ9BvU63zyeVMp
+         PWnwshVVD7O3Mhivhr5mmmB1dkes1SNUa8kkbYYuLpWKoVTpPohRpb9tkW0hrBRRKJn4
+         Aj9A==
+X-Forwarded-Encrypted: i=1; AL+hErGccZG+wvkLpbBBMhR8qz2Wzf00ZF9Zs98H5dcVQNI1OKg7Zs6czSM1V1plpfATOYEzi2WehQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGsRG47mltZnVQMg/WabCR1NavHIuxxhCxmRdX3P5h+NU+bX3ii
+	yiiopG8C45PI2z4zM0rYcuKHEXr+9PM1Pdb1Uazjk6xPGo32AoqvKMGn
+X-Gm-Gg: AZFdTZeH1aK40FoD6+/++DYbRrmpfPQw2eBPceRpJwIVEaSW8ZWxM2vNwhJiXnHtvHQ
+	y3YRUqeplWBS0s35YxHOJJA+l0/1X6kBgRzCKBelhbRUyz2nAtCmhBmFUDsmodSVh+MCeEM3XaC
+	eS8csPE/CzlUSIHfFn5WQRuW0h/rv0Z1tB9DR0IwY1hU/W/M7jaN6Hla2brpoOISi7i4Zod/RPG
+	G9jx9orgSD9+CK4/+xGgkfHCTs0KdzbvCWWD4xn1EA+nHCOwxejtF/25zoGZH851tFFIxT7z+JO
+	9mh8/hM3lJuwmjd4d68usSTpTWPi14S1bg3e+urQjUPbEmEA9AA6Glsfd+D0iNc+zGOUc3Qz0wU
+	qVG0C9m0ereCbHwEvvw0k5S0awfXsQVyuoU8QtTS3bJ1tOI7KuJhoidAoO0k4ETfjfw3e9BsIBC
+	bt4KxDjmNenOH8c8DJzCQyvkDs5Zt+OwirlKtODqbG6YOkfw71Ffrli+B2wmAGt2TsVlT02+9bQ
+	4iNz8vEPwHLDZ9ImYKc3LVeTGWsHjI//7Nca6aBVcoq7moj3rozJgVnE9FFVDMLEUFbamD9/HMg
+	WE6hDKhLYCFN9NeVCZtN1q+BpzaGrOlEPTUUaC+JHQ==
+X-Received: by 2002:a17:90b:57eb:b0:3aa:f4af:1e16 with SMTP id 98e67ed59e1d1-3b5e056759amr10729177a91.7.1796698229283;
+        Mon, 07 Dec 2026 18:50:29 -0800 (PST)
 Received: from intel.company.local ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.50.03
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.50.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:50:15 -0800 (PST)
+        Mon, 07 Dec 2026 18:50:28 -0800 (PST)
 From: Wandun Chen <chenwandun1@gmail.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -113,9 +113,9 @@ Cc: catalin.marinas@arm.com,
 	kexec@lists.infradead.org,
 	linux-mm@kvack.org,
 	iommu@lists.linux.dev
-Subject: [PATCH v11 2/8] crash_core: fold duplicated memblock arch hooks into the weak default
-Date: Tue,  8 Dec 2026 10:49:26 +0800
-Message-ID: <20261208024932.2843062-3-chenwandun1@gmail.com>
+Subject: [PATCH v11 3/8] crash_core: serialize crash header preparation against hotplug
+Date: Tue,  8 Dec 2026 10:49:27 +0800
+Message-ID: <20261208024932.2843062-4-chenwandun1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208024932.2843062-1-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
@@ -132,197 +132,116 @@ Content-Transfer-Encoding: 8bit
 
 From: Wandun Chen <chenwandun@lixiang.com>
 
-arm64, loongarch and riscv open-code the same memblock walk in
-arch_get_system_nr_ranges() and arch_crash_populate_cmem(). Move it into
-the __weak defaults in kernel/crash_core.c and delete the arch copies.
+crash_prepare_headers() counts memory ranges before populating the
+allocated crash_mem array. The weak implementation used by ARM64,
+RISC-V and LoongArch walks memblock.memory, while x86 performs the
+same two-pass operation over system RAM resources. Concurrent memory
+hotplug can change range source between the two walks and make the
+populate pass overflow cmem->ranges.
 
-x86 is not affected as it overrides both hooks with its own
-resource-tree based implementation. nr_ranges is unchanged on loongarch
-too: its copy started from 2 without crashk_cma_cnt, and crashk_cma_cnt
-is always 0 there since loongarch has no crashkernel CMA reservation.
+Take device_hotplug_lock when preparing crash headers during
+kexec_file_load(). The x86/riscv memory hotplug path already takes
+device_hotplug_lock, so call __crash_prepare_headers() directly
+to avoid recursive locking.
 
-No functional change.
+Sashiko reported this issue in [1].
 
+Fixes: 3751e728cef2 ("arm64: kexec_file: add crash dump support")
+Fixes: 1bcca8620a91 ("LoongArch: Add crash dump support for kexec_file")
+Fixes: 8acea455fafa ("RISC-V: Support for kexec_file on panic")
+Fixes: dd5f726076cc ("kexec: support for kexec on panic using new system call")
 Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
+Link: https://sashiko.dev/#/message/20260806101002.1F84E1F000E9@smtp.kernel.org [1]
 Acked-by: Baoquan He <baoquan.he@linux.dev>
 Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/kernel/machine_kexec_file.c     | 29 ----------------------
- arch/loongarch/kernel/machine_kexec_file.c | 27 --------------------
- arch/riscv/kernel/machine_kexec_file.c     | 26 -------------------
- kernel/crash_core.c                        | 27 ++++++++++++++++++++
- 4 files changed, 27 insertions(+), 82 deletions(-)
+ arch/riscv/kernel/crash.c  |  2 +-
+ arch/x86/kernel/crash.c    |  2 +-
+ include/linux/crash_core.h |  2 ++
+ kernel/crash_core.c        | 17 +++++++++++++++--
+ 4 files changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
-index 14f453dd0946..18695f01043c 100644
---- a/arch/arm64/kernel/machine_kexec_file.c
-+++ b/arch/arm64/kernel/machine_kexec_file.c
-@@ -14,7 +14,6 @@
- #include <linux/kernel.h>
- #include <linux/kexec.h>
- #include <linux/libfdt.h>
--#include <linux/memblock.h>
- #include <linux/of.h>
- #include <linux/of_fdt.h>
- #include <linux/slab.h>
-@@ -39,34 +38,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
- 	return kexec_image_post_load_cleanup_default(image);
- }
+diff --git a/arch/riscv/kernel/crash.c b/arch/riscv/kernel/crash.c
+index fe5a4b306aae..ac8df2edf2a7 100644
+--- a/arch/riscv/kernel/crash.c
++++ b/arch/riscv/kernel/crash.c
+@@ -70,7 +70,7 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
+ 	 * Create the new elfcorehdr reflecting the changes to CPU and/or
+ 	 * memory resources.
+ 	 */
+-	if (crash_prepare_headers(true, &elfbuf, &elfsz, NULL)) {
++	if (__crash_prepare_headers(true, &elfbuf, &elfsz, NULL)) {
+ 		pr_err("unable to create new elfcorehdr");
+ 		goto out;
+ 	}
+diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
+index e6f23933a6df..bef008a0cb22 100644
+--- a/arch/x86/kernel/crash.c
++++ b/arch/x86/kernel/crash.c
+@@ -465,7 +465,7 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
+ 	 * Create the new elfcorehdr reflecting the changes to CPU and/or
+ 	 * memory resources.
+ 	 */
+-	if (crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, NULL)) {
++	if (__crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, NULL)) {
+ 		pr_err("unable to create new elfcorehdr");
+ 		goto out;
+ 	}
+diff --git a/include/linux/crash_core.h b/include/linux/crash_core.h
+index bc087124cd78..28e7a81cf263 100644
+--- a/include/linux/crash_core.h
++++ b/include/linux/crash_core.h
+@@ -61,6 +61,8 @@ extern int crash_prepare_elf64_headers(struct crash_mem *mem, int need_kernel_ma
+ 				       void **addr, unsigned long *sz);
+ extern int crash_prepare_headers(int need_kernel_map, void **addr,
+ 				 unsigned long *sz, unsigned long *nr_mem_ranges);
++int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
++			    unsigned long *nr_mem_ranges);
+ extern int crash_exclude_core_ranges(struct crash_mem **cmem);
  
--#ifdef CONFIG_CRASH_DUMP
--unsigned int arch_get_system_nr_ranges(void)
--{
--	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* for exclusion of crashkernel region */
--	phys_addr_t start, end;
--	u64 i;
--
--	for_each_mem_range(i, &start, &end)
--		nr_ranges++;
--
--	return nr_ranges;
--}
--
--int arch_crash_populate_cmem(struct crash_mem *cmem)
--{
--	phys_addr_t start, end;
--	u64 i;
--
--	for_each_mem_range(i, &start, &end) {
--		cmem->ranges[cmem->nr_ranges].start = start;
--		cmem->ranges[cmem->nr_ranges].end = end - 1;
--		cmem->nr_ranges++;
--	}
--
--	return 0;
--}
--#endif
--
- /*
-  * Tries to add the initrd and DTB to the image. If it is not possible to find
-  * valid locations, this function will undo changes to the image and return non
-diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/kernel/machine_kexec_file.c
-index 0fe60907b97f..bef459287683 100644
---- a/arch/loongarch/kernel/machine_kexec_file.c
-+++ b/arch/loongarch/kernel/machine_kexec_file.c
-@@ -13,7 +13,6 @@
- #include <linux/ioport.h>
- #include <linux/kernel.h>
- #include <linux/kexec.h>
--#include <linux/memblock.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/types.h>
-@@ -56,32 +55,6 @@ static void cmdline_add_initrd(struct kimage *image, unsigned long *cmdline_tmpl
- }
- 
- #ifdef CONFIG_CRASH_DUMP
--unsigned int arch_get_system_nr_ranges(void)
--{
--	int nr_ranges = 2; /* for exclusion of crashkernel region */
--	phys_addr_t start, end;
--	uint64_t i;
--
--	for_each_mem_range(i, &start, &end)
--		nr_ranges++;
--
--	return nr_ranges;
--}
--
--int arch_crash_populate_cmem(struct crash_mem *cmem)
--{
--	phys_addr_t start, end;
--	uint64_t i;
--
--	for_each_mem_range(i, &start, &end) {
--		cmem->ranges[cmem->nr_ranges].start = start;
--		cmem->ranges[cmem->nr_ranges].end = end - 1;
--		cmem->nr_ranges++;
--	}
--
--	return 0;
--}
--
- /*
-  * Add the "mem=size@start" command line parameter to command line, indicating the
-  * memory region the new kernel can use to boot into.
-diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
-index dad7f02365d3..fdc6695e8588 100644
---- a/arch/riscv/kernel/machine_kexec_file.c
-+++ b/arch/riscv/kernel/machine_kexec_file.c
-@@ -37,32 +37,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
- }
- 
- #ifdef CONFIG_CRASH_DUMP
--unsigned int arch_get_system_nr_ranges(void)
--{
--	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* For exclusion of crashkernel region */
--	phys_addr_t start, end;
--	u64 i;
--
--	for_each_mem_range(i, &start, &end)
--		nr_ranges++;
--
--	return nr_ranges;
--}
--
--int arch_crash_populate_cmem(struct crash_mem *cmem)
--{
--	phys_addr_t start, end;
--	u64 i;
--
--	for_each_mem_range(i, &start, &end) {
--		cmem->ranges[cmem->nr_ranges].start = start;
--		cmem->ranges[cmem->nr_ranges].end = end - 1;
--		cmem->nr_ranges++;
--	}
--
--	return 0;
--}
--
- static char *setup_kdump_cmdline(struct kimage *image, char *cmdline,
- 				 unsigned long cmdline_len)
- {
+ struct kimage;
 diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-index d0bd2d0cf899..faa0f22dbb41 100644
+index faa0f22dbb41..43c0bb0ddc8f 100644
 --- a/kernel/crash_core.c
 +++ b/kernel/crash_core.c
-@@ -281,8 +281,35 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
- 	return cmem;
+@@ -15,6 +15,7 @@
+ #include <linux/memory.h>
+ #include <linux/mm.h>
+ #include <linux/cpuhotplug.h>
++#include <linux/device.h>
+ #include <linux/memblock.h>
+ #include <linux/kmemleak.h>
+ #include <linux/crash_core.h>
+@@ -344,8 +345,8 @@ int crash_exclude_core_ranges(struct crash_mem **cmem)
+ 	return 0;
  }
  
-+#ifdef CONFIG_ARCH_KEEP_MEMBLOCK
-+unsigned int __weak arch_get_system_nr_ranges(void)
-+{
-+	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* crashk_res + crashk_low_res, +CMA splits */
-+	phys_addr_t start, end;
-+	u64 i;
-+
-+	for_each_mem_range(i, &start, &end)
-+		nr_ranges++;
-+	return nr_ranges;
-+}
-+
-+int __weak arch_crash_populate_cmem(struct crash_mem *cmem)
-+{
-+	phys_addr_t start, end;
-+	u64 i;
-+
-+	for_each_mem_range(i, &start, &end) {
-+		cmem->ranges[cmem->nr_ranges].start = start;
-+		cmem->ranges[cmem->nr_ranges].end = end - 1;
-+		cmem->nr_ranges++;
-+	}
-+	return 0;
-+}
-+#else
- unsigned int __weak arch_get_system_nr_ranges(void) { return 0; }
- int __weak arch_crash_populate_cmem(struct crash_mem *cmem) { return -1; }
-+#endif
-+
- int __weak arch_crash_exclude_ranges(struct crash_mem *cmem) { return 0; }
+-int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
+-			  unsigned long *nr_mem_ranges)
++int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
++			    unsigned long *nr_mem_ranges)
+ {
+ 	unsigned int max_nr_ranges;
+ 	struct crash_mem *cmem;
+@@ -382,6 +383,18 @@ int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
+ 	return ret;
+ }
  
- int __weak arch_crash_exclude_mem_range(struct crash_mem **mem,
++int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
++			  unsigned long *nr_mem_ranges)
++{
++	int ret;
++
++	lock_device_hotplug();
++	ret = __crash_prepare_headers(need_kernel_map, addr, sz, nr_mem_ranges);
++	unlock_device_hotplug();
++
++	return ret;
++}
++
+ /**
+  * crash_exclude_mem_range - exclude a mem range for existing ranges
+  * @mem: mem->range contains an array of ranges sorted in ascending order
 -- 
 2.43.0
 
