@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698282;
-	b=eTMlYCRaUoRL8fst/55PTLR+qhPRmx4Q4QTFFdBFwrXp/y/00eGa5w0RLY+t+jNuwrYX
-	 hEV2+zuprta8TPdXjnauvnrt1FJiOrPsLSpcRA2DDVwUvl85F9XXZeSEuaETuTUhwx+0K
-	 vRTI1ItfZPdlvPeFdhnld69tYME+xXyIauqrAyJfZWr99Zw8no/RdvkYqjtRUs7JGVK6T
-	 Y7tBDaie86gHDQVl7GFKZkwPMnVn40tmHKzKMH6Gh4ZgBRq9JHGweUPfIrtlMCbToneND
-	 +w+UJJtiVRDQdheFSHgQt/4WnqDaTzfY6dQ2TgJ+ArjWUuXAPuGAl/xrBB4236Iklkw==
+	t=1796698295;
+	b=SJywizcERIxb7wibONJKvjj4XQ2ueNs2NKQRSRWIn4eMdXAoPDMGy4iqpaAKl9DFmxrn
+	 HeIBlNvpqUY+dSu93GNULFJTjfQGvux89g4YYL8QDoOP52HM/zKMXOJnu+jFfGqBFebae
+	 PuPTP9JZEp0RhaPZH7zW1q4R3NoAwZ55ZlfoEuYcjXSL+XAjsVdLAu7xnB7ODIg4f9MoV
+	 eGcdVL6Ypum5RNHcHv5VUP6Q9loRG7K3y3OVBB1at1mzOLPJ77ZnMzLvqURCz7jUWUE59
+	 fV1k18eNNYZHSTnOvQCbTmnscQnT3aaeAHtSOB5ZDEY9SdFOj5EQc4av0NsZQRy4z/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
-	b=kODiiHZinvYEQtaoyuaEoWVOadZv5jEBqd31exaNw5rFSlvj3TaVHyxvf7TuX7aN6+sZ
-	 38rCRWYyqxAIQver9wIjjEAIp99HlZqONG8obiflER872aKBTx40mNBlHpPNAhDJxbVRj
-	 RZ0ZkKoZmgfMEiE7JDQZEEXrZsRI640F5mlqm/KuvLJ+RPQ5YC9bQF+S/jjssLCbm+CU/
-	 rYLRa0/0h6FCkYeamSxrfff/M+CMtN7CRhiOv+IfKJcbbBXVqK44jHIDBJlYlz0mEuNM8
-	 ua6zSjN20Bp59MGwye2yY9V6q4V598n0aEksyVkNEtfKkLHbS/NHAJuBTFSVB7hvUSA==
+	bh=53F2uF5A3JUr1k9FdAInmIWxxLKUF++C+JgmrCes5GI=;
+	b=VtizzdJIzXE5rU6iMO/dn6wRdaOH31EVqV3y5zZDoSYp/LEtoQsp6xCmpe/raHEYQ4A0
+	 Jl04LaYDDDG66JNXFnaVJib/m8NVQvVxMOyttIp49zZpU0bsiJWW3o4289Cwl2JDhOlcr
+	 Ze4veNqs8aFfGgg+T4uoIAYDIsMsh5+Sz4CbGYGY6c7wNtnuU8DN/L06Np3r/l9wjwyMd
+	 PeR5Pw5Wb2Y5t2WPeheiChE5xgT5AEtPLS1XSchan5sOr7wxqZTmbLkRRpeyXG5lgTGlu
+	 mDVOaOZ3CxA6wbyeixlQu9EDWaVWOdC7PeUbNV+ybyEBJrxaZPE9Efyecxi1KobqCMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+paGVXH;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0biOYz0r;
 	arc=none smtp.remote-ip=74.125.227.139
 Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694CA606A32D
-	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 02:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 694CA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA6D606A330
+	for <iommu@lists.linux.dev>; Tue,  8 Dec 2026 02:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA6D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+paGVXH
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b468d0dbf2so647614a91.0
-        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 18:51:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0biOYz0r
+Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so944327a91.0
+        for <iommu@lists.linux.dev>; Mon, 07 Dec 2026 18:51:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698281; x=1797303081; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796698294; x=1797303094; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
-        b=h+paGVXH1edj+KpCV4x5gnSJiqTUmCE8023ZRX2vsZB/4iQnYDMzItqWemKrkaSDzc
-         pX7b7qTe810Z8ZgnjVBXufaHkk23mLe7RlTpjEjOQoQuItNqPMcpBpFEkduK4ikHDQqD
-         1P0q/EG7+FrpxTdB4CWb5gwTihk0Nvtt0aRao545E2vNw4434Kt+vCvfH6oCfiEWSdDf
-         w+GYuzUo1HDWx5j1brL6mDLkDBCwz2dfvY4kmXrWk6VPRJ2Wqkqlh5YnycoeB5BrYkIA
-         MVaqWBhyYxvbnRHKtw3smgDcp8Zork7/O+nROVHcGycwOxD9QusJFBhKaR1ICkS4XLFk
-         OIPg==
+        bh=53F2uF5A3JUr1k9FdAInmIWxxLKUF++C+JgmrCes5GI=;
+        b=0biOYz0rNo5Z6iagObSKuJi1tbv7GtUf5PX0ac0HZfVjyahYZQFofNft4ICh4+RxTF
+         KmONgVidZQJtxSrfgB6Erj0v3fUuuGrBDXsYoifB34kdnFu31Kv83e675+G06Bf5HtJW
+         GEc7i3cOkmj2fHOYU7yqk7Mxd5DdFddenIqV/XlfM+yg+svGo4vlSWrqW73MMvjTkZmh
+         Ep3e02taRwiTiS9CleZMLAELIdtJ7yb8Oj3Y1b1xpdAOwhfo4m2+0r0lzXqnBUNqtDoD
+         KTb7nIIpxKX5qg9W/R7jYCU9sg9WgGo9LRucS71LJNyOy95RxlJIYpTfVnjj+5d6aqcu
+         Ywww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698281; x=1797303081;
+        d=1e100.net; s=20260707; t=1796698294; x=1797303094;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
-        b=Pj5vH4Hj424FVH92G1cJu/gGzJn0+pFZXiOWqsEtxF3bnhR4/mN31HZiwDPYfALZAU
-         c7x/eYjZDiInpqNtzArToQzTOa6y0hViyru9pVQ16whGFF77kPELKVX3/+zD9Zg62gtJ
-         3yYQjkWBnF1YTDLJ6mUXN6HuX9/yvn8GbAvizJkfcnxrgGtClCWZYe8WEx+ugEbXrd0/
-         W/zuHua8p7icIlDN1mpT3NiI9FkGhcOoG6h9ZDChwZ9BGWAKsKyt2q5P8k4oejN8qT0t
-         ksRE2rdT2r2Mvwg3pTa5wtW6+qFTtAOY0yJ0RnDqpq0nn0+jCmRSbDuF+eyr5QjW08o9
-         KIYA==
-X-Forwarded-Encrypted: i=1; AL+hErGheEQanm+7uEt7S8UcJpqUKC4RdB/YCG9WbnAL1PdjB7mhDrUMM+8WLgqy58fG6tyPOwK+8g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG0QlxQpS9210yof+u51FqLuzG11PMzPQXcyM5+RN7torJBYugS
-	1wR0fx1yQkcciHze9s104sOZWSHpeQhBXgsyQISegf466/7iPMtKnbIY
-X-Gm-Gg: AZFdTZfOYgvtiNui5g/j0ONNgyIZL9eddL/zfUvYkcPXXdzafVUfyI0l6r2crIm7aKu
-	6NpZpO33CcmCA8fVEycUpK4bZjy2rffy/ouNxN+/qC3tccWBbYiHqEC2ZFzYqKDHFo6gCLcOLfK
-	iprzg940BxtIWUANGBHg8FdzWHMOh2/ZSdCkM8f1nxz3od1MKltsF5sgmV2ptNe+RfzM4M7Nzk1
-	cyJ4ngtzRz9Yys+6Hj2IEceTDCI1b/hv73YbgdXkOkdzB6Veu0LDidMu87xS7ow7kxiSYFRUpiJ
-	VbEzgJ25mj2h0syTDnFNFvc3qdzHYpX+TBNT+WslBa/UmI+NmCx/PpO1eA7jCJNcIshHgnO019p
-	kgTuir/LJKnuFWm4pS6WXrshwZYwtrQilWSY9hh//af9W4Kaqs8r0DRGNk7AFabJmfhxZE34mFj
-	13JXrqPcsmY/fNQbUzKZ2X/ZumkCggxGB/ijGVjKyiS4B0luMLzYg04jvOPLD4PNHCQMmETHU95
-	ufZLv80NZzRA0N23Jy+Wn+WdUVTHoT5f0uqtvgsyKunD5AS00Z48+funVPAbuqwz0iJVxk7FNe0
-	Si/rWyCmvTDsKuNlxv3C8BSu3+jFl3hvOIYCe9A+4Q==
-X-Received: by 2002:a17:90b:578e:b0:3a0:516d:9f88 with SMTP id 98e67ed59e1d1-3b5e064cb37mr10708366a91.26.1796698280785;
-        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
+        bh=53F2uF5A3JUr1k9FdAInmIWxxLKUF++C+JgmrCes5GI=;
+        b=uFSGYyUWcwR1vc0lupBO5gpLs0E+p/TaqCumriDqKaWezjKjO7yNLENNTp4kAM9f/+
+         Vb9NnIc9sLn6nJtmFQTFU1a+B8U1vo2nDJR2cVRd78Fdvy2seTtZ81OaR5fhjJ7Chj8E
+         T3U2BwWc3zMuTtdf4BUNEBdIIz3nMZh92SAE3P7ZNw6GS0DHMY0hSMoQUhHoc0cfVtQg
+         Sx3iKVJabZfax3ZVm2ATeEWyPj5Ft1mIdmYo4pexJWhJSyd4kTKWlMn8AUnMqKj5JbZ8
+         d6XIxD8/cQSdM0BjZQSBd4+12xTxxpL6N5LwG+zqpsHBN6xiwBYG7+bLtNzxPrLlCBY5
+         Ml0w==
+X-Forwarded-Encrypted: i=1; AL+hErH0cQkQGUuMX4BKLYBEuSmY9jutbi59ZbZu8bpSOhy7Pfe+CPtUp7Pjn8Bqt0Gsi4plkZnoqw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHVng93TDbxKpBSDlB0qllfoV5IbQPrNRLE9GvHJLcwYzyddobF
+	ha6X1YajVOGMcwr0EToL7rUr6wImnHsI6bta4xz9q/ZS0TJqQqXsGHye
+X-Gm-Gg: AZFdTZfPtX0dZmFamKY3DPnw+EWSAFvt0/D3QNcW7p8Kr9GQ+yysZeCZXNL10EwEfuP
+	hYWC1CNJHLxVawCvuAhnh8YgfH0QKV1JfXW1/BnaNIzLVqVvxSdSFbogesWwpXNHEV1czQjtOhl
+	AGD+toEgVPp22JiRUjQeP9bsugNYyj9UtYSQmowYViGzv9dqGxvOM+2cAmv6dms2cm+71hO24MG
+	N0/QrTCWBuZxkg2etM0j0f0BWoAzIEhUAA0f8cDLJ+Fkk+hmk/ZbFL3ShMKEFQrgNSA/9m1bGVW
+	7SPCbQ2Zg4dxB1bEtlBFLkDxRfLsmIaJYLKcKbjr3zEltrLJlmnU2t3KU0HLP+f77afTz+LtgiR
+	FjQDZAY7sRXkTFUQc5z84247lRw74l0tTmPFa3WYUysauRqgLkArNQZa8icnls5JJ5cMSfkq4S7
+	LsbNaBOnc8htFbm8VHwtvyTeFynrGSgtIT8aKLZnVZNRvI7I1WHpLdQjtnjirRTY5uMqJ81q14d
+	FHK0omQqV9axED8H8a/MjebVPE8jRD+RTFqKkXXTz50rUOcwYkX74LUyorVDsjPh11mxj3pEm/f
+	dk9UiCeUIUXPVV3cmNtcvUYj1JRLfQPA989HHa6xew==
+X-Received: by 2002:a17:90b:53ce:b0:3ad:eb15:aed9 with SMTP id 98e67ed59e1d1-3b5e0536f8bmr11213344a91.9.1796698294473;
+        Mon, 07 Dec 2026 18:51:34 -0800 (PST)
 Received: from intel.company.local ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.51.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.51.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
+        Mon, 07 Dec 2026 18:51:33 -0800 (PST)
 From: Wandun Chen <chenwandun1@gmail.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -113,9 +113,9 @@ Cc: catalin.marinas@arm.com,
 	kexec@lists.infradead.org,
 	linux-mm@kvack.org,
 	iommu@lists.linux.dev
-Subject: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
-Date: Tue,  8 Dec 2026 10:49:31 +0800
-Message-ID: <20261208024932.2843062-8-chenwandun1@gmail.com>
+Subject: [PATCH v11 8/8] crash_core: skip MEMBLOCK_NODUMP regions when building vmcore ELF header
+Date: Tue,  8 Dec 2026 10:49:32 +0800
+Message-ID: <20261208024932.2843062-9-chenwandun1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208024932.2843062-1-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
@@ -132,70 +132,35 @@ Content-Transfer-Encoding: 8bit
 
 From: Wandun Chen <chenwandun@lixiang.com>
 
-Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
-kdump can omit them from the vmcore.
+Reserve regions (for GPU, DSP, ...) carry no data useful for crash
+analysis. Exclude MEMBLOCK_NODUMP regions from the vmcore ELF header to
+reduce vmcore size and capture time. crash_should_skip_region() now also
+returns true for MEMBLOCK_NODUMP.
 
-The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
-or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
-ELF headers do not pay the cost of splitting memblock.memory entries
-at NODUMP boundaries.
-
-Mark the regions from an early initcall, after iomem resource
-registration, KASAN initialization, and arm64 pKVM setup have
-completed. This addresses the boot-time issues reported in [1].
-
-The main reason to use early_initcall() instead of any other initcalls
-is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
-to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
-which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
-as early as possible in the initcall sequence.
-
-Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
 Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
+Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
+Acked-by: Baoquan He <baoquan.he@linux.dev>
 ---
- drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ kernel/crash_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
-index a5cd8c2fffc3..4c1ae270814e 100644
---- a/drivers/of/of_reserved_mem.c
-+++ b/drivers/of/of_reserved_mem.c
-@@ -610,6 +610,35 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
- 	reserved_mem_count++;
+diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+index 394a0bbcd01e..edb3947fc313 100644
+--- a/kernel/crash_core.c
++++ b/kernel/crash_core.c
+@@ -283,10 +283,10 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
  }
  
-+static int __init fdt_mark_reserve_mem_nodump(void)
-+{
-+	struct reserved_mem *rmem;
-+	int i;
-+
-+	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
-+		return 0;
-+
-+	if (!IS_ENABLED(CONFIG_KEXEC_FILE) && !IS_ENABLED(CONFIG_CRASH_HOTPLUG))
-+		return 0;
-+
-+	if (reserved_mem_reserve_failed)
-+		return 0;
-+
-+	for (i = 0; i < reserved_mem_count; i++) {
-+		rmem = &reserved_mem[i];
-+		if (!rmem->size || rmem->dumpable)
-+			continue;
-+
-+		if (PFN_UP(rmem->base) >= PFN_DOWN(rmem->base + rmem->size))
-+			continue;
-+
-+		memblock_mark_nodump(rmem->base, rmem->size);
-+	}
-+
-+	return 0;
-+}
-+early_initcall(fdt_mark_reserve_mem_nodump);
-+
- struct rmem_assigned_device {
- 	struct device *dev;
- 	struct reserved_mem *rmem;
+ #ifdef CONFIG_ARCH_KEEP_MEMBLOCK
+-/* Exclude NOMAP regions from the vmcore. */
++/* Exclude NOMAP and NODUMP regions from the vmcore. */
+ static bool crash_should_skip_region(struct memblock_region *reg)
+ {
+-	return memblock_is_nomap(reg);
++	return memblock_is_nomap(reg) || memblock_is_nodump(reg);
+ }
+ 
+ unsigned int __weak arch_get_system_nr_ranges(void)
 -- 
 2.43.0
 
