@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806587;
-	b=1sckfIkzQNpD1KAJaYK2AXb07g8U48aHxA1nfAkOyr+JVKeb8sAt4sL4zy6tDz7eM0rK
-	 4hf7lb2jCAwFHuV96+wTsQYQy/STcW4mjKiGrgDqM96A4wcw2l4Jy+V4Qq3NygKX0/Qmc
-	 aPq1r9DM30FJCmaS0aDsFmUc11GftptwS4bHMWlbN6Jtp5535uJDby49pHqSQtGsDjjXC
-	 HLLiyFnVG7ozEyQaHtL8h1fb7vRibYdsWjPT2EqnDfbn8xM+TqN11CKo95tLmwnpDmhXY
-	 dc2hrX+6WcMpxPBZGnhaV0+aUJVuYv/Z6gCJdFghQmXwFNRnkgYmokt6U72LZD92mLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806587;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=E2MFn4TzrQuxzWQzlO0/77U7XvPR0mCxv0VMLvSZFmI=;
-	b=dQ5FhOHSDn1UvSENnbHPYWpkdAVx/Z8duG1j906e28YA0NIb8e8gN8LuHzl/BYFmxBzu
-	 6eCMg/dUU2mhaT/RFYIguDWdqlkDNZ+538pzGGjjSXA+cCW1/9PmX4WEZkp9J7Ia/1Wnf
-	 mgPPa6aEED6dAB9AGpfU65vLu29dT/AZjxlWoMtnkCQ1LEuy4OtozKohT288nnTB9NVxI
-	 fjnDHnEwTdUKT9MJ5muWQOGgiKMKKM9Omk32ipWVjM41PgkNQ0dcTDUuTE2eggk6lHicl
-	 31wmhykhiGgPSjMeTYgZXTIWsRMHh/FOS34reJ5ikaUIzbKLksOQvAQtHkzdAUnTs2g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fmEDba6E;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796812292;
+	b=VTx2SyQyGS4zMFYtUWQ1sAWbHgSg7pCeQM0eP+zQvmxiE8N4BPzr/KwqzT+9VLDZYiwB
+	 tVpAaFveihIWRhSKaLhsYlWA+S1usaZzDdZV5kos0oPSeuDFAIpuKL/FNrndj/oHurAC1
+	 0hvfo4jn+S9W2rOQfZMBPmCUykaS21eIvXqeeCjxB5bugmh6IUnePuBYP3wEmswk0Sw6L
+	 gq3WzH5ENJaCkUX8CPZNdFcBgpcrgflODJxT4G59oWlSGOULk/crMhYOTvA4PTxV1iSDe
+	 8E5G9z+1rG07gu7akQwQOFKVaWJUHKtMA3DwMomgG3Jtv+ElHR64GvdBSy+hvYHVMIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812292;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
+	b=jKTW3Ptyd1aL6GQjbB205ELGMffsWcbVXUhQ/SLT2kzWQp59sObDZNMVQUUjp3+wDzQu
+	 oNK0iliZQPObMw7nlhINHU2V2VH4csnbbWQ6G/inm+Z+t2Yj7g/HlfcTRIdf9bOFyAsug
+	 XKTTGzuaQuFBSdQS7moefIgmxh+WQ6jglSp6Cmrmk/uWjn4k/Z4LrA6c257jg5KQG+0ZY
+	 v/IRTpvPS2+JbjAVYWbiQenljl5da3eO0q9OpBllmWbNNsCVvgu1ENS2pU9COakbAGmot
+	 myVOBmwQd0RvyuTOW0QzypHI3mddKDjkZn088cEbLYIIp9JYkQa+NrrH9Eew/R4Ntbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5821E606A335
-	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 08:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5821E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54AA606A33E
+	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 10:31:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54AA606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fmEDba6E
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209085624euoutp02ef21442f9bf1e8dda262f4860456fa27~vihGMMPNf0853308533euoutp02q
-	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 08:56:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209085624euoutp02ef21442f9bf1e8dda262f4860456fa27~vihGMMPNf0853308533euoutp02q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796806584;
-	bh=E2MFn4TzrQuxzWQzlO0/77U7XvPR0mCxv0VMLvSZFmI=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=fmEDba6EV96PX6zrL2RiC7xxNHDu9jBHH2NyQQoDgS/75s4AtmnB+EzoIxAI9dIEP
-	 V4o80/0e2pBKiqU0svAu4Doy6L3KtGqVHAW0yJlLg3dYNdf9T3pQTIGI45ccR6Sv+w
-	 s6Q80D9TuqQmPJ59+RfAJnVWgsZgjvfyvDgks5Sc=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209085620eucas1p1206e25a6d333a064cbd37567f5f2d5c7~vihCwwvXL3234732347eucas1p1s;
-	Wed,  9 Dec 2026 08:56:20 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209085620eusmtip1a3d82e0de04e2c2356154660e87d884c~vihClT55s1930619306eusmtip1N;
-	Wed,  9 Dec 2026 08:56:20 +0000 (GMT)
-Message-ID: <61285e70-7160-4902-a54f-b77f2aa8a618@samsung.com>
-Date: Wed, 9 Dec 2026 09:56:19 +0100
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9DDCD2001F6;
+	Wed, 09 Dec 2026 11:31:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796812288;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
+	b=cPSBwCet7PCfwePOGa6LQ+do9E4cPa+nmUBQ1k+PPtzzRa1U2jWy/7OJ/6BZnmS/tF6LMI
+	lcqfcBGZXDr0kdPjF4UjkKdYsTOylpmJlRX2OIs17GGvg2KBUfZVbI9mZH/p5jN59ssc18
+	sXfDenWHZmn6Ii4z2e36PK4rBvlY3SfW7tG3jZMG0tIC3slm+z1cWOcmZIe7wqEV0VVHyE
+	bqGXxxDzqDfusvgYwVnCEkGUvQGluOAD643WEHmyVnketbFj4ifDqXGJB6CB1nJK4AWK37
+	0sVxjJPw+N7xD6dWlMXQaDd4bByue7VXxtVe1qHJ+JOI2BJHF8g+OqRp99hwvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796812288;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
+	b=d+d9ToxiY7FPfCdO5eNTtzqE0LTVT0l4oyGzwHBcqDz+bbEKJ0yQkzQcltgn6NvVqNT5vN
+	moTbkzuY6A5o1x/Z67OaUQL/1DzSXeug9mKKXbEsyfFUF2H0d/LEfqy92iIg60YKzcD0PX
+	rEeh0+VDS8iAeKke/KYSB7sd/GUOB5M4xdEKwNJIKh600LcAS5Yb0TsTj9U5UoucoixMSi
+	BuPxJ7zRSvjs44AfzGQM9+J1a/dQSfd6AAlLLT/7VcgiXo7OFEdSiassqqNtCNwSYpv4lg
+	WfMlwz5Pzr5w4XMVSeBRRYydqaBcr1147sl94NkVVG9M1jdgufQ5J8BI8qvyyw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812288; a=rsa-sha256;
+	cv=none;
+	b=CueugkIaCjg3pL1IzFwTVN1DEedxxkDuj6F2XkubhBH6LNa6tRZzjk0swmTP8nvgA5zv15
+	4rseqXGL8M6ZBPH00cIBMK8A4Censm+xHsbj3IPEKPGcAZ/pJzS/gdi59E/01HMCTFg4zD
+	yC67JVNmO2I82oICW/BHuMwSRkcNBj5EMr9/FEp158bnTgqnYlYWF2mcdl0/DbP4Qcj/tx
+	vmlwV/UXDD90XZu3JGE4fdsTrjBjwKf1NMtpTFzm0dX7w3ObTNCn0SIyY+wHQg5K7kOEMT
+	o3buy/Au91FafCSpTIT9v6UPf1BV2/gOeF5kzYI+cbe3FjL1Oi/jC6U2gAAhHA==
+Message-ID: <a96fd94e13b6e0ae832fb0b0bbd8d3023321b969.camel@pengutronix.de>
+Subject: Re: [PATCH v4 10/18] media: verisilicon: Acquire the reset lines
+ only while using them
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: aiyengar1990@gmail.com, Nicolas Dufresne
+ <nicolas.dufresne@collabora.com>,  Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>, Mauro Carvalho Chehab
+ <mchehab@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, Nicolas Frattaroli	 <frattaroli.nicolas@gmail.com>,
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>,  Ezequiel Garcia
+ <ezequiel@vanguardiasur.com.ar>, Hans Verkuil <hverkuil@kernel.org>, Boris
+ Brezillon	 <boris.brezillon@collabora.com>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
+ Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>, Ulf Hansson
+ <ulfh@kernel.org>
+Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
+	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>,
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, Sascha Hauer
+ <s.hauer@pengutronix.de>
+Date: Wed, 09 Dec 2026 11:31:28 +0100
+In-Reply-To: <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
+References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+	 <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,45 +109,57 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] dma-contiguous: reject missing and empty CMA cmdline
- parameter values
-To: Robin Murphy <robin.murphy@arm.com>, "open list:DMA MAPPING HELPERS"
-	<iommu@lists.linux.dev>
-Cc: Yajun Deng <yajun.deng@linux.dev>
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <21fc9b85-616c-498a-b8ba-19ed8e383e95@arm.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261209085620eucas1p1206e25a6d333a064cbd37567f5f2d5c7
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921
-X-EPHeader: CA
-X-CMS-RootMailID: 20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921
-References: <CGME20261207082018eucas1p1c13bd45fc817a2e67cd56979be01d921@eucas1p1.samsung.com>
-	<20261207082006.2889138-1-m.szyprowski@samsung.com>
-	<21fc9b85-616c-498a-b8ba-19ed8e383e95@arm.com>
 
-On 08.12.2026 13:26, Robin Murphy wrote:
-> On 2026-12-07 8:20 am, Marek Szyprowski wrote:
->> The early parameter parser passes NULL to callbacks when a command-line
->> parameter has no equals sign. Passing numa_cma or cma_pernuma without a
->> value therefore causes a NULL pointer dereference during early boot.
->>
->> Reject both missing and empty values for all three CMA related
->> parameters before parsing them. Also rely on the early parameter
->> parser's malformed option warning instead of printing a second message
->> for the 'cma' parameter.
->
-> I suppose we could allow bare "cma_pernuma" to mean "whatever the current default CMA area size is, make that per-node", but then again if nobody's asking for it, meh.
->
-> Reviewed-by: Robin Murphy <robin.murphy@arm.com>
->
-Applied to dma-mapping-for-next.
+On So, 2026-12-06 at 05:57 +0000, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
+> AV1 resets with the decoder. Get them as released exclusive controls and
+> acquire them only around their use, so that the IOMMU driver can
+> deassert them too.
+>=20
+> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  drivers/media/platform/verisilicon/hantro_drv.c       | 10 ++++++++--
+>  drivers/media/platform/verisilicon/rockchip_vpu_hw.c  | 12 ++++++++++--
+>  drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c |  4 ++++
+>  drivers/media/platform/verisilicon/sunxi_vpu_hw.c     |  4 ++++
+>  4 files changed, 26 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/me=
+dia/platform/verisilicon/hantro_drv.c
+> index e268858269ff..26b273cd339d 100644
+> --- a/drivers/media/platform/verisilicon/hantro_drv.c
+> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
+> @@ -1233,7 +1233,9 @@ static int hantro_probe(struct platform_device *pde=
+v)
+>  			return PTR_ERR(vpu->clocks[0].clk);
+>  	}
+> =20
+> -	vpu->resets =3D devm_reset_control_array_get_optional_exclusive(&pdev->=
+dev);
+> +	/* Released: the IOMMU of a core can share its reset lines. */
+> +	vpu->resets =3D devm_reset_control_array_get(&pdev->dev,
+> +						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
+>  	if (IS_ERR(vpu->resets))
+>  		return PTR_ERR(vpu->resets);
+> =20
+> @@ -1309,7 +1311,11 @@ static int hantro_probe(struct platform_device *pd=
+ev)
+>  	pm_runtime_use_autosuspend(vpu->dev);
+>  	pm_runtime_enable(vpu->dev);
+> =20
+> -	ret =3D reset_control_deassert(vpu->resets);
+> +	ret =3D reset_control_acquire(vpu->resets);
+> +	if (!ret) {
+> +		ret =3D reset_control_deassert(vpu->resets);
+> +		reset_control_release(vpu->resets);
+> +	}
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+This doesn't seem right. The reset should stay acquired while the VPU
+is running, otherwise another driver could assert the reset at any
+point.
 
+regards
+Philipp
