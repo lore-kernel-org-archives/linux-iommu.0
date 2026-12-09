@@ -1,49 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827094;
-	b=4TRUZhDOkF3ya+rFC5Gb72WbyzCuOxxe5kY8dFr+2lzCSNHr54kUUM2He+EZ3rHk9Xpu
-	 vkbScdK6CqhTcqtkZomyY7AjA/7GftTaMYO6Sl7yX43qvLzYsYU5KmBEUWRJx5KYTCSwQ
-	 Fd9t8G0YU8P+QRUhc0du6yCBoFQtYr2n5a8UCb2CHyzCVckPNoUS1Aysxpc9se3yDYqpe
-	 FiX4tpvkl6EnaNAfgG87TaN7jV/Own9DQQJDcJSIIbGdPF07KK87+Io7RC6CLayoTTg6A
-	 OF72/WQjWYyM2LRkEmmeP+jyMbmT4v+aZzK6fqaC+UN0DUXluU+Xhrv6S6kYtrIOzcw==
+	t=1796827782;
+	b=MHhs+OQ3GbSd9muxoU4/Jhp8RK1TqbrlSXro5YwkIuteXA7s9R/9YLr5rr27CGQp+33t
+	 oWEnbwi//8TWIyvXqUtEFB89pvqFXlALn4XwPt5cCj2IankKxIky8nd9lMf3Pod8516w/
+	 IQ6D5efL4URwJuWxAHNAQlW0dmSNl6uz6PS+D/moYNJzrnjXfyWGp8ZcA0STtrQX62t1h
+	 AkippNoCI7x0bahbMQbY9H/yJ/8oVeNLjKm+A/ATp0TfxCBDRZuA2KINg0APnJuII+0O2
+	 2i1sgcAjOrYT2OocH8KgiMD0+2UYYPd4iclMGL/A2LtR/6uDm6hbWUi/4sProoXZ9bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827094;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=o3UHEwY3wDaWXb9CVfxJV3uaoAChQWcOv6Eie31Sk2M=;
-	b=lsBNbsz9DB4wUZiqEqG87MFdPeEwRugTGOQpKRSOeWz7sKGXI0/GxTbn5Bs5wq/fONR0
-	 gT2yH4yDTFvrB6Ju+TokjoT6nqE6FLIRVlxpwZfuWmza40WOYBcK8t+D0RW1loFELjj3j
-	 Vs7PNfRA5aaoV0uStl7DaAcoiLbmdC2/SxCpQejU9XzoXg9IC4XuKQIeGZNdRv1jiuB4y
-	 GH+pV5ACdg5plyudtMr/qhvuFpKslXU2byRuqwqn0QGiAh6EfOGHcA0zcr46oeEjPxQs5
-	 HVS1EuRYI+mgGFSrllvov18ZEOSAMgAqNbzMHM8zyo+Rq0XQzIoTGLkZyWv5jdAo10g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=V2cnjaWcxYm6KG2QlZT7fFHWDO/aT1cW6tBqZ9dqrC4=;
+	b=WXr9nN0+TPff/HCPrzCVZiR2PB8B75Mz7k4XdPXBihrJRcoRXnHi4Lk2SlBSqBROg+aO
+	 7KNpgTEpcrJt76xjfNI0j2Dh7y8ufBSDeu0/RgesYKdtAizPcQ9ZhYJAhrYZpBS4AuZTi
+	 rJ6KV40Dz+V62TZKA9vUvkdxID/hOFA2JftHBijyB3sShyiMjGCuVo+4ZmFhLv5zLKX9j
+	 luex/5xUF2tpnWWmmBdw+Hngtz/MhM0MPvT54iR7yO1I5WT3sK/iAmLT8HBTS7QGckohu
+	 YFw4IiSD9DP0WKtkemYRTg0h+/E6+bjyf1nLlUAOin2RFpE0og5wPGWDsTF6J4qt85A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4A53606A32F
-	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 14:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A53606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ZxT+GUbG;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D71B606A32D
+	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 14:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D71B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6B801476;
-	Wed,  9 Dec 2026 06:38:09 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E1CD3F7B4;
-	Wed,  9 Dec 2026 06:38:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796827092; bh=eyJrHOZ2argEQhQLnlPcM4KroSb9Y3b3Cxx+wYQ7PRs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=HV6Bq2+iwSxjWzDukhQeFO5S7fB+B081u0wulRLXmOIaBaWZ9mVFAP8bLjIGJFcfw
-	 lgIjV3ocoIv4ZDoxy24KPjVHVkTMsXmfEERbPFxognR2IIfLKB1gSko57Np0+043wh
-	 gUBUgek141wW9lambsG4LV8UK1uygG2h2NHksDAk=
-Message-ID: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
-Date: Wed, 9 Dec 2026 14:38:09 +0000
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ZxT+GUbG
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55d3563e50eso10899511cf.0
+        for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 06:49:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796827781; x=1797432581; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V2cnjaWcxYm6KG2QlZT7fFHWDO/aT1cW6tBqZ9dqrC4=;
+        b=ZxT+GUbGWisZ0UlqmwWOiDG8dugtmdS1i2nLUj4Dmvlvxf+b+dTl2zxsO9zHgqpVbN
+         ET/lEoMXVQ5x3PG6Ph/jDhSYoL7fZpAAfFHIpMFUGWBQbrNWR110WeOBpe3EospB0KvX
+         Dc+av+Teokqr8ZleBEtEbfesLY3YgGTjBJq28ezanlVgPOZK8i/+fWvNhDKx1LCDpM+z
+         Hn5/JX8PqFsF1w72I5/Fv0qFNsNfGVmeb6MxipatIrJNQJRxJvEr68DnWEJaMslapWAi
+         dxkc8HmR+IVkQx4XpPrhZEhsAOLnevT5P2shHAOIIz5JJzX2AtTdA0DId8mx/BJmXSfY
+         K45A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827781; x=1797432581;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V2cnjaWcxYm6KG2QlZT7fFHWDO/aT1cW6tBqZ9dqrC4=;
+        b=Vv4ZMHUIWytMxL5WM6fDvmbF2OiK3uagnSPhn0OirK6R1ZxanSov7F8xlK5mXSId5J
+         qTKbHc0zdHbpA4CDaXmXxGhB7kMCPnjoo+cGn7WpyxtWdxqO3Jr7m/JcZNIUefy3ikRX
+         LNH8D+wSg4kFekJ+inO3yJakanecX6W7bpXRsnmSVRwEaM7LzZijNECKHsnv9Qe29vgr
+         eK3ylL6O/ZySeoqKT8J8J0fUnvsJOBDIVkSoIcFK9ZE51bWV4zY+neyW0L5YBOsMZjXk
+         tul1nGOsuWL0gx2rGKdljLBtt3+Jw7rkbHt0SFFiDHiIVARxAIgDXhzXYwuZOaOgpPce
+         8cIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhiOYqCXQJ/YScrJcTHgoVHPxzWODWpKk+s4i2UpljfJI82ac2UufeXdkcGLq0CQ7YI4vp3A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9+3a0yxecXhWS0Un1hWpOYe5Fzr0w2K0+Bry1cjLg8Zasq0yxZ
+	CcPhUvLpz3yeBrXS8jh0k2Ecwvyy7BDfKHKLT03WIEPohCCa4tKiCP+Cl6Am6luxAXM=
+X-Gm-Gg: AZFdTZfVxpDOuY3PJMaMST5/CoH1oo/tUzpLyCFvN5R/wFAIDjwKH2Z6b/3bmhjA6Fx
+	vaDfzmswZOL8Qk9jCTRTgcUi2QAyWW3ed4RdzGd15/xJDJQO5tz1G+RAngwL0uZ21QHCFpy3hq5
+	0mvKY4GCke4vj4qcL3kr6AwMQi4Ddxh0QqAD+a2pvpiCjEzVl66pIQeD8j6DcoKGoumPXRTygqc
+	UTRc4gEStk08dRdwCwwYYpa1+T0reMPtXAykq/Nj45sD8WU8gAaZogGcjl1Muk3I5CwhRj6ArZJ
+	CLmPXJVQZq02smYoQZCzUOV+mLnks9ClqCkU/nuoZSt8Y2A+79R5NrZ6nb9UkbaUvPvCnxUgpQi
+	mQRjfhGyy+1DPeLVRJgpfXN5dfCJdqClaSisqMFxo94QmSnHVosm2n1cAenw9pTLSkpCSRKaa/O
+	BWv7E2tEodJI1+qjBWQ6Xv9ykzEl0d6az1wdAoCO57hHIFPBLMs5WyX94uyKjWOoEfZLdvrzazo
+	11GUB5Q4FxPLgYUkKhC6lvF8co+ngUhMQyDlsxhH49d8MEUsO6tYaDSPkcZKXiHzXVJNSGdG+zC
+	736muS4nnTHkaaZPWQ749JSjHDK2gDLCys8q//9TM6Ivr2Qtr+dVvQ9OO+oWhHvTXrnWhRoprBy
+	snqsFPcrq
+X-Received: by 2002:ac8:5d4d:0:b0:55d:bcec:fd23 with SMTP id d75a77b69052e-55e7d93f207mr40535451cf.10.1796827780990;
+        Wed, 09 Dec 2026 06:49:40 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c4a1a34sm22899731cf.24.2026.12.09.06.49.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:49:40 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xbIzD-000000074Sd-20Yf;
+	Wed, 09 Dec 2026 10:49:39 -0400
+Date: Wed, 9 Dec 2026 10:49:39 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Pranjal Shrivastava <praan@google.com>
+Cc: Mostafa Saleh <smostafa@google.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Daniel Mentz <danielmentz@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Logan Odell <loganodell@google.com>, iommu@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/5] iommupt: Introduce IO page table shrinker
+Message-ID: <20261209144939.GD1074888@ziepe.ca>
+References: <20261001230219.818128-1-praan@google.com>
+ <20261002150844.GC3481470@ziepe.ca>
+ <asMuigioXmHZmjO2@google.com>
+ <avG97sxE2NFZFtvE@google.com>
+ <20261109145250.GO663069@ziepe.ca>
+ <aw2Xw-YHULUaP3Iy@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,162 +111,30 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
- syncs
-To: Marek Szyprowski <m.szyprowski@samsung.com>,
- Juanlu Herrero <juanlu@fastmail.com>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
- <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
- <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
- <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2Xw-YHULUaP3Iy@google.com>
 
-On 09/12/2026 8:11 am, Marek Szyprowski wrote:
-> On 05.12.2026 00:07, Juanlu Herrero wrote:
->> Partial syncs may search many hash buckets. Track a conservative size
->> bound per bucket and skip those unable to contain the requested range.
->>
->> The bound grows on insertion and resets when the bucket empties; ordered
->> map/sync/unmap lifetimes keep it conservative. Bucket locking orders
->> updates even when later insertions do not change the bound.
->>
->> Use the full lookup for overflowing ranges and retry failed searches
->> that skipped buckets to preserve diagnostic selection.
->>
->> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
->> ---
->>   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
->>   1 file changed, 47 insertions(+), 9 deletions(-)
->>
->> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
->> index f5605ac800fbe..e9d72e7dc5e82 100644
->> --- a/kernel/dma/debug.c
->> +++ b/kernel/dma/debug.c
->> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
->>   struct hash_bucket {
->>   	struct list_head list;
->>   	spinlock_t lock;
->> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
->> +	unsigned long max_entry_size;
+On Mon, Nov 30, 2026 at 03:35:31PM +0000, Pranjal Shrivastava wrote:
+> On Mon, Nov 09, 2026 at 10:52:50AM -0400, Jason Gunthorpe wrote:
+> > On Mon, Nov 09, 2026 at 12:34:54PM +0000, Mostafa Saleh wrote:
+> > 
+> > > I believe there is a value in supporting other users beyond IOMMUFD/VFIO
+> > > (eg. DMA domains) or even outside of iommupt, I haven't investigated this,
+> > > but it's worth looking into either integrating the "iommupt clean(gap)"
+> > > idea in the IOVA allocator or more generally rely on refcounting +
+> > > shrinker (or other method).
+> > 
+> > The main point is to avoid the refcounting because that is going to be a
+> > perf negative for everyone..
+> > 
 > 
-> This should be u64 probably to match the type of entry->size.
-> 
-> 
->>   };
->>   
->>   /* Hash list to save the allocated dma addresses */
->> @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
->>   						   struct dma_debug_entry *ref,
->>   						   unsigned long *flags)
->>   {
->> -
->>   	struct dma_debug_entry *entry, index = *ref;
->> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
->>   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
->> +	/*
->> +	 * Wrapped ranges and misses after skipping buckets need the full
->> +	 * lookup to preserve diagnostic selection.
->> +	 */
->> +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
->> +	bool skipped = false;
->> +
->> +retry:
->> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
->> +	if (entry)
->> +		return entry;
->> +	put_hash_bucket(*bucket, *flags);
->>   
->> -	for (int i = 0; i < limit; i++) {
->> +	for (int i = 1; i < limit; i++) {
->> +		unsigned long max_entry_size;
->> +
->> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
->> +		*bucket = &dma_entry_hash[hash_fn(&index)];
->> +		if (use_bound) {
->> +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
->> +			if (max_entry_size < ref->size ||
->> +			    max_entry_size - ref->size < min_offset) {
->> +				skipped = true;
->> +				goto next;
->> +			}
->> +		}
->> +
->> +		*bucket = get_hash_bucket(&index, flags);
->>   		entry = __hash_bucket_find(*bucket, ref, containing_match);
->>   
->>   		if (entry)
->>   			return entry;
->>   
->> -		/*
->> -		 * Nothing found, go back a hash bucket
->> -		 */
->>   		put_hash_bucket(*bucket, *flags);
->> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
->> -		*bucket = get_hash_bucket(&index, flags);
->> +next:
->> +		min_offset += 1ULL << HASH_FN_SHIFT;
->>   	}
->>   
->> +	*bucket = get_hash_bucket(ref, flags);
->> +	if (skipped) {
->> +		index = *ref;
-> Nit: Can we avoid starting the retry from the same bucket that has been
-> already checked during the first, failed scan here?
+> IIUC, we are also wanting to avoid refcounting for observability, right?
 
-Hmm, in fact maybe it's simpler not to view it as a conditional "retry" 
-at all, just an effective reordering of the search - we do one pass 
-scanning just the buckets for which size <= max_entry_size, then a 
-second pass scanning just the buckets for which size > max_entry_size, 
-and in the normal case we simply expect to have found something and 
-returned early before even getting to that second pass.
+Yes, I think we can lock and count just fine for that purpose. A new
+iommufd ioctl to query what is under an IOVA range would be
+appropriate.
 
-Thanks,
-Robin.
+We don't need to maintain live counters, IMHO.
 
->> +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
->> +		use_bound = false;
->> +		skipped = false;
->> +		goto retry;
->> +	}
->>   	return NULL;
->>   }
->>   
->> @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
->>   			    struct dma_debug_entry *entry)
->>   {
->>   	list_add_tail(&entry->list, &bucket->list);
->> +	if (entry->size > bucket->max_entry_size)
->> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
->>   }
->>   
->>   /*
->>    * Remove entry from a hash bucket list
->>    */
->> -static void hash_bucket_del(struct dma_debug_entry *entry)
->> +static void hash_bucket_del(struct hash_bucket *bucket,
->> +			    struct dma_debug_entry *entry)
->>   {
->>   	list_del(&entry->list);
->> +	if (list_empty(&bucket->list))
->> +		WRITE_ONCE(bucket->max_entry_size, 0);
->>   }
->>   
->>   /*
->> @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
->>   	}
->>   #undef DMA_ATTR_UNMAP_VALID
->>   
->> -	hash_bucket_del(entry);
->> +	hash_bucket_del(bucket, entry);
->>   	put_hash_bucket(bucket, flags);
->>   
->>   	/*
->>
-> Best regards
-
+Jason
