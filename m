@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833180;
-	b=1p5fYm7fandFRRrdtkKumDDkbl7Ht9Y2grjIa9KAte6skTyC87z0kPCgCP6z6h5N0sro
-	 TTsQ5QGa0BtHjE4ndGfftAuCHnYF4QaaOL8SySA3uKzcWwmuh6s65R4AAu4EKaDBjvyHe
-	 JVtTpLTTSGAvB8Bh+5vogfX5AFttJi6tMFHQzumEKtKhzYSuLegclDUzS0KwA5A7V+sIg
-	 p0m0bqTlalCnCPkm4MnQHvb0dXIDHaCnIGdg6zRjQqLvT2Cm/2nBfuJt/xzOKCZ7ikNO+
-	 52thYBjKng53aFaaogEBAyT4xs9AW4sMznwbp4YuQBbWUTliHa+EHCzOPU7WbadETTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833180;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OPb2lvV4HFDZ2ZyhNq8/jwB5MnkPkp+griZJGjJXW9Y=;
-	b=KvRvnSMI+yjye1q56vdv2B1FpT119iA6EgftMqnLc/pkMReRUoc60j2j+Z+DV3BzSPA2
-	 5EFzh5a/HFz39P/p4Z8c+qq8zGQ1hH1e/8HT6Svd8M4cBX9keSdO6FZ6Yn/m9WDadBGfd
-	 S2MK67FYZp4qDG74XhZXKYmXnbOvZHF/c4jpWHL6jwP8Gxxm8GhN/VFtcB5D9kc5X9rPD
-	 KhzGzf0vY5qQcgJzgiwJUymt+jra0bOmQ5wbPa1Og3f+apQyy9HAZLm5K8wyz4/zzQZyd
-	 keaOu99Sp+0F6I7qpiFrz5NHorXp9ydMgLD9hJpCVDnoBNiiINPtUf1Orox6Iu262vQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1odLnAU;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AE95606A31D;
-	Wed,  9 Dec 2026 16:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE95606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796833440;
+	b=UkUpN0PG/AcT9o3tw75CWHx0esviuz2oLC6ytiiPpA+/ki5dje4P7RmfYqGNrHtMsvLs
+	 aCy1b9xWxarvQQmyihdfBs2AwuGBCPwwoEkFkrLpCaSsJFTg4gJg/dp3cs9a3tdO3GrQ8
+	 FsvxCnCatUHYoHYKumQdlMIZcdPY+oWbRZh4BMjG7QzPtZkSycSMvSQehH11jC4vmVulj
+	 ks/OK/8JZcNLZbdTkDoHyrPPRihW6Urf/MdlwcvBne70hUSmzXyC77QE0j5POZLC79vtW
+	 6Ucc+wqjT6aawiWM5AqrsBBYuCr1fzt5/oTr7Isg37vNDpiGHdGPHerx8scOJ9xd+0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833440;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lHaD/n/7wpUInYFEsB4slfpZwwKwB2XDsElEPwqdiGU=;
+	b=aB/QvtNZHhBxYeO3RrLL3YmI9yL2mOC2k7qrenTopdwuE2yAvzGmFnMsRb70dR9xosNa
+	 IvOMBYcxs9gGBLeHJTgetpwcZMSIAHNPaDxwLEJQZAlFDbyQLnTNHoF3/NEzsC7LAVnLn
+	 HaI03dJvXajyApNeu2fBi0v/niGqnN3GKMQsN28ck5bHMGAOd5CYMPayIdpLZ5dnYWQ+Z
+	 Mp9RFSmE6+35vrh90wtgQbiUV3EQB2k+lTnRzlG4iGGDUr0ldOv+PYMkjbBqLPa0NVfJ5
+	 uBKAOAmXHLXMCsgMNrWqtIUYmBnAzUtRpEdXzTMFEFXCd8pNluiRZ7Qpxk7hxCrCflQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=grBIx0HH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.8
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011008.outbound.protection.outlook.com [40.93.194.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A556606A690;
+	Wed,  9 Dec 2026 16:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A556606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1odLnAU
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 980F4143D;
-	Wed,  9 Dec 2026 08:19:36 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE7223F7B4;
-	Wed,  9 Dec 2026 08:19:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796833179; bh=abEtnfRB1818MCaHdr8rfsaw2e1NIFEJuttD84sl9pM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Q1odLnAUIWU+AGFQ3+7A8g7JvVmLafNzSP/WzR/KQxKtGIAOqyX1gvkG31oDECFFQ
-	 12VqM2ZfruflyWn4tE5+fpN+wH9wniL6fQNrxRxSX6JJLFqXZSqJj0NvwOiCc3KSGn
-	 K7HMZ8qW/hZInkopBpG26EWpV/JyzejfXEpSQbPY=
-Message-ID: <4cf3ea0f-2aea-4d55-a460-2b16d9f20464@arm.com>
-Date: Wed, 9 Dec 2026 16:19:29 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=grBIx0HH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VYVAC7Gw77bTU8YBDHAt8eQ8tnlzxvSoyOlaKMtAxq3S/zuvtVYikyGpthlh8tQM6INyJRj63JCjD1zVuxOMeWhmb6UljrRNj8GuJM8O866IPwTEwDI43a8xM4w2+WK0+lYzsF0llhlY71YIn8yne5j2gFYhQY8WZEYonB+me8dggdUxm75Zd3ZHvfNdQvJtbcyDrTI2Mfp6J86kUZ8GL3MFjmkqQmC+djc1czYZQuE3oFDjVw8pkG1uyb4IG02PQOZuECuJ3NrivmPYa7odcyJc6b1JRpKcPA6ecAU8lPBu1HSFz+s0vePQtNRPFAloyJLpGnd2MoSN7+GKdHKXbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lHaD/n/7wpUInYFEsB4slfpZwwKwB2XDsElEPwqdiGU=;
+ b=hlK0qHaD4NJcCBYjHKlqUZlzEtMDE64Nyw516URhH6RXbHDP5iz1p1W2fkkzq9it55Wma0NrasoptHtE2lrKQSygEAv4mDIw2POA/REkXKi5sM6ubORjGzhu+VVuplO0vPadPc2hOMXAjkT55jDMUqHaWZvotP3tzhSvJV+v5trJkAWDB3/eKwMI4wPee//4IU/szxyaHBkVkLR4aJp4WgZK490jH6v4h/heUpiKrpGoDhJaIRtkum3UNstPyzwJOSlaAWXhabgEi/lUFeUxIad2YkcF1IFYySn5gJGKwDpE91y4gn3ep51GmI0ShoDHLAs4wuSJugm4I9aIqsivHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lHaD/n/7wpUInYFEsB4slfpZwwKwB2XDsElEPwqdiGU=;
+ b=grBIx0HHADNr0rjImH0/8Y9yKNc+OXAwcd4ct/ASPz00JfSgKO5TxpJM20T5mvvH7k5L2b1wUUHGDAq2bjMQ+zels+jJctdqflaxymq0B4XigyLVsRAECx+q1ejw2XRK8oIsLqLb42IflWmJebXjtlVa62TXRdqYKPj0+C+bW7wp8GbHjzq17Q3Z8eUN8Er4z1NvCsiSRJZIx9q6+X7Rw0dhSKG3En4mbGOG34zyR7LRRwgaOPBnNiF96YqBFPpP62lSHXYu/lCcvFbpYbxJr2YpB//PqJ5jgtabJZ4L0GQNKwCtlYK2FusxT7diWg766M+LkLPDk4mfM4cgOzSjAw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by MW4PR12MB7333.namprd12.prod.outlook.com
+ (2603:10b6:303:21b::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 16:23:39 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 16:23:39 +0000
+Date: Wed, 9 Dec 2026 12:23:38 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Nicolin Chen <nicolinc@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev, driver-core@lists.linux.dev,
+	Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
+ devices
+Message-ID: <20261209162338.GA1712763@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <050d74a00fe87c1c7654479de43a3ef89f1ee20a.1796069375.git.nicolinc@nvidia.com>
+ <yq5awlpisa1x.fsf@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5awlpisa1x.fsf@kernel.org>
+X-ClientProxiedBy: YT4PR01CA0436.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::8) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,236 +109,95 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: iommu/vt-d: data corruption, AHCI gets IOVAs inside its RMRR (HP
- Gen8)
-To: Pe3k <pe3cek@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>
-Cc: iommu@lists.linux.dev, David Woodhouse <dwmw2@infradead.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- regressions@lists.linux.dev, Jerry Snitselaar <jsnitsel@redhat.com>
-References: <CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com>
- <3304e166-c2e6-4bda-bc75-46ca73f836e1@linux.intel.com>
- <CAGvcwsDMECLevqiy5iY2LOpPAoFknYVp+bJ+HDX8YemdzeUJCA@mail.gmail.com>
- <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
- <84d6edb4-b85c-405d-b22c-693d4ea5451a@arm.com>
- <CAGvcwsDGF5ZO+NFigkYcMemr5OmfeSkgvFFMdnSiX_R1sb19TA@mail.gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <CAGvcwsDGF5ZO+NFigkYcMemr5OmfeSkgvFFMdnSiX_R1sb19TA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW4PR12MB7333:EE_
+X-MS-Office365-Filtering-Correlation-Id: 89916364-80d9-4b3c-3aea-08df5610c8a8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|11063799006|4143699003|22082099003|18002099003|3023799007|56012099006|261102123227099003|261021135927099003|261022105027099003|261026121527099003|10067099003|261021121427099003|261028144727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	JIn1jXA9ESw2Qkstx+aavfkMong/3AnEvuHfGB1bH5L32k4CpnuG4BOO2WIoWtOQagWanDPYf9baU9RaCjESGLGHL5gMuSNTn/+d9F89oNG+weFWhHXvPe3cjzaOmlwz4O5pKjPnVKf1S95AtEZBrKNNN3q/1ZmQM+vFZ7F6GbTSuScuLJRYM7H7pmIoQp4DKUEcIXzMZ4sXKS4r+9zSc+IOpjJprIsIkn0ZeyslSsIlg4jv5lz4F4anjvDcJOYsajVMVhcHF46aRADPkUb1hGgBSTi1qsPKtBiqCSNZjqxl2+pIHpUVcsW0RbZdYmko6sA+DlNrXARP4u06fmcaFBafEG//T+2N304r/pIt+ZxYsyVYXCbV0XUxTeqbWKzgSocPxE9yixijmaWgyYO21ftudKC+9ePRqoE3kdDCLtReQz7DnlDpiBzSIPEEGzt55PTL8+adL58/EfHXmqJg3WnRZyePYgnAR2aaV/XMotSJy/yQTAWsI2jvJfAcjeZEFTxMocqR5/FOpQR+ai1I5/JY5zfvBZb28JYXtQSYHMeLpYy99XHDv/D0DuB3LwCvXLZnXrs3AK/rPdUcvTKaor/U5AxYzoEifK0N/h8ApjnZMhveJboUvGv5WFvVIACgxISo3SimtaQQh3xV6qga14unhWD2T6Q/kYIyV0Kc/J4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(11063799006)(4143699003)(22082099003)(18002099003)(3023799007)(56012099006)(261102123227099003)(261021135927099003)(261022105027099003)(261026121527099003)(10067099003)(261021121427099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?RnQWtxSgd3DdSv5mFH5/l6ZE/HXIlwoSvZOgcuhsdEGp4TmToqmgE29aWT5a?=
+ =?us-ascii?Q?RxcBT319jjZfPq9T+NemCe4T+uvb3+c98Tq7ynZ0+Hv0mU2CcSmi6UjQsCri?=
+ =?us-ascii?Q?St4Zo800gXwf5EqQIst5UhgOYLtadiDQI6M63yk+rWojo/KhELehWrqZPos5?=
+ =?us-ascii?Q?2rapU64rBXst1e+txf6TG01uv7txl2edDjbDu9IwKGEroi0GtMMTe/QmL4dI?=
+ =?us-ascii?Q?7z3P+cB96PsZkuoiY2X43ya1B7pruO9ADytZgw7YnvrOljP7bPYkvLuV8I5G?=
+ =?us-ascii?Q?wnslp/Me+hl4e3zeF3QJgNIqdQkY4ZCC4oVm53r9J9w6jaCnk78a5NjTBbgJ?=
+ =?us-ascii?Q?0IjwqVFA0NkpporD8hrs3zA1EYS2Adfi5MrQ6ahb5QkRtdQHJJD9+S19HU6E?=
+ =?us-ascii?Q?tKHyJuJghQFMQlVrUEcxJhnbDOFia7LVnx5dbEeSsmkhX3OaT3X5X9gHZjp6?=
+ =?us-ascii?Q?PCaayxcTBdYKBBgvR/a/jggFdwJsoGd/Pb5or6S2632LJl7GeH78u/tMR86t?=
+ =?us-ascii?Q?IM7H6rZWzZBI8xcPZx2mtML35M/6OwnBbMNVrzNlLCFXveAUDg0TkuDfC9kV?=
+ =?us-ascii?Q?zlW4bYNxN+Gaap0AOIQJGTagIlRN08T8qZfnicSN6gzppVJVaTLOgERWwrlj?=
+ =?us-ascii?Q?V7bKvNuLnG30kVgYT50V+RubN+1oYsT6xkrM6XP9Io2cF0108ovPY72jCDLh?=
+ =?us-ascii?Q?MTb1gwwFkADcBDR4xR6DfEl8bWv1lFrDJl3zIhjdjczk1fDKLc5F8EkYTJi5?=
+ =?us-ascii?Q?/M3wU5qpnfC+3sbH/3984osdgSaDAdOG+7hLFpx5roH9wt8bfI4ps3fT1tWv?=
+ =?us-ascii?Q?pncMXu25uDQJ2OIOyj1UtGeVtrmxhNS0ZN3Xb7haz9ZMPA6Cy3ahojIf+55D?=
+ =?us-ascii?Q?YgPiIvYxplDMTMLSJ/Z2Ll2JC1SvZiGlTbqfG5rc4E0HvTI8FIrKfT6Qb3Yq?=
+ =?us-ascii?Q?KYUft9cNj4WFmc5M6MHgLTi2mCUvK4pFpolg6YMavW8IVKb9vDlBWk6ONG8r?=
+ =?us-ascii?Q?8LRRM103yEnYZjx3riMiCZCI3Zas0HDKDA9P4zWCtV4mXVZbEgcCkZrGmU4r?=
+ =?us-ascii?Q?xpIp9EYoNeS2MwG+4Mpda3r10HecfCRIqnUupEFZNrpU8A4ombdrgo618kqq?=
+ =?us-ascii?Q?3Oe7Qed5URCeQrwTPKMPPhm4oWJ64cuNbMG8t0vdcGLQddtceMiLG50q6KsH?=
+ =?us-ascii?Q?RgBZvnd6qhZHiYpvC1HJsXAnmDNweHKQNZ8qhT3qVRocUzJ4/oovZ4P2bd7H?=
+ =?us-ascii?Q?1CsGEXSTOxnssUUtDPTJuc15c6FRJZJzx8vrnCZ4/MMr1xBQ/ZKgde47U/pp?=
+ =?us-ascii?Q?VfYXNI+k1TG9S/WeKksnyim7E4VSOPYV3VOG57zNZPJpmpUfOrbUBUEQR6pB?=
+ =?us-ascii?Q?V50mJsUmhWA0ok8Lo5vSUVHHCZ2wZBANwXh83dWVRbpd0dIVGzJE+PlskUlb?=
+ =?us-ascii?Q?CcxSB7bZRu1c4x73/HkF/bmd15noVcl5fNvOwbovGNYSLzUz08GLPyOitmOL?=
+ =?us-ascii?Q?dpsEWKJeff4TQtJAIjtnxSt3+RbkXQOCZ/aNR5nac71AdEgdtLu38nFe4pAy?=
+ =?us-ascii?Q?BRSFhPjuh27br7Csj2YCZxLTAuZcZHwl1yI2SvcAq+9QC0BdiDVQJ41RqHHl?=
+ =?us-ascii?Q?Ba3tHncQsS93lcRc1OY1rsN2cB/gC8L3gVftSmdURDEeuV0mxvVf7ILOT1Jd?=
+ =?us-ascii?Q?jzdp0YgEWQYDUbsCKcriNV1LWOZq+ZQ9LQlL3psO1bpKFl20?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 89916364-80d9-4b3c-3aea-08df5610c8a8
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:23:39.7417
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: I2ik1qyUNu+bd2lP+mkxpO8nVrtv3R0Oh2AY3isqU8EtcUkE2X3BoLKGcmPAW9FQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7333
 
-On 09/12/2026 6:09 am, Pe3k wrote:
-> Hi Robin,
+On Wed, Dec 09, 2026 at 09:47:30PM +0530, Aneesh Kumar K.V wrote:
+> Nicolin Chen <nicolinc@nvidia.com> writes:
 > 
-> Thanks for the explanation. Understood that the real fix is untangling
-> iommu_dma_init_domain() into its domain and device parts and hooking it
-> into iommu_setup_default_domain(), and that this is not a quick change.
-> 
-> Since the current behaviour silently corrupts disk data on these
-> machines (since 5.11), would a minimal interim fix be acceptable for
-> mainline and stable until then? For example the one-line change, or a
-> variant limited to the boot-time probe path. Or is it better to wait
-> for the rework?
-
-Yeah, we really should do something for stable, but having had a quick 
-play with trying to pass extra flags through the existing flow, it seems 
-hard to do something sufficiently simple from the iommu-dma end that 
-isn't also horribly sketchy and liable to attract dozens more patches 
-attempting to "fix" it further...
-
-While it's still a pretty yucky option, given that it does seem to be 
-isolated to these particular HP systems, I wonder if a quirk in 
-intel_iommu might be the least-troublesome workaround for right now? It 
-seems that intel_iommu_get_resv_regions() already makes RMRRs common 
-among devices downstream of a conventional PCI bridge, so doing the same 
-thing for functions of a conventional PCI device on the root bus - which 
-according to the logs on the bugzilla appears to be what we have here - 
-seems like it could be simple and justifiable enough? Baolu, how much 
-would you hate that idea?
-
-Cheers,
-Robin.
-
-> Either way, I will keep the spare machine set up and can test the
-> rework, or any interim patch, on it.
-> 
-> Thanks,
-> Peter
-> 
-> On Tue, Dec 8, 2026 at 8:46 PM Robin Murphy <robin.murphy@arm.com> wrote:
->>
->> On 2026-12-08 5:20 pm, Pe3k wrote:
->>> Hi Baolu, Robin,
->>>
->>> A gentle ping on this one. The one-line change in iommu_dma_init_domain()
->>> (Jerry's 2024 patch, Cc'd now) fixed the silent data corruption on my
->>> Gen8, as reported on 27 Nov; I have not seen a patch posted since.
->>>
->>> Is there a direction you would accept? If Robin's late-joiner concern is
->>> the blocker, would it be enough to reserve the regions only while the
->>> domain has no mappings yet, and to warn (or refuse the attach) when a
->>> device with reserved regions joins a domain that is already in use?
->>
->> Yeah, the trouble is that "already in use" turns out to be quite hard to
->> reliably determine at the domain level without some kind of flag or
->> refcount that then keeps undesirably serialising users long after it's
->> stopped being meaningful.
->>
->> As I think I've said at least once before on one of these threads, the
->> real problem is that iommu_dma_init_domain() is still a relic of when
->> iommu-dma was a helper library for arch code... There's an awkward mix
->> of per-domain and per-client-device stuff in there that wants to be
->> carefully untangled (e.g. I think iommu_dma_init_options() might really
->> be domain scope even though it's looking up in a device?) so that it can
->> now be tied in to the appropriate points of the current
->> iommu_setup_default_domain() flow. At that point we should finally be in
->> a position to know whether we are in the deferred setup path via
->> bus_set_iommu(), or the hotplug/notifier path, although looking at the
->> latter, I thought we warned when hotplugging a device with RESV_DIRECT
->> into an existing domain where they may conflict, but apparently not :/
->>
->> Thanks,
->> Robin.
->>
->>>
->>> The spare machine is still set up, so I can test any patch within a day
->>> or two.
->>>
->>> Thanks,
->>> Peter
->>>
->>> On Fri, Nov 27, 2026 at 11:13 AM Pe3k <pe3cek@gmail.com> wrote:
->>>>
->>>> added regressions@lists.linux.dev
->>>> removed linux-ide@vger.kernel.org
->>>>
->>>> Hi Baolu,
->>>>
->>>> Thanks, that is the same bug, and Renato's analysis matches what I see.
->>>> In case you missed it in the other branch of this thread: I bisected it
->>>> to c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu
->>>> ops"). Its parent c062db039f40 is clean, and so is 5.10. Before that
->>>> commit, VT-d reserved the RMRRs in the IOVA space itself.
->>>>
->>>> I tested the one-line change on the spare Gen8: v7.4-rc4 plus
->>>>
->>>> - return 0;
->>>> + return iova_reserve_iommu_regions(dev, domain);
->>>>
->>>> in the already-initialised branch of iommu_dma_init_domain(). Same
->>>> setup as before: intel_iommu=on, translated default domain (group 10 is
->>>> DMA-FQ with 00:1f.0 and 00:1f.2), 6 parallel copies of a 10 GiB file,
->>>> and an iommu:map trace filtered to 0xf1f7e000-0xf1f94fff.
->>>>
->>>>     v7.4-rc4 + patch, two boots: clean both times. 0 of 6 copies bad,
->>>>         no DMAR errors, no failed ATA commands, no WARN, and the trace
->>>>         shows no mapping inside the RMRR.
->>>>     v7.4-rc4 unpatched, same machine and load: 1 of 6 copies bad (8 MiB
->>>>         of zeros), 64 failed commands with "Emask 0x40 (internal error)"
->>>>         (40 READ, 24 WRITE FPDMA QUEUED), and the trace shows
->>>>         iova=0xf1f7e000 size=0 from iommu_dma_map_sg <= ata_qc_issue.
->>>>
->>>> So the change fixes this machine. I know Robin's concern from the 2024
->>>> thread (Jerry Snitselaar's patch, same change), that a device may join
->>>> after the domain is already in use, when reserve_iova() is no longer
->>>> safe. This test does not cover that case. On this machine both
->>>> functions are added to the group in bus_iommu_probe(), before any of
->>>> them has DMA ops or a driver.
->>>>
->>>> I can test further patches on this machine.
->>>>
->>>> Thanks,
->>>> Peter
->>>>
->>>> On Fri, Nov 27, 2026 at 6:38 AM Baolu Lu <baolu.lu@linux.intel.com> wrote:
->>>>>
->>>>> On 11/25/26 02:08, Pe3k wrote:
->>>>>> Hi,
->>>>>>
->>>>>> On the HP ProLiant MicroServer Gen8 (Xeon E3-1265L V2, C204, BIOS J06
->>>>>> 04/04/2019) the AHCI controller is handed IOVAs inside an RMRR that the
->>>>>> firmware declares for it. With the default translated DMA domain this
->>>>>> corrupts disk data on every boot under write load. iommu=pt avoids it.
->>>>>> Seen on two machines of this model, on 6.12.118, 7.3.4 and 7.4-rc4.
->>>>>>
->>>>>> Topology
->>>>>> --------
->>>>>> 00:1f.0 ISA bridge [8086:1c54] and 00:1f.2 AHCI [8086:1c02] share IOMMU
->>>>>> group 10 (DMA-FQ), probed in that order. The group's reserved_regions
->>>>>> include "0xf1f7e000 0xf1f94fff direct". The DMAR RMRRs covering that
->>>>>> range list 00:1f.2 in their device scope, but not 00:1f.0.
->>>>>>
->>>>>> 6.12.118 (default cmdline)
->>>>>> --------------------------
->>>>>> Once per boot, ~20 min into sustained writes, 23 errors (21 + 2):
->>>>>>
->>>>>>      DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
->>>>>>
->>>>>> from AHCI writeback (ata_qc_issue -> iommu_dma_map_sg). Each one is a
->>>>>> 4 KiB page that reaches the disk with wrong content: mostly zeros, some
->>>>>> with firmware data from the RMRR. No I/O error is reported.
->>>>>>
->>>>>> 7.3.4 and 7.4-rc4 (default cmdline)
->>>>>> -----------------------------------
->>>>>> No DMAR errors. Instead 64-84 writes per boot fail before reaching the
->>>>>> device:
->>>>>>
->>>>>>      ata2.00: failed command: WRITE FPDMA QUEUED
->>>>>>      ... res 40/00:00:00:00:00/00:00:00:00:00/00 Emask 0x40 (internal error)
->>>>>>
->>>>>> followed by I/O errors and 4-8 MiB of zeros in written files. In one
->>>>>> 7.3.4 run the machine also took an NMI (iLO: "Unrecoverable System
->>>>>> Error (NMI)"). An iommu:map trace filtered to the RMRR shows the cause:
->>>>>>
->>>>>>      map: IOMMU: iova=0x00000000f1f7e000 - 0x00000000f1f7e000
->>>>>> paddr=0x00000001c94d6000 size=0
->>>>>>       => iommu_map_nosync <= iommu_map_sg <= iommu_dma_map_sg
->>>>>>       <= dma_map_sg_attrs <= ata_qc_issue
->>>>>>
->>>>>> With iommu=pt both 6.12 and 7.3.4 run clean.
->>>>>>
->>>>>> Suspected cause (not verified in the source)
->>>>>> --------------------------------------------
->>>>>> The domain's IOVA reservations seem to come from the device that
->>>>>> initialises it (00:1f.0, no RMRR). When 00:1f.2 joins the domain, its
->>>>>> RMRRs are identity-mapped but never reserved in the IOVA allocator.
->>>>>>
->>>>>> Reproducer
->>>>>> ----------
->>>>>> Fresh boot, ext4 on an AHCI disk, 6 parallel cp of a 10 GiB random
->>>>>> file, sync, drop_caches, compare hashes. Fails within ~25 minutes.
->>>>>>
->>>>>> I can test patches on a spare machine of this model. Full logs, the
->>>>>> DMAR table and traces are available on request.
->>>>>>
->>>>>> I used Claude Code to run the tests, analyse the
->>>>>> logs and draft this report. The results and logs are from my own
->>>>>> machines, and I have reviewed the report.
->>>>>
->>>>> This seems to have been root-caused in this thread:
->>>>>
->>>>> https://lore.kernel.org/linux-iommu/02b201dd5ea3$02b88430$08298c90$@machelett.com/
->>>>>
->>>>> A fix patch has also been posted:
->>>>>
->>>>> https://lkml.iu.edu/2411.1/00575.html
->>>>>
->>>>> Perhaps you could give that patch a try?
->>>>>
->>>>> Thanks,
->>>>> baolu
->>>>
->>>>
->>>>
->>>> --
->>>
->>>
->>>
->>> --
->>
+> > Architecture code can require devices to use unencrypted memory. This makes
+> > the DMA API use shared memory for coherent allocations and bounce streaming
+> > mappings through SWIOTLB.
+> >
+> > A device marked with DEV_FLAG_DMA_CC_PRIVATE is able to reach the private
+> > memory directly. Add dma_require_unencrypted() that combines the new flag
+> > with force_dma_unencrypted(), and use it in the generic DMA code. Also use
+> > "unencrypted" in the local variables that hold its result, to avoid mixing
+> > the "unencrypted" and "decrypted" terms.
+> >
 > 
 > 
-> --
+> I'm considering pulling this patch and the previous one into my TDISP
+> guest support series.
 
+TDISP guest support is not going to be merged soon, so that doesn't
+make much sense. Please just base on Nicolin's series.
+
+> Why not update force_dma_unencrypted() directly
+> instead of adding dma_require_unencrypted()? That is, why not do the
+> following?
+> 
+> bool force_dma_unencrypted(struct device *dev)
+> {
+>         if (dev_dma_cc_private(dev))
+> 		return false;
+> 
+> 	return is_realm_world() || is_protected_kvm_guest();
+> }
+
+force_dma_unencrypted is badly named, it is an arch hook, it should be
+arch_(). Arch hooks are to implement arch overrides, not common
+code. We should not open code the same thing into every arch hook.
+
+Jason
