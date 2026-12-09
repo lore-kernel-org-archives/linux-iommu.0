@@ -1,66 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846323;
-	b=Fo2omPwMaLAUWMYPAREM5p04z9Ks9cL8iQgJ1+sV/bMwFbI/gWh1pzTK0MWlk3qEkqaX
-	 XoGCxdqcO+brRzFM3WISS5ifOrosCBMxBnQy4yJARdgqG0k4bXn9dmKskcXHA8PT7UzEy
-	 h7SPcJF2MaPdiZ50neVXCVjI2LYshhEiFeCtc5zDXich+j4Yu3rzi+6OHHRTmV1aHCbLr
-	 QYT2sZuX59xcoLyKPUtIgHxezH/+HNCvWHX1yQoW1KfMQL4sON9SGUcF/tGtuX9Mr1oWJ
-	 WO2FjHvC8B3CWf+vbzanbcrBj9dYNexIF42Q/FQ202TbAUYRKTTWlbqJU8GnifTnpmg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846323;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
-	b=FD6MiY9RDRA6JzeinZCeyAOEkDJorbMPoL8Z6H1/T0IT/e1nKis0zm6fM1/3BCmiNPov
-	 UeE0EZ2Rvd50tVkjLowoRj7A7howGkDnbjNbQ9tnyf62DBKy3oqMqfMYSPhfDc83mX7Vm
-	 ntkgIb9WrFbj+9Qe55KwB7mUqhjdqfx4BIn92IS6VSugPL6ihsofgvQIi/Gw+g/y1pZJi
-	 Ij3EZvLdvMoVGWG7FFxXgUbwyJJ5VghX4wbwRU6LqYxInlgKfWxzfVaWwr4n5XC+Pk434
-	 UsTMbLMLseVkOPEATpObkMJmu6leiPa9XSLcEXsVxNAwWm2Ku7se5J4SgJNKtnlakzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796847137;
+	b=zdRvsJ00OlOrs9JcCeSWr4dtuUzW/7iyaAB1Zi7lK8H1M6mZCl7RcFbQblDDINDGyRLg
+	 TWH4trqtuaC1iN9SIb4QBMKmFaS9ukfFEBVnQ+yxmpF0XEVTFk/aI396yJDP8py4a8SiK
+	 zaUT/aYJGTgK72RyknmLMIAE52NouLxupOt2o8Gal2SyAm0yJwgZRlaE4Yx01d3yLrsL+
+	 mzFmKjzAjpy8aB46MxP3MhA8RV8fjLFXiTIfvlv4ogQ5X/UqE2ugzLxOrzZXqsLiPvGYP
+	 Dd49WpMcEi9qS8Uc9JIBfd5y0FyX+fL+XsFjxfDemb4inf4OCae/eiY+bL8Zx4jKlXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847137;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Nnw3QRVu2KQOaNdR7oPd397hQ0nRlK94HF/LK1tjM38=;
+	b=YiIuB8iDesWfXgOuyTg/gcEwDijzDyZIvTPxP4XFhY9u93CetIK2R3IzYknEtvP+QSEi
+	 BGT99NUe59Lh27Np9w7DlilvF2rm+UYfoSCNGx5YlYGG1/62mwsjWY7/wtf/rs70Tr3bI
+	 iBKWEMngwjjxdIzsKb6qFGnzh4ztpR9hC5pRYopNjCDo4Hr7n114ijWP2RL0lBmpgLv6U
+	 lXg9Kp6+/ge46Ii8zWsLa6nMYqDxX8OFs1T/n4tF9VWaGoMaJ7m9/d234Lxq1QlCmkGDC
+	 P5qCU1n1N1pOO7d2IWMcKYBT36Gp72f613q+4CILxTWb8pGJ+yZDIm4VxXMkex5NqXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CRTChfyZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.13
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010013.outbound.protection.outlook.com [52.101.85.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B15A606A31D;
-	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47C1606A325;
+	Wed,  9 Dec 2026 20:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E47C1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mZVq3d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236561F00936;
-	Wed,  9 Dec 2026 19:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846322;
-	bh=gZ5cB+G6rz6PNGswVTOyGeRilS2e2itBPpnaKghVI+s=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Q9mZVq3d4Hs53LwAR2Bc/tJTYO2PmB4cFV9J1T/1Snjpbd6LsQrnCuOzu7YHISpI0
-	 1+CX06OSZbOhogfgEOJ3F+WaMMqa+2c45g0MQ7oR7tmdrFb4nJVUDKBZdV7fFrrc6F
-	 3Ti9Ll//dAtViybn9DeDowXbF8ZeLYNL3IhOG9vLRIXLn9+m6BQmmPMn+izGGMSkjU
-	 /gdveABGrqyt92kUaCicsQuu1bxWyH4ab8HJkzoCSs2/7CdFhsKNsu0CbIHnz2ttt3
-	 vVlv1xnSYDFb9OPtS9pXjFczlC8U0nCUddW8UAHC3vfkHylK4BoRgaogMjAK9ve5l4
-	 RJ8W01a76l4sg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Kris Pan <kris.pan@intel.com>
-Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
- Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
- Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
- Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
- <mkoutny@suse.com>,
- x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- netdev@vger.kernel.org, Radu Rendec <radu@rendec.net>, Joerg Roedel
- <joro@8bytes.org>, Steve Wahl <steve.wahl@hpe.com>, Vasant Hegde
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Haiyang Zhang
- <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
- <decui@microsoft.com>, David Woodhouse <dwmw2@infradead.org>, Lu Baolu
- <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
- linux-hyperv@vger.kernel.org
-Subject: Re: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
-In-Reply-To: <20261208064413.1613273-5-kris.pan@intel.com>
-References: <20261208064413.1613273-1-kris.pan@intel.com>
- <20261208064413.1613273-5-kris.pan@intel.com>
-Date: Wed, 09 Dec 2026 20:58:39 +0100
-Message-ID: <87mrqei5u8.ffs@fw13>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CRTChfyZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xHkQP4rE+CSL9AGDFi8JwLUMArPAeZkzRO5hQNmDqK58gmMhxQcUeQLczNtvRBzpjK8EPy00ptsX3HKGUAh87DYbB8A1lOmleq49un6Am1z6pV4qotDi8Uz8ZX8X3f+V6ze9UqHU9ZctHBG+dTPTL5x6i9QyMAbQBxR1u5bk9znGyrBMw7dlCaPj5Y7WtQzyuka45+MEsEktro0SmBBc2fW2BZqdhKHAObhXMcI5tlr9Q2jMHUNPmDVJbYP0pSV+M6tOJIfuoWBYAHGbdWLeNON/aBFrx6VJ8IPnbSBiO1WJpJbP+2mCzcyf7WSF5N4TrmiYCx+zc3Zdma0yyh3ZPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Nnw3QRVu2KQOaNdR7oPd397hQ0nRlK94HF/LK1tjM38=;
+ b=KJYXXhv/+ouaompgElAT3iFwCJpmp4KeUo/b0IZwmNcuCzZ1H/qsSC5K/5tlcl+XYBS4K9hfn0H5K+crJ7mxVfG32YI2zc31ENHWw0E8L7t9ozlXLCfFVyeKm5wsEUisZbL1ITPpgSh3dUkOtmy/c2IVWMXsgz8D6bFfDumRHPPoKgq/CRs6AlKwKuQ5sFfOV4LE74He7n/mCRhis9EWmt3X3Cpt4UXIKwNrqh9mIVH5A+zz+citqLh8XuVNYrQKPYgRTtmMy8t1r8MHXAPZqTqmcQ7Pbz5a6AQ8f8O5HPRWpDQBV5Pwg2FGldDyvE344Cxiffvwf4VhgAKrlCdyRg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Nnw3QRVu2KQOaNdR7oPd397hQ0nRlK94HF/LK1tjM38=;
+ b=CRTChfyZ22GmEObVxxs85Wpaen6f3BwKoFSKhfogGQ9oaePPfzBKL3MQWW/DfPIccrgd25UCMYmqnmXU0FO7TLSj45OnYPjpxeNsu5V/xoS80Ti8exRDCfmUAZm5dzIIfTZ0TGSXCDyYYLDbx0Ds5jM9E/ZZYNqzVTuBlFpUTxoB9wVTJy4eFC8avxniW9tQDFBFwoGGU9Ew2euxIICzq1VuWP3QNdZYxtAeb0Pa0aINM0sdjWD5Br4nbDimxJj+YcZdhlFYIG8QGl7xFp3SL3DlHgh3kyDHcA8VEO0X81Yd7RmFNt9iEeRxjRZWKWNCTz78TOZ4FBS4SvQxS+nljw==
+Received: from PH0P220CA0024.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:d3::29)
+ by CH1PR12MB9574.namprd12.prod.outlook.com (2603:10b6:610:2ae::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 20:12:04 +0000
+Received: from PH7PEPF00000009.namprd04.prod.outlook.com
+ (2603:10b6:510:d3:cafe::77) by PH0P220CA0024.outlook.office365.com
+ (2603:10b6:510:d3::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 20:12:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ PH7PEPF00000009.mail.protection.outlook.com (10.167.243.40) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 20:12:01 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 12:11:35 -0800
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 12:11:34 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Wed, 9 Dec 2026 12:11:33 -0800
+Date: Wed, 9 Dec 2026 12:11:30 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+CC: "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>,
+	"Danilo Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
+	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
+ Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
+ VSMMU (Part-1)
+Message-ID: <axm18tinevsK2w0f@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261209140113.GO139675@nvidia.com>
+ <axmpUpcg4rJB+oKJ@nvidia.com>
+ <20261209192305.GB1712763@nvidia.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -70,206 +129,127 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261209192305.GB1712763@nvidia.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF00000009:EE_|CH1PR12MB9574:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4c313909-32ac-4c4a-891f-08df5630aff3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|22082099003|10067099003|261022075727099003|261009223027099003|261021135927099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006|4143699003|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	rEhPcZQ0njcCdM+sBQRIc+qedc80WRqmC9r36xhOi5Rb3y1xdJMV+dT8tt5Ex3JwOiQeGmAkq0yxCD8kFoYIRAsFb6P5TIVi3frqlK46QeBLpBXJ3Y/JlwKaLXl1a9AvAfU1zC5bX1JWi+sNioPUwbd5V4wIIHBx7indL1qhaa1D080QaVQZIQ2Gaz5bubwSd6M5ZWUXey1VUteWCKGddxdUV5ZrJw9jf+9avQW49YovBrzAHQ3Z2xBoFrERcovDSvnCpCkQHWppi6euf9RXKj4/tNbHw32owWCXK1WmlKt0j6qd6GbZtxoYbpaWLZMT8mcilJcxgnn1p9BF54rxP4SYRFCRO/9xL+DNHPo2wgWb/4vrerCG+iZgPlBRVxFizKUPeQWH1RPyA/+d51gkCKFg2n1DecZHtwuHuKmaZeKswY2uV71ZJwiz63LjGhTsId5vya+rq03LY/upVlUZC0dHKy0czbg0NKAcYaT6aSOvqhqCKH04fdZ6NYZxgnR1kzDu6dautdvMO2v3hFaJmMgKwcxJw9R7PNPpbyfYplZ7ouRCLbj/IRt405ZKdWEqllPEMUPs0u6Cw6RzN1XCmlT7DCUYpi1f3IGWJ6TGKLbC/qogyQ2BTRVRNg8X/23pUwudsVNRvMCg5/lgz5gJfboX55e04Xeq1mzEINpGG9erT0LHx5lBBmOu1eJNL2d1PuM80rOCEIyTIPZ1OTO1VA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(22082099003)(10067099003)(261022075727099003)(261009223027099003)(261021135927099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006)(4143699003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	bnGixzspunLemc60lx8CsFVVDZKQsvqGLVe0afikJhtv1CbboFLMLfUhRSSGxlBBR2FtMLlrHWumF4YAalHkyJBoN3ciM4rFs5HsWhUdmYz6FV5OMZfHruFFjkhVhvIoSHuyfAyIco/QrLItlgfbEAEOvuEONwz2OiHqYJEmqpgdnWGV1kG2VgtprSO77bBBxAD3BkuZBumISZXi81qPjztZsLE7CdWdWBXToyjB4qfiTTGpLY2oaSge48gwVty9pwoE9NH1VxmNY7gAl9pOzzsEGvZ2ChyOEcYf+yzRGlIVS4AQZokws6Oz98dxmCWJwBjUqS0jIQLlZrmzBdv728ytkp7XMQCECMYI1SPmpyNFiBIPNaSh4enzFMKumSA8VBfO9eTa0GF7mFvBvW0Wa/TXi4tNOHw42flMgzSNhNUiXOCxTrzm8Vz+dG5DrQ72
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:12:01.9380
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4c313909-32ac-4c4a-891f-08df5630aff3
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH7PEPF00000009.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9574
 
-On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
-> +/*
-> + * The isolation policy is evaluated from the descriptor's own irq_data,
-> + * the outermost level on the device side: the filterability walk then
-> + * follows parent_data to the delivery chip.  x86_vector_activate() runs
-> + * with the vector level's irq_data (the root; its parent_data is NULL), so
-> + * a walk from there would only see the vector chip and bypass the
-> + * FILTERABLE/PASSTHROUGH contract of the intermediate domains.
-> + */
-> +static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
-> +{
-> +	struct irq_desc *desc = irq_data_to_desc(irqd);
-> +
-> +	return desc ? &desc->irq_data : irqd;
-> +}
+On Wed, Dec 09, 2026 at 03:23:05PM -0400, Jason Gunthorpe wrote:
+> On Wed, Dec 09, 2026 at 11:17:38AM -0800, Nicolin Chen wrote:
+> > On Wed, Dec 09, 2026 at 10:01:13AM -0400, Jason Gunthorpe wrote:
+> > > On Wed, Dec 09, 2026 at 05:47:39AM +0000, Tian, Kevin wrote:
+> > [...]
+> > > Provide a way to probe a vIOMMU, understand what its T=x translation
+> > > is, and then handle cases where the DMA API is not using that same
+> > > translation space.
+> > 
+> > I took the entire writing. Thanks!
+> >
+> > > [Nicolin it would be nice to generalize the code along these lines and
+> > > make it so a VIOMMU that is T=0 works correctly if the DMA API is in
+> > > T=1. This series only handles the reverse..]
+> > 
+> > I somehow recall that we didn't plan to support a non-confidential
+> > vIOMMU in a realm VM. But it seems that we changed the direction?
+> 
+> I don't expect to ever see it. I was hoping it would be a tiny
+> generalization to the logic and make things clearer. Instead of
+> checking if you have a private iommu you would check if the iommu's
+> iova space matches the state of the active struct device flag.
 
-<SNIP> Several pages of incomprehensible copy & pasta </SNIP>
+Sure. I can change it helper to:
 
-This is yet another variant of the same now duct taped into the vector
-management code. Again, this isolation decision is not as convoluted as
-you are trying to make it and the vector management can simply be
-reworked to use the _ONE_ function in the core code which handles this.
+/*
+ * A vIOMMU translates either the T=0 or the T=1 IOVA space. The DMA API of the
+ * device uses the T=1 space only when DEV_FLAG_DMA_CC_PRIVATE is set. When the
+ * two spaces differ, the vIOMMU does not translate the DMA of the device. The
+ * translation is then identity, as if no IOMMU is present.
+ */
+static inline bool iommu_cc_viommu_bypassed(struct device *dev)
+{
+        return dev->iommu->iommu_dev->cc_private != dev_dma_cc_private(dev);
+}
 
-But let's go back to the first sentence in your change log:
+> Then there are only two tests, if the iommu is confidential so certain
+> things like RMR don't apply to the T=1 stream and then if the iommu is
+> actually in effect for the struct device based on how the DMA API is
+> being told to operate it.
 
-> x86_vector_activate() allocates an initial APIC vector before
-> irq_setup_affinity() runs, so the initial target can be a runtime
-> isolated CPU even though later affinity updates are filtered.
+I see. I am splitting those two tests into two patches.
 
-That's not a complete problem description. That comes way later after
-you elaborated on WHAT your code is doing:
+> Maybe some of it simplifies further, like maybe it is the blocked
+> domain stuff that is pushed to the next part as a general leave the
+> device blocked until a driver is bound feature.
 
-> A re-activation which has to move the vector because its previous
-> target is now isolated schedules the cleanup of the old vector itself.
+I somehow made such a change before:
+https://github.com/nicolinc/iommufd/commit/60f9f9bfd3a7bf8c0b7534f98ef8c3b2e2c1c3e7
 
-Re-activation only happens when the vector was reserved and that needs
-zero vector cleanup.
+It was a part of the discussion for ats_always_on bit, but got
+dropped as it wasn't the hard requirement at that point.
 
-> Activation runs while the interrupt is shut down, so no interrupt can
+Also, the change was breaking some use case. So, I later had a
+followup WIP:
+--------------------------------------------------------------
+@@ -599,6 +599,7 @@ DEFINE_MUTEX(iommu_probe_device_lock);
 
-I assume you mean setup_affinity() which runs before startup.
+ static int __iommu_probe_device(struct device *dev, struct list_head *group_list)
+ {
++       bool is_pci_bridge = dev_is_pci(dev) && pci_is_bridge(to_pci_dev(dev));
+        struct iommu_domain *old_domain;
+        struct iommu_group *group;
+        struct group_device *gdev;
+@@ -641,12 +642,16 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+        old_domain = group->domain;
 
-> arrive on the old vector to complete the move from its ack path, and
-> the interrupt-remapping chips do not run their set_affinity wrapper
+        /*
+-        * Block translation requests from a device not bound to a driver yet.
+-        *
+-        * IOMMU_RESV_DIRECT (require_direct) is an exception here, because it
+-        * guarantees that the device always has access to reserved region(s).
++        * Block translation requests from a device not bound to a driver yet,
++        * with two exceptions:
++        *  1. IOMMU_RESV_DIRECT (require_direct) must guarantee that the
++        *     device always has access to reserved region(s)
++        *  2. PCI bridges (pcieport, CXL) skip default domain setup in its
++        *     dma_configure callback function due to !driver_managed_dma.
++        *     On the other hand, they require the default domain for MSIs.
+         */
+-       if (!dev->driver && !group->domain && !dev->iommu->require_direct) {
++       if (!dev->driver && !group->domain && !dev->iommu->require_direct &&
++           !is_pci_bridge) {
+                ret = __iommu_group_alloc_blocking_domain(group);
+                if (ret)
+                        goto err_remove_gdev;
+--------------------------------------------------------------
 
-What is a set_affinity wrapper?
+So, this generalization would need a bit more care. If we decide
+to do this, I'd try with a separate prep series, before part-2.
 
-Can you please use proper and established technical terms and not some
-made up wording which just provides a source of confusion.
-
-> either; the old vector would otherwise leak and leave every later
-> set_affinity at -EBUSY.
-
-The interrupt startup code does:
-
-	activate()
-        if (pre_startup)
-        	setup_affinity()
-        startup()
-
-So the obvious solution for that is provide a new activate callback
-variant which takes a cpumask argument and then the whole pre_startup
-set_affinity dance can be skipped. That needs some thoughts design wise,
-but that's absolutely not rocket science.
-
-There is one case remaining which is not covered by that. The case of
-non-maskable PCI/MSI interrupts. Those get vector(s) assigned when the
-interrupt is allocated (they can't use reservation mode). That's way
-_before_ request_irq() happens. That's only relevant without interrupt
-remapping and for a start this can be ignored because that hardware
-design fail is not worth it to overcomplicate the whole mechanism.
-
-There are solutions to that problem, but that's a topic once the basic
-design for sane interrupt controllers is agreed on and the basic
-infrastructure is in place and working.
-
-Now let's look at the case which needs this flag insanity:
-
-> The Hyper-V synthetic IOAPIC chip is not a pure forwarder:
-> hyperv_ir_set_affinity() only accepts CPUs in ioapic_max_cpumask,
-> i.e. 8-bit APIC IDs, and the isolation fallback can relocate an
-> automatic request outside that range, so it is deliberately left
-> unmarked and its chain stays unfiltered.
-
-So there is _ONE_ chip in the x86 universe for which this does not work
-and therefore you want to introduce two nonsensical flags and loops to
-retrieve them all over the place?
-
-But your argument about the isolation fallback is non-sensical.
-
-If the last fallback provides a CPU mask outside that range, then the
-callback returns -EINVAL. So why can't this isolation muck deal with it?
-You simply can ignore it when the last fallback returns -EINVAL and
-leave the interrupt where it is. That's not any different from the last
-fallback failing with -ENOSPC on some other domain.
-
-This whole thing is best effort, so there is no guarantee for full
-isolation under all circumstances and the sysadmin/orchestrator better
-knows about the constraints of the system this is running on and plans
-for such restrictions, whether it's the limited CPU range or vector
-exhaustion. That's not a kernel problem. The kernel manages resources
-and rejects or ignores attempts from user space to do invalid placement
-or resource exhaustion. When user space makes an inconsistent request,
-which can be partially granted under the given constraints of a system
-then user space can keep the pieces.
-
-That said this whole series wants to be put aside and this all needs to
-be redone from scratch.
-
-  1) Fix the existing problems first
-  
-     Such patch[es] can go into the tree immediately
-
-  2) Solve the affinity state problem with a state member in the irq
-     descriptor as I outlined before.
-
-     This does not introduce any new things, it just consolidates this
-     mechanism in a sensible way.
-
-  3) Rework the core code so that it takes a 'mode' argument in the
-     innermost function, i.e. irq_do_set_affinity(), and apply the state
-     change on success depending on state and mode.
-
-  4) Provide a config switch that depends on hierarchical interrupt
-     domains and can be selected by architectures once they vetted their
-     interrupt chips.
-
-  5) Add a static key which can enable/disable the whole mechanism
-
-  6) Come up with a sensible algorithm for applying the isolation mask
-     which does not end up in massive runtime loops with interrupts
-     disabled in the worst case within an interrupt handler.
-
-  7) Integrate it into irq_do_set_affinity() and only there
-
-  8) Come up with a sensible solution for activate_with_affinity() which
-     is opt-in for domains which need it like the x86 vector domain and
-     the child domains depending on it.
-
-  9) Enable it on x86
-
-Add the details I forgot and the issues which come up when you do a
-proper design, refactoring and integration at the appropriate place.
-
-Some thoughts about #6:
-
-The whole loop and multiple fallback aproach can be avoided completely
-on sane architectures which do not have a vector space constraint like
-x86 and loongson, which decided to re-implement the same design decades
-after everyone knew that it's doomed.
-
-Any sane architecture has a large enough freely routable vector space
-and therefore no limitations on the target CPU.
-
-This whole maze of isolation mask fiddling functions, which cannot even
-handle this hyper-v IO/APIC restriction sanely, is only therefore
-only relevant for two architectures.
-
-So the obvious question is whether these two architectures can expose
-information which helps to implify this?
-
-Both use the generic matric allocator to manage their vector space. The
-matrix allocator has obviously valuable information, which is not
-exposed to the interrupt domains today. That information is held mostly
-in per CPU data.
-
-The most important information is which CPUs have vector space
-available. It's easy enough to keep track of that in a cpumask in the
-matrix allocator and expose that through the vector domain in some
-way. The exposure is the problematic part due to locking but that's
-solvable.
-
-With that the selection mechanism for non-managed interrupts becomes:
-
-     av_mask = vector_available_mask & hk_mask
-
-     if not empty(av_mask)
-
-        result = requested_mask & av_mask
-        if not empty(result)
-           return result
-
-        // Let the vector domain sort it out
-        return av_mask   
-
-    else
-    
-        return requested_mask
-
-No loops, no node handling, no widening or whatever. It's a simple and
-straight forward cpumask check.
-
-No?
-
-Thanks,
-
-        tglx
-
-     
-
-     
+Thanks
+Nicolin
