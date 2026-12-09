@@ -1,111 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825867;
-	b=mqpBQHoUv4Raw/KkUFcSmHOYnztsreELn7/hJ8owQ5vaMBRD0ogRo94czZZYBrA/pAG3
-	 19dXRWiwyZC/uauKH2f0ISd6F+pn20O7fFC6lrX3NSF7kxBzC18KBp91biRr55MutLpeX
-	 9djZw4sThrWdrxQLh0dHMdl9wKMjiIOdCHNpb8BGSvpB8sU6G/f5cBsP1Y/NX2lKcM/2/
-	 tAF/WCeXUGf9brNu2tWlxpBPU7NZkmq/2ig4JLKrD/fgSBU2Wg+3hwU2fQCyV5XXQch+C
-	 fbxRNFWge5venALQhkimBSuuw4dAETZu7ubs6x0QqeI3RE5xNI/yPhNvV6wYG13z7Jw==
+	t=1796827094;
+	b=4TRUZhDOkF3ya+rFC5Gb72WbyzCuOxxe5kY8dFr+2lzCSNHr54kUUM2He+EZ3rHk9Xpu
+	 vkbScdK6CqhTcqtkZomyY7AjA/7GftTaMYO6Sl7yX43qvLzYsYU5KmBEUWRJx5KYTCSwQ
+	 Fd9t8G0YU8P+QRUhc0du6yCBoFQtYr2n5a8UCb2CHyzCVckPNoUS1Aysxpc9se3yDYqpe
+	 FiX4tpvkl6EnaNAfgG87TaN7jV/Own9DQQJDcJSIIbGdPF07KK87+Io7RC6CLayoTTg6A
+	 OF72/WQjWYyM2LRkEmmeP+jyMbmT4v+aZzK6fqaC+UN0DUXluU+Xhrv6S6kYtrIOzcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825867;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
-	b=kZfDxaJM0cUBVxZN1s3aAGWRrEgo9hHx+1gyEbK/VIofEucFjFSisiM/G7LIp+Sdfwez
-	 R0nngRw7XXKNdXdTGH3sIr7KhOr7bXj9oQ3kyvxris1tR2KzzPZ5Nqd40aPmRPTHlIg6r
-	 GztuUfbBfdbS8TcHB99jW0FWpXz5UEeTppJzKA/NeHwwL/62RY2+wqwxoVVgHxm55MNX7
-	 ASXpz2bk3lW6WQH9ITsWMYz8Lf+eEAQ/wdrot32mQNxRLJdbcySvQxsRei53YL4Sb21N/
-	 OISAh3eyP2JqM7VrbKwru7cYmKK/Ya6vPoOAXp/RZIVW9UyW8FK2ZUUFIBvOeViYe0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827094;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=o3UHEwY3wDaWXb9CVfxJV3uaoAChQWcOv6Eie31Sk2M=;
+	b=lsBNbsz9DB4wUZiqEqG87MFdPeEwRugTGOQpKRSOeWz7sKGXI0/GxTbn5Bs5wq/fONR0
+	 gT2yH4yDTFvrB6Ju+TokjoT6nqE6FLIRVlxpwZfuWmza40WOYBcK8t+D0RW1loFELjj3j
+	 Vs7PNfRA5aaoV0uStl7DaAcoiLbmdC2/SxCpQejU9XzoXg9IC4XuKQIeGZNdRv1jiuB4y
+	 GH+pV5ACdg5plyudtMr/qhvuFpKslXU2byRuqwqn0QGiAh6EfOGHcA0zcr46oeEjPxQs5
+	 HVS1EuRYI+mgGFSrllvov18ZEOSAMgAqNbzMHM8zyo+Rq0XQzIoTGLkZyWv5jdAo10g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XreYaFUo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eRY88P18;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14282606A684
-	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 14:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14282606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4A53606A32F
+	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 14:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A53606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XreYaFUo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eRY88P18
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASlcL1101053
-	for <iommu@lists.linux.dev>; Wed, 9 Dec 2026 14:17:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=; b=XreYaFUoZo2nTUE2
-	X6CQhW3Na7l42QQBltiyUlmLJP1lsnfoJyHeGTmkgo4Aw6KPAyNZ5hjJY/cxyL4S
-	zSWPo/tvl2DddmRInwBb2ELOTO3N+525GRjTthxlAYKDwm7FE0zu84IPa/VDrh2a
-	KDoewPdrwY69BtX+d/vyCvew0WD7L5665nLBHfn32WDV9IvoApIPgSWjJPMV6pFu
-	NJVwf9lgi/WakASlyW+lhq0vxyqAl9mw4+mQKyA76mN7nWR5hNqDN0cu6nRsHvi4
-	4ke6vv3GWco2v3qR7k5AQy5BLLd+C+y2mbFJE6eeYA80KJJVTDJd00D6VKJMzeUc
-	IVkH9w==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh93tgw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 14:17:44 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949664eec1fso24300985a.0
-        for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 06:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796825864; x=1797430664; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
-        b=eRY88P18J+k1f2ZydflAs5mWCZ8bRzOA8UdDZyHyT5jwpTjIc+JD96Slv+dqUG/2rN
-         VoJaAaJqHtrvW73D1/Wk1SoXSs1YdE/sRJp/X4lHfs8ftE4O0xEKoe3H/QP25pRUtP+s
-         NSw9/KT9geUfIgWYzlKozfLJVJb9rRyH1vV0Ss6oXeuXKATgd6qnUwe9jjtZZKKNdnwt
-         0eGHGmF/XydwNhjA1T0g0VWsntEjSwBt+4vPF1y/blPeKE2hZQEgJia/A3mNtzMUwWxg
-         yIKadyqNgbobmGwjDafjK2djcnYXgJNtczhPmnO0G4FthrRwhwoREGyiiHQbcR+TmtUr
-         rmbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825864; x=1797430664;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
-        b=nC2tMAiXhFlxurGu6bm72yDVokYmfexxQbwyuv1eHaZ8ivYuwys4W1pjZGFoJeJXTf
-         X1rNc3cidd+qaiYlrHcOyCu8DG+D2qTG+FH9BcvFfJlXAiXmef8qFyAPbyOi0vt6lo4d
-         nQ8wFHnyhb9+kqRaeCa7Gn/ZjL8Lswste/BilNnS7n/9I4TKWvO8zJ0KGd1od0/jx3Rk
-         8jvqEDj91QN/SQNClMeHjLbEfvf/PwmUrZkU/z4xCCnJT9BJdxjhICqV9nI2x1Wqk1or
-         B7cLZ2LTRlSetTqDGgXQqjIU/z0DNKdBLDE68+tdhNgG3d+e11wWAQ7ERgo46DGO2dTU
-         9lmg==
-X-Forwarded-Encrypted: i=1; AL+hErEj1+KKgIU69PdG606Vfzq2/S+kHHpw1enwhklOelfuAkA0+pL0mZvsF7xX1fOU0DD19+OIzA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8fuegXhISrAGnqajWYUMMGKdj7bARfIPCavlDp2LruqhgCzSdh
-	CK0JolWLREtOVK4CSZRftnJ2fMtiek3B97K/s+MmDSo9794FipNwAKwc8vy1x0brT7vg5PjgwJF
-	dC65sGt1cP022IO5jmTf+HtGOF0bCECZjQbcVnXeOu/XKDJh8I/v0N17e6Q==
-X-Gm-Gg: AZFdTZeQykr8jdJkRKBOQ1L2LvG0Yi4scwM6MmH/BEIWpuRKHFwB/Qe7Yl7GYWo8A5e
-	xP06XAQFb1ZHKRspMxvkICDu9jiyvlMXfWpSX44w+ZeohdrtfARxv/n23q5JiScnU5dJkwbpf3i
-	LY9Bis2LGdTLXgy/LgYziqwdouDD1npnY9lukB65Cb9eYxKHxXfwAbBaijHEfgINSmcuY74Y1Ur
-	Ofe2Nhrr+3CHAOJbeTiGUFmFqrpOFTc+RqEhYPI81J6Q2IDgWBDz2ZTqv1J23F7S1BN+OBE5gy5
-	Ri+Oz7lVft4jkWF1ismK0ROEN5kV6DFhlh4UtDbpacm8CY0rBimzGwnKF5I3GuNRqzdjvntJ+Qm
-	Q7eJXO5U7xr5TiFUYd+W/Wp7iFNFcdVT0t55XUIbh2rBnMMjUw4wo2ZctruyUsGYup/lCmQ==
-X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr213749785a.2.1796825863733;
-        Wed, 09 Dec 2026 06:17:43 -0800 (PST)
-X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr213741085a.2.1796825863013;
-        Wed, 09 Dec 2026 06:17:43 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66643cb3sm753076a12.19.2026.12.09.06.17.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:17:42 -0800 (PST)
-Message-ID: <c582ba72-ba2d-42ff-b490-14307bf7ef9b@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 15:17:37 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6B801476;
+	Wed,  9 Dec 2026 06:38:09 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E1CD3F7B4;
+	Wed,  9 Dec 2026 06:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796827092; bh=eyJrHOZ2argEQhQLnlPcM4KroSb9Y3b3Cxx+wYQ7PRs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=HV6Bq2+iwSxjWzDukhQeFO5S7fB+B081u0wulRLXmOIaBaWZ9mVFAP8bLjIGJFcfw
+	 lgIjV3ocoIv4ZDoxy24KPjVHVkTMsXmfEERbPFxognR2IIfLKB1gSko57Np0+043wh
+	 gUBUgek141wW9lambsG4LV8UK1uygG2h2NHksDAk=
+Message-ID: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
+Date: Wed, 9 Dec 2026 14:38:09 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,114 +54,161 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
-To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>,
-        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-        Stanley Jhu <stanleyjhu@google.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Georgi Djakov <djakov@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
-        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
- <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b196308 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=G_JuVXCT-qYIM7piWUEA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX4qeaI8k4UqVX
- 8Ih8FqZdPbX8XmlUGOaPkBCYDZANcvLwiIR014QGqqPb09AoQIc0zdWFn34ieun5AMJ4mrGjmxE
- ddVWWRT2so1iv3q+BzQNEYE4gfha8LVyqIiFX0YTDGLWGFsheWj5k10gPoVkcshUSmBq9LPT4v0
- wlAO/Z60fM/9bQGbqfSfHeMW3rpsc1lR6X6njlOLWBi5hWnHfLfWj4O/ThNZVSREOZACsD94H8Y
- 3Ieq8cIhQ3KiY1jxTUTxmnPP+Pc9OlVMsFFNLyUV5MwYquiIRiHsrkvczUQvOxmBL3GqawqLRn1
- ddolV88FxZkFg22/r8GI7jtxLN0XwHN5dtr9D6DcmInA7M8v9DCuhiphVUE+26HploYdo/B2MPz
- PeDcgPczw+IoYkO7NkdtiGUT7OvV/xaX6aUp4MlKE50l3IT30tTOxQvGjVe1H/5KVFZ9q5iTgpF
- Ye9/b/fmBeI2h+65qCQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfXza5pCCKxQqG5
- nKS6fdTXPY1y59OG3tMHkdCfZTj8Xovf6qQxGPqi8tON9wik/hUi9jfcaZhnt/uYi80V8pulpIR
- qzISQWtlmRMcrUN4Icr+MFfxHioN1SQ=
-X-Proofpoint-ORIG-GUID: X86YZSrkuLQFp--LI5nSMDV3cH8Dhyh5
-X-Proofpoint-GUID: X86YZSrkuLQFp--LI5nSMDV3cH8Dhyh5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
- priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090053
+Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
+ syncs
+To: Marek Szyprowski <m.szyprowski@samsung.com>,
+ Juanlu Herrero <juanlu@fastmail.com>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
+ <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
+ <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
+ <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 2:46 PM, Stanislav Aleksandrov wrote:
-> Add the device tree for the Samsung Galaxy XR headset, which is based on
-> the Qualcomm Halliday SoC (SXR2250P).
+On 09/12/2026 8:11 am, Marek Szyprowski wrote:
+> On 05.12.2026 00:07, Juanlu Herrero wrote:
+>> Partial syncs may search many hash buckets. Track a conservative size
+>> bound per bucket and skip those unable to contain the requested range.
+>>
+>> The bound grows on insertion and resets when the bucket empties; ordered
+>> map/sync/unmap lifetimes keep it conservative. Bucket locking orders
+>> updates even when later insertions do not change the bound.
+>>
+>> Use the full lookup for overflowing ranges and retry failed searches
+>> that skipped buckets to preserve diagnostic selection.
+>>
+>> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+>> ---
+>>   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
+>>   1 file changed, 47 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
+>> index f5605ac800fbe..e9d72e7dc5e82 100644
+>> --- a/kernel/dma/debug.c
+>> +++ b/kernel/dma/debug.c
+>> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
+>>   struct hash_bucket {
+>>   	struct list_head list;
+>>   	spinlock_t lock;
+>> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
+>> +	unsigned long max_entry_size;
 > 
-> Supported so far: the PMICs and their regulators, the power and volume
-> down keys, USB in high-speed peripheral mode and UFS storage.
+> This should be u64 probably to match the type of entry->size.
 > 
-> The vendor firmware has separate device trees for rev22 and rev25.
-> They differ in hardware that is not described here yet: the display
-> panels, their supplies and the DMIC drive strength. So the two .dts
-> files only set the compatible for now, and the rest is in
-> halliday-samsung-xrvst2.dtsi.
 > 
-> Tested on a headset with board id 24, which gets rev22. The rev25 one
-> is not tested on hardware.
-> 
-> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-> ---
-> +++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-> @@ -0,0 +1,12 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "halliday-samsung-xrvst2.dtsi"
-> +
-> +/ {
-> +	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
+>>   };
+>>   
+>>   /* Hash list to save the allocated dma addresses */
+>> @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
+>>   						   struct dma_debug_entry *ref,
+>>   						   unsigned long *flags)
+>>   {
+>> -
+>>   	struct dma_debug_entry *entry, index = *ref;
+>> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+>>   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
+>> +	/*
+>> +	 * Wrapped ranges and misses after skipping buckets need the full
+>> +	 * lookup to preserve diagnostic selection.
+>> +	 */
+>> +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
+>> +	bool skipped = false;
+>> +
+>> +retry:
+>> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
+>> +	if (entry)
+>> +		return entry;
+>> +	put_hash_bucket(*bucket, *flags);
+>>   
+>> -	for (int i = 0; i < limit; i++) {
+>> +	for (int i = 1; i < limit; i++) {
+>> +		unsigned long max_entry_size;
+>> +
+>> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
+>> +		*bucket = &dma_entry_hash[hash_fn(&index)];
+>> +		if (use_bound) {
+>> +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
+>> +			if (max_entry_size < ref->size ||
+>> +			    max_entry_size - ref->size < min_offset) {
+>> +				skipped = true;
+>> +				goto next;
+>> +			}
+>> +		}
+>> +
+>> +		*bucket = get_hash_bucket(&index, flags);
+>>   		entry = __hash_bucket_find(*bucket, ref, containing_match);
+>>   
+>>   		if (entry)
+>>   			return entry;
+>>   
+>> -		/*
+>> -		 * Nothing found, go back a hash bucket
+>> -		 */
+>>   		put_hash_bucket(*bucket, *flags);
+>> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
+>> -		*bucket = get_hash_bucket(&index, flags);
+>> +next:
+>> +		min_offset += 1ULL << HASH_FN_SHIFT;
+>>   	}
+>>   
+>> +	*bucket = get_hash_bucket(ref, flags);
+>> +	if (skipped) {
+>> +		index = *ref;
+> Nit: Can we avoid starting the retry from the same bucket that has been
+> already checked during the first, failed scan here?
 
-In case you need to resend for other reasons, 'model' is usually
-kept together with compatible in the ultimate .dts file, as a
-convention. Perhaps sticking a "(rev 22)" at the end could be
-useful, up to you
+Hmm, in fact maybe it's simpler not to view it as a conditional "retry" 
+at all, just an effective reordering of the search - we do one pass 
+scanning just the buckets for which size <= max_entry_size, then a 
+second pass scanning just the buckets for which size > max_entry_size, 
+and in the normal case we simply expect to have found something and 
+returned early before even getting to that second pass.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Thanks,
+Robin.
 
-Konrad
+>> +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+>> +		use_bound = false;
+>> +		skipped = false;
+>> +		goto retry;
+>> +	}
+>>   	return NULL;
+>>   }
+>>   
+>> @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
+>>   			    struct dma_debug_entry *entry)
+>>   {
+>>   	list_add_tail(&entry->list, &bucket->list);
+>> +	if (entry->size > bucket->max_entry_size)
+>> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
+>>   }
+>>   
+>>   /*
+>>    * Remove entry from a hash bucket list
+>>    */
+>> -static void hash_bucket_del(struct dma_debug_entry *entry)
+>> +static void hash_bucket_del(struct hash_bucket *bucket,
+>> +			    struct dma_debug_entry *entry)
+>>   {
+>>   	list_del(&entry->list);
+>> +	if (list_empty(&bucket->list))
+>> +		WRITE_ONCE(bucket->max_entry_size, 0);
+>>   }
+>>   
+>>   /*
+>> @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
+>>   	}
+>>   #undef DMA_ATTR_UNMAP_VALID
+>>   
+>> -	hash_bucket_del(entry);
+>> +	hash_bucket_del(bucket, entry);
+>>   	put_hash_bucket(bucket, flags);
+>>   
+>>   	/*
+>>
+> Best regards
+
