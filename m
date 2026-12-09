@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831261;
-	b=bgPSt53PXP4dY/jXysBDuS7qmB5b4+q+2Lx1ITBsWpORJ1oH+ly4RhMArYEFFC9ldDJs
-	 k7kkogzaqAiqT3ReryNKnv9aJLI0JvrmawewNADDJId2hq2UXhZoDlqYbEzauQvNS0h1t
-	 N349ASM2Rp7e8OqhZDF3BokRX287N+iuBiuBFotYO6gkv8zlObv6AuN/NrYgGOvFVMM0V
-	 2apaJrxzSF2kM7Jr2yzjLYUL1qPUtgQ5Ru7vfx0pQI24VWzsgNX8pvgy+OThhLUruV5TS
-	 HUg7R67GW0D1UmfnJk5JyRMwU2NmQE9rGu5GAkehhtbJi93ZN9pEKa3atT/OMsDujrQ==
+	t=1796832292;
+	b=EhhodUS7uvpZNcxE69/8mZzOlTIym3kSXT1popRU3eI0He/BkCsv0BWqIUZT8obhgekk
+	 jQG8IcWxPgYQhKGBJn/2SDOYUS7SX3OYNIuaA9f3tnLBPWYba/cLPB3R8ipLUHLzb+TuW
+	 deOTrEChdWN7yKsL5Dymt1vZ98vefhxIJdIgt9VSIHw/Tqj7OglvJ0aKUA3i5Mgp9M0ou
+	 Al1YA5UDPG7GuEjLTl0R4gUnFqr7wQo9fqG+eYi6BEOV2ETtPrKogVAxQw5s5q6jS/Tuk
+	 9tRxgm6Y9vq8ysSUhnB+BQkvkvP0tAzU5dLQy6W2m/BjZ8IE+wrCYKfg93GRS1h7BRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831261;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+lCC2Xaw0LJT7fL/dRvkkhoR/SPtA6v2grQqUt7OWFM=;
-	b=deIoLJ5YsgIVHBcRVbKt1+7UIXkvSV/OlHZB/f8r/JT61Ciu5qRoHUHEGeAUxLWYFBF2
-	 4U/gxLFFZNybJjuJUUAdgJFC6X1RpnwYKqMv/4MTFG/i4efnmeTM+NFgl+TzlMaEpqh5x
-	 PUXi4Dov7RSHFnSgnh4Pt+KGx+KdqPR/NRg08WJNnDOklDhKrL7brG4ejLJoH243nhuDq
-	 FZMzVGetaF/CUgaFP3R7f8eW4Kfy+24OHmRW7m+Gp1R9euQISvEoczGV+iJP2g3+MiZNE
-	 hTb95vqmtMJZg1zTlK9EFwtLahhIH5d76E998zzieNSVVdv2t/8jfVVZwFZe5pyBzFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832292;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	b=U+Q+pxdtCbaNLEZ94eVIVxJ+++oo6FewLKsMzguiVsgAYTOlB38IJgGGwaLY1b2/GWOD
+	 9Vgpr4dzg0HV+f2U5SwO/5NYo1wLOzvY2vFpw41VS+YYg8/fmNlX/OdupffDm5vTIem4C
+	 Exxv/W6G9Gi8k0GcUZsnu9PSdJWpUo5IfYykOyucQGwAgaIo4eZdIxEIImaOTZIbXn4I8
+	 3xGY7bnvr+LMiLI7eAHzZBpxaVf05rGgaZPUKr5NJTaRzbv5FY+Ru1ecoEVFzQkJhMJrp
+	 /LPIx79oNJP0O6Jl8wTY3N3TFj1h/Ui5izFBkiBYGV3fp1IgjyN7PKt76XEF5Y8t5Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVdK402z;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63332606A31D
-	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 15:47:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63332606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6665606A68B;
+	Wed,  9 Dec 2026 16:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6665606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVdK402z
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2ed3df47bc7so2999035ad.0
-        for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 07:47:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796831261; x=1797436061; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+lCC2Xaw0LJT7fL/dRvkkhoR/SPtA6v2grQqUt7OWFM=;
-        b=sVdK402zII972FXZX+fev49SJVMNkrXSLqD206wrAHQTt/5uH+LRxxZ1ielYcxdirS
-         LVj6qx6og0Q16ZqYJwNx54zxjeuZphI4QKUz1EGYQl2wxdt7/3hyFca2Q8fMe545nIwZ
-         xNowM4bCjC8Z/JUb9yXxp7tBlCx5DidhKoa0oFYzKPeE0AmomThe6OXdfzOX0ZNnFyfn
-         4Hpnbi2Br7E9LopdWri2GYV4yV2PMwhGs1LoPOpqALAhT9NfOFAIWviRD9Jbotm8CCuf
-         nbc3qu6aXslniF2O/YZBy+UStrmkthauT7DG6tkcdPmuZ3SaHYVYEaWdwV1V9PwhMWDR
-         k+Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796831261; x=1797436061;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+lCC2Xaw0LJT7fL/dRvkkhoR/SPtA6v2grQqUt7OWFM=;
-        b=0edJidmkkcJfAFHrVvdAXMAvh0hgIOSeygAQy1hs5sfEWdSeqSqrzcWCo/en+DPFij
-         NF1uYlaOWavKQYPRCudHm++/e2CKVbdrwrK5qhobKmmF2QXDmP/ElQ13i6KnzJI3PlMp
-         WQTYi1a5o1FVd3mFJBGNsu3cjeLZYHtGLxxfgIf31vngT6QNLMpttgvUIPBVhI5MmFFD
-         T7rSctXnAS4AuMuBj8zb63CXzdFOUZ44EByC0W1z489H+SU0M+UY2QWdlcYYk2cgqKru
-         KOjAqXWRwav5PAVTfAXl3riy1497p6EuQ41Pt3sXwbXCMWkoxRDkfhMO9wV2G+vJsPfi
-         OXNw==
-X-Forwarded-Encrypted: i=1; AL+hErHskuqS0NCVkTKWFboWmhbLC0GL/fOAXPv+P/lq/8enbM2gfbpZ/HsXw4oem4loYgsrWrQJhg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z80noA6YpwyAP5OqdQgA7Yu7GtHu8K68VEe9AjwObsWli7yr06n
-	6dPY3pKEjXwntZ8VC3YrxcTQBkiwZjxwjRUpUlcprwFvTneO3z/39Pyq
-X-Gm-Gg: AZFdTZdFRe+4/B+U3MFcDaANjLUEVnXYL8Qe5WvdzrEdv48JXvYC7BzDy+D+a9JAk3a
-	TJowJiseX09iwsTxCyhLmHVIWO3mHpH1zn79OrnUIXbwAHnmG7qkJRn2CASbNTix/HUDY+IIF5c
-	b7SslO63kvFwXhcfQF9O47UoQjCHrlH+x4mVsV0vGgoXdCLS58YgxYZj88i7J29o4d8J1Rd1j2r
-	JRTFGL9faSGt79S3NFHMb1+ggaLXksYHtyD9ZV+QBQVz7iFt6mBUWGlqiLYr9dV5zaaJSJYWXZZ
-	oOH0QHciQzaPAFZC2X1tReJKRHtiDfT0pL+/fuw6LNxn0cis4Nh3jzSx29NuwQXDFZ4W1Komn1T
-	XzqKC82V1MaMWCaWPnQnuCD6tBpo2I2+vRvJrgyBIsjqRgc6pD+MQXL7Hxcv2ZrA66R3Vb2fsKv
-	tpfqFO7jgQ0r4P1X5oW39Z6U0/foYL8/GU7Uo8j72cu53PLAU8ffLeax42nox+vi1n25QQDXT+J
-	8k+grcsGjK2Zi6soSIgZjm3ZpwHXELYDfisRarOwsLz2jdZooo27UNvD53upIZxhqwOXGYGs2/C
-	mKmcXgyUh0OnBd6scQzA1jIjz+fI5T0RwwDI0K3R3MCUEenxkIDQYnHoQaQl6uFY2SR1Kyz7oTw
-	ZOThc1UbH6De13iQN30Ufg/FoV77F0FkmyDKXlPlB8z+RoxFpLl0zCagj2Z5ohk2CSNH8Anv42+
-	pkEfnxO3tqg5oskuc=
-X-Received: by 2002:a05:6a20:4da6:b0:3fd:fb41:55b6 with SMTP id adf61e73a8af0-41cd0bab8a4mr2607958637.0.1796831260481;
-        Wed, 09 Dec 2026 07:47:40 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([119.127.198.117])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475a365sm1681872a12.28.2026.12.09.07.47.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:47:40 -0800 (PST)
-From: Qihang <q.h.hack.winter@gmail.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A783B40E0268;
+	Wed,  9 Dec 2026 16:04:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id b48BPOLk8cvc; Wed,  9 Dec 2026 16:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796832285; bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ADYdLREEDY/wEEdNY5xloPsVyjY4yczRUvl1FAsHPFTH0rLrImzNNhXx1N2gRY33p
+	 W8rOXJK6k9bPF9xRviPEoF+YGB31jWOIfnL9ftWLMo4P7PCLgoczrbugQF+7qc53Og
+	 Cmk7PA/bpAk2ek6TGYElQtLNATa5a+nvQWRXnaTY1D08Aqq6yQxCFNw8SyoUUPOFcl
+	 wEkjtAcwD4WyZixd80P7Vz1V1eIaQFxN1z56XXS5sCAn0Ruaa7NyD6rpX2Yti7gebi
+	 g20Lf8+Wh2V20g4QlPGV7fBp0CVg2mFazPt1PMKIIjTJycSR74EUH1TYBOFwB2vJGZ
+	 h6mbiE+DpduDwE8SZgF9klnuEMIHaRdXPeU1GFMQKfQg8Y1LHqfGOa7TCwzNfAO9Nu
+	 UJw1ss39eLesIkt0nSA91gUY9zLZa7yUjU5W9EJ8oYPVJZYkQdBNsB40iAqZJaSuk4
+	 yFNgyfAUFSzSrao659Y1ovQQ2ij7DHlCf31/qKRG2mClS4pfx6365kFpzurlCrel5O
+	 qXEat6HxelZJgdViCI8OvQOluaHOTDm8Z8L/UyNbxMtSmbp8Os+PS9xVt+3zoVZRze
+	 zGADi9bC3Y50CA15/+Su8BdjmOWs3Q9+ts2te5R+3DW7w9AROZcIT1pae5F5gcjqmL
+	 mZsAHOgOLNwMKG/q/JkR8+Zg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6A0B640E0244;
+	Wed,  9 Dec 2026 16:04:02 +0000 (UTC)
+Date: Wed, 9 Dec 2026 08:03:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH] iommufd: Validate hw_queue dependency against concurrent destroy
-Date: Wed, 09 Dec 2026 23:47:34 +0800
-Message-ID: <179683125462.72613.13841513217117458746@gmail.com>
-In-Reply-To: <axhOFX2YDUjcNZdi@nvidia.com>
-References: <179559231210.4471.14931493215349444982@gmail.com>
-	<axhOFX2YDUjcNZdi@nvidia.com>
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -104,16 +111,24 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5a1p7qud3z.fsf@kernel.org>
 
-Right. Jason's applied commit 114ea395d96b already returns -ENOENT, but
-the kerneldoc in include/linux/iommufd.h and the commit message still say
--EBUSY: the two -EBUSY mentions in the log and
+On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+> final shared mapping contains zeros.
 
-- * published or has already been removed yields -EBUSY. Call
-+ * published or has already been removed yields -ENOENT. Call
+Sounds to me like something you decided. And you're changing the behavior of
+an interface which might not need to zero the memory. Instead of adding the
+*choice* for callers of that interface to make and not touch existing users.
 
-Jason, could you fold these while the commit is still in for-next?
+Or better yet do explicit clearing calls where it is absolutely needed.
 
-Thanks for the review and the suggestion, Nicolin.
+So no, not what you're doing now.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
