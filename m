@@ -1,105 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812292;
-	b=VTx2SyQyGS4zMFYtUWQ1sAWbHgSg7pCeQM0eP+zQvmxiE8N4BPzr/KwqzT+9VLDZYiwB
-	 tVpAaFveihIWRhSKaLhsYlWA+S1usaZzDdZV5kos0oPSeuDFAIpuKL/FNrndj/oHurAC1
-	 0hvfo4jn+S9W2rOQfZMBPmCUykaS21eIvXqeeCjxB5bugmh6IUnePuBYP3wEmswk0Sw6L
-	 gq3WzH5ENJaCkUX8CPZNdFcBgpcrgflODJxT4G59oWlSGOULk/crMhYOTvA4PTxV1iSDe
-	 8E5G9z+1rG07gu7akQwQOFKVaWJUHKtMA3DwMomgG3Jtv+ElHR64GvdBSy+hvYHVMIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812292;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=jKTW3Ptyd1aL6GQjbB205ELGMffsWcbVXUhQ/SLT2kzWQp59sObDZNMVQUUjp3+wDzQu
-	 oNK0iliZQPObMw7nlhINHU2V2VH4csnbbWQ6G/inm+Z+t2Yj7g/HlfcTRIdf9bOFyAsug
-	 XKTTGzuaQuFBSdQS7moefIgmxh+WQ6jglSp6Cmrmk/uWjn4k/Z4LrA6c257jg5KQG+0ZY
-	 v/IRTpvPS2+JbjAVYWbiQenljl5da3eO0q9OpBllmWbNNsCVvgu1ENS2pU9COakbAGmot
-	 myVOBmwQd0RvyuTOW0QzypHI3mddKDjkZn088cEbLYIIp9JYkQa+NrrH9Eew/R4Ntbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796815118;
+	b=PIMwfyS/+Xvl17uPiwcYZn62+IABgQZonjxm8jufzf89iz8We6Wru8ibcf5qZhJX/wbK
+	 glwkqIB4QLomzMaV4BkVkNNpOIHl4a6iKz18jJC5gwSZc4n8wTHF2EPCsHmzpRu1xdDf/
+	 2t6ZiyAjDpkXSi56xYZQ3J8rPIOyCixna/G1vM9XZ07+gac/4EKZWTTHZ/wLrHK/0LWN1
+	 Jym8OFaO3lC9SsfYta2eqEDoO1f/nLLYyx4ZFe/3Y6lCOf6qzrWTy7V+OEEXmUf5VWIRg
+	 tc3LIWquBLHpPOy6Y73k57oIohpUDRF+EoKih99CAbi46uWugWQ5RaNkf83FqFiYxqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815118;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQlI9TP1+7Q=;
+	b=e8YoI+x6k4i4frjY++GTJQLLzs89nBezLbvZmSh361WMuUnbWW2XtHHCew9yL51HruJK
+	 uyqkbHeLJMmZK0dYVtzujr+F/0AEhOY0Skt0C4PTmj8JdE04uqnuYI9dJSPjCJAZ5E96I
+	 RL+uKE7ZK1EZjegRPVabua3zWNzpyyogWTC0XuCO+48wmBd619Yl9t5dnfpyIZGbLq6+B
+	 JZfzF0QXpz8xv9actzZRCN7Ov5gTkks7nm9CeEIi8Nhfsk689uYq9CbaHgu5WTAM0gpwn
+	 G5CjzLzATEBodFRZFFuQ7vicPQuahBo8wsdMNaXlP7kRZvpdnOi1DqLA9rTy7natCew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ImS0hR7j;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Br8OTmnZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54AA606A33E
-	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 10:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54AA606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38C5606A336
+	for <iommu@lists.linux.dev>; Wed,  9 Dec 2026 11:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B38C5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9DDCD2001F6;
-	Wed, 09 Dec 2026 11:31:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=cPSBwCet7PCfwePOGa6LQ+do9E4cPa+nmUBQ1k+PPtzzRa1U2jWy/7OJ/6BZnmS/tF6LMI
-	lcqfcBGZXDr0kdPjF4UjkKdYsTOylpmJlRX2OIs17GGvg2KBUfZVbI9mZH/p5jN59ssc18
-	sXfDenWHZmn6Ii4z2e36PK4rBvlY3SfW7tG3jZMG0tIC3slm+z1cWOcmZIe7wqEV0VVHyE
-	bqGXxxDzqDfusvgYwVnCEkGUvQGluOAD643WEHmyVnketbFj4ifDqXGJB6CB1nJK4AWK37
-	0sVxjJPw+N7xD6dWlMXQaDd4bByue7VXxtVe1qHJ+JOI2BJHF8g+OqRp99hwvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=d+d9ToxiY7FPfCdO5eNTtzqE0LTVT0l4oyGzwHBcqDz+bbEKJ0yQkzQcltgn6NvVqNT5vN
-	moTbkzuY6A5o1x/Z67OaUQL/1DzSXeug9mKKXbEsyfFUF2H0d/LEfqy92iIg60YKzcD0PX
-	rEeh0+VDS8iAeKke/KYSB7sd/GUOB5M4xdEKwNJIKh600LcAS5Yb0TsTj9U5UoucoixMSi
-	BuPxJ7zRSvjs44AfzGQM9+J1a/dQSfd6AAlLLT/7VcgiXo7OFEdSiassqqNtCNwSYpv4lg
-	WfMlwz5Pzr5w4XMVSeBRRYydqaBcr1147sl94NkVVG9M1jdgufQ5J8BI8qvyyw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812288; a=rsa-sha256;
-	cv=none;
-	b=CueugkIaCjg3pL1IzFwTVN1DEedxxkDuj6F2XkubhBH6LNa6tRZzjk0swmTP8nvgA5zv15
-	4rseqXGL8M6ZBPH00cIBMK8A4Censm+xHsbj3IPEKPGcAZ/pJzS/gdi59E/01HMCTFg4zD
-	yC67JVNmO2I82oICW/BHuMwSRkcNBj5EMr9/FEp158bnTgqnYlYWF2mcdl0/DbP4Qcj/tx
-	vmlwV/UXDD90XZu3JGE4fdsTrjBjwKf1NMtpTFzm0dX7w3ObTNCn0SIyY+wHQg5K7kOEMT
-	o3buy/Au91FafCSpTIT9v6UPf1BV2/gOeF5kzYI+cbe3FjL1Oi/jC6U2gAAhHA==
-Message-ID: <a96fd94e13b6e0ae832fb0b0bbd8d3023321b969.camel@pengutronix.de>
-Subject: Re: [PATCH v4 10/18] media: verisilicon: Acquire the reset lines
- only while using them
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>,  Benjamin Gaignard
- <benjamin.gaignard@collabora.com>, Mauro Carvalho Chehab
- <mchehab@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Nicolas Frattaroli	 <frattaroli.nicolas@gmail.com>,
- Andrzej Pietrasiewicz <andrzej.p@collabora.com>,  Ezequiel Garcia
- <ezequiel@vanguardiasur.com.ar>, Hans Verkuil <hverkuil@kernel.org>, Boris
- Brezillon	 <boris.brezillon@collabora.com>, Jernej Skrabec
- <jernej.skrabec@gmail.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
- Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>, Ulf Hansson
- <ulfh@kernel.org>
-Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
-	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>,
- Tharit Tangkijwanichakul <tharitt97@gmail.com>, Sascha Hauer
- <s.hauer@pengutronix.de>
-Date: Wed, 09 Dec 2026 11:31:28 +0100
-In-Reply-To: <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-	 <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ImS0hR7j;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Br8OTmnZ
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AT0L91499827
+	for <iommu@lists.linux.dev>; Wed, 9 Dec 2026 11:18:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQl
+	I9TP1+7Q=; b=ImS0hR7j3NhBDdlDJvWkfHWtX0rirBEx6SSVWjLOt0tt3jRYypQ
+	GLCtTLglddHHEBpeTndBJ0khzT4yLTpFg4AV3f6nU1RzIKN+w64S9b0uVlK+PjMz
+	vy2CHnhPlYbK/9hxr++nTaPccyBmxgS6mV9650hZDeaCs95C7qMsZPX8N4qcSji+
+	fQeTlBuJgEmCfpP4IXeSfYFUZtlYqgxltdxp9EfCBQ5vvokaDvWwY6GpyNH7x6ne
+	SG0HQWBARqbwuD7Be/UAPq84Ab2s8KovAEsRfXSmN5WqlW77ejTFygvtxrotYZjy
+	XjB6E1hJKI1UrlvV1db+mAbKPuG6DKVmINg==
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1ba0w-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 11:18:36 +0000 (GMT)
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4ab90cdf747so2286146fac.1
+        for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 03:18:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796815116; x=1797419916; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQlI9TP1+7Q=;
+        b=Br8OTmnZy2NMZT82m3w0vXuss81NcufJMKMT0eYYEnCYiozL9BTMEUDPoyMqXoI5/I
+         O0S9ZSd45PlHGL/zn3edr9XQMfc146w9avJhK/bbKhwGmFJjqF/uzSyvTZHwOb0+SMMf
+         ZBtgPfNurwd+0Xxx8V1iFZaMFd3/su5T/AhDHd3wcPLnrIQioVsBVd3sIT0USwpH5L76
+         HUa5w+BTS8TTNASpQtLXu1sjwFt1M7xFfhvosO3s/NWbt63/rjNGedAXs1XtQncqARHv
+         ulygvUAiIhGBDAIY3jI/qn5hyiEowS6cIzqNoSGhEebE9Xz4yX2zQymkLJOkcWSeT3+a
+         sL8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796815116; x=1797419916;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQlI9TP1+7Q=;
+        b=PiJcVnpzUpqFltA6zo5j2//qUMI1FOVbpzDLxtRAnt3NwI/SjG+XCIa+ofuuYaDEi8
+         KheVtH7dYD6sNSbwLK5yu1/5yIG1d5rF98lkxjjEzB7IBiTK0lvx7VYNUkcKu/TvTWLl
+         s2XghIhzkK6MNzoeelKhqnQ1AnSzmlsrNHF1dwYUqXuz+FVkxX9yRBTawiU9sgb5CrGm
+         sjJG9ZdqRez7y67UT0spzya+6RAK0zX34xPNgMyBc9sS3Gczl+lzHQYhchybj/hvetZl
+         AKjXZUBn0v+/zbSNAQH7BVBtyVv1+bJEDjmM/SCud1lVr0IOoqM519KAFFyCpygjKz6g
+         VHvA==
+X-Forwarded-Encrypted: i=1; AL+hErEKdAPqp3xlFdxQ02bxyIGC2tS71oXZ31XmECJjRngybfPJ0gZf8eHu58CEcmNzZt8Ox9mRDQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Co9e8m5xKbg/3zs2phxKzrFS/x4Zx9pFyRkIWta1L7GAwVvRq
+	3nIICBkiB6NlD1Qn3UkCMbnsopeE2O3lHUxFt/fT0Ziw1lKCjEvu5SvOb+FOo3qjYYIeK/WbhX3
+	RCk1EAnwLRZkwDnbgP2LnvL1xuzQleyeTJTH2ctYpNcfrn8yw6VzM9ZquSw==
+X-Gm-Gg: AZFdTZeQI9Qpjovvv4R8sRp8SaD223wyKu/6jOIBxzNaoOB8OpKErfxmWlDXPVMYpV4
+	p3pYjyRn7fXsW15Pjx7OG64yN08SMwZ7TcA+xMxl2avrOZk3Siwx56DXzwx3Hofswl44lEwSTJr
+	jxQ3k6YufJXTVTUIDiQULqAfogUPelKWlcAgkXWa5PDZxiEsFz/36G+CkyTI53RWhIegZTwaazi
+	zyTEp4MZw71UQzwAUqoJOExDo3L8Z4uouXmJnUXqAMz1zZsxXnAgO5lenKd4ROakEUAaMDvm53m
+	rMHu4HDR7NKjs6V/HxBLogPun78XSl3Jj7GDpYRJVCLJxoV6Cv/ahUyvDvyUOMo3BrZh/ogotC5
+	/sAmn+szN9PBQEQLcXaoVPS+X4cApzHC03xJlwSMZnP2xaiwUPEh/f1bkbT6Iflm+GzCRA94QPq
+	s+YCnlw/PmNEYy0/A6piu2GpXouBJYMGBSc9HHlg==
+X-Received: by 2002:a05:6808:199f:b0:4f1:5068:b93b with SMTP id 5614622812f47-57f7ade736dmr4309203b6e.14.1796815115908;
+        Wed, 09 Dec 2026 03:18:35 -0800 (PST)
+X-Received: by 2002:a05:6808:199f:b0:4f1:5068:b93b with SMTP id 5614622812f47-57f7ade736dmr4309180b6e.14.1796815115462;
+        Wed, 09 Dec 2026 03:18:35 -0800 (PST)
+Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f96097180sm1368324b6e.13.2026.12.09.03.18.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:18:35 -0800 (PST)
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+To: thierry.reding@kernel.org, will@kernel.org, joro@8bytes.org,
+        robin.clark@oss.qualcomm.com, konrad.dybcio@oss.qualcomm.com,
+        dmitry.baryshkov@oss.qualcomm.com
+Cc: vdumpa@nvidia.com, robin.murphy@arm.com, m.szyprowski@samsung.com,
+        sibi.sankar@oss.qualcomm.com, linux-tegra@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Subject: [PATCH] iommu/arm-smmu: Zero the extended implementation structure
+Date: Wed,  9 Dec 2026 03:18:24 -0800
+Message-Id: <20261209111824.3059787-1-gopikrishna.garmidi@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -109,57 +122,87 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: buuVRmDVrQRzS-n4oWTRZ-AClSanN7wd
+X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b19390c cx=c_pps
+ a=zPxD6eHSjdtQ/OcAcrOFGw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=MvQxESXISQyttu3FnhAA:9 a=y8BKWJGFn5sdPF1Y92-H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX6GFxj2CZPJm6
+ 8MPSVL5kFmeVJl8VsqlYjRkCJjeSTTXqtLxxSHo1MrYs3ct8t6dqH6lYXfFzZsYvNs8DAPcxNnR
+ yQKbrrtdPwM8ugSeh17CBLS5cbC2YK2ZRsU29DY1dvZNDJJ+IuBVOOFDm+sudkFSHl2xZOHrRFI
+ 9JvjjJgOVqx9JiUqQSAIL8SisgOQxla5vQM3qHS+4lX0KzRuRTp4rdg0a4j2d/YR6v4EZMZRP0I
+ 1c3YziUMaknTQSXduVQGjq8GRVwXeT0iPJoS1VEUtkaEB5xEY1jGoJwlOYQ6/8ceRCr5PCr3f7l
+ yuqWHbvKTH4SucnU1G6z6dtJ560gxscM7wALbqWd9O8tEJ8d8ItZBqoCYPM/o2QtK7GIpl1KjcS
+ kStiAOxheULf3kfallp4e7hDsZkKzwysd1wZ3IF8HeMgkQm/qYjDvajXOY1yeEpKRlFXXrDw3ZI
+ rHUaCtkttlUWVvXrYEg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfXxvzsihqeTSXx
+ xPGfnFqanp/FoMpGv8ujyQTO0ZMdDkQVdX/5xxomAGF1IbzWDaiZYbHQTaot41OYA8lq6vQ9nd5
+ fASGwMYW758hOnJfMZXb01Ms7nVsSns=
+X-Proofpoint-GUID: buuVRmDVrQRzS-n4oWTRZ-AClSanN7wd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090041
 
-On So, 2026-12-06 at 05:57 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
-> AV1 resets with the decoder. Get them as released exclusive controls and
-> acquire them only around their use, so that the IOMMU driver can
-> deassert them too.
->=20
-> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  drivers/media/platform/verisilicon/hantro_drv.c       | 10 ++++++++--
->  drivers/media/platform/verisilicon/rockchip_vpu_hw.c  | 12 ++++++++++--
->  drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c |  4 ++++
->  drivers/media/platform/verisilicon/sunxi_vpu_hw.c     |  4 ++++
->  4 files changed, 26 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/me=
-dia/platform/verisilicon/hantro_drv.c
-> index e268858269ff..26b273cd339d 100644
-> --- a/drivers/media/platform/verisilicon/hantro_drv.c
-> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
-> @@ -1233,7 +1233,9 @@ static int hantro_probe(struct platform_device *pde=
-v)
->  			return PTR_ERR(vpu->clocks[0].clk);
->  	}
-> =20
-> -	vpu->resets =3D devm_reset_control_array_get_optional_exclusive(&pdev->=
-dev);
-> +	/* Released: the IOMMU of a core can share its reset lines. */
-> +	vpu->resets =3D devm_reset_control_array_get(&pdev->dev,
-> +						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
->  	if (IS_ERR(vpu->resets))
->  		return PTR_ERR(vpu->resets);
-> =20
-> @@ -1309,7 +1311,11 @@ static int hantro_probe(struct platform_device *pd=
-ev)
->  	pm_runtime_use_autosuspend(vpu->dev);
->  	pm_runtime_enable(vpu->dev);
-> =20
-> -	ret =3D reset_control_deassert(vpu->resets);
-> +	ret =3D reset_control_acquire(vpu->resets);
-> +	if (!ret) {
-> +		ret =3D reset_control_deassert(vpu->resets);
-> +		reset_control_release(vpu->resets);
-> +	}
+arm_smmu_impl_init() implementations grow the arm_smmu_device that the
+core driver allocated with devm_kzalloc() into a larger private
+structure with devm_krealloc(dev, smmu, sizeof(*priv), GFP_KERNEL).
+krealloc() semantics only preserve the old contents, the added bytes
+are not cleared unless __GFP_ZERO is passed.
 
-This doesn't seem right. The reset should stay acquired while the VPU
-is running, otherwise another driver could assert the reset at any
-point.
+For the Qualcomm implementation this leaves bypass_quirk, bypass_cbndx
+and stall_enabled uninitialised. bypass_quirk is only ever set, never
+cleared, so stale slab contents can enable the S2CR bypass quirk on a
+SoC that doesn't need it and rewrite every bypass/fault S2CR entry.
+Garbage in stall_enabled can set CFCFG on arbitrary context banks.
+Whether it triggers depends on the slab contents and size class slack,
+and init_on_alloc=1 hides it.
 
-regards
-Philipp
+Pass __GFP_ZERO so the new part of the structure starts zeroed. Do the
+same for the NVIDIA implementation, which follows the same pattern.
+
+Fixes: af9da91493e5 ("iommu/arm-smmu: Use new devm_krealloc()")
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c | 3 ++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c   | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+index 2fce4f6d4e1b..818807e46cf1 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+@@ -310,7 +310,8 @@ struct arm_smmu_device *nvidia_smmu_impl_init(struct arm_smmu_device *smmu)
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	unsigned int i;
+ 
+-	nvidia_smmu = devm_krealloc(dev, smmu, sizeof(*nvidia_smmu), GFP_KERNEL);
++	nvidia_smmu = devm_krealloc(dev, smmu, sizeof(*nvidia_smmu),
++				    GFP_KERNEL | __GFP_ZERO);
+ 	if (!nvidia_smmu)
+ 		return ERR_PTR(-ENOMEM);
+ 
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e8fa..a369d0a1578a 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -685,7 +685,8 @@ static struct arm_smmu_device *qcom_smmu_create(struct arm_smmu_device *smmu,
+ 		return ERR_PTR(dev_err_probe(smmu->dev, -EPROBE_DEFER,
+ 			"qcom_scm not ready\n"));
+ 
+-	qsmmu = devm_krealloc(smmu->dev, smmu, sizeof(*qsmmu), GFP_KERNEL);
++	qsmmu = devm_krealloc(smmu->dev, smmu, sizeof(*qsmmu),
++			      GFP_KERNEL | __GFP_ZERO);
+ 	if (!qsmmu)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-- 
+2.34.1
+
