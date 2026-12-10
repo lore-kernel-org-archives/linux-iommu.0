@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796925147;
-	b=0fWALepWcWH2SIRiOShqkbLig21XCxUjbo7Ncck8dNvmwr0K9RC4uCZmg46gANtvnz64
-	 0wZp8GSBhqrQJKpFwucFmSCX6upFVhB8RNtlB7+kaLgW2b1yTfHfHh5VkSCsqmAhcb4HM
-	 8OrrKLeU0l6FmcYuGuVjuUZNvcMLCZzzTbTXUBqUn7MzpX3O6bbBnvPPwJFj4X64KMwAC
-	 2ua1FwBwQkELFuxuBpjKHvPJewpa1VVE+ppnTrZsvo6N9fsJnHuvNXl+gGQjGYsHJ9TAl
-	 3JlAtAulSkPlIUDGDgIpEyyfXxA9TuCpnxXbNQwMasbvb9EmawfBtsZ49udnydIqpcQ==
+	b=Tp4UbrZnfWWng1/SSMZXxlctwMqGps0+iT5ALEbbODPXK7FYuq7L699NoZ93Eaf11j+S
+	 HV8jVOVXYfjQmhbjdp8d5afNfG4C1Ex4PTNSRkRVEmgX9iEDxvnrQySBzl+byy7SaDjZb
+	 vPZZPBu5ytZdcxNU66WYjbLNaaQMpzauKlzhtYKqHFk/NnhVs0i5q7dTOT4o31EZJFUkq
+	 LzVr9i4A/EcwdH4fNRVc5W8nRA2LWiftfYThihQLWIjmkoBAyG7Wr8dukYeHTynovoI7P
+	 O0M2pa3+GjzfFrcGjg7krJG+WZrhsrk2MgfPT7WopkPAdI00B5naAMxfKZmH6lYDA/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796925147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=p4amX43z1dUCQhLRnump1iWCsyDboL22zDEuyCV9XAE=;
-	b=0VTtnw2oEkhWHMQCh29yutXWZRIHMSXfpbTM/OxtXk2NCri3VpppAAt85Y/hhslSRqY4
-	 C4A6e7lShHTsRR/c8xq6wZqWmdCPTW1bZclRz1e83S2S+cuVLkf0aC89EqRd3ze8rd8yd
-	 m+HMS9GDkZkuQlEfhr/GrjLZ1VyIMs+B3OviRVRlap+M+AkccuyimQmasZEnaD/+m4ipO
-	 /khFNd/nE2kdaHrZvLzHIRUIHP54tFHQfvblGMy9479Gk4d99i3t+ISCPknJgsc0lyLpd
-	 YHIggNTaoc8SyfaAdNSFR4ZGBQXSTce4steIs9XrA/5ym/yBeuVfBezKzIp8/YNhAEA==
+	bh=cSpsiyLrWAD0ZkqaV3cN0JRFdtx3zD+VgX5t3HrZKBw=;
+	b=rqaBCoGIT2yLCVlIZtb7slDKvRs/e4Z3djDcGzQgeAqtqgQTHQsBh3SauGgORnRhI0UP
+	 Wgtg/qiLwBBTbOq/KiiRsmp2Km+ctgpiQ/YhIJssE6muPXwq+772kQd6LEXd8spkv1jnp
+	 YGioDSZKy3IwYYCmQBP4l0JrwFuoPeb/rNI32JSXiWsABJacnZS1RphJvCJsTqknEbH8x
+	 YxfQsXJi7a8oPCOQ4Ga1rqsqikK6AC6zYygwdiygoPm8kMXuM49c1iSnxrjK8jDquas4d
+	 iZB/PDNcZDrJ5IW+W0uDuWDQ8Uhi/hboeqjP9TRilLXnkA+sYXUfQYWj8AUvVUFrwGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="kY/3ErKp";
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXNydWE2;
+	arc=none smtp.remote-ip=209.85.221.71
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932C9606A334
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 17:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932C9606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359EF606A682
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 17:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 359EF606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kY/3ErKp
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48c6a1d4034so27595f8f.0
-        for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 09:52:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RXNydWE2
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so14893f8f.1
+        for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 09:52:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796925145; x=1797529945; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796925146; x=1797529946; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p4amX43z1dUCQhLRnump1iWCsyDboL22zDEuyCV9XAE=;
-        b=kY/3ErKpWXpKloa5MqHcC6GuQLAFCEP0gwlaT0A/OyvbLEm++Kwp/URbCWhnlVJkOI
-         rMiOzrJeYy45Zpb0kbkVrvqnu864z8CBfutzVOCuq/dwLNuy0yC2KcrhFT3cK7O90bCo
-         fLnDe9bXnrHP4dkHurWVuap5xyPJhf+1cf9kQjQDjuLiaeGxpG/1fjWoFJlrJT7Vf7Cu
-         QFLSyRuvYJRbO9QD1hmb9vF2HdV8iBUZOhyU5rUi2i2iX5LSeiliNlQzv83RuuFhpYbs
-         QG5dFq6ZzQeX4KVs49ZZMtFtgoxA/Mu2lAiw9B12m+6638MNGeXSxvQlfZ/UDP9sBEBt
-         6JeQ==
+        bh=cSpsiyLrWAD0ZkqaV3cN0JRFdtx3zD+VgX5t3HrZKBw=;
+        b=RXNydWE2sW+ZNkXJKmdlJrsBKk30pB9Iv/tshopYpAQTa4C0OIpEpGSrBkbAdVGA7t
+         Z94RzXVAYVhdkLv9wQkgl99t4WVBnUnqXghW/1RTnUVcGbya5okeJaBYCuwuQ5pG10og
+         Y2coC8ZUVA8MEr2RDzkpmQaMIS1q0uFKQ8hxV73JGGzDPG5y0qj8LQSrhIoLpy8zXDCy
+         v9Wax+Y23tYcGVxKfRa+IKvkSzNm7Ci7xOqsjNBbwnf5/yqii7FFLMNJjfUF7iM9y8MI
+         A2aNYBd7swlJkfdtLFD18ibbTmLqxtZZ8GCNxrUc8EnMOwX4N2M2VXJXusZkY1GL0Yre
+         lLww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925145; x=1797529945;
+        d=1e100.net; s=20260707; t=1796925146; x=1797529946;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p4amX43z1dUCQhLRnump1iWCsyDboL22zDEuyCV9XAE=;
-        b=BMuE/9Jo3T0OSkdCx2Tnm0nxEK2e7N58egiDpzQfoRGtN7wBQbGTpPcwhwDyED0g5T
-         yctsmGCtSMwlZYNc53Vps6XQM272AWscqYbS9sCIeWtQSBAjzkHmDyE8gE8YXlkYkKF9
-         C0RgB8kaS9REMQhep6HpWTvgeyztBlxdse+Re92PIdEbHlp8KOq2A23LlosfCaQiwJ3T
-         D9bVnRC2X5WVUhHTUEU9PlV8aL7js9nU2n0mPcOuH+MUlMv0+sezIHIwwn+xTl8vyrDB
-         XgdNbxSUV0Rsfo1LMaHZSlBFKrIQpyP5bBRgqm1a+Z+dFCsiID46ukZ3gnBZjnoyPIw5
-         AMaA==
-X-Forwarded-Encrypted: i=1; AL+hErEC5tK2Jh5ts70AnQR+lw8NA/B/wliS47T4lokRbhVcALjOFYRtKGgvpdeuahNRAuMiS/bOeg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHx0mPyZNaU03WbaeN2Xlj3pBUUR13rKLTRmP9Cv7ui0vBlYAqE
-	TDEVfea3VFxbmjPiUElSl8fvve26zBoJb4ONyhi1erTd5RFw4Y9MRP0SU2+zOh/mkWRHNQrsbQT
-	T2dGuZVgYEyRJdhLcJYiHtg==
-X-Received: from wrmo17.prod.google.com ([2002:adf:e811:0:b0:4b7:c1c5:a935])
+        bh=cSpsiyLrWAD0ZkqaV3cN0JRFdtx3zD+VgX5t3HrZKBw=;
+        b=yid+QLkbgVBEOeRtoj/8XgoTGUaoeXE9iqENlKN1CaXAmSb5SaMi6MUzLsn6/ObRCG
+         Vx6mbNaT0EPSPMS/H/7O4L8RLPWmgULKbsk9TdRL7MFdbFieybXTxgX3S2xuLEeIjWDw
+         03r5NrKDS5GGENP+E668y0tpHQLpuT50T8C8IZjGKHnYTNxXviyb8XXwpR/qNv3tMJm9
+         pu9hKtLTsv5cHnxLNiJ4m1EjkNlIasou5wO+AwtWezEouuvzkkaRfZU0iLFDSNJ1jqxo
+         vs84yoTE7pPiNvkzC8bKZ7/UmG5gGSa8VBRFk+O5ocmlgOOFf9xIErZEvhRveeXvxhyf
+         KX2g==
+X-Forwarded-Encrypted: i=1; AL+hErGZfURCluCuW1WVjZ/vHfzKlo1ACF5Z2kVV3bzfmQzXcqR+FCoCUA3NUPoKP8h66n06dumoUA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHkUSGy4exjQwl2B+Ki8et2d3StXr1lJ+zg9B6BTADqCQgf/lsI
+	uIwt+cLrN/dNirxNheKowTh0aSK9evjE1AkoroN5RnTWvQSCLkhMPB073nNFJ3FI4BjDt4D7SZ4
+	skGgZvFpyjFXUi/YcTpY6fQ==
+X-Received: from wrfa15.prod.google.com ([2002:a05:6000:50f:b0:4db:dde9:b914])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:420d:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e048b6f5a1mr11716089f8f.12.1796925144381;
- Thu, 10 Dec 2026 09:52:24 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:01 +0000
+ 2002:a05:6000:4504:b0:4b4:510c:51da with SMTP id ffacd0b85a97d-4e04879959dmr8821689f8f.11.1796925145356;
+ Thu, 10 Dec 2026 09:52:25 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:52:02 +0000
 In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-2-vdonnefort@google.com>
-Subject: [PATCH v4 1/9] memblock: Introduce MEMBLOCK_PTEMAP
+Message-ID: <20261210175209.224169-3-vdonnefort@google.com>
+Subject: [PATCH v4 2/9] arm64: Add support for MEMBLOCK_PTEMAP
 From: Vincent Donnefort <vdonnefort@google.com>
 To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
 	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
@@ -96,129 +96,72 @@ Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com,
 	Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Keeping PTE-level mappings is interesting for arm64 as it allows
-mapping/unmapping pages from the kernel direct map without the risk of
-splitting blocks which, under the break-before-make rule, may trigger
-page-faults the kernel can't handle.
+Force a PTE-level mapping for memblock regions with the MEMBLOCK_PTEMAP
+flag set. This also disables contiguous PTEs to make sure any page from
+the memblock region can be safely unmapped from the linear map.
 
-However, mapping the entire direct map at PTE-level is costly. So
-instead, create a new memblock flag MEMBLOCK_PTEMAP to selectively apply
-a PTE-level mapping.
-
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- include/linux/memblock.h |  9 +++++++++
- mm/memblock.c            | 39 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 46 insertions(+), 2 deletions(-)
+ arch/arm64/mm/mmu.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/memblock.h b/include/linux/memblock.h
-index 40e6e0aa2f8d..67ef20a1c5e2 100644
---- a/include/linux/memblock.h
-+++ b/include/linux/memblock.h
-@@ -52,6 +52,7 @@ extern unsigned long long max_possible_pfn;
-  * know is good to use. It is the only memory that allocations may happen from
-  * in this phase.
-  * @MEMBLOCK_RSRV_HUGETLB: memory is reserved for hugetlb pages
-+ * @MEMBLOCK_PTEMAP: memory region to be mapped using PTE-level mapping
-  */
- enum memblock_flags {
- 	MEMBLOCK_NONE		= 0x0,	/* No special request */
-@@ -63,6 +64,7 @@ enum memblock_flags {
- 	MEMBLOCK_RSRV_KERN	= 0x20,	/* memory reserved for kernel use */
- 	MEMBLOCK_KHO_NOPRSRV	= 0x40,	/* memory with no KHO preservations */
- 	MEMBLOCK_RSRV_HUGETLB	= 0x80, /* memory reserved for hugetlb pages */
-+	MEMBLOCK_PTEMAP		= 0x100,/* PTE-level mapping */
- };
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index 19459a4a870a..f90138dcfcc2 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -1184,9 +1184,8 @@ static void __init map_mem(void)
+ 	phys_addr_t init_begin = __pa_symbol(__init_begin);
+ 	phys_addr_t init_end = __pa_symbol(__init_end);
+ 	phys_addr_t kernel_end = __pa_symbol(__bss_stop);
+-	phys_addr_t start, end;
+ 	int flags = NO_EXEC_MAPPINGS;
+-	u64 i;
++	struct memblock_region *r;
  
- /**
-@@ -160,6 +162,8 @@ int memblock_reserved_mark_noinit(phys_addr_t base, phys_addr_t size);
- int memblock_reserved_mark_kern(phys_addr_t base, phys_addr_t size);
- int memblock_mark_kho_noprsrv(phys_addr_t base, phys_addr_t size);
- int memblock_clear_kho_noprsrv(phys_addr_t base, phys_addr_t size);
-+int memblock_mark_ptemap(phys_addr_t base, phys_addr_t size);
-+int memblock_clear_ptemap(phys_addr_t base, phys_addr_t size);
+ 	/*
+ 	 * Setting hierarchical PXNTable attributes on table entries covering
+@@ -1226,9 +1225,14 @@ static void __init map_mem(void)
+ 		       flags);
  
- void memblock_free(void *ptr, size_t size);
- 
-@@ -305,6 +309,11 @@ static inline bool memblock_is_kho_noprsrv(struct memblock_region *m)
- 	return m->flags & MEMBLOCK_KHO_NOPRSRV;
- }
- 
-+static inline bool memblock_is_ptemap(struct memblock_region *m)
-+{
-+	return m->flags & MEMBLOCK_PTEMAP;
-+}
+ 	/* map all the memory banks */
+-	for_each_mem_range(i, &start, &end) {
++	for_each_mem_region(r) {
++		phys_addr_t start, end;
++		int rflags = flags;
 +
- int memblock_search_pfn_nid(unsigned long pfn, unsigned long *start_pfn,
- 			    unsigned long  *end_pfn);
- void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
-diff --git a/mm/memblock.c b/mm/memblock.c
-index a450092a80fb..b8b6e762917a 100644
---- a/mm/memblock.c
-+++ b/mm/memblock.c
-@@ -1068,10 +1068,15 @@ static int __init_memblock memblock_setclr_flag(struct memblock_type *type,
- 	for (i = start_rgn; i < end_rgn; i++) {
- 		struct memblock_region *r = &type->regions[i];
- 
--		if (set)
-+		if (set) {
-+			enum memblock_flags map_flags =
-+				MEMBLOCK_NOMAP | MEMBLOCK_PTEMAP;
++		if (memblock_is_nomap(r))
++			continue;
+ 		/*
+-		 * for_each_mem_range may return sub-page-aligned boundaries
++		 * for_each_mem_region may return sub-page-aligned boundaries
+ 		 * after memblock_mark_nomap() splits regions at byte precision.
+ 		 * __create_pgd_mapping_locked aligns phys down to PAGE_MASK,
+ 		 * which could accidentally map no-map memory on the boundary.
+@@ -1237,17 +1241,21 @@ static void __init map_mem(void)
+ 		 * regions. The cost is at most one page of unmapped gap at
+ 		 * each boundary.
+ 		 */
+-		start = PAGE_ALIGN(start);
+-		end = end & PAGE_MASK;
++		start = PAGE_ALIGN(r->base);
++		end = PAGE_ALIGN_DOWN(r->base + r->size);
+ 		if (start >= end)
+ 			continue;
 +
- 			r->flags |= flag;
--		else
-+			WARN_ON_ONCE((r->flags & map_flags) == map_flags);
-+		} else {
- 			r->flags &= ~flag;
-+		}
++		if (memblock_is_ptemap(r))
++			rflags |= NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
++
+ 		/*
+ 		 * The linear map must allow allocation tags reading/writing
+ 		 * if MTE is present. Otherwise, it has the same attributes as
+ 		 * PAGE_KERNEL.
+ 		 */
+ 		__map_memblock(start, end, pgprot_tagged(PAGE_KERNEL),
+-			       flags);
++			       rflags);
  	}
- 
- 	memblock_merge_regions(type, start_rgn, end_rgn);
-@@ -1221,6 +1226,35 @@ __init int memblock_clear_kho_noprsrv(phys_addr_t base, phys_addr_t size)
- 				    MEMBLOCK_KHO_NOPRSRV);
  }
  
-+/**
-+ * memblock_mark_ptemap - Mark a memory region with flag MEMBLOCK_PTEMAP.
-+ * @base: the base phys addr of the region
-+ * @size: the size of the region
-+ *
-+ * If supported by the architecture, such region is mapped using PTE-level
-+ * mappings in the kernel direct map.
-+ *
-+ * Return: 0 on success, -errno on failure.
-+ */
-+int __init_memblock memblock_mark_ptemap(phys_addr_t base, phys_addr_t size)
-+{
-+	return memblock_setclr_flag(&memblock.memory, base, size, 1,
-+				    MEMBLOCK_PTEMAP);
-+}
-+
-+/**
-+ * memblock_clear_ptemap - Clear flag MEMBLOCK_PTEMAP for a specified region.
-+ * @base: the base phys addr of the region
-+ * @size: the size of the region
-+ *
-+ * Return: 0 on success, -errno on failure.
-+ */
-+int __init_memblock memblock_clear_ptemap(phys_addr_t base, phys_addr_t size)
-+{
-+	return memblock_setclr_flag(&memblock.memory, base, size, 0,
-+				    MEMBLOCK_PTEMAP);
-+}
-+
- static bool should_skip_region(struct memblock_type *type,
- 			       struct memblock_region *m,
- 			       int nid, int flags)
-@@ -2854,6 +2888,7 @@ static const char * const flagname[] = {
- 	[ilog2(MEMBLOCK_RSRV_KERN)] = "RSV_KERN",
- 	[ilog2(MEMBLOCK_KHO_NOPRSRV)] = "KHO_NOPRSRV",
- 	[ilog2(MEMBLOCK_RSRV_HUGETLB)] = "RSV_HUGETLB",
-+	[ilog2(MEMBLOCK_PTEMAP)] = "PTEMAP",
- };
- 
- static int memblock_debug_show(struct seq_file *m, void *private)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
