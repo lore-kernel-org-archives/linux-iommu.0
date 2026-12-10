@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.35
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796931635;
-	b=AOEvucy27/+l0sZHtomwwMX3lgarf+wtcE4HWxLmbufqM4sKGkItcg9YDpNHI+zb44WX
-	 DUn/kGoUPSG7h3j/8YlJlFKxNHNQ3ujWrmnRdiFjZonE6lT6wPvcNyRSWlNGNaQ5rFIYF
-	 wedm+1TupuE/+7iSGxlyabAqXIe5U/c2Q6PWwx+wErOCpLjpz6DZdwFUSpkODOaTcHUmq
-	 G4nJztobDPLb4T4idXbkUKWizls6BSbdqViuSm8dm2u9ppQw3LqRlixeUjCBaoBPmwhjX
-	 Q3CPG0ZCpF+VmKzZ6V7+BkmXQ2lMi55jkZt6hs8X1W9CAaLFF0t9mcXwDjstj5Ic/WA==
+	t=1796931837;
+	b=UPIizzBLhzpjAmBcBEaqVvI1SEVU1QsjKBFIHZOeuABrmkqdZT4PumaXD8ls9WV0GUV7
+	 864xwEShmtUzyXooYEO62YeluG4eymT5pNBsiZVBtdWknfN7fdRP0g2p0LFNB9TKsBWq0
+	 hZXNFXpIg7MNxisu1xb2kepVE8KmzoEHJuelH7FBCCNaQutowsGb3lWL2ItCyMkuT2yJ8
+	 M0pAMn/h0PnUq86EaaRzIAsMBIH0/dno6UUUUAAA+aCiwUSJenQkchsGJ0N6HSTaaVdS5
+	 z5yBdEAtzgO4w3nPGeWA+L8MN4xCTx+OVey1XTzs8hfjYJUjr+rZGhytB+HhB4NW3Fg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931837;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,55 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iCeBFJdzXT7yMflkPvGZeQkqOlALkq0Qu+lenns+1Ng=;
-	b=PMkmw8/LjCFNWNdNA+bdzbklEcumfpvY+786IlHuEBWzQczZWFCDG2o6vgXPS8DeQbok
-	 kcPNTyJXeVAQhFtYPpVe5frm/9PZr5tInL5U8tRvuJX3zuWHOa2IKQqtazE/IYaT/ZQoy
-	 V3+i+0mlFAS1SlTmq+PD+jnSKxhWYbK+P1anMDnbjtH0+9uyHgaQTh74ak4+u5+NkKgzU
-	 fXIexCIvwkzlkYwCV46BhIaCTa3rE9YedHQwzmQz7TYJCW/7lu1xJrTK7dYgOQ1Nrx7AB
-	 CLhrc2ABxr4JhE/G8ptksdMRKAcqNkoSGyYJwOwBLg5/HenLSXyFONEwSR0umd92ydA==
+	bh=15ld8VOy117QIdunCI3lOLBLMEXv9MNOFrjOtyRpTqM=;
+	b=Iq9J+TgOfTSQCFR2UkFJ3GP2d93zcIfAFbGhi6m/N+XIQPJu4kOLNwTLq/VJjbPTiyBd
+	 t88vemGZyOTG7GGVci3MEV33KzU4A5PFk4dj2s6Qn/iuLbWmTpuTq5z9kL74cG4wB4ije
+	 fzvVZBf4abdanRP/plEAycXimpe/niWF0CLrj+LVnk9vSfA12mn46/ZAwfXHEpMWaAX4w
+	 lp7YyMkx3bvuAeQiWFPbqWftl2mD3EdTc4PF/3LlLrwoDjdi+/WAj0Kl8NQ/Pr3W712t/
+	 CmDB5ECpNzVhbzvF5QPAitlLOwjlHV5omzeIPQNymv1WbQujct0mQlt9JCGzQ8r5mzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RZPAIJoM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.49
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012049.outbound.protection.outlook.com [52.101.53.49])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DDpKnkPV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.35
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012035.outbound.protection.outlook.com [40.107.200.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DEE606A33B
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 19:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DEE606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71541606A31A
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 19:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71541606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RZPAIJoM
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DDpKnkPV
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=glQ+ovOSMl+GWUpqzpQnGhwAznhAG628/pwmec83Jja0ODCdgxtwQ+MNwvmpMW//ShHoFMpeO7Aur23ukfvOQ6zAx+mGPozYqUdg6kTKww17DxrFq6QlwxrxbljhNngWKSznydlvmvLD3F62Rbcg3n4+xdwnPKXAxwPMZqBorKv2CybMkll+J8qYkhqFEVaS6Z7aqE039uKyetYcQPD8W2FZw94jb9dGVAvp1fUzrpYg1e18pK8OOT9KpeWokyV8yU6OpiF9D1eJuWrth5qG3qz4eOgF2FTjH8Yq+ffqEIiSWz8P8LbsUd2Enh+v5aWOAioRYCHTIowhat0qR3k02Q==
+ b=vG/IHbR6MIHJPw9sn5w1+wmerzUZcYtcF77hljUt4KVJHylWPOZ4hE5XEDQ/sJrkEt+Z1KiSoosJev1Q+UGgW0MI9GFijp1FBrUOrLmfaNNYj5yfWOMHrKMw0cb/vAfR5d/8DoiI6bxXRDhjwKetg0mmnWDl36MgqbiCQ9rcE0tw933/Z65SjapzuElldZ55G4gY9fJz7FHOsm5EQEozWO60EHCU02vPPaMUqUEoIIUUTlWfzxs+bK8fxvravPKGLyB9uP20nysIUTSo8kkxTjXARdFaySdKOtqCkEO99yWFPz4UAcrdHuyzSc7qfGlLdbcs9KmavlTAMo7e4iHndw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iCeBFJdzXT7yMflkPvGZeQkqOlALkq0Qu+lenns+1Ng=;
- b=CP/kyToQ5Y811qU4FMqShpvbkO/WqXfEIu4PLedDO6kDxlLXPzMIstVVoC8s8K6M5rSwEOOMOV6rTIJJA+iJ3QrQLHIv4sIDvVA09FBtF8RPdaQ4dW6BgJHxaLwvmEvA/mRRB2h+BPj+a0Lx7tdsqjJwEbyVOpT+w5bbuudUxDzZUxmCCf1Jkl+1DBwPnkVNzIal2HpC3M1sZac47CnJZE+xhH3mS8/2t4PJjp8X3OeRyhTRwDyGk3U4bWyN4SELtHh7F7qlzEhmKlgJ/pR1uYtSAaFfzz5Rq+Epd2sDmmCeZP7ZCVi5dgv/uCBVMg+UiamgPBSbvyQ3t0GdcJexSw==
+ bh=15ld8VOy117QIdunCI3lOLBLMEXv9MNOFrjOtyRpTqM=;
+ b=EbRFNX+qokhY4ai5xbp4C2GEKr0UPn1dfjq3V9XyCWRUK/xwyXmeP00cw+wvxKdOWIT+g0wvgwhECMKsAXcrTLbF60O5DHdCpOdQHMh6lb3QS+IsAwaV5r54/CEK34G0gjvb9S5xX8nqtDmV6g8dzhugGvpoqZQaDUNqJq0vFyVvVXfluF3dagosKEu8MLjc/YqBQVL1ONU8eYqOkC+m2hpKMu1HaCFO75qquEIRwcK0evwYs4un655n0NS1caAcMPL5ryalSKuh4uLV8+U3jVIeDGklfHoL4aDlrI/+KhT/HGe9fgTvxW4Crv6Svupr6D99wDqFRInqQ4nRLvW5vw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iCeBFJdzXT7yMflkPvGZeQkqOlALkq0Qu+lenns+1Ng=;
- b=RZPAIJoMtvBIA4Z1fLp+g98Ne/njQGuVuzKferYCSOurn9PDBtpb0dnCJvDXn5ZTYKwm97XyGKrmMRoi41sGsdMCYReeJdMxS+axiEpTASlbP5nwX148o03D1tmACgds5dkYkGqCBjtZ1lIqHGnFka/ZW/OnyQ35yFrRe7Comj4=
+ bh=15ld8VOy117QIdunCI3lOLBLMEXv9MNOFrjOtyRpTqM=;
+ b=DDpKnkPVBnUNAmFTlGoeoXaRXr5ZwSPIVbxOPmKyqXu253EA0uyTMLr75uAHnBAKMXdADxCVB2JUuWVSMSomPp3OYmsnHUe8KvIF1iKOImgCFD6/leO6KsmQIHz7EtNmxjhH7qRFmhLaZQ1WuS9GddeU+oXx3883aj/rnAC2XFw=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- DM6PR12MB4466.namprd12.prod.outlook.com (2603:10b6:5:2ae::10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Thu, 10 Dec 2026 19:40:31 +0000
+ IA0PR12MB9012.namprd12.prod.outlook.com (2603:10b6:208:485::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 19:43:44 +0000
 Received: from DM4PR12MB5867.namprd12.prod.outlook.com
  ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
  ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 19:40:30 +0000
-Message-ID: <787102f7-8f84-45e5-97e7-df31e90e970d@amd.com>
-Date: Thu, 10 Dec 2026 13:40:27 -0600
+ 19:43:44 +0000
+Message-ID: <63e39c22-8bdf-4923-8dac-0bb6833456b9@amd.com>
+Date: Thu, 10 Dec 2026 13:43:41 -0600
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] iommu/amd: Keep PerfOpt off while an iGPU is assigned
 Content-Language: en-US
@@ -82,14 +83,12 @@ Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
  Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
  linux-kernel@vger.kernel.org
 References: <20261210190452.31717-1-mason@kernel.org>
- <c76272b9-49bc-4d0d-b212-8536f7e46cf8@amd.com>
- <53c0ba9e-0299-40a5-9e33-87255ab16cc1@app.fastmail.com>
 From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <53c0ba9e-0299-40a5-9e33-87255ab16cc1@app.fastmail.com>
+In-Reply-To: <20261210190452.31717-1-mason@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CH2PR20CA0010.namprd20.prod.outlook.com
- (2603:10b6:610:58::20) To DM4PR12MB5867.namprd12.prod.outlook.com
+X-ClientProxiedBy: CH2PR20CA0011.namprd20.prod.outlook.com
+ (2603:10b6:610:58::21) To DM4PR12MB5867.namprd12.prod.outlook.com
  (2603:10b6:8:66::18)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -101,125 +100,215 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|DM6PR12MB4466:EE_
-X-MS-Office365-Filtering-Correlation-Id: c7aca018-0fe5-4b90-43e0-08df56f572a1
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|IA0PR12MB9012:EE_
+X-MS-Office365-Filtering-Correlation-Id: 786ecc5d-55c5-44c8-1983-08df56f5e617
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|261022105027099003|261102123227099003|10067099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|261009223027099003|5023799004|56012099006|4143699003|11063799006|6133799003;
+	BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|11063799006|5023799004|6133799003|22082099003|18002099003|261022105027099003|261028144727099003|10067099003|56012099006|261021123027099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	SB69kkOTy62+okSRmXo7az0UIKl83pDmkJviGdeCcS/oqk54kZ9HjvqlZBWt2a8a4ncXJVznNkTC4giP3h3v0ZwelnTD5CzyMni+qFyEvP1mY87QXfll9QFhTWuo5hMY4LsdusSeth3yWPwBL1yyuEr8d0iE0c0e7uWnlJfFbOABFhOt3wPttLe6w1J7ctBPdJyALkR3bJt+f9JgJOY6aLcSYPmaUZFSP0uzdVt4lD5WPuVaP5mbaUktq2AI4VnfUh4htdzQsduI0aw6k0yUKLKWWeoUCm9FLfTgC7/vRQjv0AKzODEWPrh+krr3uezQnV1RHqFsk339jxQ6oh9O29ejYXCrWaz1feM0IExCYKQ4A4gIf/AIQAVzzXIP4kV7UTbsQFPPMQ/xG87O4xwCWwry92J+Z8k+xsxVATGhWgwrzUmEbi9fgUORiOWXxWkq7WC6090j/hVeTH5laMGqGww03DeYj9xq2mjP4zhw+DDLT01hHRPECToxfRja89hNCQLD+ZIX/1WUZlOp4QAGcAGcUk/l/fhd5n1mOkz7nHyK0uuDktKfsZKsBlE5e/58eTHUCd/rLlxCtFhIHrQSp6gK06Lrrs7nKkPderJwChdyBUHIypjJ/j3ulw3FjHvH
+	+nYLL6CIz7HDOhWAM6wlTgcmxlM0iAnX+sVuEI+vCVXTzOOQxc9wB5ZuxVYBN6UUfIQu9a3+2CnndoHdnhrdlFQ6yTmys45YFOA6vN+V0osegkza/AahUY7OUhGzq+AYoJ6AFJQ0sfIRjE6T/G51fRVLEqqx9uyiyL/tiZXLfZT6WWbo8MtZT1JCCsvs7tilXYDdGacraSZIJ2VRU1i//uhsZNkgfRh57eFjzOHKxNqzTrqkjXLQ4Tbl9Y7IEiP7HchXjc69AFhqA9Eio7drh+d/lYJ3tup1wrwReCK+f1ACeCqT56gZddLxr1a+Qv1C2l5c+hYwh0O1GbSrnpz3OwherHwVj3YLWNKio+KvDGIP+6OsRTinP9nmcOvXALDp6dDP1dyvqM255j3AO34bqcOjWNefk1xpd3Lriajzgp8+RVXgaeEat3dWCp/AIqNTDOyrEMdoYSDVYjY1tq+Zs4neVKgi/UPSGyxteo1MbQ2hfZRKNY8wpAxsxL00gS93CZgSooq8qbx4NyAeew4dFxnvVWy7t+ReilXalWg4aqMlgACfF3/lsOpyfayvBsCWylTyZtRm5iZgwyF/49Smv/63PTmfTGcu1zL887oyB6I=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(10067099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261009223027099003)(5023799004)(56012099006)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(11063799006)(5023799004)(6133799003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?M082VFdINjY3Qk10cHJpdkhYZ1l2c3JiZk5ycjB0allDQ2lwQ0pRNWU1QlUw?=
- =?utf-8?B?cHdWcGhreVh6VEd3QW45V3NZOVhqMHc2RkI5UUtYLzhicmtxL0dIZ2RuNzRC?=
- =?utf-8?B?UENSaW0yOTNCTWdvVG9nTzYrZjhabkM2c09jQ3NEMkpjUnJMbytUSS9JcUcr?=
- =?utf-8?B?U2hmc1l6MjY3clBwVnJ4ZjU1UXNKY0FmY1R4MFRuU1pSVGsvNlN0c0pTWVV4?=
- =?utf-8?B?MTFMTURrRUxybm5FM1VValZ2YTJOQ2VrbHp0MFM3Zm9LMjZuSDZmZUpVZGxT?=
- =?utf-8?B?TU8vSURrLzErbFAxWDN5M1dwVi9RczhialVnYjFBMUJHblU0dFl2TG5WeVE4?=
- =?utf-8?B?Qy9MY1dqQnBYekVURXFXY3dBWmdtYldzQUdzUWhSdmVINWRQMElvd1dNQU14?=
- =?utf-8?B?ejFqWXFPRzdOaTdPdEtycU4wRll3NGRGa0tQSFU0eHpyTWh1RlE5b1hrZkEr?=
- =?utf-8?B?cU5WVXlTalluVmJGbXAraFdWdlFSS3hMV0NsanB5Y2lqQlRMVVNRSDcxKzFa?=
- =?utf-8?B?citqcGpSTjJxSmc2S3ZGcmJaYXFLOUZFS2FwWHpzSjIveUtTUzR1eTNMR0Zh?=
- =?utf-8?B?ZGxjTXJpRFl3MzAyK3VaSWg2R0ZNb3BjTnRGNVJpM3FydWt3VmRSNjRlYXZO?=
- =?utf-8?B?WUlHOWdFWm1Dak9MZjdPK284UW9oOVM4MjFVWmZsajBvbFZLeDh5VjZuZm5a?=
- =?utf-8?B?c3h5WmhwZkpmWFJIcG91M2UvTUZTUUViajhqb0FhNUhCRE5uV04vYXMrencw?=
- =?utf-8?B?dFJnWU9GdUpSK1NWU01pVHhXZEVZcmtRZG50TFNBMDVvTlRUL2MzZmlGVzg4?=
- =?utf-8?B?S3ZkeXdvYXRnYnlhNnhja2tCNEJsZ0RvK2lGalAyOEQ5ZjhjL1YrWHFVYmlR?=
- =?utf-8?B?eGI4ckhIK2ZEVjZVOXpsWUplMnl1ZHI3MmtWSHAxWFcrVFowOWUvTHBNV3BL?=
- =?utf-8?B?SUozS01vOC9hVmtNeDlMd09vSk5lOXgwNituYm5pWXNVRE1vMHFxbHdQTTBZ?=
- =?utf-8?B?aVRpVGZkTWo1Rjd6Y2RCc25McTdwWHpzRTE4U29PUnI3YURpZysxOW5PTWIr?=
- =?utf-8?B?eFdLb3dVQ1dkeVhITEg4SElqY2tPZFNKZS92Z3BkdXcxT3p5SzVwOGJKaHdi?=
- =?utf-8?B?OUhNYjZURzhVWGpOZlhIeVB2Wkd3by9RUFFXdlMvSFBmQThONnBXSVRKTkxp?=
- =?utf-8?B?RmkwQW8rVGhPUjhjemRKMjFaRnZhbkU2bkJNQVdwbDFYQjUxa1h0dzdndG9a?=
- =?utf-8?B?akl4RjdpNXZGRW96dVZ5YkVMbjFuYys5QWJEUWpqdTgyRlpaS1JxMmFBUHlC?=
- =?utf-8?B?ZWNMMVZBNGFaaWdYWHdEeitiRXFmY01sUUZVVzhEMTJ3YkdWSHRLb05NTjQw?=
- =?utf-8?B?M0FPM2pJQlpMaVpxTUphMkJlMm9kZHhaK21KSEZ1SUtlZ3NKb0REeWpDMzJ6?=
- =?utf-8?B?UW9jaEsxZERmbDFDcXpoMi9TQXMyUzIrN2FNQ09ta0w5Ym42ektueTlhZXI1?=
- =?utf-8?B?eUJiNWpxQmdFMWlMdk54ZGZpb0FmbFlrN2JkTHJseFF4YmpWM0lQRzA2MmNz?=
- =?utf-8?B?Zi9ZdmFXSkU2UWFvdENpYi81MmFHdXFqQVIxVDVaWUwrczNTQlNmNjZqdjRm?=
- =?utf-8?B?eHY1SkJ6dk1Ec0F4a3FJaFdWOU1oOUdpWUpTSDdzUUlKL0RFZnNMQXh0NlZD?=
- =?utf-8?B?ZUNXSzlzRE1qSWh1ZzlBWmtyY2dMQ1hQeE9aZFJMNHQyVVBhWnVYdGsxdDZp?=
- =?utf-8?B?TDZMUFkyUWh3SU4yL0I2dEl2OXdQNVhiS1g1VU5IN2lnMTd4RUZybnVxRnVT?=
- =?utf-8?B?MjVUMWllMkJHSDNvQzV0eDRJRHlVTktUU1BSUmlkMlhBR2R3OEVhTnVjWVNy?=
- =?utf-8?B?TzBRTytPbkV6QXhoRGdRNVZqWGpwaGdraG9Pamh3alE1eUE5Y0lWWlRjUE84?=
- =?utf-8?B?dzZjanZvVW9id2srTWtpSEF4NHRHSWEwbTJOUWhNZm9uMDMrbXFMSVdWckdQ?=
- =?utf-8?B?UzZhTzF4TXBWakowN0x0RjA2K1d6RmdUTmdPcUhpQ3NOdS9TM2FaMUorK0RU?=
- =?utf-8?B?NkFwZGdMTjgrM2U5R1JhVHRqenZqSmdKdDI5SDBiYy9YQ3JnN0pWb2NVM3Av?=
- =?utf-8?B?NVExUUk1cjJ6ekM1NTZldm05UkhyNDBWblVveVNJVDVieFBlejhTeGhhdVlZ?=
- =?utf-8?B?UEhnWVFMZG90RjMrM2x6M3pzTzh2dlpBdU10emRZVUJ4VnhHd0FxSXFiVmxE?=
- =?utf-8?B?ekFBMkl3Z3ZuUXlXaVc2U2t4UTAwKzRsZFErazExZGEyWW1RbnJFc1JaZmo0?=
- =?utf-8?Q?Mxc2o5dMrNV8nJN7Qc?=
+	=?utf-8?B?T1JXbzBDSzRwdWQ2WjhFcU5DbVVWNURDaDF2ekNhMVdtdkxBZE5mZlNJOXZh?=
+ =?utf-8?B?VjIyS0RwMzRpemJhZmE0S2Z0aWNlVGZaNjk1TEdRYzh6QkNBR2lhRzVIdHB3?=
+ =?utf-8?B?eXZZUzNuMFNaenFKUnBwTXptWmlFbU1wMVo4UXZWWHRqVHRmTERqZ2J2TmV5?=
+ =?utf-8?B?NitnY3I4azhyNXFPQ2RSSDBmR1Z0WHVNUEd4K2VDWlBDazJpdy90V2FONGtt?=
+ =?utf-8?B?L09kOG4yTmhrUGdtOVUyNTh1RDQ5bnQ5Z0RtRmVhckRWZXRjdWlYdmZlVEhX?=
+ =?utf-8?B?L1pGZnpCM1h4T2ZqSzNKVlArdjg1RnBmQWhmczhpaVJsenRVS2E4eW5GYis3?=
+ =?utf-8?B?cmNwcXRRTTBVRzB3Q0hFc0NJdGF0V1paeGJUdm5oNXdQTGZlZGhhOVM0cG1B?=
+ =?utf-8?B?UUJjOUVXd3dPT2ptWGR1R3F1WS9hbEtSYUZtYjZDejFtbXJwWE8rZ2Q1c2tI?=
+ =?utf-8?B?d3lXMCs5YXFnUUFpK0hWQjVjSVJnREE4Ylg0b21XQXhHOElxWWJBTkJXN0lk?=
+ =?utf-8?B?NDNGYzJ0bUY3Q0FpaE9HL21Gd1haQUg2bHZMZDVZWElpbE40ZDRiKy9INnBy?=
+ =?utf-8?B?TlpTVXVOLzNnR3ZNd0o1dGs3WVlYa2puYTQvVDZBb1RFR25xZmZIcmpBQlgz?=
+ =?utf-8?B?RzhpZWpEL1ZiaUNwWWRUYmpialRUYyt3RS9ESFh0VmptVHk1MmVNNlhyMWxx?=
+ =?utf-8?B?dWVmN3IyclBYT0tMK0Q2WFhjdm5GTkxLb0d0WlVDYk1qZlhiLzJhd2VaWmNq?=
+ =?utf-8?B?d1BHbjd1cVlBam5VUkhoc3plb0VYZXAvbmhFZ2dIR2k4ZlhLK1VuZlNQU3hU?=
+ =?utf-8?B?WENhSUQyM045OXQ1WG12bXd3NDY5M051aVQ5Ulg5T0xkSFhqUHM2dUxzVWJh?=
+ =?utf-8?B?R1lRSUcvQmdJNzdHTk43MDBkalNLWVhQM2F1bkdBMGpjbnFrUjE3aVFPRnVS?=
+ =?utf-8?B?QmthRElLWE1JSGNHVFhpS3hreW5BR0hHZ2IyclJ1aVlBQmtpeVVlcFNyYjNM?=
+ =?utf-8?B?UHQrQ1RQcmtjTHVwbEloWWV1eEdEakZDbzNlc0VHdWpYWU02SjB3eko3TWFV?=
+ =?utf-8?B?TEl0OER0SDdtS2hKdVB4RW1hUkRSaXNZRDRnWU14cHEwMzl0VzJIdWJ5eFNK?=
+ =?utf-8?B?TXFESjFQcWFHT2dtQTZablduL0kyM1ZNQ01Hd25OZUZUR1BndU1oN1J0NmZI?=
+ =?utf-8?B?TTYrQVhCUTJWYlUxeE1MVDFFVUI0YStaMDJNeHZrb01NRnB6eWhra1FGQk5W?=
+ =?utf-8?B?alBQQ2RMSUxPVjdFVHI0TFNlQW1DYjNGdXgvZFVLN05lNkN3MldrOWFaYU5G?=
+ =?utf-8?B?TTNLamNpcXFXV0hnN1FmcUhLcGx2Y1M4ZDNFbnYxMjRoQW42cHl3ZTAzWERO?=
+ =?utf-8?B?MG9JbHJiREYvd3lHSGdTWUpiTi95aFhVSTJHZC8ySDhKanpEcnE5RzFteEc3?=
+ =?utf-8?B?dUUyWVZ3Z2NwZHpYOU5Tbzh1dTAxYThWamhRQlFPY0lyaDl3dGdzMjFYbDRM?=
+ =?utf-8?B?WlpNMHJQcXBlU0R6RGF2MUFvQm92NVJjNUZRd3RkbVdYM3dFMU43MTlCUDhQ?=
+ =?utf-8?B?aFJ1SElnRVFMTEROU2NrUHJTSHpIVk9XOWhnNXU0cUFvMGhESkVJOWxYVWxD?=
+ =?utf-8?B?djk0OFMreVZSV1p4cVNydGdQYmp3WUFmczFCNlNtR05WVjNER0lOdTZ5Tk9O?=
+ =?utf-8?B?RzUyRXdEdUZXKzZ6Y09WemM1bXI0UHRHMEZFRG9WaWc3NzZmSHloYldZVFZl?=
+ =?utf-8?B?Vk41YmhLMUhwbm05dDl0blpHenlZNGRSeExVUFB5YWFSbUxqczdGZUg2TTJu?=
+ =?utf-8?B?QmJWdllsaGN6K0NMc0dPY1lhTi91Z1MvS1lMc2duU0NUYjR5WUNDTzFOWmpG?=
+ =?utf-8?B?ZG5HQUlWWFZPSVFDcmdRSGdxT0VZVjZmN3lscytRVFJqb1czdlFZUE8rZzRR?=
+ =?utf-8?B?eUtUV1cxbU1TZ2J6dnFwNjFPaXZFTjlzVVFLbU5nWTlraGNaUTdoS3VzQUQr?=
+ =?utf-8?B?WEFXQU9lNU5vbExyNUQwckF2UEU1QW1aV2hOVytUYUZsYnk0dDBaKzZLZy82?=
+ =?utf-8?B?TENaSWFCWXZ4cFZUb1Myd3pIVHF6MVJRRlZrUHgxelRpTExPaDNSd1gxOXVF?=
+ =?utf-8?B?MmFER0ROd1lFbHozMnR1dTBaRmhFanVCcEFXTVBVZjhOMzVNUUJhMHBTS1RS?=
+ =?utf-8?B?OTRhbHMrTEJqRVFZOWJVUWRtbDVkbUdld0QxY09pbjQxRTRQMkZURmpUeWFy?=
+ =?utf-8?B?cGI5ZmdUbWJ2MldoemNKVEduM1I1N2JtREQrNzdaamo5YVZDOVlkT3pacnZl?=
+ =?utf-8?Q?+9deR4narP9GYEWsn2?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c7aca018-0fe5-4b90-43e0-08df56f572a1
+X-MS-Exchange-CrossTenant-Network-Message-Id: 786ecc5d-55c5-44c8-1983-08df56f5e617
 X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:40:30.6593
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:43:44.2403
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8A1XMogJ4hRBqDhMZjMUxuUy2JeCZa3SHhTGaG6SXTeqY+SkCrJnI/mWRQOsY0eP6qmsYdbmFpIm8UaKY0AI0w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4466
+X-MS-Exchange-CrossTenant-UserPrincipalName: yT42rSYqY8lIQXaj4SNUonGKRQmDmL4mptU8lG4mtFFd9ajCFL75XSsCL5uXzyQ+k1JdU1WqvGDOV4I38sh7bw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB9012
 
 
 
-On 12/10/26 13:37, Chris Mason wrote:
-> On Thu, Dec 10, 2026, at 2:26 PM, Mario Limonciello wrote:
->> On 12/10/26 13:21, Chris Mason wrote:
->>> The driver turns off translation for a guest's integrated GPU when an
->>> older discrete AMD GPU is returned to the host.
->>>
->>> set_device_perfopt() assumes that only the integrated GPU toggles
->>> PerfOpt, a per-IOMMU bit that lets this GPU bypass translation. But the
->>> driver misidentifies older discrete GPUs as integrated, so they toggle
->>> it too:
->>>
->>>       integrated GPU is assigned to a guest
->>>         blocked_domain_attach_device()    /* PerfOpt off */
->>>       discrete GPU is returned to the host
->>>         amd_iommu_identity_attach()       /* PerfOpt on again */
->>>
->>> The fix used here is to keep PerfOpt off unless every GPU that might be
->>> integrated is in the identity domain. The discrete GPUs that radeon and
->>> amdgpu list are recognized by device ID, and no longer turn PerfOpt on
->>> or off.
->>>
->>> Fixes: b32ecac779bb ("iommu/amd: Enable PerfOpt automatically for integrated GPUs")
->>> Signed-off-by: Chris Mason <mason@kernel.org>
->>> ---
->>> This is an AI generated fix for a regression in v7.4-rc2.  It was only
->>> tested in QEMU with an emulated PerfOpt bit, not on real hardware.
->>>
->>> Mario's "iommu/amd: Don't force identity mode for dGPUs with a ROM BAR"
->>> also avoids the bug for cards that have a ROM BAR, but it looks like it
->>> misses cards without one, and virtual functions.  The two patches don't
->>> conflict.
->>>
->>
->> Hi,
->>
->> This was raised to me separatlely by Krzysztof too.
->>
->> Can you try this patch instead?
->>
->> https://lore.kernel.org/linux-iommu/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
->>
->> Thanks,
->>
->>> https://lore.kernel.org/all/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
+On 12/10/26 13:21, Chris Mason wrote:
+> The driver turns off translation for a guest's integrated GPU when an
+> older discrete AMD GPU is returned to the host.
 > 
-> Claude mentioned your patch in the notes above.  It's concerned:
+> set_device_perfopt() assumes that only the integrated GPU toggles
+> PerfOpt, a per-IOMMU bit that lets this GPU bypass translation. But the
+> driver misidentifies older discrete GPUs as integrated, so they toggle
+> it too:
 > 
-> "avoids the bug for cards that have a ROM BAR,  but it looks like it misses
-> cards without one, and virtual functions."
+>      integrated GPU is assigned to a guest
+>        blocked_domain_attach_device()    /* PerfOpt off */
+>      discrete GPU is returned to the host
+>        amd_iommu_identity_attach()       /* PerfOpt on again */
 > 
-> I don't have the hardware to test, but happy to drop my version.
+> The fix used here is to keep PerfOpt off unless every GPU that might be
+> integrated is in the identity domain. The discrete GPUs that radeon and
+> amdgpu list are recognized by device ID, and no longer turn PerfOpt on
+> or off.
 > 
-> -chris
+> Fixes: b32ecac779bb ("iommu/amd: Enable PerfOpt automatically for integrated GPUs")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+> This is an AI generated fix for a regression in v7.4-rc2.  It was only
+> tested in QEMU with an emulated PerfOpt bit, not on real hardware.
+> 
+> Mario's "iommu/amd: Don't force identity mode for dGPUs with a ROM BAR"
+> also avoids the bug for cards that have a ROM BAR, but it looks like it
+> misses cards without one, and virtual functions.  The two patches don't
+> conflict.
+> 
+> https://lore.kernel.org/all/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
+> 
+>   drivers/iommu/amd/amd_iommu_types.h |  7 ++++-
+>   drivers/iommu/amd/iommu.c           | 40 ++++++++++++++++++++++++++---
+>   2 files changed, 42 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/iommu/amd/amd_iommu_types.h b/drivers/iommu/amd/amd_iommu_types.h
+> index f98770db00902..eae0dc18aa641 100644
+> --- a/drivers/iommu/amd/amd_iommu_types.h
+> +++ b/drivers/iommu/amd/amd_iommu_types.h
+> @@ -663,6 +663,9 @@ struct amd_iommu {
+>   	/* Saved PerfOpt activation state, protected by @lock. */
+>   	bool perfopt_enabled;
+>   
+> +	/* APU GPUs that are blocked or translated, protected by @lock. */
+> +	unsigned int perfopt_blockers;
+> +
+>   	/* PCI device id of the IOMMU device */
+>   	u16 devid;
+>   
+> @@ -824,7 +827,9 @@ struct iommu_dev_data {
+>   	u8 ppr          :1;		  /* Enable device PPR support */
+>   	bool use_vapic;			  /* Enable device to use vapic mode */
+>   	bool defer_attach;
+> -	bool perfopt;			  /* Device is eligible for PerfOpt */
+> +	bool perfopt;			  /* No ATS/PRI/PASID in identity */
+> +	bool apu_gpu;			  /* PerfOpt may affect this GPU */
+> +	bool blocks_perfopt;		  /* Counted in perfopt_blockers */
+>   
+>   	struct ratelimit_state rs;        /* Ratelimit IOPF messages */
+>   };
+> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+> index 0f04013f590d4..e03cfc0064679 100644
+> --- a/drivers/iommu/amd/iommu.c
+> +++ b/drivers/iommu/amd/iommu.c
+> @@ -2931,19 +2931,34 @@ void amd_iommu_domain_free(struct iommu_domain *dom)
+>   	kfree(domain);
+>   }
+>   
+> -/* Each IOMMU has at most one PerfOpt-eligible GPU. */
+> +/*
+> + * PerfOpt lets the GPU in an APU bypass translation. So it must be off unless
+> + * every GPU that could be that one is in identity mode.
 
-Someone else tell me - are those real hardwares or hallucinations?
+It's an IOMMU wide feature that only applies to the integrated GPU.
 
-Old AMD GPUs with virtual functions or old GPUs without a ROM bar?
+If a discrete GPU is connected it will not do anything differently.
+
+> + */
+>   static int set_device_perfopt(struct iommu_dev_data *dev_data, bool enable)
+>   {
+>   	struct amd_iommu *iommu = get_amd_iommu_from_dev_data(dev_data);
+> +	int ret;
+>   
+> -	if (!dev_data->perfopt)
+> +	if (!dev_data->apu_gpu)
+>   		return 0;
+>   
+>   	guard(raw_spinlock_irqsave)(&iommu->lock);
+> -	if (iommu->perfopt_enabled == enable)
+> +	if (!enable && iommu->perfopt_enabled) {
+> +		ret = amd_iommu_perfopt_set(iommu, false);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	if (dev_data->blocks_perfopt == enable) {
+> +		dev_data->blocks_perfopt = !enable;
+> +		iommu->perfopt_blockers += enable ? -1 : 1;
+> +	}
+> +
+> +	if (iommu->perfopt_enabled || iommu->perfopt_blockers)
+>   		return 0;
+>   
+> -	return amd_iommu_perfopt_set(iommu, enable);
+> +	return amd_iommu_perfopt_set(iommu, true);
+>   }
+>   
+>   static int blocked_domain_attach_device(struct iommu_domain *domain,
+> @@ -3227,6 +3242,21 @@ static bool quirks_force_identity_mapping(struct pci_dev *pdev)
+>   	return true;
+>   }
+>   
+> +/*
+> + * Discrete GPUs can pass the test above too. No APU's GPU has a device ID in
+> + * these ranges.
+> + */
+> +static bool is_apu_gpu(struct pci_dev *pdev)
+> +{
+> +	switch (pdev->device) {
+> +	case 0x3000 ... 0x743f:
+> +	case 0x9400 ... 0x95ff:
+
+Where did this range come from?  Even if it's true today (I'm not sure), 
+I would worry it might not be true in the future.
+
+> +		return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+>   static int amd_iommu_def_domain_type(struct device *dev)
+>   {
+>   	struct iommu_dev_data *dev_data;
+> @@ -3254,6 +3284,8 @@ static int amd_iommu_def_domain_type(struct device *dev)
+>   
+>   		dev_data->perfopt = get_amd_iommu_from_dev_data(dev_data)->features &
+>   				    FEATURE_PERF_OPT;
+> +		dev_data->apu_gpu = dev_data->perfopt &&
+> +				    is_apu_gpu(to_pci_dev(dev));
+>   
+>   		return IOMMU_DOMAIN_IDENTITY;
+>   	}
+> 
+> base-commit: 15e8f9651c2027eaee7a0db01a8a219876f47287
+
