@@ -1,70 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891658;
-	b=L6P56noP4e/U1CxPmjJgD/0njmKXOdSLiMij1dAoaqqeHlDb5jPwfDK97N2aYC2t+0sc
-	 jJCLKFT5ZXNm8+uEIVgrRl4k2CFtI0l/Cm/Qi7u6Fbd7AoGqf3I9f6s3NLpEEZV1B+k5i
-	 y5TUhMUyMXyJybhJ2B1dsUD0aE3uT90L4/LsRC5g05GV2qs5/6S1VVfg6lrDLKWi4JzbQ
-	 fFp6vYWcjESFPY6dAF6fgoNg35lLIvzhETq4q70kgXUWNbk+fXLsVgtJRxB1jt0gtxk3m
-	 2LnlX6kAlnqIgetz3l52rBrqr1zMN4RdsxHVK0kcQZfPAc17WSLOv7R5QgcKhZfL51g==
+	t=1796892650;
+	b=ukXDrWKlU+7wyKIKy5wwbEUcWHjptTNzcdpyLjvWA7owtOAo8AmitN2j0hIg2bKxIHFq
+	 /o1mmE8Jto+xXwOdSpJfIxeipkvw/0pnZeDLfW7/L9TfuJ79SSULsfdjtytQo1BCH23xQ
+	 lAqt3TVuPF61lNdzyBDqxi+olUYJU8TE+z1XvtBgZZEkJWbgT19J+p2n77XHQjo/ErBLD
+	 vGphs0+chpl9CAxHMcWlK1PlNywwt+gQN6qxUfOSJApFFkKY2nd2MawLnDfJIN+6TpQh1
+	 R6DXhh/3QprMdTXXgQZ7OZAUI/BhsNyZ7QxfMwD/CkmFMy0P0L8ZCV4W+4XwA9F0s8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891658;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Zy7wCdzvJD2fxfZUlIhLvjnUlgTYpHq4g97S01VqlwA=;
-	b=V6DlzhpP9yhXxPad9ysTRt/7fX1jKhukcdX/7xk+g2XTvkesScG9noMxS+YqmcKaB6H4
-	 ITdIxKoGiHqoAuq/pJ0VTfYd/izNY8S8jhjTpoTqgfqEQfkqW56aIqXO1pSv6LzdsEf5Z
-	 C8vECIhonbah7PtrFI5mFWMjVGRlqv2OzjFGTgaqmTZ5jPXPEsZ/sbKtF9oloAyq50/ok
-	 yioAj+zIzfzY7dHcNLKSqzoGXtNSe0QD84OUf4DMMNDA3YQDtGc4D6mD/N46/C9P+ygOK
-	 8K6RPL/DguSv9JjKwSlUuFVo5C20kimpiI6nL2/FOCBMAUENBjKWyoqmw+DJ+U/FeKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892650;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+ywPliklJW+kZGUkm14vBZbkuW3783vbZYmXpBwWl4M=;
+	b=cofoKXP4lS0LV5f58MSyuK3il+ncUPv2Xseby0WVrG0iQzCnxv1KePSCKQDkqbOeYPvx
+	 7IM7mmKv+5g4V3obAMVaEPNkE5GPvC6doqdPZ+ORkqAtiGim5oBHzBkOsYJccGebTJyZ5
+	 bhDbfooP7mpG60+oV+0OwE9sVlTVWVVv85p6jVzjjoLcFdTlRMbM+PXD5+iv2dK0LREV+
+	 IjffPGOm9sgen48dXINQF9YcBoxydaechn9hOro1kBGG051QVZ7M85aZZ2o91nz0UVcs6
+	 a1xn2bYHGM6QNWCbafK+qmqTz3z6ZGfk3wHqZ8Z74jz3SBrHwGMSwsu70qyFQ78M0pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFiK+FyG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=iD2Acz9k;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677B3606A31A;
-	Thu, 10 Dec 2026 08:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA35C606A325;
+	Thu, 10 Dec 2026 08:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA35C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFiK+FyG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC95C1F0092B;
-	Thu, 10 Dec 2026 08:34:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891658;
-	bh=Zy7wCdzvJD2fxfZUlIhLvjnUlgTYpHq4g97S01VqlwA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=WFiK+FyG7NwY6/zILU6g8Y05/MOk9oBpQgIpw2lscp/TrkKx+JQOz8gI8Vvx89llU
-	 T4Ps5M0notDJIUUNwf1AcPX2b49dbmvimY47At07905h2ECBAdXnxZJgVxIWirqQi1
-	 tBhNAotp8RHqi56AUM8O8/iLPAdydODEI6ZzEl0j3ogridO9iR2AKGjHTp3PeEOoDU
-	 D3u7P9l3qLQrqNFPxj5NF6mb5VXUOuo2Roisg+wo7Y7EuYJRhonwD8LYg1RiwglZJP
-	 fKI41or7mi1abPqHpblGSweuC3xg34dvjBjLXSgJBxVVji8tWUDb8MtztLS0u0VlTR
-	 nQa3bxJWwekzg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Nicolin Chen <nicolinc@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=iD2Acz9k
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=+ywPliklJW+kZGUkm14vBZbkuW3783vbZYmXpBwWl4M=; 
+	b=iD2Acz9kWMTF3whgHr6eDt3tvKsx5B7OK3SbgdeAsYmkaW0QBK7q2Gw32m4yKSiCrZe6Df1dKUN
+	OYoO4f2QaFPO1urL2nTZnaZDPZHi/Stuzz24FvGTOpb9aHhgo9qxorlT0WW6LqukFzoBlEg8yLLaR
+	UxKYg59M39NJa76vyzzXOKBYTtdrpXov357m7ZzNW3IYHj00w2fZkXmuWP71Yk2qKq4KJrSnpOzzO
+	HFi604QzWWMP2I3WbYKnEKFjaw/CNsxSMc1rcaS63UQkVDk1KTF8ECYkJrmp8wgRI1Ter24da58by
+	IIHKLC6TRN5U/ChvsWl5lI8j6TR2uRex1P2w==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbZrA-00000007WuX-0HCy;
+	Thu, 10 Dec 2026 16:50:29 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 10 Dec 2026 16:50:28 +0800
+Date: Thu, 10 Dec 2026 16:50:28 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Ashish Kalra <Ashish.Kalra@amd.com>
+Cc: Joerg Roedel <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	rafael@kernel.org, Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
- devices
-In-Reply-To: <20261209162338.GA1712763@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <050d74a00fe87c1c7654479de43a3ef89f1ee20a.1796069375.git.nicolinc@nvidia.com>
- <yq5awlpisa1x.fsf@kernel.org> <20261209162338.GA1712763@nvidia.com>
-Date: Thu, 10 Dec 2026 14:04:09 +0530
-Message-ID: <yq5atsklsfem.fsf@kernel.org>
+	"David S . Miller" <davem@davemloft.net>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Michael Roth <michael.roth@amd.com>, Borislav Petkov <bp@alien8.de>,
+	linux-coco@lists.linux.dev, iommu@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] crypto/ccp: Complete SNP shutdown cleanup if IOMMU
+ reclaim fails
+Message-ID: <axpn1Mz5h9Jzn24g@gondor.apana.org.au>
+References: <cover.1796672218.git.ashish.kalra@amd.com>
+ <a36b36be7c5a26cf681d68a7b03e8e56be7af508.1796672218.git.ashish.kalra@amd.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -74,30 +73,36 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a36b36be7c5a26cf681d68a7b03e8e56be7af508.1796672218.git.ashish.kalra@amd.com>
 
-Jason Gunthorpe <jgg@nvidia.com> writes:
+On Mon, Dec 07, 2026 at 07:52:48PM +0000, Ashish Kalra wrote:
+> From: Ashish Kalra <ashish.kalra@amd.com>
+> 
+> When amd_iommu_snp_disable() fails after a successful SNP_SHUTDOWN_EX,
+> __sev_snp_shutdown_locked() returns early, leaving sev->snp_initialized
+> set and the SNP panic notifier registered.
+> 
+> Every later shutdown attempt then re-issues SNP_SHUTDOWN_EX and fails
+> again in the IOMMU step, and once the ccp module is unloaded, the panic
+> notifier list points into freed memory.
+> 
+> The firmware is already shut down at this point, so report the IOMMU
+> failure but still complete the shutdown cleanup.
+> 
+> Fixes: f366a8dac1b8 ("iommu/amd: Clean up RMP entries for IOMMU pages during SNP shutdown")
+> Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
+> Reviewed-by: Vasant Hegde <vasant.hegde@amd.com>
+> Cc: stable@vger.kernel.org
+> ---
+>  drivers/crypto/ccp/sev-dev.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 
-> On Wed, Dec 09, 2026 at 09:47:30PM +0530, Aneesh Kumar K.V wrote:
->> Nicolin Chen <nicolinc@nvidia.com> writes:
->> 
+Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 
- [ ... 22 lines skipped ... ] 
-
->> bool force_dma_unencrypted(struct device *dev)
->> {
->>         if (dev_dma_cc_private(dev))
->> 		return false;
->> 
->> 	return is_realm_world() || is_protected_kvm_guest();
->> }
->
-> force_dma_unencrypted is badly named, it is an arch hook, it should be
-> arch_(). Arch hooks are to implement arch overrides, not common
-> code. We should not open code the same thing into every arch hook.
->
-
-Should we then rename force_dma_unencrypted() to
-arch_dma_requires_unencrypted(dev)?
-
--aneesh
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
