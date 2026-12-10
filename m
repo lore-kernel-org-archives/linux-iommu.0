@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912480;
-	b=CXXrQevpIYe8ZWm2LNZf82XACE77utM9nZLZOvNnAY+Dfr3uDsALc+9/J89OeO+RGZFG
-	 AjswnuF9Sw4w4NxfmAUH8na0m3YAgicr1s46Hk9Ste+9+RyROD6P8MO8mw0kIclFz6tam
-	 HVFpAkp//qv6cZB2a2pliBmdjWJgUEBgXyQ2FdiKEPjWghAelpca9MPlwDYrCeDTDadpN
-	 70vt8cBxljOF9bBbg6x502vvtcY82EG9AVngcA844GUZs4teOPiCckrKqgwKqg48tzfWR
-	 YjfyleWX8JJWafC7YZJ90yU5b8Eo+/imhtadJuq038gQRw9/jJYrVxVw88Hin+gkAiQ==
+	t=1796912488;
+	b=4DI6AMhJSkz6EOPTKiSB2fowIgzHSQpMHfjqHzbH1RG3YjBv82NaNlyiuLy0Kdx9yUdK
+	 uMrSJXdPQ4VLmVaD849gpjSS5ak3WEEJBWjQlqiw0yqlLuqzH4p4whIjaap6IZwW9PL95
+	 QuwF/S7D19aN9F3c57R+kJbXGxHpoYS5gezTMSJ39pSYdS4V8LYi+kxepD+ZyUrHk9nVh
+	 Bt0fIr5J69Ajka3n8e+IPs8NTRB5T63CoZWUQRL4Z/u6drCUr3E1JFDuAv1kjs6WZtiDW
+	 ixFikI0Vmf8FmabOcXr6J2jYuKt0zPls/qX0Rng9BtnNJsCKq7kJrv2mqOkwVM0bfaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=NICokERb9gzSMGVq7k8tAJ1/zfPc/1eYAgiUPKei98A=;
-	b=bPOQQaG1ugz6a7MLMxgzGdj8Ax0gYzKcBEcsDCWoi3vBvdzxRVv3sCIhFe3SEzcvx8tq
-	 4i1m1ATZ/ZFw8Wc987KnwEuSUzI/bWVbjFURsfEZCjwTF3AfIIGqNPo4ujnG2k76+4f4f
-	 aF9JM9Y4tyBGOoyWAKItcAEAtG+yN88FdNJ78NnASjIaWCO9rdCiPIqmktmsm2WVxhhg7
-	 5M8QTg1BniIYAo5lV8Kn2BCH20lkTohJ+jENDnxxdWg1dEcA5SyaWzpsQMn4IN4pNemeV
-	 NCEU+WV3XgYE7EqTd9z7xSUmLYl1QyhJfTmOUcIZkp6vdEXIRVc3NWTzv0IEZb9KLEw==
+	bh=B5MPFshmyNNb5frNlAfFeB/EX4s6XS4WaRNPpkFmhEc=;
+	b=bllE3M8QaYY/dXcrgS01HXBUBj76D42G3saueya57OfEKtd9b3NamKRYLJa9I8tR5J2h
+	 Hi1ZqhAuc+9hkVb4u/b1SCj4YEVWoPG4VwiSBPQ0KXBBku4tuz1caEJOp+K5heB14zbJM
+	 wIdQYfm+cJurB3EdM4BbUOR34yqtMAwxuz4evhzrBEfs/lyic5c0t7zdWvt/9eecWb4cR
+	 AP3+kSuoj/Hk3aCbe939+ZfH9frchijmbbGYkGvGoAvNeJXiM5E8jFlYVNDmbFXlDUZqp
+	 BR6IlZuGmQfk7mUBGsfXFJfEmGeVJcjgOsEQZy6ts6QhdV/SK/agP8NP2xkHSjx8Z5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tphY9Q+v;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhseICOU;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D498F606A685
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 14:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D498F606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD49606A31D
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 14:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD49606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tphY9Q+v
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so9370425e9.0
-        for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 06:21:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhseICOU
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so8000645e9.3
+        for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 06:21:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912478; x=1797517278; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796912486; x=1797517286; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NICokERb9gzSMGVq7k8tAJ1/zfPc/1eYAgiUPKei98A=;
-        b=tphY9Q+v4zS+aAGzDoYWelr+dEqSuuxtZ95My2FCOj458CjQ+UVr7CMv1ZYq/CeZJW
-         JaKof5PrJO96rKm16/KPo9lRRWZ6d6pFTXZ+g4cyiTgJPkobruAib/ZTCsmOe+TLEH8k
-         2NxRNFNg7J2KbvN93lUT1MYoNkOJlQeKjIVP3HdcogjAOayLcJjWLx4LiH6SuimWL8tH
-         waPQZkZyc+E4NHU7Hn1i2TixWwlZbUZxN7RNRxCvh8fPoY4caAXnyisiFnzhE/ptZVov
-         b6mk1OnwfQDdVA7KGeTBZumAZjyIIweDajNvvbgH9r0hRN5JTIHJBLmwHG0xBe7KdddB
-         EYVw==
+        bh=B5MPFshmyNNb5frNlAfFeB/EX4s6XS4WaRNPpkFmhEc=;
+        b=KhseICOUkDcC+4qOnYqB0JG5rkoORJEDlriR87CPbFncyIsnMsskY+fFDHZxIbCNJM
+         61wfkZvFEKhJZpR4ni3Tw53yAf6F3iK7c/rNYTupj/rYCHj1Gn5DKkau876Ei6yRWlru
+         mbhlIRPdKbGpTKMg5tOFZM6qFUZLivopNgeSQYSYuHgOZr7J7uoAz9e0RO8jn3wLIPQF
+         5KUNAyD39+EQ/ROOPoLUOckAJLcCws1H79j4H1rO7Wu7LXzzCmjPXrHdEcy+Q/R6vhmx
+         qR3uLHkhxQyoJYRXlLDiYyghaepK+tFih/VFkiIIsDqrH2LvVlk7TZEKykzuWBtdRcrA
+         XFjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912478; x=1797517278;
+        d=1e100.net; s=20260707; t=1796912486; x=1797517286;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NICokERb9gzSMGVq7k8tAJ1/zfPc/1eYAgiUPKei98A=;
-        b=T9UuIfpougr4gRX7Yiv7nnVO9o83/kfENNzkGVWjW7UJ3RxDMDp/r9aYJI2HLweJas
-         DJeu7I2msLFlHos2RzzZqwBkXSc7KbACAZVnLZwzyxRYsl4nXHRSKXkaHUWVVyWohpV6
-         q1L9B53XUWiuxUqiRBohE3vU1FUvHNTZ/1Y+rmGGm33K5rBsgSPTYBvTmiHRwaDL+nWR
-         ST8T7ZzWHwDPpJSGh259VF6BJeNY+q4P96jRCJ0MkQ9BS6y7/ZMD6JMmlmOfj3oimdp6
-         jv1D6IA4ing9ZdsMqgyTu88ASWwKx0tuCjAEs6LfyNRE0h5wcRcf5bUs5MOgKsosukW2
-         opmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGooVsHKWhnETVEGCgjBIrKAMGSlacI1b+2JLFj0gixn/Ep6oMAvmdQTQAx9ITvH+llFrhZaA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9TXJl5yngfkH9vdvhn6e8hWDBIUYQ6okFdVEIhdaXqnutpQoRv
-	e7+Q3GNxbPeeDn5z2QvYqBwg5XFZOVUt+8hsDDs/LUkso68/Wm3Snplb
-X-Gm-Gg: AZFdTZei0u85t6DAvZEOcYAIMCz7j/X2hf5wq1eLQTHp9xZxG4s6uflqTdx61MYfMjW
-	suGw5Dve5nBackdQpGqWJEeXl4dC42BD1gWJueucHMsm2T3lINkVf+2fxirzjiQzWVQeSzw+AHG
-	KJHJSumRwOTxTWbXC0KnZkqJ15R1SYmFw4NVmmifG5LZeNFAhLFxjY3TXl/Y0XGgOwOL09OFi+y
-	VK4aj2VNPg+Y3JDFH0BKPti+y1/q+vElq947Ro3Ev8hjgAkccBUox7YBGx2WHoIjZKa1VqqxRMd
-	AqHHGJ8FKSTt66tVu2Q7kiY7ZrTaMVoFhWUngG61T58hboORy+0ChR1HYej7uSBQoGYxd6dcwjx
-	EFnR4bEEMP3hvx8FzGSIhgTXOg4adJM4dNSF+MFiQ35NHXwh+rhbaMW202s8u9OzDYqKf5sCbWC
-	i2gNo8SKLHo2TfAGdbSNoD3sgBdQ2ObXQxhYOjA32rcBjRts0iRD1rRQvPgj3zFHH+DRoHqJ9EQ
-	SEA8kGVssx7TLM9yfhb1jyFb1p74u9JWpvfbwb8UVXme7wuDLUKHjrcUiN5wcPzAFlnAnSq0VO4
-	krJWKyLycRXy0+L9bdQsAJ0LZBpE6sU2boHE7sOS/gqJHa6Nw/f3uTS84UFBxNFlKmatr5Z4Sxk
-	Q+zVmNp6FVDSwZcPdGQitDA==
-X-Received: by 2002:a05:600c:470a:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc19d60ae7mr52442275e9.8.1796912478068;
-        Thu, 10 Dec 2026 06:21:18 -0800 (PST)
+        bh=B5MPFshmyNNb5frNlAfFeB/EX4s6XS4WaRNPpkFmhEc=;
+        b=s7l/LuMHMw6ZPutXU3wRX9Je7CaakkDiXovJWBt8rGE1V8zW9/52AuN1f4PpB3EjRR
+         /xYKhmzMjfnl4E7fJUEDnvFsx3SAVXss+Fdy2t3DW4bvgYF7D1l809Lv/oxZYRaQwd/Z
+         J69m0F1OK2zO8RaY2g04h/9sh8CAhrWFSh3UzinMZdtnOoCTLkQx2Od3H0SGCp9wSe4h
+         i0C3YbQrLUuvVfAcRF74QmBDqvpJgL43QfCHpeFeoNSp1ryY17pXYAA9dQ2ayxEj6tBa
+         /SxRpPjHswHLoBP46rbQTGtKwrgF+Vz1TSyfxsrYQ7usa+4oW4PX8HtwPjRiQUJRxCU8
+         8wqQ==
+X-Forwarded-Encrypted: i=1; AL+hErET+i89CjewvT92zvMOf/JLV7z/59IpRq6BlAcS9rbGnjrBi/V20ZH1Dyds4TsJkNWWT0XI5Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8l7zBLcW2qmgu2DEg77CFS6uOg0Uviewt7y4vNqio9sQiyDBN4
+	qez6P+t0O10X9JETjqJzjPdw/Dv84erXgXQRUlAAJ6yqDJxYUBg6M6VH
+X-Gm-Gg: AZFdTZc9qNT4ZIlJfKCtwulmTlbmRNdcpQJ5YhFZnLvStiPEjMQXHOOcvx/wlav2hE/
+	zrNqB+x8ugu52sZYkVFhehj8AtKcIK5oMaZjVhyj4A/heLkwv4NgwrBv809HEt9HrP+2fZMOjhb
+	sUSDn+j6Zg6P52GJT7FJH6YD/PyIcbAY9dFS44Ld6lOLZQ4dUOoL1jzDAz4ddMxOxwxJN+i64Ah
+	bARDM1Tswrk0tKNZ9PqrxXUvaQTJzkdhDnU0FpqBq7j3xlcidQ7JgIpm6n6tgd9BIwxXB9mDv9L
+	1NCIyjLxxJax7U35VLh5FtW8Vg7DXJEttLQnn2MFTGaa9VwubGK61J8lawEvjHlh0ZOSjDyCAEm
+	l+HRblLWJ7/jtpC7LgsPfPmZ9vp0Fvdu776yjGlH7gf8jgfLCSr4miXE5Mqk/XuUc+J2y6N8yOc
+	U8iZF9shBHvNl0GIUT2M9JM38tRxypOYy2Fpdt/RwkoMXS+RJasy0ch3ghwfDN7ynb4me12cevG
+	0P6UY4FuqmmdIRmB/y3PlWCYWQ/AkUvGu6qQ0mo21jO5HMm1NAuWz967Mh6IH84IwLr9GHJlSSJ
+	MbXg6NBYsslwdoYdusBdfjg7fdfipgCRdIeefYq66gM6lQLzQfxc0A4CzvhyxOWBEZ1gE3PdE/d
+	A
+X-Received: by 2002:a05:600c:3e14:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bc0ed34192mr105093825e9.32.1796912486172;
+        Thu, 10 Dec 2026 06:21:26 -0800 (PST)
 Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.14
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:17 -0800 (PST)
+        Thu, 10 Dec 2026 06:21:25 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:41 +0000
-Subject: [PATCH v5 01/10] dt-bindings: interrupt-controller: qcom,pdc:
- Document Halliday PDC
+Date: Thu, 10 Dec 2026 14:20:43 +0000
+Subject: [PATCH v5 03/10] dt-bindings: usb: qcom,snps-dwc3: Add Halliday
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-halliday-dts-v5-1-43cdd5b695dd@gmail.com>
+Message-Id: <20261210-halliday-dts-v5-3-43cdd5b695dd@gmail.com>
 References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -118,34 +117,50 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=910;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1362;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=Kip4egCvC2ShmIl9JGdEFwxfnwreF5bGvxZlW1rZN2w=;
- b=4Tfk9/RSFflOoqE8RTVKApbIG8ClOnFJW+ojwBmm+AQazZn/WVUEeTNDIxtifGTFn+DD2UqNr
- QAVT9hioRWRC7VlC0IzbOCnh3LJkVJfn6TZX33oYsJ7QLortWMBlcs/
+ bh=T6Bx+QgCplBIk44s1jvyUqq7jPtQUkU1NFN4lnle33E=;
+ b=O1gySPIwtLowUedpMEFlN/aH6fNi3Ep9NiN3pyQC847Hdb5s/0i79f3A+vAMrS48nZIf50QtX
+ D/TPyVjuUQ2C9PoFYD8K98j4zJ9BOaedvF9nhGpbDPZGFIw8qjycwaE
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Document the Power Domain Controller on the Qualcomm Halliday SoC.
+Document the DWC3 USB controller on the Qualcomm Halliday SoC.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
-index 8401d3b48e0f..cf20041e86c8 100644
---- a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
-@@ -28,6 +28,7 @@ properties:
-       - enum:
-           - qcom,eliza-pdc
-           - qcom,glymur-pdc
-+          - qcom,halliday-pdc
-           - qcom,hawi-pdc
-           - qcom,kaanapali-pdc
-           - qcom,kuno-pdc
+diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+index dcc60562c585..1aa7a35ee226 100644
+--- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
++++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+@@ -27,6 +27,7 @@ properties:
+           - qcom,eliza-dwc3
+           - qcom,glymur-dwc3
+           - qcom,glymur-dwc3-mp
++          - qcom,halliday-dwc3
+           - qcom,hawi-dwc3
+           - qcom,ipq4019-dwc3
+           - qcom,ipq5018-dwc3
+@@ -210,6 +211,7 @@ allOf:
+         compatible:
+           contains:
+             enum:
++              - qcom,halliday-dwc3
+               - qcom,hawi-dwc3
+               - qcom,ipq5210-dwc3
+               - qcom,ipq5424-dwc3
+@@ -573,6 +575,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,eliza-dwc3
++              - qcom,halliday-dwc3
+               - qcom,hawi-dwc3
+               - qcom,ipq4019-dwc3
+               - qcom,ipq8064-dwc3
 
 -- 
 2.56.1
