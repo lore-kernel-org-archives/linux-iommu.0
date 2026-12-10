@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865692;
-	b=Ymgdsb0hD1PJK4cGr9bJOCZMLtGBKNHpXzjMGUqtkQL5O/bRkDRM2vFgoHBImRLEcfIk
-	 BDwFruTwLxafhyEvhaxyyrhcbhFP/fUsdlli96de9jx8O8BwN7QReAwyOF35ul5+KY3vb
-	 zxAV19ptI7feG/8OdL/LNwNTcxzOy5zvZvIrVWORvPA/tH+z8DLX9vyiAhThaEXiZtgNz
-	 FvAyBupBgsKp6cdOmbSiSqYjK5cA6pt/By2+gfJ4lprv884OHdxkvGiYX/vB1jxnw8vAb
-	 hW0evFZeIMjVhmYHwHRa4EYPj0tePnYhSaYnCyM53FieVZZ2iO7YlqIaFjfmp0ltOLQ==
+	t=1796867371;
+	b=VvnIweOeps4Ylmk/r0wHPhry6tb8jHGqRg47frk4hQ6THhpxnePdB6Gmop/f9mXpsg9o
+	 BYm5bYxUNkGYl3oITcVfoz0T2dBjQOgXxu9pIQSgIumzULaXLnZWNLg9EEzKH42QBsP3M
+	 30sc7qB8O8JrLq2pLu4vKF27n45z73AZ2nL3xU9UexT5EarkMF1aoagTN4gfpYC8OK+iZ
+	 W96FZ8cmJFMAVV8/SWtDp7OAS00uaIGHHSafyGK3dh0LNpORba29qNuLHW/6p6nrLB0rh
+	 80cKjmNvONae2yECIm/pNRXVVwh/1SWAtTVISw05kRCYoMueDVIBpXzyNdVpOtKhrlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865692;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xrA/iwmkY7fnUxNxjiwJzVF2bVUMrRKh3sjS/ZOuVCU=;
-	b=n1Dn0KXlIjNHPF+A82DLR9pwnspoaMaYRvPn61t7Rqlebl+9X5oACx2xWtCQSkcJAQrj
-	 BI7RDuT6gAvJ72mMpGf9Zdt9XkXeTFqoyyWrlf/AxQKaX2d/QAB1+EJvNR3TGIxHu+BSy
-	 6DY7AhdysZ6J30+5sat8QG/HQIHk0+wFW8xw5Vc6ht+bArETaqgG9+UN9ABNwSjvrkreR
-	 KtVu9c+KPe+1JtYxoxBB0LgRe87R+jEm9i44u6sVmzMSQkvlNJfMU2x7anpq/w8gL8a0d
-	 Lxzcvxer0j3xj3SUvZqq3745ga9qI9UHezbytKC1MYeQ5YvA7eXFk6nKWFSJzN9C89A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867371;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=hu8bA69v5UT4WeV9lwwlDuRXqwdqFrCNYYZf5m1B4sI=;
+	b=dqGwKgF5r/3m3yU/jUCEDvcU9bqaQy7l/9iwXZV5hravjFYWj7c2KnSg4n3ecpa78Aip
+	 1toLnsQRxaYDwlnSRocKkUhxflF10/+URW1NFTwIbQu7l0yjs+1gKoSbGx12dQKYWDUJd
+	 kauDjCBisOf8PMQmAep9aztqFLkQLd+sJl75tpEw4Epphy8p1bW/4FKwQe1RDZfrmztUx
+	 z2TMTYeNZ0R9Hanv6y8cZDk2jvz79h/ukrmG7Xid4WpKLnjXhR/3plndtLkld6hW+rzq7
+	 tBFH1FrUORSShG1mVP47OZvNe1WlTR0ejPfh4Zcxj6pIQLKXUcqJmPi1si83F7Sgeyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxBCdt0D;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33935606A31A
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 01:21:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33935606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jbynEpNF;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 441D0606A331
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 01:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441D0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxBCdt0D
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so25978eec.1
-        for <iommu@lists.linux.dev>; Wed, 09 Dec 2026 17:21:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796865691; x=1797470491; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xrA/iwmkY7fnUxNxjiwJzVF2bVUMrRKh3sjS/ZOuVCU=;
-        b=MxBCdt0DwIxTDokfFWMm29C8axk6R+Is/dXtt8BNFxLpgIyMyoreKBNhOZ1wGo19Sp
-         XW8WE44ga/PknYS5K1dpinHeDVFXA85hS2ZkcSCkFXEo5VTjiwDspYpk2/qWyLdTdYuG
-         HxK2YA5M2hFJf/NpRQC2Wx/FBaHk/Prc/ROeMoTS3jZrBbSSR9RYs5UuMRtnmMxIl7ME
-         Bjf/Z0wV5IyEmW3vhBFPcb78OmAUB9s1+kXNA05SbXcPaXRWUQg6Of1m+HpFYtMS0po1
-         8QB8gTUaarU9m7gHuCOWsPpVoxOL6d3TdjrFEP/pHvI2/3pUAXOgxyqWk3x+CR0s8M6G
-         3v+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796865691; x=1797470491;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xrA/iwmkY7fnUxNxjiwJzVF2bVUMrRKh3sjS/ZOuVCU=;
-        b=ZYiXNeLbFwO9meBBB54rWgvnQeLTCgDbBf00ENCYkUzhdORuGTsxJKHR3KA/rs731a
-         R5bite/xxVGdUSHC7m0E2H6XK5XnxE8SqW0Zra8CqYjZ4mZyM7UArV+OUhOiqwPtkpj6
-         aXDTOzBw+uSsDnBd1zN85ehgK+8j4m9w337AA8PcBJjBoEqv3eWbA1jqk/eQNCQ6lyyh
-         MCRVHB9dL7tqLPEYlQUDZyE6+is/m3ZhylrRNlJlp0/3uMovqXeAYCEto8fIBdWbOWq6
-         J45czpjhXFBnRWqIEdjzzudB7XtCRiH19MSGa7hek17iXbsnkavJ6TpoTQm+a0vV2XtM
-         Gqvg==
-X-Forwarded-Encrypted: i=1; AL+hErGPfxguq2ilfHXa1CSgazHlbL6xYBfFKoG2SdJSkAJPfZJNlXlNiuVhOY79b17XNpYpwSRdNQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF0OB89HHu55qrovqpFZi5mCFf2Y76jqxkLmFeUYbh8QZ6fXc0u
-	5SyecgQxNxi+/Pdgzhnv/J5jdiBFt32LQoKziEJUZAwPPHFS/Ix8Z17x
-X-Gm-Gg: AZFdTZfCPQIDpz+1wssf4WaQeT7S9/fkl/S5O3zfDFAR2GFCBvYzRZ77TatlWvIhNT4
-	dleSfawHk2Sw+3ln4bqMpftlRzRDHCwi7hOFkPWCISKzTsWEDmf7LAF2rSlrZdff6dgDYgCNZ5O
-	jiYQrirmYbsIhemtsp59hD7aOfeDHIVnLrWhUlpU//UtB5ws5eTLDUZkA56+ZffDGiKNXFz7WOq
-	fdJ+oJtpOQaCTJzrs5bKaS/JyMqe99cQYpyKGGRyfiX6AZzmzyO70wN+ovXB2GSr861RxQuHl0P
-	uynloyyDu3r5Ou1SIoG/SqAQCoEj6to9nMRaaKNK2a0/FM60zhv5TedFopEKuM9Ufbfx1xhQtBN
-	Ooj3QI4JRybyFzvu2gFlnW6UShwJTTth0MZpvMJKJCJXpCvxgPkXdPpzwJMqW8Bu3KTJPmCUyrE
-	e14G1pqomdrAlOXy0CJNhfADOucKxaufK0xi7k5wvZBp2kdfbS5dGEmx7ikVo61sXz+URpRIF2g
-	HugB4PZPz7+D5OsM/uWuqjKcn3uZZPYADV8vOPf5Q2gJFfybcjH5GzlaF6p14DJkBUe46hBjfW6
-	Lejj/+0XCmCBFi17o0dmdQ==
-X-Received: by 2002:a05:7300:c9a:b0:389:c2f3:b1c1 with SMTP id 5a478bee46e88-389c2f3b45cmr4696655eec.7.1796865691169;
-        Wed, 09 Dec 2026 17:21:31 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:6e::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm26941102eec.3.2026.12.09.17.21.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:21:30 -0800 (PST)
-Date: Wed, 9 Dec 2026 17:18:35 -0800
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org, 
-	iommu@lists.linux.dev, torvalds@linux-foundation.org, gregkh@linuxfoundation.org, 
-	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com, saeedm@nvidia.com, 
-	leonro@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-Message-ID: <axn5Wgokoc6j5mRg@devvm16445.scu0.facebook.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jbynEpNF
+Received: from [192.168.0.88] (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
+	by linux.microsoft.com (Postfix) with ESMTPSA id B37A820B7166;
+	Wed,  9 Dec 2026 17:49:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B37A820B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796867359;
+	bh=hu8bA69v5UT4WeV9lwwlDuRXqwdqFrCNYYZf5m1B4sI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=jbynEpNFmcjGfSlA6DzXg7daY6eUcZv7+VwPfUjv7vmn8i7r1xnu0W4ArDHPneUYN
+	 qdXkza6vky7Q7mgxbmUkARxo+fCCOyiKIBu9jvVQ+J0wb9np0lwHfQ48Fl12wZorcu
+	 3IPyK/gMg7hsTb/uLMPyLjh0Q4+iewR0FG2eQDWU=
+Message-ID: <61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
+Date: Wed, 9 Dec 2026 17:49:21 -0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -98,202 +53,870 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.13.1
+Subject: Re: [PATCH V4 5/5] x86/hyperv: Implement root partition IOMMU kernel
+ only driver
+Content-Language: en-US
+To: Jacob Pan <jacob.pan@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arch@vger.kernel.org, jgg@nvidia.com,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, joro@8bytes.org,
+ will@kernel.org, robin.murphy@arm.com, arnd@arndb.de
+References: <20261105020106.3496339-1-mrathor@linux.microsoft.com>
+ <20261105020106.3496339-6-mrathor@linux.microsoft.com>
+ <20261110221905.000009e2@linux.microsoft.com>
+From: Mukesh R <mrathor@linux.microsoft.com>
+In-Reply-To: <20261110221905.000009e2@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 12/07, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
+On 11/10/26 22:19, Jacob Pan wrote:
+> Hi Mukesh,
 > 
-> The goal is a more secure kernel. Most bugs in a NIC driver should no
-> longer crash the kernel or corrupt its memory.
+> On Wed,  4 Nov 2026 18:01:06 -0800
+> Mukesh R <mrathor@linux.microsoft.com> wrote:
+> 
+>> Add a new file to implement a kernel only virtual IOMMU that works
+>> on Microsoft Hyper-V hypervisor (aka MSHV) in privileged VMs aka
+>> root VMs. The hypervisor claims the IOMMU upon boot, and this driver
+>> communicates with it for creating and deleting paging domains,
+>> attaching of devices, mapping and unmapping of pages, etc. During
+>> boot, hypervisor automatically creates identity and blocked domains,
+>> so there is no need to do hypercalls to create them. This is a kernel
+>> only driver and only supported on baremetal root (and not L1VH root)
+>> without any guest passthru support. Support for guest device passthru
+>> will be added incrementally.
+>>
+>> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+>> ---
+>>   arch/x86/kernel/pci-dma.c            |   2 +
+>>   drivers/iommu/hyperv/Kconfig         |  13 +
+>>   drivers/iommu/hyperv/Makefile        |   1 +
+>>   drivers/iommu/hyperv/hv-iommu-root.c | 613
+>> +++++++++++++++++++++++++++ include/asm-generic/mshyperv.h       |
+>> 3 + include/linux/hyperv.h               |   6 +
+>>   6 files changed, 638 insertions(+)
+>>   create mode 100644 drivers/iommu/hyperv/hv-iommu-root.c
+>>
+>> diff --git a/arch/x86/kernel/pci-dma.c b/arch/x86/kernel/pci-dma.c
+>> index 75cf8f6ae8cd..560d8a4f6e1d 100644
+>> --- a/arch/x86/kernel/pci-dma.c
+>> +++ b/arch/x86/kernel/pci-dma.c
+>> @@ -8,6 +8,7 @@
+>>   #include <linux/gfp.h>
+>>   #include <linux/pci.h>
+>>   #include <linux/amd-iommu.h>
+>> +#include <linux/hyperv.h>
+>>   
+>>   #include <asm/proto.h>
+>>   #include <asm/dma.h>
+>> @@ -103,6 +104,7 @@ void __init pci_iommu_alloc(void)
+>>   	gart_iommu_hole_init();
+>>   	amd_iommu_detect();
+>>   	detect_intel_iommu();
+>> +	hv_root_iommu_detect();
+>>   	swiotlb_init(x86_swiotlb_enable, x86_swiotlb_flags);
+>>   }
+>>   
+>> diff --git a/drivers/iommu/hyperv/Kconfig
+>> b/drivers/iommu/hyperv/Kconfig index f2f993f647c3..6ba5125ed501 100644
+>> --- a/drivers/iommu/hyperv/Kconfig
+>> +++ b/drivers/iommu/hyperv/Kconfig
+>> @@ -13,3 +13,16 @@ config HYPERV_PVIOMMU
+>>   	  Microsoft Hyper-V. Provides DMA remapping and IOTLB
+>>   	  flush support to enable DMA isolation for PCI devices
+>>   	  assigned to the guest.
+>> +
+>> +config HYPERV_ROOT_IOMMU
+>> +	bool "Hyper-V IOMMU Device in root partition"
+>> +	depends on HYPERV && X86 && PCI_MSI && MSHV_ROOT
+> What requires  PCI_MSI  here?
 
-Do we have any examples of serious security issues in the drivers
-themselves? AFAICT most of the recent issues were up the stack?
-Any plans on taking a look at the other subsystems that deal with untrusted
-inputs, like file systems? (basically wondering why start with the nics)
+Building of the device id code, that has always been ifdef
+CONFIG_PCI_MSI.
 
-> bpf_nic is sched_ext for NIC drivers. It is less than 2000 lines of C, it
-> is off by default, and it does not change the stack.
 
-This might be a good excuse to work on netdevs in rust? Then even bpf_nic
-parts can be positioned as hardened vs "unsafe c".
-We'd need somebody on netdev side to review (I can volunteer) and the
-buyout from the maintainers ofc.
+>> +	select IOMMU_API
+>> +	default HYPERV
+>> +	help
+>> +	  This enables Hyper-V pseudo IOMMU device. When running as
+>> privileged
+>> +	  VM aka root on Microsoft Hyper-V hypervisor, this must be
+>> enabled
+>> +	  for doing any PCI passthru of devices to guest VMs. This
+>> applies to
+>> +	  both PFs and VFs. When enabling this, it is best to
+>> disable amd/intel
+>> +	  iommus via: intel_iommu=off amd_iommu=off as the
+>> hypervisor really
+>> +	  owns the iommu.
+>> diff --git a/drivers/iommu/hyperv/Makefile
+>> b/drivers/iommu/hyperv/Makefile index d3b2a259439c..04c66b4409a3
+>> 100644 --- a/drivers/iommu/hyperv/Makefile
+>> +++ b/drivers/iommu/hyperv/Makefile
+>> @@ -1,3 +1,4 @@
+>>   # SPDX-License-Identifier: GPL-2.0
+>>   obj-$(CONFIG_IRQ_REMAP) += hv-irq-remap-x86.o
+>>   obj-$(CONFIG_HYPERV_PVIOMMU) += hv-iommu-guest.o
+>> +obj-$(CONFIG_HYPERV_ROOT_IOMMU) += hv-iommu-root.o
+>> diff --git a/drivers/iommu/hyperv/hv-iommu-root.c
+>> b/drivers/iommu/hyperv/hv-iommu-root.c new file mode 100644
+>> index 000000000000..e0e3e9d4385e
+>> --- /dev/null
+>> +++ b/drivers/iommu/hyperv/hv-iommu-root.c
+>> @@ -0,0 +1,613 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/*
+>> + * Hyper-V root vIOMMU driver.
+>> + * Copyright (C) 2026, Microsoft, Inc.
+>> + */
+>> +#include <linux/pci.h>
+>> +#include <linux/dma-map-ops.h>
+>> +#include <linux/interval_tree.h>
+>> +#include <linux/hyperv.h>
+>> +#include <asm/iommu.h>
+>> +#include <asm/mshyperv.h>
+>> +#include "../dma-iommu.h"
+> I don't think we need it, virtio iommu driver calls
+> iommu_dma_get_resv_regions() but hv does not.
 
-> A NIC driver handles input from the network and from the card. A driver in
-> C can write to all kernel memory. One wrong pointer in it is a crash or a
-> security hole. A BPF program cannot write to kernel memory. It keeps its
-> rings and buffers in a BPF arena. So make the driver a BPF program:
-> 
->   bug in the driver        driver in C              driver in BPF
->   -----------------        -----------              -------------
->   NULL pointer             kernel crash             driver is restarted
->   write past a ring        memory corruption        stays in the arena
->   use after free           memory corruption        stays in the arena
->   frame length too big     memory corruption        frame is dropped
->   wrong DMA address        card can overwrite       IOMMU blocks the card
->                            kernel memory
->   DMA to a buffer that     card can overwrite       IOMMU blocks the card,
->   the kernel has freed     kernel memory            or it hits the arena
->   wrong page refcount      memory corruption        driver has no refcounts
->   endless loop             CPU lockup               driver is restarted
->   ----------------------------------------------------------------------
->   after the bug            reboot                   load the fixed driver,
->                                                     sockets stay open
-> 
-> The kernel keeps the netdev, the skbs, PCI and the IOMMU. The driver
-> programs the card:
-> 
->         sockets, TCP/IP
->               ^
->               | skbs
->               v
->   +-----------------------+  ops: xmit, poll, ..  +-----------------------+
->   | bpf_nic, in C         | --------------------> | NIC driver, in BPF    |
->   |                       |                       |                       |
->   | netdev, NAPI, skbs    | <-------------------- | descriptors, doorbells|
->   | PCI, interrupts, IOMMU|  kfuncs: rx, tx_copy  | setup of the card     |
->   +-----------------------+                       +-----------------------+
->               ^                                               ^
->               | copy or lend frames                           | load, store
->               v                                               v
->   +-----------------------------------------------------------------------+
->   | arena: rings, buffers, state of the driver                            |
->   +-----------------------------------------------------------------------+
->               ^
->               | DMA. The IOMMU maps pages of the arena and nothing else.
->               v
->             card
-> 
-> What each side can reach:
-> 
->             kernel memory    arena              registers (BAR 0)
->   driver    read only        read and write     with kfuncs
->   card      nothing          mapped pages       -
-> 
-> Send a frame:
-> 
->   bpf_nic (C)                driver (BPF)               card
->   -----------                ------------               ----
->   check the headers
->   xmit()          ------->   find room in the arena
->   copy the frame  <-------   bpf_nic_tx_copy()
->                              write descriptors
->   tx_flush()      ------->   ring the doorbell  ----->  read the frame
->                                                         from the arena,
->                                                         send it
->   NAPI            <-----------------------------------  interrupt
->   poll()          ------->   read the completion
->                   <-------   bpf_nic_tx_done()
->   free the skb
-> 
-> Receive a frame:
-> 
->   bpf_nic (C)                driver (BPF)               card
->   -----------                ------------               ----
->                                                         write the frame
->                                                         to the arena
->   NAPI            <-----------------------------------  interrupt
->   poll()          ------->   read the descriptor
->   check the length,  <----   bpf_nic_rx()
->   copy or lend the frame
->                              post a free buffer  ---->  can use the buffer
->   pass the skb to GRO
-> 
-> The kernel copies a small frame into an skb. It lends a large one: the skb
-> has a copy of the headers, and its frags point into the arena. The driver
-> posts a spare buffer in place of a lent one. If the spare is still lent,
-> the kernel copies the frame. So a slow reader never stops a queue.
-> 
-> There is no page_pool, because it assumes a driver without bugs. Such a
-> driver has to return each page exactly once. One put too many is a use
-> after free, and one too few is a leak. In bpf_nic only the kernel takes and
-> drops references to pages. So the whole class of bugs with a wrong refcount
-> is gone.
-> 
-> The IOMMU solves another class of bugs: the driver gives a buffer back to
-> the kernel, but the card writes to it later. With a driver in C the buffer
-> can have a new owner by then, and the kernel crashes. bpf_nic holds a page
-> as long as the card can reach it. Late DMA lands in the arena, or is a
-> fault in the IOMMU.
-> 
-> The kernel cancels an op that loops for too long, or that touches a page of
-> the arena that is not allocated. When an op is cancelled or returns an
-> error:
-> 
->   carrier off -> stop the driver -> reset the card -> start the driver
-> 
-> An update of the bpf_link takes the same path with a new driver. On a 400G
-> card under load, traffic stops for 0.8 seconds when the mlx5 driver is
-> updated. TCP connections survive, and there is nothing to configure again.
-> 
-> This is the difference to rmmod and insmod of mlx5_core. For the networking
-> stack the netdev never goes away:
-> 
->                            rmmod + insmod       update of a driver in BPF
->                            --------------       -------------------------
->   netdev                   removed, new one     stays, bpf_nic owns it
->   addresses, routes        gone                 stay
->   qdiscs, tc, bond ports   gone                 stay
->   cached routes of TCP     dead                 stay valid
->   driver                   replaced             replaced, with its arena
->   card                     reset                reset
-> 
-> The state of a TCP connection is in the socket: sequence numbers, timers and
-> all data that the peer has not acknowledged. The driver has none of it. The
-> socket finds its way out by a cached route, and that points to the netdev,
-> not to the driver. So for TCP an update is a short loss of packets:
-> 
->   carrier off -> frames are lost -> carrier on -> TCP retransmits
-> 
-> Frames that were received, but not read yet, stay valid too. The skb holds
-> the pages of the old arena.
-> 
-> rmmod does not wait for the users of a netdev. It unregisters the netdev
-> while sockets still send through it. They have no route until user space
-> has configured the new netdev.
-> 
-> The verifier checks the new driver while the old one still runs. If the new
-> one does not start, the old one runs again.
-> 
-> Each driver is built into a binary of its own:
-> 
->   bpf_nic_igb 0000:01:00.0        # take the card from the driver in C
->   bpf_nic_igb.fixed 0000:01:00.0  # load the fixed driver
->   bpf_nic_igb 0000:01:00.0 off    # give the card back
-> 
-> The driver is trusted not to be malicious. Loading one takes CAP_BPF,
-> CAP_PERFMON and CAP_SYS_RAWIO. Some bugs are not contained:
-> 
-> - A driver that drops or damages frames. The kernel does not notice.
-> - A driver that posts a buffer while it is lent. The card then overwrites
->   payload that the stack has already checked or authenticated, and a user
->   can read frames of other sockets.
-> - PCIe errors that the platform makes fatal.
-> - Bugs in bpf_nic itself, less than 2000 lines of C.
+Correct, not any more. Removed.
 
-[..]
+>> +static dma_addr_t hv_iommu_max_iova;
+>> +static struct iommu_domain_ops hv_paging_domain_ops;
+>> +
+>> +/* IOMMU device that we export to the world. MSHV supports max of
+>> one */ +static struct iommu_device hv_virt_iommu;
+>> +
+>> +struct hv_iommu_domain {
+>> +	struct iommu_domain iommu_dom;
+>> +	u32 domid_num;			      /* as opposed to
+>> domain_id.type */
+>> +	spinlock_t mappings_lock;	      /* protects
+>> mappings_tree */
+>> +	struct rb_root_cached mappings_tree;  /* iova to pa lookup
+>> tree */ +};
+>> +
+>> +#define to_hv_domain(d) container_of(d, struct hv_iommu_domain,
+>> iommu_dom) +
+>> +struct hv_iommu_mapping {
+>> +	phys_addr_t paddr;
+>> +	struct interval_tree_node iova;
+>> +	u32 flags;
+>> +};
+>> +
+>> +/*
+>> + * By default, during boot the hypervisor creates one Stage 2 (S2)
+>> default
+>> + * domain. It has two types:
+>> + *   S2 default: access to entire root partition memory. This for
+>> the host
+>> + *		 maps to IOMMU_DOMAIN_IDENTITY in the iommu
+>> subsystem, and
+>> + *		 is called HV_DEVICE_DOMAIN_ID_S2_DEFAULT in the
+>> hypervisor.
+>> + *		 (Linux renamed to : HV_DEVICE_DOMAIN_ID_DEFAULT)
+>> + *   S2 NULL: Blocks everything, ie, IOMMU_DOMAIN_BLOCKED in linux.
+>> + */
+>> +
+>> +/*
+>> + * Create dummy domains to correspond to hypervisor prebuilt default
+>> identity
+>> + * and null domains (dummy because we do not make hypercalls to
+>> create them).
+>> + */
+>> +static struct hv_iommu_domain hv_def_identity_dom;
+>> +static struct hv_iommu_domain hv_def_blocked_dom;
+>> +
+>> +/*
+>> + * The hypervisor owns the IOMMU. As such it will choose the best
+>> page size
+>> + * and whenever possible use larger page sizes automatically. The
+>> map gpa
+>> + * hypercall to map the iova however currently uses only 4K pfns as
+>> input.
+>> + * So we specify 4K as the IOMMU PAGE_SIZE.
+>> + */
+>> +#define HV_IOMMU_PGSIZES SZ_4K
+>> +
+>> +static DEFINE_IDA(hv_iommu_domids);   /* unique numeric ids for new
+>> domains */ +
+>> +static bool hv_iommu_capable(struct device *dev, enum iommu_cap cap)
+>> +{
+>> +	switch (cap) {
+>> +	case IOMMU_CAP_CACHE_COHERENCY:
+>> +		return true;
+> Maybe add a comment here to explain it is true for x86_64 mshv
+> platforms, but need to be revisited if this driver expands to other
+> architectures.
+> 
+>> +	default:
+>> +		return false;
+>> +	}
+>> +}
+>> +
+>> +static int hv_iommu_add_tree_mapping(struct hv_iommu_domain *hvdom,
+>> ulong iova,
+>> +				     phys_addr_t paddr, size_t size,
+>> u32 flags,
+>> +				     gfp_t gfp)
+>> +{
+>> +	ulong irqflags;
+>> +	struct hv_iommu_mapping *mapping;
+>> +
+>> +	mapping = kzalloc_obj(struct hv_iommu_mapping, gfp);
+>> +	if (!mapping)
+>> +		return -ENOMEM;
+>> +
+>> +	mapping->paddr = paddr;
+>> +	mapping->iova.start = iova;
+>> +	mapping->iova.last = iova + size - 1;
+>> +	mapping->flags = flags;
+>> +
+>> +	spin_lock_irqsave(&hvdom->mappings_lock, irqflags);
+>> +	interval_tree_insert(&mapping->iova, &hvdom->mappings_tree);
+>> +	spin_unlock_irqrestore(&hvdom->mappings_lock, irqflags);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/* If both size and iova are 0, then last = ULONG_MAX will remove
+>> everything */ +static size_t hv_iommu_del_tree_mappings(struct
+>> hv_iommu_domain *hvdom,
+>> +					 ulong iova, size_t size)
+>> +{
+>> +	ulong flags;
+>> +	size_t unmapped = 0;
+>> +	ulong last = iova + size - 1;
+>> +	struct hv_iommu_mapping *mapping = NULL;
+>> +	struct interval_tree_node *node, *next;
+>> +
+>> +	spin_lock_irqsave(&hvdom->mappings_lock, flags);
+> nit: use scoped_guard(spinlock_irqsave, &hvdom->mappings_lock) ?
+> 
+>> +	next = interval_tree_iter_first(&hvdom->mappings_tree, iova,
+>> last);
+>> +	while (next) {
+>> +		node = next;
+>> +		mapping = container_of(node, struct
+>> hv_iommu_mapping, iova);
+>> +		next = interval_tree_iter_next(node, iova, last);
+>> +
+>> +		/* Splitting of a mapping is not supported at
+>> present */
+>> +		if (mapping->iova.start < iova)
+>> +			break;
+>> +
+>> +		unmapped += mapping->iova.last - mapping->iova.start
+>> + 1; +
+>> +		interval_tree_remove(node, &hvdom->mappings_tree);
+>> +		kfree(mapping);
+>> +	}
+>> +	spin_unlock_irqrestore(&hvdom->mappings_lock, flags);
+>> +
+>> +	return unmapped;
+>> +}
+>> +
+>> +/* Create a new device domain in the hypervisor */
+>> +static int hv_iommu_create_hyp_devdom(struct hv_iommu_domain *hvdom)
+>> +{
+>> +	u64 status;
+>> +	struct hv_input_device_domain *ddp;
+>> +	struct hv_input_create_device_domain *input;
+>> +	ulong flags;
+>> +
+>> +	local_irq_save(flags);
+>> +	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
+>> +	memset(input, 0, sizeof(*input));
+>> +
+>> +	ddp = &input->device_domain;
+>> +	ddp->partition_id = HV_PARTITION_ID_SELF;
+>> +	ddp->domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
+>> +	ddp->domain_id.id = hvdom->domid_num;
+>> +
+>> +	input->create_device_domain_flags.forward_progress_required
+>> = 1;
+>> +	input->create_device_domain_flags.inherit_owning_vtl = 0;
+>> +
+>> +	status = hv_do_hypercall(HVCALL_CREATE_DEVICE_DOMAIN, input,
+>> NULL); +
+>> +	local_irq_restore(flags);
+>> +
+>> +	if (!hv_result_success(status))
+>> +		hv_status_err(status, "\n");
+>> +
+>> +	return hv_result_to_errno(status);
+>> +}
+>> +
+>> +static struct iommu_domain *hv_iommu_domain_alloc_paging(struct
+>> device *dev) +{
+>> +	struct hv_iommu_domain *hvdom;
+>> +	int rc;
+>> +
+>> +	if (!dev_is_pci(dev))
+>> +		return NULL;
+>> +
+>> +	hvdom = kzalloc_obj(struct hv_iommu_domain);
+>> +	if (hvdom == NULL)
+>> +		return ERR_PTR(-ENOMEM);
+>> +
+>> +	spin_lock_init(&hvdom->mappings_lock);
+>> +	hvdom->mappings_tree = RB_ROOT_CACHED;
+>> +
+>> +	rc = ida_alloc_range(&hv_iommu_domids,
+>> +			     HV_DEVICE_DOMAIN_ID_DEFAULT + 1,
+>> +			     HV_DEVICE_DOMAIN_ID_NULL - 1,
+>> GFP_KERNEL);
+>> +	if (rc < 0)
+>> +		goto out_err;
+>> +
+>> +	hvdom->domid_num = rc;
+>> +	hvdom->iommu_dom.pgsize_bitmap = HV_IOMMU_PGSIZES;
+>> +	hvdom->iommu_dom.geometry.aperture_start = 0;
+>> +	hvdom->iommu_dom.geometry.aperture_end = hv_iommu_max_iova;
+>> +	hvdom->iommu_dom.geometry.force_aperture = true;
+>> +	hvdom->iommu_dom.ops = &hv_paging_domain_ops;
+>> +
+>> +	rc = hv_iommu_create_hyp_devdom(hvdom);
+>> +	if (rc)
+>> +		goto out_err1;
+>> +
+>> +	return &hvdom->iommu_dom;
+>> +
+>> +out_err1:
+>> +	ida_free(&hv_iommu_domids, hvdom->domid_num);
+>> +out_err:
+>> +	kfree(hvdom);
+>> +	return ERR_PTR(rc);
+>> +}
+>> +
+>> +static void hv_iommu_domain_free(struct iommu_domain *immdom)
+>> +{
+>> +	ulong flags;
+>> +	u64 status;
+>> +	struct hv_input_delete_device_domain *input;
+>> +	struct hv_input_device_domain *ddp;
+>> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+>> +
+>> +	/* Cleanup any remaining. 0 for size results in ULONG_MAX as
+>> the last */
+>> +	hv_iommu_del_tree_mappings(hvdom, 0, 0);
+>> +
+>> +	local_irq_save(flags);
+>> +	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
+>> +	ddp = &input->device_domain;
+>> +	memset(input, 0, sizeof(*input));
+>> +
+>> +	ddp->partition_id = HV_PARTITION_ID_SELF;
+>> +	ddp->domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
+>> +	ddp->domain_id.id = hvdom->domid_num;
+>> +
+>> +	status = hv_do_hypercall(HVCALL_DELETE_DEVICE_DOMAIN, input,
+>> +				 NULL);
+>> +	local_irq_restore(flags);
+>> +
+>> +	if (!hv_result_success(status))
+>> +		hv_status_err(status, "\n");
+>> +
+>> +	ida_free(&hv_iommu_domids, hvdom->domid_num);
+>> +	kfree(hvdom);
+>> +}
+>> +
+>> +/*
+>> + * Attach a device to the default domain, or the null domain, or to
+>> a domain
+>> + * previously created in the hypervisor.
+>> + */
+>> +static int hv_iommu_att_dev2dom(struct hv_iommu_domain *hvdom,
+>> +				struct pci_dev *pdev)
+>> +{
+>> +	ulong flags;
+>> +	u64 status;
+>> +	struct hv_input_attach_device_domain *input;
+>> +
+>> +	local_irq_save(flags);
+>> +	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
+>> +	memset(input, 0, sizeof(*input));
+>> +
+>> +	/* For null domain, hvdom->domid_num ==
+>> HV_DEVICE_DOMAIN_ID_NULL */
+>> +	input->device_domain.partition_id = HV_PARTITION_ID_SELF;
+>> +	input->device_domain.domain_id.type =
+>> HV_DEVICE_DOMAIN_TYPE_S2;
+>> +	input->device_domain.domain_id.id = hvdom->domid_num;
+>> +
+>> +	input->device_id.as_uint64 = hv_build_devid_type_pci(pdev);
+>> +
+>> +	status = hv_do_hypercall(HVCALL_ATTACH_DEVICE_DOMAIN, input,
+>> NULL);
+>> +	local_irq_restore(flags);
+>> +
+>> +	if (hv_result_success(status) ||
+>> +	    hv_result(status) == HV_STATUS_DEVICE_ALREADY_IN_DOMAIN)
+>> +		return 0;
+>> +
+>> +	hv_status_err(status, "\n");
+>> +	return hv_result_to_errno(status);
+>> +}
+>> +
+>> +static int hv_iommu_attach_dev(struct iommu_domain *immdom, struct
+>> device *dev,
+>> +			       struct iommu_domain *old)
+>> +{
+>> +	struct pci_dev *pdev;
+>> +	int rc;
+>> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+>> +
+>> +	pdev = to_pci_dev(dev);
+>> +
+>> +	rc = hv_iommu_att_dev2dom(hvdom, pdev);
+>> +	if (rc)
+>> +		WARN(1, "Failed to attach pdev:%s\n",
+>> pci_name(pdev)); +
+>> +	return rc;
+>> +}
+>> +
+>> +static u64 hv_iommu_unmap_batch(u32 domid_num, ulong iova, u16 count)
+>> +{
+>> +	ulong flags;
+>> +	struct hv_input_unmap_device_gpa_pages *input;
+>> +	u64 status;
+>> +
+>> +	local_irq_save(flags);
+>> +	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
+>> +	memset(input, 0, sizeof(*input));
+>> +
+>> +	input->device_domain.partition_id = HV_PARTITION_ID_SELF;
+>> +	input->device_domain.domain_id.type =
+>> HV_DEVICE_DOMAIN_TYPE_S2;
+>> +	input->device_domain.domain_id.id = domid_num;
+>> +	input->target_device_va_base = iova;
+>> +
+>> +	status = hv_do_rep_hypercall(HVCALL_UNMAP_DEVICE_GPA_PAGES,
+>> count,
+>> +				     0, input, NULL);
+>> +	local_irq_restore(flags);
+>> +
+>> +	if (!hv_result_success(status))
+>> +		hv_status_err(status, "iova:0x%lx count:0x%x\n",
+>> iova, count); +
+>> +	return status;
+>> +}
+>> +
+>> +static size_t hv_iommu_hyp_unmap_pages(struct iommu_domain *immdom,
+>> ulong iova,
+>> +				       size_t size)
+>> +{
+>> +	u64 status;
+>> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+>> +	size_t tot_done = 0;
+>> +	ulong npages = size >> HV_HYP_PAGE_SHIFT;
+>> +
+>> +	while (npages) {
+>> +		int done, count = min(npages, HV_REP_COUNT_MAX);
+>> +
+>> +		status = hv_iommu_unmap_batch(hvdom->domid_num,
+>> iova, count); +
+>> +		done = hv_repcomp(status);
+>> +		tot_done += done;
+>> +		npages -= done;
+>> +		iova += done << HV_HYP_PAGE_SHIFT;
+>> +
+>> +		if (!hv_result_success(status))
+>> +			break;
+>> +	}
+>> +
+>> +	return tot_done << HV_HYP_PAGE_SHIFT;
+>> +}
+>> +
+>> +static size_t hv_iommu_unmap_pages(struct iommu_domain *immdom,
+>> ulong iova,
+>> +				   size_t pgsize, size_t pgcount,
+>> +				   struct iommu_iotlb_gather *gather)
+>> +{
+>> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+>> +	size_t unmap_sz, size = pgsize * pgcount;
+>> +
+>> +	/* For valid input, the hypervisor guarantees unmap will
+>> succeed */
+>> +	unmap_sz = hv_iommu_hyp_unmap_pages(immdom, iova, size);
+>> +	if (unmap_sz != size)
+>> +		WARN(1, "Failed to unmap device gpa(%lx/%lx)\n",
+>> unmap_sz,
+>> +		     size);
+>> +
+>> +	if (unmap_sz == 0)
+>> +		return 0;
+>> +
+>> +	size = hv_iommu_del_tree_mappings(hvdom, iova, unmap_sz);
+>> +	if (size != unmap_sz)
+>> +		pr_err("%s: could not delete tree mappings
+>> (%lx:%lx/%lx)\n",
+>> +		       __func__, iova, unmap_sz, size);
+>> +
+>> +	return size;
+>> +}
+>> +
+>> +/* Return: must return exact status from the hypercall without
+>> changes */ +static u64 hv_iommu_map_pgs(struct hv_iommu_domain
+>> *hvdom, ulong iova,
+>> +			    phys_addr_t paddr, ulong npages, u32
+>> map_flags) +{
+>> +	u64 status;
+>> +	int i;
+>> +	struct hv_input_map_device_gpa_pages *input;
+>> +	unsigned long flags, pfn;
+>> +
+>> +	local_irq_save(flags);
+>> +	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
+>> +	memset(input, 0, sizeof(*input));
+>> +
+>> +	input->device_domain.partition_id = HV_PARTITION_ID_SELF;
+>> +	input->device_domain.domain_id.type =
+>> HV_DEVICE_DOMAIN_TYPE_S2;
+>> +	input->device_domain.domain_id.id = hvdom->domid_num;
+>> +	input->map_flags = map_flags;
+>> +	input->target_device_va_base = iova;
+>> +
+>> +	pfn = paddr >> HV_HYP_PAGE_SHIFT;
+>> +	for (i = 0; i < npages; i++, pfn++)
+>> +		input->gpa_page_list[i] = pfn;
+>> +
+>> +	status = hv_do_rep_hypercall(HVCALL_MAP_DEVICE_GPA_PAGES,
+>> npages, 0,
+>> +				     input, NULL);
+>> +	local_irq_restore(flags);
+>> +
+>> +	if (!hv_result_success(status) &&
+>> !hv_result_needs_memory(status))
+>> +		hv_status_err(status, "npgs:%lx paddr:%llx iova:%lx
+>> mf:0x%x\n",
+>> +			      npages, paddr, iova, map_flags);
+>> +	return status;
+>> +}
+>> +
+>> +#define HV_MAP_DEVICE_GPA_BATCH_SIZE   \
+>> +	((HV_HYP_PAGE_SIZE - sizeof(struct
+>> hv_input_map_device_gpa_pages)) \
+>> +			/ sizeof(u64))
+>> +
+>> +/* NB: cond_resched() is in vfio_iommu_map() */
+> map_pages()  is not VFIO-specific, so it cannot depend on
+> vfio_iommu_map()  providing scheduling points. This comment is not
+> relevant.
 
-> The goal is to have bpf_nic and the drivers in BPF in the tree. A driver in
-> the tree can also be built into vmlinux, as a light skeleton. Then no extra
-> tools or binaries are necessary to run it. That is a follow-up. bpf_nic
-> replaces no driver in C.
+Removed... i kept on getting patches to add it here because early
+on we were seeing soft lockups on very large ranges.. so had just
+added the comment.
+  
+>> +static int hv_iommu_map_pages(struct iommu_domain *immdom, ulong
+>> iova,
+>> +			      phys_addr_t paddr, size_t pgsize,
+>> size_t pgcount,
+>> +			      int prot, gfp_t gfp, size_t *mapped)
+>> +{
+>> +	u32 map_flags;
+>> +	int ret;
+>> +	u64 status = 0;
+>> +	ulong npages, sav_iova = iova, done = 0;
+>> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+>> +	size_t size = pgsize * pgcount;
+>> +
+>> +	map_flags = HV_MAP_GPA_READABLE;	/* required */
+> Why required? If the core asks for write-only, this still grant read
+> access? VT-d S2 PTE has separate R W bits.
 
-Why do we want the drivers in the tree? If we can give the environment
-that's hard/impossible to screw up, maybe that's a good excuse for us
-to not spend time reviewing driver changes? The distros can package the
-drivers for a seamless user experience.
+Hypervisor will fail the mapping hypercall if this is not set.
 
-> It will be a separate pull request in the merge window.
+> Maybe reject write-only if mshv cannot handle it.
+> if ((prot & IOMMU_WRITE) && !(prot & IOMMU_READ))
+>      return -EINVAL;
 
-Btw, Kuba is on pto for a couple more weeks in case you're looking for
-his input (I see him explicitly on CC).
+That would require urgent addressing of the iommu core to pass R.
+But, in general, if entry is writable, read has to be ok imo...
+so i agree with hyp team that this should be ok.
 
-Would be nice to also get a sense on where this is going long term:
-- What are the plans for full feature parity?
-- Is bpf_nic the new meta in driver development?
-- Should we encourage new driver submissions to go that way?
-- Are we gonna rewrite the existing ones on top of bpf_nic?
+>> +	map_flags |= prot & IOMMU_WRITE ? HV_MAP_GPA_WRITABLE : 0;
+>> +
+>> +	ret = hv_iommu_add_tree_mapping(hvdom, iova, paddr, size,
+>> map_flags,
+>> +					gfp);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	npages = size >> HV_HYP_PAGE_SHIFT;
+>> +	while (done < npages) {
+>> +		ulong completed, remain = npages - done;
+>> +
+>> +		remain = min(remain, HV_MAP_DEVICE_GPA_BATCH_SIZE);
+>> +
+>> +		status = hv_iommu_map_pgs(hvdom, iova, paddr, remain,
+>> +					  map_flags);
+>> +
+>> +		completed = hv_repcomp(status);
+>> +		done = done + completed;
+>> +		iova = iova + (completed << HV_HYP_PAGE_SHIFT);
+>> +		paddr = paddr + (completed << HV_HYP_PAGE_SHIFT);
+>> +
+>> +		if (hv_result_needs_memory(status)) {
+>> +			ret =
+>> hv_deposit_memory_gfp(hv_current_partition_id,
+>> +						    status, gfp);
+>> +			if (ret)
+>> +				break;
+>> +			continue;
+>> +		}
+>> +		if (!hv_result_success(status))
+>> +			break;
+>> +	}
+>> +
+>> +	if (ret == 0)
+>> +		ret = hv_result_to_errno(status);
+>> +
+>> +	if (hv_result_success(status)) {
+>> +		if (mapped)
+>> +			*mapped = size;
+>> +	} else {
+>> +		size_t done_size = done << HV_HYP_PAGE_SHIFT;
+>> +
+>> +		hv_status_err(status, "pgs:%lx/%lx iova:%lx\n",
+>> done, npages,
+>> +			      sav_iova);
+>> +
+>> +		hv_iommu_del_tree_mappings(hvdom, sav_iova, size);
+>> +
+>> +		/* Hypervisor guarantees unmap will succeed here */
+>> +		hv_iommu_hyp_unmap_pages(immdom, sav_iova,
+>> done_size); +
+>> +		if (mapped)
+>> +			*mapped = 0;
+>> +	}
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static phys_addr_t hv_iommu_iova_to_phys(struct iommu_domain *immdom,
+>> +					 dma_addr_t iova)
+>> +{
+>> +	unsigned long flags;
+>> +	struct hv_iommu_mapping *mapping;
+>> +	struct interval_tree_node *node;
+>> +	u64 paddr = 0;
+>> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+>> +
+>> +	spin_lock_irqsave(&hvdom->mappings_lock, flags);
+>   guard(spinlock_irqsave)(&hvdom->mappings_lock);
+> some other places too.
 
-(I'm on pto myself, haven't looked closely at the code)
+i think just spinlock is fine. it's very simple
+lock -> code -> unlock sequence.
+
+>> +	node = interval_tree_iter_first(&hvdom->mappings_tree, iova,
+>> iova);
+>> +	if (node) {
+>> +		mapping = container_of(node, struct
+>> hv_iommu_mapping, iova);
+>> +		paddr = mapping->paddr + (iova -
+>> mapping->iova.start);
+>> +	}
+>> +	spin_unlock_irqrestore(&hvdom->mappings_lock, flags);
+>> +
+>> +	return paddr;
+>> +}
+>> +
+>> +static struct iommu_device *hv_iommu_probe_device(struct device *dev)
+>> +{
+>> +	if (!dev_is_pci(dev))
+>> +		return ERR_PTR(-ENODEV);
+>> +
+>> +	return &hv_virt_iommu;
+>> +}
+>> +
+>> +static void hv_iommu_get_resv_regions(struct device *dev,
+>> +				      struct list_head *head)
+>> +{
+>> +	iommu_add_resv_x86_msi_region(head);
+>> +}
+>> +
+>> +static struct iommu_domain_ops hv_paging_domain_ops = {
+>> +	.attach_dev = hv_iommu_attach_dev,
+>> +	.map_pages = hv_iommu_map_pages,
+>> +	.unmap_pages = hv_iommu_unmap_pages,
+>> +	.iova_to_phys = hv_iommu_iova_to_phys,
+>> +	.free = hv_iommu_domain_free,
+>> +};
+>> +
+>> +static struct iommu_ops hv_iommu_ops = {
+>> +	.capable	    = hv_iommu_capable,
+>> +	.domain_alloc_paging	= hv_iommu_domain_alloc_paging,
+>> +	.probe_device	    = hv_iommu_probe_device,
+>> +	.device_group	    = pci_device_group,
+>> +	.get_resv_regions   = hv_iommu_get_resv_regions,
+>> +	.owner		    = THIS_MODULE,
+>> +	.identity_domain    = &hv_def_identity_dom.iommu_dom,
+>> +	.blocked_domain     = &hv_def_blocked_dom.iommu_dom,
+>> +	.release_domain     = &hv_def_blocked_dom.iommu_dom,
+>> +};
+>> +
+>> +static const struct iommu_domain_ops hv_special_domain_ops = {
+>> +	.attach_dev = hv_iommu_attach_dev,
+>> +};
+>> +
+>> +static void __init hv_initialize_special_domains(void)
+>> +{
+>> +	hv_def_identity_dom.iommu_dom.type = IOMMU_DOMAIN_IDENTITY;
+>> +	hv_def_identity_dom.iommu_dom.ops = &hv_special_domain_ops;
+>> +	hv_def_identity_dom.iommu_dom.owner = &hv_iommu_ops;
+>> +	hv_def_identity_dom.domid_num = HV_DEVICE_DOMAIN_ID_DEFAULT;
+>> /* 0 */ +
+>> +	hv_def_blocked_dom.iommu_dom.type = IOMMU_DOMAIN_BLOCKED;
+>> +	hv_def_blocked_dom.iommu_dom.ops = &hv_special_domain_ops;
+>> +	hv_def_blocked_dom.iommu_dom.owner = &hv_iommu_ops;
+>> +	hv_def_blocked_dom.domid_num = HV_DEVICE_DOMAIN_ID_NULL;
+>> /* INTMAX */ +}
+>> +
+>> +/*
+>> + * In general, the hypervisor does not support the capabilities
+>> hypercall for
+>> + * root partitions, an exception was made for max_iova_width. For
+>> IOMMU cap,
+>> + * hv_root_iommu_detect() below checks for
+>> HV_DEVICE_DOMAIN_AVAILABLE which
+>> + * supersedes HV_IOMMU_CAP_PRESENT. As for the pgsize_bitmap cap,
+>> see comment
+>> + * above HV_IOMMU_PGSIZES.
+>> + */
+>> +static int hv_iommu_get_caps(struct hv_output_get_iommu_capabilities
+> Should be __init since it is only called by a __init function?
+
+strange, neither checkpatch nor AI review flagged it. fixed.
+
+>> *caps) +{
+>> +	u64 status;
+>> +	unsigned long flags;
+>> +	struct hv_input_get_iommu_capabilities *input;
+>> +	struct hv_output_get_iommu_capabilities *output;
+>> +
+>> +	local_irq_save(flags);
+>> +
+>> +	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
+>> +	output = *this_cpu_ptr(hyperv_pcpu_output_arg);
+>> +	memset(input, 0, sizeof(*input));
+>> +	input->partition_id = HV_PARTITION_ID_SELF;
+>> +	status = hv_do_hypercall(HVCALL_GET_IOMMU_CAPABILITIES,
+>> input, output);
+>> +	*caps = *output;
+>> +
+>> +	local_irq_restore(flags);
+>> +
+>> +	if (!hv_result_success(status))
+>> +		hv_status_err(status, "\n");
+>> +
+>> +	return hv_result_to_errno(status);
+>> +}
+>> +
+>> +static int __init hv_root_iommu_init(void)
+>> +{
+>> +	int rc;
+>> +	struct iommu_device *iommup = &hv_virt_iommu;
+>> +	struct hv_output_get_iommu_capabilities caps;
+>> +
+>> +	if (!hv_is_hyperv_initialized())
+>> +		return -ENODEV;
+>> +
+>> +	rc = hv_iommu_get_caps(&caps);
+>> +	if (rc)
+>> +		return rc;
+>> +
+>> +	hv_iommu_max_iova = DMA_BIT_MASK(caps.max_iova_width);
+>> +
+>> +	/* This must come before iommu_device_register() because the
+>> latter
+>> +	 * calls into the hooks.
+>> +	 */
+>> +	hv_initialize_special_domains();
+>> +
+>> +	rc = iommu_device_sysfs_add(iommup, NULL, NULL, "%s",
+>> "hyperv-iommu");
+>> +	if (rc) {
+>> +		pr_err("Hyper-V: iommu_device_sysfs_add failed:
+>> %d\n", rc);
+>> +		return rc;
+>> +	}
+>> +
+>> +	rc = iommu_device_register(iommup, &hv_iommu_ops, NULL);
+>> +	if (rc) {
+>> +		pr_err("Hyper-V: iommu_device_register failed:
+>> %d\n", rc);
+>> +		goto err_sysfs_remove;
+>> +	}
+>> +
+>> +	pr_info("Hyper-V IOMMU initialized\n");
+>> +
+>> +	return 0;
+>> +
+>> +err_sysfs_remove:
+>> +	iommu_device_sysfs_remove(iommup);
+>> +	return rc;
+>> +}
+>> +
+>> +void __init hv_root_iommu_detect(void)
+>> +{
+>> +	if (no_iommu || iommu_detected || hv_l1vh_partition())
+>> +		return;
+>> +
+>> +	/* This is set for root partitions only, it is never set for
+>> non-root */
+>> +	if (!(ms_hyperv.misc_features & HV_DEVICE_DOMAIN_AVAILABLE))
+>> +		return;
+>> +
+>> +	iommu_detected = 1;
+>> +	x86_init.iommu.iommu_init = hv_root_iommu_init;
+>> +
+>> +	pci_request_acs();
+>> +}
+>> diff --git a/include/asm-generic/mshyperv.h
+>> b/include/asm-generic/mshyperv.h index 2584e693d7b3..ad02d6956ae3
+>> 100644 --- a/include/asm-generic/mshyperv.h
+>> +++ b/include/asm-generic/mshyperv.h
+>> @@ -28,6 +28,9 @@
+>>   
+>>   #define VTPM_BASE_ADDRESS 0xfed40000
+>>   
+>> +#define HV_REP_COUNT_MAX        \
+>> +	(HV_HYPERCALL_REP_COMP_MASK >> HV_HYPERCALL_REP_COMP_OFFSET)
+>> +
+>>   enum hv_partition_type {
+>>   	HV_PARTITION_TYPE_GUEST,
+>>   	HV_PARTITION_TYPE_ROOT,
+>> diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
+>> index e85a1a043eac..8aa752e8c4e1 100644
+>> --- a/include/linux/hyperv.h
+>> +++ b/include/linux/hyperv.h
+>> @@ -1823,4 +1823,10 @@ static inline unsigned long virt_to_hvpfn(void
+>> *addr) #define HVPFN_DOWN(x)	((x) >> HV_HYP_PAGE_SHIFT)
+>>   #define page_to_hvpfn(page)	(page_to_pfn(page) *
+>> NR_HV_HYP_PAGES_IN_PAGE)
+>> +#ifdef CONFIG_HYPERV_ROOT_IOMMU
+>> +void __init hv_root_iommu_detect(void);
+>> +#else
+>> +static inline void hv_root_iommu_detect(void) { }
+> nit: add __init to be consistent? also it may save memory if the stub
+> is not empty in the future.
+
+well, inlined so it will not be in a separate section.. but
+added anyways.
+
+Thanks,
+-Mukesh
+
+> With above addressed,
+> Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> 
+>> +#endif /* CONFIG_HYPERV_ROOT_IOMMU */
+>> +
+>>   #endif /* _HYPERV_H */
+
