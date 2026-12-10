@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919170;
-	b=cxeIARbK3T8ebe+DTVodHh6UU4cqpv4o0JuapLJ94Wdv087TUO5UjukqQ3qqEeulrN+p
-	 vXVCBU0wOWjzSfOntOpLWFPeKjmYHfkMJAJhGeEH9MfPN3R2t6/oDAnLvPeVqGHvLDrVu
-	 J8+qPiSDvxF1gwNDebwpI9np1Ep1FaKrGqD8azqrLTH1Wq9osx+Pl57PJ6PkVCX/n3657
-	 8EBCAozwtNoyxlEX5ZSF0NrbegHeh0fu0z05ARpJQHre/72ofaH1kGCb8oGT68gzjxUkt
-	 Qz5f0YaNhAaeUNGqw2SKtNwrHT4x1NPlou4cK4DFKqW+F1lKCuT520G4fQFMqmoMkbg==
+	t=1796923460;
+	b=n1zzsiHRT7gTIvs6V6lWb0KQB7qqcZAbWNHAhOtHIysajJZhb5najgAtkbbeNS4L4uuM
+	 H8f7Xj3LM6b2xYyYVJ4s3eDUGZYqfSfpbV8FGw5Lgb9l7+sv94CTq3z9Cee54EvMxsbms
+	 W95W4+0/69VmHDa4i+RAFXFQhKdiv7ZNzytyCAYiPQp9SJ4ZsFvyqfzz9Rp0BVrWNdtI9
+	 7hizI3TeQVE4rl6QNjRPhN1h8SPVPfTsKRljjqSaXTEtXDxnq0ZQ+cajq6fMttFOdeaOc
+	 Wv67qiRZ1oEUmt3HiYP9hXUpTPg7shh/XqOFlLHJJefM3WYZNzJMg8ehbKBBPsaOj3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923460;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5qvZyiOxi6q6Hb89vWM0HI8QVF39xGvm4YehbCvdvio=;
-	b=DdW0ZA3h97b8q+WC2Tol0aPta/7yckYHJcU/HUaGDXhomZ9Z8hdKPB24gvZG1hs+YlRy
-	 2f2+qs0Lq7jJV3Ae8b6ulbmxxNgk+qRJYYhUoXAvUMR6W0OJn7/px8Qg+7mubK5dxQlUz
-	 hdmreuAKeKcKjrwt62RsjqYdKh8nXgagLHr+e+vCQoE2gjE+7Oymg2jhP4OS0kXnW4QEm
-	 4VCU1Kh2pvglLf5Wz3aTzL56uEgzPa2x9LyBbhSCaPt1B32gRh+BITB7d6scAk48imbmc
-	 E1J8MDY0ANdXx7A7/+G9AKwfdbJDgoNjdCTwSm6bTXKEv0C50FF240PmRIsCRdgMh5g==
+	bh=wKLFMfQLd6bJbwMppncaMm8FnpCr4CFAin6/7zPA1Bk=;
+	b=UXfWsWMtn8gDmff9NpyBNAvepWTkOZzdM3cFjcFTdtvOekY/Gr9oFjTLQRZWVcOF8Xqr
+	 mfLRuc2hwPugObfSaIehzTkBOfi63wugt5UXZaZFUc2lMDaOKII//eCzJP1P6M2zJpf1u
+	 6YG00LbmigCjUQZHsCikdBoVOmn8YTbnkJn2IBssBl8xMupsLSck1j7A+585ApMF0fB7X
+	 itTG1thE4tgIrEy6o2mnRJo+Xak5LOOg5kYrOpAs8AiBYnETyvJCGQGoJSncZ3POKmoFK
+	 qfMAqueIAyr3sM2hMEITBqBPbuTeZlVCe6I0uLZODAVk/4pR7ddKa6W0kk+ztfOlLtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IJ1V974P;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DBDDPnPJ;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2BB7606A327
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 16:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2BB7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DCCF606A31A
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 17:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DCCF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IJ1V974P
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DBDDPnPJ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 970661476;
-	Thu, 10 Dec 2026 08:12:46 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D3229143D;
+	Thu, 10 Dec 2026 09:24:10 -0800 (PST)
 Received: from [10.57.54.4] (unknown [10.57.54.4])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9C7673F632;
-	Thu, 10 Dec 2026 08:12:45 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 156913F7B4;
+	Thu, 10 Dec 2026 09:24:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796919169; bh=GwPq9oYVI+mrM0jrDckJ5KWh0pnCkLzo70mBpazrIOI=;
+	t=1796923453; bh=ukHI7g6reOhO939Yo1eFp3dJFCk1WYmSW8oZ5JQx2b8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IJ1V974PZzQXVRh6tiTebuWL9+5DECV7aB5Z3Ic+5rpt+0nr3IhXM1RUaSSlh6480
-	 CCk0O5LVOv5IASoOOGkkgkqOhM6t+BDG5gAI+WFbfUyIWEm2av6VEZU8X112G+cIIu
-	 iBuewJnnpu3buj55UVAk3DbJYLnz4KdBGE65Nyo4=
-Message-ID: <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
-Date: Thu, 10 Dec 2026 16:12:43 +0000
+	b=DBDDPnPJHY5rH7P7PYJEywWmPB1lq49fcvcl3BBwlYHgIxWtxzf0a0/xR1EPUo2VX
+	 HTgVc4o/B7+bwpjSlOHX6ypgp5LkGArc9plOm6Jd4r5N5KRQWciMp3rvY7klrIa6Qs
+	 DzTTIox1qpRtkwEyAa3mw1ub0m9OlJLqA4DDfTUo=
+Message-ID: <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
+Date: Thu, 10 Dec 2026 17:24:09 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -54,327 +54,119 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
- driver
-To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>,
  Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
  linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org,
  Christian Borntraeger <borntraeger@linux.ibm.com>,
  Hendrik Brueckner <brueckner@linux.ibm.com>,
- Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
- linux-s390@vger.kernel.org
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
 References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-4-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+ <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
 From: Robin Murphy <robin.murphy@arm.com>
 Content-Language: en-GB
-In-Reply-To: <20261210144240.351272-4-svens@linux.ibm.com>
+In-Reply-To: <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 2026-12-10 2:42 pm, Sven Schnelle wrote:
-> s390 support for ARM guests supports hardware acceleration for
-> crypto and other functions. This is implemented by providing a special
-> memory region than can be accessed via st64bv0. To allow userspace to
-> utilize this functionality, add a driver to map the accelerator memory
-> region into the userspace process. Note that the misc device files
-> are created with permission 0666 so all userspace processes can use
-> the driver without additional configuration.
+On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>>> From: Arnd Bergmann <arnd@arndb.de>
+>>>
+>>> On devices that are tightly integrated with the CPU and use the regular
+>>> page tables for synchronous commands, the PASID is ignored and the
+>>> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
+>>
+>> This is unhelpfully vague - how does a device "use" pagetables for
+>> "commands"? What is "the PASID"? From an Arm perspective, "devices that
+>> are tightly integrated with the CPU and use the regular page tables..."
+>> immediately brings to mind features like SPE, TRBE or especially the new
+>> CLA thing[1] - which it sounds like this kind of is but not - that don't
+>> have any obvious association with SVA or PASIDs at all.
 > 
-> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
-> ---
->   MAINTAINERS                       |   1 +
->   drivers/firmware/Kconfig          |  11 ++
->   drivers/firmware/Makefile         |   1 +
->   drivers/firmware/platform-accel.c | 204 ++++++++++++++++++++++++++++++
->   4 files changed, 217 insertions(+)
->   create mode 100644 drivers/firmware/platform-accel.c
+> The driver in patch 3 exposes an MMIO area that is accessed using
+> st64bv0 to pass command descriptors into a device. The device itself
+> is not connected to an SMMU and only accesses memory synchronously
+> while the CPU is executing the st64bv0 instruction, so it is able to
+> use the ttbr0 page tables and not need a PASID.
+
+Right, but that sure sounds like one very specific thing, far from 
+"devices" in general ;)
+
+>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>>> drivers install an iommu_mm object in an mm for such devices.
+>>
+>> Why? The first paragraph has just gone to pains to explain that whatever
+>> this is neither needs nor can even use a PASID, so why on Earth do we
+>> now need to do all this hackery to set up fake SVA just to allocate a
+>> fake PASID to then not use?
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 8ada9098c7c0..8afbb30902d5 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -24905,6 +24905,7 @@ M:	Sven Schnelle <svens@linux.ibm.com>
->   L:	linux-s390@vger.kernel.org
->   S:	Supported
->   F:	Documentation/devicetree/bindings/firmware/ibm,arm64-accel.yaml
-> +F:	drivers/firmware/platform-accel.c
->   
->   SAA6588 RDS RECEIVER DRIVER
->   M:	Hans Verkuil <hverkuil@kernel.org>
-> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-> index 43e2e2a64594..e5cfa4325720 100644
-> --- a/drivers/firmware/Kconfig
-> +++ b/drivers/firmware/Kconfig
-> @@ -299,6 +299,17 @@ config TURRIS_MOX_RWTM_KEYCTL
->   
->   endif # TURRIS_MOX_RWTM
->   
-> +config PLATFORM_ACCEL
-> +	tristate "Acceleration driver for arm64"
+> The idea is that st64bv0 can only safely be enabled in a process that
+> has a valid PASID, because the same process can in theory use another
+> device over PCIe that does use the SMMU PASID feature.
 
-Consider this in isolation from the point of view of the vast majority 
-who will never have seen the context of this patch series - "for arm64" 
-is meaningless for an option that is already dependent on ARM64, so the 
-total actionable information presented to a user configuring a new 
-kernel for whatever Arm-based system they have is "Acceleration driver"...
+But why? Sure SVA (currently) depends on PASIDs, and it is logical that 
+using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to 
+hold the one true PASID for the process, but what exactly is "unsafe" 
+about using ST64BV0 in a process with _no_ SVA attachment, with 
+ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
 
-Also throughout, "platform" is an terribly confusing way to spell "s390 
-KVM" given that this has absolutely nothing to do with the generic 
-platform bus infrastructure that that prefix implies (other than being a 
-consumer of it, but prefixing driver names with their bus type is not a 
-thing, and even if it was then "accel" would hardly be a reasonable 
-driver name either.)
+I will of course readily accept the argument that it would not be safe 
+to expose ST64BV - not 0 - (which it seems that this thing could 
+otherwise use) in the presence of other devices which _are_ expected to 
+consume a PASID from the first word, but that's not one that anyone 
+seems to have made here.
 
-As far as the rest of the driver goes, the lack of any kind of 
-synchronisation is rather disconcerting. What prevents TTBR0_EL1 going 
-out-of-context while the accelerator is... accelerating? Certainly not 
-SVA, that's for sure.
+> iommu_sva_bind_device()
+> ensures that all devices that successfully call it are able to share the
+> same PASID.
+> 
+> I'll update the patch description to clarify this.
+> 
+> My original version (not posted in public) did this differently
+> and would set "iommu_mm.pasid = IOMMU_NO_PASID" for devices without
+> an IOMMU. This would be fine for the IBM accelerator case, but ended
+> up being more complex to implement and artificially limits
+> processes to access either PASID-based devices or this device.
+> 
+>>> As before, multiple SVA devices can be used by the same process as long
+>>> as all of them are able to use the same PASID. When a device without
+>>> an IOMMU enables SVA, the process will still allocate a PASID that can
+>>> be used for any other devices accessed by the same process after a
+>>> successful call to iommu_sva_bind_device().
+>>
+>> The code appears to imply quite the opposite of that, since it
+>> apparently allocates the fake PASID from a range many orders of
+>> magnitude larger than the largest real PASID could be (in PCIe at
+>> least), and that's before we even consider that devices may not even
+>> support that much. Thus if anything it appears to have the maximum
+>> possible likelihood of _not_ being usable by "any other device".
+>>
+>> Yes I'm being pedantic, but things this non-obvious really warrant being
+>> explained properly.
+> 
+> The allocation should normally get a small number that would work
+> for any type of IOMMU (or none). Unless I intentionally pick
+> the IOMMU_NO_PASID case, any limit would be artificial, though
+> maybe limiting it to a 20 bit number would make sense since that
+> is the largest that any PCI device can do.
 
-Or if the whole thing is just a ruse and stores to the magic region 
-actually just trap to "EL2" to do everything behind the VM's back, then 
-I'd be inclined to think it would make more sense as some sort of virtio 
-device or explicit SCMI-over-HVC firmware service, rather than an MMIO 
-emulation.
+Sure, but "should normally" is still a long way from an unequivocal 
+"can" - all it takes is for someone to tweak the IDA internals if it's 
+found that some other kind of allocation pattern works even better ;)
+
+I'll also point out that "SVA without PASID" is an actual use-case of 
+interest for IOMMUs (i.e. just attaching an SVA domain as the whole 
+device's regular iommu_domain), so in general we don't really want to 
+conflate that with a different "not-SVA without IOMMU" notion either.
 
 Thanks,
 Robin.
-
-> +	depends on ARM64 || COMPILE_TEST
-> +	depends on IOMMU_SUPPORT
-> +	select IOMMU_SVA
-> +	help
-> +	  Say y here to enable the platform driver for providing a userspace
-> +	  device to utilize acceleration in s390 ARM KVM guests. This works by
-> +	  providing a misc device which can be used to mmap() the required
-> +	  memory region and perform functions with st64bv0 on it.
-> +
->   source "drivers/firmware/arm_ffa/Kconfig"
->   source "drivers/firmware/arm_rmm/Kconfig"
->   source "drivers/firmware/broadcom/Kconfig"
-> diff --git a/drivers/firmware/Makefile b/drivers/firmware/Makefile
-> index 50b338313152..c76e84872fc1 100644
-> --- a/drivers/firmware/Makefile
-> +++ b/drivers/firmware/Makefile
-> @@ -24,6 +24,7 @@ obj-$(CONFIG_TH1520_AON_PROTOCOL) += thead,th1520-aon.o
->   obj-$(CONFIG_TI_SCI_PROTOCOL)	+= ti_sci.o
->   obj-$(CONFIG_TRUSTED_FOUNDATIONS) += trusted_foundations.o
->   obj-$(CONFIG_TURRIS_MOX_RWTM)	+= turris-mox-rwtm.o
-> +obj-$(CONFIG_PLATFORM_ACCEL)	+= platform-accel.o
->   
->   obj-y				+= arm_ffa/
->   obj-y				+= arm_rmm/
-> diff --git a/drivers/firmware/platform-accel.c b/drivers/firmware/platform-accel.c
-> new file mode 100644
-> index 000000000000..a7a8983cd4d3
-> --- /dev/null
-> +++ b/drivers/firmware/platform-accel.c
-> @@ -0,0 +1,204 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/acpi.h>
-> +#include <linux/io.h>
-> +#include <linux/mm.h>
-> +#include <linux/miscdevice.h>
-> +#include <linux/iommu.h>
-> +#include <linux/cpufeature.h>
-> +#include <linux/pgtable.h>
-> +
-> +struct platform_accel {
-> +	struct platform_device *pdev;
-> +	resource_size_t phys_size;
-> +	phys_addr_t phys_base;
-> +	struct miscdevice misc;
-> +	struct mutex lock;
-> +	struct list_head files;
-> +	bool present;
-> +};
-> +
-> +struct platform_accel_file {
-> +	struct address_space *mapping;
-> +	struct platform_accel *dev;
-> +	struct list_head list;
-> +};
-> +
-> +static int platform_accel_open(struct inode *inode, struct file *filep)
-> +{
-> +	struct miscdevice *misc = filep->private_data;
-> +	struct platform_accel *dev = container_of(misc, struct platform_accel, misc);
-> +	struct platform_accel_file *priv;
-> +	int ret;
-> +
-> +	priv = kzalloc_obj(struct platform_accel_file);
-> +	if (!priv)
-> +		return -ENOMEM;
-> +	guard(mutex)(&dev->lock);
-> +	if (!dev->present) {
-> +		ret = -ENODEV;
-> +		goto err_free;
-> +	}
-> +	ret = iommu_sva_bind_device_no_iommu(&dev->pdev->dev, current->mm);
-> +	if (ret)
-> +		goto err_free;
-> +	priv->dev = dev;
-> +	priv->mapping = filep->f_mapping;
-> +	list_add(&priv->list, &dev->files);
-> +	filep->private_data = priv;
-> +	return nonseekable_open(inode, filep);
-> +err_free:
-> +	kfree(priv);
-> +	return ret;
-> +}
-> +
-> +static int platform_accel_release(struct inode *inode, struct file *filep)
-> +{
-> +	struct platform_accel_file *priv = filep->private_data;
-> +
-> +	guard(mutex)(&priv->dev->lock);
-> +	list_del(&priv->list);
-> +	kfree(priv);
-> +	return 0;
-> +}
-> +
-> +static int platform_accel_mmap_prepare(struct vm_area_desc *desc)
-> +{
-> +	struct platform_accel_file *priv = desc->file->private_data;
-> +	struct platform_accel *dev = priv->dev;
-> +
-> +	guard(mutex)(&dev->lock);
-> +	if (!dev->present)
-> +		return -ENODEV;
-> +	if (!vma_desc_test(desc, VMA_SHARED_BIT))
-> +		return -EINVAL;
-> +	desc->page_prot = pgprot_device(desc->page_prot);
-> +	vma_desc_set_flags(desc, VMA_DONTCOPY_BIT, VMA_DONTDUMP_BIT);
-> +	mmap_action_simple_ioremap(desc, dev->phys_base, dev->phys_size);
-> +	return 0;
-> +}
-> +
-> +static const struct file_operations platform_accel_fops = {
-> +	.owner = THIS_MODULE,
-> +	.open = platform_accel_open,
-> +	.release = platform_accel_release,
-> +	.mmap_prepare = platform_accel_mmap_prepare,
-> +};
-> +
-> +static struct platform_accel platform_accel_dev_cpacf = {
-> +	.misc = {
-> +		.name = "platform-accel-cpacf",
-> +		.minor = MISC_DYNAMIC_MINOR,
-> +		.fops = &platform_accel_fops,
-> +		.mode = 0666,
-> +	},
-> +	.lock = __MUTEX_INITIALIZER(platform_accel_dev_cpacf.lock),
-> +	.files = LIST_HEAD_INIT(platform_accel_dev_cpacf.files),
-> +};
-> +
-> +static struct platform_accel platform_accel_dev_dfltcc = {
-> +	.misc = {
-> +		.name = "platform-accel-dfltcc",
-> +		.minor = MISC_DYNAMIC_MINOR,
-> +		.fops = &platform_accel_fops,
-> +		.mode = 0666,
-> +	},
-> +	.lock = __MUTEX_INITIALIZER(platform_accel_dev_dfltcc.lock),
-> +	.files = LIST_HEAD_INIT(platform_accel_dev_dfltcc.files),
-> +};
-> +
-> +static int platform_accel_do_platform_probe(struct platform_device *pdev)
-> +{
-> +	struct platform_accel *dev = platform_get_drvdata(pdev);
-> +	struct resource *res;
-> +
-> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> +	if (!res)
-> +		return -ENODEV;
-> +	if (!IS_ALIGNED(res->start, PAGE_SIZE))
-> +		return -EINVAL;
-> +	if (!IS_ALIGNED(resource_size(res), PAGE_SIZE))
-> +		return -EINVAL;
-> +	if (!devm_request_mem_region(&pdev->dev, res->start, resource_size(res), KBUILD_MODNAME))
-> +		return -EBUSY;
-> +	dev->phys_base = res->start;
-> +	dev->phys_size = resource_size(res);
-> +	dev->pdev = pdev;
-> +	return 0;
-> +}
-> +
-> +static int platform_accel_probe(struct platform_device *pdev)
-> +{
-> +	struct platform_accel *dev;
-> +	int err;
-> +
-> +	dev = (struct platform_accel *)device_get_match_data(&pdev->dev);
-> +	if (!dev)
-> +		return -EINVAL;
-> +	scoped_guard(mutex, &dev->lock) {
-> +		if (dev->present)
-> +			return -EBUSY;
-> +		platform_set_drvdata(pdev, dev);
-> +		err = platform_accel_do_platform_probe(pdev);
-> +		if (err) {
-> +			platform_set_drvdata(pdev, NULL);
-> +			return err;
-> +		}
-> +		dev->present = true;
-> +	}
-> +	err = misc_register(&dev->misc);
-> +	if (!err)
-> +		return 0;
-> +	scoped_guard(mutex, &dev->lock) {
-> +		dev->present = false;
-> +		dev->pdev = NULL;
-> +	}
-> +	platform_set_drvdata(pdev, NULL);
-> +	return err;
-> +}
-> +
-> +static void platform_accel_remove(struct platform_device *pdev)
-> +{
-> +	struct platform_accel *dev = platform_get_drvdata(pdev);
-> +	struct platform_accel_file *priv, *tmp;
-> +
-> +	scoped_guard(mutex, &dev->lock)
-> +		dev->present = false;
-> +	misc_deregister(&dev->misc);
-> +	scoped_guard(mutex, &dev->lock) {
-> +		list_for_each_entry_safe(priv, tmp, &dev->files, list)
-> +			unmap_mapping_range(priv->mapping, 0, 0, 1);
-> +		platform_set_drvdata(pdev, NULL);
-> +		dev->pdev = NULL;
-> +	}
-> +}
-> +
-> +static const struct of_device_id platform_accel_of_match[] = {
-> +	{ .compatible = "ibm,platform-accel-v1.0-cpacf", .data = &platform_accel_dev_cpacf },
-> +	{ .compatible = "ibm,platform-accel-v1.0-dfltcc", .data = &platform_accel_dev_dfltcc },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, platform_accel_of_match);
-> +
-> +static const struct acpi_device_id platform_accel_acpi_match[] = {
-> +	{ .id = "IBM077A", .driver_data = (kernel_ulong_t)&platform_accel_dev_cpacf },
-> +	{ .id = "IBM077B", .driver_data = (kernel_ulong_t)&platform_accel_dev_dfltcc },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(acpi, platform_accel_acpi_match);
-> +
-> +static struct platform_driver platform_accel_driver = {
-> +	.probe = platform_accel_probe,
-> +	.remove = platform_accel_remove,
-> +	.driver = {
-> +		.name = "platform-accel",
-> +		.of_match_table = platform_accel_of_match,
-> +		.acpi_match_table = platform_accel_acpi_match,
-> +	}
-> +};
-> +module_platform_driver(platform_accel_driver);
-> +
-> +MODULE_AUTHOR("IBM Corporation");
-> +MODULE_DESCRIPTION("IBM s390 ARM acceleration platform driver");
-> +MODULE_LICENSE("GPL");
 
