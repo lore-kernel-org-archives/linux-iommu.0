@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916132;
-	b=rQSyzO+KC2/X+marJk9d1IlBKHXczslPodNu2G0jQkDHBIrjvm3olnlC6JH3u0FDJsu7
-	 w7GVhiBnwYfwx3FkZkgDLdyQwrvL02PpcSt25765ZR1VlCqrqJV10wjYIarArplbxgonA
-	 G6EZvevfF8hw0e57YjOx0J0p/Mz9X2inFgwhyanaU2lknOtvQgw//7CDyLVEaaaYiXuMu
-	 uqf2cgJ/G+ULyfzxsGCIGZBBB50Y9sN9YDfhyYgv6XTZ1fhojfDu7KFibjspJ8v1N2tF8
-	 uis5Ck5m7B3XDeCROM3AHZZUqCLv2nAFKke+lGvd/xbfHj2xh2TSQvR2ZcH9mt6oV3Q==
+	t=1796916624;
+	b=wRJud2yOsGPNr6Bu0A++65lT/dxqIVFeAjQAUj14ewzOjI+jmgiYphH5bKN+rdA0L2Lo
+	 1ZmkYitURYAH4DQORzgMiDEL6ieE/dve/JYwwAaX7dQ+MKSEruTExt2wtsrxJH+c/kDow
+	 +lwsWpx7272bEkXeAVBx3tnwTnlsj0USfxsumonx1xHBybXeFTpVTcPa6Nmou/2DP+n8o
+	 Y12ktYVsGY4sSU21AuVMrPYZo5iyj5JEa/ylYxOJRq75jGQy777Alox7HL1THVnyilYNN
+	 E7WZUQjg5HXwJC90Ji6K78dojtp1sx728XD0l6Slaqe/DNKSBkbrzCX+HR2pV4U0dcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916132;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kmNiJx33QLkmO0kMSaHmnIX5BDDeESlx6AhU9g4Tn4s=;
-	b=L7E5Jlo/WJOjQenRoLIt3tBDafWFMoV8UbjOdwQJ0F3werlUzQVDQKRDWRzEQ+YZlqOf
-	 wKcVOMSldvfxYO7f84I7DGsB67JhdlF1FMdz2xhK9UPQ0ziWAinJvMaCWl98x7pLfpiDs
-	 qyKv5XzPuQv1DYIwla0ECrKWmSwshvK9jbgEkEi9yDy7GcHoVk0RGqvUTv6fepA6TUnYq
-	 9gnyAq9xCCM+r/jwzJ98hsWjTNt24p+LTvGnvFOEK3iIzEdmnvlTlEhK6IziN4lQXBkG4
-	 VreCZZXCnTtB3RdB3DnpSwkg27i8FXY7sskhPxL37cTKEoADWI1joUcAqZa7ESfpMOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916624;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=8VoAyRmtkekdUB9LJ6n+73jQB/GMbC+oACTu2hgGm/w=;
+	b=d9XEyeAp+1fTek5KVWmhlZ0djS8ZTBLZwZYIztinDfyZAm56yNH/yA9X7FM/pZwgRhKv
+	 GAIuzOpVus+7JX8PwkgKK/LgsWh9IsFx3dz9z1jDlSaAPkn4dS4bhohjesrmri8SjLuQH
+	 aBPsJK6CSn5rhcd50tZlDLdWIUhooEgqX0v0jrLODKC9wTn4XMV6F5zuNNeV1ncMBp3Ti
+	 p9o+hX51unhcZHIfpq6nKp8vze1oJggOCwJlHbqM7RQowU+7rEHzkpOBNg5sAyVNzvnd4
+	 ATXs5y5Fesw1Ss4eY0fKWR5smGE+g+akxuWTcKFhz1N8FZrmztL+XM3FB9os9gpdIkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G2q0CkIq;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30808606A32E
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 15:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30808606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ejfKeSyq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="X0qRm4D/";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD7C606A33C
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD7C606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G2q0CkIq
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E1EF21476;
-	Thu, 10 Dec 2026 07:22:06 -0800 (PST)
-Received: from [10.57.54.4] (unknown [10.57.54.4])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 557A53F7B4;
-	Thu, 10 Dec 2026 07:22:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796916129; bh=OtJUc1ZD968IMMWnr2T7ShC66aC2UQr7zBxSredlvYo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=G2q0CkIqWIBpoSTjLViQR0bSFKmP/QOc2p5OxnuPEG47N1g6xvLzbtLc+tcVd7Ck2
-	 OKw211iOyVaZNxhO8ftL/rxk5XPJ3b6ZjFYbAjQzTBtNcUzNOCZuMd6OxXKWSA7YJq
-	 tp9sI9R1Fd+wVOLJMC+l8+AE/rnoLyv3pftciXMY=
-Message-ID: <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
-Date: Thu, 10 Dec 2026 15:21:57 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ejfKeSyq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X0qRm4D/
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADUbnx2509712
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 15:30:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=8VoAyRmtkekdUB9LJ6n+73
+	jQB/GMbC+oACTu2hgGm/w=; b=ejfKeSyqBznu3v38y9EHAogWuXGWISq9kAoIQB
+	E3cVm5EQfDWEPV3I5BHzgrVn2x6BG8xrzAT7dCGW7vwiu9qZMufUkirwR+Y5fyTT
+	H8DqsTULAvbfDOGPudFTfp0X+SV+VgW7kAlrnVOKdZOsHqdC61vfGwVcGqFKlHbu
+	Zq2z0ExqV/b0vBkHAu1UOHgcPpiIa0ngJKUN138JX4VjwOsG+fhrE9GDSstlHVyY
+	9IniVteZ4fCEOcQg6p/+rZYD5+ka+jF3DdEzyumN7Gv0zLQ5VbFJjKpyzC7cEK5N
+	oMSjbQRuFI0GGHfjZeQRbiLP6HXlx5S+XqaI62nrIDfeyBpA==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw1eggmp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 15:30:22 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99089f9591aso489001241.0
+        for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 07:30:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796916622; x=1797521422; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8VoAyRmtkekdUB9LJ6n+73jQB/GMbC+oACTu2hgGm/w=;
+        b=X0qRm4D/O77Ot2ragJfCEBKQi9Yf81frKniRldMVjZQA8DBtghmQO/H63DjTZqbXq7
+         /3LC4xGFJrAVE1eFW5LxZp9f+goOCJw0+qXhwessIekbmJhdGZg52a1MDzW+u+5goNKb
+         PUVlViH+9R5s8LVKZhT28fwLmqyWq92xdoPpGmjWjk4o2ux1LJQoiWDZWuN0TlCe33FC
+         KH0vGJCDgROrWycxLGTk7NHxIAWnK2Omq3ynmCrGOPGHuiEyaFhwPzmadL7/Pel3w6Ee
+         /XBcl7lneQjM1xpfLRjLw4eJu+UBmK8Ich4FWFLiBn6bion33yVoeBs/0VnIxPJosxFt
+         k9lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796916622; x=1797521422;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8VoAyRmtkekdUB9LJ6n+73jQB/GMbC+oACTu2hgGm/w=;
+        b=IK5rHSzRmlW7YoUhKnKVXTJiuY1iD68JbRLs6Rrz9j0gQTSmAZ0tzKl+Tdbx2xgJF7
+         KtiuZyPCvKfWz0xLITruRuK/TfJWf7BR+ZE/iGJyIC6Vsg05QLdqivrFyzUq6nJyKyav
+         6AwynXwxbsVtxIwAdSOlX/pFIaA7c0usY3eM3Jbv5gM2mQkVyPFzJxOxo21TTsN6NFby
+         17R/ZAWXhRxYKMFixAUgPxXaQLbBhX18/30qV8PewUG10HJlSykfJb+9WIeOaOqCdBsA
+         +PV+S7GFR7hZuFec0EVVOsmO0il5W/dNXHjvYr7iHQ9Gd5mESUxOd6Ap+/zdlYeP+ClA
+         Ms+g==
+X-Forwarded-Encrypted: i=1; AL+hErHKvHa8ejB0M0FlLl/8RJP3pWhH1fE94t9DpXoDU1V30Kh3NSGUsa3pQmnRyJUfcgfjn+Y+NQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHB/crKGiVwfN+d1FqkIoZsUcGFAUOxnHasliYuMn+E0JRY3oSO
+	i26tJ8E/VDQsH4NOJuZQlMSQpcEnwFy3/ZevETXDpK1W518HjGCUsDf31joc/XRqrQ3+2Fkcgx2
+	07dmfLJka2IDih9xgEYkwto6zMqLOTbby5CHf4hgNSnjkvF/25GRba0bzqw==
+X-Gm-Gg: AZFdTZcnxEUHVkgGjt+Zm5dmOaC22MhuYifAYuCO000ykSoSt5Ahblh5WclrLnI5RBW
+	jKhuVgAOwuzO5GYOR+8+pPdBAlEu7X8mOqENuaUVjjqpVBh5vpOmtI7xdcinB8pxvqf9oagCJsb
+	KQLiwL0slxOOgVkEzWCd8JvzqU2L40IIRV2Kit11HtO2iAjnGw2FKOtJUtv5/SRhpDoQWpITMow
+	AZiOWJYiNbutBNNcRan1Vff0WOcCJ1i6G8tt+FS+Lbx5X7b2TW6iOcWaWk+g2FlmIDSgKcEAcyn
+	BXkC3Ft89HVXs9ykfQ/+DnO03qi8NAY6t77RT1N+Pev8IMnjOGcrbcXI9f2mRW6Q6ZpQ2R6deCI
+	lUVVsnFBxPzgg32QCeQ6YcrR6sLk/rqv3LdKWeav61S739ZJ6/OttZAh+
+X-Received: by 2002:a05:6102:2912:b0:7db:d7c:d5d5 with SMTP id ada2fe7eead31-7db488787f6mr3790444137.0.1796916621706;
+        Thu, 10 Dec 2026 07:30:21 -0800 (PST)
+X-Received: by 2002:a05:6102:2912:b0:7db:d7c:d5d5 with SMTP id ada2fe7eead31-7db488787f6mr3790385137.0.1796916620990;
+        Thu, 10 Dec 2026 07:30:20 -0800 (PST)
+Received: from [127.0.1.1] ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm8656755f8f.15.2026.12.10.07.30.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:30:20 -0800 (PST)
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: [PATCH v2 0/2] drm/msm/a6xx: Set the GPU up again after
+ hibernation
+Date: Thu, 10 Dec 2026 17:30:09 +0200
+Message-Id: <20261210-b4-drm-msm-a6xx-rsc-restore-hibernation-v2-0-8926bd171780@oss.qualcomm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,189 +115,132 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
-To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Hendrik Brueckner <brueckner@linux.ibm.com>,
- Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
- linux-s390@vger.kernel.org
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-2-svens@linux.ibm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261210144240.351272-2-svens@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OWwrCMBBFtyL5dkqSan18uQ/pRx5TGzGNZtpSK
+ d27SbsBYbhw4XLOzIwwOiR23c0s4ujIhS4Vud8x06rugeBs6kxyWQkuS9AHsNGDJw+qmiaIZCA
+ i9SEitE5j7FSfGHAR8lRylDYdS7R3xMZNq+leb50G/UTTZ3xetC5Tvusro8i7zSr4/9ZRgIBSH
+ nljz4iNrm6BqPgM6mWC90UKVi/L8gNAe7he9wAAAA==
+X-Change-ID: 20261023-b4-drm-msm-a6xx-rsc-restore-hibernation-912730e2de2d
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2833;
+ i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Yalkq15dXK+7n9xL6j1NXquJj9jFkNJ4x5Pnnk8aJ7o=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGsWIleYmAdZD8KRLcBgiplg/9nM72cDu5PceA
+ glutCicFguJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxrFiAAKCRAbX0TJAJUV
+ VjGKD/0X+On3TuXq+976NYC7iQYQcyrhVSLfk0VDAWPEHtI0wwHECSYeSDsh47NIKj5ASGe+4Eh
+ FAcLseeGYP04Ask1uk6Lk7o08qO6alWakrkJbgdrnZB2WENYP0549ez3oSCYaGPT3UyUjpstBaH
+ ELYWIrmkD929RZ4nOB9AegQqmNMTyqiqVGQr9iuB5mW9HBMAMyHYh++Su8/xxOzY3utwyO0+ZkA
+ PvgDsXPgekM8Fij4W7QzLkeHBqN/cv51gkql7HAP/uBcviRzrXL7j3eyBxdm6TQgNuhJC70m2uy
+ p3xUOxRi3j0c0gKAIKD1cTkraF8o0fp00oUkdNOWV3hwX5/1XjrpOptpEL5TQkMUKj2z/zzlgt1
+ X9vq9+bgUPMzf9pwlldJRb5Z97d5C0Ih3mb75b6Uzy60H+M20TFlo0DngvpADJzcXA2GUfiUtoo
+ mjJKhmwB4JqZJXy08sHL0Coe+Ndx3ca/HzTSkupQFmlK627puzmqPcjUa/z9+cKS7auoDL341Rp
+ Ym5OLcVlFcvb2c6OgknxL1I2oazk6njbkqkocGjpurnlWO34CM3GHvtr4Lk8MpIxgiS2l+WMkEE
+ cR80w527Pu6BlMuZYo//DoPT8qDuP1QHGhGO9hvW1isnVoGi7B2S8+J1Qs6yo3AiAwLKR+BYSu2
+ WBUbKK/2pjHzeBg==
+X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
+ fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
+X-Authority-Analysis: v=2.4 cv=DLQacCNb c=1 sm=1 tr=0 ts=6b1ac58e cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=EZk6o64K8Jy0OVsj7LkA:9 a=QEXdDO2ut3YA:10
+ a=TD8TdBvy0hsOASGTdmB-:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MSBTYWx0ZWRfX+EL+4c4siskf
+ MHuXlawtXxa6jqygM//z+lThM2ncUrz6/X3mA9/9InT9yQQf8VSjZiI80pueW8AJ4/yepAg0ybU
+ cNQOeGgi5ss96ZYrDzaexh1C3RzWR3M=
+X-Proofpoint-ORIG-GUID: qSIN4s03DPqCuUIrU7oVfgyEYwewe-OS
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MSBTYWx0ZWRfX9nMBqDc2foqS
+ 0HW1rx7nxA05x9jMXDzIZHXK/jr1ZgUfbKFdekukLhdE6v75xXdPDEL3+mOzGWjF7KQj/D1/YQZ
+ bGKoQTi/jAT+6OMYW18yT/PTldzVTg43VsFKQ8nd3yVzn8jG4xXFh9DGNxdS6ZvaOqWXqYtUR95
+ VfsTF1PHff+kQi/BNLdmKsqZZit+43bMILFZ/98qV65JxwncE4j7P5MX8jS5oZOJ5ZdspCk8shC
+ CzY8P5z8DgnQC4Is6ANL9Li/KzQBEYX/U/jIJpIdmLkiUkmIlS5qYImkF+TMyqT4axNc1Oie5WJ
+ TgO3/yp2H0Px7pMwnX13l4IP2vSAdfj1xay90H3ROyS4ckRS/6iUB3vwDvu+l9ue5j7/rygH8H0
+ wd7sZ7cGx8mH0cVbL81Jj1FRxDKIWknyBbM/eQ6RsOmkbrDLAINw0Gbt5W7y1B3tR4cyfCfcxUC
+ T+HBHugnUDdHuziKPEw==
+X-Proofpoint-GUID: qSIN4s03DPqCuUIrU7oVfgyEYwewe-OS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100061
 
-On 2026-12-10 2:42 pm, Sven Schnelle wrote:
-> From: Arnd Bergmann <arnd@arndb.de>
-> 
-> On devices that are tightly integrated with the CPU and use the regular
-> page tables for synchronous commands, the PASID is ignored and the
-> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
+A hibernation image is restored after a power cycle, by a kernel that
+may or may not have used the GPU. The restored kernel then resumes the
+GMU as if nothing happened: it requests a wakeup from an RSC that was
+never put to sleep, and relies on the secure init, the RSCC/PDC
+sequences, the ACD state in the AOSS, the zap shader and the SMMU PRR
+configuration still being there. The first GPU job then hangs.
 
-This is unhelpfully vague - how does a device "use" pagetables for 
-"commands"? What is "the PASID"? From an Arm perspective, "devices that 
-are tightly integrated with the CPU and use the regular page tables..." 
-immediately brings to mind features like SPE, TRBE or especially the new 
-CLA thing[1] - which it sounds like this kind of is but not - that don't 
-have any obvious association with SVA or PASIDs at all.
+The first patch programs the GPU PRR configuration again whenever the
+SMMU is reset. The second one sets the GMU up again on restore. Since
+the restore callbacks also run when hibernation is aborted, without a
+power cycle, it decides on the RSC from its state in the hardware, and
+only redoes what is harmless to redo otherwise.
 
-> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
-> drivers install an iommu_mm object in an mm for such devices.
+Tested on the Glymur CRD (A8xx): hibernation with a power cycle,
+chained hibernation, and hibernation aborted with pm_test=devices. The
+GPU renders with vkcube after each of them, with no RSC, OOB or
+hangcheck errors. The RSCC/PDC programming and the zap shader paths
+are not exercised there, as the AOP sets the RSC up on A8xx and the
+Glymur CRD does not use a zap shader.
 
-Why? The first paragraph has just gone to pains to explain that whatever 
-this is neither needs nor can even use a PASID, so why on Earth do we 
-now need to do all this hackery to set up fake SVA just to allocate a 
-fake PASID to then not use?
+Prepared with help from an LLM-based assistant.
 
-> As before, multiple SVA devices can be used by the same process as long
-> as all of them are able to use the same PASID. When a device without
-> an IOMMU enables SVA, the process will still allocate a PASID that can
-> be used for any other devices accessed by the same process after a
-> successful call to iommu_sva_bind_device().
+Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+---
+Changes in v2:
+- Add a patch programming the GPU PRR configuration again after an SMMU
+  reset (Akhil).
+- Skip GPUs with a GMU wrapper and drop the a6xx_gpu_power_cycled()
+  wrapper (Akhil).
+- Decide whether the RSC needs a wakeup from its state in the hardware,
+  as the restore callbacks also run for an aborted hibernation, without a
+  power cycle (sashiko).
+- Program the RSCC/PDC sequences again on A6xx/A7xx and send the ACD state
+  to the AOSS again (sashiko).
+- Keep the zap shader state per GPU and load the zap shader again after
+  a restore (Akhil, sashiko).
+- Drop the RFC prefix.
+- Link to v1: https://patch.msgid.link/20261103-b4-drm-msm-a6xx-rsc-restore-hibernation-v1-1-3250fd8eefb6@oss.qualcomm.com
 
-The code appears to imply quite the opposite of that, since it 
-apparently allocates the fake PASID from a range many orders of 
-magnitude larger than the largest real PASID could be (in PCIe at 
-least), and that's before we even consider that devices may not even 
-support that much. Thus if anything it appears to have the maximum 
-possible likelihood of _not_ being usable by "any other device".
+---
+Abel Vesa (2):
+      iommu/arm-smmu-qcom: Program the GPU PRR again after a reset
+      drm/msm/a6xx: Set the GMU up again when restoring from hibernation
 
-Yes I'm being pedantic, but things this non-obvious really warrant being 
-explained properly.
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c      | 167 ++++++++++++++++++++++-------
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.h      |   5 +
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c      |  23 +++-
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.h      |   5 +
+ drivers/gpu/drm/msm/adreno/adreno_device.c |  22 +++-
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h    |   2 +
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c |  93 +++++++++++-----
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h |   3 +
+ 8 files changed, 249 insertions(+), 71 deletions(-)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261023-b4-drm-msm-a6xx-rsc-restore-hibernation-912730e2de2d
 
-Thanks,
-Robin.
+Best regards,
+-- 
 
-[1]https://lore.kernel.org/linux-arm-kernel/20261015142552.4128028-1-ryan.roberts@arm.com/
-
-> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
-> ---
->   drivers/iommu/iommu-sva.c | 33 ++++++++++++++++++++++++++++++++-
->   drivers/iommu/iommu.c     | 21 ++++++++++++++-------
->   include/linux/iommu.h     |  8 ++++++++
->   3 files changed, 54 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/iommu/iommu-sva.c b/drivers/iommu/iommu-sva.c
-> index 9827cb804363..9ca2026bfc5d 100644
-> --- a/drivers/iommu/iommu-sva.c
-> +++ b/drivers/iommu/iommu-sva.c
-> @@ -29,7 +29,7 @@ static struct iommu_mm_data *iommu_alloc_mm_data(struct mm_struct *mm, struct de
->   	iommu_mm = mm->iommu_mm;
->   	/* Is a PASID already associated with this mm? */
->   	if (iommu_mm) {
-> -		if (iommu_mm->pasid >= dev->iommu->max_pasids)
-> +		if (dev->iommu && iommu_mm->pasid >= dev->iommu->max_pasids)
->   			return ERR_PTR(-EOVERFLOW);
->   		return iommu_mm;
->   	}
-> @@ -156,6 +156,37 @@ struct iommu_sva *iommu_sva_bind_device(struct device *dev, struct mm_struct *mm
->   }
->   EXPORT_SYMBOL_GPL(iommu_sva_bind_device);
->   
-> +/**
-> + * iommu_sva_bind_device_no_iommu() - Bind a process address space to a device without iommu
-> + * @dev: the device
-> + * @mm: the mm to bind, caller must hold a reference to mm_users
-> + *
-> + * Allow the use of shared virtual addressing on devices that transparently
-> + * use the CPU's page table instead of an IOMMU. A global PASID is allocated
-> + * in case the same process uses another device with an IOMMU later.
-> + *
-> + * Must be called in from a driver that owns the device, typically from
-> + * ->mmap_prepare() or ->ioctl(). The iommu_mm permanently bound to the mm
-> + * and does not need to be freed separately.
-> + *
-> + * On error, returns a negative error number, or zero on success.
-> + */
-> +int iommu_sva_bind_device_no_iommu(struct device *dev, struct mm_struct *mm)
-> +{
-> +	struct iommu_mm_data *iommu_mm;
-> +
-> +	if (dev->iommu_group)
-> +		return -EINVAL;
-> +
-> +	mutex_lock(&iommu_sva_lock);
-> +	/* Allocate mm->iommu_mm->pasid if necessary. */
-> +	iommu_mm = iommu_alloc_mm_data(mm, dev);
-> +	mutex_unlock(&iommu_sva_lock);
-> +
-> +	return PTR_ERR_OR_ZERO(iommu_mm);
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_sva_bind_device_no_iommu);
-> +
->   /**
->    * iommu_sva_unbind_device() - Remove a bond created with iommu_sva_bind_device
->    * @handle: the handle returned by iommu_sva_bind_device()
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index b486b8bbd1fc..1470bb9c1ca8 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -3827,17 +3827,24 @@ EXPORT_SYMBOL_GPL(iommu_detach_device_pasid);
->   ioasid_t iommu_alloc_global_pasid(struct device *dev)
->   {
->   	int ret;
-> +	unsigned int max_pasid;
->   
-> -	/* max_pasids == 0 means that the device does not support PASID */
-> -	if (!dev->iommu->max_pasids)
-> +	if (!dev->iommu) {
-> +		/* no IOMMU but capable of enqcmd/st64bv0: pick any PASID */
-> +		max_pasid = IOMMU_PASID_INVALID - 1;
-> +	} else if (dev->iommu->max_pasids) {
-> +		/*
-> +		 * max_pasids is set up by vendor driver based on number of
-> +		 * PASID bits supported but the IDA allocation is inclusive.
-> +		 */
-> +		max_pasid = dev->iommu->max_pasids - 1;
-> +	} else {
-> +		/* max_pasids == 0 means that the device does not support PASID */
->   		return IOMMU_PASID_INVALID;
-> +	}
->   
-> -	/*
-> -	 * max_pasids is set up by vendor driver based on number of PASID bits
-> -	 * supported but the IDA allocation is inclusive.
-> -	 */
->   	ret = ida_alloc_range(&iommu_global_pasid_ida, IOMMU_FIRST_GLOBAL_PASID,
-> -			      dev->iommu->max_pasids - 1, GFP_KERNEL);
-> +			      max_pasid, GFP_KERNEL);
->   	return ret < 0 ? IOMMU_PASID_INVALID : ret;
->   }
->   EXPORT_SYMBOL_GPL(iommu_alloc_global_pasid);
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a36..131595da295f 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -1663,6 +1663,8 @@ static inline u32 mm_get_enqcmd_pasid(struct mm_struct *mm)
->   void mm_pasid_drop(struct mm_struct *mm);
->   struct iommu_sva *iommu_sva_bind_device(struct device *dev,
->   					struct mm_struct *mm);
-> +int iommu_sva_bind_device_no_iommu(struct device *dev,
-> +				   struct mm_struct *mm);
->   void iommu_sva_unbind_device(struct iommu_sva *handle);
->   u32 iommu_sva_get_pasid(struct iommu_sva *handle);
->   void iommu_sva_invalidate_kva_range(unsigned long start, unsigned long end);
-> @@ -1673,6 +1675,12 @@ iommu_sva_bind_device(struct device *dev, struct mm_struct *mm)
->   	return ERR_PTR(-ENODEV);
->   }
->   
-> +static inline int iommu_sva_bind_device_no_iommu(struct device *dev,
-> +				   struct mm_struct *mm)
-> +{
-> +	return -ENODEV;
-> +}
-> +
->   static inline void iommu_sva_unbind_device(struct iommu_sva *handle)
->   {
->   }
+Abel
 
