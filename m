@@ -1,78 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796933675;
-	b=5dPjRO4XHcaUsYkGT9itlmX1EVljcdLJwcTQepnKsd8GTyulAHlVfGDDCbenD3CRA9Sn
-	 f8A3Ru93Y99T4w8m/fE6B6y/m/CiIP6zwcRINQdf1y/J6pxAfbXZWYqjUBNMc2LkAN0Gb
-	 qe5XPbalIzGvdgg3DT2r1A3xKqBoOMYGtkxhptCRepvUY2gqV6hvDV6Fe3KtK4VD57ekk
-	 GPgT/OPGUU/7GYq7WpTrAi+9uSHbEZnxu3NqTB3tWA3Br41VzyDOl78M5XvMMMGuXETQ8
-	 rccWJ+H/Fm2V4KlAcFmxZRG5m5MuR/jqXUIm3bWNHOms4iOLcaJFgysVQsLB6hiheTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933675;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7tw9tmUhPM3ddD58P6TzBvGUJ6HaspLGQQmwyZWw8dQ=;
-	b=Slzzq8XvKF3OOrFhr5Qvdlqaun3PpuOSnEMQO3L/zGbp0DSoQ9gw412KO5IS4ZG5EJ6f
-	 9LHCKtT1vQf25jH7jQdwY1PutIpzjaH/ekUGCGQwqiiUgv2x3fbKHjeU/DUCedH8fOvxY
-	 5u/0pGXG3b1X9XnViw/qkKEfxKFzhcWkFghhM7XCupDWYQxRrlrIAozdsNHhWjF49qzsP
-	 20pqLUwiXOJjlF+/nyKXBJzkBEFjWtQpU2jfsAC64IHqsRYeOaXF8zScRlZV4huJskbv0
-	 0M351CNRHfx/AJddIYmHf6N3Bgg1Ho5sLv3qY6t170p1KpjzYdXG6jqkP9WZJ4Towig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ka+g9e5W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796934338;
+	b=CnKNoDLxh5s/2zwi6M7m8C8LiF2DY5A0LK2VZ1KGiRXxNlf2Hfs4rtXOLiYoA28BvO4L
+	 K7rZbkdk0hQl87DpDlw1WYugOW7++dcib0bSjcZcVruV9P5OzaueYmd/RJaNEuQ71hXTN
+	 iGhff5zLz8Jg+S+vhYTto6fc/v/QJX49C9CWVbv875g7V56HaDXOmz1xkZGhfm4lgG+I5
+	 1NtXrhDzusYLngDIrGGP1aPsfryHZAauMI2+ak22zTdNT0B5/UeEbe9cY6x7ajRuNBGB2
+	 NOEB5WmdTmCdRjX5cJ7zCrj3IYYq/2qrLU5KOdA+ZSbjdnH3DHkhjybtd+erz/XThsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934338;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=wEnQUAf6xxO0ih1H0vE7PzaBraG2UBSM9d6hneUmN5w=;
+	b=OBwdTB7VQIWXOfxazJAm1yIzzIOOC2rXphytJpDNwW62NcnuZ0orjJkiZpVO9dyB+A9e
+	 ZYZq+VF3xl7vgFxxuhf36aqL2YkcVVaJmQIVOqUEXTMHKBcuBzg9yiVH2Q9/g5KMLAz88
+	 belCdlyuBBVuENtOrXTJF+IaPYG4RpHHjX7nwi/ZBfeX4eqciEOt8TLsxbPaEDK+aAzXV
+	 K0PXmaPDpbCVTve/iPdmgHvn625Ca3ONPVZCunPWjGzfN7aRSR2JaP+P5hS7Ysj0HlW0+
+	 vYKz1XVD9mc396kqlbE/Ph7oIx26i7HBxqvzLno3Fjv41VsvsCEs3L4R+pRwOPDmX2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnubXSM9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559F2606A339;
-	Thu, 10 Dec 2026 20:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA30606A336
+	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 20:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ka+g9e5W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796933675;
-	b=PX1e6xQVeYg8M9M7jM2kOHBiMc+1smrscWo7ix+FiyxAotEMYWc/9agRv36+eagwB9pu
-	 wuoMsPPw3PJ2U9Ikr8hB1E4Ft0D/ug80QCnUipULjZJH1nWjgj07NifqpflRThMyFyyjY
-	 zFyrXmCCEE3apuft8ry1o5iBg1iqg8vrKI7iABiuIdRye1g/F+9hkWnzVWdIekrgxoDsP
-	 OdVVyibki/uFqBU/1c6cJdpBCtFR82pm8srW8Z9AwC5lsJ+4GLjH9VbQvp2e/HV4YaCQU
-	 /MHmEQr8yLQF9F/X95jSMlJkxW6Q6haiJPXqj6Odl3DTPc5y9W68olQ3XkenrzzXA+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796933675;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7tw9tmUhPM3ddD58P6TzBvGUJ6HaspLGQQmwyZWw8dQ=;
-	b=a4cq+xheU7WlSMOfidxe0BsMyD9rKBlQzuqEZ8pYeRkc4tRAXi4ANBxXzigBJTM0tkgA
-	 zGo3huvms3gAWU2ftG3qgpGqlGyp0veaRRIwQu2fN2X3UTqhE2LTY33wwR+4vjJCVElPI
-	 XekBpFqNpky9IRHzdrSolEhrB8NQU7RfT0p8RfG40n5ZaKJMZREnIAAabyF7tWUeb31NF
-	 +JNXZSrcejBf+NZWVVk0be4i2YvQM3hChlafBdScXBjeWUJ1MspB0Afer0HD4RSKccCse
-	 SzLur+QV0icc0AyMPhvuBy7lrlw9g3VnY3B8aLPj0LO0/94YqMIugJ4TIrKb1ynuz7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 674F51F00A04;
-	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnubXSM9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224311F00A06;
+	Thu, 10 Dec 2026 20:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933675;
-	bh=7tw9tmUhPM3ddD58P6TzBvGUJ6HaspLGQQmwyZWw8dQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ka+g9e5W1I3bcxFOycta9ZBAaO5zEKwf7iXHlGjkE3YdciJGYYeC8TQ5MXjhjop/B
-	 174sh2gqg0yDw6js5kk86pf7wHhn6EIkHW5qqGr39KrwBdmRg7c6ExvpL2V15rZCRX
-	 eI/NtidFaDlLldETy3Do0xDbleI0FHXqwWaCl4RL/5Mkx6SNgtwHMua5zKIvl8rwBx
-	 ku19IHgx2vX10sMXmb89AEjR6r63EhtqoxIVEu43jfyz+h+4nvI4BR28JhmSN5w/Uf
-	 kLXEwKfSr1SGKdyXvii6RhC7V5cNTdwv8+nk5mpH7D7y3czahyvKTrBuQ8XB+u/JOq
-	 T1z+/lmjaoskw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E8134522C3;
-	Thu, 10 Dec 2026 20:14:33 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 20:14:34 +0000
-Subject: [PATCH v5 2/3] iommu/arm-smmu-v3: Enable an optional clock
+	s=k20260515; t=1796934338;
+	bh=wEnQUAf6xxO0ih1H0vE7PzaBraG2UBSM9d6hneUmN5w=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=XnubXSM9ePvZ8ieBhu+IMhqszwLwfCSfEG022DnzHAPiGyRI+fhvPAzcqvcLIqpuf
+	 AEs1ocCCLqmUFRr74HHlg6+pwQvVw1Qw2RSjj1jNeBs2U2CDxjJ1Msjtfn8zz2xoUe
+	 IRhWqY1d36ukTW+QntHJZaCSv6NMCO3xTFemiQVr6q5q9PeZAfKyXkkk+iImfFMwbK
+	 /k48PkYck3qKmcPot32Yk56br2opJR04H37Qor3G/K6tFGC9BUvmikImujlQGDI+9k
+	 ARNKPnmKtROnNaRSPVPElwr+N7LxEkVe8eKzR6O7FqcYxUN995AAYvUsU93eY21x9d
+	 9zM/qB5DgjTdg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 83C92780043;
+	Thu, 10 Dec 2026 15:25:37 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 15:25:37 -0500
+X-ME-Sender: <xms:wQoba3xlvWTOIWWkHMw1loOduzpKTS2zVT_bsw3QT03NWArYYuFD_Q>
+    <xme:wQoba6FxsP9rPi9wMTURe7z9xqwfVUzIAo88Gi4WOQfYflMtdk09Euvipl5AIso1K
+    _AUH3ltZR1VVOHkQ-pQaIWm5dRCPFEVd0Stqc8-EWNTaAebkbH5O5B3>
+X-ME-Proxy-Cause: dmFkZTEmO+Etn6zLIP3gnUtbHU8SHMNTFtJh30N7Cp7Kgs7Arhz3B+JY2lJJ/e/e8MewDp
+    rrSqlgz6W8kM3KVA5sudPeO/Q1befRBqyxLom2ZSyr46bbrdUmiyDXCDMCzs27tVWcU1Bs
+    uJcXKBb5gQDxCv2hHcpOUSQC9Q8V0Df15EcMKiQuzPU7nxsO/mXfPep1dxhLn65BaPNK+l
+    lBi3QPhYGBZtZ4ERDuc6MzxrfnMmq9EOq9jwjwIctogPF1m4TKMbb6ORQyYSQEcUpTHDHT
+    30pqk4Kq48eRLpLH62xjXqG/gY+wcl7fRcAuiOT6WLYChpO3gwDPjbJkow2aejvp67bpIR
+    EUcZRldQXpf3DvfqGtoQwjUZpZU5a9UED+bhK3g78jxcFUM/qfsEubdYTFIIBjvpkPOcQD
+    dcwblxlETBbnZbj2jRCbmB+MBhldBkYn64D0jxxji3wAz9GwafKLwAPUEUM1zXeDxY5z80
+    tOldW0VltsM2qD93kpBSGWuoL0LeQzU8hvw9677vZ9P/78iPsIWkFiFRvS31wuvWfyz8mf
+    dXmnqerHFpSbIhR7KNi3zTH7dZvl2lsKYqnMSesodAura8PyHHGtoMKjaqd1rDlhUzwMSu
+    pPzxNORstTKd7Tcb43BZHRQPWeie6FXqLQaLhFMOU7H+AKWMFbmRPgJiM/Zw
+X-ME-Proxy: <xmx:wQobazfrEUV00vN-2hwV-L4_pJtKtAothBr6yjp-JoFfZbYZkGMonw>
+    <xmx:wQoba_MHq-Pk_Ubuqbp2h3SvHSnxzn45A15IJoFexfqgNODEZw8DrQ>
+    <xmx:wQoba3Uduzodp77-hVHIg6RuiiCYV3uva2vewx-7NOQgyvAI10D2pQ>
+    <xmx:wQoba3y5cH7ZH4jhohp-gxsTEZGDrc-goVSwi8C7bp0pXRz3EJVlwQ>
+    <xmx:wQoba-8jbyweXbZ6p0KRTkdidb-5fAkXA-lHMl5qMi9S43NvK1-79jxC>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 48313F6008B; Thu, 10 Dec 2026 15:25:37 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -82,85 +77,45 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-smmu-v3-pcie-pd-v5-2-05caafd9401b@gmail.com>
-References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
-In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Niklas Cassel <cassel@kernel.org>
-Cc: Pranjal Shrivastava <praan@google.com>, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>, 
- Finley Xiao <finley.xiao@rock-chips.com>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796933673; l=1662;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=LuX+0B+5GWEqM1vVKdPfhhp2WjYXTVvsqi47KWK1Byo=;
- b=CREGENh8ewNe6h2duNWUUXyMCytbtkQcBoYTneSQO0kyPTDsBV2oO/xjQ3GQqJ8Yr9hubyRmy
- E86GUH7obwNCJeQUs12cd2KzmvYuCMhZd+0Q29zcyjmXHGId8gRC0mb
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+X-ThreadId: AhJsTuRoKwKR
+Date: Thu, 10 Dec 2026 15:25:17 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Mario Limonciello" <mario.limonciello@amd.com>
+Cc: "Joerg Roedel" <joro@8bytes.org>, "Vasant Hegde" <vasant.hegde@amd.com>,
+ iommu@lists.linux.dev,
+ "Suravee Suthikulpanit" <suravee.suthikulpanit@amd.com>,
+ "Alex Deucher" <alexander.deucher@amd.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Will Deacon" <will@kernel.org>, "Robin Murphy" <robin.murphy@arm.com>,
+ linux-kernel@vger.kernel.org
+Message-Id: <1796933048.1.46616.0@kernel.org>
+In-Reply-To: <63e39c22-8bdf-4923-8dac-0bb6833456b9@amd.com>
+References: <20261210190452.31717-1-mason@kernel.org>
+ <63e39c22-8bdf-4923-8dac-0bb6833456b9@amd.com>
+Subject: Re: [PATCH] iommu/amd: Keep PerfOpt off while an iGPU is assigned
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Thu, Dec 10, 2026, at 2:43 PM, Mario Limonciello wrote:
+>> +static bool is_apu_gpu(struct pci_dev *pdev)
+>> +{
+>> +	switch (pdev->device) {
+>> +	case 0x3000 ... 0x743f:
+>> +	case 0x9400 ... 0x95ff:
+>
+> Where did this range come from?  Even if it's true today (I'm not sure),
+> I would worry it might not be true in the future.
 
-On the RK3588 the PCIe SMMU's clock is gated as unused when no PCIe
-controller holds it, and the CR0 write at shutdown then hangs. Enable
-the clock from the firmware node, if any, while the driver is bound.
+It's from the PCI ID tables in radeon and amdgpu, but your ROM BAR
+check is better.
 
-Fixes: da92d3dfc871 ("arm64: dts: rockchip: enable the mmu600_pcie IOMMU on the rk3588 SoC")
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+The bots couldn't find a real card without a ROM BAR, but the
+FirePro S7150 does have virtual functions (1002:692f), and a VF has no
+ROM BAR?  It looks like this would cover them in your patch:
 
-diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-index 100b34f07032..beea222dcf57 100644
---- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-+++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-@@ -12,6 +12,7 @@
- #include <linux/acpi.h>
- #include <linux/acpi_iort.h>
- #include <linux/bitops.h>
-+#include <linux/clk.h>
- #include <linux/crash_dump.h>
- #include <linux/delay.h>
- #include <linux/err.h>
-@@ -5786,12 +5787,19 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
- 	resource_size_t ioaddr;
- 	struct arm_smmu_device *smmu;
- 	struct device *dev = &pdev->dev;
-+	struct clk *clk;
- 
- 	smmu = devm_kzalloc_obj(dev, *smmu);
- 	if (!smmu)
- 		return -ENOMEM;
- 	smmu->dev = dev;
- 
-+	/* Before the firmware probe, which may take a CMDQV reference */
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable clock\n");
-+
- 	if (dev->of_node) {
- 		ret = arm_smmu_device_dt_probe(pdev, smmu);
- 	} else {
+-	if (gpu_has_rom_bar(pdev))
++	if (pdev->is_virtfn || gpu_has_rom_bar(pdev))
+ 		return false;
 
--- 
-2.55.0
+That's untested, but hopefully it makes sense.
 
-
+-chris
