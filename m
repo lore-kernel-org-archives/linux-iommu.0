@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889717;
-	b=eYbXcaZaOKujokT3+XVSbKtfhCpEUeAh8SK2KpUcQdfd9LGJYVYW0Cy+oXJnqvVc4jo9
-	 o6xvaxJ8NKkpTV17Bx3I5fBIc7TvEVFFATmRr0sgLDKNNSOCZL+xJ13zSeDueqDXcUJ8j
-	 b3LHdIhWpGv3voi7dYN9/5+t3+9NrU74XM2RLug8ZB+wvnagEzP4mnMC8eFyD+TFlcG4W
-	 JWze17bXHH6n60F+jqIqJ49z/xLDvHm8s4ir4mm04YklQbPKx6kZhw7umTR9XwMn04mfw
-	 BP+p7qWNE3bY/+RTh8u79PVNjTbwDLTtHNAdu7MZV9sIxROE5TpS4ZBIwEEMIEaYKlg==
+	t=1796890826;
+	b=110LawKEt71ow86/6/mCPBUCzQQysFaCY2IgfkAFwxx/mXiceI7u5s7AoSFhEk7ROG1r
+	 3JRwDxX2mdRaF0m5o+iANQZ9wiXduVk1x9Pb143PbW2mrS+7ock0P0jt+yMzARlGUrnXt
+	 2C3e9pSA7sLyLTjjanKnGy3HYMFNRn4KQQ7+CfN0Oyw45jnSvmHK3+hAMPGIe8QL8219g
+	 o3JFuFFakMwgnYIv2U3q5v1BoS6s9f0m6hVTP8nZ9hCX2vksWBY9OLqi8BaLnGvHHrwIs
+	 3N7fZBJcz4Wv8BsAmuLFsjI4yk+mAT874auqXex4FTnqgFePWldYz9MmqdS3uyirMNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889717;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ob3eBE8daXJ6JL8kT9wpxeuBDp2fZdwU+Jqb19n6bJw=;
-	b=wmibGesUtq6ipJZsHPvjA9+p7RAFBS3HxATf7jaDnoDNMfNONpxe9GWStD2886RIn8Is
-	 1o4LuUhHXO5c0cMui9doMyBOxl4zzGFHEU4O+3lvjQ0QnfAq4J1pJnGP7YzCprPHd/yBC
-	 UseZibGLLIUlSehmv71UP+7DpDzQl/hsPYVpVibpB1GqYUeoz5yx+dFh+iKuSizJEGAip
-	 F9kxa6aUBQ4kTUlsY/nx0cRx7VzCzpIAg1lXxXf+WVnOxvB3wKZumwDmjQUCqABhcrPxQ
-	 8hm55qjI75qdt53yLWAdsxDsXc9gKibIH5fhV5uSN7192oQPsVxwf2c8VGV2IIivybA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890826;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=MaiRnPIr85BIWBN9Am3zek0ZGak7g/2LQhiYCsX+w2c=;
+	b=K783R7Xg5YqC6SX/gcjAg50r0ahc4VTqsVaAx21RD26rgcD1mdbBiFvgCkPRx5hUdXCP
+	 bc6IhvgcJ8hMZuJ535fKSbEzMi27BZtGIg6ecYA7vrH8pEBXSo9j+tBLr2LU1UN+BvJfK
+	 SxAHlpChkYGAUoU/zH9vdg0wvtNyM7819n244+ng3GAsq9RBB1xTMUZeXGheiJHz9opaM
+	 TQqcZ8oO7bcvGOzRzJzjwcbsSVKSUuZCEHp+tbQOZ+9IA59axr+oe0Cam8tFZphwXZtJ7
+	 0YRWp8AHnGIklOo2HP55QSlt5BpK1GokuJghk9UB/YxKqGbzRiWQtDulzscDDKc391w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 536C6606A31D;
-	Thu, 10 Dec 2026 08:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536C6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0j+rQO6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 3B46A24282A;
-	Thu, 10 Dec 2026 09:01:56 +0100 (CET)
-Date: Thu, 10 Dec 2026 09:01:55 +0100
-From: Joerg Roedel <joro@8bytes.org>
-To: Ashish Kalra <Ashish.Kalra@amd.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, 
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Vasant Hegde <vasant.hegde@amd.com>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	"David S . Miller" <davem@davemloft.net>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	Michael Roth <michael.roth@amd.com>, Borislav Petkov <bp@alien8.de>, linux-coco@lists.linux.dev, 
-	iommu@lists.linux.dev, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] Fix SNP shutdown failure in amd_iommu_snp_disable()
-Message-ID: <axpcXciIZwJ47k4K@8bytes.org>
-References: <cover.1796672218.git.ashish.kalra@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3C5606A329;
+	Thu, 10 Dec 2026 08:20:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0j+rQO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3255B1F00A04;
+	Thu, 10 Dec 2026 08:20:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890826;
+	bh=MaiRnPIr85BIWBN9Am3zek0ZGak7g/2LQhiYCsX+w2c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=F0j+rQO6Do0Pf8J80uJuAZDsEDCl9IkvuZZfvOdrqCNmTMaQ64HL8xwXWZ/wREXkL
+	 HTWjQp1gGLbgNwlpPRImlqpUFS23A9SEFxrhL4KXVwWMdAX2AB/0nfTMgnObMJvJMw
+	 qTc7pghu5EoGds3yLYnLGtGSZykC/QuGtzSAppQAzkybeVcz78qgeWFnbDZgmnivG4
+	 G83akVVgAZida3K1r4QWwhw8tGGcHmFuWHIBzo7JSCQjts0QJplpIvcrvwTbdMl1NG
+	 o0NqSaaM5FOS3TwmZ2di0HT70e2zhUfWNT7nG7/Mbj63NTkXAMD4b01IqLlybkpLPk
+	 mEnzSYhlg/UnQ==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: aliceryhl@google.com
+Cc: a.hindborg@kernel.org,
+	acourbot@nvidia.com,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	boris.brezillon@collabora.com,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	deborah.brouwer@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	gary@garyguo.net,
+	iommu@lists.linux.dev,
+	joro@8bytes.org,
+	linux-kernel@vger.kernel.org,
+	lossin@kernel.org,
+	matthew.brost@intel.com,
+	ojeda@kernel.org,
+	robin.murphy@arm.com,
+	rust-for-linux@vger.kernel.org,
+	samitolvanen@google.com,
+	tamird@kernel.org,
+	thomas.hellstrom@linux.intel.com,
+	tmgross@umich.edu,
+	will@kernel.org,
+	work@onurozkan.dev
+Subject: Re: [PATCH 3/4] drm/tyr: vm: expand sub-block unmaps to 2MB boundaries on remap
+Date: Thu, 10 Dec 2026 09:20:13 +0100
+Message-ID: <20261210082013.12462-1-ojeda@kernel.org>
+In-Reply-To: <20261117-tyr-remap-2mb-v1-3-2a8efd4c8180@google.com>
+References: <20261117-tyr-remap-2mb-v1-3-2a8efd4c8180@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,8 +79,38 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796672218.git.ashish.kalra@amd.com>
+Content-Transfer-Encoding: 8bit
 
-Applied patches 1 and 2, thanks.
+On Tue, 17 Nov 2026 19:32:20 +0000 Alice Ryhl <aliceryhl@google.com> wrote:
+>
+> +        match seat.slot() {
+> +            Some(slot) => {
+> +                let as_nr = usize::from(slot);
+> +                self.as_start_update(as_nr, region)
+> +            }
+> +            _ => Ok(()),
+> +        }
+
+In next-20261208, for arm32, Rust 1.85.0, `CLIPPY=1` (so no MIR
+optimizations), I am seeing:
+
+    ld.lld: error: undefined symbol: rust_build_error
+    >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
+    >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
+
+It builds fine without `CLIPPY=1` and with Rust 1.100.1.
+
+It looks like that, with a second caller, `as_start_update()` is not
+inlined anymore, and the standalone function keeps the `build_assert!`
+in `io_view_assert()` for the two `LOCKADDR` writes, i.e. the `try_at()`
+check is not enough for LLVM to remove it there.
+
+Marking `as_start_update()` with `#[inline(always)]` seems to fix it.
+
+(And perhaps it may be a good idea to mark also the other functions that
+access registers.)
+
+I hope that helps!
+
+Cheers,
+Miguel
