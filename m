@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926582;
-	b=KrtYv1yRAG3vE+FUnqu7RfHUPxC4lSrJb6nfMCUW4+gQP44DRvQliPrV2PSVZyQsWu0r
-	 185f4gXlj88QGBqxkAl5Qg7Sa9zLJf5wxMrCoXAcxVMCgG78Im7W6MMkFsknVuF2ntOCV
-	 48UjzPBXcEgBnl4/0tJvt3fLTr9T4t1qevtDmsFxfjKB6b8Z7afNcZdvDpkeoK2+Lv9JM
-	 4Ho7lTp/wapvEyUJRA6cUtwmkR55dHzAu1wBjpe2cwmZ2chFYYbGjzImGtXxKI4uz/uoh
-	 OJAEYXe2fwtZN1VWGjWBXjFC5Xr6jlHEB6YAE+fGaEC+TsWNaKL9nrIzfg1xjVIplVQ==
+	t=1796929246;
+	b=L5GgINAWwDae6NdeqIJooMGLcY/XeEk8Nxu1wxuCNiqiZkuqCUOECoCOrLnjlsWLasKA
+	 JoFz0z8y0/+tBP9miyCrWr9L0AlTjn3peZb6DzzErDeNsPOtDU2vUNFsKL4rroa7Dv7rq
+	 +FzppdQj+Le+jaKESOE+unMkccydiACkhX0vcSylMqRhTVnkObrTc7ewFfpwRdYHRzVn2
+	 Rw722m4lISiqzuR0ZU+6KwOG0YvBM/BX5NHApVCuYFCBsIH54tIz28tg8LE9iVkIjX/G8
+	 z2pZMb3YxzT5zCWy4jeEPsbXm7Btmg459sXRbGmNWZXiQo/3jfBZ7A+7X4f5Z8L8aww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926582;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GKkiLyj3gbtL3j8vCX0AkILTyVsV0+TecQ867UZplAI=;
-	b=uefKGfJnfm3V9kfsI0FSPsSdJ9LtcxKB8mrU2kLJzNS0VVCRNrduJoYBwiqKM+OrNJRH
-	 Pd85meS+5ghgSKT2dbT8MAHW+C/BlvKJgQY5MRnE5GMbju4RaO3zNyf0yd/qpC3y0430Y
-	 vf69EITo10VkWWQDmVRiY550HKH70uA/9Rcz6N/TNshwNcfhGDvuxtWew5aWKy60oYK1N
-	 OIcGQF9wOEAKst4phbW+YwbT6gAAxEZjbO0PJfU+OnhQ+/SdJBoavLxPqhDlj68xCfR6o
-	 F6ToVaDSNQUb7D6K84pwrlbLfnjqVIEB6uCvVKDBkLtmU/Brsc4X7DEUqd3JFDpkmLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929246;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QjqT6RLqWh9U3Qxioc4sULwTuEv4LCsuXLA2ixRrD+E=;
+	b=2gkuNHZ/74LgTq+lHiJcrifg8UUe0EG8Fcgv9X4ufwI3qTMOLoQHaeblBtp0EQrMFU0U
+	 z1RzKo1GhMKGh79Kl1Xjt0GtHb553GWWZdxaPREuvZORxYWevyX/sMLQEPQwmXpE/0Yu2
+	 t94Wqo6Cem0CaAW4KK1tDKegOHIPtq9wQiUk8kLkdyc1QscG72VDIQLIvNUne8oT8xRGN
+	 qaZPc14OYJefNZOrOluFgNceGbLt1OfRo9canQMA1KX5W8VKhOIWXJ/A3BS7YQsNMSmm9
+	 7tiw0nZZ83/S8AyDN7OixeJX2ZaSPsq0x9p3Xb4KLGdYVDlVOQBcv++J1uGYJWtp0iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9A7F606A68C
-	for <iommu@lists.linux.dev>; Thu, 10 Dec 2026 18:16:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A7F606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhpYshfQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52713606A31A;
+	Thu, 10 Dec 2026 19:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31F801476;
-	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
-Received: from [10.57.54.4] (unknown [10.57.54.4])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 45CD33F632;
-	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796926580; bh=pRcBWqfBNVU1xJ1gL0u3P3rWcNLWi7iUYEF6BUX9wHg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=U9Mf4O6qWae2U64CEpd8hOF74mvp/tNJF8wMxkErAm6Qkto934RZNgrQclT7CVonY
-	 wEWZTN6GIRqDoljO1kevL9BYenKUe1leZpBgQpPT0z/0r1Crtm5drGeKZbt24Ffrxq
-	 lrZejJ4vUmr9h0tCEI/9fwCsqAaUW4Kkl6nZ+t1A=
-Message-ID: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
-Date: Thu, 10 Dec 2026 18:16:15 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhpYshfQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6539D1F00936;
+	Thu, 10 Dec 2026 19:00:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929246;
+	bh=QjqT6RLqWh9U3Qxioc4sULwTuEv4LCsuXLA2ixRrD+E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OhpYshfQ1qDp/aoAXVfI2nlvQXYb0wHOS6R7OIYdLwpYsuPS7KMADvV6YrQ0DpJX2
+	 Xi7JB0YTGwwrgv2SP3tska0Q3QCe+61V/h4U+ahrqV1OPHfzuw6UMv+laN/AgznRAS
+	 qsx/rGQZ7wh+3yWhzb7cMN+kKml35C2ibzmZNdaM0T7vipqWEzHLc+QQl5W6tcykc5
+	 yJG2S8aVkbJetG0xa4E/ULcE3wG5Ml5sKUT4quFxI278/rqb1G8L7IwRlQPG8RrB30
+	 CA34yIuY3Ez5VkjxPufCC6NQImUfBsGS1sEKI8NopAZAAd1rbk4xY5bKj2OrKCVYnY
+	 JD2Z3u23Hco/g==
+Date: Thu, 10 Dec 2026 19:00:41 +0000
+From: Conor Dooley <conor@kernel.org>
+To: rva333@protonmail.com
+Cc: Yong Wu <yong.wu@mediatek.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	iommu@lists.linux.dev, linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/2] dt-bindings: iommu: mediatek,iommu: add mt6797
+Message-ID: <20261210-sliver-isolated-71a3da04c718@spud>
+References: <20261210-6797-iommu-v1-0-773147f5c53d@protonmail.com>
+ <20261210-6797-iommu-v1-1-773147f5c53d@protonmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,67 +65,27 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
- driver
-To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
- Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Hendrik Brueckner <brueckner@linux.ibm.com>,
- Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-4-svens@linux.ibm.com>
- <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
- <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="9r35rmQS/I5OfP1E"
+Content-Disposition: inline
+In-Reply-To: <20261210-6797-iommu-v1-1-773147f5c53d@protonmail.com>
 
-On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
-> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
->> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
->>
->> As far as the rest of the driver goes, the lack of any kind of
->> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
->> out-of-context while the accelerator is... accelerating? Certainly not
->> SVA, that's for sure.
-> 
-> The st64bv0 instruction in this case is safe because it is executed
-> synchronously and there are no background memory accesses once the
-> instruction is completed.
+--9r35rmQS/I5OfP1E
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-OK, then it would be nice if the patch made that clear. For all I know 
-the payload of the ST64 might just be some source and destination buffer 
-addresses and the return value signifies "you are number 37 in the 
-queue, I'll have your result in 5 minutes."
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-It would not have been my first guess that you can offload enough useful 
-work behind a single atomic memory operation without blocking 
-asynchronous exceptions for an uncomfortably long time, but oh well, 
-interesting!
+--9r35rmQS/I5OfP1E
+Content-Type: application/pgp-signature; name=signature.asc
 
-> It is SVA in the sense that there is actual hardware using the
-> process page table to access its memory transparently, but it is
-> different from PCI SVA in the way it gets there, in particular
-> not using ATS or SMMU.
+-----BEGIN PGP SIGNATURE-----
 
-I meant that if there _were_ anything asynchronous, the SVA framework 
-would not help with managing it, since it is rather than point that the 
-PASID context exists independently of CPU thread scheduling.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr22QAKCRB4tDGHoIJi
+0jSCAP42H3CEhvK/EgCAshUemLkSczjnONKFGQG8rggHJjNwKwEA1eSCsAyjR343
+AWtqKFXWQqHNjKeZW7a1gmC+Z4QWfwE=
+=goO+
+-----END PGP SIGNATURE-----
 
-But now that you've said it, yes, I do firmly think that this is not 
-"SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
-it's a CPU component using the CPU MMU to do CPU things; in this case 
-apparently a clever trick to effectively implement custom data 
-processing instructions without impinging on the ISA or system register 
-space ;)
-
-Thanks,
-Robin.
+--9r35rmQS/I5OfP1E--
