@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947621;
-	b=CRELKhv1W1BHvIsbTSCe+uAF7tVgo8xlok7Qa5JsDcNCMU7n2mIjAyef9opZfjG28vSX
-	 bsmmAMHc7cadMQcREJkMhmM5AKzY9DvFJUAMxMCmpfZOcbpP6+Q+zL15OjnpixcCMUufc
-	 4/Io6aMm8uzuzAKQwzOTU2FzX/XOFizMyt5H6ins3Lfl/oYnIqXtpjedslq9fbHMfYYEX
-	 n81dpax34utBoMsD3W2aFq9L28TzGu9MkpOncT9qRGaZE/a2cubj0WK4QM1yx1zk9rygn
-	 uBk93Ku0HyPwtPckKNwElbABJtBWNhI5Goa5bjtbr1Blcs+O8W3BRKLnRuWj6H2KYGA==
+	t=1796949831;
+	b=C3lDEtNN1uMIZN6S6DNbAthrnucncXfUhbu8YLZ0UbZZH+t/2BqUl2TEIfkcxBTteR5N
+	 BlDEcV22plWpvmXL7TSdq1NEGODRr3rmzQCMXZDTpI3lb7imaTZ6Iy5dY/AzG/b0lHB4/
+	 HMlJOCKsS+qo9oqC2QOBYUXC/wX36+W7Q50t0CdXguHqgv4cgpTqakpraOYcu2hAkzR7u
+	 7c6ETmu05hDODX72HLtTLXqZmxngR5MMX0g3Z38jX6mtiaGJrB8KyN6amoIPHkfZfNT6h
+	 DXGLoRvqkvzkDRCRPRx0Gs4+M8aLmeKFmuttwdbjHsqv4mB48vS+qmJGuOktgkPncWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947621;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oqSX7R1dYr70A/fGpKfDerckd6I79JlD58dpLhyV+A8=;
-	b=Kqfgy7x7t2078zN9q7Fmw/kLjpsRqckYuESmJ2+dgay8/KYEW4DDZzkcyjH0mNmWBou7
-	 cHiUxct32Nv0u50N1K7kQiJqjo4HJQxFh6B8ERrmC9Riu39f9FFq1qxygutKQRN/ysm3E
-	 RkW/u44gUWlFDYrPTIxiiQG4RKuHgke/eQBy0KQPbnnFZ4in3xxFGvoxje6ShOlpDn8we
-	 cN1Bcwua/Xo6bJN8QdD3d78MuLVmTolS/OEkK1H7tlwbRVqW+geu3sqBqaK+t1MNHNcr1
-	 9kGjr3qxXHmUkOtuTdXRk1IZZsp73qwxquyLjF0Be2VA4it7e/ozkdpCDQLJVpID+cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949831;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=gATCfxk9/lZPpP4Jx2hiBIIrufJiekvr4Gwmy743RYU=;
+	b=kVDl3GYXLrMgrnq074nX/BibRQ+ONwg9b4Qp/ERz9ZW+oE++5DFz5Cl7U/uaiUAeoL+5
+	 71MfG/1DdYrdWcD4gchZ4GegDV/G2jlC58rcGfgFdl5gw96dHzRDEmhmOG7+r7PS2aqp1
+	 GIkymFu3JHxs4Pt3362ATFyp6too/m3mge1YKjZ7xqgP8d6hFqrTFCwkDowbrVIpLbIqA
+	 grOrO+plHLnvGwRE9pog5c1np1EzAApieXv492MXn1M0Zwksv31U4BYIauBKYSyd0nxAo
+	 Ig81lFD0bwTyvOCGqH0uCD/wDiWFV4VvPgWFWM+Ew/tWfsdAYrycxY32yY3Kw0KU7VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2892K1V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3837B606A31A
-	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 00:07:00 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tFPrghGT;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2FBA606A31D
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 00:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FBA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2892K1V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520A41F0092B;
-	Fri, 11 Dec 2026 00:07:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947620;
-	bh=oqSX7R1dYr70A/fGpKfDerckd6I79JlD58dpLhyV+A8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=H2892K1VnQeteRPbsakDJBuoFXE8p/fxlvKpw8kPEwBhqVRdR5xmuJ0gX+n2IizeR
-	 Vix6r7g99EBn9OE6tZaSI/yLMk10hP1T50HAvbfJljvHSf6ydTil0d4X5GYps+Vsu/
-	 LKDeUqHaFtebqrUVZZw07QGJ+ORu02BHYy/Epkdmv9Lo/gOET9RvRwYlbhvJT9SdJW
-	 CkhRXtTW0wMMSaFsy37EYF2go797A5EpnMVDvHQTDIOOkSlRbWpmtjvXbpM3XugSN7
-	 GD0CYrf9Yahifcxomy+8sbq2s8jg/zSfhWpI38/0Tnz8kaoT5vR9lNMEB7vYYkSG3F
-	 F4QqgIK/ewuNg==
-Message-ID: <d0c4bece-7d06-4b53-ae69-8184a6361dde@kernel.org>
-Date: Thu, 10 Dec 2026 18:06:57 -0600
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tFPrghGT
+Received: from localhost (unknown [4.194.122.170])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AA71020B7167;
+	Thu, 10 Dec 2026 16:43:38 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AA71020B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796949826;
+	bh=gATCfxk9/lZPpP4Jx2hiBIIrufJiekvr4Gwmy743RYU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=tFPrghGTc3cum0ABb3c1Ir8i2M2husW6tKlvsxMXJ15HssJZ6QC2ieY25cIpF1Kmt
+	 SLdotWrIKe0AubcF0huq0mbckdcsXfT/sBInyjltebSIKjU2UATcrE9PBXmBf2ejdI
+	 bq/7p7AfVHMBimxYuzFwNndA5bBgJbKMngJFdiEQ=
+Date: Thu, 10 Dec 2026 16:43:36 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: Mukesh R <mrathor@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arch@vger.kernel.org, jgg@nvidia.com,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, arnd@arndb.de,
+ jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH V4 5/5] x86/hyperv: Implement root partition IOMMU
+ kernel only driver
+Message-ID: <20261210164336.00001c6c@linux.microsoft.com>
+In-Reply-To: <61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
+References: <20261105020106.3496339-1-mrathor@linux.microsoft.com>
+	<20261105020106.3496339-6-mrathor@linux.microsoft.com>
+	<20261110221905.000009e2@linux.microsoft.com>
+	<61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -51,62 +71,45 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/amd: Don't force identity mode for GPU VFs
-To: Chris Mason <mason@kernel.org>, Joerg Roedel <joro@8bytes.org>,
- Vasant Hegde <vasant.hegde@amd.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-Cc: iommu@lists.linux.dev, Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
-References: <20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com>
- <20261210211946.31983-1-mason@kernel.org>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261210211946.31983-1-mason@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
+Hi Mukesh,
 
+On Wed, 9 Dec 2026 17:49:21 -0800
+Mukesh R <mrathor@linux.microsoft.com> wrote:
 
-On 12/10/26 17:12, Chris Mason wrote:
-> The virtual functions of an older discrete AMD GPU are forced into
-> identity mode.
+> >> +static int hv_iommu_map_pages(struct iommu_domain *immdom, ulong
+> >> iova,
+> >> +			      phys_addr_t paddr, size_t pgsize,
+> >> size_t pgcount,
+> >> +			      int prot, gfp_t gfp, size_t *mapped)
+> >> +{
+> >> +	u32 map_flags;
+> >> +	int ret;
+> >> +	u64 status = 0;
+> >> +	ulong npages, sav_iova = iova, done = 0;
+> >> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+> >> +	size_t size = pgsize * pgcount;
+> >> +
+> >> +	map_flags = HV_MAP_GPA_READABLE;	/* required */  
+> > Why required? If the core asks for write-only, this still grant read
+> > access? VT-d S2 PTE has separate R W bits.  
 > 
-> quirks_force_identity_mapping() is only meant for the GPU in an APU.
-> Since "iommu/amd: Don't force identity mode for dGPUs with a ROM BAR",
-> it skips older cards, but their VFs have no ROM BAR. So a VF is mistaken
-> for the APU's GPU, and can also turn PerfOpt back on while that GPU is
-> assigned to a guest.
+> Hypervisor will fail the mapping hypercall if this is not set.
 > 
-> The fix used here is to skip the quirk for virtual functions. This
-> assumes that the GPU in an APU with PerfOpt has no VFs, because
-> assigning a VF to a guest no longer turns PerfOpt off.
+> > Maybe reject write-only if mshv cannot handle it.
+> > if ((prot & IOMMU_WRITE) && !(prot & IOMMU_READ))
+> >      return -EINVAL;  
 > 
-> Fixes: bf5bdfd1f8d4 ("iommu/amd: Force identity mode for selected GPUs only")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of Mario's patch.  The bots tested it
-> in QEMU with an emulated VF, but not on real hardware.
-> 
->   drivers/iommu/amd/iommu.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-> index d3d281170a50a..f5f5ea0feb6c9 100644
-> --- a/drivers/iommu/amd/iommu.c
-> +++ b/drivers/iommu/amd/iommu.c
-> @@ -3246,8 +3246,8 @@ static bool quirks_force_identity_mapping(struct pci_dev *pdev)
->   	if (bridge && bridge->vendor == PCI_VENDOR_ID_ATI)
->   		return false;
->   
-> -	/* Older dGPUs lack the integrated switch, but have a ROM */
-> -	if (gpu_has_rom_bar(pdev))
-> +	/* Older dGPUs lack the integrated switch, but have a ROM (VFs don't) */
-> +	if (pdev->is_virtfn || gpu_has_rom_bar(pdev))
->   		return false;
->   
->   	/* It is the GPU in an APU, force identity domain */
+> That would require urgent addressing of the iommu core to pass R.
+> But, in general, if entry is writable, read has to be ok imo...
+> so i agree with hyp team that this should be ok.
+Actually, I think adding R=1 permission does not further violate DMA API
+expectations in that S1 PTE (when used for paging domain) has only 1
+bit for R/W, when write permission is given, read is already allowed by
+the HW. See vt-d spec 3.6.1 Access Rights, AMD v2 has similar rules
+Maybe just add the above as a comment.
 
-Thanks!
-
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Thanks,
+Jacob
