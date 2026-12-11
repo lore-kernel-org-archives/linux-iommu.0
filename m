@@ -1,115 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030219;
-	b=0wrwG16Eaixyz+BVYUG05kEIUzS0yA1ar6OyXRdxw067D39Xu9l7Zf/efqE/Yz/Lkmah
-	 vdjnvteYKTMzFtLc1rV/00pdG7cj2VMk0ocrnC5xg5RPdaX59kgsDDZrCZVxjG3gDX4um
-	 5lbsxLSZQ+jfK63FASp2eT4dwfya7uWG1CqAEY/VAvPOaUVdjYOckhjsHywfh7dxRSSPu
-	 Sg8vrVbL8Wkv3RDrcwnnPxNs2sk9xK7RoRq2pX2FaK7dqKddnQm9TEs2oTwijnu9/Myxl
-	 zvszNtakGN5LEHWSV9xKY4uGVzaUNNALUNMzQlbJB0lXc5UAEvA79NwUHAeexPn7vpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030219;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797030816;
+	b=t6LqUlyproev/uCbOxvIjAULZ0pfNi3gLOFgeLARE1Q8PEViyHb+yjYVo2fTL5gRQlJy
+	 ZcZx7BYlcXIz+62s5qUwQJPuLU5UH+DozlmqlsAg/pXyGX9+ZpvXDXrS143WyeBHPEo3f
+	 ewbJ9hiQQBgYAsp/L547zo3RDzNHpOeML/VtY9jYTjhg9LRq3Jlhn1cmNobAlabWDmWiB
+	 r1jIajZdNa3/8KrTGhMdQdgHDbs2hdWEXQWRpRTdljdf7NmuG3jmJZn7Wp7sgnUJCOIdk
+	 2WjD0tAno45aHiZ8kfklM5rDPs3kWn9MjfwN3p3sI1HtxFMesdFrj8CDqTa6oLyHnkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030816;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hxndEqSNSlOkixTmarP2MQEciSrfD11EHCTV+SoBOgk=;
-	b=xeUXFwnp0VnwQNafXoolWS+dsbc1tcecjUOan9BIosRGJmzVp7tojpsvZY9ly3V3rqrI
-	 HV9d68Bwc2npgf9OvHpE8+rukEUnkK1XxtX6s7DWqtG1gXqLH+VQgmQ9kkD4Ke2rOn9sc
-	 uLmtVOQemGyGpNwCoGWE/QTslERUMSha7INWW+BjcjRvYm1heVVLXMXN2qaGwwxKqlnNP
-	 dlo7RHJZ5j6Sq29/sUEoohD2ERadKwNiuSLzbJCkeTf5hvVnJNAjxLTvQwiwDsBQVafKA
-	 hTSoplrze4IVNljO3CyfqCfTzsnPUQC7FjK4QUVpJSYtWqFz5hujrnJypSGoouGDtsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PHtd+PWUqK7pJ4NsgFAx1LYjNhirW8I1HpAf/uAzRLA=;
+	b=blj3Y9IRcFgxuRqOVRg6w/h3bu/6L/2c1iO09iU95o8QCEFkEBOVl+LpgVAfeX0q09oL
+	 w2jF0i2qHyN9VMmVTHn+ogjiDbNBKYkpd7/z2S/HyUr9mSFDoZtJEypqldw9UXk1DFbUl
+	 s7GJ1PwW4ETD+nXIzZhK1YNzFB4BRb3c1a4Ho31x6oei0gDomHTvntzZSuADe1umQXJDL
+	 rX34k0x2KyUZenDr4qtQzPHeCzHndnm+L8OQCVrQGjjS8pvoGNoeUZpIIRg9CEJiXRIh0
+	 eIb3QQ2JzOI7PFY3+h/Bgmq3KDHXN10VRSHCiLtH7PbF9kFOy476Nrp2rZAlJ+AyvNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+wStTpE;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ5bGPPi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DBD606A327
-	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 23:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DBD606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CF0606A31D
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 23:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52CF0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+wStTpE
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4d28f75d62so230030366b.0
-        for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 15:03:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ5bGPPi
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b724a664ebso14081057b3.2
+        for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 15:13:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797030815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n8SjxcFPAAPr4MwiemReJ4CdKL89cAvNaFLdGMoVAwnNEJh7X2vZUKJgAh5w9hwh0K
+         JqRxHLYwPcaEb60MskecqqgaZuf1vmMvj8U6PCmFeIVgRYxLX9/nBt+8UqsXE7tREp3X
+         /Hq+4ipAEj0KjqmJer5e4oJlPfbZsdIzDpq4VmumlUkwCENKOtdNkOggUdveTvSXxibI
+         kr/+j12aSE2h/VsPnPic9FYVn6HItheMdGJWo46h/GYXOAj/kiYZWtHsxUivphPHKJrm
+         fQ3RqwMRjNrfZBM7BncsqyKGkdySukEOh3dNjrWPwlaErwkmDIJFwin73NZN6C7rgW77
+         UreQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PHtd+PWUqK7pJ4NsgFAx1LYjNhirW8I1HpAf/uAzRLA=;
+        fh=pivkB8P2p/MnhVnYerrlOZQitQvhICZhFpY9UuONS9M=;
+        b=ihfEwxuiZuL9ScxBvJmqP6/dIDZkk14l0AIpwdGRPHFHo3gJ6Khwfp87CUWu27BOus
+         bjT9GJNNEmcJjXucv6ZzuM5boj/cKINCiVhkBsSScrBOV8hrztbsuBe9a1bbah65h1CZ
+         pjOfqF5LIIaBldo7srmgyTIK1bFbGUwN82ERGNuciEcqC24eN1qL1nVx66ICeMCfHL6z
+         fiNkuFgAs1501qAJue7j5h6rKLu9NpeVkjSX1tuqnot3vQP3w5DEyg1Hy4LucA7aEkXl
+         MQbi1Xwr1rvYep4EgErunOSn0cVWMqSvcjq7wPdhEUSp6GR22x4D/qCeUePkD2JFQyKT
+         velA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797030217; x=1797635017; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hxndEqSNSlOkixTmarP2MQEciSrfD11EHCTV+SoBOgk=;
-        b=C+wStTpEvGVS57iEAmuwi8m6xAmhy+Q1d58urdTxqjd5/2NiIFExTf4ECgP4liQKPp
-         O/VEzAr65Dt7vixJ12D9Z6paKR/DoPAYFKuBdqGVFNAo7II+C3g3LFze/DbppVhTnvzl
-         1LQRA5XshRm2GhIcySa24m545wzHkMjzb7ifJc3BXnujsfxxKVTlzwRMxvbiSkIvzS0c
-         uYx64U7stNAdJfa3LlLEFOo/O/LH0/Xnjl+6Dte4XiUMy81GijkJiKUxv2ycPivYE+wp
-         NblyzSgTWyruI2OkP2IItsvNJtuUOKKgVvxIHztKNsQ9ZlxtZJYRkPrA3vr24IdTLXeH
-         sbeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797030217; x=1797635017;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797030815; x=1797635615; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hxndEqSNSlOkixTmarP2MQEciSrfD11EHCTV+SoBOgk=;
-        b=J0V6HuXFrvtvaH2ucx48dsZls5bBolBL3yVIfI2t6N5wQHbfuaQLh1cN9sZKnGQjZO
-         j3Y0NWvUi7xpQefMZW6NSGqAm9WYlBh5pHmM2opjieL7lS+ndaLwjsYdORWxKXgE6Jh2
-         NcXNGM4tXhAetL07VQPjMCu0Fp1jAVGI6c9vO+25m8Qo5KFBHYlqgqkTOlX0ym7Wd2Wx
-         vJ0pLVJGfoo4sycsjwGH20Tc/iTzUT4AlFn8nCCxdaVhUP2Nrdvz17b7XpLjxYc5WIt4
-         UTZfNi0yKj3G3bTqCMqZ76Z7jcbJsVgkxcDQKPTfAMU99zkxKmDypE5T/dUVegFxqCWm
-         yoEw==
-X-Forwarded-Encrypted: i=1; AL+hErGO2fVSZ99fpkSqT6yOJMNixbJ+P7kTZtoUUw1IrXSCACsLMZHAT2fLoF6AGkBN6MTsF1DHdg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGnPYoQCEb9i2sWHdHuDNoxtOGFKAQNcHWTzPkAowiShxHRHtOX
-	j0ktSbGJ2JAP1ZTzbkmSbNa1pBualv/v0DY+gAmfbviNe/qHVmTIh8xA
-X-Gm-Gg: AZFdTZdm2Ej62u8vF5W2XCiZ4+rHfqH0m7jFvnD741LeZxllNUv7vghoocOpQOwED8T
-	Jp7O4UhTMCH0CMg8kQ6WI29iqafcpcdsYCTMDAOCPIzTBWpt7Md/oML305tegkRjZYCCB8TDvq4
-	1j9whV3V0wQZGFSNWzAbKbSCmGEmQq0IeRD8PCRQ1RTvk9/3sakkYfeP1IkFJ6MXag9lClBkQ9/
-	1pMNIUNV+L4VstLDdeVyFedhthyIrcQwQdslPbNUKY31/3dq3/dptUKqts+yEApmzE62FJRDMJ1
-	iH9G9D8z/HRmYXg6n7WdHhXaOkTqOTBos+Jf6eRHJiGFcRFpzTFF89fa0ldyk64Ib79MwAzwkb2
-	CboJ7Ja6J2+KhvZgnDEjJOpjwKYxDY+Ylxj/QrSE6q/9bFKdRJ8UzKfs9xg7lVJOtGtApIdDgOC
-	9w6GA1h2nkEAswS0fY+W3RlPeFzU0kgLVgxy7cE7xFiYL0XGKjW5VaJvTjk3xP8/4uJoTWQkUG/
-	hC7ZJf0H57e8oZXROUMCjfe0s2GzDHTGpma6V84x1HEBepjWFDl4V3lWzuE2SIL2YGxt/vj/eS5
-	UFqGv9cA7unHuL10LCG8rhOj988OHnnTeFy/LygZHJe1vneHPI2637cS92QQEzKZ/6Li0/BcFqw
-	=
-X-Received: by 2002:a17:907:3f1c:b0:c55:c418:4c30 with SMTP id a640c23a62f3a-c55d1155e7amr295155466b.32.1797030217287;
-        Fri, 11 Dec 2026 15:03:37 -0800 (PST)
-Received: from lfs508-Zenbook (83-238-211-118.static.ip.netia.com.pl. [83.238.211.118])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aae8b0sm130200966b.55.2026.12.11.15.03.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 15:03:35 -0800 (PST)
-From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-To: Tobias Laas <tobias.laas@posteo.de>
-Cc: Laurence Oberman <loberman@redhat.com>,
-	linux-block@vger.kernel.org,
-	linux-ide@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	Johnathan Chan <johnathanc@novasilicon.dev>,
-	=?UTF-8?q?=C5=A0imon=20Posp=C3=ADchal?= <70sp@protonmail.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Baolu Lu <baolu.lu@linux.dev>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Will Deacon <will@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Aigeus <info@aigeus.net>,
-	regressions@lists.linux.dev,
-	=?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when integrated graphics is enabled
-Date: Sat, 12 Dec 2026 00:03:17 +0100
-Message-ID: <20261211230317.809355-1-lsobala1@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+        bh=PHtd+PWUqK7pJ4NsgFAx1LYjNhirW8I1HpAf/uAzRLA=;
+        b=EZ5bGPPiSOqqhlSBoOVvHDBEwsMDJxieHYV6HzbBE/3iebsgjUxyIFiPLdEFIkzDlS
+         V8Rzoij8AvCh3rk5A1uN3Slof1l+56H+aGq19d24Zucsx0742NUsRI+dTqI9OQqzvyfe
+         jpYyHVC1jAQfeFUVr4TazV+3gvyNhrdJ6oFHYIworyTIznciALdfLqTRpBM7oJjNLPbT
+         k+DJAAKjJmA247wwwHYq9vDnjxpHQfhvRrUJaKKcMxLnDyUSg5jwlAOVTjBV3UUbAOv1
+         QX9/EuHVYo8F2HiIf7iWIbbqNYwgQFpELpRvxvrccDibPpcAS2rsYmulc5irSc9ki81n
+         ZCrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797030815; x=1797635615;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PHtd+PWUqK7pJ4NsgFAx1LYjNhirW8I1HpAf/uAzRLA=;
+        b=FoKtVyp9e5ureyWNLYx7GLYGfMckBKnk0qxRqBc73jgcabaEoO/5gfixll1hTSXpzO
+         9eP9yzvuJ6FRa21XUAafJFySC+gNyZLS20pVn4CRmfXzH9YWSfmhV6mhoAx2s7U32QtB
+         2GPMveQoHepAoN9U9CvcAN7lpspVuUVW+yQmbYgPj5GHc/uChG1bl9PEzSqEZmFeGYUi
+         iK1DgyVkJXlOwwoKjAGjBisLu9SH0S/6m/lA8b6LLqd1x1GnyLOyE1RTw6ejl5KZ6vKy
+         vJtFt3vvIPT2YpTG5OmuYD72lQ8MYApegwry7YcUKYGBouEhlaSgxY5xEezf3C6GmKES
+         uONQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1qzINlhH8xX/n4BblIeq/Va5ACj4nhGZt0fjTCbIJZetQKki1yhNhO66zA98TDdD02ev/zw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFfh6Id2p8kuApqLduf+MO7A3CpyjXM+nA5fgsfOzC78Hckd3hf
+	mgxe4u2oMXas6twDQUlUwT/s/oOqvREMDyXNlAx3MnMugdzSx7exz2j5p4IUacWfOI7pYc2LlkA
+	/BNuqDUWp6Fktuy12GL5u9XgciN+Oyx8=
+X-Gm-Gg: AZFdTZfyUWDZCdUdT6KplOBQtM8iUZkvZtafQ1oOgtaAGawLGUtFfzY6QTH223w0i+b
+	diNI+puA49OLJhi7ndbeNxtAY+d9av67J8BEyDTv3Zzioryjw4TGO1pFo7d8iifm7XEUNgPx/2B
+	UUGb9HRBQvYouUMhgnMjNMOATu1qAQDi/rg9EQ+Wy1Diszpx6r1kaQhV0I1QS5gCKmTslR3Y1Tl
+	cGl1OrdUzanHfV98WaML4p8q99/bhbZ47HRFbwM/GWjIQyA6/P3s5kHDomzHCHcdQA+0WMhsvLO
+	SW7XBxsi28wXOAx1bTfkYi40tD5LLq30js4AtsuZlm4B0X1m+w92Jbn4zxZSVggXL1bDK9st+S/
+	lmN06pJZXhd5HhaVDaEmWtrykUrhmsQbnJLcPAQ==
+X-Received: by 2002:a05:690c:288:b0:8b1:55ea:c6cf with SMTP id
+ 00721157ae682-8b772737b1cmr729957b3.52.1797030815332; Fri, 11 Dec 2026
+ 15:13:35 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -119,27 +103,21 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <CAMmVqTEjaOnCvWHG2PWKeJcFa8Qn9rVhYpSUcw_kv3KmEXP+Ww@mail.gmail.com>
+ <CAMmVqTEg=iT5-MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com> <08c27b53-a8bf-4868-aa12-6648bed1df17@leemhuis.info>
+In-Reply-To: <08c27b53-a8bf-4868-aa12-6648bed1df17@leemhuis.info>
+From: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
+Date: Sat, 12 Dec 2026 00:13:07 +0100
+X-Gm-Features: Aa3M54ooXbU4olb9kfoOl9R-AUHOKXf7St4-Z7wcmD31SaLjVDjB4hxEbeVcOU4
+Message-ID: <CAMmVqTEmQjsPptUbZ=xc_uxyU3-UjOv_ubA1oxa_vRjWMkJwcQ@mail.gmail.com>
+Subject: Re: [REGRESSION] iommu/vt-d: Haswell SATA DMA faults with 2MiB
+ superpages, ext4 corruption
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: David Woodhouse <dwmw2@infradead.org>, iommu@lists.linux.dev, regressions@lists.linux.dev, 
+	Tobias Laas <tobias.laas@posteo.de>, Lu Baolu <baolu.lu@linux.intel.com>, 
+	Laurence Oberman <loberman@redhat.com>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?= <70sp@protonmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
-> Since booting with intel_iommu=on,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present
-
-Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2 8086:0a16,
-Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6 plus
-this patch, booted without sp_off. This is the AHCI case I reported in
-https://lore.kernel.org/all/CAMmVqTEg=iT5-MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com/
-
-The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
-superpages"). There were no DMAR faults or ATA errors using the fio
-reproducer (30 s, 12 GiB read at 411 MiB/s, err=0) or with a 4 GB
-write in 4 MiB blocks (dd bs=4M conv=fsync). Before, large writes on
-this machine caused fault reason 0x0c on 00:1f.2, ATA link resets and
-ext4 corruption.
-
-Tested-by: Łukasz Sobala <lsobala1@gmail.com>
-
-Best,
-Łukasz
+Indeed, the patch solves the problem on this older laptop. I replied
+with a Tested-by in that thread:
+https://lore.kernel.org/all/52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de/
