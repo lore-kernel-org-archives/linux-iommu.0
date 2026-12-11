@@ -1,89 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972873;
-	b=MQVGVptaPIs0By7Hq1I2yoFPd3ITjn433wGqgkghXSWFCYri5+Utxvbmv1SYmlMuwBn2
-	 mk64g1kCwTnS2egVZxs2ZBXb9KXiqlFJm4hLDttgkwwAYZ6akVBz3a6BvHHqzND3D3jdb
-	 Hem1FATuqzQgPQBaTD7GkEeEi9yOLHPoZwVo9VRvWVom7suqOjVMOfjVlDjnSfr0lCDCw
-	 GCT0xtFE2Upr8sfIxPKDYQGsLHoOKROSWjya+QEFp7F7nitON1dE45fOPm5B3nxu6Os+4
-	 Za/fBn02CDmBeknDvLTvxvwQTxaT5ge4WxsnF4RnqdaE76ZzuQuDpL/4GbRAcUXYDRA==
+	t=1796974537;
+	b=xybB87+4qPcN8cMBWX+4J+Fl/wneirhoub8W3sJlrDb3tVesWTbTRz7Getc06l2pM6cW
+	 GUhsf+3IFQQED9YgG1PqIgxqxJY6wt2w9InZvWpCB0XH6GzAiQLUvjOwzpKIjgHGo2K9m
+	 20Gp6WxRJD+rcyS9SDnAWl8PJ9AGWVm66rOSaV0X2KTbz0J1ztifP82nDU9BoLr6t1NCg
+	 aoiothyw5BBUSl7yTEnc70BBV2aoU9m/dM8msyTEcdMe3CV4Py6RDxKd+mtZfp/wvRZdg
+	 jcOe1yrh3xzLHavdSxDofAzGLj/Tn63Fuj3eIlHuRt+wko9ea13sSMdNceIR77OuuxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972873;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HOug1KxMe3yjsNPHfWqynYY4MTHd6k9sbjufGOxfd+c=;
-	b=Od9K/dJ15lmYYIhjhr8DDNDjjCrGnuGufXuL0OoBpG14olGxGUQH/Ewz3D4WE5qpwxIl
-	 K9usMQ+V+PTjVykBRD2A5bu6Xo2ucU3+d3VVXjC1mohIEm9TKuata496wSav/RN8+hNEZ
-	 eOEiOzUUnYShfV/yikI6q8U5cWCaUi0btYe8h4X50OYSpHu+f9gCQzE1yaPln/z0YG7ri
-	 1P68P88sdU6YsE7rCeypaK/LYcOjdZESibsyc58wGPBtdELxA94WRK9a0fA5RpjMFEjqM
-	 4rkBhMfQABD1SnbixgtL01Gupmm8qxaZU2XeSgzfQ4v/4hHkG4uDI0nPw2WdnT8NF8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974537;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=j3LzTJCBfHqlzVIv7B0X0bBChgOt/zpGM0E9TwehgpkYvpkjknlSUzYfN6Tra+yygwUt
+	 e7HnY/cxxEVSCsf9WGP6yCB3dDcjzlEXKwl+WScejgztEwsXx0z1xbSIAaSNjiIqt8Vo9
+	 Mhn413QuRdQNqvLB9kNCSAR18OrYcAz58+cF4F5YP5Vfdfu7Rsm7imHhij4eShL8hXJMi
+	 Zwm8xAVk/ky7wqxqiJ3Tis20EMk88sCWixFM3s+ZFELmTxECT+XDLkgf54GVv9erc/iPQ
+	 IX7n9zmXdrs1y8HuKmkgU/d322GU5jlqySvvcKIsgZ6CvXGqubEYGm7wjzQ8A6n4ifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RPaM8zLE;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA64606A331;
-	Fri, 11 Dec 2026 07:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA64606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF35606A325;
+	Fri, 11 Dec 2026 07:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF35606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RPaM8zLE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796972872; x=1828508872;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HOug1KxMe3yjsNPHfWqynYY4MTHd6k9sbjufGOxfd+c=;
-  b=RPaM8zLEvkvoS1Md/sZSliritgTLwwDNLptHs+IRoKJtkezcP1kX6DJL
-   MILfvirHChT76tlai9hJomtfVw4KID4jduIwFBhSt0cpM521YJnTjW7tK
-   8PwgfafZr/ykfO7x/KKivvfBQjKIrDgDJPVm0Jal123M4jvSMjzRIcGgi
-   hmJsUJsH8ee/0CckHjleIuaSxfxW2HVYPUhY+sAbCVJ3Bud7aN0xofquE
-   1RwlhI+Dfw0Sty366ZoRyH/jmxQxtqxNQSbjlraH0RXjPfInk8R0orAea
-   e60TeWpIrBk31H5i/QUqpxzxaiqAm2At6aPREz17f8e2airfz+uFP0YJu
-   Q==;
-X-CSE-ConnectionGUID: /wAXSEc0QwmTZnJ5k7BOhg==
-X-CSE-MsgGUID: cUlm4jRrRc+hngm5NcaAmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5967919"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5967919"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:07:51 -0800
-X-CSE-ConnectionGUID: Z0cE4RjdS1eLu6VcbGnlPQ==
-X-CSE-MsgGUID: vt1HxE4GQTCFA+0Vg+PD1Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15678474"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 23:07:47 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbujI-000000008gJ-0ny4;
-	Fri, 11 Dec 2026 07:07:44 +0000
-Date: Fri, 11 Dec 2026 15:07:23 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
- driver
-Message-ID: <20261211145945.UMqILlEU-lkp@intel.com>
-References: <20261210144240.351272-4-svens@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4
+Date: Fri, 11 Dec 2026 08:35:32 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=fn8Qmcm2qVsArY9Q0eDHjpZfun6kE1/GkyiuTbdRhO3GzOmyoEW20iwfL6SjbZopj6Z4/e
+	d8Svyz7Merpd+FkleCHg8fj2vX8DxNkydUS+NvKdZagl4uSEUB2HGF6SHl0Cp3/CJtgklP
+	pX+QxPzHrlqRG7v6RC6uDqgrg4jJRSSgDu86SOa+PKgCYGkjMWLgr/E/QIJXoy3VwzPpze
+	5mOqe415shQ/E+mfnlVHqgviqin91miu5q5fDuSRY59KT7v/jcyRMmoOF2qZc502FaKZpG
+	m2Frd3QNIA4hc0n/2xnYNGD21jdmyP2XA6tqOdO9ZNwI8FIgxIuuLeYTw1bK0A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=VhtsQyE4BWE+ZJOf8Q3yhkgq3SJRqYbYcq6yL2R4BM4xAY23XbDfcNwQHB7x1qGS/SrHuY
+	c5yDM/hOjY41hRAQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Kris Pan <kris.pan@intel.com>
+Cc: florian.bezdeka@siemens.com, baolu.lu@linux.intel.com,
+	bhelgaas@google.com, bp@alien8.de, clrkwllms@kernel.org,
+	corbet@lwn.net, dave.hansen@linux.intel.com, davem@davemloft.net,
+	decui@microsoft.com, dwmw2@infradead.org, edumazet@kernel.org,
+	frederic@kernel.org, haiyangz@microsoft.com, hpa@zytor.com,
+	iommu@lists.linux.dev, jan.kiszka@siemens.com,
+	john.ogness@linutronix.de, joro@8bytes.org, juri.lelli@redhat.com,
+	kuba@kernel.org, linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	longman@redhat.com, lpieralisi@kernel.org, maz@kernel.org,
+	mingo@redhat.com, netdev@vger.kernel.org, pabeni@redhat.com,
+	peterz@infradead.org, radu@rendec.net, robin.murphy@arm.com,
+	steve.wahl@hpe.com, suravee.suthikulpanit@amd.com, tglx@kernel.org,
+	tj@kernel.org, vasant.hegde@amd.com, vincent.guittot@linaro.org,
+	wei.liu@kernel.org, will@kernel.org, x86@kernel.org
+Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from
+ runtime-isolated CPUs
+Message-ID: <20261211073532.KVnfCLxJ@linutronix.de>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
+ <20261211022149.3041103-1-kris.pan@intel.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -93,75 +88,35 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210144240.351272-4-svens@linux.ibm.com>
+In-Reply-To: <20261211022149.3041103-1-kris.pan@intel.com>
 
-Hi Sven,
+On 2026-12-11 10:21:49 [+0800], Kris Pan wrote:
+> Hi Florian,
+Hi Kris,
 
-kernel test robot noticed the following build errors:
+> Thanks for the LPC / RTL summary and the stmmac pointer!
+> 
+> Just a quick heads-up: this [00/10] thread was an accidental WIP
+> posting that I retracted.  The cleaner Phase-1 RFC was posted earlier
+> this week [1] (sorry for missing you, John, and Sebastian on Cc), and
+> Thomas just outlined a 9-step plan to rework the genirq / vector
+> foundation from scratch [2], which should address initial placement and
+> driver affinity hints centrally in the core.
 
-[auto build test ERROR on linux-review/Arnd-Bergmann/arm64-kvm-save-and-restore-ACCDATA_EL1-if-used-by-host/20261203-105700]
+Thanks for the update.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sven-Schnelle/iommu-sva-allow-SVA-without-PASID/20261210-154235
-base:   https://github.com/intel-lab-lkp/linux Arnd-Bergmann/arm64-kvm-save-and-restore-ACCDATA_EL1-if-used-by-host/20261203-105700
-patch link:    https://lore.kernel.org/r/20261210144240.351272-4-svens%40linux.ibm.com
-patch subject: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator driver
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261211/20261211145945.UMqILlEU-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211145945.UMqILlEU-lkp@intel.com/reproduce)
+> I am reworking the series along [2] now and will make sure the three of
+> you are Cc'd on the next posting -- and please feel free to Cc me on
+> your /proc/irq timing RFC as well.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211145945.UMqILlEU-lkp@intel.com/
+Oki.
 
-All error/warnings (new ones prefixed by >>):
+> [1] https://lore.kernel.org/r/20261208064413.1613273-1-kris.pan@intel.com
+> [2] https://lore.kernel.org/r/87mrqei5u8.ffs@fw13
+> 
+> Thanks,
+> Kris
 
-   In file included from arch/m68k/include/asm/mmu_context.h:5,
-                    from include/linux/mmu_context.h:5,
-                    from drivers/iommu/iommu-sva.c:5:
->> include/asm-generic/mm_hooks.h:10:40: warning: 'struct mm_struct' declared inside parameter list will not be visible outside of this definition or declaration
-      10 | static inline int arch_dup_mmap(struct mm_struct *oldmm,
-         |                                        ^~~~~~~~~
-   include/asm-generic/mm_hooks.h:16:42: warning: 'struct mm_struct' declared inside parameter list will not be visible outside of this definition or declaration
-      16 | static inline void arch_exit_mmap(struct mm_struct *mm)
-         |                                          ^~~~~~~~~
->> include/asm-generic/mm_hooks.h:20:15: error: unknown type name 'bool'
-      20 | static inline bool arch_vma_access_permitted(struct vm_area_struct *vma,
-         |               ^~~~
-   include/asm-generic/mm_hooks.h:1:1: note: 'bool' is defined in header '<stdbool.h>'; this is probably fixable by adding '#include <stdbool.h>'
-     +++ |+#include <stdbool.h>
-       1 | /* SPDX-License-Identifier: GPL-2.0 */
-   include/asm-generic/mm_hooks.h:21:17: error: unknown type name 'bool'
-      21 |                 bool write, bool execute, bool foreign)
-         |                 ^~~~
-   include/asm-generic/mm_hooks.h:21:17: note: 'bool' is defined in header '<stdbool.h>'; this is probably fixable by adding '#include <stdbool.h>'
-   include/asm-generic/mm_hooks.h:21:29: error: unknown type name 'bool'
-      21 |                 bool write, bool execute, bool foreign)
-         |                             ^~~~
-   include/asm-generic/mm_hooks.h:21:29: note: 'bool' is defined in header '<stdbool.h>'; this is probably fixable by adding '#include <stdbool.h>'
-   include/asm-generic/mm_hooks.h:21:43: error: unknown type name 'bool'
-      21 |                 bool write, bool execute, bool foreign)
-         |                                           ^~~~
-   include/asm-generic/mm_hooks.h:21:43: note: 'bool' is defined in header '<stdbool.h>'; this is probably fixable by adding '#include <stdbool.h>'
-
-
-vim +/bool +20 include/asm-generic/mm_hooks.h
-
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02   9  
-c10e83f598d0804 Thomas Gleixner     2017-12-14 @10  static inline int arch_dup_mmap(struct mm_struct *oldmm,
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  11  				struct mm_struct *mm)
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  12  {
-c10e83f598d0804 Thomas Gleixner     2017-12-14  13  	return 0;
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  14  }
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  15  
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  16  static inline void arch_exit_mmap(struct mm_struct *mm)
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  17  {
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  18  }
-d6dd61c831226f9 Jeremy Fitzhardinge 2007-05-02  19  
-1b2ee1266ea6477 Dave Hansen         2016-02-12 @20  static inline bool arch_vma_access_permitted(struct vm_area_struct *vma,
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sebastian
