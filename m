@@ -1,129 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797014610;
-	b=MYoajwGPMJ6XSO6VvEIzZsuM+9CMRhps9iblCW7mbF2xpQKQiOpgRH6a/RM/hy7a9Tq0
-	 0dSRPPsRkv/jj+xfw05zBlMG3VUuCBF1AqhSZ1ctf8ddsiemJ43NIW/EjAkGvemhU4fCc
-	 venDCPPI8Mms9R7uPTbs0l2Qlq+WNKXHICb6D9e9oAfNxUKE5L+cHgBZ1FJpTLx6LmE7Z
-	 CBzG8z9lvstxGoNK7MoGD36AhtP8Vsaant4t9hThZQj2rvOMXpqGOmBuY/tmrmBnf1LMc
-	 GfWvMNYF/ZJKMF8oVZmhMypPiPbDmHXTjpDUQEGL64nK+DVvAO9BPeDvWfGH8jKod8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014610;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eHwrD7SNCY0AmmuPXE/iObu4Mt4Ye/bwhqUN7fTwqDc=;
-	b=g09Ii5hdWhvi9FoQd4fFYBXNwQwNIDd0tzs+fXLODkFHmrlPEl8NVDFIPOf+Rk4bVm14
-	 c+p5dOEsp/bpAEu4tY9OgsQq8ggp8Zs+h8k0LvLzS2ABdRrXwd7eKyTxyP7GXyIke3aCc
-	 CFWe7u9ARnAogcFEohKb1BHii9o8e5Z2BpG+h0Vf97+dCVnSVSiwikJrtsAtDV+AO5JJf
-	 thIME+XByLzudHH7kAIQ1fV6rXkeenCGbOWqeRneJexLXIVerMlp2cPAfsgPN5K+euamG
-	 oOQQojFSIPSwcXb7P/7IFd5oKDtyNtT29mfmsjjuO/vmLy6OJDOJ5snr0ZaLjQT2LDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dlLJTB0W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.53
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013053.outbound.protection.outlook.com [40.93.196.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97654606A330;
-	Fri, 11 Dec 2026 18:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97654606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797017279;
+	b=BBbD4TdMyP1vHXYuySZlYpdx/UzfR2Wa6heKZYKJ6JTpaIV+NDsyL9V2HysKGArgDJwV
+	 U3AD8Gv30qbyc4L3WrQ6ckk513tCYjWakzzUQsY2Plh/NzVK0kXoZ2N2P2FI9FZCc6/zX
+	 ewqvGmbE6VssOYiPoAwlxmOr9ueCd8S153aRO3cit39qdMGxRRBn+5pZ71wAmklz7MKKm
+	 BwF860KwAjVPhD5jFTsUYIdqr6tkMocN8pZRyLEONZaltjhmIPno2jgNiF+89x/4kytnN
+	 TLmJMKC415TS3rRhYeU8gZGwKcKWN6ZFBT/6rExNEFl8oxQZWXVvgFptlm3tYi/Wr2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017279;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=cRTOA67JXfXqZ817EZAccqNjPIZ2sSSB/mzfTvYUA9o=;
+	b=XhbTMKmkMi7YcjWLThWEOqNDZ2oqem8g0sMuLkUIalt4B/d54fqM1VNo7xqlK+2YgMfL
+	 HHqj0s/qhKI+BJKjOsl8fWVt+vuNmJTU60bNICdGDM2oOzIl84d1Om69KyVFuDH5yOSb2
+	 /Dzit4HiLQPOJgZubqguPtHzTqXgyDDLa8CZ1/xHxFsZpiRI0AFqKTwu/5slYTq9xHNA2
+	 OepDHRnk4lFOpwUUk7jC7qlcpmyywem3YaJGkwYxsjg6CBPaOkwf+sXmfGndDSllzkQEL
+	 B1dbKpL7mRiYYfuxkKvjwokOxRZZr59CcgJ1qh/BJfQf43ZhqU6oSkG65Ac+jfTVwEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pe4VLbgG;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E20FC606A31D
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 19:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E20FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dlLJTB0W
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c92BesVl0G9/fICLxQByVe5dBPeK5RksPku0rJuxp+XYZ42hJdr8KvpW5qR6AcW2C0w+47ozZau+1eWYP7A0+BOZ75Y9RJhqucX/0Twj/GjqPV2MV/uZGcR9k6sYSBLoPeaOvt9lIElVRSAgHMOEpg4nEwN2398sYo4qn4hRmuplnAg72Oi/HXoe8Rdqef7OJ2bmJEcq9cJlleZjwbGe3GVkIQohfaCYOsfy/C+ERZzNTmRdW3m3A050muxR39MOfKr+IuXBPtwv6gKeXFabpKvWOpXQ+Cdf5tL2iCxjGybE4cXvNgwb/VkLa9F5CRUP3mQ9i05IM+8xvE0HfBPZYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eHwrD7SNCY0AmmuPXE/iObu4Mt4Ye/bwhqUN7fTwqDc=;
- b=jNMrtFEjHvJI+i2wB6D0Ey3Lnkb6Fx2BnQAYDGZ/rZtKj2u4GzNJwk3l3BCdrBHUz+Py/KTUsXeMWWoeWRb59qOkS1a3jLtw7w3V/GnAsnbzcH0z8ZBl+7vQ8VokbbBa1huLhEsttys96km1XFKOVTlJp4QZgh5JNWF9oLhKAoS3h4mTMSLkGz0TzrdUC/3JJ/DJKnVlbrYnvuuhtiSdRmGeUBejHENgCHYWzIfYXLa1bZRNKEJEE2UKpSTkxzhLzvPu1c36CFRQwMqhxSR5kzJ+fL7O5YLMIHqdAS5hjwEzuIkCPJBS8YHioyyhT9YZO7smcwrMkkFmyc3auZAitQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eHwrD7SNCY0AmmuPXE/iObu4Mt4Ye/bwhqUN7fTwqDc=;
- b=dlLJTB0WMXn3xbZhHwggoUlnL82UA5OlZYXv5z8c6KdYkFXFmdbxlwbALuxNFZW4uQ+1Hj+sL4kcKIYddI+rECaG/WsrSNEb44Ua6V5KXNEYKjuecIE+T1zZD+9eqvI+wh/OYm26fKfzj36me97B2qEs4fgw+V+9Dbze/fX0fj/LPdsaJfDBQcINYUH5rXFcVXgOT2MZ7xE3Gk2gbeYBEQNdnCrF0uNPdBfjDF1dXgpqrr7UHuoK7qusP+Kud9UYuvPeXWlTmYnpAAlymZoLRPnB/HVh7H1kNUcux5BoAtm+a88ig4xB9WO9Xe8FZk9G7UfbGt+kF9Mq4osaYE2Afw==
-Received: from PH7P223CA0013.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:338::13)
- by CY5PR12MB6321.namprd12.prod.outlook.com (2603:10b6:930:22::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 18:43:22 +0000
-Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
- (2603:10b6:510:338:cafe::79) by PH7P223CA0013.outlook.office365.com
- (2603:10b6:510:338::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 18:43:21 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 18:43:21 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 11 Dec
- 2026 10:43:00 -0800
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 10:42:59 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 10:42:58 -0800
-Date: Fri, 11 Dec 2026 10:42:56 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
- Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>,
-	"Danilo Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
-	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
- Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
- VSMMU (Part-1)
-Message-ID: <axxEMJHNYQEUSaKE@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261209140113.GO139675@nvidia.com>
- <axmpUpcg4rJB+oKJ@nvidia.com>
- <CO1PR11MB48353156D0F827ACE240F21F8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
- <axtrAC+uHLtTNZHy@nvidia.com>
- <CO1PR11MB48359B1C1CBF3D70031D46F88C532@CO1PR11MB4835.namprd11.prod.outlook.com>
- <axt1bUcE+dkOlnoq@nvidia.com>
- <20261211154402.GC3036521@nvidia.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pe4VLbgG
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3111D15A1;
+	Fri, 11 Dec 2026 11:27:54 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 196B13F9AB;
+	Fri, 11 Dec 2026 11:27:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797017276; bh=dBDbWGySWxVnFvMDsfnlDkOMR6hJ+RCe5DsEVJDs0VY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Pe4VLbgGGbKHuntro1K4qWtZPvNdxwz2iNBXmz2HHnoZ81rn9Y1W+ed8jm2kgkCQR
+	 EnxmJIU5pwN0EjzR3NgfJdA1whnxFUXWfvQzONwwtdOKABEpPxp6tgcqm4ENO5N58m
+	 7ZuruC2i1byFTfPAFKhvedMRXBwhjd8Ycoi9vICw=
+Message-ID: <d7f271af-be7b-4925-8249-304aa9497637@arm.com>
+Date: Fri, 11 Dec 2026 19:27:51 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -133,61 +53,169 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261211154402.GC3036521@nvidia.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|CY5PR12MB6321:EE_
-X-MS-Office365-Filtering-Correlation-Id: c6d5d572-b006-447c-d572-08df57b6a16a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|7416014|11063799006|4143699003|18002099003|22082099003|56012099006|261026121527099003|261021135927099003|261009223027099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	eAu/oySAr4GTF76NtE+hvcX3FyvipEk3K8tonS/QwG18nkI1Whr9NNbM3bErF3V8JyQDB2vJ3HeN2zYFLRZDbX3WP3kXbIlA2kSpfHh3giz+i/bbM25RT+Hpik3v5sDkC7af/hrc+Nr/ymATgfvFjbIbNqTJcQiyCYyiN28rWfsgbRuCPYQ32vZBNl/BHXQXLG1WTGJOSnLKQYxT+ChypPN722Yt0eWfjAlMS+HIwDcpRud5GZiso9KgkZjeC0/IZQxdhQcqZ7DjbskWdE494BfqkGOCtPWpGsdRDbevJ1S4joGyB/1EfmIDuqPFsDZrq+Y30AFo8jIm7hVk2IKHQU2AYA1AefwQh6dyBd6q8mUlEmvno3dlrNGlNLcx7xUWHm11Wv0+/hsQ/AGhvIGd3qM1Ta1gD7KvcelBhhEvOEvK1zGFS47v8NsnUuztv7alS8hVwbI5Shg/iTxzj4E313mlDXIG8YUAyCS4l1872D222kqgUr9Ec4tTPk1uxJbvrU7rbXrgF476I0YLwiBKk83fbk477Res2/d9iDXsXDXEbI6z771ZywhPvKT2GEbY5K84MLq2kOXJSOJE5ki0gc5hzBy5yhaBEQ5PFKOmhiEDZRxLA9qGSZw9JtUwPOUB2VCx0ONCKNb+XLGqDehAX1paCPp9Pgu5YZjqr01bHzpr8f10T0liXfVWR9DiVPutlK3ENcxDm55U8YYvGZY7/A==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(7416014)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(261026121527099003)(261021135927099003)(261009223027099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	j+Ps5M8X6UnIGmdTrXGVA2457g5R0gtsZDhRmu9Au2JdWeuErHbMiNzfnO7kSzki3TXKai/PjP9YiTh2U6YkpaBuh959lNmJA7/DL/HQXggfG8amFkmbUKC71Xzr+n6YqDjPMj0x5H88PK3RJjz0aWhgQxDFVQE9JSzFPdsa2prdvS5sgWvIvjoLuVu52jEWcYOxGc7JWux06EHevD7WVlHAXvtylat5dJrL9RSLS5MGk0O5kqwcKlyPduxVTEL8tOKTAETq6epdYHq33YT/RL8HDNLqVIh5rsemQrss+bgxz/nCevp8dD/iBhGZHeKh+ZkXXpMCmVvxpTm5+IT+4dz2qFF8GAdqhJ+LCgRzZoWkKAU0IMQd5WYRXwI0Xx5p8mf60lZ1ha3NeIazvFZQeMD02F8fKFlXZw1riqt0uJIGVSO4hnaevpHrB61DlS6F
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:43:21.2746
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c6d5d572-b006-447c-d572-08df57b6a16a
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D9.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6321
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+ <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+ <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
+ <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 11:44:02AM -0400, Jason Gunthorpe wrote:
-> On Thu, Dec 10, 2026 at 08:00:45PM -0800, Nicolin Chen wrote:
-> > > > We finalized the logic to cover any mismatch like that one.
-> > > > 
-> > > > static inline bool iommu_cc_viommu_bypassed(struct device *dev)
-> > > > {
-> > > >         return dev->iommu->iommu_dev->cc_private !=
-> > > > dev_dma_cc_private(dev);
-> > > > }
-> > > > 
-> > > 
-> > > I meant if T=1 transition behind a T=0 vIOMMU is prohibited then the
-> > > T=0 vIOMMU will never see a T=1 device then all existing logic just
-> > > keeps. No need to handle bypass and any other corner cases.
-> > 
-> > Well, the line that you commented on actually didn't make it to
-> > the latest cover letter, as we finalized the helper above.
+On 11/12/2026 1:53 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 18:24, Robin Murphy wrote:
+>> On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
+>>> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+>>>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>>>>> drivers install an iommu_mm object in an mm for such devices.
+>>>>
+>>>> Why? The first paragraph has just gone to pains to explain that whatever
+>>>> this is neither needs nor can even use a PASID, so why on Earth do we
+>>>> now need to do all this hackery to set up fake SVA just to allocate a
+>>>> fake PASID to then not use?
+>>>
+>>> The idea is that st64bv0 can only safely be enabled in a process that
+>>> has a valid PASID, because the same process can in theory use another
+>>> device over PCIe that does use the SMMU PASID feature.
+>>
+>> But why? Sure SVA (currently) depends on PASIDs, and it is logical that
+>> using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to
+>> hold the one true PASID for the process, but what exactly is "unsafe"
+>> about using ST64BV0 in a process with _no_ SVA attachment, with
+>> ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
 > 
-> I was hoping the corner case is something that falls out easially if
-> we make the logic properly general
+> It's not necessarily unsafe, but it requires the architecture code to
+> know about it when enabling st64bv0 for a process.
 > 
-> If not we should block it
+> There is a risk in enabling st64bv0 without a valid PASID if a
+> combination of things happen:
+> 
+>   - One driver provides user access to an MMIO area for use with
+>     st64bv0 without a PASID
+>   - A second driver provides access to another MMIO area on st64bv0/DMWr
+>     capable hardware that requires a PASID but the driver does not
+>     allocate a PASID or enable SVA.
+>   - A malicious userspace process manages to get access to both devices
+>   - The contents of the ACCDATA_EL1 are interpreted by the IOMMU
+>     as valid and allow the device to access physical memory somewhere
+> 
+> You can argue that this would be a bug in the device driver, in the
+> device, or in the iommu implementation.
+> 
+> The way I implemented it should at least avoid that specific attack
+> vector even when those bugs exist, by ensuring that any device that
+> accepts st64bv0 transactions can only go back to the address space
+> of the process it was called from.
 
-Yea, device will rebind the driver calling use_default_domain().
-And we can use the helper so it sees the mismatch and blocks it.
+Which is why I suggested defaulting ACCDATA to 0 would be a pretty good 
+first choice (to be fair I probably shouldn't have brought the ASID 
+thing up at all). PASID 0 is conveniently already considered invalid by 
+the SVA layer and never used (due to common architecture limitations 
+that are unlikely to disappear). The way we configure any real Arm SMMU, 
+if a device sends a transaction with PASID 0 it would always be aborted 
+without ever getting anywhere near a translation process.
 
-Nicolin
+But in general it's also pretty hard to reconcile "driver does not 
+allocate a PASID" with "[PASID is] interpreted by the IOMMU as valid" - 
+you would need an extra step where the driver which exposes a 
+(completely unusable) PASID-dependent command interface for which it has 
+neither allocated a PASID nor arranged appropriate configuration of 
+ACCDATA, has _also_ actually allocated and enabled a valid PASID on the 
+same device for yet another non-SVA (or at least more-privileged 
+process) context B, whose value is lucky enough to match the ACCDATA of 
+process A. That's more than a "bug" in my eyes - it would seem to need 
+conscious effort to design a driver usage model so implausibly bad to 
+even have scope for such security weaknesses.
+
+Also beware that non-global PASIDs for non-SVA (or even just 
+non-ENQCMD/ST64BV0, e.g. [1]) usage are another thing of interest, so 
+whatever might be mitigated by reserving global PASIDs today might not 
+last long anyway.
+
+>>>> The code appears to imply quite the opposite of that, since it
+>>>> apparently allocates the fake PASID from a range many orders of
+>>>> magnitude larger than the largest real PASID could be (in PCIe at
+>>>> least), and that's before we even consider that devices may not even
+>>>> support that much. Thus if anything it appears to have the maximum
+>>>> possible likelihood of _not_ being usable by "any other device".
+>>>>
+>>>> Yes I'm being pedantic, but things this non-obvious really warrant being
+>>>> explained properly.
+>>>
+>>> The allocation should normally get a small number that would work
+>>> for any type of IOMMU (or none). Unless I intentionally pick
+>>> the IOMMU_NO_PASID case, any limit would be artificial, though
+>>> maybe limiting it to a 20 bit number would make sense since that
+>>> is the largest that any PCI device can do.
+>>
+>> Sure, but "should normally" is still a long way from an unequivocal
+>> "can" - all it takes is for someone to tweak the IDA internals if it's
+>> found that some other kind of allocation pattern works even better ;)
+> 
+> This is a problem we already have if there are multiple PASID capable
+> devices that can be mapped into the same process but support a different
+> number of PASIDs. If the first one gets a PASID that is out of range
+> of the second one, iommu_sva_bind_device() fails with -EOVERFLOW.
+> 
+> I also realized that a malicious user may be able to deplete
+> the available PASIDs by creating a lot of processes and have
+> each one go through iommu_sva_bind_device().
+
+Sure, I'm not suggesting SVA doesn't already have issues, just pointing 
+out that the implication that this fake-SVA scheme could somehow be 
+immune to them clearly cannot be true.
+
+>> I'll also point out that "SVA without PASID" is an actual use-case of
+>> interest for IOMMUs (i.e. just attaching an SVA domain as the whole
+>> device's regular iommu_domain), so in general we don't really want to
+>> conflate that with a different "not-SVA without IOMMU" notion either.
+> 
+> Makes sense, though "SVA without PASID" is also barely "SVA" depending
+> on your definition if that is independent of CONFIG_IOMMU_SVA.
+
+It would still very much be CONFIG_IOMMU_SVA, with all of the same fault 
+handling machinery etc., the only difference is that at the IOMMU driver 
+level we'd be installing the process pagetable directly as the IOMMU 
+context for that device, rather than via a PASID table, which at the API 
+level looks like regular iommu_attach_device(sva_domain), as opposed to 
+iommu_attach_device_pasid() which is all that iommu_sva_bind_device() 
+can do right now.
+
+> Any suggestions for what you would call a device that uses st64bv0
+> to access a process address space without an IOMMU and needs the
+> instruction to be enabled? I can try to come up with a different
+> interface for enabling that, but it seems that the naming is the
+> hardest part here.
+
+Yeah, I'm rarely great at naming either, especially at this time on a 
+Friday... but it seems fairly clear that if we have known interest in 
+SVA-without-ENQCMD/ST64BV0, and now also ENQCMD/ST64BV0-without-SVA (or 
+indeed actual PASIDs), then the first step is probably making those two 
+things a bit more orthogonal. And I guess a catchy name for "the ability 
+for userspace to use the ENQCMD/ST64BV0 instruction at all as a 60-byte 
+store", as distinct from "the need for programming 
+IA32_PASID/ACCDATA_EL1 to virtualise a real PASID".
+
+Cheers,
+Robin.
+
+[1] 
+https://lore.kernel.org/all/20260520150743.727106-1-joonwonkang@google.com/ 
+- I'm sure the topic has come up a couple of times before that as well, 
+but I don't feel like digging through archives.
+
