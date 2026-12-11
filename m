@@ -1,123 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796978064;
-	b=bcFgcaP6B7/fEZJkD/tGA251TJB9TUJAt7OqH5bc49nSI9oKNVGHKvjbblPtePu8uiBw
-	 fq04VWODHum5yfLx496Z4IwMILRdfUFhALC4jrD6r3WNgx7ns45oEZstnE3LYdEmpDBY1
-	 V36hDRI7ruRsAI2vsAIxw3Zl78kNfndD0X03e5KqZoPBc2vdthdFCauzisHNo2/uLl/IE
-	 dlb+4DWbukqnKWUG4VTTE8Ee5DrRHRQQ/pv4/8UcgUrMsx1GmJFOmmsS1sYnjxQD2CPch
-	 nKlsY0GvjqEOyyom4gViGyHYtm1PvODRExf1VmVdCNIjQX08KlRU4ydDLARhDyBT0PA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978064;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=z2q3LAQOQeHWN3etYa0bFytFy4oy2pyfAE9C/Cilg/w=;
-	b=WUlsEQVIaVgIRybHdLr2o44pEcJI3evRmJkIo/j+Sk2piU9IlS6Fe4hfyNpFTm84j4hc
-	 k+Snt2BXwBoSx1vVvvFV87c8jslYyHR0EdT3sXv2k5XKRN++jYK6W9KrV/TZi1Efwyjd5
-	 Jx71uHkeX+2yP1yYBJzfbz0Ml+krnY0ZrFdvnlFQbB9u4ZxCalimDDD7UHLcd9vjyKbFJ
-	 jwJ01/ka9iy5b0/vwVJi2jg2ZfTU/rbf0dRIyXlkcYZFoiqWDKYF0d+cPqXSLSHIGWdIj
-	 VbmwBVIQr/kDg7dmZlMq2/Xsh/gMXP1UONY2kTgtetpNpnD6GqERpZdJD5vo4IMP0VA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="mDqbI/Ws";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.4
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010004.outbound.protection.outlook.com [52.101.56.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796980571;
+	b=eO3k2ObaqCOBcMN4uilShsMklGGj8yEvXAYkKkFNyroBmXvOcQDAdlcYxKPpajkVTQVD
+	 PmLqRZcyLWRwmOHlE71jkOn6MIifICi6zbZNS+xrRUsu97Foyr5zuR8vWtT2LXW7BS9nI
+	 LXD11ia2gpXslIUuhleNay2pU5h5ZLlJBiEl7lRfwbIzy3XispAxxYiDuwge8kcL/sodM
+	 qf9yMPYRVsmp0jI2INAkR62zjTkKCpVJDLXyn9SBR1KFaPij29epsq+db9VA+Az8xJBno
+	 EOFDMczwy5Ak7slL0PeDdWQgharZ83y77BT6zzDu02xYLFdzKwxOhG89OjtUqpA8N+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980571;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=;
+	b=q7atLtPZZT7n2P4JGbjpYL8+AHW0dPVE4100n5L4DM9D6BRyRtZI+hXfU3TLtxGTjBJM
+	 fIGJHh4PRhu+JglNiGGxvmLnWIbOP02ww1oGVVh58jcqY6bkLpLvynpdu+PFbe9yDaVu/
+	 s8D9RHepZgJzcNYt+5+2XivOF6jzxbIqT5YhVe1tpZBOTvLubDgEW2dIvb+/QnvVPgFXu
+	 AxWLE58httnG8k9jECGAjFqixPHm0+SFg38QRqHc3kj++dABObLNenvA1Ws5DL1EvUUfq
+	 JJv6LHgxcMd4I+EywMe30mezoGvVFVAoKW7JxQX0aupKLtN2CYF8SqIt3ddZkEAQX6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="R0jzBy/7";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JXSX7iHR;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A59B60A3802
-	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 08:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A59B60A3802
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B78606A31A
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 09:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B78606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mDqbI/Ws
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BFkzdzelt8ohNZ7rkRCnPqPtPS1Onb1k0dAKsRx9iNjeXHyjDH33zIhLkNFjat9pNvGXPFxFPPRe3Y07Cnayd79aa0hHRxcjvqexbFF8gNrzwNxmnsI5jJbVwScBZV8v07UpuToE7U0mTGSLFRrULiK1AQUC7t2P4CVW97ULEUFclvHDFYVin5TEy37nZSj+ASEIhsRLlutM4S0DQRORnsnAgAvU2MQEUvfMVr1IKaLl959H9N9aziinpY2cKpGSWBa65MAJwWtJ0BgAmV9E6DNYHKpmmaknaY5s7npBdm47Mh3k/xE4JDGRAe5qzsXTbGwugIiZmxzAorjqbrTolg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z2q3LAQOQeHWN3etYa0bFytFy4oy2pyfAE9C/Cilg/w=;
- b=eI4ct15rTTOxI4DJJj3RpZ0+3l0OTSHE/m/8qt7AoI1SJP2VhUQgtoOBjZgPx+Md9MHl7rPylHc5gtsxZ4fCLTkxPVfuOI1C5RQ1uHvb2zOv36dDAO/RzHkJqSfMCHUGsEi0FICRk4cjirSAOPizrJ9Phq/IQQ0JgomFUPDoa8BwOm90GO27SaMR5TACSR78zDO/km2BHnZK1xXQPM2w/3U+jlrWzq27b2f8SocHR1vvGYfLItl8LgNiZ99+bBBgWXjkKWZb1gLxkrcorCMoyTYf+mtaG+FIU5jyQ6CKM2To8pnzXnkBBKOh8Q6i/j2R7Qo0kbPGAj7xYNFj7Jg9UQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z2q3LAQOQeHWN3etYa0bFytFy4oy2pyfAE9C/Cilg/w=;
- b=mDqbI/Ws3RygxwDcFygtjxR1DKhX5hV4EzDhayJDx0AdoSpdV/EJa4yl0RtyH99gpAGUjne4uxZBlHbHkMjswY2rHb+PNFgU8sf/uiIWs4kl1PwK6pb5eaQvUdEk1QsgUFTXlbHILp651y+HqeKdHjDhQrYRryt+MMbmQGAZObWraMT7q5/JmHTf9zUFgKxVTd2/xJj9BadgviaZlO/z/E42uNGYTwSIYoZXBar8jc1x93GjY6WMGHmwUHai6kitMnffkTEu/xvTAb1N2dEvwcF/qHCASpEz4V/58NQ6lUPVnCaCjPrrzD0LaK+dSKK13xIPYIl30MheIgMxRPdCnQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by DS7PR12MB6357.namprd12.prod.outlook.com
- (2603:10b6:8:96::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 08:34:05 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 08:34:04 +0000
-From: Alistair Popple <apopple@nvidia.com>
-Date: Fri, 11 Dec 2026 19:32:13 +1100
-Subject: [PATCH 17/17] drm/xe: Import DMA-bufs as a DMA address list
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dmabuf_shared_buf-v1-17-7bb2331c1de5@nvidia.com>
-References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
-To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org, 
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev, 
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
- Dongwon Kim <dongwon.kim@intel.com>, 
- Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com, 
- Danilo Krummrich <dakr@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
- Alistair Popple <apopple@nvidia.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977949; l=13523;
- i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
- bh=fmQGQWYm/woOkJeE4RZ/g4Ps+DDBiF3GoK0NxeXzEiM=;
- b=Xk4xD7J80EU8b/mWjpathVbosCrTfddJLL70li7n7gZ/EOU3wholf3SFfcoOMl2ZQL5QlGMMJ
- cbNKdCRFZ5DCclRjD12zFd/CC3mDszXV3pc4HEQIIHcTia7PH7jNyUO
-X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
- pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
-X-ClientProxiedBy: SY5P282CA0026.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:202::19) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R0jzBy/7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JXSX7iHR
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8482B1400235
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 04:16:09 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 04:16:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796980562;
+	 x=1797066962; bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=; b=
+	R0jzBy/7Dvn2wMjgyFQiCksfynp/ZRV1a3uofctCjOmRMbr0kQAey4Pp0LUbwAIO
+	7aspY8ZseSkJ2XdoXI9UwbogNNpc6bj+v1SlJJK5t1s1DjOuQAMOw3IwTGkLons0
+	JkzRgV1ouqWPF3VE20HjNWdyLcHTea9gGIzaB8FXtV7nr1OX9sC4ytFysOrnuGca
+	4rr5qc3QmgScrv9mtvhSejeBQIk+WNPWtRxFkU6gBsgW09BE9sDHi+RMxXwu5DMh
+	FWuMNUkXI4718Yg2OQmW6q/MbSnIaGKjckmVvqgtecC7E1GlP/LqGYgu63Ui0I9n
+	OLv3XydazhGosCXYm4dtPg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796980562; x=
+	1797066962; bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=; b=J
+	XSX7iHRcO7/g6pDAEAqyGNK8/3Dr7ryKkjhE1+gqD/lM7w6QszUhQ174FLCgo4Yj
+	jaBRG+9vBRzoUNdzFpn9RgkMH5d13mQsIurOUFwfwn7WI/YaBCyzA60S1OB5d3yg
+	I4/lS13hDlkaq5fWBqiKvs9lqlo9Uu/5GN4JJ3e23Qwza+xvJdqYIY2nN5aZkYzO
+	Qek08PAFhYZKGsSVud5xPhGs5oYXiJiVhXt0sV7vt1XYvdWgohTTZN31vR5IOxfn
+	RrqEawoz+6VUrmn8FGZyCvDb4j8FlKqaPKmB127vGH9maewT1Y4wmH1/cxiXEjyM
+	SI7ELUJ3/BknB0erzH2Qg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796980562; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:ODCXSuRE//2cJXzu8Pz1DkxgtjnBUCcL3CFylC858IQqwp6
+	mcQ5Ws6Mg6jnwEh4v/Tn0HCmS3tasmG6/vro+Km3tQ8D/pH2V9A1NChe4zgvf6pq
+	xotb3kQVU/4DBXc17gjqTRtlkqKEOGY1diUDXTd970oEl7FecLqjKhmfrmZ/Fxxb
+	GoysGIco1QswDZY5MUhiemH1ameXoBmJmGmcxg/kOysp691/T8qw++c8Wzf7LA4p
+	vuK8NOLjEGghd0siDC94PabOLPr4M0WLY9Atzrl3hf0ZTJ5IBeRN7QxY1lRNGfbE
+	XlNcUCw/js190Ik5i+VBP4TKv/7LKlqoD7CAvQQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iRUFIFWxk1j1lVr7QwY473Yq/2enXVUlNbN144w/MlQ=:O5t6BSb7FU3/M5921/CXEXNp+nGj77NKCeugrrIXfyo=;
+X-ME-Sender: <xms:Tb8ba7eBOLPjr0LEbPLsmqQchJj2yqAe7cmJL5w6tZ8S7gpNL19qqQ>
+    <xme:Tb8ba8B43DVnjbv7Y9KQG7zmAkdAP8ruaiWDwAmqdho07KI8pjKgI0rAArygF50Ve
+    PLgjJ9C880dfLorzQ8yq7vWo1KohfGs90BN7XhpNHwVKfLGbgP2LpXW>
+X-ME-Proxy-Cause: dmFkZTEZMYCr9LdAe5mmvVqPcbxmo2ZfziC8Ad37TpnhYvFFGskf+OC0MHtSemQYQNFEIE
+    lwM9wMtMzwAHs+rZqzNZBvNuP4O/jHg1ngfNkabUmmn4JkdDTJ1IUvAgOJffXBLC1NyqV0
+    DPgYrBfeN/WgY80W82noXMHhnwk5u/fwIZlYAhLrqwHqfo9Ur/vDdezFR2LRU1FK5sC8Fg
+    UyrqYetiAP+KAe23yGeEK1n+au+KnP8rkRT4/DXQLEtgmLA7mW2BGRhjWgl45VAKSMtvfL
+    VeXnSmCf+nQlZ5ALFXIrOebcT1X6GChU+i3z/TfU0P8a2zN6yyLiwSrr7kCuULZ+ulg7tG
+    aCXQCs6YbEp3qngJ5YlZE6wXqnnPYWtkN3r5kYmx931t1cngHf19B9mbIfleMUlpCgeZo0
+    zESq7nLd/by51Jem6PMIs3Bbi+JQEfD9/Y/45RT1cqFI6TNaaJUWetunRLpP6PK2Z8M87n
+    WXyBCbzVjnV6zgIpTG1Rv2zt9ZfEJ4qGJpW04ZvSQO+jhkg1shBpMW2LLfvgnrXxWQOSx1
+    9qQlZf2sQT0InZFX3IbdlWloT6HOXUM2qLrV5tw/Iv2n93JKLURt/222YSfd0ot/aA4C2J
+    CB+28TE/rMs7EDv94P+IqSwFmYG1WrZ+54LR/Dg4i3kgvTVQ5YFSZQkyZu1g
+X-ME-Proxy: <xmx:T78ba2WDlQJfKAPPZAIIRWZO3csq3odlwI-8aZxRqqT9tY28JSGhsw>
+    <xmx:T78ba9SId0fkvc9I_9iWrhjtkYWzB-law4_yyc_ZGjRd-zl94ehvMA>
+    <xmx:T78baxBtA9s4FUTVvkFLNI2_1R6gJjEkvNyRmeATzjZc4S_g3zuDEA>
+    <xmx:T78ba4RrWlwa6U3qSCTVfwIFoiuMp0r3MsSMx_tFsWPPWuuYBewRsw>
+    <xmx:Ur8ba8J6z74A9qGQ_Xu0QG3zrsxTdURSP1DXHDCEXsafv_tKpd-03hGB>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E57D832A009C; Fri, 11 Dec 2026 04:15:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -127,460 +114,134 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS7PR12MB6357:EE_
-X-MS-Office365-Filtering-Correlation-Id: b685dd70-f7ab-4f53-0cb3-08df576183d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|1800799024|366016|11063799006|261009223027099003|6133799003|921020|22082099003|18002099003|56012099006|261026140227099003|261021121427099003|261021123027099003|261102123227099003|261102130727099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	a1ix+CkCSRM2VnpIpwV0EobHXZ9Z8ajCPuVtmERNvVyyL2EB26bR9faqHbdBA8DjVQWLqedn8WsbA5zLW8C87oKsrLLApAYmSEVmXLQeodlgo1YSJbpTts0xwHTC3qpWFZ6o8L1fzTJBAtJYZF+XrwK3+XtMxXLvEEDMidaZlgLlGvUpxtjWqYGaGwPzosgDITpiLulvBiIY7dSJqMzvwleRbqzS1cfc5zKhcu7aolZJV2kcqCTrsN0DFLMFQxH/RhGMmu0oj39F2VA0H3g/0bdaQ36LuVMlwyY7LupueQoNDjdAZIwA7bV9UGAV3lekxRxZ5y72j7t5rFLRBMvfQtenc+EGawoEdGZon4Siz3b3B7jeoZZ4QQRIJwSI4ClhjkUKhf+KhbXwbVEhyuywZWI21le3N2u5qixYPVE2rESUWFmvsPhHqyw1BxfQId9faN8pb+Yuli4ddwol3KRACw4+FfvOcL/uH0EvZh50bllbpTpzthlrRTsweLuHBcDk4rR/ZKunA2YuxXVSpl6Q8cBUKEP8I8PFA1CTaDPKIutq+dHvUCe/HWSZR4/1q7GxNtNlRUiuTrvs1fut8kFlf6NhpsahWOnnrvrqAdruQLGOFrURAURgUUo/1/WDtcbLBl67Gp+HMt7Tgo7IPkThaXI6MyUNBdwIT7yrm5IrbmA2Tcx7/rYG5w9h1THTHanwMxUaWnx56YUhKvla0S3FAg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(11063799006)(261009223027099003)(6133799003)(921020)(22082099003)(18002099003)(56012099006)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dlhoTzZLUGlNbkNiUG1FWlF5bW1JczRkVStWNHFpRXY1SmVOWDI0UmJ2RlB0?=
- =?utf-8?B?STJiRFJnd3BQbysxbkMvT0xLZTJyUGxSbWIyY0gvb3JZN0xCZ1J1R2ZkckVN?=
- =?utf-8?B?LzcvZmJ6c29vMCtuSERiQThneXRlSCtsRCt3b1B5QkNUU09NUmM5a1BGeUgv?=
- =?utf-8?B?VDYwODZuUjErUFNRYVBFa1NBU2ZERGYrN2l3RUREV1V6Q2c5cEw3elB2RHov?=
- =?utf-8?B?T3J3NjE0R2h3dUpCOVFQRUxyem0rNjFXZjdkRzhWZ090ZkUzS1dMcTdPUys5?=
- =?utf-8?B?WW0rZEZwVTdVM1l4SmRad1Y3MytDc2dTRWtMbVc4V0c0ZDd0U2ZTdFNDUUNO?=
- =?utf-8?B?aFRjcUhNQzNWN2xubWhOeFRJclY3OVkzWStXc3dNSkc1N1VtR2hFSVJYRlZr?=
- =?utf-8?B?RURya09YaHVldGxiUWlFYmlWWHpDOFRoQTYveGxuVEJZTTQ2NU51eUd0Wno5?=
- =?utf-8?B?V2VXS2lweDlVaHBxbG5FeXZrN2NCdS9wdDhVWk93WHVkT0dOKzF0UUY2eU5E?=
- =?utf-8?B?MmRNclNkSG90OHhabjFGWG93QlV6MHk0WVRvempqemdYcFVpUHFrTDdzMWl1?=
- =?utf-8?B?ZTRnZDhOVWUxM25oZ1gxMEhlb09qTWJxRkg4L2FScVRRS1d5OVhNdGFtV3Fp?=
- =?utf-8?B?S3hNVEJNZUV4ZzV0Yi8rbm9aaVJ2cEVOR1hWS2duL0VSNzlobjBPUFkraW5l?=
- =?utf-8?B?Y0psS0JXbGJaOEtvb2hEWUYzRlhJdldTU2U4b1QzamFpMVpiK3lQTTl2RDhr?=
- =?utf-8?B?QXhuUzF6OUc5YmhpbmdVdzRpZVlQNW1kSGxWN3BzQ2NwU1dabFd3dEYwZERs?=
- =?utf-8?B?Z0d1UkR2NkhwZjhZT3h6RncvUmVXZGhpa3grczE4Q2ZmWGVpSjZhbHloMFJK?=
- =?utf-8?B?bG9iaGxGZkg2K1VPbWNxbEpxZWEzU1JMakxvcUIyQTBoczNUSkpPMk5hNE1k?=
- =?utf-8?B?ZVkwNUxlcE9yUjVTczg5V3dpR3l5L0ZXbGdJVVhSTU5PZ3ZCamIrNmdobDRw?=
- =?utf-8?B?N1JabXk0SFVGUnhaT0dtZVJtTE56QWs1WGhDc2Y1WHhIUThBSHUrTThPdVh6?=
- =?utf-8?B?RVdoK3JRN0wrODJEWk1mVU9YM3oyVGpNRjA2ajZNSkVZblpuNkZEay9VRmZi?=
- =?utf-8?B?TGF6dDNSYkRpbmpZaFVyT0tVWnlYSGlxYXdiWE9mWWdYejVLaGdwSUZscjhW?=
- =?utf-8?B?UkFDT2tUN1kzTURsdW44QzdHOVA2bXM3czFiRCtEbHc4TzVGSlpReFdYNWRi?=
- =?utf-8?B?SVF5UlpkMUw0dE9jUmlndlFTMUFZKzFiUFhXMU5SY2x4cUl5NS8yeEFlMHVO?=
- =?utf-8?B?aW9mV05PLzlVNGtJN1ZMR0Rwb05QdHdqVmJ0WmViNTZvbGZTcEJoVlhEbThl?=
- =?utf-8?B?dytQMGh5RVdaRndHUmpyT2hIa3dqTitXZERRNUtjeWdGRHp5QjdJbXExNm1H?=
- =?utf-8?B?YXU4a05TeFdZbENNczAzQUZNMEpsVkRwNXZWUzY5Y3Bmak5NbzdKSC8zZmpH?=
- =?utf-8?B?TGZDaVE0OWV1OU05Tk55YjhyOTlvQVpBcURKQ2xXUlFNM3JsdTRFWGVrTUtz?=
- =?utf-8?B?bGVzbTM5UWRNQ0RkYnlRWHFwNU9ZWWpwd1pmYVBxd3g2QW1kQVorRXh3MnFa?=
- =?utf-8?B?MkJTWDc2b2lDbzk3QktuSElYNWtReUFSd0YrWXJBSzdyYS93K29MTE44WEJk?=
- =?utf-8?B?M01HTWdXN2s3RWk1bjdCT1ZOL2lnaW9NOTFMczdENUVBYVhReldnaXAwT3Yy?=
- =?utf-8?B?KzRKV1dncU1zRGpHcm1CNXVWQm9qWnZNVk9PaU1XaEdZampFY09ORENoVXp3?=
- =?utf-8?B?c1FoQkttY3JJS01xRjNxeXl1UGVmd3FGWW9mZEFSMlVnbjB0Z0JiZHJrUFRJ?=
- =?utf-8?B?aUp0UDZpejI4Z25BZjRBVE5GTHdIOTJVTHFvZnhKeDZsSGJLRjV0em1Cb0Rr?=
- =?utf-8?B?S2Rmb0Z4RHpVK0JpaTUyM2ovM0JROFFBWGFnN0pCa001bjZwWVdyMk1ZR3Rq?=
- =?utf-8?B?OThQMW1sY0hHSnJyY0NKU0dPU3lqOUxKcHIrcjVzZzRnM2NhRmxXSlN0TWZ5?=
- =?utf-8?B?L28vMG5IN0REVGZPS0YrTGZ4bUhQb3YyaTBOVzd0N2dwNHVBRGVad1lqbTl1?=
- =?utf-8?B?ZlJVbndieVBIK29YbmRYWDJ4V0pOcFo2U3RmUlhiQnlQU3dFRzV5b01nK01n?=
- =?utf-8?B?Tk4vMWdrdlpYYkZVMGl2L3VNdUk1K01VWk41VWp0dWtWL0NFZzB5RVlZUGF4?=
- =?utf-8?B?aGtXN0IwNzZHdG84RElHSGQ5NUFSSTV0cXdiQnJIWjZ1enZTUVNHRVExL2xH?=
- =?utf-8?B?MEtCZUFJSXlhZGwxbTUrSE9DWnpiMHdJbHVzN0s4VGNCdUV5NXBpdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b685dd70-f7ab-4f53-0cb3-08df576183d6
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 08:34:04.7439
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: h/3KPVj29433B0jjPfWKwx36eByTpIRcoNxHwZzxFPyfXN9Muj7htM+4N635RA0flR/xHyu+JZCg7D8RyZXIcg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6357
+X-ThreadId: AxCIM4loqCzg
+Date: Fri, 11 Dec 2026 10:15:14 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Robin Murphy" <robin.murphy@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <ee8f0dc0-08d6-43d4-99a4-6346f4d3f0cf@app.fastmail.com>
+In-Reply-To: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-4-svens@linux.ibm.com>
+ <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
+ <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
+ <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
+Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator driver
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Xe maps an imported DMA-buf with dma_buf_map_sgt() and keeps the
-sg_table as the backing of the buffer object. However the only thing it
-ever reads from the table is the DMA address and length of each entry,
-which the resource cursor walks when the buffer is bound to a VM or
-mapped into the GGTT.
+On Thu, Dec 10, 2026, at 19:16, Robin Murphy wrote:
+> On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
+>> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
+>>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>>>
+>>> As far as the rest of the driver goes, the lack of any kind of
+>>> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
+>>> out-of-context while the accelerator is... accelerating? Certainly not
+>>> SVA, that's for sure.
+>> 
+>> The st64bv0 instruction in this case is safe because it is executed
+>> synchronously and there are no background memory accesses once the
+>> instruction is completed.
+>
+> OK, then it would be nice if the patch made that clear. For all I know 
+> the payload of the ST64 might just be some source and destination buffer 
+> addresses and the return value signifies "you are number 37 in the 
+> queue, I'll have your result in 5 minutes."
 
-Map the attachment with dma_buf_map_shared_buf() instead, accepting a
-DMA_SHARED_BUF_DMA_LIST or a DMA_SHARED_BUF_P2P_DMA_LIST. Either is just
-the DMA address ranges of the buffer, whether the exporter has it in
-system memory or in the VRAM of another device. The mapping and the list
-read from it are kept in struct xe_bo for as long as the buffer is
-mapped.
+Right, that is how Intel and presumably Microsoft are using the
+enqcmd/st64bv0 instruction and how Documentation/arch/x86/sva.rst
+describes it. However, the Arm architecture reference manual
+definition of st64bv0 leaves out any mention of what the device
+does with the PASID or an IOMMU, it only defines a method of
+sending 60 bytes of user registers plus 4 bytes of kernel status
+to an I/O device and atomically return 8 byte result, which is
+very similar to what cpacf and dfltcc do on z/Architecture.
 
-Add xe_res_first_bo_dma() to start a walk over either the list of an
-imported buffer or the sg_table of a buffer's own pages, and use it
-where an imported buffer can turn up: binding to a VM, mapping into the
-GGTT and xe_bo_addr(). The other users of xe_bo_sg() only ever see
-buffers which Xe allocated itself so they are left alone.
+Whether the implementation of the MMIO register space is done in
+the CPU, in EL2/EL3 firmware or on a PCIe device should in theory
+not matter to the OS or the architecture, but I agree that in
+practice there is a significant difference between async operations
+that require an SMMU and a valid PASID and synchronous operations
+that may or may not be fine without one.
 
-An exporter which does not implement map() has no DMA address list to
-give and fails the mapping with -EOPNOTSUPP. Fall back to
-dma_buf_map_sgt() for those, keeping the sg_table in the TTM buffer
-object as before, so that Xe keeps working with every exporter.
+> It would not have been my first guess that you can offload enough useful 
+> work behind a single atomic memory operation without blocking 
+> asynchronous exceptions for an uncomfortably long time, but oh well, 
+> interesting!
 
-Signed-off-by: Alistair Popple <apopple@nvidia.com>
+If you are interested, you can read about "Specialized-Function-Assist
+Instructions" in chapter 26 of the "z/Architecture Principles of
+Operation".
 
----
+>> It is SVA in the sense that there is actual hardware using the
+>> process page table to access its memory transparently, but it is
+>> different from PCI SVA in the way it gets there, in particular
+>> not using ATS or SMMU.
+>
+> I meant that if there _were_ anything asynchronous, the SVA framework 
+> would not help with managing it, since it is rather than point that the 
+> PASID context exists independently of CPU thread scheduling.
+>
+> But now that you've said it, yes, I do firmly think that this is not 
+> "SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
+> it's a CPU component using the CPU MMU to do CPU things; in this case 
+> apparently a clever trick to effectively implement custom data 
+> processing instructions without impinging on the ISA or system register 
+> space ;)
 
-Note it wouldn't be too difficult to remove sg_table usage entirely
-and instead use a dma_shared_buf. However this change is meant as an
-example for how drivers could be switched to the new interface, so I
-haven't done that.
----
- drivers/gpu/drm/xe/xe_bo.c         | 90 +++++++++++++++++++++++++-------------
- drivers/gpu/drm/xe/xe_bo_types.h   | 14 ++++++
- drivers/gpu/drm/xe/xe_ggtt.c       |  2 +-
- drivers/gpu/drm/xe/xe_pt.c         |  4 +-
- drivers/gpu/drm/xe/xe_res_cursor.h | 78 +++++++++++++++++++++++++++++++++
- 5 files changed, 154 insertions(+), 34 deletions(-)
+Huawei's Uacce, Intel's IDXD and presumably Microsoft's accelerator
+in Cobalt have pretty much the same goal, aside from how each one
+gets to the user data:
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 14b71d951659..0a447bd1fe23 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -843,6 +843,35 @@ static int xe_bo_trigger_rebind(struct xe_device *xe, struct xe_bo *bo,
- 	return ret;
- }
- 
-+/* Returns true if an imported dma-buf is mapped as a DMA list or sg_table */
-+static bool xe_bo_dmabuf_mapped(struct xe_bo *bo)
-+{
-+	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-+
-+	return bo->shared_buf ||
-+	       (ttm_bo->type == ttm_bo_type_sg && ttm_bo->sg);
-+}
-+
-+/* Unmap an imported dma-buf if it is mapped */
-+static void xe_bo_unmap_dmabuf(struct xe_bo *bo)
-+{
-+	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-+	struct dma_buf_attachment *attach = ttm_bo->base.import_attach;
-+
-+	if (bo->shared_buf) {
-+		dma_buf_unmap_shared_buf(attach, bo->shared_buf);
-+		bo->shared_buf = NULL;
-+		bo->dma_list = NULL;
-+	} else if (xe_bo_dmabuf_mapped(bo)) {
-+		struct xe_ttm_tt *xe_tt = container_of(ttm_bo->ttm,
-+						       struct xe_ttm_tt, ttm);
-+
-+		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
-+		ttm_bo->sg = NULL;
-+		xe_tt->sg = NULL;
-+	}
-+}
-+
- /*
-  * The dma-buf map_attachment() / unmap_attachment() is hooked up here.
-  * Note that unmapping the attachment is deferred to the next
-@@ -856,37 +885,49 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_object *ttm_bo,
- 			     struct ttm_resource *new_res)
- {
- 	struct dma_buf_attachment *attach = ttm_bo->base.import_attach;
--	struct xe_ttm_tt *xe_tt = container_of(ttm_bo->ttm, struct xe_ttm_tt,
--					       ttm);
-+	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
- 	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
- 	bool device_unplugged = drm_dev_is_unplugged(&xe->drm);
-+	struct dma_shared_buf *shared_buf;
- 	struct sg_table *sg;
- 
- 	xe_assert(xe, attach);
- 	xe_assert(xe, ttm_bo->ttm);
- 
- 	if (device_unplugged && new_res->mem_type == XE_PL_SYSTEM &&
--	    ttm_bo->sg) {
-+	    xe_bo_dmabuf_mapped(bo)) {
- 		dma_resv_wait_timeout(ttm_bo->base.resv, DMA_RESV_USAGE_BOOKKEEP,
- 				      false, MAX_SCHEDULE_TIMEOUT);
--		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
--		ttm_bo->sg = NULL;
-+		xe_bo_unmap_dmabuf(bo);
- 	}
- 
- 	if (new_res->mem_type == XE_PL_SYSTEM)
- 		goto out;
- 
--	if (ttm_bo->sg) {
--		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
--		ttm_bo->sg = NULL;
--	}
-+	xe_bo_unmap_dmabuf(bo);
-+
-+	/* Accept both as the exporter's buffer may be VRAM or system memory */
-+	shared_buf = dma_buf_map_shared_buf(attach,
-+					    DMA_SHARED_BUF_P2P_DMA_LIST |
-+					    DMA_SHARED_BUF_DMA_LIST,
-+					    DMA_BIDIRECTIONAL);
-+	if (!IS_ERR(shared_buf)) {
-+		bo->shared_buf = shared_buf;
-+		bo->dma_list = dma_shared_buf_dma_list(shared_buf);
-+	} else if (PTR_ERR(shared_buf) == -EOPNOTSUPP) {
-+		struct xe_ttm_tt *xe_tt = container_of(ttm_bo->ttm,
-+						       struct xe_ttm_tt, ttm);
- 
--	sg = dma_buf_map_sgt(attach, DMA_BIDIRECTIONAL);
--	if (IS_ERR(sg))
--		return PTR_ERR(sg);
-+		/* Fall back to an sg_table for legacy exporters */
-+		sg = dma_buf_map_sgt(attach, DMA_BIDIRECTIONAL);
-+		if (IS_ERR(sg))
-+			return PTR_ERR(sg);
- 
--	ttm_bo->sg = sg;
--	xe_tt->sg = sg;
-+		ttm_bo->sg = sg;
-+		xe_tt->sg = sg;
-+	} else {
-+		return PTR_ERR(shared_buf);
-+	}
- 
- out:
- 	ttm_bo_move_null(ttm_bo, new_res);
-@@ -1749,12 +1790,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
- 
--		if (ttm_bo->type == ttm_bo_type_sg && ttm_bo->sg) {
--			dma_buf_unmap_sgt(ttm_bo->base.import_attach,
--					  ttm_bo->sg,
--					  DMA_BIDIRECTIONAL);
--			ttm_bo->sg = NULL;
--			xe_tt->sg = NULL;
-+		if (xe_bo_dmabuf_mapped(bo)) {
-+			xe_bo_unmap_dmabuf(bo);
- 		} else if (xe_tt->sg) {
- 			dma_unmap_sgtable(ttm_to_xe_device(ttm_bo->bdev)->drm.dev,
- 					  xe_tt->sg,
-@@ -1863,15 +1900,7 @@ static void xe_ttm_bo_delete_mem_notify(struct ttm_buffer_object *ttm_bo)
- 	 * Object is idle and about to be destroyed. Release the
- 	 * dma-buf attachment.
- 	 */
--	if (ttm_bo->type == ttm_bo_type_sg && ttm_bo->sg) {
--		struct xe_ttm_tt *xe_tt = container_of(ttm_bo->ttm,
--						       struct xe_ttm_tt, ttm);
--
--		dma_buf_unmap_sgt(ttm_bo->base.import_attach, ttm_bo->sg,
--				  DMA_BIDIRECTIONAL);
--		ttm_bo->sg = NULL;
--		xe_tt->sg = NULL;
--	}
-+	xe_bo_unmap_dmabuf(bo);
- }
- 
- static void xe_ttm_bo_swap_notify(struct ttm_buffer_object *ttm_bo)
-@@ -3453,8 +3482,7 @@ dma_addr_t __xe_bo_addr(struct xe_bo *bo, u64 offset, size_t page_size)
- 	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
- 		xe_assert(xe, bo->ttm.ttm);
- 
--		xe_res_first_sg(xe_bo_sg(bo), page << PAGE_SHIFT,
--				page_size, &cur);
-+		xe_res_first_bo_dma(bo, page << PAGE_SHIFT, page_size, &cur);
- 		return xe_res_dma(&cur) + offset;
- 	} else {
- 		struct xe_res_cursor cur;
-diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
-index 8ec4a01a0092..7e5376ec5901 100644
---- a/drivers/gpu/drm/xe/xe_bo_types.h
-+++ b/drivers/gpu/drm/xe/xe_bo_types.h
-@@ -17,6 +17,8 @@
- #include "xe_device_types.h"
- #include "xe_ggtt_types.h"
- 
-+struct dma_addr_list;
-+struct dma_shared_buf;
- struct xe_device;
- struct xe_mem_pool_node;
- struct xe_vm;
-@@ -39,6 +41,18 @@ struct xe_bo {
- 	struct xe_bo *parent_obj;
- 	/** @dma_buf: Imported dma-buf ref to keep its resv alive. */
- 	struct dma_buf *dma_buf;
-+	/**
-+	 * @shared_buf: Mapping of an imported dma-buf when it is mapped as a
-+	 * DMA address list, NULL otherwise. Buffers from legacy exporters are
-+	 * mapped as an sg_table stored in the TTM buffer object instead.
-+	 * Protected by the BO dma_resv.
-+	 */
-+	struct dma_shared_buf *shared_buf;
-+	/**
-+	 * @dma_list: DMA addresses of @shared_buf, NULL if @shared_buf is NULL.
-+	 * Protected by the BO dma_resv.
-+	 */
-+	const struct dma_addr_list *dma_list;
- 	/** @flags: flags for this buffer object */
- 	u32 flags;
- 	/** @vm: VM this BO is attached to, for extobj this will be NULL */
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-index b7c55dc8a0bb..21ea116a5f1c 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.c
-+++ b/drivers/gpu/drm/xe/xe_ggtt.c
-@@ -741,7 +741,7 @@ static void xe_ggtt_map_bo(struct xe_ggtt *ggtt, struct xe_ggtt_node *node,
- 	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
- 		xe_assert(xe_bo_device(bo), bo->ttm.ttm);
- 
--		for (xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &cur);
-+		for (xe_res_first_bo_dma(bo, 0, xe_bo_size(bo), &cur);
- 		     cur.remaining; xe_res_next(&cur, XE_PAGE_SIZE))
- 			ggtt->pt_ops->ggtt_set_pte(ggtt, end - cur.remaining,
- 						   pte | xe_res_dma(&cur));
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index aeeac0f1ab83..b745de5210df 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -887,8 +887,8 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
- 			xe_res_first(bo->ttm.resource, xe_vma_bo_offset(vma),
- 				     xe_vma_size(vma), &curs);
- 		else
--			xe_res_first_sg(xe_bo_sg(bo), xe_vma_bo_offset(vma),
--					xe_vma_size(vma), &curs);
-+			xe_res_first_bo_dma(bo, xe_vma_bo_offset(vma),
-+					    xe_vma_size(vma), &curs);
- 	} else if (!range) {
- 		curs.size = xe_vma_size(vma);
- 	}
-diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
-index c3a037e5f34e..9fa7f8524ea4 100644
---- a/drivers/gpu/drm/xe/xe_res_cursor.h
-+++ b/drivers/gpu/drm/xe/xe_res_cursor.h
-@@ -24,6 +24,7 @@
- #ifndef _XE_RES_CURSOR_H_
- #define _XE_RES_CURSOR_H_
- 
-+#include <linux/dma-buf.h>
- #include <linux/scatterlist.h>
- 
- #include <drm/drm_pagemap.h>
-@@ -57,6 +58,8 @@ struct xe_res_cursor {
- 	struct scatterlist *sgl;
- 	/** @dma_addr: Current element in a struct drm_pagemap_addr array */
- 	const struct drm_pagemap_addr *dma_addr;
-+	/** @dma_range: Current range of a struct dma_addr_list */
-+	const struct dma_vec *dma_range;
- 	/** @mm: Buddy allocator for VRAM cursor */
- 	struct gpu_buddy *mm;
- 	/**
-@@ -93,6 +96,7 @@ static inline void xe_res_first(struct ttm_resource *res,
- {
- 	cur->sgl = NULL;
- 	cur->dma_addr = NULL;
-+	cur->dma_range = NULL;
- 	if (!res)
- 		goto fallback;
- 
-@@ -172,6 +176,21 @@ static inline void __xe_res_sg_next(struct xe_res_cursor *cur)
- 	cur->sgl = sgl;
- }
- 
-+static inline void __xe_res_dma_list_next(struct xe_res_cursor *cur)
-+{
-+	const struct dma_vec *range = cur->dma_range;
-+	u64 start = cur->start;
-+
-+	while (start >= range->len) {
-+		start -= range->len;
-+		range++;
-+	}
-+
-+	cur->start = start;
-+	cur->size = range->len - start;
-+	cur->dma_range = range;
-+}
-+
- /**
-  * __xe_res_dma_next() - Advance the cursor when end-of-segment is reached
-  * @cur: The cursor
-@@ -222,11 +241,61 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
- 	cur->remaining = size;
- 	cur->size = 0;
- 	cur->dma_addr = NULL;
-+	cur->dma_range = NULL;
- 	cur->sgl = sg->sgl;
- 	cur->mem_type = XE_PL_TT;
- 	__xe_res_sg_next(cur);
- }
- 
-+/**
-+ * xe_res_first_dma_list - initialize a xe_res_cursor with a DMA address list
-+ *
-+ * @list: DMA address list of an imported dma-buf to walk
-+ * @start: Start of the range
-+ * @size: Size of the range
-+ * @cur: cursor object to initialize
-+ *
-+ * Start walking over the range of allocations between @start and @size.
-+ */
-+static inline void xe_res_first_dma_list(const struct dma_addr_list *list,
-+					 u64 start, u64 size,
-+					 struct xe_res_cursor *cur)
-+{
-+	XE_WARN_ON(!list);
-+	XE_WARN_ON(start + size > list->size);
-+	cur->node = NULL;
-+	cur->start = start;
-+	cur->remaining = size;
-+	cur->size = 0;
-+	cur->dma_addr = NULL;
-+	cur->sgl = NULL;
-+	cur->dma_range = list->ranges;
-+	cur->mem_type = XE_PL_TT;
-+	__xe_res_dma_list_next(cur);
-+}
-+
-+/**
-+ * xe_res_first_bo_dma - initialize a xe_res_cursor with the DMA addresses of
-+ * a buffer object
-+ *
-+ * @bo: buffer object to walk, which must not be in VRAM or stolen memory
-+ * @start: Start of the range
-+ * @size: Size of the range
-+ * @cur: cursor object to initialize
-+ *
-+ * Start walking over the range of allocations between @start and @size.
-+ * Walks the DMA address list of an imported dma-buf if it is mapped as one
-+ * and the sg_table of the buffer object otherwise.
-+ */
-+static inline void xe_res_first_bo_dma(struct xe_bo *bo, u64 start, u64 size,
-+				       struct xe_res_cursor *cur)
-+{
-+	if (bo->dma_list)
-+		xe_res_first_dma_list(bo->dma_list, start, size, cur);
-+	else
-+		xe_res_first_sg(xe_bo_sg(bo), start, size, cur);
-+}
-+
- /**
-  * xe_res_first_dma - initialize a xe_res_cursor with dma_addr array
-  *
-@@ -255,6 +324,7 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
- 	cur->dma_addr = dma_addr;
- 	__xe_res_dma_next(cur);
- 	cur->sgl = NULL;
-+	cur->dma_range = NULL;
- 	cur->mem_type = XE_PL_TT;
- }
- 
-@@ -296,6 +366,12 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
- 		return;
- 	}
- 
-+	if (cur->dma_range) {
-+		cur->start += size;
-+		__xe_res_dma_list_next(cur);
-+		return;
-+	}
-+
- 	switch (cur->mem_type) {
- 	case XE_PL_STOLEN:
- 		/* Just advance within the contiguous region. */
-@@ -339,6 +415,8 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
- 		return cur->dma_start + cur->start;
- 	else if (cur->sgl)
- 		return sg_dma_address(cur->sgl) + cur->start;
-+	else if (cur->dma_range)
-+		return cur->dma_range->addr + cur->start;
- 	else
- 		return cur->start;
- }
+- Intel and Microsoft use SVA with a shared hardware workqueue,
+  passing the PASID of the running process through enqcmd/st64bv0.
+- Huawei and AMD use dedicated workqueues, with the PASID
+  configured in the hardware by the kernel driver, using
+  movdir64b/st64b stores instead of enqcmd/st64bv0.
+- IBM shares the CPU's page tables and TLB, which indeed is a
+  bit like how the Cell SPE worked. This one is strictly
+  synchronous while the SPE is asynchronous on the hardware side
+  (spufs makes it appear synchronous to the user to simplify
+  the kernel interface).
+- Arm CLA like IBM uses the CPU TLB, but this one does attempt
+  to do it asynchronously, and using plain MMIO instead of
+  st64bv0.
 
--- 
-2.54.0
+So there are at least three dimensions in this:
 
+a) MMIO store vs enqcmd/st64bv0 transactions
+b) IOMMU vs CPU TLB
+c) synchronous vs asynchronous
+
+My goal for the enabling st64bv0 was to keep the arch/arm64
+code portable and make it work the same for all combinations,
+but that means it has to interact with drivers/iommu/iommu_sva.c
+for Microsoft's code to work, and I ended up with the SVA
+code in charge of dealing with the non-IOMMU side.
+
+In IBM's case it would be sufficient to just always enable
+st64bv0 support for all processes, but that would mean
+that the arch/arm64 core code has to know (a little bit)
+about device driver details.
+
+Maybe splitting iommu_sva_bind_device() into two functions
+would help here? This way we can allocate a pasid for the
+Intel, Microsoft, Huawei and AMD drivers but not IBM, and
+enable enqcmd/st64bv0 for Intel, Microsoft and IBM but
+not Huawei and AMD. I tried this originally, but struggled
+to come up with a good representation of the task's
+combined pasid/st64bv0 state in current->mm->iommu_mm
+or elsewhere without introducing awkward corner cases if
+you have have both in the same task.
+
+       Arnd
