@@ -1,110 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980571;
-	b=eO3k2ObaqCOBcMN4uilShsMklGGj8yEvXAYkKkFNyroBmXvOcQDAdlcYxKPpajkVTQVD
-	 PmLqRZcyLWRwmOHlE71jkOn6MIifICi6zbZNS+xrRUsu97Foyr5zuR8vWtT2LXW7BS9nI
-	 LXD11ia2gpXslIUuhleNay2pU5h5ZLlJBiEl7lRfwbIzy3XispAxxYiDuwge8kcL/sodM
-	 qf9yMPYRVsmp0jI2INAkR62zjTkKCpVJDLXyn9SBR1KFaPij29epsq+db9VA+Az8xJBno
-	 EOFDMczwy5Ak7slL0PeDdWQgharZ83y77BT6zzDu02xYLFdzKwxOhG89OjtUqpA8N+A==
+	t=1796980639;
+	b=TC61/raVV0oJPazs5e6ryouzWuVbYLpaKUyg1Kbs9oCzYUa1cjk7zHmITBA13H7lKNtO
+	 PBW+DdpfgQqonLjvy0/q4tGFvONUQ8gqWYCcMwAvzNcuY9bp43LWF3KJpIFd27CqDfCav
+	 J3vaLtC2QJj5S67FddMgSN5V/wuOlL14IPLxM76/SoOAcl9EYmOD0D1SHivaGflPV1kgG
+	 TkraNx6m8btWvpd8aMsSOM5qmshzvhtdhaNKANbbnsMlMCabYus5ZA7DWrkSaUeINT/qw
+	 Zray8WBsL97h3wdMJ9JbKLUxGu4cAxVcPsqLkfYmcYpU1Jp68s6stUItSSIUvXY5fVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980571;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=;
-	b=q7atLtPZZT7n2P4JGbjpYL8+AHW0dPVE4100n5L4DM9D6BRyRtZI+hXfU3TLtxGTjBJM
-	 fIGJHh4PRhu+JglNiGGxvmLnWIbOP02ww1oGVVh58jcqY6bkLpLvynpdu+PFbe9yDaVu/
-	 s8D9RHepZgJzcNYt+5+2XivOF6jzxbIqT5YhVe1tpZBOTvLubDgEW2dIvb+/QnvVPgFXu
-	 AxWLE58httnG8k9jECGAjFqixPHm0+SFg38QRqHc3kj++dABObLNenvA1Ws5DL1EvUUfq
-	 JJv6LHgxcMd4I+EywMe30mezoGvVFVAoKW7JxQX0aupKLtN2CYF8SqIt3ddZkEAQX6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980639;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Organization:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=F6iwOAkBDRHLTS5tLNK3iGjwFDKvxY999IKu8IJ9jOc=;
+	b=EYJ59N+2wvfrXPTBuxydzXnzDh+8vLNAa1GfKf0oug9g2Jt1fS4CqsuZnoMk/s0+gNYy
+	 ol9Fxa0pLfSP4ipqMTK8u0tNErxfI2KT0MFCqn9sojPkXDbj8ubFz/CqDlEVAA94FsO0Z
+	 yxfLMRRqVo2/eVXOjr+sts/bLURvfZcSgIOevaMLQEbfrkKG7K8ScbwIFNd3d68cV/VAq
+	 7i+qHSzFxZukRbLNPl64sM5AeTnirTmOKthEumO3Q8WSRjZiy1rE8qd3r661+jkiCl/gL
+	 cjgqRJRoIF3qvfZIE3IrqONZxXwPnmKlPjMutYeVYiwgMbXwAGLIv7l84fXdnNPAMZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="R0jzBy/7";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JXSX7iHR;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wkq3ewXV;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B78606A31A
-	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 09:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B78606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473EC606A31D
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 09:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R0jzBy/7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JXSX7iHR
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 8482B1400235
-	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 04:16:09 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 04:16:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796980562;
-	 x=1797066962; bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=; b=
-	R0jzBy/7Dvn2wMjgyFQiCksfynp/ZRV1a3uofctCjOmRMbr0kQAey4Pp0LUbwAIO
-	7aspY8ZseSkJ2XdoXI9UwbogNNpc6bj+v1SlJJK5t1s1DjOuQAMOw3IwTGkLons0
-	JkzRgV1ouqWPF3VE20HjNWdyLcHTea9gGIzaB8FXtV7nr1OX9sC4ytFysOrnuGca
-	4rr5qc3QmgScrv9mtvhSejeBQIk+WNPWtRxFkU6gBsgW09BE9sDHi+RMxXwu5DMh
-	FWuMNUkXI4718Yg2OQmW6q/MbSnIaGKjckmVvqgtecC7E1GlP/LqGYgu63Ui0I9n
-	OLv3XydazhGosCXYm4dtPg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796980562; x=
-	1797066962; bh=WHVRWMXFCPGRG1B4D1yAV61WUY1pEMQ84kNKC1FoDjs=; b=J
-	XSX7iHRcO7/g6pDAEAqyGNK8/3Dr7ryKkjhE1+gqD/lM7w6QszUhQ174FLCgo4Yj
-	jaBRG+9vBRzoUNdzFpn9RgkMH5d13mQsIurOUFwfwn7WI/YaBCyzA60S1OB5d3yg
-	I4/lS13hDlkaq5fWBqiKvs9lqlo9Uu/5GN4JJ3e23Qwza+xvJdqYIY2nN5aZkYzO
-	Qek08PAFhYZKGsSVud5xPhGs5oYXiJiVhXt0sV7vt1XYvdWgohTTZN31vR5IOxfn
-	RrqEawoz+6VUrmn8FGZyCvDb4j8FlKqaPKmB127vGH9maewT1Y4wmH1/cxiXEjyM
-	SI7ELUJ3/BknB0erzH2Qg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796980562; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+; rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:ODCXSuRE//2cJXzu8Pz1DkxgtjnBUCcL3CFylC858IQqwp6
-	mcQ5Ws6Mg6jnwEh4v/Tn0HCmS3tasmG6/vro+Km3tQ8D/pH2V9A1NChe4zgvf6pq
-	xotb3kQVU/4DBXc17gjqTRtlkqKEOGY1diUDXTd970oEl7FecLqjKhmfrmZ/Fxxb
-	GoysGIco1QswDZY5MUhiemH1ameXoBmJmGmcxg/kOysp691/T8qw++c8Wzf7LA4p
-	vuK8NOLjEGghd0siDC94PabOLPr4M0WLY9Atzrl3hf0ZTJ5IBeRN7QxY1lRNGfbE
-	XlNcUCw/js190Ik5i+VBP4TKv/7LKlqoD7CAvQQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:iRUFIFWxk1j1lVr7QwY473Yq/2enXVUlNbN144w/MlQ=:O5t6BSb7FU3/M5921/CXEXNp+nGj77NKCeugrrIXfyo=;
-X-ME-Sender: <xms:Tb8ba7eBOLPjr0LEbPLsmqQchJj2yqAe7cmJL5w6tZ8S7gpNL19qqQ>
-    <xme:Tb8ba8B43DVnjbv7Y9KQG7zmAkdAP8ruaiWDwAmqdho07KI8pjKgI0rAArygF50Ve
-    PLgjJ9C880dfLorzQ8yq7vWo1KohfGs90BN7XhpNHwVKfLGbgP2LpXW>
-X-ME-Proxy-Cause: dmFkZTEZMYCr9LdAe5mmvVqPcbxmo2ZfziC8Ad37TpnhYvFFGskf+OC0MHtSemQYQNFEIE
-    lwM9wMtMzwAHs+rZqzNZBvNuP4O/jHg1ngfNkabUmmn4JkdDTJ1IUvAgOJffXBLC1NyqV0
-    DPgYrBfeN/WgY80W82noXMHhnwk5u/fwIZlYAhLrqwHqfo9Ur/vDdezFR2LRU1FK5sC8Fg
-    UyrqYetiAP+KAe23yGeEK1n+au+KnP8rkRT4/DXQLEtgmLA7mW2BGRhjWgl45VAKSMtvfL
-    VeXnSmCf+nQlZ5ALFXIrOebcT1X6GChU+i3z/TfU0P8a2zN6yyLiwSrr7kCuULZ+ulg7tG
-    aCXQCs6YbEp3qngJ5YlZE6wXqnnPYWtkN3r5kYmx931t1cngHf19B9mbIfleMUlpCgeZo0
-    zESq7nLd/by51Jem6PMIs3Bbi+JQEfD9/Y/45RT1cqFI6TNaaJUWetunRLpP6PK2Z8M87n
-    WXyBCbzVjnV6zgIpTG1Rv2zt9ZfEJ4qGJpW04ZvSQO+jhkg1shBpMW2LLfvgnrXxWQOSx1
-    9qQlZf2sQT0InZFX3IbdlWloT6HOXUM2qLrV5tw/Iv2n93JKLURt/222YSfd0ot/aA4C2J
-    CB+28TE/rMs7EDv94P+IqSwFmYG1WrZ+54LR/Dg4i3kgvTVQ5YFSZQkyZu1g
-X-ME-Proxy: <xmx:T78ba2WDlQJfKAPPZAIIRWZO3csq3odlwI-8aZxRqqT9tY28JSGhsw>
-    <xmx:T78ba9SId0fkvc9I_9iWrhjtkYWzB-law4_yyc_ZGjRd-zl94ehvMA>
-    <xmx:T78baxBtA9s4FUTVvkFLNI2_1R6gJjEkvNyRmeATzjZc4S_g3zuDEA>
-    <xmx:T78ba4RrWlwa6U3qSCTVfwIFoiuMp0r3MsSMx_tFsWPPWuuYBewRsw>
-    <xmx:Ur8ba8J6z74A9qGQ_Xu0QG3zrsxTdURSP1DXHDCEXsafv_tKpd-03hGB>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E57D832A009C; Fri, 11 Dec 2026 04:15:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wkq3ewXV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796980640; x=1828516640;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=F6iwOAkBDRHLTS5tLNK3iGjwFDKvxY999IKu8IJ9jOc=;
+  b=Wkq3ewXV8Q0Fy+yP7wdpjpaHBWrdHMFzwZdEfZhcMo20EeJpHIFKjWRP
+   D5bWtHJXkx/sI6hqfVG24iA0tq0q/Czlc13mu51aYUjed4w6fAIGKCgHP
+   asmA0RwztOPtCh2ZgncC3JLEOKv1804uAL00+h0PhscYBajQaH+t00P1r
+   BBJaTiPKNtlPMOU2jGNlnbFZPM+ZKWjN/qqpoFj99OviE1EulR9IfgIpc
+   PuObL1YfZN8dXR/Co9BjgXisSt4fK+JlhBpis/VEKdmXsxTn7fjp2A/yx
+   IBxLEFgGj/r2XURtqbDxYjqzntOx9YY94KCiZK3gIGAcaxqAPl1QmWFZb
+   w==;
+X-CSE-ConnectionGUID: 5jzrRlY6Qrab+7fyFblg1w==
+X-CSE-MsgGUID: tbONpxdNSAye76UEF+3jpw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6007181"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6007181"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:17:19 -0800
+X-CSE-ConnectionGUID: ylZPUTV7T+qcEU8TUbqnsw==
+X-CSE-MsgGUID: kkDhY6CiSoOg+QbcV8BdAg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="16003824"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.175]) ([10.245.244.175])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:17:11 -0800
+Message-ID: <429082c4b6a5f340439c77b864eb01df518cec56.camel@linux.intel.com>
+Subject: Re: [PATCH 00/17] dma-buf: Introduce dma_shared_buf and
+ dma_addr_list to replace sg_table
+From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+To: Alistair Popple <apopple@nvidia.com>, Karol Wachowski	
+ <karol.wachowski@linux.intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ Christian =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Philipp
+ Stanner <phasta@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Rodrigo Vivi	 <rodrigo.vivi@intel.com>, Matthew
+ Brost <matthew.brost@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon
+ Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, "Gustavo A. R.
+ Silva" <gustavoars@kernel.org>, Alex Williamson <alex@shazbot.org>, Kevin
+ Tian <kevin.tian@intel.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
+ Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org, 
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hardening@vger.kernel.org, kvm@vger.kernel.org,
+ iommu@lists.linux.dev,  Alexey Kardashevskiy	 <aik@amd.com>, Mina Almasry
+ <almasrymina@google.com>, Baolu Lu	 <baolu.lu@linux.intel.com>,
+ chaitanyak@nvidia.com, Dongwon Kim	 <dongwon.kim@intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, 	jhubbard@nvidia.com, Karl Mehltretter
+ <kmehltretter@gmail.com>, Vivek Kasireddy	 <vivek.kasireddy@intel.com>, Xu
+ Yilun <yilun.xu@linux.intel.com>, 	zhipingz@meta.com, Danilo Krummrich
+ <dakr@kernel.org>, Vinod Koul	 <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, dmaengine@vger.kernel.org
+Date: Fri, 11 Dec 2026 10:17:08 +0100
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+Organization: Intel Sweden AB, Registration Number: 556189-6027
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -114,134 +103,27 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AxCIM4loqCzg
-Date: Fri, 11 Dec 2026 10:15:14 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Robin Murphy" <robin.murphy@arm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
- "Will Deacon" <will@kernel.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Hendrik Brueckner" <brueckner@linux.ibm.com>,
- "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-Message-Id: <ee8f0dc0-08d6-43d4-99a4-6346f4d3f0cf@app.fastmail.com>
-In-Reply-To: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-4-svens@linux.ibm.com>
- <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
- <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
- <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator driver
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026, at 19:16, Robin Murphy wrote:
-> On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
->> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
->>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
->>>
->>> As far as the rest of the driver goes, the lack of any kind of
->>> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
->>> out-of-context while the accelerator is... accelerating? Certainly not
->>> SVA, that's for sure.
->> 
->> The st64bv0 instruction in this case is safe because it is executed
->> synchronously and there are no background memory accesses once the
->> instruction is completed.
->
-> OK, then it would be nice if the patch made that clear. For all I know 
-> the payload of the ST64 might just be some source and destination buffer 
-> addresses and the return value signifies "you are number 37 in the 
-> queue, I'll have your result in 5 minutes."
+Hi, Alistair.
 
-Right, that is how Intel and presumably Microsoft are using the
-enqcmd/st64bv0 instruction and how Documentation/arch/x86/sva.rst
-describes it. However, the Arm architecture reference manual
-definition of st64bv0 leaves out any mention of what the device
-does with the PASID or an IOMMU, it only defines a method of
-sending 60 bytes of user registers plus 4 bytes of kernel status
-to an I/O device and atomically return 8 byte result, which is
-very similar to what cpacf and dfltcc do on z/Architecture.
+On Fri, 2026-12-11 at 19:31 +1100, Alistair Popple wrote:
+> This series is a continuation and rework of the DMA-buf mapping types
+> series based on feedback from the DMA-buf maintainers.
+>=20
+> It aims to allow removing sg_table usage from dma-buf whilst also
+> removing the private interconnect hack in iommufd. This also allows
+> iommufd to map other dma-bufs. The aim of this initial version is to
+> gather further feedback on the design direction.
+>=20
+> It is a simplification of the dma mapping types series [1]. Instead
+> of
+> trying to solve both the data-type and buffer placement problem in a
+> single series it focusses on the data-types and the usage model for
+> those. Buffer placement can be dealt with at a later time.
 
-Whether the implementation of the MMIO register space is done in
-the CPU, in EL2/EL3 firmware or on a PCIe device should in theory
-not matter to the OS or the architecture, but I agree that in
-practice there is a significant difference between async operations
-that require an SMMU and a valid PASID and synchronous operations
-that may or may not be fine without one.
+Does this mean that any interconnect negotiation and re-negotiation is
+intended to bolted on top of this if implemented? That is, included in
+"Buffer placement" in the above sentence?
 
-> It would not have been my first guess that you can offload enough useful 
-> work behind a single atomic memory operation without blocking 
-> asynchronous exceptions for an uncomfortably long time, but oh well, 
-> interesting!
-
-If you are interested, you can read about "Specialized-Function-Assist
-Instructions" in chapter 26 of the "z/Architecture Principles of
-Operation".
-
->> It is SVA in the sense that there is actual hardware using the
->> process page table to access its memory transparently, but it is
->> different from PCI SVA in the way it gets there, in particular
->> not using ATS or SMMU.
->
-> I meant that if there _were_ anything asynchronous, the SVA framework 
-> would not help with managing it, since it is rather than point that the 
-> PASID context exists independently of CPU thread scheduling.
->
-> But now that you've said it, yes, I do firmly think that this is not 
-> "SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
-> it's a CPU component using the CPU MMU to do CPU things; in this case 
-> apparently a clever trick to effectively implement custom data 
-> processing instructions without impinging on the ISA or system register 
-> space ;)
-
-Huawei's Uacce, Intel's IDXD and presumably Microsoft's accelerator
-in Cobalt have pretty much the same goal, aside from how each one
-gets to the user data:
-
-- Intel and Microsoft use SVA with a shared hardware workqueue,
-  passing the PASID of the running process through enqcmd/st64bv0.
-- Huawei and AMD use dedicated workqueues, with the PASID
-  configured in the hardware by the kernel driver, using
-  movdir64b/st64b stores instead of enqcmd/st64bv0.
-- IBM shares the CPU's page tables and TLB, which indeed is a
-  bit like how the Cell SPE worked. This one is strictly
-  synchronous while the SPE is asynchronous on the hardware side
-  (spufs makes it appear synchronous to the user to simplify
-  the kernel interface).
-- Arm CLA like IBM uses the CPU TLB, but this one does attempt
-  to do it asynchronously, and using plain MMIO instead of
-  st64bv0.
-
-So there are at least three dimensions in this:
-
-a) MMIO store vs enqcmd/st64bv0 transactions
-b) IOMMU vs CPU TLB
-c) synchronous vs asynchronous
-
-My goal for the enabling st64bv0 was to keep the arch/arm64
-code portable and make it work the same for all combinations,
-but that means it has to interact with drivers/iommu/iommu_sva.c
-for Microsoft's code to work, and I ended up with the SVA
-code in charge of dealing with the non-IOMMU side.
-
-In IBM's case it would be sufficient to just always enable
-st64bv0 support for all processes, but that would mean
-that the arch/arm64 core code has to know (a little bit)
-about device driver details.
-
-Maybe splitting iommu_sva_bind_device() into two functions
-would help here? This way we can allocate a pasid for the
-Intel, Microsoft, Huawei and AMD drivers but not IBM, and
-enable enqcmd/st64bv0 for Intel, Microsoft and IBM but
-not Huawei and AMD. I tried this originally, but struggled
-to come up with a good representation of the task's
-combined pasid/st64bv0 state in current->mm->iommu_mm
-or elsewhere without introducing awkward corner cases if
-you have have both in the same task.
-
-       Arnd
+Thanks,
+Thomas
