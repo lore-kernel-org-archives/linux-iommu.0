@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001712;
-	b=BWxDopQvUvhLxEP2MDuKHaIXPlKNxz3z9lToayP95AAfENkoYKk1edvDx2LhiuedBRbW
-	 xeoVT05W/R4Y5bprz/XSy7N1R1iAjI639URpAkgYYDSoXuOpp1+oKR+LolRdP+ZYGsmIh
-	 p0fnvpM1wS7DnCxNJjw1hQYNleEHYYqOsHFP2DOxUW5m/UuNikVgxvAh5SZ3BIWO6WH+b
-	 SBP9kIYyD1ue2tIJJZkKah90eYMOHq72SgoKhF/+lEMhIBAQPryLhpyoHzyhGJTFlWKTi
-	 N3yoZjZ+FaHeTjBm0GAVL6/BQPcJuUHPr8yLUSSaRb1tSfTb/x/Fe9mpAzDkE/kQGzg==
+	t=1797002118;
+	b=NE90fpE03YEoeV0BdxKzXHuOtlpKBaJAkLZFcEn4fxfQGv4ek0uOEbL/69GC6Ms2Lohj
+	 a8zcR5uQlxpx0fYWBlx5v3RWRt3ad6UoGSs2w3O0T+yaVRR3ox2ebm8tZL1q3OfdnEwB2
+	 AyDjhRv0lZnpt7gHS+U2vbDekL/OC6NsWN6ksZ/Re0kcLNG3nRJFGrPIxBQ4Kj/VwaBcB
+	 f6buWaXjFPjg8zSugsH38yHepCcPxmIk5paUeAWImn0FLoMQHCFll2NLTSMR3m/xAKN+p
+	 VFFPGQI04Lnu9NjMGXtvQTodEzQzNwSJcqs2A6Q4F3Kqhjzb+RCtcwkgwSuWDzWChGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001712;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+LBj5n3BEMNcW2WS6l/t49Y1iOdna1oViV01HgG2wx4=;
-	b=OnC6wZINr6K3JigcOeCo1LzGi+Rf+5qfFz3o/HRNKaS00psfn092xwLaRkMF2Se2x/JZ
-	 vyt5cTQaST+YiwvUT0aAhmOCDwRyytdcdnf0+w006g87+RembW1v9z2sbDxVbluoPwQtJ
-	 nVK1lhPGtYpT1Bt5xpMJLdpcUGHqQBNDT8ZLSEUh+3mvYMfIoA1UOYUeVTY2gA/lf23di
-	 oMMR/ccPQz30uB2OeaIJOgDfXFmwzJL6ekpZXUsT3xjD1B7YgTR0gCQOls5bJde6mU2C+
-	 FhwepXGUmg9fhd8f3ZbXpEP+0//WcZlTGUuauhkePUIYSn5sk2/jXhl0WM0y2yK7HdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002118;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oZTPkOyASglDiZKPgQrfJyxg5BRGxc9Wf2boL1vXeJc=;
+	b=mHBWEURFpwpVkcWaVA7o+yVsxHgaLszRlCwYElEDlQokqbMPmcMfIy0+3cwmI2fTrihl
+	 MchxjXFsHSCKlG2/ENHJc2cB5TuKl5Jm7KwFyOf3oSOVusVsXTIexxt6dDNKCUuN1Oav7
+	 wx66eNb+lA0GVD2FLdlsDnPkKLxN6j48Ig/qeOJpl4pkNwqQ1D3XtQD0nOisfxerWCTGl
+	 x8FKhJTcaKTLV49NI1x7xJWZ76dKVQ//j61NdBt/LUhAQxOv/N0HvgkCcMtuZU4TpiJ8q
+	 9afA4KtkVftRyVmECps48rnIcu/IgOaSaBulFWG6/JQnfmelTfEJSoX3tRz5IqqdJDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rt8FUZxi;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F0C4606A327;
-	Fri, 11 Dec 2026 15:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F0C4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kwbiIyri;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623D0606A32D
+	for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 15:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 623D0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rt8FUZxi
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1AC0F1476;
-	Fri, 11 Dec 2026 07:08:27 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7A87D3F7B4;
-	Fri, 11 Dec 2026 07:08:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797001709; bh=cS/2V5J6Rl3yBfgvMysPeaEtZkejC18k403V2nPX+u4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Rt8FUZxiFHfXMQesQBfXBUrSHDHY53sxF7DFSRGKKzf4Zk+xtXDfhtyJdBPNT4RQw
-	 /gbumeJZRktDaIGdrgqSWRQ5Lvy9ISVRrRWoxPdlnmLRIOlgCEA/e4iD9ssneiKuh4
-	 0q9EWh9CkfcskEkd+0zBkcs/Agx5BAoh3iYGJijA=
-Message-ID: <197ca584-4470-4646-9ecf-9704d5bd98b3@arm.com>
-Date: Fri, 11 Dec 2026 15:08:26 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kwbiIyri
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so757305a91.3
+        for <iommu@lists.linux.dev>; Fri, 11 Dec 2026 07:15:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797002117; x=1797606917; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oZTPkOyASglDiZKPgQrfJyxg5BRGxc9Wf2boL1vXeJc=;
+        b=kwbiIyriCOwqZ5c+8CJM8hqxqOMNq1IsUgv8YZ3tZyarnEWIwieQt7rokzwxa/qfXT
+         yq37gq/OmTORgQUsLL4q61fjQxdIBWr043EKQrLNKinwM5ZYx+eo/rVCr7hwxt6z7Kho
+         GUckDWM4sszqAFpgrjHQL3kWBXE1olMdZG0ovO5mHZcQqvXBFRPgE9PJaQpdhHYNpIAt
+         3/I6I1sgtRHDOhe2Nlcj4AaYmYoXvfwkQu8yza3fbIElnwT728aBHSvYjBpt90IT658B
+         z1N2BBvLw6QlL7dMX4+9ABb4r6JhTxuL2p1Y4FfVC28B1qachNq0skSD1cDQUvZjuSqB
+         smEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797002117; x=1797606917;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oZTPkOyASglDiZKPgQrfJyxg5BRGxc9Wf2boL1vXeJc=;
+        b=2FfHR7owL1CcjKZqimSCqbvcNOn40Anp4avByrz5658qVBLOp1mMoZmjm+gQ1ko9xo
+         /jdpP7JDj77eqoXQjbK++Ntr1HnpuVxKjLwh0+N+ctOKkwhjBxOR2KVqpWX7owOE3Lxv
+         lmaY6GMtJoyW16VArkx/lt5V6KWKXm3kIUedylbb9r1Smyyu8RKSxHPyJAo+8T5dVNlu
+         j6wmS0SU3HKpSIxyMxvLdqqGFlm0P8CGbevqeD17sw1hKwFV5Q0W+7b/mzlhhC1bdcSk
+         eZ8a/4E+vgdp4EWDLETwEPImtnEIdat2DOEf1YLmKvV1YHhp+eYC4kPYFGH1vA8ORl3O
+         M8Nw==
+X-Forwarded-Encrypted: i=1; AL+hErHgsZEH6IErYnoOPcgKFzpUd6xHJ88PNdFIhG/1ewjFRfHSVdrDkWTUfnEWqt6dtDEBQVtMhA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGjk0Skeh9VHtHsz+WdtsbjDksq7LbFYqlK5if15ud1H9zuScVz
+	Gae8Hc1xlmVq/xmMRg1FUbF+vNk5iutRrhM6+iS+WduTAVeQY6MQ610=
+X-Gm-Gg: AZFdTZdFrq6KmOM+fMcvzWy8mt49qFCxKifNixQoXVCtX5OiqaHLS5ESwnl7nWmiHGK
+	xWCG/baSLPjlHY9tIvmr38++37GiZztXr74qIBu6cs04T3AkxUhQHe+/NIGZwrhIVhtePFCAuld
+	rD0NlxSK4CzuY66Z9cQqqJJcGc836Gzqy4a5N7XmqKdhTWJ+KTsNSYl5fBiNg6jxZqZnr99larX
+	tGxe2hdNojh7M1fWzMzCwKjLEUy2pBb9cZDkyMBGjoAIulY6v5mKRJ4W979dIxPhcyZuz1lLp47
+	0XC+e89x5xgCY35PGcaonLbBZVH4QKfGrB5OrShiJLIDnojJ8ZTqp7VvcYCu7JZxcAiF6mLV3go
+	WyyvU8so5BP+5i9AxkukvZU5oFP1e3Uxz6Nv0IFzR3sbPwf/8eVm9knScic4quQOpfuxloWeUUn
+	FxRkOcE3uRrwfsxKJCUObhsFrdKxZLk6v7DWqg4Nz763cVpHdxl3ODgCYCumdbpBUo/Mrik5NmK
+	q+IC1B6HGN2imp+5lmGda6q0VjFRNV6TgvCm46zyBXoVWtTEkg9cpIWDa44rOJoo0wTv2Qb3cZK
+	gcfwsnbR24vuuFk24FoE+Hcpu5w5wmDRFnJdI3JvwMoGayVVICYsE2t6WlhAAlW206pQA9+0
+X-Received: by 2002:a17:90b:314e:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b8ba01d7c5mr2734334a91.0.1797002117356;
+        Fri, 11 Dec 2026 07:15:17 -0800 (PST)
+Received: from ryan.localdomain ([27.63.254.148])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm4341514a91.9.2026.12.11.07.15.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:15:17 -0800 (PST)
+From: Mohammed Rayan <mohammedrah1289@gmail.com>
+To: jgg@ziepe.ca
+Cc: Daniel Drake <ddrake@baylibre.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	robin.murphy@arm.com,
+	iommu@lists.linux.dev
+Subject: Re: [RFC] Subpage allocations for IOMMU tables
+Date: Fri, 11 Dec 2026 20:44:52 +0530
+Message-Id: <20261211151452.2672-1-mohammedrah1289@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261012132810.GE14213@ziepe.ca>
+References: <20261012132810.GE14213@ziepe.ca>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,91 +99,45 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] amba: Fix driver_managed_dma check
-To: Ketan Kishore <ketan.kishore@oss.qualcomm.com>, joro@8bytes.org,
- will@kernel.org, Russell King <linux@armlinux.org.uk>,
- gregkh@linuxfoundation.org, rafael@kernel.org
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- Will McVicker <willmcvicker@google.com>, driver-core@lists.linux.dev,
- Marek Szyprowski <m.szyprowski@samsung.com>
-References: <20250425133929.646493-1-robin.murphy@arm.com>
- <5798db8e-4c26-4208-ab65-16ff3ad4d446@oss.qualcomm.com>
- <a2eb7bb0-7e45-4492-8621-2ed7aba4177d@oss.qualcomm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <a2eb7bb0-7e45-4492-8621-2ed7aba4177d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 11/12/2026 9:27 am, Ketan Kishore wrote:
-> 
-> 
-> On 8/27/2026 3:43 PM, Ketan Kishore wrote:
-> 
->> Hello Robin
->>
->> We faced this issue with amba_dma_configure race internally as well:
->> Call trace:
->>    amba_dma_configure
->>    __iommu_probe_device
->>    probe_iommu_group
->>    bus_for_each_dev
->>    iommu_device_register
->>    arm_smmu_device_probe
->>    platform_probe
->>    really_probe
->>    __driver_probe_device
->>    driver_probe_device
->>    __device_attach_driver
->>    bus_for_each_drv
->>    __device_attach
->>    device_initial_probe
->>    bus_probe_device
->>    deferred_probe_work_func
->>    process_scheduled_works
->>    worker_thread
->>    kthread
->>    ret_from_fork
->>
->> We raised change for this based on already merged changes that fixed 
->> the same TOCTOU race for the platform bus in
->> commit 95deee37a123 ("platform: Fix race condition during DMA
->> configure at IOMMU probe time") and for fsl-mc in commit 152f33ee30ee
->> ("bus: fsl_mc: Fix driver_managed_dma check").
->> Link: https://lore.kernel.org/all/20260825-iommu_races- 
->> v2-1-49de6de71357@oss.qualcomm.com/
->>
->> We later found this change you raised which was never merged.
->> Can you please help to revive and take this change forward for merge.
-> Hello Robin
-> 
-> Can you please help check this or provide some insight on this.
-> We are able to reproduce this quite often on internal devices.
-> Would appreciate any comments or feedback in case any improvements
-> are needed for this patch.
+Hi Daniel and Jason,
 
-Oops, sorry, apparently I somehow missed this back in August...
+Daniel, after I sent you the first Pi 5 results for the two-list
+version, you suggested I take a closer look at Jason's ideas in
+this thread. I started with the next-pointer version. Whole pages
+and packed slots waiting to be freed go on the same list. Each
+entry needs one link to the next table, stored in the allocator's
+metadata. The DMA flush queue can take the whole batch without
+walking the list. The tables can be freed once the flush completes.
 
-In the meantime it seems that Marek has ended up writing the same 
-patch[1] and submitting it to Russell's patch system[2], so hopefully it 
-ends up queued soon.
+On the Pi, both versions used 48 KiB of backing memory for nine
+live tables on a 16 KiB kernel. The metadata went from 576 to 288
+bytes. I also ran a workload that freed 24 tables per run, and the
+trace showed the invalidation finishing before the tables were
+freed.
+
+I tried the array too. An eight-entry array handled an unmap that
+detached nine tables by flushing when it filled up and then
+carrying on. Putting the array in every DMA queue entry grew the
+entry from 40 to 112 bytes. Allocating the final batch only when
+needed brought that down to 48 bytes, plus 96 bytes when there
+was a batch. When I forced that allocation to fail, the unmap
+still finished and the address stayed reserved until the queue
+flushed. That took one extra flush.
+
+The cache-backed array was slower in QEMU when most queue entries
+had a table to free. I also tried a separate descriptor per folio,
+but the extra allocation slowed down ordinary whole-page requests.
+The enabled KUnit suites passed on both page sizes for all the
+versions I tried.
+
+I'd lean toward the next-pointer list for now. It cuts the
+metadata, and it can queue a batch of any length without adding
+a flush when a fixed-size array fills up. Would it be useful
+if I sent that change on its own? I'd also like to hear what you
+think the allocation interface should look like for callers that
+still need whole pages.
 
 Thanks,
-Robin.
-
-[1] 
-https://lore.kernel.org/all/20261116095110.1490284-1-m.szyprowski@samsung.com/
-[2] https://www.armlinux.org.uk/developer/patches/viewpatch.php?id=9530/1
-
-> 
-> Regards
-> Ketan
-> 
->>
->> Reviewed-by: Ketan Kishore <ketan.kishore@oss.qualcomm.com>
->>
->> Regards
->> Ketan
-> 
-
+Rayan
