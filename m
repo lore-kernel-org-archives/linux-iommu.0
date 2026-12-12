@@ -1,95 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048817;
-	b=J7E0ynC66dvQkLZxgB/oXAMyz5qbHKNpTkw2NuuSt55rWWg0C7s98EX7/UbHMaxFE+js
-	 lLB1EP6PatEwOWW70vDtixwmfG6YSf+22i7YQrsUwM2Cpq5YwI89yFQ06s7FjbjHzb0Mf
-	 2R2AYe5kFjniutHGNguyhlKdNBaVWY0Vh8a0+XGGmtcn6qoY4tcbCp5YA1AyegRyO9QWx
-	 SXDl4JerruMVwNr3kHEIb4EHhbS18WE7y5wE+wrhoEYkZ34fMDqnVQU1+PSdpuh9oTeLs
-	 dNOh3axsm2SPiERrjjxqZlbdhsU+A4HmDDEPyROvkXZlgWJsbhKQ7EgJsyvJ2Mr/dTw==
+	t=1797051944;
+	b=kFekFv10opyau/DwXgZmhJd9rWqTBdDZld4FFVpaZpJtZxCNOGLKQWuOBUYFq6iOsrHd
+	 fiO8UX0yW1BJ71rddm9oIueAq4nuf63p7e8B3wYwHSMF9JouJy7QV5dBioq0PZ8XzZ9R2
+	 2ncBCtpZ5EM03PopH7fWbbP1Bm0YE2dq0YXUzrIq0JhoUdd9J90VuBzf7IFNtlIsMboal
+	 IgPFlSgZaCyy5b9TPJ1qxjsc1wKvJkenKquiajWR+69NXyXj/oRfJsJblT7Lut/ACVzBt
+	 1Zd79N7kjjV7VR9UGsHxd7bz3Sz5XHqzXLNkZuPgzPMpOEcEHy2eug+s9YW7l+5xJcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048817;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MMf4AxZurEkTvCzRWFN3vYaKKZtrzz1CQgUuyZW83/I=;
-	b=vXSOLl5PxfQWBC4YnPmgL4jdqGKz36p6WgqLMkNbHLcy8WupZ9hmK2LgNJDWiz1Audm9
-	 v+rN7BEmYhV4LUZHMaxxmMYrv9gPjAtu8Y97SJCI40ALZjEFUtDiyl3Gd8dN1yBbKXaZp
-	 QCYYa+6iz92E/oM3jOcr/Xk0v8A7eoYuWFkEbwoKkyA5x6XH2gnEWhmDdO+tGbSU5uax8
-	 WZ3C/94TGzuCsx3HcIZeekyT3HjV4S7X+oaMr8TXg2txHX7qgRZGO5Vrba55tZIfI8fgU
-	 GipuRVmPuGGp0rJmv81Z8UycHGtMN3rzcxO3FvYncMOSYdhG1DUBlnS7oWUIYN2opdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051944;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=;
+	b=z1XVasRk08fp50xBrEFWOYdbs6kH2MdMc1AxL0ZUUfL411O2+zcd+103l7HKdh3+JyuC
+	 qtIKCgyGENSkslLSpiYC3PWygRMD2qWaLjsadHGrPQCMDZFIncTg5ZD9e4M/pzwJC5IKb
+	 m5J1u8OE1yw7FPapLzNhrorWJHNCRja2q9Bq0aIAZSSh1AYIr7s/wJKAC5TUC7/mXWbNL
+	 LCNeWqcuDNPHihdWgFv5kyZ7CPp6G4fMRjY00EBJOkXIdcGkWf9tos/X3dfR0kN8ham+8
+	 7Rm92H3vKVhgJQWYNLFUshoyGWiQY9O4QBhJGuCw6H42eCQQt9DaflYdgCan/B5lGFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=akb0k9Fj;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=novasilicon.dev;
+	spf=pass smtp.mailfrom=novasilicon.dev;
+	dkim=pass header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C62606A339;
-	Sat, 12 Dec 2026 04:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C62606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C68606A31A
+	for <iommu@lists.linux.dev>; Sat, 12 Dec 2026 05:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C68606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=novasilicon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=novasilicon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=akb0k9Fj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797048816; x=1828584816;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MMf4AxZurEkTvCzRWFN3vYaKKZtrzz1CQgUuyZW83/I=;
-  b=akb0k9FjJWm1AaVhNeRs0mUR4913ohJZG2KGOwZMhTXzdv84G7dVhW2v
-   0gE60dmQoXlrHu03vcExol7JOyWzZ+4nywaEsmwcVeLKTuKAxGwEFZCgn
-   AakM3UOWdvuWxbcIse6JM84sjjyE+0RUTIGJtVs/+o72DINg+NB/4KUL/
-   CIssh9pE5xrgc2FpWEeVmhrfgWEW5AiORt4jPm/API2HkCTisOE8DTZnQ
-   GRdU6RHiVlvQD2TWIyRlT1nlxAoOtq3dGXrT3o5epz5xRzvS7KtCV8zLd
-   o7trju/d31x8N9B4IoVRG3i/z7qNYB72HzHR5p88F52a0D9h6UnwL2Ts+
-   A==;
-X-CSE-ConnectionGUID: vJCZjhrOSjiXuXsnJ8EWPw==
-X-CSE-MsgGUID: YwuLzomVQpWimRtjrx4oyQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053203"
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="6053203"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:36 -0800
-X-CSE-ConnectionGUID: ncUmi+yzQgWa3n3/G+KUmQ==
-X-CSE-MsgGUID: iSV11umrSSyzh9SRXjdl3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="16164335"
-Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:31 -0800
-From: Lu Baolu <baolu.lu@linux.intel.com>
-To: iommu@lists.linux.dev,
-	x86@kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	yilun.xu@linux.intel.com,
-	xiaoyao.li@intel.com,
-	Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM connect
-Date: Sat, 12 Dec 2026 11:59:40 +0800
-Message-ID: <20261212035940.504658-7-baolu.lu@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailflow.stl.internal (Postfix) with ESMTP id AEF0B1300E9D
+	for <iommu@lists.linux.dev>; Sat, 12 Dec 2026 00:05:42 -0500 (EST)
+Received: from phl-imap-09 ([10.202.2.99])
+  by phl-compute-03.internal (MEProxy); Sat, 12 Dec 2026 00:05:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=novasilicon.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1797051940; x=1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0
+	tPeFfhVb2KE=; b=K2EHMAJQx/N/pWr6mEH1FNDVH5luJWoHofFQq2Z/NYIUZrXN
+	o1kZvlL0JEHcyL7TcikeLUWBz2TlT4000zkFo6GlUX2NLGtvYe4WWlHI5GUyFMZC
+	0L+MYNNJFIxZ2XYR8BciHpehDyV8oIfraUXZBLpR5KKEubTN6M3aoQA1nIr+PU7b
+	lqat6rGdxEGX//j1Y3M/yWjn2POHhpSKLqZH8fkhODziRjfA6psGdLHUOwfRi8fh
+	Z9pV/pSkbqm3qua+2A91DOpGTZsE2dS0x/bzJjWPAmD5wvvtqrHxAy7hvIyIL84V
+	Nu7kd0FWCEYaGOT8WBPYO5pByOZn6fPxYz0CIA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797051940; x=
+	1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=; b=I
+	6+ANNjrf4s1tOWYDLndr9kuLZKUmVdSDFxW/F8aiIAi/ePyAeKYbZP1dWP6VGvTV
+	473OIGHn8yqnb0wqQaiFqaLpCUmEFklYgbn+fXI98HNbuvDqyK7YgW5swgxUEz+1
+	RZjbBMSUIsO+RkzR/anQ6KiYUJqFqpgkjpric0LFRgiX0vfRmdg0jEgPp+3jGtuI
+	uPi4wH5ik9GxnTWtW7qkj1JA86UXpy5YenjdZi7tLVc7KEETj8uATLaETXb5c57D
+	I0Y/sJIm8sMDSGwzVeyybvbO776++EsNZ1FWn+es1jSXzW00isJu/x2M9K7L/IPe
+	zDdALU80b2HPSXmYTy7sw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=novasilicon.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797051940; d=novasilicon.dev;
+	mf=PGpvaG5hdGhhbmNAbm92YXNpbGljb24uZGV2Pg==;
+	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:cHpNBIscZC5OPpWXOFOUWEGkTekV4Unmz6lQUuAUuRz7eTS
+	VvEBO8fOedlXre3EAdbDIphyGdzmtPJ5hz1nuQhEWQy4c9IfL89441ewBQUF7/RB
+	UOXO5vK+9WW7ol8M89aU6MNQfc2+9iA6VmQK79IszuFqCBOWdQL/9odV3MmRbnGx
+	AfFxQ3YruSI7cvSCDcDSGKqbgVXlzd5F2K0HoyPahCyN4vhUQ2qg01VHCH7s6+xq
+	IET+/gZp8KDiRLQ30kx7/GPCXTnNQ2kw9vLvD4OnqXrbHshGZ+/TLG52vODApCNi
+	5hQMWmqaXjgNBGsLgNAp/ibB/0YaotyjSCRqkMg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uuyOWHcXqXHqQxIc4JrUsMb19HLsHFT/atxQI8/mLWQ=:o447pasGMKmNUiVCKziC23bi8760fwkFXopmYYTUkpQ=;
+X-ME-Sender: <xms:ItYcawfHQMSRlNNrGWUAghP4mVKXb3MzOnX6gJT_Eu0KKtrdyIDyZA>
+    <xme:ItYca9DbZyraFRIIXEKe7Eb2ridHdeyFHUU3x-GhU1yfRmdiIYdoCViJ83nEKCVdn
+    Dlf5le_ghCVyFm1Whct2Qtcabmg9Jzv7E8VKPbqr2Dgt8j4tXurusdDPQ>
+X-ME-Proxy-Cause: dmFkZTGFbKeUgPXddhtqRR6s4drb/+SWiKxA22B6B9BhFsK9VgK9LEYo7CvFbb4xG9hFNw
+    8JPbdTcuFPpApa3wpuTgNS3anJm27oZwkJZO64/Tn6vSoQ5iR0MeVy/rPz8NiSXS+UCXFw
+    eyCnfibt1rVIEmfggxClPZNvIS39n5qXdbiS2TsFNAi8WP6wMeQg1rLtlCYqjq5HBreN3W
+    /nOPcNJgYRGZx87J9eSygzMRS0dSZ5Q5lNsWK/vxLww/pS+lisgBXwOUjfKjY1TQwEVgU4
+    zwL5VlLzP+8igTQtq2Ut0cPE4MTz2Uqo1BQBVaDxxuepcElZjBKiCyteuAjQMAerqyVuhn
+    UJ98fAZhA6MOi723Z2iN/pJcKicZra/pmg8tdpjll7wJNog0ArqWVDqVNjAs9qodONA5VZ
+    hZr2oHuC2LPYtOPwyAqxteBMyKiZn8jtMPQugtx38UllcnCXPPMOyJNhLV/O88I1osz6us
+    BCxK35LZ98rTTgosoQId7esasboY+7j4daQ+TUh5/Y6JEJtUgUfpIGBDPJ103MBhuOWeKq
+    4iJ5x7rd4LyELsJnHxhB64RwZGGLWNSvads55nBkUrXG96ktfb3dKjNGw3rf/qPFQWHYcJ
+    /YI/wgBEDSm188iRNB3zdyGmSXkwq75lrEBVumNEDCHAKJFghV7BgYmLrn6Q
+X-ME-Proxy: <xmx:ItYcaxucyo5o_FJ8kLTRDbsP4JofAfzVw7_SEIK9X6wQz5sIVOEOvA>
+    <xmx:ItYca3oQoT1eR7BpkESd7QhfU_t_3-a5E9fohaqtueXWFSVXiWsINg>
+    <xmx:ItYca5QYkebokI-K0o6hPOb-SoZyujZkFsGZreZ5Thzdod3K_dkx7g>
+    <xmx:ItYca0Z2FZ6jyqvr-E0Pl3F6KeKiB5Q54ASRsx-RvQfqS4CTW3Vufg>
+    <xmx:JNYca5AMe_zjFSgr4nkQs9prFf-mjp7wxlr1D0C_cEiVG4qtmaWTUhEf>
+Feedback-ID: i6dae4aba:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 823523020081; Sat, 12 Dec 2026 00:05:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -99,299 +115,216 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 00:03:28 -0500
+From: "Johnathan Chan" <johnathanc@novasilicon.dev>
+To: "Tobias Laas" <tobias.laas@posteo.de>,
+ "Laurence Oberman" <loberman@redhat.com>
+Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Baolu Lu" <baolu.lu@linux.dev>, "Bart Van Assche" <bvanassche@acm.org>,
+ "Lu Baolu" <baolu.lu@linux.intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Joerg Roedel" <joro@8bytes.org>, "Damien Le Moal" <dlemoal@kernel.org>,
+ "Jens Axboe" <axboe@kernel.dk>, "David Woodhouse" <dwmw2@infradead.org>,
+ "Will Deacon" <will@kernel.org>, "Niklas Cassel" <cassel@kernel.org>,
+ Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Message-Id: <7b1e4a81-2273-4f6e-9b9a-4ca2ed1e3605@slotpi09m36>
+In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+ <sashiko-outbox-256317@kernel.org>
+ <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+ <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+ <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when integrated
+ graphics is enabled
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Assigning a device to a TD for private memory access requires DMA from
-that device to be translated by structures controlled by the TDX module.
-An Intel IOMMU with trusted DMA support provides a parallel set of
-translation and invalidation resources for this purpose, initialized
-when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host keeps
-the regular translation path.
+On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present
 
-Issue TDH.IOMMU.SETUP on demand when the first device behind an IOMMU
-connects through the TSM, rather than for every capable IOMMU at probe
-time, to avoid paying the resource cost (TDX metadata pages and half
-of the domain ID space) for unused IOMMUs. A mutex serializes setup so
-concurrent connects behind the same IOMMU set it up only once.
+Tested on a Gigabyte Z97X-UD3H (Core i5-4690K, Haswell GT2 iGPU
+8086:0412 enabled, 9 Series AHCI 8086:8c82, WD Blue SA510 SSD, ext4
+on LUKS/LVM) with v7.4-rc6 plus this patch, booted without sp_off.
 
-Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
-TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
-last device disconnect could let the host allocate from the upper domain
-ID range before a reconnect (such as after a link error), causing a
-subsequent TDH.IOMMU.SETUP to fail.
+The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+superpages"). There were no DMAR faults or ATA errors with the fio
+reproducer (30 s, 15 GiB read at 511 MiB/s), a 16 GiB direct write
+in 4 MiB blocks with crc32c verify through ext4/dm-crypt, or a 4 GiB
+dd bs=3D4M conv=3Dfsync. Before, large writes on this machine caused
+fault reason 0x0c on 00:1f.2, WRITE FPDMA QUEUED host bus errors and
+root file system corruption.
 
-The IOMMU_MT parameter page lists two contiguous buffers for the
-trusted invalidation queue, followed by the metadata pages. The TDX
-module reports how many metadata pages it needs in its global metadata.
-All of them are allocated as one physically contiguous block to keep
-the bookkeeping simple. The parameter page itself is only read by
-TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
+Tested-by: Johnathan Chan <johnathanc@novasilicon.dev>
 
-If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
-the IOMMU acquired in the VT-d driver since the TDX module may still
-reference them; later setup attempts (including after module reload)
-will fail with -EBUSY.
+Thanks,
+Johnathan
 
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
----
- drivers/virt/coco/tdx-host/Kconfig    |   1 +
- drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
- 2 files changed, 210 insertions(+)
-
-diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-host/Kconfig
-index f8c8cc29d46c..285c36e0c68e 100644
---- a/drivers/virt/coco/tdx-host/Kconfig
-+++ b/drivers/virt/coco/tdx-host/Kconfig
-@@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
- 	tristate
- 	depends on INTEL_TDX_HOST
- 	depends on PCI
-+	depends on INTEL_IOMMU
- 	select FW_LOADER
- 	select FW_UPLOAD
- 	select PCI_TSM
-diff --git a/drivers/virt/coco/tdx-host/tdx-host.c b/drivers/virt/coco/tdx-host/tdx-host.c
-index 592a11756b72..66604705a1e2 100644
---- a/drivers/virt/coco/tdx-host/tdx-host.c
-+++ b/drivers/virt/coco/tdx-host/tdx-host.c
-@@ -4,12 +4,17 @@
-  *
-  * Copyright (C) 2025 Intel Corporation
-  */
-+#define pr_fmt(fmt) "tdx-host: " fmt
- 
- #include <linux/device/faux.h>
-+#include <linux/dmar.h>
- #include <linux/firmware.h>
-+#include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci-tsm.h>
-+#include <linux/sizes.h>
- #include <linux/sysfs.h>
- #include <linux/tsm.h>
- 
-@@ -33,8 +38,211 @@ static struct tdx_tsm_link *to_tdx_tsm_link(struct pci_tsm *tsm)
- 	return container_of(tsm, struct tdx_tsm_link, pci.base_tsm);
- }
- 
-+/* These describe the trusted invalidation queue buffers. */
-+#define IQ_BUFFER_PAGES		2
-+#define IQ_BUFFER_SIZE		(IQ_BUFFER_PAGES * SZ_4K)
-+
-+/*
-+ * struct tdx_iommu - Host state of an IOMMU in TDX mode
-+ * @node: Link in tdx_iommu_list
-+ * @params: IOMMU information from the VT-d driver
-+ * @tdx_iommu_id: Identifier returned by TDH.IOMMU.SETUP
-+ * @mt_pages: Pages handed to the TDX module by TDH.IOMMU.SETUP
-+ * @mt_order: Allocation order of @mt_pages
-+ */
-+struct tdx_iommu {
-+	struct list_head node;
-+	struct dmar_tdx_params params;
-+	u64 tdx_iommu_id;
-+	void *mt_pages;
-+	unsigned int mt_order;
-+};
-+
-+/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
-+static DEFINE_MUTEX(tdx_iommu_lock);
-+static LIST_HEAD(tdx_iommu_list);
-+
-+/* @pages holds the IQ buffers first, followed by the metadata pages. */
-+static void populate_mt_param(struct tdx_iommu_mt_param *param, void *pages,
-+			      unsigned int nr_mt_pages)
-+{
-+	phys_addr_t pa = __pa(pages);
-+	unsigned int i;
-+
-+	for (i = 0; i < TDX_IOMMU_MT_IQ_NR; i++, pa += IQ_BUFFER_SIZE)
-+		param->iq[i] = pa | IQ_BUFFER_PAGES;
-+
-+	for (i = 0; i < nr_mt_pages; i++, pa += SZ_4K)
-+		param->mt[i] = pa;
-+}
-+
-+static struct tdx_iommu *tdx_iommu_find(u64 reg_base_addr)
-+{
-+	struct tdx_iommu *tiommu;
-+
-+	lockdep_assert_held(&tdx_iommu_lock);
-+
-+	list_for_each_entry(tiommu, &tdx_iommu_list, node)
-+		if (tiommu->params.reg_base_addr == reg_base_addr)
-+			return tiommu;
-+
-+	return NULL;
-+}
-+
-+/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
-+static int tdx_iommu_setup(struct tdx_iommu *tiommu)
-+{
-+	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
-+	struct dmar_tdx_params *params = &tiommu->params;
-+	struct tdx_iommu_mt_param *mt_param;
-+	unsigned int nr_mt_pages;
-+	unsigned int mt_order;
-+	struct page *page;
-+	void *mt_pages;
-+	int ret;
-+	u64 r;
-+
-+	if (!sysinfo)
-+		return -ENXIO;
-+
-+	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
-+	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
-+		return -EINVAL;
-+
-+	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it. */
-+	mt_param = kzalloc_obj(*mt_param);
-+	if (!mt_param)
-+		return -ENOMEM;
-+
-+	/* IOMMU_MT is only a few pages, so a single block is enough. */
-+	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
-+			     nr_mt_pages * SZ_4K);
-+	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO, mt_order);
-+	if (!page) {
-+		ret = -ENOMEM;
-+		goto free_mt_param;
-+	}
-+	mt_pages = page_address(page);
-+
-+	populate_mt_param(mt_param, mt_pages, nr_mt_pages);
-+
-+	ret = dmar_tdx_acquire(params);
-+	if (ret)
-+		goto free_pages;
-+
-+	r = tdh_iommu_setup(params->reg_base_addr, mt_param, &tiommu->tdx_iommu_id);
-+	if (r) {
-+		dmar_tdx_release(params);
-+		pr_err("TDH.IOMMU.SETUP failed, regbase 0x%llx status 0x%llx\n",
-+		       params->reg_base_addr, r);
-+		ret = -EIO;
-+		goto free_pages;
-+	}
-+
-+	tiommu->mt_pages = mt_pages;
-+	tiommu->mt_order = mt_order;
-+	kfree(mt_param);
-+
-+	pr_info("Trusted DMA initialized, regbase 0x%llx\n", params->reg_base_addr);
-+
-+	return 0;
-+
-+free_pages:
-+	free_pages((unsigned long)mt_pages, mt_order);
-+free_mt_param:
-+	kfree(mt_param);
-+	return ret;
-+}
-+
-+/* Issue TDH.IOMMU.CLEAR and release what TDH.IOMMU.SETUP took. */
-+static void tdx_iommu_clear(struct tdx_iommu *tiommu)
-+{
-+	u64 r;
-+
-+	r = tdh_iommu_clear(tiommu->tdx_iommu_id);
-+	if (r) {
-+		pr_err("TDH.IOMMU.CLEAR failed, regbase 0x%llx tdx_iommu_id 0x%llx status 0x%llx\n",
-+		       tiommu->params.reg_base_addr, tiommu->tdx_iommu_id, r);
-+		/* The pages stay with the TDX module. */
-+		return;
-+	}
-+
-+	dmar_tdx_release(&tiommu->params);
-+	free_pages((unsigned long)tiommu->mt_pages, tiommu->mt_order);
-+	tiommu->mt_pages = NULL;
-+}
-+
-+/*
-+ * tdx_iommu_enable() - Enable trusted DMA on the IOMMU translating a device
-+ * @pdev: PCI device that will use trusted DMA
-+ *
-+ * The first device behind an IOMMU transitions that IOMMU into TDX mode.
-+ * The IOMMU then stays in TDX mode until tdx_iommu_disable_all(), so
-+ * that reconnecting devices don't repeat the setup.
-+ *
-+ * Return: 0 on success and error number on failure.
-+ */
-+static int tdx_iommu_enable(struct pci_dev *pdev)
-+{
-+	struct dmar_tdx_params params;
-+	struct tdx_iommu *tiommu;
-+	int ret;
-+
-+	ret = dmar_tdx_get_params(pdev, &params);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&tdx_iommu_lock);
-+
-+	if (tdx_iommu_find(params.reg_base_addr))
-+		return 0;
-+
-+	tiommu = kzalloc_obj(*tiommu);
-+	if (!tiommu)
-+		return -ENOMEM;
-+
-+	tiommu->params = params;
-+	ret = tdx_iommu_setup(tiommu);
-+	if (ret) {
-+		kfree(tiommu);
-+		return ret;
-+	}
-+
-+	list_add(&tiommu->node, &tdx_iommu_list);
-+
-+	return 0;
-+}
-+
-+/*
-+ * tdx_iommu_disable_all() - Take all IOMMUs out of TDX mode
-+ *
-+ * Call this only after the TSM is unregistered, so no device can still
-+ * be using trusted DMA. If TDH.IOMMU.CLEAR fails for an IOMMU, the TDX
-+ * module may still own its IOMMU_MT pages, so they are leaked. The VT-d
-+ * driver then keeps the IOMMU acquired and rejects later setup attempts.
-+ */
-+static void tdx_iommu_disable_all(void)
-+{
-+	struct tdx_iommu *tiommu, *tmp;
-+
-+	guard(mutex)(&tdx_iommu_lock);
-+
-+	list_for_each_entry_safe(tiommu, tmp, &tdx_iommu_list, node) {
-+		tdx_iommu_clear(tiommu);
-+		list_del(&tiommu->node);
-+		kfree(tiommu);
-+	}
-+}
-+
- static int tdx_tsm_link_connect(struct pci_dev *pdev)
- {
-+	int ret;
-+
-+	ret = tdx_iommu_enable(pdev);
-+	if (ret)
-+		return ret;
-+
-+	/* TDISP connect flow isn't complete yet. Leave the IOMMU in TDX mode. */
- 	return -ENXIO;
- }
- 
-@@ -122,6 +330,7 @@ static struct pci_tsm_ops tdx_tsm_link_ops = {
- static void unregister_link_tsm(void *link)
- {
- 	tsm_unregister(link);
-+	tdx_iommu_disable_all();
- }
- 
- static bool tdx_supports_tdisp(const struct tdx_sys_info *sysinfo)
--- 
-2.53.0
-
+On 2026-12-10T08:00:14Z, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). Whi=
+le
+> the latter supports superpages, they must be disabled when the integra=
+ted
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this ca=
+se,
+> but unfortunately some implementations fail to do so.
+>
+> This can result in DMAR faults such as:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+>
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS =3D 0, superpages were not used when the integrated grap=
+hics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+>
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+>
+> Various non-graphics devices can trigger these when intel_iommu=3Don,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+>
+> The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the defau=
+lt
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be =
+used
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers=
+ the problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+>
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                 # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+>     --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3D=
+libaio \
+>     --runtime=3D30 --time_based
+>
+> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present (using INTEL_HSW_IDS from
+> include/drm/intel/pciids.h ).
+>
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+>
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+>
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes:=20
+> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.=
+dev
+> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes:=20
+> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.int=
+el.com
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Closes:=20
+> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> Cc: stable@vger.kernel.org
+> ---
+> Changes in v4:
+> - Resending because my email client broke the lines incorrectly
+> Changes in v3:
+> - Minor update of the loop to only call risky_device when there is a=20
+> match
+>   to avoid warnings for devices where the quirk does not apply
+>   (identified by Sashiko AI review)
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI=20
+> review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>   DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>   include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+>  drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
+>
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..4121656cb269 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -23,6 +23,7 @@
+>  #include <linux/syscore_ops.h>
+>  #include <linux/tboot.h>
+>  #include <uapi/linux/iommufd.h>
+> +#include <drm/intel/pciids.h>
+>
+>  #include "iommu.h"
+>  #include "../dma-iommu.h"
+> @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
+> 0x2e30, quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
+> quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
+> quirk_iommu_rwbf);
+>
+> +#define INTEL_DEV_ID(_id, ...) (_id)
+> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> +};
+> +
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +	int i;
+> +	/*
+> +	 * Haswell requires superpages to be disabled when integrated
+> +	 * graphics is enabled
+> +	 */
+> +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> +		    && (intel_iommu_superpage !=3D 0); i++) {
+> +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> +			if (risky_device(dev))
+> +				return;
+> +
+> +			pci_info(dev, "Disabling IOMMU superpages\n");
+> +			intel_iommu_superpage =3D 0;
+> +			break;
+> +		}
+> +	}
+> +}
+> +
+> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+> +
+>  #define GGC 0x52
+>  #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+>  #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+> --=20
+> 2.47.3
+>
