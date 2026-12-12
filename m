@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074778;
-	b=PQmtELOD2sRvHhTdDpcUIvhyX7BhkY1Nlzbc6HQ/1SninVruPI+EzlhejCd2jeZTGhd4
-	 fKQQ41ZF7gOFccTySLAYwR5sbwkIjwv/fkWPnhS0misA6wiVQlbx6s3uUpooi4X7GxvN0
-	 Ny9oolCFtmoCUlXZXHdR1F8ueAwKEqp24j0BltgDf4jiTxjXJVS/syBeCHSkujISBMW2Q
-	 kKEgO75USoY82qM+lKslgmnKs+8Cxm/8lyuWnEL9RLljRSbWrIluSOdgrb+W9NF5GcFrg
-	 sUrBRj4kQKhQBPM9srwSejfKt4d1+N8YdoVtJEprERw9SPuh8R/ovLH8CVUeCEUVReg==
+	t=1797074812;
+	b=UEn8hPyE1AuuRAt1GIZYUvhNqDZJ+I/6MeyHzTupHuxxWpmV/T8FNB/j7vL/p9UU4NLp
+	 5QFRZm/IyEqzqmLKJc2LWxepssvNsDjbwZrkP5aZX6S1fccMt91YGpw4MN1uYXl2dhxbx
+	 h3O4kF+tGIleXh74aYHkNrgV20x7XfT2MYJD84Agn/6TsVm8Ifi9RINoLhAKpSRx3a0l0
+	 Autq3A1WFqRAbl5jtiCH2YfEdF/pY0QkoBb138SoIpHlfZ+tEx+A082LOIsINmpYUXIky
+	 miToYdD0j1QGR65hRpitxlzFIrNR0xyeXHup9OdOFJWK4H14fROQdn/h1HEexFyEbMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074812;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=SKTfu7wsjbxtaKKEzLGbjaTVKb1Hi6QjZdU7PjUvKqc=;
-	b=MsdzM/c4Cf4GeEiFsi1mfBt8+ZI1Uu8ldddSMyTo6FxLpkbu2BpQUsUG7XC7XVXsLgXa
-	 9LkvVPdDMcme3UnYBshIOgQLfIhV7I2ceH2EK03hNdZx2Rn2zEBF5a2tyJr5vHA1e5Vjx
-	 irlmrr1e2jmzARTZFc4ntQS3Krm2L1Qy3Rh0XOZYO0XPBUsOqKLmforVaS6Q4ZyggFbuA
-	 sxK5e35Ctc0wgpFs/W26Q1YlRyFprv87bfwBpb9/uiIh4IXw6I80Wf3PwcfXDMf4gweuZ
-	 cRlicFfOo8r8nQYjY+seC/GWYY5RddHsH8vDD9tzBDIPnn+gBSDacNuDV8N+y+q/dKg==
+	bh=xsdnqdpL+QFONkiOgpNn5t9v8LRuzMXsseSYojEalmg=;
+	b=ainnmCeD1mxiw5nKP2eC0YVF58+O9b8MMZi3L7wnyFDHfhHxlgQ7BQbsQfrDraKcNsGg
+	 5H79xshS4AP8+IiOaALGQcm1OP+hRq1UjD6xaRl2Vj97JDoX21RK9BKCllylX+5L9Wxtj
+	 YLLeFZ0AiH4w/51GiRr+4TwvHZfLBdgHLYbFm+2q/6kLeL/Y1FiQyk9ANpewlncA4QP9P
+	 2Nz6p7GITR/NBbijgdOoCOQg8805jzJSYhB0ni4DMe0CLibi13kJqHQuIu5kgoW8cteNk
+	 fEwUXaVqIrgzf4glmNBL27M34tYbOl8hdD+cGHVo4jWRahBbwMgjiIkKPL92LqHpKuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eiayEekc;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VzecvjJ0;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA3D606A32D;
-	Sat, 12 Dec 2026 11:26:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA3D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC94C606A31D;
+	Sat, 12 Dec 2026 11:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC94C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eiayEekc
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VzecvjJ0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074778; x=1828610778;
+  t=1797074811; x=1828610811;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=SKTfu7wsjbxtaKKEzLGbjaTVKb1Hi6QjZdU7PjUvKqc=;
-  b=eiayEekc+2x1f6EITwJbph/DTuyvE8XihG3tBAp1gglH/ZifwR+XWHDH
-   1gKl/tZLgRWT3wZlfoS4AS/znWA/Ed0QJ/phibwBzS70hWuUMDCGZIc7P
-   ClOBSNKabJJO6KDAgh2ZfhIV6CK8/clv7DAR8rrD8ENO0s36yUZOK32qH
-   RoKws4FdlGkCCwVI1DInF4ghrIf4+kJTceGsmuaqJUEBmhCy6HBw7i333
-   Wq6iHc9XvIqBT6lExYBRDXl7Ttd2SaVFSPXMrFQLv9+2R+imiTuIi9fBy
-   jE3rbDZ3bY0MgW3HjwjnTjzI5YFCj5pSi2wUVfMl2ODwf6wCvfJCwAMAh
-   A==;
-X-CSE-ConnectionGUID: Gv6j4MHsQc6Ko7G98XqKsg==
-X-CSE-MsgGUID: Boezd3ajTAeNU/ftQj+U+g==
+  bh=xsdnqdpL+QFONkiOgpNn5t9v8LRuzMXsseSYojEalmg=;
+  b=VzecvjJ0/LxeS+Ze0OraChT9rliy6SRHPB9qvUqR8kfCldEZBQvgmsOg
+   06KdwtEQ9PvscTS0rd6znGiPJ4bQx/Mu2LHYLQl+VHG22ZGKXYcC7Eqkc
+   m5lvtkN8JWCDXcS9U1gar7FH4PgMZIdwhd4TZpg4jyHtSFPxSyelVwRCY
+   QfHGqO87XUFCTdopBD2ddDjX0jJzKs4JXE04fY5l2NXqNtBJ80djFWy7N
+   8ep6slhWWIhjugT/Xvuk0tLhQrAXaZpmiFQOpljMUy+OaWeNcCw8aywWh
+   lWxAsudF8jqVcHJblvPgAsJq2aiOMfbfGDFAnELKh6nLIosYB3pCKQAtt
+   g==;
+X-CSE-ConnectionGUID: wGEsL63pSn6TyTJnljyFBQ==
+X-CSE-MsgGUID: WavQRRRuRXOKP9jASAwepg==
 X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36655102"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:26:16 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:28472]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id ea42912d-9c59-4cae-b054-479e956fdca9; Sat, 12 Dec 2026 11:26:16 +0000 (UTC)
-X-Farcaster-Flow-ID: ea42912d-9c59-4cae-b054-479e956fdca9
+   d="scan'208";a="36707011"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:26:51 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:26638]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
+ id 15318712-e2ac-4129-a880-1b81741530db; Sat, 12 Dec 2026 11:26:51 +0000 (UTC)
+X-Farcaster-Flow-ID: 15318712-e2ac-4129-a880-1b81741530db
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:26:15 +0000
+ Sat, 12 Dec 2026 11:26:50 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:26:12 +0000
+ Sat, 12 Dec 2026 11:26:47 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 20/23] nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
-Date: Sat, 12 Dec 2026 11:14:10 +0000
-Message-ID: <0a03a4bc024b21ea85e86998ce807dd931035e55.1797067714.git.graf@amazon.com>
+Subject: [PATCH v3 21/23] nitro_enclaves: Let 32-bit processes use the ioctl interface
+Date: Sat, 12 Dec 2026 11:14:11 +0000
+Message-ID: <d20a8e3acce47c1b42067ef3ae0d755a386803bc.1797067714.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062400.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
@@ -96,149 +96,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-An admin who writes a CPU list to ne_cpus while a CPU goes offline can
-get a pool built from the topology before and after that CPU went.
-ne_setup_cpu_pool() reads cpu_is_offline(), cpu_to_node() and
-topology_sibling_cpumask() for the list without the CPU hotplug lock.
+A 32-bit process on a 64-bit kernel gets -ENOTTY for every NE ioctl,
+because neither the misc device nor an enclave fd sets .compat_ioctl.
+The ioctl arguments don't require translation, so just add the default
+compat_ioctl pointer to them and hence enable 32bit user space to drive
+the device as well.
 
-Take cpus_read_lock() over those reads, and drop it before the CPUs are
-offlined, because remove_cpu() takes the write side. The failure paths
-before the drop share one cpus_read_unlock().
-
-Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
+Fixes: 38907e124088 ("nitro_enclaves: Add logic for creating an enclave VM")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
-v1 -> v2:
-
-  - Adapt to the pool setup that offlines the CPUs with no lock held
-  - Unwind failures before the lock drop with one cpus_read_unlock()
-
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 31 +++++++++++++++++------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index b132abda3aaa1..cce72df61955c 100644
+index cce72df61955c..36c3c2390bd51 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -226,6 +226,11 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
-  *			 pool after the checks passed.
-  * @cpu_pool:	The CPU mask used for setting NE CPU pool.
-  *
-+ * The topology of the pool - online state, sibling masks, core ids - is read
-+ * under the CPU hotplug read lock. The lock is dropped before the pool CPUs are
-+ * offlined, because remove_cpu() takes the write side of the same percpu-rwsem.
-+ * Nothing reads topology after the drop.
-+ *
-  * Context: Process context. No driver lock may be held: remove_cpu() and
-  *	    add_cpu() take device_hotplug_lock. The pool mutex only guards the
-  *	    publish of the finished pool.
-@@ -245,13 +250,15 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 	int rc = -EINVAL;
- 	cpumask_var_t *threads_per_core = NULL;
+@@ -68,6 +68,7 @@ static const struct file_operations ne_fops = {
+ 	.owner		= THIS_MODULE,
+ 	.llseek		= noop_llseek,
+ 	.unlocked_ioctl	= ne_ioctl,
++	.compat_ioctl	= compat_ptr_ioctl,
+ };
  
-+	cpus_read_lock();
-+
- 	cpu = cpumask_any(cpu_pool);
- 	if (cpu >= nr_cpu_ids) {
- 		pr_err("%s: No CPUs available in CPU pool\n", ne_misc_dev.name);
+ static struct miscdevice ne_misc_dev = {
+@@ -1870,6 +1871,7 @@ static const struct file_operations ne_enclave_fops = {
+ 	.llseek		= noop_llseek,
+ 	.poll		= ne_enclave_poll,
+ 	.unlocked_ioctl	= ne_enclave_ioctl,
++	.compat_ioctl	= compat_ptr_ioctl,
+ 	.release	= ne_enclave_release,
+ };
  
- 		rc = -EINVAL;
- 
--		goto free_cores_cpumask;
-+		goto unlock_hotplug;
- 	}
- 
- 	/*
-@@ -265,7 +272,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 			rc = -EINVAL;
- 
--			goto free_cores_cpumask;
-+			goto unlock_hotplug;
- 		}
- 
- 	/*
-@@ -280,7 +287,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 				rc = -EINVAL;
- 
--				goto free_cores_cpumask;
-+				goto unlock_hotplug;
- 			}
- 		} else {
- 			if (numa_node != cpu_to_node(cpu)) {
-@@ -289,7 +296,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 				rc = -EINVAL;
- 
--				goto free_cores_cpumask;
-+				goto unlock_hotplug;
- 			}
- 		}
- 
-@@ -302,7 +309,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 		rc = -EINVAL;
- 
--		goto free_cores_cpumask;
-+		goto unlock_hotplug;
- 	}
- 
- 	for_each_cpu(cpu_sibling, topology_sibling_cpumask(0)) {
-@@ -312,7 +319,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 			rc = -EINVAL;
- 
--			goto free_cores_cpumask;
-+			goto unlock_hotplug;
- 		}
- 	}
- 
-@@ -329,7 +336,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 
- 				rc = -EINVAL;
- 
--				goto free_cores_cpumask;
-+				goto unlock_hotplug;
- 			}
- 		}
- 	}
-@@ -345,7 +352,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 	if (!threads_per_core) {
- 		rc = -ENOMEM;
- 
--		goto free_cores_cpumask;
-+		goto unlock_hotplug;
- 	}
- 
- 	for (i = 0; i < nr_parent_vm_cores; i++)
-@@ -373,6 +380,8 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- 		cpumask_set_cpu(cpu, threads_per_core[core_id]);
- 	}
- 
-+	cpus_read_unlock();
-+
- 	/*
- 	 * CPUs that are given to enclave(s) should not be considered online
- 	 * by Linux anymore, as the hypervisor will degrade them to floating.
-@@ -410,8 +419,14 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- online_cpus:
- 	for_each_cpu(cpu, cpu_pool)
- 		add_cpu(cpu);
-+	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
-+
-+	return rc;
-+
- free_cores_cpumask:
- 	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
-+unlock_hotplug:
-+	cpus_read_unlock();
- 
- 	return rc;
- }
 -- 
 2.47.1
 
