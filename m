@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051944;
-	b=kFekFv10opyau/DwXgZmhJd9rWqTBdDZld4FFVpaZpJtZxCNOGLKQWuOBUYFq6iOsrHd
-	 fiO8UX0yW1BJ71rddm9oIueAq4nuf63p7e8B3wYwHSMF9JouJy7QV5dBioq0PZ8XzZ9R2
-	 2ncBCtpZ5EM03PopH7fWbbP1Bm0YE2dq0YXUzrIq0JhoUdd9J90VuBzf7IFNtlIsMboal
-	 IgPFlSgZaCyy5b9TPJ1qxjsc1wKvJkenKquiajWR+69NXyXj/oRfJsJblT7Lut/ACVzBt
-	 1Zd79N7kjjV7VR9UGsHxd7bz3Sz5XHqzXLNkZuPgzPMpOEcEHy2eug+s9YW7l+5xJcg==
+	t=1797074076;
+	b=y9mF81Gt4s9qDt17ABoHWCo6E3GGWVBO+bI8kkGH3UbQajUbI29eSKfS/vIN1ZlXn0rM
+	 xsAV8ULqb0KLLRPunauUkqAJFoFqqoBgsKIitnx1uT8YLBgU/TIQfa9YGzJnMtQ447f9l
+	 Ct7kqT38M1v9lq4pUmjOzStPVVWNrtnspkzLXKt5Iij034sLKF7t/IdVI3UWeb5GKN2oD
+	 VYLd0kyt7+yibU7zh9YjKx973duIaziI9gshvPamxYoNaATKbJcy3zoS4E2jzaQ8nml8K
+	 o87gLMkg40N8OfMngYL9YRv5gsGOKzodrWx3tildZYC+Vp0KJqu4HKrxs0acB1zyXlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051944;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=;
-	b=z1XVasRk08fp50xBrEFWOYdbs6kH2MdMc1AxL0ZUUfL411O2+zcd+103l7HKdh3+JyuC
-	 qtIKCgyGENSkslLSpiYC3PWygRMD2qWaLjsadHGrPQCMDZFIncTg5ZD9e4M/pzwJC5IKb
-	 m5J1u8OE1yw7FPapLzNhrorWJHNCRja2q9Bq0aIAZSSh1AYIr7s/wJKAC5TUC7/mXWbNL
-	 LCNeWqcuDNPHihdWgFv5kyZ7CPp6G4fMRjY00EBJOkXIdcGkWf9tos/X3dfR0kN8ham+8
-	 7Rm92H3vKVhgJQWYNLFUshoyGWiQY9O4QBhJGuCw6H42eCQQt9DaflYdgCan/B5lGFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074076;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
+	b=kNnpK2ZSVom/igHx/ulrU6jOyvaIiZxGkjHAWzoT7Iuo9xjKpNEM9xDwOl2g9qO2gYwQ
+	 /SWh3pOpkdkSp6VE8IpcG35vmdd83joWsz9pcoZTkcfr6IgHq6TXd+VYWn0tU6WTPRfey
+	 H0amBsnYDkrB4nzeUwIRCUi7uvlyTLvr2fV+/5gKpSrV+EdIDwANXFRWBb0HoJWYyo+rq
+	 PLatx44qL/HSBe7ueJq7bI+BPiRAZK3uCOOP7c8y8zn9GMQloKQ0pYMNOsTBL+zVzJSC3
+	 xGUtNaq37ykyxyxg1H4k2UqKsag4+KwBLWvLoPl+ctcm6CwrrYZ7bAqUO26N6YrZofg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=novasilicon.dev;
-	spf=pass smtp.mailfrom=novasilicon.dev;
-	dkim=pass header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=V83rBKzy;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C68606A31A
-	for <iommu@lists.linux.dev>; Sat, 12 Dec 2026 05:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C68606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=novasilicon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=novasilicon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFAA606A327;
+	Sat, 12 Dec 2026 11:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFAA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.stl.internal (Postfix) with ESMTP id AEF0B1300E9D
-	for <iommu@lists.linux.dev>; Sat, 12 Dec 2026 00:05:42 -0500 (EST)
-Received: from phl-imap-09 ([10.202.2.99])
-  by phl-compute-03.internal (MEProxy); Sat, 12 Dec 2026 00:05:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=novasilicon.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1797051940; x=1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0
-	tPeFfhVb2KE=; b=K2EHMAJQx/N/pWr6mEH1FNDVH5luJWoHofFQq2Z/NYIUZrXN
-	o1kZvlL0JEHcyL7TcikeLUWBz2TlT4000zkFo6GlUX2NLGtvYe4WWlHI5GUyFMZC
-	0L+MYNNJFIxZ2XYR8BciHpehDyV8oIfraUXZBLpR5KKEubTN6M3aoQA1nIr+PU7b
-	lqat6rGdxEGX//j1Y3M/yWjn2POHhpSKLqZH8fkhODziRjfA6psGdLHUOwfRi8fh
-	Z9pV/pSkbqm3qua+2A91DOpGTZsE2dS0x/bzJjWPAmD5wvvtqrHxAy7hvIyIL84V
-	Nu7kd0FWCEYaGOT8WBPYO5pByOZn6fPxYz0CIA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797051940; x=
-	1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=; b=I
-	6+ANNjrf4s1tOWYDLndr9kuLZKUmVdSDFxW/F8aiIAi/ePyAeKYbZP1dWP6VGvTV
-	473OIGHn8yqnb0wqQaiFqaLpCUmEFklYgbn+fXI98HNbuvDqyK7YgW5swgxUEz+1
-	RZjbBMSUIsO+RkzR/anQ6KiYUJqFqpgkjpric0LFRgiX0vfRmdg0jEgPp+3jGtuI
-	uPi4wH5ik9GxnTWtW7qkj1JA86UXpy5YenjdZi7tLVc7KEETj8uATLaETXb5c57D
-	I0Y/sJIm8sMDSGwzVeyybvbO776++EsNZ1FWn+es1jSXzW00isJu/x2M9K7L/IPe
-	zDdALU80b2HPSXmYTy7sw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=novasilicon.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797051940; d=novasilicon.dev;
-	mf=PGpvaG5hdGhhbmNAbm92YXNpbGljb24uZGV2Pg==;
-	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:cHpNBIscZC5OPpWXOFOUWEGkTekV4Unmz6lQUuAUuRz7eTS
-	VvEBO8fOedlXre3EAdbDIphyGdzmtPJ5hz1nuQhEWQy4c9IfL89441ewBQUF7/RB
-	UOXO5vK+9WW7ol8M89aU6MNQfc2+9iA6VmQK79IszuFqCBOWdQL/9odV3MmRbnGx
-	AfFxQ3YruSI7cvSCDcDSGKqbgVXlzd5F2K0HoyPahCyN4vhUQ2qg01VHCH7s6+xq
-	IET+/gZp8KDiRLQ30kx7/GPCXTnNQ2kw9vLvD4OnqXrbHshGZ+/TLG52vODApCNi
-	5hQMWmqaXjgNBGsLgNAp/ibB/0YaotyjSCRqkMg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:uuyOWHcXqXHqQxIc4JrUsMb19HLsHFT/atxQI8/mLWQ=:o447pasGMKmNUiVCKziC23bi8760fwkFXopmYYTUkpQ=;
-X-ME-Sender: <xms:ItYcawfHQMSRlNNrGWUAghP4mVKXb3MzOnX6gJT_Eu0KKtrdyIDyZA>
-    <xme:ItYca9DbZyraFRIIXEKe7Eb2ridHdeyFHUU3x-GhU1yfRmdiIYdoCViJ83nEKCVdn
-    Dlf5le_ghCVyFm1Whct2Qtcabmg9Jzv7E8VKPbqr2Dgt8j4tXurusdDPQ>
-X-ME-Proxy-Cause: dmFkZTGFbKeUgPXddhtqRR6s4drb/+SWiKxA22B6B9BhFsK9VgK9LEYo7CvFbb4xG9hFNw
-    8JPbdTcuFPpApa3wpuTgNS3anJm27oZwkJZO64/Tn6vSoQ5iR0MeVy/rPz8NiSXS+UCXFw
-    eyCnfibt1rVIEmfggxClPZNvIS39n5qXdbiS2TsFNAi8WP6wMeQg1rLtlCYqjq5HBreN3W
-    /nOPcNJgYRGZx87J9eSygzMRS0dSZ5Q5lNsWK/vxLww/pS+lisgBXwOUjfKjY1TQwEVgU4
-    zwL5VlLzP+8igTQtq2Ut0cPE4MTz2Uqo1BQBVaDxxuepcElZjBKiCyteuAjQMAerqyVuhn
-    UJ98fAZhA6MOi723Z2iN/pJcKicZra/pmg8tdpjll7wJNog0ArqWVDqVNjAs9qodONA5VZ
-    hZr2oHuC2LPYtOPwyAqxteBMyKiZn8jtMPQugtx38UllcnCXPPMOyJNhLV/O88I1osz6us
-    BCxK35LZ98rTTgosoQId7esasboY+7j4daQ+TUh5/Y6JEJtUgUfpIGBDPJ103MBhuOWeKq
-    4iJ5x7rd4LyELsJnHxhB64RwZGGLWNSvads55nBkUrXG96ktfb3dKjNGw3rf/qPFQWHYcJ
-    /YI/wgBEDSm188iRNB3zdyGmSXkwq75lrEBVumNEDCHAKJFghV7BgYmLrn6Q
-X-ME-Proxy: <xmx:ItYcaxucyo5o_FJ8kLTRDbsP4JofAfzVw7_SEIK9X6wQz5sIVOEOvA>
-    <xmx:ItYca3oQoT1eR7BpkESd7QhfU_t_3-a5E9fohaqtueXWFSVXiWsINg>
-    <xmx:ItYca5QYkebokI-K0o6hPOb-SoZyujZkFsGZreZ5Thzdod3K_dkx7g>
-    <xmx:ItYca0Z2FZ6jyqvr-E0Pl3F6KeKiB5Q54ASRsx-RvQfqS4CTW3Vufg>
-    <xmx:JNYca5AMe_zjFSgr4nkQs9prFf-mjp7wxlr1D0C_cEiVG4qtmaWTUhEf>
-Feedback-ID: i6dae4aba:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 823523020081; Sat, 12 Dec 2026 00:05:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=V83rBKzy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797074076; x=1828610076;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
+  b=V83rBKzyVEWfkXohO/5XvX90HIHrQTKL+epFarIvaLTKZoJqmuN2HzPr
+   XQKtHRg6HO2imRheLicL3vG3QEjjUtkx0aVriu/jp5NqOJMEkcP3+do7/
+   D4OP604pa3lkHuM7916GqV7H/F8NY64j6fFBgLH1+22U28LD6onvOiAO5
+   OBcbckjbhWWMH66MRCEJBp6/I4VI2KszXInkamWFxAeVYxpCDtKTgzPBX
+   zZZWT6y7SKlbFbmhk5PnOFQ3NiRwKv5/C5ykFnY4y3NQBqhBU8od9uMf6
+   Ujrugj1EpJE3moK7hqtBDWxwHJ575mCA7IQFHAWoJf61+bsJW2BEj+zLa
+   Q==;
+X-CSE-ConnectionGUID: djIfbudpR2e9kyKVeBZMog==
+X-CSE-MsgGUID: ZNwdyoRBQR2C2/seBl4bHQ==
+X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
+   d="scan'208";a="36726033"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:14:34 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:11890]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
+ id 634b656b-1103-44db-ba31-9d4c321d0f02; Sat, 12 Dec 2026 11:14:33 +0000 (UTC)
+X-Farcaster-Flow-ID: 634b656b-1103-44db-ba31-9d4c321d0f02
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:14:33 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:14:29 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v3 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
+Date: Sat, 12 Dec 2026 11:13:50 +0000
+Message-ID: <cover.1797062400.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -115,216 +92,85 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:03:28 -0500
-From: "Johnathan Chan" <johnathanc@novasilicon.dev>
-To: "Tobias Laas" <tobias.laas@posteo.de>,
- "Laurence Oberman" <loberman@redhat.com>
-Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- "Thorsten Leemhuis" <regressions@leemhuis.info>,
- "Baolu Lu" <baolu.lu@linux.dev>, "Bart Van Assche" <bvanassche@acm.org>,
- "Lu Baolu" <baolu.lu@linux.intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Joerg Roedel" <joro@8bytes.org>, "Damien Le Moal" <dlemoal@kernel.org>,
- "Jens Axboe" <axboe@kernel.dk>, "David Woodhouse" <dwmw2@infradead.org>,
- "Will Deacon" <will@kernel.org>, "Niklas Cassel" <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Message-Id: <7b1e4a81-2273-4f6e-9b9a-4ca2ed1e3605@slotpi09m36>
-In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
- <sashiko-outbox-256317@kernel.org>
- <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
- <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
- <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when integrated
- graphics is enabled
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
-> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present
+While working with AI on the nitro_enclaves driver, it stumbled over a few
+issues in the code. None of them are out of the ordinary, but they all fix
+legit corner cases that are better to have fixed upstream.
 
-Tested on a Gigabyte Z97X-UD3H (Core i5-4690K, Haswell GT2 iGPU
-8086:0412 enabled, 9 Series AHCI 8086:8c82, WD Blue SA510 SSD, ext4
-on LUKS/LVM) with v7.4-rc6 plus this patch, booted without sp_off.
+While at it, I also realized that the MAINTAINERS file is outdated.
+Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
+the maintainer role instead.
 
-The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
-superpages"). There were no DMAR faults or ATA errors with the fio
-reproducer (30 s, 15 GiB read at 511 MiB/s), a 16 GiB direct write
-in 4 MiB blocks with crc32c verify through ext4/dm-crypt, or a 4 GiB
-dd bs=3D4M conv=3Dfsync. Before, large writes on this machine caused
-fault reason 0x0c on 00:1f.2, WRITE FPDMA QUEUED host bus errors and
-root file system corruption.
+Alex
 
-Tested-by: Johnathan Chan <johnathanc@novasilicon.dev>
+Changes in v3:
 
-Thanks,
-Johnathan
+  - Rebase onto v7.4-rc6
+  - Wait idle, not uninterruptibly, where a release, a slot free or an
+    unbind waits behind another slot free (Sashiko)
+  - Charge the region tracking arrays to the caller's memory cgroup and
+    size them by the regions the slot can still take
 
-On 2026-12-10T08:00:14Z, Tobias Laas wrote:
-> Intel Haswell client processors have two DMAR units, one for the
-> integrated graphics (dmar0) and one for all other devices (dmar1). Whi=
-le
-> the latter supports superpages, they must be disabled when the integra=
-ted
-> graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-> and 329001-007), the BIOS is required to disable superpages in this ca=
-se,
-> but unfortunately some implementations fail to do so.
->
-> This can result in DMAR faults such as:
-> DMAR: DRHD: handling fault status reg 3
-> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
->
-> Before v6.13-rc1, the superpage level used was the smallest common
-> denominator across all DMAR units. Since the Haswell graphics DMAR unit
-> reports SLLPS =3D 0, superpages were not used when the integrated grap=
-hics
-> was enabled. In this case, the BIOS exposes two DMAR units; it only
-> exposes one DMAR unit when integrated graphics is disabled.
->
-> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> changed this by determining the supported superpage level independently
-> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-> mappings even though the graphics DMAR unit does not support them,
-> resulting in the faults described above.
->
-> Various non-graphics devices can trigger these when intel_iommu=3Don,
-> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
->
-> The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the defau=
-lt
-> max_sectors limit from 2560 to 8192. Since a superpage mapping can be =
-used
-> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers=
- the problem
-> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-> connected to the Intel AHCI controller due to DMAR faults.
->
-> The issue can also be reproduced with the following commands:
-> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->                                                 # v6.17-rc1
-> echo 64 > /proc/sys/vm/nr_hugepages
-> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
->     --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3D=
-libaio \
->     --runtime=3D30 --time_based
->
-> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present (using INTEL_HSW_IDS from
-> include/drm/intel/pciids.h ).
->
-> The issue appears to be limited to Haswell client processors: earlier
-> Intel Core generations do not support superpages in their IOMMUs, while
-> both DMAR units support superpages starting with Broadwell.
->
-> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
->
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> Closes:=20
-> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.=
-dev
-> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Reported-by: Aigeus <info@aigeus.net>
-> Closes:=20
-> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.int=
-el.com
-> Reported-by: Tobias Laas <tobias.laas@posteo.de>
-> Closes:=20
-> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-> Suggested-by: Bart Van Assche <bvanassche@acm.org>
-> Suggested-by: Laurence Oberman <loberman@redhat.com>
-> Link: https://askubuntu.com/q/1565093
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
-> Link: https://bugs.debian.org/1112627
-> Link: https://github.com/omacom/omarchy/issues/12550
-> Assisted-by: LLM
-> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
-> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Reviewed-by: Laurence Oberman <loberman@redhat.com>
-> Cc: stable@vger.kernel.org
-> ---
-> Changes in v4:
-> - Resending because my email client broke the lines incorrectly
-> Changes in v3:
-> - Minor update of the loop to only call risky_device when there is a=20
-> match
->   to avoid warnings for devices where the quirk does not apply
->   (identified by Sashiko AI review)
-> Changes in v2:
-> - Fixed a logical error in the description identified by Sashiko AI=20
-> review
-> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->   DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->   include/drm/intel/pciids.h as suggested by Sashiko AI review
-> ---
->  drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
->
-> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> index 5a2e705a2f2e..4121656cb269 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -23,6 +23,7 @@
->  #include <linux/syscore_ops.h>
->  #include <linux/tboot.h>
->  #include <uapi/linux/iommufd.h>
-> +#include <drm/intel/pciids.h>
->
->  #include "iommu.h"
->  #include "../dma-iommu.h"
-> @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
-> 0x2e30, quirk_iommu_rwbf);
->  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
-> quirk_iommu_rwbf);
->  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
-> quirk_iommu_rwbf);
->
-> +#define INTEL_DEV_ID(_id, ...) (_id)
-> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-> +	INTEL_HSW_IDS(INTEL_DEV_ID)
-> +};
-> +
-> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
-> +{
-> +	int i;
-> +	/*
-> +	 * Haswell requires superpages to be disabled when integrated
-> +	 * graphics is enabled
-> +	 */
-> +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-> +		    && (intel_iommu_superpage !=3D 0); i++) {
-> +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-> +			if (risky_device(dev))
-> +				return;
-> +
-> +			pci_info(dev, "Disabling IOMMU superpages\n");
-> +			intel_iommu_superpage =3D 0;
-> +			break;
-> +		}
-> +	}
-> +}
-> +
-> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-> +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
-> +
->  #define GGC 0x52
->  #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
->  #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
-> --=20
-> 2.47.3
->
+v2: https://lore.kernel.org/r/cover.1794820000.git.graf@amazon.com
+
+Changes in v2:
+
+  - Rebase onto v7.4-rc4+
+  - Move the MAINTAINERS update to the front
+  - New patch "nitro_enclaves: Request write access to enclave memory regions"
+    to require write permission when pinning an enclave's memory
+  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
+    so that no driver lock is held across CPU hotplug (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
+    so that a failed module init does not leave the pool CPUs offline (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
+    for a module load that fails or an rmmod that races a ne_cpus write
+  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
+  - Clear a rejected boot-time ne_cpus value (Sashiko)
+  - Refuse a CPU list that does not fit the parameter buffer
+
+v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
+
+Alexander Graf (23):
+  MAINTAINERS: Take over the Nitro Enclaves driver
+  nitro_enclaves: Release the reference on a rejected region page
+  nitro_enclaves: Request write access to enclave memory regions
+  nitro_enclaves: Split freeing the slot from freeing the enclave
+  nitro_enclaves: Ignore the reply of a failed slot info command
+  nitro_enclaves: Retry a command the device asks us to retry
+  nitro_enclaves: Stop sending commands to a broken device
+  nitro_enclaves: Set up the device state before requesting its
+    interrupts
+  nitro_enclaves: Online and offline pool CPUs with no pool lock held
+  nitro_enclaves: Wait for file operations before unbinding the PCI
+    device
+  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+  nitro_enclaves: Do not report a torn down CPU pool as set
+  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
+  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+  nitro_enclaves: Initialise the CPU pool mutex statically
+  nitro_enclaves: Free the CPU pool when driver registration fails
+  nitro_enclaves: Free the CPU pool that ne_exit() does not see
+  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+  nitro_enclaves: Let 32-bit processes use the ioctl interface
+  nitro_enclaves: Index CPU pool cores by sibling mask
+  nitro_enclaves: Time the wait for the device to turn off by the clock
+
+ MAINTAINERS                               |   2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 837 ++++++++++++++++------
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 240 ++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |  47 ++
+ 5 files changed, 885 insertions(+), 265 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.47.1
+
