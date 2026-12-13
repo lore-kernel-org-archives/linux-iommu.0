@@ -1,93 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.147.53.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194272;
-	b=3uL3VlzvlmhqieBPz2Il7Om98ybglHojaXsw0sXb4wR65MSUfezo25QjVek1lPQjJAwU
-	 TxWQvkZUq6j+ghG3IUxMNnH24eOp1hYYnrlKi9k3z0mOl3JpYJCRtTC/d7P8LMBBmQAQ0
-	 DFrOe5MVM4FgbYhq8T+DyFbWQ4xMl9fSz4dvfRDeZXk2QOZnCnK2hl9ljNxOa1LZCraEc
-	 uYd6vdWxagPxHZrd3Kg3oW8GUkUzrQDEEPPAWZgXsXc8obYpYNnlwebz70B+A3NaLrST6
-	 MD4suh4uczQLTEstX5nqwp4YDS90kt1ahHyIs8ATIUyP4EXU5dUUQVw6AAakSojl/SQ==
+	t=1797200041;
+	b=xy+ti6ozKftVVPHVcsy2Iq5pevN9vz8uzJiIZ0h7mrZDNnuAPW7OaefRONEnlUx4ZUTN
+	 J4cgNzG3rLR+kjEhNH5tc3hToW4PV1fqJchjScrrh6a7xmroPgHF1QfAZBkesWtcwyZSv
+	 /LA6HPbtqtab6TeQwjuvANgllmM35XjhFan8XnsKWBfDkuavUIT9wwUm/I4m4X3u7tReC
+	 XciBrxzIK8u4ZKJL9SyJ5ln5tXNUHmnjykPwWgoYM+Z+CQFpii0gQtVTmDbCHASMeCJ8q
+	 bJJP6HPR/o5AriGvleqN9iWGhX9uefZFTIigk7tDbxpKspk79/CuFE87STTe9MpmCQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194272;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Envelope-Sender:
-	 X-RUB-Notes:Received:X-Virus-Status:X-Virus-Scanned:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:Content-Type:Content-ID:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
-	b=zKA838gO/Jh+nYuINBbWecYhVCqSFb1MQVkzOsPakWn5OTTylbXYi/S8a88JlCbGno2X
-	 GnkrmnLLUKSFh6EG90YNQFtB4ZqDJjq7mLsQCjW1EEALbngMHHUnwghwQFYhDeU5zQps1
-	 QJ+hSR12IWQcy8kZiBeL7zA1UCsyMTAvgqIEenX+gVTQhPRPRhxKUzKtZygED6mJHv4Q5
-	 +Fg3JHEo7BlR+z44bLRRJ5sZ+n9y5tWsiPvGtonG2DZ/1xG+DoNLwtHtwLpRPbYp+CnzP
-	 b7/xX0mZDBFmZy7SNvpdEkD31BUSfXvdSJvfbGKjzP/SyMNHX1p2BXuEBDlM4RyNx0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200041;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=N00vlW5nWrv2gINcT4MON8OhIXlbRa0UddfMZhV1z9I=;
+	b=wp8WIkIrPX+dmi2a7QSk2kh09ihlMNbq6I2xvzEYSaH/zt11m85EZI1C03XYIbpWf5jO
+	 slr/ivB53ityVcwtpOfuUx10RLQVGOPFoQvrAlMi/FEaenFV2XQnvQeq+GvoxHPwhmbRM
+	 GNky/5jM8ZncgBcV0DU7hcT73zInmQU6dKmbz8HYdMldOB33bWZpTMMljO1yoY5k+qlT7
+	 1iQhXK4QizpQgHRNMgWVw8UUQwKYWP4n6HcTz0GDwiqF0Z6rjzqWOCUubECm5NPsUFXCm
+	 OSSxNtHjciFc2VFKzQJuVPB74cS+GWW0yZN1simeO/fHtovZEdTS+yL/QMC7GRcVL3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ruhr-uni-bochum.de;
-	spf=pass smtp.mailfrom=ruhr-uni-bochum.de;
-	dkim=pass header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2;
-	arc=none smtp.remote-ip=134.147.53.149
-Received: from out1.mail.ruhr-uni-bochum.de (out1.mail.ruhr-uni-bochum.de [134.147.53.149])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PxPg2FZr;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514B4606A327;
-	Sun, 13 Dec 2026 20:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514B4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ruhr-uni-bochum.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ruhr-uni-bochum.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF65A606A327;
+	Sun, 13 Dec 2026 22:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF65A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2
-Received: from mx1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
-	by out1.mail.ruhr-uni-bochum.de (Postfix mo-ext) with ESMTP id 4jnZr73Cqbz8SMC;
-	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ruhr-uni-bochum.de;
-	s=mail-2024; t=1797194263;
-	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
-	h=From:To:CC:Subject:Date:From;
-	b=P85hQyc26uhe9YwR1EN59Dr5b0ZHSxvNOSZl5FhkgKxojw8tU+btFFSfplcUFlWtM
-	 zaWCO+EqoZsg3Y+1aeowQbug88OOYEWU7DoDZXFlsv+TLuF8vF03Xa2TasFD8kLzGX
-	 mPOnLvCFW3CiMyjKLgj6CDg1ONFMYJ8UXSpFhGCil8T0pHtnEIiXGpmSK5QKimbMkj
-	 tqLpgfh1n9EijV2UcC3f5J7jFtPtqW9Vn6K9s8HDNON/aPhGlYrCpoabpSlSpGB3rc
-	 /cKTFPb0gwi3IplVZAVAcaayJfjltYQzlGhYEfkBWEYuJZUgmBLgoke4H3GZR1jLNg
-	 ECnGshKMs0prg==
-Received: from out1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
-	by mx1.mail.ruhr-uni-bochum.de (Postfix idis) with ESMTP id 4jnZr71lZjz8SP3;
-	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
-X-Envelope-Sender: <Robert.Externbrink@ruhr-uni-bochum.de>
-X-RUB-Notes: Internal origin=IPv6:2a05:3e00:c:100f:134:147:179:218
-Received: from mail.exchange.ruhr-uni-bochum.de (ex24srv-2.ruhr-uni-bochum.de [IPv6:2a05:3e00:c:100f:134:147:179:218])
-	by out1.mail.ruhr-uni-bochum.de (Postfix mi-int) with ESMTPS id 4jnZr52M2gz8SKN;
-	Sun, 13 Dec 2026 21:37:40 +0100 (CET)
-X-Virus-Status: Clean
-X-Virus-Scanned: clamav-milter 1.5.2 at mx1.mail.ruhr-uni-bochum.de
-Received: from ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) by
- ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 21:37:40 +0100
-Received: from ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426]) by
- ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426%14]) with mapi id
- 15.02.2562.058; Sun, 13 Dec 2026 21:37:40 +0100
-From: "Externbrink, Robert" <Robert.Externbrink@ruhr-uni-bochum.de>
-To: "dennis.dalessandro@cornelisnetworks.com"
-	<dennis.dalessandro@cornelisnetworks.com>, "m.szyprowski@samsung.com"
-	<m.szyprowski@samsung.com>, "robin.murphy@arm.com" <robin.murphy@arm.com>
-CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, "leon@kernel.org" <leon@kernel.org>,
-	"david@kernel.org" <david@kernel.org>, "linux-rdma@vger.kernel.org"
-	<linux-rdma@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path 100
-Thread-Topic: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path
- 100
-Thread-Index: AQHdi0HMdAA4/L2VO0KWtb3SJ4FqtA==
-Date: Sun, 13 Dec 2026 20:37:40 +0000
-Message-ID: <da03982e-a091-4097-b431-f980e271d0e7@rub.de>
-Accept-Language: de-DE, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <13CEAA1682733645ADA78E9607DFF3E8@ruhr-uni-bochum.de>
-Content-Transfer-Encoding: base64
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PxPg2FZr
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8BDD840E00DC;
+	Sun, 13 Dec 2026 22:13:56 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id ZbE_w4MeUoOR; Sun, 13 Dec 2026 22:13:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797200033; bh=N00vlW5nWrv2gINcT4MON8OhIXlbRa0UddfMZhV1z9I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=PxPg2FZrfyutpcXk0e6+X4+rw9Sy/FWAn99iwgLIhRRTtsUVFpS2YQhH4pIBOzruc
+	 qQcz5+Q5viB1weppKqlbxUj7j2go2lWW+7//arsLexIR9jSS4dNm/HOhwVGOUsCuYw
+	 IJQBTIx9gPUBVDLPI98eYQ4xqeangtIdym2R6EfOgrT2LYSk46BEq1mWSwFhgHI2jK
+	 DB4LO6sLizhSX89ooofYE7FRoICWF8JlWD5F7hm+wIRXouatBNf7oFiopn/pMv+/GB
+	 nZc2ozdiEpcwktMI1jh7vRCGeoDS+JlGrPsuEGzCCPve9meaRNLrWLlXU94jGDjAmX
+	 kVozzcA/v+ZoDmjl7G9evj8wLFnnYInxc1aKJRiXo2XZdWvnsn4fC0WpTh60ONA8tz
+	 23/0wJcGHiBjKdVr3HOkaNQDQ8XdStclPv8tBf7ynFwswkK1ny9dpak/f6CJs6iiQ5
+	 xXWD5jnWHhE3NLUp2FcqxX4oOqvecJgsvemdIRTPOc1dVCfq0M4/Y6KfHrnH114ETn
+	 eyQE3pAdZe1zI0/DYHPg+DLaPhkkQHL2jcTqVbQUuC10zltbgdxZn78kAR+qPdhM1g
+	 D2MvIKPwCNxH9Q54ZgN2dygtZF1peFLXGWFj5/3xnlqRjBFb7bxRvvOU+iP+1wW7Ky
+	 RM2JZGwlscYpMHBdF9/o3zf4=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 345F140E00B8;
+	Sun, 13 Dec 2026 22:13:10 +0000 (UTC)
+Date: Sun, 13 Dec 2026 14:13:07 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+ <yq5azeu9e7jt.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -97,36 +115,35 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5azeu9e7jt.fsf@kernel.org>
 
-SGkgRGVubmlzLCBNYXJlaywgUm9iaW4gYW5kIGFsbCwNCg0KT24gdHdvIHg4Ni02NCBob3N0cyB3
-aXRoIENvcm5lbGlzIE5ldHdvcmtzIE9tbmktUGF0aCAxMDAgYWRhcHRlcnMNCihzaW5nbGUgcG9y
-dCwgUENJZSB4MTYpLCB3ZSBzZWUgbW1hcCgpIGZhaWwgd2l0aCBFSU5WQUwgZm9yIHRoZSBIRkkx
-IA0KZWFnZXIgcmVjZWl2ZSBidWZmZXIuIFRoaXMgcHJldmVudHMgYm90aCBPUFggYW5kIFBTTTIg
-ZnJvbSBpbml0aWFsaXppbmcuDQoNClRoZSBhZmZlY3RlZCBrZXJuZWwgaXMgRmVkb3JhIDcuMy44
-LTMwMC5mYzQ1Lng4Nl82NCB3aXRoIGlvbW11PXB0Lg0KVGhlIHNhbWUgb3BlcmF0aW9uIHdvcmtl
-ZCBvbiBvbmUgb2YgdGhlc2UgaG9zdHMgd2l0aCBhbiBFTDktYmFzZWQNCjUuMTQga2VybmVsLiBS
-ZWJ1aWxkaW5nIHRoZSB1bm1vZGlmaWVkIDcuMy44IEhGSTEgZHJpdmVyIGRpZCBub3QNCmNoYW5n
-ZSB0aGUgcmVzdWx0Lg0KDQpXZSBjYW4gcmVwcm9kdWNlIHRoaXMgYXMgYW4gdW5wcml2aWxlZ2Vk
-IHVzZXIgd2l0aG91dCBNUEkgb3INCmxpYmZhYnJpYy4gQWZ0ZXIgYXNzaWduaW5nIGEgY29udGV4
-dCBhbmQgcXVlcnlpbmcgSEZJMV9JT0NUTF9DVFhUX0lORk8NCmFuZCBIRkkxX0lPQ1RMX1VTRVJf
-SU5GTywgd2UgbWFwIHRoZSByZWNlaXZlIGJ1ZmZlcnMgd2l0aCBQUk9UX1JFQUQNCmFuZCBNQVBf
-U0hBUkVELiBUaGUgMjU2IEtpQiBoZWFkZXIgcXVldWUgbWFwcyBzdWNjZXNzZnVsbHkuIFRoZSA4
-IE1pQg0KZWFnZXIgbWFwcGluZyBhdCByY3ZlZ3JfYnVmYmFzZSAoMzIgeCAyNTYgS2lCKSBmYWls
-cyB3aXRoIEVJTlZBTCwNCndpdGggYW5kIHdpdGhvdXQgTUFQX0xPQ0tFRC4NCg0KSEZJMSB0ZW1w
-b3JhcmlseSBuYXJyb3dzIHRoZSBzYW1lIFZNQSBmb3IgZWFjaCBETUEgYWxsb2NhdGlvbi4gV2l0
-aA0KdGhlIFBGTiB0cmFja2luZyBpbnRyb2R1Y2VkIGJ5IGY4ZTk3NjEzZmVkMiwgdGhlIHNlY29u
-ZCBmdWxsLVZNQQ0KcmVtYXAgZW5jb3VudGVycyB0aGUgZmlyc3QgbWFwcGluZydzIHRyYWNraW5n
-IGNvbnRleHQuIEEgUUVNVSBQQ0kNCnRlc3QgcmVwcm9kdWNlcyB0aGUgZmFpbHVyZSBvbiB0aGUg
-c2Vjb25kIGFsbG9jYXRpb24gd2l0aCBkaXJlY3QgRE1BDQphbmQgSU9NTVUgcGFzc3Rocm91Z2gu
-IFRyYW5zbGF0ZWQgSU9NTVUgRE1BIHdvcmtlZCBpbiB0aGF0IHRlc3QuDQpXZSBpZGVudGlmaWVk
-IHRoZSBjb21taXQgYnkgc291cmNlIGNvbXBhcmlzb24gYW5kIHJlcHJvZHVjdGlvbi4NCldlIGhh
-dmUgbm90IGRvbmUgYSBoYXJkd2FyZSBiaXNlY3Rpb24uDQoNCldlIGhhdmUgYSB0d28tcGF0Y2gg
-UkZDIHRoYXQga2VlcHMgdGhlIFZNQSBpbnRhY3QgYW5kIG1hcHMgZWFjaA0KY29tcGxldGUgY29o
-ZXJlbnQgYWxsb2NhdGlvbiBhdCBpdHMgb3duIGFkZHJlc3MuIFdvdWxkIHlvdSBwcmVmZXIgYQ0K
-Y29tbW9uIERNQSBoZWxwZXIgZm9yIHRoaXMgb3Igc2VwYXJhdGUgRE1BIGJhY2tlbmQgb3BlcmF0
-aW9ucz8gV2hpY2gNCnRyZWUgd291bGQgYmUgdGhlIGJlc3QgZml0IGZvciB0aGUgc2VyaWVzPw0K
-DQpUaGUgcHJvcG9zZWQgcGFpciB3YXMgdGVzdGVkIHdpdGggYSB2aXJ0dWFsIFBDSSBkZXZpY2Uu
-IE9uIHRoZSByZWFsDQpPbW5pLVBhdGggMTAwIGFkYXB0ZXJzIHdlIHRlc3RlZCBzZXBhcmF0ZSBk
-cml2ZXItb25seSBjaGFuZ2VzLg0KT3BlbkFJIENvZGV4IGFzc2lzdGVkIHdpdGggdGhlIGFuYWx5
-c2lzLCBjb2RlLCB0ZXN0cyBhbmQgZHJhZnRpbmcuDQoNClRoYW5rcywNClJvYmVydCBFeHRlcm5i
-cmluaw0K
+On Sun, Dec 13, 2026 at 05:06:38PM +0530, Aneesh Kumar K.V wrote:
+> The VGA mapping use case on x86 is handled by adding
+> set_memory_decrypted_nonzero(). All other callers expect zero-filled
+> memory, which can result in the memory being cleared multiple times.
+
+Found one who doesn't: arch/x86/coco/sev/core.c: alloc_shared_pages().
+
+Oh, another one:
+
+kimage_alloc_pages
+|-> arch_kexec_post_alloc_pages
+    |-> set_memory_decrypted
+
+now here it does:
+
+                if (gfp_mask & __GFP_ZERO)
+                        for (i = 0; i < count; i++)
+                                clear_highpage(pages + i);
+
+*only* *if* __GFP_ZERO is set.
+
+So unconditional memory clearing is a non-starter.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
