@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168592;
-	b=KP2Z3AlTjPA3uIckqH07MAPZKT3mut9rQbId0EBpTdgIGRdSSn29hPP1sMmyPNDsu030
-	 kle6qiQvpZQhQjPjMUqSXyQWeCM7/U+Ex725uCLJ23oTiojd+Gk2c9hBCFfvO3QUOV70F
-	 ZD8KQ8xxUmq/p0cx1Jd/YTRL83OX+nzhEv2rZKTNbhxKFQKGvPQJxd/a4DNW5cjMVZoYn
-	 /Xt30JLEHKIUT+kOdGmo6RWnQjEMOMxrIBe0w6f6cW5QwJoaIgqW6lxi5YUG8zSfyE5i+
-	 C9syQKcX7waD/i5zuripVE2oeIwfk7WXoU23CqkanoG7n9oRKS4mZ9mYwjT22cMe76g==
+	t=1797172833;
+	b=GmDPBbWeDANjdwnUhB8GNnVfk31AQl00fvUOIRZNlmaanmEwUALEZoZAjncmf9zZJRqZ
+	 CxjTQnpcfgQz0P3H3kWp2+b03JPsA1xVlxaRqwCnPelZ0lp6MGzjAOzYeU0z9APC8vbUv
+	 vFgECoBlVVN94+Z9ewXyha/6FnFMQwGF6VMuy9/QNGsuJaIifnVh1uTLgyXLnHcVVg3nq
+	 9ZA4mNyddcjnOfuC8VGs0xHWVk8+z5bKH1+lMyViGzL68N05xdiBOjyqTokss44bTCAKo
+	 XEdtQnlrYA1xURprnMW9mMM3AxQnksyMNhRpUmXvmLs911vsTnWf3FQX2WtbZnGQhfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168592;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+Kc973iCUCMyexOSoHPeSPEI3ErEROuDUwJkH6EXf9U=;
-	b=cvyUDV8hDpeN0rFACzKWCZHEqzAK3/3YTfjBqCL9LNghdrV9JM76pg7miuVFYetBBZ+i
-	 lkNm9Db5Gbv41i3vtqrg4oiSItUiZkD6WapnkyBLV2v1QdnRE500LViRQLr9e6CVPGJII
-	 jfTLl5AyqS1F32v4Be1+jyh8TksQSBK24R9hGTjrDlXkr9r2hBGfRcND98r0lzdYTs9Xh
-	 r73glDgUJiMp26dSSrQ7gyc0KeByLOyj3Pet9l3OUSfmqunJj8m9cAU2CM3TrytDHvzE0
-	 fht8J7Lt0LDz1E+LLw8bi1at+hcIN0qFl/BzUmBcI+xBvAJnJCv5WQaZDUVJ3OjCWvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172833;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=BJZk1HoKw5phE4joR3yB5OCWNcTHge2SJT53OAp2e4k=;
+	b=OtO10Fh+EauuXyc3Ohenf2R+XB0Q6vX+P3H/RtQ2rf6TaK/LSHnDuGEty8vMdp5GEG4D
+	 T7UDc+hk6Mg3opdtfHQ/zZnqSU/yYotIeEOax6pOCEHoZIRmvH8iFOFJMC5Ibw6OSzlmO
+	 dcOz2gE5B+PNxrfY6i3vxP4WSEKOWci9D6fksZH7toioVhTPcxkqlW0mI0GbEuD2Qzmhi
+	 rGWQJnmb7/1Y+a3fONK0hmiFGoAJoq5EnLN3jEl38p7J+jRVQs2+zbDnBQjTwhX8sszYf
+	 mgdZHVBD1Anjvdibu63ChPmvcU91xF3afg4N/CGD9EAJklAZbDa221T+iKPHclHyKVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FB+lsi1z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KIjJ9sCe;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A80F606A31D;
-	Sun, 13 Dec 2026 13:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028E9606A31D;
+	Sun, 13 Dec 2026 14:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FB+lsi1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1461F00936;
-	Sun, 13 Dec 2026 13:29:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797168592;
-	bh=+Kc973iCUCMyexOSoHPeSPEI3ErEROuDUwJkH6EXf9U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FB+lsi1zbHD6zAdfXqzPle6efVNV9rfrJ2UbUZv2E6T9iw6ccqhezsp99wpLgQfXC
-	 8OTImB6/Yvh1YsHEV9en0OA6BlPcYBrpqfBDmNGTJLozyy3Ghv0HjOaUbfBpWLKvyb
-	 3QSyD3L6vP1zc8nXGhkDaATIWkLn9rLhBEiRIzPM=
-Date: Sun, 13 Dec 2026 14:15:16 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Alexander Graf <graf@amazon.com>
-Cc: linux-kernel@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>, linux-doc@vger.kernel.org,
-	iommu@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, nh-open-source@amazon.com,
-	linux-mm@kvack.org, Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH 00/40] nitro_enclaves: Add support for Nitro Sandboxes
-Message-ID: <2026121356-doubling-duplicity-97ed@gregkh>
-References: <cover.1794300002.git.graf@amazon.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KIjJ9sCe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=BJZk1HoKw5phE4joR3yB5OCWNcTHge2SJT53OAp2e4k=; b=KIjJ9sCeU5jh/8ir1LFssjd8Ve
+	7n5qP0ZFLK/DSAz189YoLqQZOmHgbJ2WyJcf59/Hh7AiMLv93fQDXfsz74uUorszzAU/O0pUCpCOU
+	z4V5N8LHIwFQ9KlkBrcyk19XGGGe3EEHZIkUGXE0ws9qsFH8At6BohkkZb6o+ERJfKMU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xckkX-004vxk-36; Sun, 13 Dec 2026 15:40:29 +0100
+Date: Sun, 13 Dec 2026 15:40:29 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
+	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
+	tariqt@nvidia.com, mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+Message-ID: <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+ <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
+ <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
+ <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -63,35 +70,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1794300002.git.graf@amazon.com>
+In-Reply-To: <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
 
-On Wed, Nov 11, 2026 at 10:41:45PM +0000, Alexander Graf wrote:
-> Nitro Sandboxes [1] are a new EC2 feature that build on top of the
-> technical foundations of Nitro Enclaves - an EC2 feature that allows
-> you to spawn a virtio-vsock-only VM sibling constructed out of resources
-> donated by the VM you execute in.
-> 
-> Nitro Sandboxes build on that concept and the same hypervisor interface,
-> but add the ability to implement virtio devices in the parent, run vCPUs
-> oversubscribed, add device hotplug support and allow to spawn a sandbox
-> without attestation, but shared memory. They also boot a full EC2-like VM
-> that runs with a UEFI stack and executes the EIF-wrapped kernel as UEFI
-> executable.
-> 
-> In combination, Nitro Sandboxes provide a way to create a confidential
-> compute VM for almost all workloads, but without the biggest gaps that
-> other confidential compute offerings have: The parent has no timing
-> control and the parent also has no control over the base device model,
-> such as timers, PCIe, UART, etc. All base devices are implemented in
-> Nitro.
-> 
-> This series adds parent-side support for Nitro Sandboxes to the
-> nitro_enclaves driver.
-> 
-> This supports adds a few non-obvious technical foundations:
+> Agree that the set is narrow. The goal is to improve security
+> of NICs that are facing the internet or facing the untrusted workloads.
+> bpf_nic may or may nor help security of usb-ethernet things.
+> I didn't investigate.
 
-Can you redo this series against your fixup one?
+I don't know data centres too well, but i expect those have enterprise
+grade firewalls protecting them, and a BOFH maintaining those
+firewalls.
 
-thanks,
+End systems, devices in SOHO, homes etc, are much more at risk, with
+maybe just NAT protecting them, not much more, from whatever is going
+on on the Internet.
 
-greg k-h
+The point is, you need to show the framework is not specific to one
+class of device. A USB-dongle would show that message passing
+transports including I2C, SPI, etc are possible. These are seen in
+automotive networking. stmmac is probably the most used ethernet
+driver, since it is used in so many different embedded system, and
+embedded system outnumber data centre devices.
+
+	 Andrew
+
+
+ 
