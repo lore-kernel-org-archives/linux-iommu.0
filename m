@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185708;
-	b=xEXKypI01abJ3xIwPb68fEYNTVUOzfKVKDsnCO/Avld52kU9mRMyGzPUkLfZPH2lFRAe
-	 xAHCOZ4JLi+4pqr0fOlzn7vgpvraD9D+Py6DPMOZp9nL8R7op/wk9yzmMlB8HS9oYOjPS
-	 ZVQ2PG0VU8rR87onIyFLlhCkgnqKbE4f9eo7hmIiaB5A6m+nayIeI98ueMO31TcNl0VV5
-	 gXhYkvrM61fQFq2U3NwgntOOeYpwtJBh+b/U1JgJnQC2O0PfBtipBIWHbBWSEwC2+Qepm
-	 FHd+3fdpIRJDiZ2m5xRE7GUR6mi4XZZcSzBZPb2Kn1CzRcHqhi9wbv3OLZ00HrxMYpA==
+	t=1797185829;
+	b=UdasK/vGOajlJlh3izYU3pYac3XMnO/YY9clHCW07XaSxlAKA3DVzs1fLb9ID0BiZEre
+	 ouo1KDWdTXFYDPBFKg7QSqMj1/RlKKk5L2gqbetQx8lwt76uPRxPi2Aw1aQfNNajzHwvS
+	 PG0/b8xMV2mLV6GFXYOO0tW+4kKrO9nEGigznWHPejnG9CeI6oWCuLk8mhdYo3avTMMbo
+	 I1rDPFGYZ0e0uJMOlH16eBmyFQXB+Ylym/WmHbNenO72dvDEbI9tnES3zJA3OuaCOCet4
+	 IZgRO60QNuDawjqjDqabN50eXVfJ3/WR2Duv3K3UhKbHQuvj97iSXpdXE1/3EjKflhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=HHmOblFzonAWvCTrKJvzAXTLPHJpMNixGAuZjkYx0uo=;
-	b=NwrCP7NobelqD74u2BgLSPEB+gPepVsO0pruZpLEJwb99c0y/F4c6wckC9r8Kcdkl4zW
-	 4dieImGO+SU/rVe+JCpOmP8JdLqK/wMRHsTh04eNrOZ6ZWvpT9/xe9bJPPYol42Ci40Dz
-	 cP7ZJ2J2vhN180l6vLwR0rjlSIFr0tw217gGzNwUBdtxpWyZ1rI45ZmHUZ4OyD3ADzXJB
-	 Fa1PKXDgWoxvpCtamJ5YB6UezTVX04sWLWeLLCOafgG8vAsOjpsEnDjiRKZYIWecojUPQ
-	 Pjfvg4ZUVM46DMBaD/JQiv9xySplJMva+anGaGdyjQzmmS4kDNUkqabOhgENIcx3q9Q==
+	bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
+	b=kMcq8j9qYwwQeMCy+oDwDtHVlusHXPgiOHfFeijEwodAVemZGPMPuMvDL7Oh0BfxjOav
+	 FK+PVzKuCkpNsBQ3RxNKRZcvXxQqzXqOT0VxKg9d7dHYnJDI4H9eFWnimu/H3xj3ihHE3
+	 1MhL1L82eBF57+Qnc6kemol5GkJ9o0smfAcFvIq8CxOT59aYbn7NL9gGS4DKG1zYJX5hd
+	 1tocMV5GBQELTyWPKwRnrye88EMQewTlOqCzS/W0pnIWjpozUMwle3lmRiBE+LYWiSdcd
+	 QDmdtCa52z7jkqTpKk2rmGvhFYHq3j//KJaV4YvIcWFdB/DGr29evLU3djrMGqVb+Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXBw+HWL;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhRKUKaQ;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8F3606A330
-	for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 18:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B8F3606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2972606A31D
+	for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 18:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2972606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXBw+HWL
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso1127600b3a.2
-        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 10:15:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhRKUKaQ
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1649627a91.2
+        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 10:17:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797185708; x=1797790508; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797185828; x=1797790628; darn=lists.linux.dev;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HHmOblFzonAWvCTrKJvzAXTLPHJpMNixGAuZjkYx0uo=;
-        b=GXBw+HWLn8zyBvvD9HWMdHc+i6iqGXj0GjCfPFfHi4R5cfSDeJ7yelaMREG3/LVU4Z
-         E5IFPf9JY2rRCqg9sHZGNPrS2zORYElot++wG0b3oT9WR8Bm61+y+arrG0bGg/fmxPaa
-         wurlZljd2qlRiI8iV1lPSJQHKMe+2Tw2omUcFkE+e8w4ivD58RbwNKi97I4D09A0DKMW
-         Ol9ImZc1K+pZlOLprrteWpqpwkwUD1r159A69EVn8NYuX+NheltXpjaZ6WYgk6zWEi6I
-         glLDrDEY1lGK/H9EWnNKaXSmxjEqM29H977SgMU/ZPdbL8dNDUSqhvLgyO/wBOUs0RSO
-         GHeg==
+        bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
+        b=MhRKUKaQNGMzqEuaUnvvGamTAB9byQ9K9UTH1awBMJEcqlEUq0ME5DX7XzXru+d4w/
+         MrRTvORtLCkZMdGvR+nJfLAugyx7O1pzTTA61qFG+0WtcBpKGDPAz1D7mljk6jIVl3+P
+         bRmCqnSLOn1hew9+vglGJzylR3InxISLPsiG+QwAktWDCezOz8wgJ6iFmjpJoDOvyuei
+         zZERvb7pDsICOH+rsENHKTFI2rEWxU60TyzAUPJa+6NZqSbUhFN7D6gTPAYYSlnUhJ5j
+         Bcy2/w6wKFjKbiZIIFh5WLaUPtLZsx8GYseqbovHtLZE3IZ5lG3aGTyE0f4mZl4U+vny
+         0ndQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797185708; x=1797790508;
+        d=1e100.net; s=20260707; t=1797185828; x=1797790628;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HHmOblFzonAWvCTrKJvzAXTLPHJpMNixGAuZjkYx0uo=;
-        b=HrtnTBO2UO8zkHkFQCGNGprPTljkgY1MsJiGw10Q+8TdrkTk1KpsPfpzyibQb/a1fk
-         tpW4MZw6hiuG1DqnRrfWAIUUncOkk0AU0eatSG1Km4s7psGP+H3IHNivqPWFIiHHloOd
-         l0xQERUn3FRGz8IRAMKKtcyxhPMwkI1FUPlZCY1llhbCHYo+MI2o0GXssbpNfh5jSkGT
-         bO4fb3DBIPPQe42NkisRYQgftzbi+DorpievfYgxh8mmms1X3LVlKQBJ1hGl00g7/ipx
-         1dJ82lk8AdqgSeKewKsQL9gvZfvm4Ea1s0fSSBcDRxKXM1IEg9vtSAUsxNwQoXB3cN0K
-         J7uw==
-X-Forwarded-Encrypted: i=1; AL+hErH/G+zJqpf4NUhp0sBqt+NoHGlZecW2yCcjiuiEd3p5ey/uEK2cwGG4fC5NjKQ/7CZC1ZyZbw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEL9p/wG9fSY4vom3DlLdynxj0ilgE8EQEmVQfOBaT5/uQLsS/H
-	ZE8iDNuy0LOV7zQozQJ6PH7TCO6q/AxTsy0vWOT/pp3gMHCYXVtdPCCS
-X-Gm-Gg: AZFdTZcycy2wn7fj4ibQZU3TKZAVNmgjYb5LA8ZjfyDuW6NgW4ore3pxUAdobWD5LZ/
-	I8k6GPYUFKrrk8I7Er7ES8nGAj7JnZJ/o4IuQvCWqAI4KnTy0rmhTQ+pcvIaVPAgDOs4Oh2pxVk
-	IgPhlFTcB/dhHDFV1HPblBZDr7vCfFjnhe1R9VyL/cuOkMm7c+gAZ2CyUkj/z5MM+tNwjDaAzwx
-	i4KdpILmy2uG8NEnM4RdEGjnNRSMLRFGTeMNKKjcH24XSOZLbBwZIDX4M4X7t6NRikktJYlQuka
-	xEvMx+Ru3oddRC00Ez9oADla1okSa3IuvGLcK7GIwpba7x9qjmqr+8ItGzDJZbYL91qSxLl5cC5
-	PtUTT9ZsCbeAgt9FKKcQHT4pf77Seq53wiFh8sy+pbj77uoQ9zY4W2fXYSkVOn/LgnMhNTcrK9m
-	Qr11Mg1ug7rUc0Ft1UiL7olba6m6Iu8UhgjmEZgdbB/jH+UT/4+CstDZzGpyLGuVCkOPqO1kUvd
-	efpwk/ECRPSltaaL2UCXrS5E+vxdGdDxg8GbUk9UbWbqLqCEMy+jA/HSG5Cq+uVMklKrS+j32cK
-	r2nj1RpU786a+5hJi6787StDeb23n8LmCp7b2qaazSGpj2d91tVbWWnR9JnzY1kt3MCeWHPcoqA
-	wS0vmKuJA+S99TdSByNghTuHzwUyDn2fTOQ==
-X-Received: by 2002:a05:6a00:94d1:b0:874:705d:f649 with SMTP id d2e1a72fcca58-8e984407a26mr3167088b3a.43.1797185707685;
-        Sun, 13 Dec 2026 10:15:07 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff558sm1713870b3a.4.2026.12.13.10.15.06
+        bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
+        b=jgn/tJzWi/fyYwBV29WFKI6bv0pgzfbwN43mn4PGcyvZzkDctnwobcAg7UeA+bqI5R
+         aSGSYweIDBOpvx0fLJQxIAKjkNfgv6g8jgAV5xfj9w9QUad8a83G7V8SjZUfW2oKD/Dq
+         GKUo2gvqvMxKWcBgFEBxGDOJHHT4vBoQNIUNtVffFtiG8V3/PwyZaQlhSkbbHR4ER10X
+         7sbD1zQpOA91wxFANgy6bDouCB1hgOfKlbX9nklXxg6o96xhaKy7VPgW9zcIbNJy9xXV
+         0xR45RVkVzKaM3BguHLA89V6k7yrAgo6q23hBY20bQZVTktUCTJMoGg+DKKOK40RhAmJ
+         qo9g==
+X-Forwarded-Encrypted: i=1; AL+hErHIpE9G7mlYpUUjvov8/Ox7z8s0swSk5LOE5rB0ZuCxDcpFr/DFV666W4ODMuKGjmBwTt5whA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGkVjluqNk1t3hqabeYxeyCEE+59HjC0f5n9vD+bRojW8EpUR7O
+	sokzkVfBT00Po1iiV6VwazjqkApFuwwAPpDVDbO66zSlbG7Fi0RDTnsr
+X-Gm-Gg: AZFdTZexHO08lYPjXIQku3MImQ3MvrqMP8axWW8vRPvIA8Qm0NVirZGeFT8TtgOFBdO
+	isc7uU0OHqCz4TZyIzftZlX+BfPh3UCbBgfeY79DWS/IICUDkmUSI216ZqPQw9QCZFXf5A597MD
+	j0iblXAtVABhJ0tATzukyWYwIikzIAF4b+zr2Qr9YFgTmsUpGhCGaLzrqyoey6Vua2N6RsaenKJ
+	QFh45uy66bGrYU3BE3cvp8kEIuEpRVEgEM4jgrgcWUjAcU+UI8eo73PEJlNJPZeeN8qOraqIqST
+	4efC8Eoe/PCZ0WypGTo9jhzVduWtgQsK9biXbtZJIsJtbKYjakeYfZ9BhdUilMLCt4VE/NBOMnJ
+	ZyTleF6ABEfKXACOkbKGwhh2lrrriTL9SnzLhD/vKDATKspSvvSuNw+8SBMTmq19y9URf/k6olm
+	GzVCzRrmSnjkHwziOUOlwdfi7RdK1q43XC3+ykmbcTp/eVJmF3KE+bRMhPnSrwi/yf3AN/diGFC
+	/zyEsAigqBq/OcDmcwvRioaj+NWUleveINeYVk52jBNOKcfg+kTfCrqg/+ps5rV4iDVvYVUM+SH
+	qX3EVNuqARDwQnUfYpLLEw3cECFVqGUUGzPxkNFT6PjlAww1bIK43o3rvS46vGGwHXpV/FI18cI
+	kumy8JaA4fUdv0yTxJRh8nIlwnGrnB2h4FiY=
+X-Received: by 2002:a17:90b:1a8a:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b8e029200emr3918671a91.0.1797185828121;
+        Sun, 13 Dec 2026 10:17:08 -0800 (PST)
+Received: from localhost ([153.61.198.249])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b907039a38sm1378083a91.4.2026.12.13.10.17.07
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 10:15:06 -0800 (PST)
+        Sun, 13 Dec 2026 10:17:07 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 18:15:06 +0000
-Message-Id: <DNJT5VR71UO0.2HB75K6PL9N0P@gmail.com>
-Cc: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
- <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
+Date: Sun, 13 Dec 2026 18:17:07 +0000
+Message-Id: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
  <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>, "Jakub
- Kicinski" <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
- "Saeed Mahameed" <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch"
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
+ <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
+ <saeedm@nvidia.com>, <leonro@nvidia.com>, <tariqt@nvidia.com>,
  <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
 To: "Andrew Lunn" <andrew@lunn.ch>
-In-Reply-To: <d12c2772-df24-4699-9eb4-6f68830af92d@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com> <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com> <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch> <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com> <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch> <DNJ8B44JLISI.1RNTU4W4IHU2K@gmail.com> <d12c2772-df24-4699-9eb4-6f68830af92d@lunn.ch>
+In-Reply-To: <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch> <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com> <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch> <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com> <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -107,41 +105,51 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-On Sun, Dec 13, 2026 at 06:48 AM Andrew Lunn <andrew@lunn.ch> wrote:
-> Go look at some drivers. Most don't actually work that way. They
-> allocate buffers for the standard 1500MTU. If user space asks for 9K
-> jumbo frames, they allocate new buffers based on that size and then
-> free the old ones.
+On Sun, Dec 13, 2026 at 06:40 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> I don't know data centres too well, but i expect those have enterprise
+> grade firewalls protecting them, and a BOFH maintaining those
+> firewalls.
 
-"Most don't"? Hmm.
-There are 126 ndo_change_mtu() in drivers/net/ethernet.
-When the netdev is up they:
+A firewall doesn't help. Untrusted workloads run behind it, in VMs and
+containers on the same host as the driver.
+9a24799e219b: any user could crash the host through mlx5.
+2156a29aecff: a VF could make octeontx2 write out of bounds on the host.
+No firewall sees either one.
 
-  stop the device and start it again          ~60
-  set the MTU and don't reallocate            ~45
-  refuse                                      ~10
-  allocate new buffers, then free the old     ~10
+> End systems, devices in SOHO, homes etc, are much more at risk, with
+> maybe just NAT protecting them, not much more, from whatever is going
+> on on the Internet.
 
-So it's only one out of ten... most??
+That's an argument for bpf_nic. Nothing in it is specific to data centers.
+A PCIe NIC behind an IOMMU in a home PC is no different.
 
-> You are wasting a lot of memory if you always have
-> 9K buffers on embedded systems which don't often actually use jumbo
-> packets. Maybe in data centre class hardware you don't care, but that
-> is a niche.
+> The point is, you need to show the framework is not specific to one
+> class of device. A USB-dongle would show that message passing
+> transports including I2C, SPI, etc are possible. These are seen in
+> automotive networking.
 
-That's one driver, not the framework. bpf_nic doesn't pick the size of
-rx buffers. The driver does.
-bpf-igb is a minimal driver for selftests, so it has one size for any MTU.
-It's a #define in igb.bpf.c. bpf-mlx5 packs many frames into one buffer.
-An embedded driver can use 2K buffers and set max_mtu to match.
-Swapping buffers at run time is a small addition to bpf_nic. It can come
-with the first driver that needs it.
+No. The framework is generic. The ops are what every NIC driver does:
+probe, open, close, configure, xmit, poll.
+Rings, descriptors and buffers are up to the driver.
+igb is programmed through registers, mlx5 through messages to the
+firmware. Both run on the same ops.
 
-It's not a data center thing either. r8169 is in home PCs everywhere
-and uses 16K per rx buffer with any MTU.
+This series has shim for PCI. USB or SPI would be similar shim and kfuncs.
+That's just a bit more code, not a differenet design.
 
-> You need to show your framework is generic.
+XDP landed with one driver, mlx4. stmmac got it almost five years later.
+No USB driver has native XDP to this day.
 
-It is generic. Two drivers with completely different rx buffers already
-run on it. If you think it's not, point to the part of the design that
-gets in the way.
+If you think the design is not generic, it's on you to show why.
+Which part of it cannot work for which device?
+
+> stmmac is probably the most used ethernet
+> driver, since it is used in so many different embedded system, and
+> embedded system outnumber data centre devices.
+
+You asked me to look at where the bugs are. In the last two years mlx5
+had 47 fixes that mention a memory bug, ice 22, idpf 16. stmmac had 6.
+
+stmmac behind an IOMMU fits the same design. Without an IOMMU a wrong
+address in a descriptor corrupts the kernel, whether the driver is in C,
+rust or bpf. That's a limit of the hardware.
