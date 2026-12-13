@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185829;
-	b=UdasK/vGOajlJlh3izYU3pYac3XMnO/YY9clHCW07XaSxlAKA3DVzs1fLb9ID0BiZEre
-	 ouo1KDWdTXFYDPBFKg7QSqMj1/RlKKk5L2gqbetQx8lwt76uPRxPi2Aw1aQfNNajzHwvS
-	 PG0/b8xMV2mLV6GFXYOO0tW+4kKrO9nEGigznWHPejnG9CeI6oWCuLk8mhdYo3avTMMbo
-	 I1rDPFGYZ0e0uJMOlH16eBmyFQXB+Ylym/WmHbNenO72dvDEbI9tnES3zJA3OuaCOCet4
-	 IZgRO60QNuDawjqjDqabN50eXVfJ3/WR2Duv3K3UhKbHQuvj97iSXpdXE1/3EjKflhQ==
+	t=1797186664;
+	b=C/E57zaoM+MIi9xyV4o5Gp0hqK9eXja7GZnzsNneXlyQ5gJJgYVMnVuA/ao9QqjyGhai
+	 AVDsnDyx4+Xnm0bLXCKNXwIjR+8QeGxrQcA+eDOkKUhi3KMk4F/IWeWRt8lHRG1bEZfo8
+	 Zd6iUk0tTtRSbUNnEUXHjjGbCWVdAtWRcpgI+bR4ic1AiVk84NNPi6c5iZamHvkFO+Byg
+	 f3rBvM6s5k7hwtcpXL1f3g8+CH5Ke7l5qOwIGEUQ4szEP/GZ2ozq+ouNXJdx9yQMr2oUu
+	 DlTSG3l34+g9EDCyaDKm5iyz/ZCZU6GDX+kOAUPsJbbzAhA27LfHrunrFn9URx4g/Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185829;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
-	b=kMcq8j9qYwwQeMCy+oDwDtHVlusHXPgiOHfFeijEwodAVemZGPMPuMvDL7Oh0BfxjOav
-	 FK+PVzKuCkpNsBQ3RxNKRZcvXxQqzXqOT0VxKg9d7dHYnJDI4H9eFWnimu/H3xj3ihHE3
-	 1MhL1L82eBF57+Qnc6kemol5GkJ9o0smfAcFvIq8CxOT59aYbn7NL9gGS4DKG1zYJX5hd
-	 1tocMV5GBQELTyWPKwRnrye88EMQewTlOqCzS/W0pnIWjpozUMwle3lmRiBE+LYWiSdcd
-	 QDmdtCa52z7jkqTpKk2rmGvhFYHq3j//KJaV4YvIcWFdB/DGr29evLU3djrMGqVb+Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797186664;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8HycYvpLtrLW3Om0pWghaIBpGwhihmBpG2j4aoNIuiI=;
+	b=OiyQbODY4LVs5lQOLcioPtV8wPpvXko5H+WSrcgFpdmqFMRls3EPt1kdp9zO+7k6tf+c
+	 F4Z+JkTweK/7usKOG4KaWznQSGFZlPwt6NyHUJn+e7ekb9TqSwNIJDJeh3jyxRUx3ZFKC
+	 lHTZYbt+XiueeKCI35zwVwhPNmp7KYyOkgXayG0+OuN8DVTqTHDtW6uf4PzFF07tzkPAP
+	 L8HGaVYxQQyIprB8sbrKrSmHOvoHRrcDNHgQE424XT5txSD8s6heR6aFy30YD+uS/vuOP
+	 jSvuoAFps0+y2NGSbaL59Lr3IeiTaEry4agFXxALNjAK2auhEygW1SHNPBVZxkX/LEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhRKUKaQ;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2972606A31D
-	for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 18:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2972606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92868606A31D;
+	Sun, 13 Dec 2026 18:31:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92868606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhRKUKaQ
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1649627a91.2
-        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 10:17:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797185828; x=1797790628; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
-        b=MhRKUKaQNGMzqEuaUnvvGamTAB9byQ9K9UTH1awBMJEcqlEUq0ME5DX7XzXru+d4w/
-         MrRTvORtLCkZMdGvR+nJfLAugyx7O1pzTTA61qFG+0WtcBpKGDPAz1D7mljk6jIVl3+P
-         bRmCqnSLOn1hew9+vglGJzylR3InxISLPsiG+QwAktWDCezOz8wgJ6iFmjpJoDOvyuei
-         zZERvb7pDsICOH+rsENHKTFI2rEWxU60TyzAUPJa+6NZqSbUhFN7D6gTPAYYSlnUhJ5j
-         Bcy2/w6wKFjKbiZIIFh5WLaUPtLZsx8GYseqbovHtLZE3IZ5lG3aGTyE0f4mZl4U+vny
-         0ndQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797185828; x=1797790628;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
-        b=jgn/tJzWi/fyYwBV29WFKI6bv0pgzfbwN43mn4PGcyvZzkDctnwobcAg7UeA+bqI5R
-         aSGSYweIDBOpvx0fLJQxIAKjkNfgv6g8jgAV5xfj9w9QUad8a83G7V8SjZUfW2oKD/Dq
-         GKUo2gvqvMxKWcBgFEBxGDOJHHT4vBoQNIUNtVffFtiG8V3/PwyZaQlhSkbbHR4ER10X
-         7sbD1zQpOA91wxFANgy6bDouCB1hgOfKlbX9nklXxg6o96xhaKy7VPgW9zcIbNJy9xXV
-         0xR45RVkVzKaM3BguHLA89V6k7yrAgo6q23hBY20bQZVTktUCTJMoGg+DKKOK40RhAmJ
-         qo9g==
-X-Forwarded-Encrypted: i=1; AL+hErHIpE9G7mlYpUUjvov8/Ox7z8s0swSk5LOE5rB0ZuCxDcpFr/DFV666W4ODMuKGjmBwTt5whA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGkVjluqNk1t3hqabeYxeyCEE+59HjC0f5n9vD+bRojW8EpUR7O
-	sokzkVfBT00Po1iiV6VwazjqkApFuwwAPpDVDbO66zSlbG7Fi0RDTnsr
-X-Gm-Gg: AZFdTZexHO08lYPjXIQku3MImQ3MvrqMP8axWW8vRPvIA8Qm0NVirZGeFT8TtgOFBdO
-	isc7uU0OHqCz4TZyIzftZlX+BfPh3UCbBgfeY79DWS/IICUDkmUSI216ZqPQw9QCZFXf5A597MD
-	j0iblXAtVABhJ0tATzukyWYwIikzIAF4b+zr2Qr9YFgTmsUpGhCGaLzrqyoey6Vua2N6RsaenKJ
-	QFh45uy66bGrYU3BE3cvp8kEIuEpRVEgEM4jgrgcWUjAcU+UI8eo73PEJlNJPZeeN8qOraqIqST
-	4efC8Eoe/PCZ0WypGTo9jhzVduWtgQsK9biXbtZJIsJtbKYjakeYfZ9BhdUilMLCt4VE/NBOMnJ
-	ZyTleF6ABEfKXACOkbKGwhh2lrrriTL9SnzLhD/vKDATKspSvvSuNw+8SBMTmq19y9URf/k6olm
-	GzVCzRrmSnjkHwziOUOlwdfi7RdK1q43XC3+ykmbcTp/eVJmF3KE+bRMhPnSrwi/yf3AN/diGFC
-	/zyEsAigqBq/OcDmcwvRioaj+NWUleveINeYVk52jBNOKcfg+kTfCrqg/+ps5rV4iDVvYVUM+SH
-	qX3EVNuqARDwQnUfYpLLEw3cECFVqGUUGzPxkNFT6PjlAww1bIK43o3rvS46vGGwHXpV/FI18cI
-	kumy8JaA4fUdv0yTxJRh8nIlwnGrnB2h4FiY=
-X-Received: by 2002:a17:90b:1a8a:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b8e029200emr3918671a91.0.1797185828121;
-        Sun, 13 Dec 2026 10:17:08 -0800 (PST)
-Received: from localhost ([153.61.198.249])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b907039a38sm1378083a91.4.2026.12.13.10.17.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 10:17:07 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 18:17:07 +0000
-Message-Id: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
-Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
- <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
- <saeedm@nvidia.com>, <leonro@nvidia.com>, <tariqt@nvidia.com>,
- <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-In-Reply-To: <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch> <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com> <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch> <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com> <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CAEFB143D;
+	Sun, 13 Dec 2026 10:30:59 -0800 (PST)
+Received: from [192.168.1.148] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2C9FE3F628;
+	Sun, 13 Dec 2026 10:30:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797186662; bh=FgvK1MARFJHuwAhrAwGIbEh4kUui7t48Su+xQYFfX+4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XBqT4J41o3A9N9s9w+eUk5T1UEWr68MrFHv7e7AvcZQwn3y8hojX1sJm8xyGJA551
+	 Y+ANcJnbGgSwQ2iDGckVrBuIeJv2uwaaalDIcNupQeN53B10Drfpyduf1Kq6L7b/cz
+	 3Xu2epSJ/xYHm8u22WVr9A5xbwBjD3UIKSHElEm0=
+Message-ID: <80a46aba-0883-4115-8feb-d31280416653@arm.com>
+Date: Sun, 13 Dec 2026 18:30:53 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -104,52 +53,87 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Content-Language: en-GB
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 06:40 AM Andrew Lunn <andrew@lunn.ch> wrote:
-> I don't know data centres too well, but i expect those have enterprise
-> grade firewalls protecting them, and a BOFH maintaining those
-> firewalls.
+Hi Borislav,
 
-A firewall doesn't help. Untrusted workloads run behind it, in VMs and
-containers on the same host as the driver.
-9a24799e219b: any user could crash the host through mlx5.
-2156a29aecff: a VF could make octeontx2 write out of bounds on the host.
-No firewall sees either one.
+On 13/12/2026 06:40, Borislav Petkov wrote:
+> On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+>> The followup discussion suggsted always zeroing in the backend as the
+>> simpler approach, with a separate API for content-preserving sharing if
+>> needed.
+> 
+> What about those who do not have to or do not need to or want to pay the perf
+> cost of zeroing memory?
+> 
+> We don't shove mandatory and unnecessary perf overhead down the throat of
+> callers no matter how much you talk procedurals here.
 
-> End systems, devices in SOHO, homes etc, are much more at risk, with
-> maybe just NAT protecting them, not much more, from whatever is going
-> on on the Internet.
+Agreed, unnecessarily penalising valid users is not good.
 
-That's an argument for bpf_nic. Nothing in it is specific to data centers.
-A PCIe NIC behind an IOMMU in a home PC is no different.
+> 
+> Yes, it should be a very simple explanation why you absolutely must clear
+> decrypted memory unconditionally. However, all I have received are some
+> handwavy pointers to some threads...
 
-> The point is, you need to show the framework is not specific to one
-> class of device. A USB-dongle would show that message passing
-> transports including I2C, SPI, etc are possible. These are seen in
-> automotive networking.
+But doesn't he summarise the discussions in those threads as
 
-No. The framework is generic. The ops are what every NIC driver does:
-probe, open, close, configure, xmit, poll.
-Rings, descriptors and buffers are up to the driver.
-igb is programmed through registers, mlx5 through messages to the
-firmware. Both run on the same ops.
+"The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+"
 
-This series has shim for PCI. USB or SPI would be similar shim and kfuncs.
-That's just a bit more code, not a differenet design.
+And the threads are for your reference, right ? Do you have a user of
+the API that requires it to be preserved ? If so, please could you point 
+? For reference, pKVM may have a similar requirement, but was decided 
+that it may be added later. So, it is not that it will not be added,
+but it will be added as the user comes along.
 
-XDP landed with one driver, mlx4. stmmac got it almost five years later.
-No USB driver has native XDP to this day.
+Suzuki
 
-If you think the design is not generic, it's on you to show why.
-Which part of it cannot work for which device?
+> So NAK.
 
-> stmmac is probably the most used ethernet
-> driver, since it is used in so many different embedded system, and
-> embedded system outnumber data centre devices.
+> 
 
-You asked me to look at where the bugs are. In the last two years mlx5
-had 47 fixes that mention a memory bug, ice 22, idpf 16. stmmac had 6.
-
-stmmac behind an IOMMU fits the same design. Without an IOMMU a wrong
-address in a descriptor corrupts the kernel, whether the driver is in C,
-rust or bpf. That's a limit of the hardware.
