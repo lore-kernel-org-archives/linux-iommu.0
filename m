@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172833;
-	b=GmDPBbWeDANjdwnUhB8GNnVfk31AQl00fvUOIRZNlmaanmEwUALEZoZAjncmf9zZJRqZ
-	 CxjTQnpcfgQz0P3H3kWp2+b03JPsA1xVlxaRqwCnPelZ0lp6MGzjAOzYeU0z9APC8vbUv
-	 vFgECoBlVVN94+Z9ewXyha/6FnFMQwGF6VMuy9/QNGsuJaIifnVh1uTLgyXLnHcVVg3nq
-	 9ZA4mNyddcjnOfuC8VGs0xHWVk8+z5bKH1+lMyViGzL68N05xdiBOjyqTokss44bTCAKo
-	 XEdtQnlrYA1xURprnMW9mMM3AxQnksyMNhRpUmXvmLs911vsTnWf3FQX2WtbZnGQhfg==
+	t=1797173035;
+	b=SFhO4AeDVxF4r4X+BXeToFOLdJ3wlSasoSmaRtLDxEZziSE2gA3sQ6S6pK6BNmVJ50nq
+	 CD6EXlrgU1eU80/8xAl2/DzQOY8e8O+o1Lvf4nzCQgKE4KpqgX41tOSvVCaKMwkzCn6Qi
+	 ncSNaR9KlLoa9k/HdXIlTHSlIYhMrbVwnSzjMkYV5Oou0CWGCuEHJUGFOcOMcJSGrwKqT
+	 q/1Cb8U88i1N+teLTlQeSFna8NwpKr4PgbuVQJMIMWIlW/ZxKVQJOhegP0RsOKCUJB0GF
+	 xC5j0b6RnvlQa+95dD0I4vEGgPa8uvxWlLb0sGVRCZkjJh97ff1mj0yQLMo+OCbwnkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172833;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BJZk1HoKw5phE4joR3yB5OCWNcTHge2SJT53OAp2e4k=;
-	b=OtO10Fh+EauuXyc3Ohenf2R+XB0Q6vX+P3H/RtQ2rf6TaK/LSHnDuGEty8vMdp5GEG4D
-	 T7UDc+hk6Mg3opdtfHQ/zZnqSU/yYotIeEOax6pOCEHoZIRmvH8iFOFJMC5Ibw6OSzlmO
-	 dcOz2gE5B+PNxrfY6i3vxP4WSEKOWci9D6fksZH7toioVhTPcxkqlW0mI0GbEuD2Qzmhi
-	 rGWQJnmb7/1Y+a3fONK0hmiFGoAJoq5EnLN3jEl38p7J+jRVQs2+zbDnBQjTwhX8sszYf
-	 mgdZHVBD1Anjvdibu63ChPmvcU91xF3afg4N/CGD9EAJklAZbDa221T+iKPHclHyKVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173035;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c8xihsEvJztK+njXIZ9RUg0FYior2+4P0pxRvd+acJQ=;
+	b=kprM9/lqhhFSjGVgUgGERSL+KQB1LDa8c/vVCdQ3p10JLpfH+f5Sxn/1UomkkhDmeDhg
+	 2STjyD3j4txwqCuEPcuNJp3scwSoNbA0NWxdx7RTHhj93d+TfJMD1D65jeT0EOV3RRMfl
+	 z7HdpxJAzf9mzIr+31YA0XNAJsTjEVKOQqXzzqLjLwzdaGPCSqIBr13lbU6BfP6ig8JGo
+	 GwjH5aJpckfhG/5WilEmdQQfXlyktjo7i7CZuImnwEjAfM2zl4mWnUcLa6C3V/QOhCz2A
+	 kejBHlUeu0Jy2r/y4tzqkxy3B32PTmp5p88fpC6URL5qx20p1qCVNux45aSM27BOxBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KIjJ9sCe;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cikXDMIr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028E9606A31D;
-	Sun, 13 Dec 2026 14:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D19FD606A31D;
+	Sun, 13 Dec 2026 14:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KIjJ9sCe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=BJZk1HoKw5phE4joR3yB5OCWNcTHge2SJT53OAp2e4k=; b=KIjJ9sCeU5jh/8ir1LFssjd8Ve
-	7n5qP0ZFLK/DSAz189YoLqQZOmHgbJ2WyJcf59/Hh7AiMLv93fQDXfsz74uUorszzAU/O0pUCpCOU
-	z4V5N8LHIwFQ9KlkBrcyk19XGGGe3EEHZIkUGXE0ws9qsFH8At6BohkkZb6o+ERJfKMU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xckkX-004vxk-36; Sun, 13 Dec 2026 15:40:29 +0100
-Date: Sun, 13 Dec 2026 15:40:29 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
-	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
-	tariqt@nvidia.com, mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-Message-ID: <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
- <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
- <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
- <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cikXDMIr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8B91F00936;
+	Sun, 13 Dec 2026 14:43:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797173035;
+	bh=c8xihsEvJztK+njXIZ9RUg0FYior2+4P0pxRvd+acJQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cikXDMIrTkx4dh+NDQt2LYp8ttNnouKnlloBkiCvuD3xNeAEPhAPWW+OHAIXMB/i+
+	 IDbWpABH8cBP9hIAdHRV+mrLdD3b8b6vPjfthr/Tpb1uRlcZv07CzGwcIuko1a0RCS
+	 fNALV2dDufhJ4+VhqCFXwK2K2OYH2QkgnOWMQwSpXCf07TbBnG8s2O8vRJEtPwXwbf
+	 gOJzV9SSVhcnzZnL9tn+Qm5zHVPDUdXSj8v4EJXVbIjwoE6xxsBfr16/CqWLwz4ZB1
+	 VoLlubJSV2KqsyYMo7HpIvmocwZnXZvmmMwvebHoyKEoI4rmrTvifnAfnMP5jcrkT7
+	 ie8PuTS0/f9oQ==
+Date: Sun, 13 Dec 2026 14:43:49 +0000
+From: Will Deacon <will@kernel.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>,
+	Linux Driver Core Development <driver-core@lists.linux.dev>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Subject: Re: [PATCH v1] PM: runtime: Eliminate __pm_runtime_put_autosuspend()
+Message-ID: <ax6vJShAElzxksHa@willie-the-truck>
+References: <13014755.O9o76ZdvQC@rafael.j.wysocki>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -70,29 +63,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+In-Reply-To: <13014755.O9o76ZdvQC@rafael.j.wysocki>
 
-> Agree that the set is narrow. The goal is to improve security
-> of NICs that are facing the internet or facing the untrusted workloads.
-> bpf_nic may or may nor help security of usb-ethernet things.
-> I didn't investigate.
+On Tue, Nov 24, 2026 at 05:36:41PM +0100, Rafael J. Wysocki wrote:
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> 
+> There are two users of __pm_runtime_put_autosuspend(),
+> pm_runtime_put_autosuspend() and arm_smmu_rpm_put(), but
+> the latter duplicates the code from the former.
+> 
+> Fold __pm_runtime_put_autosuspend() into pm_runtime_put_autosuspend()
+> and make arm_smmu_rpm_put() call the latter.
+> 
+> No intentional functional impact.
+> 
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+> ---
+>  Documentation/power/runtime_pm.rst    |    1 -
+>  drivers/iommu/arm/arm-smmu/arm-smmu.c |    7 ++-----
+>  include/linux/pm_runtime.h            |   26 +-------------------------
+>  3 files changed, 3 insertions(+), 31 deletions(-)
 
-I don't know data centres too well, but i expect those have enterprise
-grade firewalls protecting them, and a BOFH maintaining those
-firewalls.
+Acked-by: Will Deacon <will@kernel.org>
 
-End systems, devices in SOHO, homes etc, are much more at risk, with
-maybe just NAT protecting them, not much more, from whatever is going
-on on the Internet.
-
-The point is, you need to show the framework is not specific to one
-class of device. A USB-dongle would show that message passing
-transports including I2C, SPI, etc are possible. These are seen in
-automotive networking. stmmac is probably the most used ethernet
-driver, since it is used in so many different embedded system, and
-embedded system outnumber data centre devices.
-
-	 Andrew
-
-
- 
+Will
