@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261447;
-	b=aKDYl8l/5yy8PjOS8ssH/H+ZlHjqc4G3Bsz50bDms/BxPbwA28m2YDChytWSKldknoFJ
-	 +eWBG4qmixei44YUIWjgG5YzdWKsaBlsf5XiNDmas1ib2XPKkPiDYbd8nkpsCkaEUtU7/
-	 E5vFGHa5qd6EVyYfoghbOXBtszP44JwAJzgo483/AKByiJjwABhy1A9pflOluyPr1T0SA
-	 qhfnekZ5WGHCV0kvfPaTBY6K8Bafqpqg0ujw4Ytgu7KlG71DG4uOvWimFmppZM9n6G440
-	 JnnQLPIkotjM8iiVppLR2U6NmcsBgwKH3JymAxtcQJP0AkpPQiCpld1NOCrh6olcaEg==
+	t=1797261442;
+	b=zZS4TZSjtAAayvz1gqzgwEpCCBqTyFI4B0+Vyb8WWLswUAF0+w1vCXCTEPggHo/FlaO6
+	 8pHnGOVuThOScMLPOdFeXiKabKnxgaooG9uhGK7eIEpC/zdiMuVr93+GB8UcN2FI+LoJJ
+	 3JDTrqidV4KIIyhyxigWe/MHwIuoJR1XChY8YTVOdgiB0+7Ocdq1yswcbPp/jd3U2FPzI
+	 USniKQ/pjE+H9fPMTRQXdgZ9QjPyfqkHJnQTw7POo9LBfnkh7ER3249DWkacB84mZcqN9
+	 2ZeuSbA13ZE9QpKql58S69zYoaQ4LQvw3DsefdqXB57hJkqUk4Q85fChpLxpmvS+ebw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261442;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tRVesMTqSTMDJR1U3JkSlgUMKi7QtBlGaUnLAXnTqUE=;
-	b=GnLqTjpW8KQhycCQ8UHpQDPHtuPTLFs80NjqMv/UOG0vO3ZeUUpKBjMvm6GBzfbsDCEW
-	 knJGKWulMRYSSyo0zng3KYp5nnMODCuABh7qhhxDLtwibB7WEdCj0m27pLmdraBon569Q
-	 kNBxq4oK/BGanAooZk8L2daTjiFDaHdFg5WaD6q6dHg8xJg+2RAiIZcgIqP5IbEGvVKk+
-	 AbDS336baIhUEP1TZoJ4OvaJ2ga9asKVxv0NSzyxIur1CoYeXETAmsMMqfLuDYg9E9/nx
-	 VO1MSroMCuRlXPqwUSB7LMCQWlo9UNmdfx9NaxJOcOcuxF9wL1O7hCek/txCSdJ4zNw==
+	bh=gTA34eHlG+DbOtlGZi/FcWKkNU1Y2Og6bTe2OBYwHpg=;
+	b=1+BY2Bg26JBa+iMa2xL97Km9RsYA9JdRn0d1b27tEc9tgPSYik3Bgsgokv8g1fNVcnXD
+	 4wfk3Dp5ewEzPgY5Lc99aixPh8An7TZZuRTnjMcghBcIvoMOLjRmvBA/sjktPgon5wz7e
+	 saBGdHSkmnhFm2GDQAXWer78Afa+/7kVicdiYlbW64/TaTsLuCSiQ+44D+ARQ/uu6iAvW
+	 FmCRTiIwkFaLMF6Um+oIbMFEUzssqy5tdIqlQni5U2BexvTMXySEEAg5S1/8cyVxTcn1d
+	 RO+lSBj2Nr/NijpQ54ATEV4HXYHGNVJjHoc6vuvcwf8iDemWxKkSotHBto1Dy1tvFJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCQzy1VO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQaZFGfO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FDC606A327;
-	Mon, 14 Dec 2026 15:17:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCQzy1VO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA511F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AA3606A329;
 	Mon, 14 Dec 2026 15:17:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQaZFGfO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7601F00936;
+	Mon, 14 Dec 2026 15:17:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261446;
-	bh=tRVesMTqSTMDJR1U3JkSlgUMKi7QtBlGaUnLAXnTqUE=;
+	s=k20260515; t=1797261442;
+	bh=gTA34eHlG+DbOtlGZi/FcWKkNU1Y2Og6bTe2OBYwHpg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MCQzy1VOzx16stN5GFoFXqf6tzS1VAt/LiOg29pMadfPwB4GdC323r9XHyTAw48ex
-	 t+76wo6B5WOLFlBu8A29/PGvlRfeOvgSNcS1n+05BWyI3bKEFlhcErQFCCAvtn1wzK
-	 3Qh6T2ZjMvt0tCl7Ccfjfcxmk2c5XcBBNnPhNNW0MC+z00c/FsnY4iSAaTJbBuCZrh
-	 TcH7NkxOSmetILjvdczUZxFPJTV+Nf0sP0dur1dXtMR2xCifxunAsLnmkqPSywOswa
-	 z3NQaB3mMXPnzwfy1XB3MDKo2BsS9yDeh7/0x+TqSJAMNK7TnPxxHDoXTv2SUTM1Rr
-	 PDfaG74EKwHQw==
+	b=ZQaZFGfOqjdg8gItzB91asJjJCwog5+6mLzEwd1tq6mBPvwb6Rmmn/jCGvop+mOe7
+	 g0vXG7HwiBaf0m6/VGWKCec9mWMpDXqTMBf7XHLfo/Fa8R75EIf4m2yKT7OcQtAoy3
+	 BUPiH1YB5w7Wt03SqTggAw9pHCkGxVBsHCnuSUrFyjf4b7Wm3RmpyF5EtD7ie6xnE/
+	 BwRnQ42Mj+A1a+Z/Ga4RhekiJnuz5sIRw7rpHyJ1P4xmw+k1f+EE0U4EtlKXfPXXgw
+	 adXCCkDWFuWI103I1VDK3jMJl8JJNQNXiR3SjQne+yUiedr5BOBqXVW4VAVmN5bdhq
+	 UM2tQeKC/Lqow==
 From: Will Deacon <will@kernel.org>
 To: Robin Murphy <robin.murphy@arm.com>,
 	"Joerg Roedel (AMD)" <joro@8bytes.org>,
@@ -64,8 +64,8 @@ Cc: catalin.marinas@arm.com,
 	Simon Xue <xxm@rock-chips.com>,
 	Finley Xiao <finley.xiao@rock-chips.com>
 Subject: Re: [PATCH v5 0/3] iommu/arm-smmu-v3: Keep the clock of the RK3588 PCIe SMMU running
-Date: Mon, 14 Dec 2026 15:16:49 +0000
-Message-ID: <179725338036.414699.12424626884559808222.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 15:16:48 +0000
+Message-ID: <179725330311.413545.4305146269202991082.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
 References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
@@ -92,10 +92,10 @@ On Thu, 10 Dec 2026 20:14:32 +0000, Arun Iyengar wrote:
 > 
 > [...]
 
-Applied driver change to iommu (arm/smmu/updates), thanks!
+Applied bindings change to iommu (arm/smmu/bindings), thanks!
 
-[2/3] iommu/arm-smmu-v3: Enable an optional clock
-      https://git.kernel.org/iommu/c/a5435849d1c2
+[1/3] dt-bindings: iommu: arm,smmu-v3: Allow a clock and a reset
+      https://git.kernel.org/iommu/c/e0060b7dbb9b
 
 Cheers,
 -- 
