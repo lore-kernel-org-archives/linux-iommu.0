@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237813;
-	b=0b7Fnl/52CXW3d3byhb6q9tmKjV3tBxuYVi2SiTpLMvvelZAqbDqm5YrQFvB0sVkKUmV
-	 fTVTEXf8viXbrsrb7IaDDsxwCqWI2aGTMUADXGQwoA/p50H4nMfFEfK8za4C7FWAcZYut
-	 P5lZdkRD2Ylyhg8FZ8y9MRdlYcnuS0alOWPYe6aiTuMPDmGuQBxE6xul5i8aMginrnBdm
-	 nvvN/it3Z6ikWhKe/kPvR2Tjw4UbozqYSgWYVAL7MtF0tx0JjR3zxA6WtohCs7/T7Px1Q
-	 C1+fanI5x/EkVG3Vf+INUezSeJxxuuxt6MbnmPbMup6DccbnhdF3W+6iYcj0eyqy1yg==
+	t=1797239090;
+	b=uK01vanu8BkjQ14PeuqavexNYfXJnfVFF9hP/J6U3MKfIBtxiMEHRwfEfJpJ7DZ27Mur
+	 qlhrMfsmg7LezYZGCvr519OIuADV7tUIhMbajfuuEBREzF64+/eC1oFm3LU/EYGgNyH8c
+	 x0TrBqODyEOUCuC9sSriW6hwaR1rknVUTG4fk/jPBZ3M4jtkiGI+D/8gugy3/RAaio2tu
+	 rMDgTMPge25vtTmoQxu/1EowUooT2jG2EkcERgox/Ec8Vsqhyqa6FOcza171CEaIBBJpz
+	 W0+WLRvquofeY1DtziUuIvVTKt1LGGUQfhif27niES4qhiHoge6KEPpEQaKuFGQm3sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237813;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
-	b=KCViWIoWMkOucxcto/cRy9vu9KhtxlZZyRJL3ll9bCJxPgzghDhajHCG+iSYrfSXSzJc
-	 BSO5x5iZRRHyz6piclIWKUZnnyPd3+OHjXjzZ1bVGJ5I3TpkOm4Yq2pAbBSN+ijsotB0j
-	 wVEAVoSa1SWaUJKv95/CcM36mv0utJZaZY7gCUD23z60tqfMvL1QACgLwQpN43PhdOJKM
-	 SOeV2aG8ump28jmSulebRXYd/wdA0mYZLU9EfvWVUJ33PynNfvBT0pYugxeHprWvf7cR+
-	 VfzYnMPxLFi/wlm6yPzdqquF7vOnEBuXHQQoAXpSTRksNCXpb8zFJF+kaWabWtkgE3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239090;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j9Ytr0syVX3bIn7LO4Xg943fJynNlSsbQedewQXh16Y=;
+	b=WaehpT2KkMu66KIHD04l7ZX7tgqqEaylK6cNDfHEclBpFCVTup9fA+pB/HO0cHYqffoP
+	 3MxFfgdVxfP+zk0WSoIwqv4j/jHtn+ttUzAL3tqlVi3AsqyHMdd3tknHQUcSLx5gPCofP
+	 m9Ua+7Kh/5w6jyzdGUR11MgtJrA8p7fxTs3+iZScxpgBRf0hHG1ziQMiBKa34ntkefoOP
+	 73eV36itlmgVvavs6dURMf8ZrYzK/iUDusOK4GrPqot4BQ8/zk7V4gUW6/X5qC4aGy254
+	 rBklWvYYbY1wELqUm+4blQl8teeboqrhOlyse0WOK05Faw5XlLHxg7zaJURs+rrQMkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7csE3Pk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63642606A330
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 08:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63642606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DADE606A31D;
+	Mon, 14 Dec 2026 09:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261214084324euoutp01d133ea4f669552193c3e13fbea26f885~xEkLsr7TG1676516765euoutp01q
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261214084324euoutp01d133ea4f669552193c3e13fbea26f885~xEkLsr7TG1676516765euoutp01q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797237804;
-	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=b7yQC0GnLu0h14+EBwRDbmnkIrJ19fszFGHFSOtNIU9gXOM2HDvPGoipSveEbZNiL
-	 vyBDVZM1bMvdl+9oKiI0kXlhhWfrz2lX45B61HjZaXLqeG6AZVhPmgGqkChzRinmKd
-	 63jg0LhBoS0cgg5slDKFmNuTWLoeAgFLuxXdQrjk=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0~xEkLVxF-02424324243eucas1p1L;
-	Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261214084323eusmtip2214ffa76caaf92e17e9fa74d69df797b~xEkKTHR_C2944929449eusmtip2L;
-	Mon, 14 Dec 2026 08:43:23 +0000 (GMT)
-Message-ID: <761d8c4f-0d15-4a32-94a9-cb498d8b0737@samsung.com>
-Date: Mon, 14 Dec 2026 09:43:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7csE3Pk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9311F00936;
+	Mon, 14 Dec 2026 09:04:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239090;
+	bh=j9Ytr0syVX3bIn7LO4Xg943fJynNlSsbQedewQXh16Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J7csE3Pkwq8oI2HDSxe5TAa96IRDwQrl84KtzqJnC33JMPIV3bOCbKfwbxuZXBvXX
+	 xEClS4janavW6PzYuyVwuB530FD3tLodw0HSojfg0nzKka1BOldTTXvJ54gi/njlAr
+	 GCM3l7ELzhxsUm6YkAk0ynzcWLWeb9URcOj28sQgdxbRCRJVxnVp+RvOXCR00zIUcu
+	 ZY6fNWq/bZBfvTBUM+BfD/M6GGnutDMobM6qpdVIVdYXeNO8akYswA9tcGvfLItNE5
+	 9l3ssKADQ4G4ahAnFVMUfHstbtLmELwCG93tzEoeHXyS60ZpXJkPp9e9l6U4lpNBiF
+	 ouYMd+1gkeVBg==
+Date: Mon, 14 Dec 2026 09:05:23 +0000
+From: Jean-Philippe Brucker <jpb@kernel.org>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>, virtualization@lists.linux.dev,
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/virtio: Set vdev->priv before filling the event
+ queue
+Message-ID: <20261214090523.GA850449@myrica>
+References: <20261213063823.1524567-2-oss.patchbox@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,94 +58,79 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] iommu/exynos: Unmap freed LV2 tables in
- lv1set_section()
-To: Young-Jun Hong <nirvanahyj@gmail.com>
-Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>, "Joerg Roedel (AMD)"
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin
-	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, Joerg
-	Roedel <jroedel@suse.de>, iommu@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261212035442.4048322-1-nirvanahyj@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
-X-EPHeader: CA
-X-CMS-RootMailID: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
-References: <CGME20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80@eucas1p1.samsung.com>
-	<20261212035442.4048322-1-nirvanahyj@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213063823.1524567-2-oss.patchbox@gmail.com>
 
-On 12.12.2026 04:54, Young-Jun Hong wrote:
-> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
->
-> alloc_lv2entry() maps newly allocated LV2 tables with
-> dma_map_single(), and exynos_iommu_domain_free() unmaps them before
-> freeing the memory.
->
-> However, lv1set_section() can free an empty LV2 table when replacing it
-> with a 1 MiB section mapping, but does so without first calling
-> dma_unmap_single(). This leaves a stale DMA mapping behind.
->
-> The freed memory can later be reused for another LV2 table and mapped
-> again, resulting in duplicate DMA mapping state for the same address.
-> With CONFIG_DMA_API_DEBUG enabled, this shows up as warnings such as:
->
->   device driver tries to sync DMA memory it has not allocated
->
-> On Exynos5422 this warning was repeatedly observed during GSC buffer
-> allocation tests. Tracing showed that the same LV2 table memory was
-> mapped, freed without unmapping in lv1set_section(), and then reused
-> for a different IOVA.
->
-> The current ARM dma-direct implementation does not perform cache
-> maintenance for DMA_TO_DEVICE unmaps, so no functional corruption was
-> observed. However, the missing dma_unmap_single() violates DMA API
-> lifetime rules and leaks DMA mapping state.
->
-> In GSC conversion tests, the warning count dropped from 240 to 0 after
-> adding the missing unmap. A debug kernel with DMA_API_DEBUG enabled
-> reported no DMA API errors, and the same test workload also completed
-> successfully on a production-configuration kernel.
->
-> Fix this by unmapping the LV2 table before freeing it.
->
-> The code and this changelog were generated with Claude Code (Anthropic),
-> a coding assistant; I designed the experiments, reviewed the generated
-> changes, and verified the results on hardware.
->
-> Fixes: 5e3435eb7e1d ("iommu/exynos: Remove ARM-specific cache flush interface")
-> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+Hi,
 
-Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
+On Sun, Dec 13, 2026 at 06:38:22AM +0000, Yuho Choi wrote:
+> viommu_probe() posts the event buffers after DRIVER_OK, but sets
+> vdev->priv only after iommu_device_sysfs_add().  If the device reports a
+> fault in between, viommu_event_handler() gets a NULL viommu from
+> vdev->priv and dereferences it.
+> 
+> Set vdev->priv before the device is made ready.
+> 
+> Fixes: edcd69ab9a32 ("iommu: Add virtio-iommu driver")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
+Thank you for the patch. Unfortunately this fix alone isn't sufficient:
+viommu_event_handler() could still use a NULL priv when running on
+another CPU. I have a patch that reorders the probe and
+viommu_event_handler(), that I'm planning to send next cycle along with
+other hardening patches (this does not need to go in -rc7).
+
+Thanks,
+Jean
 
 > ---
->  drivers/iommu/exynos-iommu.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-> index 0bca3662fdc2..0d2e2a7986bb 100644
-> --- a/drivers/iommu/exynos-iommu.c
-> +++ b/drivers/iommu/exynos-iommu.c
-> @@ -1182,6 +1182,8 @@ static int lv1set_section(struct exynos_iommu_domain *domain,
->  			return -EADDRINUSE;
->  		}
->  
-> +		dma_unmap_single(dma_dev, lv2table_base(sent), LV2TABLE_SIZE,
-> +				 DMA_TO_DEVICE);
->  		kmem_cache_free(lv2table_kmem_cache, page_entry(sent, 0));
->  		*pgcnt = 0;
+> An LLM helped me write and run this reproduction test.
+> 
+> Tested on 09a36f3815fa (v7.4-rc6) with KASAN, in a QEMU/KVM q35 guest
+> with virtio-iommu-pci. A test-only QEMU change reports one fault as soon
+> as event buffers are available, and a test-only 100 ms delay right after
+> viommu_fill_evtq() widens the window. Without this patch (3/3):
+> 
+>   KASAN: null-ptr-deref in range [0x0000000000000038-0x000000000000003f]
+>   RIP: 0010:viommu_event_handler+0x2bc/0x440
+>    vring_interrupt+0x204/0x560
+>    vp_vring_interrupt+0x83/0xf0
+> 
+> With it, the guest logs "unknown fault from EP 0" and boots (3/3).
+> Without the delay, the fault came after vdev->priv was set in 3 of 3
+> runs, so the real window is narrow.
+> 
+>  drivers/iommu/virtio-iommu.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+> index 7fde3ddf231a..d8883316cc51 100644
+> --- a/drivers/iommu/virtio-iommu.c
+> +++ b/drivers/iommu/virtio-iommu.c
+> @@ -1221,6 +1221,7 @@ static int viommu_probe(struct virtio_device *vdev)
+>  		viommu->first_domain++;
 >  	}
-
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+>  
+> +	vdev->priv = viommu;
+>  	virtio_device_ready(vdev);
+>  
+>  	/* Populate the event queue with buffers */
+> @@ -1233,8 +1234,6 @@ static int viommu_probe(struct virtio_device *vdev)
+>  	if (ret)
+>  		goto err_reset_vdev;
+>  
+> -	vdev->priv = viommu;
+> -
+>  	iommu_device_register(&viommu->iommu, &viommu_ops, parent_dev);
+>  
+>  	dev_info(dev, "input address: %u bits\n",
+> 
+> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+> prerequisite-patch-id: 640a8ecb80e9f0b97e932e872245fe9c16bbfc40
+> prerequisite-patch-id: 016f14204e4b6b3f4aaa0d3f4085e271ad7c133d
+> prerequisite-patch-id: 139db41572727219f1a4125ee6e454da0865b04a
+> prerequisite-patch-id: 065a07a3e95732911c550f9ab6c82c5311d70c59
+> -- 
+> 2.56.1
+> 
