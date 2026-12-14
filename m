@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797246475;
-	b=gI+MlhTXtuA7bgzDZEbmpejOxb1lcwqhfX/L6pmhaRHbzldEq/U9/BTpK9s6Kr/hqyP/
-	 00sQCLye/KIpV5ODH0JvZD09pDM3Kdh2LS5dEYU8TaEqoagl0SFEaJUnLwEiA/5Fad1JU
-	 Kaj1gJTCAXZYXUDQGwv6lbfQAgXlhBfoD3Xbs4cvnndYa903GC8J834ROGPWEEgEszNwD
-	 Xfj73oHDBXNe+uLeuB7eT2gwJ1fpWoxROTylXlMPamgc6ZA8QhErqa6uRwq5EpQ4PxBvP
-	 FWqsx1NZ9DXUhrwaVLfEnd2xX0oNQaVr7RqchJBPv8jnMA5oRH12HH6h11MrZ8rG8LQ==
+	t=1797246476;
+	b=dhRq3/YPVTSfB+6Xm5JQ7LjkU0WI3/xcOowWO5eYOvBih1uWrpX4YZcVqodA9YtVQ5GJ
+	 nBsoARELcwIcLNy4S4xJadG1X0IC3NUGGTJxMhyE/Su9xtqDNJL5yjS1k801y9XL1yvg9
+	 xU9EJ/3KT1AMOr+QOO+Gun+BbWTmn90ZKOu7a/sCqY7Ez25pHC8k80XGGulpRFnxu4Qc9
+	 ceDqOhWwwQ6Wx0U6JmCSlXq8R8DvgpgtszMmVJ8IkGxOjzlCXZr1f1MpNOtAEzo2Hf8X1
+	 RRY6IK5w3BxOQjuR3L6eRcieDvs7VeQabBYVTfLMvQKTHCY2uQ1Wm8P06rNUGXZvHWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246476;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=StmYYscP0pXQvsPkEKWZ1ZPkflXF7hbdj7JQ5YrgJd0=;
-	b=mv3pCWtuU2CaqqEHPZk5kiLgZAndPPJTIkzyrXD3FpaQ2N6nnWKfRUdImYzx/BkT2q1U
-	 /MxOeaev5CxxnE5vDfThDkn1BieHsuQloMjsiIJQys1zSao503DotwoXn3Bs6ProfHpHV
-	 KZn6bNGx2j/+tfdac0aP8kXgeItTL09ZtlsQ6QqwnBAriNFc3pKIDUwis7/lcSEDJfwGX
-	 FLOAO7KB97VLZDRxdQH5lJ+sGN/8n2OlioxbzQ2RX1ujkzcyII4MySjSli7VMh8Gc5KrX
-	 2IkxClQ/NgVmLzuUykJOc7zz50BF+mgAyhnoA43VZXUZ9QSTVYKf0Km96vyLkd+vazg==
+	bh=z2hf+8QImw971I9v5I6J6lzXVbPubgY+kVxjB9i6bv8=;
+	b=rZlo0QX6mHi9jMJSDSNv2gXawmHdgpBIlrIj6Ie6L0pPfYMazmzKHIBHR80CKWODrniJ
+	 ftStDFTExJvi7MUlflH6bWMhX0eujhOINcjjT0dUHO/zYBkqWvOUdJVZIbo37Zh+ut5mB
+	 A6Wt98KRKpMfmvYt1+rRCRyaOJu2Bk5Z37BTOeTynS6DhEJvN6U/2ZR+DOrViUmDVGGnQ
+	 pACbhGirySKDV1Lv9LY2OZoitZ8wz5UJkSTDaCj9mIJyFDkNEGzqvKm+V7Cmc9I8YjP/R
+	 EEuvFC8EVOvWh8VI31c2QOd+MeVCvlGFyq1UltbmMWPdgzeOSqhbYfIrt8sYIaMi4Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=inferno0230.in;
 	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=gGHRNOvw;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=BgVjzRGg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2573606A31D
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 11:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2573606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D70606A32F
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 11:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D70606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=gGHRNOvw
-ARC-Seal: i=1; a=rsa-sha256; t=1797246413; cv=none; 
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=BgVjzRGg
+ARC-Seal: i=1; a=rsa-sha256; t=1797246415; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=DWLXhyl6tqb0ocwM9NjOgprDAWmtO7iZa4GRNixfPXF4NFtWqVcD9F4VaVMIpECt0SJeJ//Df0oD1XcZvHCBqHKmwPhjFBUDRQM1sIe9lb3vCbG64TmwsSK/BNlPLki9zyBQ9I0E/ZMcoRtizO+7QyE9b5FxdHc/e/Z9t2wzBQU=
+	b=AF/0BmmW4xIXKiWxu5CfVmHRV2JYPF3Z/xFUC7NGxsnDmVVUQcocVCfRPhsE9sOB474++VKhqTpGnRTdjHZYYXj5g0RzGaO2BwEQy2skWhPTw/GGQ3OdDNo7vi15fBBRI9LOEwoyoE3wTz2E9wTmKeJcaaXhqhN9W8XM2mWQFJs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797246413; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=StmYYscP0pXQvsPkEKWZ1ZPkflXF7hbdj7JQ5YrgJd0=; 
-	b=VpPMtX+xXHsOl7/f2kLL8jFFC3sj42pZ0EDoAomiW4GDqKRc8FOastaFbW+ntEV15NvaDLpx6uL0BonQRQEI+oM1f+rJBT3WzL24BAC/HdiBGcpx51A0GW3ts4cvqptsY+kwOqtyq2x3wVsj7kARMYuqSmu30GcGoABKtZlgELU=
+	t=1797246415; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=z2hf+8QImw971I9v5I6J6lzXVbPubgY+kVxjB9i6bv8=; 
+	b=eAp6/YiuvNECIv1pB7ZGCYNjso+sAo9iTbmJZGzFhOrhjGUEUOPwDEcXHcjvGFdFruYD0+xCA8nlp7N4FLZAukV1K7DIaADSmT7RkF2E4kvk6g13D2v9V0/rpTCqJFXP1Vmk+mWTO52H9IN6a78sRYDMcqYoSt+nPyBzET26cPE=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=gGHRNOvwoOk3oexLb+orQRtv9ePRiz2tFaWUX10mXUqwUp4imjFrnImOIQvrAEZBmm5c6vUi7EwiRJxUIKka5uhM0p5yTOnWl1NSKhDU+ErQy3RqMQKwlQZtx7mQ8ivRna/AxU6+s76kO2u8RYQfjxqADWYXKxYlGIr0ClbkQFk=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=StmYYscP0pXQvsPkEKWZ1ZPkflXF7hbdj7JQ5YrgJd0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797246412047449.45173968342885;
-	Mon, 14 Dec 2026 16:36:52 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=BgVjzRGgSoF7XnEVckwBZ3XENoIbj6AJmNizjuFBwjhNaQTjwPpADB3vW8G0eCJaEx9qKAMKIP4W7L9AekXwM+YTSkTmXJqcEGwXntrA2oBxS7Ckmy4lHk7zbomZLcYVoM61AETYXhnqzWPaJnmCy4jC0La0St0SEEGqxRoi2ms=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=z2hf+8QImw971I9v5I6J6lzXVbPubgY+kVxjB9i6bv8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797246413713674.6689805079934;
+	Mon, 14 Dec 2026 16:36:53 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 11:06:31 +0000
-Subject: [PATCH v2 13/22] dt-bindings: cpufreq: qcom-hw: document Camano
- CPUFREQ Hardware
+Date: Mon, 14 Dec 2026 11:06:32 +0000
+Subject: [PATCH v2 14/22] dt-bindings: usb: qcom,snps-dwc3: Add Camano
+ compatible
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
+Message-Id: <20261214-sm7550-soc-id-v1-v2-14-05cf157bf454@inferno0230.in>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
 In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -96,33 +96,41 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Document the CPUFREQ Hardware on the Camano SoC.
+Document the Camano dwc3 compatible.
 
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml
-index a66f6110053c..d2a9c245a83c 100644
---- a/Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml
-+++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml
-@@ -36,6 +36,7 @@ properties:
-       - description: v2 of CPUFREQ HW (EPSS)
-         items:
-           - enum:
-+              - qcom,camano-cpufreq-epss
-               - qcom,eliza-cpufreq-epss
-               - qcom,halliday-cpufreq-epss
-               - qcom,milos-cpufreq-epss
-@@ -175,6 +176,7 @@ allOf:
+diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+index dcc60562c585..a12eba900895 100644
+--- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
++++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+@@ -24,6 +24,7 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - qcom,camano-dwc3
+           - qcom,eliza-dwc3
+           - qcom,glymur-dwc3
+           - qcom,glymur-dwc3-mp
+@@ -364,6 +365,7 @@ allOf:
          compatible:
            contains:
              enum:
-+              - qcom,camano-cpufreq-epss
-               - qcom,milos-cpufreq-epss
-               - qcom,qcs8300-cpufreq-epss
-               - qcom,sc7280-cpufreq-epss
++              - qcom,camano-dwc3
+               - qcom,eliza-dwc3
+               - qcom,milos-dwc3
+               - qcom,nord-dwc3
+@@ -550,6 +552,7 @@ allOf:
+         compatible:
+           contains:
+             enum:
++              - qcom,camano-dwc3
+               - qcom,glymur-dwc3
+               - qcom,milos-dwc3
+               - qcom,x1e80100-dwc3
 
 -- 
 2.56.1
