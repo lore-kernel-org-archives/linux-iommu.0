@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279607;
-	b=yvCYMQrWHqSb54sP/agpTJmFBSUnvZdnSs9l9PpUwyM4G/8uiE40cWDKUnB97xLalC/R
-	 /QrbmPa8Z0+EsDvp1IunGQ98nI30JXS32chLO9YiwEHIDkPwFoEys80hZgKHVSnusHI9l
-	 uxwCV5+taztoUjZ77D1sXw1MPtBpk4XEd9cNBgtb/nln6mVZQoK4KCuC0Wi2Ohb/AcJ85
-	 mnK2qQgeyJwZLlq0VpePVrTTaAUV1g5+Mx/24oxHOTDhI61YCHCPniCWVFc671ZDikTdU
-	 +ke2OyS/T7sqPqOruMRgTIaYcqFxdte8f0GY4mwEm5YsoVxM+hZPCRWnFyz0NIBe/6w==
+	t=1797280992;
+	b=Af2QNeU7728UN/utI/vpjSVONZ/jFRl8jNk+kfzd5JKH2HxmRhTYaLZSWcxjUZwmUChE
+	 iNxZ1zO07d5xuShvKiTk5zaB9t+mjj8Gpl5JdoUjCNR4MUkwoluzYWddSSdJxBSgdVCxn
+	 RRlmg3e0NY+0a4Y9V5oM6IltR4ALFa0Gbf5BwZCV+hKf7Ah6ibeSOsa0uWvZGs8wagQDt
+	 MGy24iIP0cssfpjEw72eXA6I/JQD3k2ptQ22hTedjsgCqycw9hL9P0TgkALEy2P/Fe8wR
+	 IfV+tHbDW3SbARA4/HdejxzpQ6Rq44fbsmyRv9vECimGv1pOxeatYHvWOmGUDfeuxLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279607;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qEpUHIIx2AnIMLJHVlnHQGGrZycRARmyHu/Ojptp2wM=;
-	b=qozF+s7Jyt7vlUUIvg2QT3GX9Q9Ugy5fCoXK+GMszqzehJPIYa9zF3KV5046GETnQdi3
-	 84RNfWckjBSUBUmhKVKL/wX7oHktCDzgzjRqXkc+D4neUCZQxpmsXjgIUtjRmdd5v6XSh
-	 60GqkxDE1yRM3OoGRelE2vrwJjafDUph8/4ikRkgJpm49G0LxT9dlS2zCE12FqIidFqGx
-	 QMxc+4SjBQfLVybm4n6PGfXJV8XKCZOUnw+Dn/EAddSlu4Y78DQ7AyxJm33VEU6yCP4bT
-	 darEhDCOJVw8t+a6Hu5M5nrS1W4bSIxvCvFTsqsyt4CzvtCqoizMc9+fQiuTwnH+0Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280992;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pOG6gc/E6atgcolBU8/54ZvpW88SDe45M3zwvBiKfJ8=;
+	b=XNqqO+emjjlC5tfQAylJNyWrlTuol4lfAFv/SH5lcvmPc8azbxZXGkrSGqcaVIgYicVM
+	 w2peP5ZIt4v/mhjWb/ruzJgLa9vSejaqE3ZVf6LT9KSZgPBKQkRbzpIGZHGgrv8XDYst0
+	 QfcGIkhDJYeT/d7Px+TSM+tm3XntkXbPnh0KWezJkG5WM4kv8iAv664/KOkuBcZcpTYc7
+	 FKECFuMuTCkKeIUPDV+7KP0E9DijQWcxwAZU3cEcD5OG3XSBx27Oa/YNe5hzkiInJyVql
+	 XhT/dT1pqlQg479W058ucE9FPauvSF4Yej9/CFzLJh5xNSLQG1dSmVxJ6uoLJaK7lQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV;
-	arc=none smtp.remote-ip=95.215.58.100
-Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KVYF0MQf;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88050606A31D
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 20:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88050606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752DC606A326;
+	Mon, 14 Dec 2026 20:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752DC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV
-X-Envelope-To: iommu@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=aaOjf2u+XWt16ZoHQ2Ag7ZHv7NkWZlS5oqwhu0nOio8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797279603; v=1; x=1797884403;
- b=JXJk3LgVbxzPq+sjWDBn8jyFcHAxziI297U9Z5b0gaDnABoSW9pO7lhHsKxhQAEigJNvEZvx
- b8pT43+dwqvOjxbnh65GX/y21J66QftpFhe1w8adQDrFSxQCdk1zUl4YJYGjsicw5XaCKpWWyt0
- Vqg7hjBYgmU3LB9rWMwswTZw=
-X-Envelope-To: iommu@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2231649b4c9c07b7;
-	Mon, 14 Dec 2026 20:20:02 +0000
-X-Mizu-Trace-ID: 2231649b4c9c07b7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
-Date: Mon, 14 Dec 2026 12:19:56 -0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KVYF0MQf
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJUMbe812371;
+	Mon, 14 Dec 2026 20:42:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=pOG6gc/E6atgcolBU
+	8/54ZvpW88SDe45M3zwvBiKfJ8=; b=KVYF0MQfbYtyV9hb2lZlXSFl8GCAmohct
+	O1w4ijguQu6xHYG++mW4vWYyKN+Mg5oK43DAW8t8KxXi6T+IhB/XF9gjUR/8eLmO
+	fnyNzSCLhbFjrGIuO4kupwZtgOf5YiEUGJAF9NLbVYGAnvM/X3vWouiSmPmBTCxw
+	71pKqX5hHHyq+QZy1U6FdPO0J80LQDFW/bO6xcHB2PP8o3EHBqj0+hO11VfpGdwD
+	e1y3Pz4zXwLXHz51NK6UCEaPiz+iq5gzQpNZ4oXPpgoeaAQQJ1QfR7vD8wd/DJAM
+	DZO2qujNKqVQDdkJkuzp0CFFDsVRBrC6qUKkRxZo+JIJhcDUZS+OA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyembhd0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 20:42:59 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJJbMw2794729;
+	Mon, 14 Dec 2026 20:42:58 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjpnsq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 20:42:58 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEKg3J125363036
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 20:42:03 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9AE8B58061;
+	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6CC025803F;
+	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
+Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
+Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 55390)
+	id 35F45161427; Mon, 14 Dec 2026 21:42:55 +0100 (CET)
+From: Sven Schnelle <svens@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org,
+        Sven Schnelle <svens@linux.ibm.com>, devicetree@vger.kernel.org
+Subject: [PATCH v3 2/3] dt-bindings: firmware: ibm,sfa: add yaml documentation
+Date: Mon, 14 Dec 2026 21:42:45 +0100
+Message-ID: <20261214204250.1165227-3-svens@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214204250.1165227-1-svens@linux.ibm.com>
+References: <20261214204250.1165227-1-svens@linux.ibm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -58,90 +106,106 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
- sizing
-To: Kohei Enju <enju.kohei@fujitsu.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- Robin Murphy <robin.murphy@arm.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>
-References: <asYZFXGyafRjjBS0@arm.com> <asYiOgskwi8JYLe_@willie-the-truck>
- <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
- <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
- <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
- <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
- <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfXxES6ID41gPxq
+ VcCSTcc9gvXxZDCLgNAtQkbyKibyg2VvSqjRjmNVgmwSyBa2kLjFl3nic0NnzVUCXivpXvRyNIn
+ nU+Mjfj6Zc049+RXxhLR3o5sIOzUW0g=
+X-Proofpoint-GUID: lgwnzWazXXJ6yodKsXPJKuhcOy6MsDYb
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2054d3 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=gEfo2CItAAAA:8 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
+ a=vpC_0J7dbEeA0dUlcLAA:9 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: lgwnzWazXXJ6yodKsXPJKuhcOy6MsDYb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfX73y0G5vOUgvj
+ 895VjRzMELY2bycyS4CWfcKQ4xoZKOEFuIKo6hqXL91EwU6BqU3Tg+cSlofL2H+LZN3exl/dcUQ
+ TZx842L/NVuaWBdrgsPBG/ixQWWnqzwvb30oZiLLbJ41f75oWYYO8NBhe5Cpq01pZwhjnY+rIrf
+ nLPnWsNkVDerNXt1zKRP2BzJ/5l6wizfFZzPS4K4POr086a2kzXD6qwH5HvUTaMi5XLLh/JvJkt
+ Qv1f8Q/5mf+uByULXeqijsqDaAUo5x4I9lM5x03ZFZCM4Trz1vQry13hmdpoE2te4jxPhT85GL3
+ hQBLuFHgtsQlirVpZzbfozwu46kUxBvP80jbfL7se64riOUz/tWa+RlAJsidgGynq3BvXRt0k/s
+ Ihu2Cg/MAN3GnHkX5j4qYJhg5qWCrIXuLDWQEEx5Jg5v1QprMvsd7LNT9P+uhIyoLfMFeFWaSm4
+ yK+QxjtMKPfDvqap31A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140081
 
+ARM guests on s390 provide a memory region which can be used to
+perform cryptographic/compression acceleration. Add the yaml file
+describing ibm,sfa. Also add the file to MAINTAINERS.
 
-On 11/27/26 12:32 AM, Kohei Enju wrote:
-> On 11/12 15:43, Aneesh Kumar K.V wrote:
->> Kohei Enju <enju.kohei@fujitsu.com> writes:
->>
->>> Hi Aneesh,
->>>
->>> On 11/01 09:47, Aneesh Kumar K.V wrote:
->>> [...]
->>>>> Hi Aneesh,
->>>>>
->>   [ ... 35 lines skipped ... ]
->>
->>> Overall, I would prefer the dynamic sizing approach. However, I believe
->>> the initial pool size still matters.
->>>
->>> Also, as Catalin pointed out earlier in the following message:
->>>
->>>      https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
->>>
->>> the arm64 adjustment also reduces the target size used for dynamic
->>> pool allocation, since both the initial pool and dynamic allocation
->>> currently use default_nslabs.
->>>
->>> I am testing the patch below to decouple the initial pool size from the
->>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
->>> callers that only want to reduce the initial allocation, while keeping
->>> the existing swiotlb_adjust_size() semantics for callers that want to
->>> adjust both sizes.
->>>
->> Should we instead update the logic so that reducing the swiotlb size
->> leaves the dynamic allocation size unchanged, while increasing it also
->> bumps the dynamic allocation size?
-> Sorry for the late response.
->
-> That makes sense for the arm64 and RISC-V cases. However, for
-> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
-> sure whether we also want to preserve the dynamic allocation target when
-> reducing the initial pool size.
->
-> Do we want that change on Octeon too? If not, I'd prefer a separate API
-> so that we can preserve the existing behavior and explicitly update only
-> the callers that need to reduce the initial pool size independently of
-> the dynamic allocation target.
+Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
+---
+ .../devicetree/bindings/firmware/ibm,sfa.yaml | 37 +++++++++++++++++++
+ MAINTAINERS                                   |  6 +++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
 
-I tested both approaches on Nvidia Grace hardware for pKVM guests with 
-1G/2G with ACPI.
-It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the 
-below warning still appears 3-4 times as the virtio-block keeps using 
-the default
-pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the 
-workqueue.
+diff --git a/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
+new file mode 100644
+index 000000000000..9acb334496a8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/firmware/ibm,sfa.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: IBM Platform acceleration for ARM guests
++
++description:
++  A memory region available on s390 in ARM guests used to perform hardware
++  acceleration functions.
++
++maintainers:
++  - Sven Schnelle <svens@linux.ibm.com>
++
++properties:
++  compatible:
++    enum:
++      - ibm,sfa-v1.0-cpacf
++      - ibm,sfa-v1.0-dfltcc
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    accelerator@0 {
++        compatible = "ibm,sfa-v1.0-cpacf";
++        reg = <0x0 0x10000>;
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c6..d34cae326141 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24745,6 +24745,12 @@ F:	drivers/cpuidle/cpuidle-s390.c
+ F:	drivers/s390/
+ F:	drivers/watchdog/diag288_wdt.c
+ 
++S390 ARM GUEST ACCELERATION DRIVER
++M:	Sven Schnelle <svens@linux.ibm.com>
++L:	linux-s390@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
++
+ S390 COMMON I/O LAYER
+ M:	Vineeth Vijayan <vneethv@linux.ibm.com>
+ M:	Peter Oberparleiter <oberpar@linux.ibm.com>
+-- 
+2.56.1
 
-virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 
-512 (slots), used 481 (slots)
-virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), 
-total 1024 (slots), used 929 (slots)
-
-
-Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall 
-or subsys_initcall) just for confidential guests (mem->cc_shared)
-to avoid these spurious warnings ? Any other mechanism would do as well.
-
-Happy to test it in our setup whatever approach is agreed upon.
-
-> Thanks,
-> Kohei
