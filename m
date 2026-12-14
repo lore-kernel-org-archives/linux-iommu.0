@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281162;
-	b=hpsjCcuqg7cOacGV0UUMGnbiyc5RFfkODbcB4zcmO5vzgNUqozx2cJlaIiW1YG14MM0C
-	 gEJDXfDF3V43o6vYFXC+MOAa1H7XiMH9EG/XFJrx8RHyY1OUp6lwp4gWi3QaWPNdmrkcd
-	 ouXp5OC4im2E7qdwLk+8/jqxxJ+ZVlJhv5f7+hxaaJLzkj1EB0DTOEnwCYMaaoEi87w8M
-	 p3+uSC87QcGKbXDC3VzFuFizIwB1eLVyqcM57Ua6SBNJFGOvtvXFdSBQGLypkP86YmrS5
-	 gjrT7zSsDyQH+sdAj5d/7EIb/v9aRlaF0RfPo+JjM9+Bta17LQCXSRUqGP82S6qM2YA==
+	t=1797285278;
+	b=4i4InwTcFaGQr2Zq2mLqPCmmEGGBqQ2ovCiXaNHa2py8HHZaQ0z8plHktXiKluhe4vuY
+	 OX8eZcGrX4d4Hr1nP6f/3OhwU3Pv6DwuA0e7rQoLTNz9bfqeiv5ohYVWsURdIrDF8Fy4l
+	 Du8Q7q7HFDOiEWLjGsEzMO2eEYBF2ivh2WTR3TBVdSJZy6GbS5gxLqDuPqFo6RV6yFjTb
+	 gjTrYSMmYXtsTmG7CQT6OucLqIycLgbsA8SxCaV+pKcfTuu0R4WJ5HomzHXI76tZNg2MJ
+	 DsdFabAlxTZXPjDYP21EGELHAo9OImUEkrzKyqpu3y3rdUAk7PK3fzamKe3Ay2yTLFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281162;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Gp+HUSQG5TNuYQ/jT8pqpIGOG1h/aiRBZipgQrSZ704=;
-	b=xG7oqdcOxSpCOGmtG1ILKNxFpZpN57mmMc2y1zdyRdmhVH9d1TGQYiII5AiwDzJX3rTK
-	 S7vLxo5oAALcNlBsOAwVfaw7HrQk+omjbZXakdBIhtlXO6hx7YET0n6MIugNPXnDtLLTK
-	 XksZLpx19FrtuH7wxzZ9sDQcFES+zBitJqbbQqDiFoG8xJbElG5y9c5e7b1B7jOAWu23U
-	 P2YgH/sCcq1VAwZV+4qcyFuQ+Xos5NIjj61abCPNy4ZwEO4uIiPVWR/OSfVZTNJf0i2Me
-	 PBeq/wRDmJP25G7ArBGjJ9nZVSuJLex10ATJ20AFpDYiTak4IXmX3ERTDHAMurmCozw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285278;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rzT+4KmKkSxYu01pZ99f7mPnfYhERRY7UNPU4knFG5g=;
+	b=b/R8psG8vZBJvkw8VlGl2CCYnkM3D+x/dm+Pj6roo67Df+8/pvFM8/rH7Nq9v0TUztYy
+	 YAZyFYkR+/4NcpskjHBP3YceqABuDKqWowLYdT/uSbrt3dYDGcn1iKaKZYwfwTB/n2W7C
+	 fcN0YUKHkCh7/WLPioFqEfWfV8AzTTJfMwGa76ACyLUlAm10TzoJd/Rk2txIyQV5wSj96
+	 bj3DfpImMUSviP/D7abABVLU9tHUWr0/N54m24nsk6jLUFuyCULjFus5BBVcgBu/grRT1
+	 Z5Jxzv4iVciinUp4+/AdxxfeOJae50p6m9f0iZr7ypZcnZHBhvPHCCTFu6gN1VFKz+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXUK3zVJ;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaBeJcmm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45123606A33A
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 20:46:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45123606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42841606A31D;
+	Mon, 14 Dec 2026 21:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXUK3zVJ
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so547305e9.3
-        for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 12:46:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797281159; x=1797885959; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gp+HUSQG5TNuYQ/jT8pqpIGOG1h/aiRBZipgQrSZ704=;
-        b=sXUK3zVJxsALFtjjkAqiPdNGye3nGcd/WaDDRNzzX1pmwshsMwO+XsvpIEaSqLNy2e
-         eRcKXTFiLMZx05ooOLUC3G5sNxIYgyBVCdWW2/MLFrjfcvWGboM30++tmO+sWIDV+dER
-         SLLVFMbqeLM5LAoJP2l6yI6vcjxBJrvREflWe4p71Bf9UcFlsJ0gIZDNoOy/8zXeoehT
-         lmtpLB7eJG1wmSQ21ytFgwpOeA4x4E95xP+IqS5RUwqD27CsmXqcnJ6gBQNN1/yZw28y
-         REWZDQ1qAH3dXjE75JKt6eah+QF7RVOo/t3XYH9kOzKVWoWepJFkK4fgIS4KSccuU91d
-         t6fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797281159; x=1797885959;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gp+HUSQG5TNuYQ/jT8pqpIGOG1h/aiRBZipgQrSZ704=;
-        b=1IVvL6j7ZadHrRn41rA1q8dNLWnaagYlJFAQd6E48BJx0j2JNr5md4Xh7GSherbNBO
-         xUXFoPQo4CRbrCT+qOheJpBEJAwfjPb0oh2zaXyAc4k27uJnufxqAfPIljZ0zfk4zjQt
-         fnBr+t9PRbeegPrABAA1neWITD4BjLO3vPWmIhw/e1n0Ceg+TaKX0Yt2OYTzS1RcQODM
-         aDmc6NorwEZm68fqSanIa3UuyP1cWOHNNZbNQA4PABJ8Jb9gLVFsBXS0x6E0PJtv0nMa
-         qeLu3u1u6vWZwE3ILvjf3ExnHCN9HYzj7rzfTfeSQpem4AUnUUBowrEOhjlTY4iAJ7ul
-         5tpw==
-X-Forwarded-Encrypted: i=1; AL+hErEzwE9qcB2mvQZ1Bj17Y9MoljT3mbiq9POkT1ZKLVTW9mfanu1jlcRrqMwdJkEpMKpxlH4FlA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+AZwliXJpLxlZGSv6/xuynJvIuF5y9bZPCmnW6O8H8t26oct27
-	m+ZnSjoran9ydeKKdYpxZEegpYwXukQL/OEMjYYYdIIjNnfQf+yyK2jT
-X-Gm-Gg: AZFdTZcvj5tosSK3vSiFk8l3B9LknkwLqJg8/IjJ+q0p0kEvip4LQTsrdIB7p97DNA7
-	VXckdQL6qeCy6ypcxieOofAZKvkAj60FVz1tTQ4r8s28yeqUl0w/X9QeBiQ/qTyce4Obcsa/hxm
-	v6UgkJguRDzAxO2qH6/Z1GGzgvfM/PX8GY0GUv/lcfyTGms7hWR2GbEWTa+uPICs98nxXx9Uo9E
-	StOPNTV14VkK0aWXC8TL/kz488Gs6AC04Em+VJyRnefscFgEEve/5Lx/LxqKbE6824nW1+fy4hV
-	2S9W1nO5c6/GEvhUxLg9uOVtdjliYyrcGy4ksDV0a2RFc0ZN5eNLKeJeGUbVqAeqKQ/FJkKCXyK
-	H3IgdDCzp8ycDMzi9Q4n3K5Qa3lGSnVIwUOpITEgyoQOhz4egkEwNMWUHoj2CWQ0G+kuEi2sSy3
-	52mQXMP9sFa8DZut3gFGtbtSqaZGvRNQ4JpxMsyv/5d1zECcHp2cKgHlc4ccTkecxd6i3Prjl81
-	Zv988CtXqbXYbYI+YZxDhzUq757SAG8P+fSR+Y58wxERZwmtZOpU7bg34sxbJXuJ2mUpZpV0xnS
-	v+BxbvvQ7m5Oz5V8x09bXBI4PdCpKx6TgeYiOHhk/WCwMCC4hc8MIVhQAlHoYdGFvw==
-X-Received: by 2002:a05:600c:6290:b0:4bc:3a74:5cdd with SMTP id 5b1f17b1804b1-4bc3a745ec6mr107230175e9.18.1797281158486;
-        Mon, 14 Dec 2026 12:45:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm192497225e9.0.2026.12.14.12.45.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:45:58 -0800 (PST)
-Date: Mon, 14 Dec 2026 20:45:56 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Tobias Laas <tobias.laas@posteo.de>
-Cc: Baolu Lu <baolu.lu@linux.intel.com>, Laurence Oberman
- <loberman@redhat.com>, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev, Johnathan
- Chan <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
- Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Jason
- Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal
- <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
- <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
- <cassel@kernel.org>, Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-Message-ID: <20261214204556.36907b3d@pumpkin>
-In-Reply-To: <0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
-	<sashiko-outbox-256317@kernel.org>
-	<E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
-	<7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-	<52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
-	<c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
-	<20261213103130.4117b1ae@pumpkin>
-	<0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaBeJcmm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA061F00936;
+	Mon, 14 Dec 2026 21:54:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797285278;
+	bh=rzT+4KmKkSxYu01pZ99f7mPnfYhERRY7UNPU4knFG5g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DaBeJcmmVYDTzDmvQkzv4osgFbgSePY3nZVFukjoY/y1d5GQNXDj6BCNKvnnuMggD
+	 J9eR161v0c2W8u/XLMj3SmGAugUa/p+i228Wa6Qi+WlzzIIzYDvnraW9moonpjlEcC
+	 /Xkqh3XVUh1eJJuXfec+EysEtRPGGUwsLSiz5J9YarCMWFiCeZnTt0efnYsxVBCmZs
+	 eg4IGIWzfiKxyyZfRdKH8vbfNbygLkA/00DixioRsogruGEeBt31BvyV6DoF4119sF
+	 qFuITnj5OGBhYHnxdyy4wwI6XChRej8zRP4eBcXMznTANNEv2CREAm06hYFdCnqN/A
+	 UQorsAyq14EfQ==
+Message-ID: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
+Date: Mon, 14 Dec 2026 22:54:28 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -115,286 +51,305 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
+To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org
+References: <20261213005548.9685-1-dingf3ng@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261213005548.9685-1-dingf3ng@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 22:18:01 +0000
-Tobias Laas <tobias.laas@posteo.de> wrote:
+Hi,
 
-> Am 13.12.2026 11:31 schrieb David Laight:
-> > On Sun, 13 Dec 2026 16:20:47 +0800
-> > Baolu Lu <baolu.lu@linux.intel.com> wrote:
-> >  =20
-> >> On 12/10/2026 4:00 PM, Tobias Laas wrote: =20
-> >> > Intel Haswell client processors have two DMAR units, one for the
-> >> > integrated graphics (dmar0) and one for all other devices (dmar1). W=
-hile
-> >> > the latter supports superpages, they must be disabled when the integ=
-rated
-> >> > graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> >> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-=
-006
-> >> > and 329001-007), the BIOS is required to disable superpages in this =
-case,
-> >> > but unfortunately some implementations fail to do so.
-> >> >
-> >> > This can result in DMAR faults such as:
-> >> > DMAR: DRHD: handling fault status reg 3
-> >> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> >> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
-> >> >
-> >> > Before v6.13-rc1, the superpage level used was the smallest common
-> >> > denominator across all DMAR units. Since the Haswell graphics DMAR u=
-nit
-> >> > reports SLLPS =3D 0, superpages were not used when the integrated gr=
-aphics
-> >> > was enabled. In this case, the BIOS exposes two DMAR units; it only
-> >> > exposes one DMAR unit when integrated graphics is disabled.
-> >> >
-> >> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> >> > changed this by determining the supported superpage level independen=
-tly
-> >> > for each DMAR unit. So the non-graphics DMAR unit can now use superp=
-age
-> >> > mappings even though the graphics DMAR unit does not support them,
-> >> > resulting in the faults described above.
-> >> >
-> >> > Various non-graphics devices can trigger these when intel_iommu=3Don,
-> >> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM gue=
-st,
-> >> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2=
-).
-> >> >
-> >> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> >> > Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the def=
-ault
-> >> > max_sectors limit from 2560 to 8192. Since a superpage mapping can b=
-e used
-> >> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncove=
-rs the problem
-> >> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA S=
-SD
-> >> > connected to the Intel AHCI controller due to DMAR faults.
-> >> >
-> >> > The issue can also be reproduced with the following commands:
-> >> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-> >> >                                                  # v6.17-rc1
-> >> > echo 64 > /proc/sys/vm/nr_hugepages
-> >> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-> >> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengi=
-ne=3Dlibaio \
-> >> >      --runtime=3D30 --time_based
-> >> >
-> >> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disab=
-le
-> >> > superpages early during boot with a PCI class fixup when a Haswell
-> >> > integrated graphics device is present (using INTEL_HSW_IDS from
-> >> > include/drm/intel/pciids.h ).
-> >> >
-> >> > The issue appears to be limited to Haswell client processors: earlier
-> >> > Intel Core generations do not support superpages in their IOMMUs, wh=
-ile
-> >> > both DMAR units support superpages starting with Broadwell.
-> >> >
-> >> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel C=
-ore
-> >> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-> >> >
-> >> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> >> > Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> >> > Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@no=
-vasilicon.dev
-> >> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> >> > Reported-by: Aigeus <info@aigeus.net>
-> >> > Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509=
-@linux.intel.com
-> >> > Reported-by: Tobias Laas <tobias.laas@posteo.de>
-> >> > Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@pos=
-teo.de
-> >> > Suggested-by: Bart Van Assche <bvanassche@acm.org>
-> >> > Suggested-by: Laurence Oberman <loberman@redhat.com>
-> >> > Link: https://askubuntu.com/q/1565093
-> >> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
-> >> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
-> >> > Link: https://bugs.debian.org/1112627
-> >> > Link: https://github.com/omacom/omarchy/issues/12550
-> >> > Assisted-by: LLM
-> >> > Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
-> >> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> >> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> >> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> >> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> >> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
-> >> > Cc: stable@vger.kernel.org =20
-> >>=20
-> >> I would like to express my sincere thanks to everyone who helped repor=
-t,
-> >> test, root-cause, and ultimately put together this fix. Great team
-> >> effort across the community!
-> >>  =20
-> >> > ---
-> >> > Changes in v4:
-> >> > - Resending because my email client broke the lines incorrectly
-> >> > Changes in v3:
-> >> > - Minor update of the loop to only call risky_device when there is a=
- match
-> >> >    to avoid warnings for devices where the quirk does not apply
-> >> >    (identified by Sashiko AI review)
-> >> > Changes in v2:
-> >> > - Fixed a logical error in the description identified by Sashiko AI =
-review
-> >> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-> >> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-> >> >    include/drm/intel/pciids.h as suggested by Sashiko AI review
-> >> > ---
-> >> >   drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
-> >> >   1 file changed, 29 insertions(+)
-> >> >
-> >> > diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu=
-.c
-> >> > index 5a2e705a2f2e..4121656cb269 100644
-> >> > --- a/drivers/iommu/intel/iommu.c
-> >> > +++ b/drivers/iommu/intel/iommu.c
-> >> > @@ -23,6 +23,7 @@
-> >> >   #include <linux/syscore_ops.h>
-> >> >   #include <linux/tboot.h>
-> >> >   #include <uapi/linux/iommufd.h>
-> >> > +#include <drm/intel/pciids.h>
-> >> >
-> >> >   #include "iommu.h"
-> >> >   #include "../dma-iommu.h"
-> >> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=
- 0x2e30, quirk_iommu_rwbf);
-> >> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_=
-rwbf);
-> >> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_=
-rwbf);
-> >> >
-> >> > +#define INTEL_DEV_ID(_id, ...) (_id)
-> >> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-> >> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
-> >> > +};
-> >> > +
-> >> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
-> >> > +{
-> >> > +	int i;
-> >> > +	/*
-> >> > +	 * Haswell requires superpages to be disabled when integrated
-> >> > +	 * graphics is enabled
-> >> > +	 */
-> >> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-> >> > +		    && (intel_iommu_superpage !=3D 0); i++) {
-> >> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-> >> > +			if (risky_device(dev))
-> >> > +				return;
-> >> > +
-> >> > +			pci_info(dev, "Disabling IOMMU superpages\n");
-> >> > +			intel_iommu_superpage =3D 0;
-> >> > +			break;
-> >> > +		}
-> >> > +	} =20
-> >>=20
-> >> One minor suggestion: could we return early if
-> >> "intel_iommu_superpage =3D=3D 0"? For example:
-> >>=20
-> >> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> >> index 4121656cb269..2b9e6351d56f 100644
-> >> --- a/drivers/iommu/intel/iommu.c
-> >> +++ b/drivers/iommu/intel/iommu.c
-> >> @@ -4152,12 +4152,15 @@ static const unsigned short
-> >> intel_haswell_igfx_dev_ids[] =3D {
-> >>   static void quirk_iommu_no_superpage(struct pci_dev *dev)
-> >>   {
-> >>          int i;
-> >> +
-> >> +       if (!intel_iommu_superpage)
-> >> +               return;
-> >> +
-> >>          /*
-> >>           * Haswell requires superpages to be disabled when integrated
-> >>           * graphics is enabled
-> >>           */
-> >> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-> >> -                   && (intel_iommu_superpage !=3D 0); i++) {
-> >> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++)=
- {
-> >>                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i])=
- { =20
-> > 	&& =20
-> >>                          if (risky_device(dev))
-> >>                                  return;
-> >>  =20
-> >> > +}
-> >> > +
-> >> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-> >> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
-> >> > +
-> >> >   #define GGC 0x52
-> >> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
-> >> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8) =20
-> Hi David, hi Baolu,
->=20
-> of course I can move the early return for intel_iommu_superpage =3D=3D 0 =
-from the for-loop condition to a separate if statement before the loop for =
-better readability.
->=20
-> But before sending out a v5, I would like to understand David's comment: =
-what is the motivation for merging both if statements?
+On 12/13/26 01:55, Ding Feng wrote:
+> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
+> know whether its caller is going to write to them. udmabuf does, and so does
+> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
+> file is open for writing, and iommufd does not check the write seals.
 
-I may have misread the diff due to the lines following not being
-included.
+Do both of these interfaces allow for passing in a read-only file?
 
-(and keep email lines down to sane length)
+> 
+> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
+> new shared writable mapping apply: the call fails with EACCES if the file is
+> not open for writing, and with EPERM if it is sealed against writing.
+
+I don't quite like the WRITE indication, because it gives users the opportunity
+to mess up :)
+
+Ideally we'd just not support read-only pinning ...
+
+> 
+> Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
+> before the folios are pinned. After that, memfd_add_seals() sees the pins.
+> 
+> Both users now refuse a file that is open read-only. iommufd still accepts
+> one for a mapping that is only readable.
+> 
+> Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
+> In that thread Jason Gunthorpe asked for the check to be in
+> memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
+
+Yes, that makes sense. But ideally read-only pinning just wouldn't exist. A man
+may dream ... :)
+
+> 
+> The udmabuf part was found with the AI coding assistant Claude. Claude was
+> also used to write the patch and this text.
+> 
+> Fixes: fbb0de795078 ("Add udmabuf misc device")
+> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+> Reported-by: Yiming Qian <yimingqian591@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Reported-by: Keenan Dong <keenanat2000@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> ---
+> Yiming, Keenan, are you still working on this? I did not find a v2. If you
+> have one, please ignore this patch.
+> 
+> Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
+> selftests. The results are the same with and without the patch: udmabuf
+> passes tests 1 to 5 and then stops in the hugetlb test, and iommufd passes
+> 236 tests, including all that map a file, and fails 5 (area_auto_iova in
+> four variants and reserved_overflow).
+> 
+> I also have a test case for each of the two, which check that a read-only
+> file is refused with EACCES. Both pass with the patch. I can send them to the
+> maintainers privately. The check for write seals in iommufd is not tested.
+> 
+> The check runs when the folios are pinned. From reading the code, an
+> IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
+> read-only file, and the error comes when a domain is attached. If you prefer
+> the error in the ioctl, iommufd needs a check of its own as well.
+> 
+> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+> different patch there.
+> 
+>  drivers/dma-buf/udmabuf.c     |  3 ++-
+>  drivers/iommu/iommufd/pages.c |  6 +++++-
+
+I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
+spelling that out.
+
+
+>  include/linux/mm.h            |  6 +++++-
+>  mm/gup.c                      | 34 ++++++++++++++++++++++++++++++----
+>  4 files changed, 42 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index 0189374..b77ad3c 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
+>  
+>  	pgcnt = size >> PAGE_SHIFT;
+>  	end = start + (pgcnt << PAGE_SHIFT) - 1;
+> -	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
+> +	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
+> +				     MEMFD_PIN_WRITE);
+>  	if (nr_folios <= 0)
+>  		return nr_folios ? nr_folios : -EINVAL;
+>  
+> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+> index 7187a3f..096fc54 100644
+> --- a/drivers/iommu/iommufd/pages.c
+> +++ b/drivers/iommu/iommufd/pages.c
+> @@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>  	struct page **upages = user->upages;
+>  	unsigned long end = start + (npages << PAGE_SHIFT) - 1;
+>  	long nfolios = user->ufolios_len / sizeof(*user->ufolios);
+> +	unsigned int pin_flags = 0;
+> +
+> +	if (user->gup_flags & FOLL_WRITE)
+> +		pin_flags |= MEMFD_PIN_WRITE;
+>  
+>  	/*
+>  	 * todo: memfd_pin_folios should return the last pinned offset so
+> @@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>  	 * if upages == NULL.
+>  	 */
+>  	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+> -				   nfolios, &offset);
+> +				   nfolios, &offset, pin_flags);
+>  	if (nfolios <= 0)
+>  		return nfolios;
+>  
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index f5c9519..b4323c8 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -3637,9 +3637,13 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+>  		    struct page **pages, unsigned int gup_flags);
+>  long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+>  		    struct page **pages, unsigned int gup_flags);
+> +
+> +/* memfd_pin_folios(): the folios will be written to through the pins */
+
+s/will/may/ ?
+
+But also, why do we have to specify that only this flag is for memfd_pin_folios?
+
+> +#define MEMFD_PIN_WRITE		0x1
+
+We should probably have a dedicated __bitwise type for that. See fop_flags_t as
+an example.
+
+
+> +
+>  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  		      struct folio **folios, unsigned int max_folios,
+> -		      pgoff_t *offset);
+> +		      pgoff_t *offset, unsigned int pin_flags);
+>  bool file_is_memfd_compatible(struct file *file);
+>  int folio_add_pins(struct folio *folio, unsigned int pins);
+>  
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ace9e68..2b73e8e 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -3606,6 +3606,7 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+>   * @folios:     array that receives pointers to the folios pinned
+>   * @max_folios: maximum number of entries in @folios
+>   * @offset:     the offset into the first folio
+> + * @pin_flags:  MEMFD_PIN_WRITE if the folios will be written to, or 0
+>   *
+>   * Attempt to pin folios associated with a memfd in the contiguous range
+>   * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
+> @@ -3620,13 +3621,17 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+>   * would be controlled by the userspace. This behavior is effectively the
+>   * same as using FOLL_LONGTERM with other GUP APIs.
+>   *
+> + * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
+> + * @memfd must be open for writing (-EACCES) and must not be sealed against
+> + * writing (-EPERM).
+> + *
+>   * Returns number of folios pinned, which could be less than @max_folios
+>   * as it depends on the folio sizes that cover the range [start, end].
+>   * If no folios were pinned, it returns -errno.
+>   */
+>  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  		      struct folio **folios, unsigned int max_folios,
+> -		      pgoff_t *offset)
+> +		      pgoff_t *offset, unsigned int pin_flags)
+>  {
+>  	unsigned int flags, nr_folios, nr_found;
+>  	unsigned int i, pgshift = PAGE_SHIFT;
+> @@ -3648,6 +3653,23 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  	if (end >= i_size_read(file_inode(memfd)))
+>  		return -EINVAL;
+>  
+> +	if (pin_flags & MEMFD_PIN_WRITE) {
+> +		int seals = memfd_get_seals(memfd);
+> +
+> +		if (!(memfd->f_mode & FMODE_WRITE))
+> +			return -EACCES;
+> +		if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
+> +			return -EPERM;
+> +		/*
+> +		 * Fails if F_SEAL_WRITE is set, and keeps it from being added
+> +		 * until the folios are pinned. From then on memfd_add_seals()
+> +		 * sees the pins.
+> +		 */
+> +		ret = mapping_map_writable(memfd->f_mapping);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+
+This function is getting ever longer and uglier :(
+
+Any chance we can move that into a helper?
+
+>  	if (is_file_hugepages(memfd)) {
+>  		h = hstate_file(memfd);
+>  		pgshift = huge_page_shift(h);
+> @@ -3745,11 +3767,15 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  		ret = check_and_migrate_movable_folios(nr_folios, folios);
+>  	} while (ret == -EAGAIN);
+>  
+> -	memalloc_pin_restore(flags);
+> -	return ret ? ret : nr_folios;
+> +	if (!ret)
+> +		ret = nr_folios;
+> +	goto out;
+>  err:
+> -	memalloc_pin_restore(flags);
+>  	unpin_folios(folios, nr_folios);
+> +out:
+> +	memalloc_pin_restore(flags);
+> +	if (pin_flags & MEMFD_PIN_WRITE)
+> +		mapping_unmap_writable(memfd->f_mapping);
+>  
+>  	return ret;
+>  }
+
+
+-- 
+Cheers,
 
 David
-
-> To be honest, I don't see how this improves the code, because I would sti=
-ll need an extra if statement to set intel_iommu_superpage =3D 0 when dev->=
-device =3D=3D intel_haswell_igfx_dev_ids[i] && !risky_device(dev) .
->=20
-> For comparison, the suggested approach would look like this:
-> for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
->         if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i] && risky_dev=
-ice(dev))
->                 return;
->=20
->         if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
->                 pci_info(dev, "Disabling IOMMU superpages\n");
->                 intel_iommu_superpage =3D 0;
->                 break;
->         }
-> }
->=20
-> compared to the original approach
->=20
-> for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
->         if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
->                 if (risky_device(dev))
->                         return;
->=20
->                 pci_info(dev, "Disabling IOMMU superpages\n");
->                 intel_iommu_superpage =3D 0;
->                 break;
->         }
-> }
->=20
-> >> If you respin this as v5, could you also address the findings from
-> >> "./scripts/checkpatch.pl --strict"? =20
-> Okay, if I understand correctly I should remove "Assisted-by: LLM".
->=20
-> Regarding the checkpatch.pl warning about a too long line in the commit d=
-escription: I believe this is a false positive. The following line is 74 co=
-lumns long, which is within the 75 column limit documented at https://docs.=
-kernel.org/process/submitting-patches.html :
-> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers th=
-e problem
-> However, checkpatch.pl seems to count =E2=89=A5 as 3 columns, presumably =
-because it is 3 bytes long in UTF-8 encoding.
->=20
-> Best regards,
-> Tobias Laas
-> >>=20
-> >> Thanks,
-> >> baolu
-> >>  =20
-
