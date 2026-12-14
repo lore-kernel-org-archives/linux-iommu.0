@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211022;
-	b=eh0oCjzLX6QIk3wv2spocr4JqT2JBHFs1wR2w9XEWhT4W6fJ/9BMtINtqfGdsFDJA6+q
-	 c3brjNyQMRU9XGuf+w2ojoA1fIhWtpG8R/PT9mggoB1fACA9WCsBWOxvKMJCGAUGLbsvk
-	 ueZRWLhvTsBcuay2wBM799g+/mik3eANuQtWyTiBvXwQZ5zX2WCnOmWQL2oC67hTHxqtz
-	 WfVDz1xC3z/j7BbmQUkKl/7/s/dfbYOwUsqFiHnPN8sSEaqmJPd9gMH4lR7j2FNqnyIaY
-	 JGw6/ygduV4SrcOb/QkEs9q5FHHBTYaV/+RO5fbaJECJSGnGFNX11/3tvqYQcaPGRUw==
+	t=1797211023;
+	b=Df2b5U6bBSnCSQrbDzXUpSpj1vnZY4q3O70g68l3l2CsqQOuXpWXGwDQmllrTUsPNkqa
+	 wU2Wpt0PsoxxZRr7Hg/b2+b/v02uhZmEBfeOA+4edD3xT7kPfimAKoMv8q+9R9NbAhHly
+	 J4aoSLHyB9HpCX9Kn5DPpIQUqpe6F0ILM9/vC7uaay1K8kXmPWQh8fjNzgUHVvfzYEjEx
+	 s0r8zr1ZCJxgyVocJtUWZlaiHPEtUQocmUlvCYizS2cNyNIS1EovZFk66FFLEsPbeaXrk
+	 jugQ26dKjtO3k3eTLcL/VCx9+CnjUvZp2Ys3zfvAuq3ERY4adxwuujj90aD2QJe28tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=U/MosnsE9Cd902F80rDB1jg19N65zSQTsye3a3WDTh0=;
-	b=MZdr82NyyuzCZcgcQSvXpRADrsFQoCGp/9t5E7eY5cGfqaXgeEbk1ZhVIhAWPSSlkKU7
-	 daoexYEDkuSWzgmqBksKkQckGYVWdJLvO92IRD/WnzkvllPREAMBONAty1FQpJdIMkXoo
-	 p/ZFjnWaeQjwAF9a5Q6598zqhNxih6vBYf9hvkHR9CL9yjaTholsJV9CT9iQR58GTAvF1
-	 /0jfCoSiM0/jivNfqwNX1lhhsdl0tr8TPUiPbOllOlnqyXN2lfSJjG6Wh1jCYvAHn1pNx
-	 cy2BwJxBYgsA1lvIn9/sk9HAgBmzZYfR0QNkRzMtUw6GRsnpWoRE4xB8QaIvt0ayrGw==
+	bh=SO+gD34VARONb62smUJB+Vzq0OQMyq+4TdGOzEGPmHU=;
+	b=1Ka2ksH24xKkOIuIXQJN/kAG7r8iUnMaKyUDSEdVf4i2H9A4pWD2FGGGTfAY6oi7Y695
+	 ubx411om6DHARYk5ClgHf6j/0RR71eOY6zfED8KvuQa95QJJThcSxLQCmn7WUT78kDF6n
+	 YzghH3aMySBGpFwAamgCzMsl+FADfer4V+BA343JJGKuVOYnNRSO7PlZWKByHIeR0vxr7
+	 iIPrd8sE5pWKnXGt5D/KWzGPP8sDjtd33LkIEzwpZnoacuk8XNqcazBTULVHw44OZnM4r
+	 hluGaKkQrnf7H4SRa8c+yGDmOi4NUhMEYPRkSA82VgvZmuFkXqjI82L//S86RqRKzMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FUlC8jIR;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q6oM8MT7;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A11560A5BE2
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 01:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A11560A5BE2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2859460A2607
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 01:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2859460A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FUlC8jIR
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71ad76c01c1so3397766eaf.3
-        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 17:17:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q6oM8MT7
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86452e0ce56so3473250a34.0
+        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 17:17:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797211021; x=1797815821; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797211022; x=1797815822; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U/MosnsE9Cd902F80rDB1jg19N65zSQTsye3a3WDTh0=;
-        b=FUlC8jIRo0ZO63hDFvFiY2i5frifo6I71Ch2CtRR9je/g8oTxmENmsTyxzCV294TFk
-         uESivkTZZdkkTiypx9sEQOOJCEislQeNnBNg38lpLZQ5/9yAWGFflp4Y0ZYdMINnm10w
-         ZT2h2++T8xPZrKV8uIz0+qzz/Ry+bug//kNBGWc9Y0hVtcO5BXy/BOCGPQz5v1CtQdb0
-         HaWeDXRpRA4EvgXQ6svaixFOI+mgeLAY+1RHfjFIYoY1P8XQb7/7PbuDN0D/aVkUn8vN
-         W40TAcTFeZdA5HWpZhGl2XRKlExCBY5IstmOt8pKvQqQHUiiYX0BoEOkxm4WALO+IOOj
-         2bcA==
+        bh=SO+gD34VARONb62smUJB+Vzq0OQMyq+4TdGOzEGPmHU=;
+        b=Q6oM8MT7a3B8Vz9blVaq0j/dFPv/aTQtG4l1jza21rHwxzhCEkmkXg4thfXb72XtPx
+         vGyuJ8PAlzk/A0CzAuP4327kNPXu7tzWqLd3ETf6JfKrXFwJ9+uLdvaegHFavxWGmmli
+         EiD4P5alr2K7YMQPM5oWqDFrZb8L23GB0zVFGhiNT/5tf+j8InUtIaRjDbpixSkUnhFl
+         LUQykcRXs8c+b9b+E3g6i9lSnt1TaxNtYvdJAgAHhEDj5Ro/SEuc+ZjolheVFnzsoDgX
+         2UJ0BHeYIdMIJDxJfhooDP6diLbFzIbmbixARDNvxx39y/sMapwi3VFRKpkSvCxA+K5T
+         lLfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211021; x=1797815821;
+        d=1e100.net; s=20260707; t=1797211022; x=1797815822;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U/MosnsE9Cd902F80rDB1jg19N65zSQTsye3a3WDTh0=;
-        b=rfIPKEaXIzWS/LOH5tGgNEOe6JqPI2hWQpfcrLL8uKpr9IH1iOxXiE+s5W909hKPbP
-         hcd5z/Y8DQhaWxDYWJRKXUgQ4uw8dDm3p3iAswx5V/AXHntllVTnZYPrj2YiGmEBPrV1
-         VGpTV0F1snEZTU48pdixKSp7zc3ozEowppL8CpCgiPQEZ3fwlA/U2lRziGHgLLnILwrd
-         D7EbMQvqbE+1UBglp42qHGQ90dOgZH0WH4IYeicFSwTJkVSGZCpbdaLNW/GS1XQZ80Gg
-         8BmVyoZKQ80H+qTIpDtiGl64UWWEgmtiZcyn4x6iqDlwBDIzQbTb1ENJHH6cSG1jVza/
-         jufw==
-X-Forwarded-Encrypted: i=1; AL+hErEa2jy5wICksCfHKk4Em8mDcYf/wEabpa89OQfyy/trU0y0caGLKFcgEV+fuueK12jIoEaJuQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z92gy0My6NTdxJDwXoWVjNFJjn9nlYzrtXBSy1+6U/aEMImPKnA
-	QBT15S5XnoWUdQTuT6GCWuR8bRqa2UV9VK9KYfOLVvvxK7QN/n0rsbzlNZxXIoR1p0bIYaQTx5r
-	UEkI9hHyR6bFS2Q==
-X-Received: from iogp18-n2.prod.google.com ([2002:a05:6602:c3d2:20b0:9c7:7dbd:f35a])
+        bh=SO+gD34VARONb62smUJB+Vzq0OQMyq+4TdGOzEGPmHU=;
+        b=yplmCGTuaZ2oTdqVno7k41OY+lHCBdP7gx8vulkEbWygkWKNCYuu/gH7hNHANwKhID
+         gmHZxQQ8R4DcpiGi+3s91tVYkpXhikbx3pUHB+ZSHJZc3zTmTC5w561mydM1zY31yU0E
+         MtbzDTMOzhQXZCQw11eAmC6UF0enyaFxhgnFJ4ydgJJ6z0en0U2sI5dXdf2xaH3oOOlt
+         bfWT/pOHaxUwcPQRZy5hv3zqdvuqeF3AhXbb1jpnwdPkG9xeDWLy1ua8juOmK674Ih/d
+         oSp+5jxky5QqLU8bpQAv5gtEAdvh0PhQCoBlod/IlkoXnIrK9EVHtp+DaDghuMrMe2St
+         m/lA==
+X-Forwarded-Encrypted: i=1; AL+hErFCWzN279d8dGtNbJZ2HshstO9gvvL62cPme/g5JYb0lscmrclHkBk67WGNB3SXHldvaGow1g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9W6Z5cv9VrbF5I0nVZJXSjnCT1pY3M/3ehydg8c38wW2Ft1ME8
+	GpXV2a6z9QWH5gxh5aKhZoqpcEZb4lpsYhdFlHiGC1tDYfjKLuL0h9RlaOM72Xse6xYYuj4cr5c
+	steILWvmGWSEhAA==
+X-Received: from iliy3.prod.google.com ([2002:a05:6e02:1183:b0:520:6d86:da98])
  (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1c9e:b0:71c:2125:580b with SMTP id 006d021491bc7-71c623dfa8cmr5497821eaf.51.1797211020792;
- Sun, 13 Dec 2026 17:17:00 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:16:38 +0000
+ 2002:a05:6820:179a:b0:717:da:ba3e with SMTP id 006d021491bc7-71c62362abamr5029672eaf.19.1797211021918;
+ Sun, 13 Dec 2026 17:17:01 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:39 +0000
 In-Reply-To: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -81,276 +81,212 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214011648.1324877-9-skhawaja@google.com>
-Subject: [PATCH v9 08/18] iommu/vt-d: Clear unpreserved context entries during shutdown
+Message-ID: <20261214011648.1324877-10-skhawaja@google.com>
+Subject: [PATCH v9 09/18] iommu: Add APIs to get iommu and device restored state
 From: Samiullah Khawaja <skhawaja@google.com>
 To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
 	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	David Woodhouse <dwmw2@infradead.org>
-Cc: Samiullah Khawaja <skhawaja@google.com>, Robin Murphy <robin.murphy@arm.com>, 
-	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+Cc: Samiullah Khawaja <skhawaja@google.com>, Pranjal Shrivastava <praan@google.com>, 
+	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
 	Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
 	David Matlack <dmatlack@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
 	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
 Content-Type: text/plain; charset="UTF-8"
 
-During normal shutdown the iommu translation is disabled. Since the root
-table is preserved during live update, it needs to be cleaned up and the
-context entries of the unpreserved devices and root entries for the
-unpreserved context tables need to be cleared.
-
-This is required because during kexec reboot and shutdown the devices do
-not go through the release flow, so there might be stale entries in the
-root table and context tables. Also note that new unpreserved context
-tables for unpreserved devices might have been added after preservation,
-so the root table entries for unpreserved context tables also need to be
-removed.
-
-Only the translation state of the preserved IOMMU is preserved. The next
-kernel sets up its own invalidation queue and fault and page request
-interrupts, so disable the invalidation queue and mask these interrupts
-during shutdown.
+The restored state of the device, domain and IOMMU needs to be fetched
+during boot in the next kernel. Add APIs that can be used to fetch the
+restored state of a device, domain and IOMMU.
 
 Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+Reviewed-by: Pranjal Shrivastava <praan@google.com>
 Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- drivers/iommu/intel/iommu.c      |  15 ++-
- drivers/iommu/intel/iommu.h      |   5 +
- drivers/iommu/intel/liveupdate.c | 170 +++++++++++++++++++++++++++++++
- 3 files changed, 188 insertions(+), 2 deletions(-)
+ drivers/iommu/liveupdate.c       | 70 +++++++++++++++++++++++++++++++
+ include/linux/iommu-liveupdate.h | 72 ++++++++++++++++++++++++++++++++
+ 2 files changed, 142 insertions(+)
 
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 395a19613aee..b880eea48eff 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -1967,6 +1967,14 @@ static int iommu_suspend(void *data)
- 
- 	iommu_flush_all();
- 
-+	/*
-+	 * Note that IOMMU suspend doesn't affect live update. The state
-+	 * preserved during live update is not released and remains valid during
-+	 * suspend and reused during IOMMU resume.
-+	 *
-+	 * Also note deployment of suspend/resume and live updated use case
-+	 * should be mostly mutually exclusive.
-+	 */
- 	for_each_active_iommu(iommu, drhd) {
- 		iommu_disable_translation(iommu);
- 
-@@ -2512,8 +2520,11 @@ void intel_iommu_shutdown(void)
- 		/* Disable PMRs explicitly here. */
- 		iommu_disable_protect_mem_regions(iommu);
- 
--		/* Make sure the IOMMUs are switched off */
--		iommu_disable_translation(iommu);
-+		/* Make sure the IOMMUs are switched off if not preserved. */
-+		if (kexec_in_progress && iommu_preserved_state(&iommu->iommu))
-+			intel_iommu_shutdown_preserved(drhd);
-+		else
-+			iommu_disable_translation(iommu);
- 	}
- }
- 
-diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
-index a6c0ed55db30..92697346c44b 100644
---- a/drivers/iommu/intel/iommu.h
-+++ b/drivers/iommu/intel/iommu.h
-@@ -1316,6 +1316,11 @@ int intel_iommu_preserve(struct iommu_device *iommu,
- 			 struct iommu_hw_ser *iommu_ser);
- void intel_iommu_unpreserve(struct iommu_device *iommu,
- 			    struct iommu_hw_ser *iommu_ser);
-+void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd);
-+#else
-+static inline void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd)
-+{
-+}
- #endif
- 
- #ifdef CONFIG_INTEL_IOMMU_SVM
-diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
-index 89335c2b9259..aa6b516e6dff 100644
---- a/drivers/iommu/intel/liveupdate.c
-+++ b/drivers/iommu/intel/liveupdate.c
-@@ -89,6 +89,176 @@ static int preserve_context_table(struct intel_iommu *iommu,
+diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+index 07edd32dfaf3..22a42f5abe96 100644
+--- a/drivers/iommu/liveupdate.c
++++ b/drivers/iommu/liveupdate.c
+@@ -313,6 +313,76 @@ static int iommu_liveupdate_flb_get_incoming(struct iommu_flb_obj **flb_objp)
  	return 0;
  }
  
-+static void clear_unpreserved_context_root_entries(struct intel_iommu *iommu,
-+						   struct iommu_hw_ser *ser)
++/**
++ * iommu_for_each_restored_device() - Iterate on restored devices
++ * @fn: Iterator function to call for each restored device
++ * @arg: Argument to pass to iterator function
++ *
++ * Return: 0 on success, or an error.
++ */
++int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
++				   void *arg)
 +{
-+	struct root_entry *root;
-+	int i;
++	struct iommu_device_ser *device_ser;
++	struct iommu_flb_obj *flb_obj;
++	struct kho_block_set_it it;
++	int ret;
++
++	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++	if (ret)
++		return ret;
++
++	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
++		ret = fn(device_ser, arg);
++		if (ret)
++			break;
++	}
++
++	liveupdate_flb_put_incoming(&iommu_flb);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(iommu_for_each_restored_device);
++
++/**
++ * iommu_get_restored_state() - Get restored state of an IOMMU HW
++ * @token: Token used to preserve this IOMMU HW
++ * @type: IOMMU type in preserved state
++ *
++ * Gets the preserved state of an IOMMU HW using token and the IOMMU type, and
++ * marks it as restored.
++ *
++ * Return: struct iommu_hw_ser on success, NULL if no preserved state found.
++ */
++struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
++{
++	struct iommu_hw_ser *iommu_ser;
++	struct iommu_flb_obj *flb_obj;
++	struct kho_block_set_it it;
++	int ret;
++
++	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++	if (ret)
++		return NULL;
++
++	mutex_lock(&flb_obj->lock);
++	iommu_ser_set_for_each(&flb_obj->iommu_set, it, iommu_ser) {
++		if (iommu_ser->token == token && iommu_ser->type == type) {
++			iommu_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
++			break;
++		}
++	}
++	mutex_unlock(&flb_obj->lock);
 +
 +	/*
-+	 * Individual invalidations for each context table removal are not
-+	 * needed as we issue global invalidations later.
++	 * The incoming FLB data is only freed when the live update session
++	 * finishes, and iommufd does not allow its preserved files to finish,
++	 * so the returned state stays valid after the reference is dropped.
 +	 */
-+	for (i = 0; i < ROOT_ENTRY_NR; i++) {
-+		root = &iommu->root_entry[i];
-+
-+		if (!is_context_table_preserved(iommu, ser, i, 0) && (root->lo & 1)) {
-+			root->lo = 0;
-+			__iommu_flush_cache(iommu,
-+					    &root->lo,
-+					    sizeof(root->lo));
-+		}
-+
-+		if (!sm_supported(iommu))
-+			continue;
-+
-+		if (!is_context_table_preserved(iommu, ser, i, 0x80) && (root->hi & 1)) {
-+			root->hi = 0;
-+			__iommu_flush_cache(iommu,
-+					    &root->hi,
-+					    sizeof(root->hi));
-+		}
-+	}
++	liveupdate_flb_put_incoming(&iommu_flb);
++	return iommu_ser;
 +}
++EXPORT_SYMBOL_GPL(iommu_get_restored_state);
 +
-+static void clear_unpreserved_context(struct intel_iommu *iommu, u8 bus, u8 devfn)
+ /*
+  * The driver of every preserved IOMMU must restore its state. The IOMMU
+  * drivers are initialized before the late initcalls, so preserved IOMMU state
+diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+index 55af22d6c218..e79c92245e9c 100644
+--- a/include/linux/iommu-liveupdate.h
++++ b/include/linux/iommu-liveupdate.h
+@@ -13,6 +13,16 @@
+ #include <linux/liveupdate.h>
+ #include <linux/kho/abi/iommu.h>
+ 
++/**
++ * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
++ * @ser: Pointer to serialized device state
++ * @arg: User-defined context argument
++ *
++ * Return: 0 to continue iteration, or a negative error code to abort.
++ */
++typedef int (*iommu_restored_device_iter_fn)(struct iommu_device_ser *ser,
++					     void *arg);
++
+ #ifdef CONFIG_IOMMU_LIVEUPDATE
+ int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
+ void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
+@@ -37,6 +47,47 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
+ 	return NULL;
+ }
+ 
++/**
++ * iommu_domain_restored_state() - Get restored state of an IOMMU domain
++ * @domain: Pointer to struct iommu_domain to get restored state of.
++ *
++ * Return: Pointer to restored state on success, NULL on error.
++ */
++static inline struct iommu_domain_ser *
++iommu_domain_restored_state(struct iommu_domain *domain)
 +{
-+	struct context_entry *context;
++	struct iommu_domain_ser *ser;
 +
-+	/*
-+	 * This cleanup is done during shutdown, so it should be fine to only
-+	 * clear the entries here and issue one global invalidation later to
-+	 * invalidate all cleared entries.
-+	 *
-+	 * Note that the device IOTLB invalidation for unpreserved devices is
-+	 * skipped this way. This matches the normal kexec reboot, where the
-+	 * IOMMU translation is disabled without invalidating the device IOTLBs,
-+	 * and the unpreserved devices go through the same flow in the next
-+	 * kernel as they do after a normal kexec reboot. Issuing device IOTLB
-+	 * invalidations this late during shutdown could also cause invalidation
-+	 * timeouts, as drivers might have moved devices to a low power state,
-+	 * and would add to the shutdown time.
-+	 *
-+	 * The iommu lock is not needed as the context tables are never removed
-+	 * and the new ones are not added during shutdown.
-+	 */
-+	context = iommu_context_addr(iommu, bus, devfn, 0);
-+	if (context) {
-+		/*
-+		 * Individual invalidations are not needed as we issue global
-+		 * invalidations later once all the cleanups are done.
-+		 */
-+		context_clear_present(context);
-+		__iommu_flush_cache(iommu, context, sizeof(*context));
-+		context_clear_entry(context);
-+		__iommu_flush_cache(iommu, context, sizeof(*context));
-+	}
-+}
++	ser = READ_ONCE(domain->domain_ser);
++	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
++		return ser;
 +
-+static int clear_unpreserved_alias_cb(struct pci_dev *pdev, u16 alias, void *data)
-+{
-+	struct intel_iommu *iommu = data;
-+
-+	clear_unpreserved_context(iommu, PCI_BUS_NUM(alias), alias & 0xff);
-+	return 0;
-+}
-+
-+static void intel_iommu_mask_interrupts(struct intel_iommu *iommu)
-+{
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&iommu->register_lock, flags);
-+	writel(DMA_FECTL_IM, iommu->reg + DMAR_FECTL_REG);
-+	readl(iommu->reg + DMAR_FECTL_REG);
-+	if (ecap_prs(iommu->ecap)) {
-+		writel(DMA_FECTL_IM, iommu->reg + DMAR_PECTL_REG);
-+		readl(iommu->reg + DMAR_PECTL_REG);
-+	}
-+	if (iommu->perf_irq) {
-+		writel(DMA_FECTL_IM, iommu->reg + DMAR_PERFINTRCTL_REG);
-+		readl(iommu->reg + DMAR_PERFINTRCTL_REG);
-+	}
-+	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
++	return NULL;
 +}
 +
 +/**
-+ * intel_iommu_shutdown_preserved() - Shut down a preserved IOMMU before kexec
-+ * @drhd: Target DMAR unit
++ * dev_iommu_restored_state() - Get restored state of a device
++ * @dev: Target device
 + *
-+ * Clear the context entries of unpreserved devices, and stop the hardware from
-+ * using the invalidation queue and interrupts of this kernel. Translation is
-+ * left enabled for the preserved devices.
++ * Return: Restored state pointer or NULL.
 + */
-+void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd)
++static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
 +{
-+	struct intel_iommu *iommu = drhd->iommu;
-+	struct pci_dev *pdev = NULL;
-+	struct device *tmp;
-+	int i;
++	struct iommu_device_ser *ser;
 +
-+	/*
-+	 * Clear context entries for unpreserved devices because during kexec
-+	 * reboot and shutdown the devices do not go through the release flow,
-+	 * so there might be stale entries in the root table and context tables.
-+	 */
-+	for_each_pci_dev(pdev) {
-+		struct device *dev = &pdev->dev;
++	if (!dev->iommu)
++		return NULL;
 +
-+		if (!dev->iommu || dev->iommu->iommu_dev != &iommu->iommu)
-+			continue;
++	ser = READ_ONCE(dev->iommu->device_ser);
++	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
++		return ser;
 +
-+		if (dev_iommu_preserved_state(dev))
-+			continue;
-+
-+		pci_for_each_dma_alias(pdev, clear_unpreserved_alias_cb, iommu);
-+	}
-+
-+	/*
-+	 * device_lookup_iommu() only accepts non-PCI devices through ACPI
-+	 * namespace device scope entries, using the scope bus/devfn. Only PCI
-+	 * devices can be preserved, so clear all of these.
-+	 */
-+	rcu_read_lock();
-+	for_each_active_dev_scope(drhd->devices, drhd->devices_cnt, i, tmp) {
-+		if (!dev_is_pci(tmp))
-+			clear_unpreserved_context(iommu, drhd->devices[i].bus,
-+						  drhd->devices[i].devfn);
-+	}
-+	rcu_read_unlock();
-+
-+	/*
-+	 * New unpreserved context tables for unpreserved devices might have
-+	 * been added after preservation, so the root table entries for
-+	 * unpreserved context tables need to be removed.
-+	 */
-+	clear_unpreserved_context_root_entries(iommu,
-+					       iommu_preserved_state(&iommu->iommu));
-+
-+	/*
-+	 * Some devices might not have teardown/detached properly depending on
-+	 * whether a proper device remove is done before kexec is triggered.
-+	 * Also unpreserved context tables and entries are removed during
-+	 * shutdown. So issue global invalidations to remove references to
-+	 * unpreserved tables and entries.
-+	 */
-+	iommu->flush.flush_context(iommu, 0, 0, 0, DMA_CCMD_GLOBAL_INVL);
-+	if (sm_supported(iommu))
-+		qi_flush_pasid_cache(iommu, 0, QI_PC_GLOBAL, 0);
-+	iommu->flush.flush_iotlb(iommu, 0, 0, 0, DMA_TLB_GLOBAL_FLUSH);
-+
-+	/*
-+	 * Only the translation state is preserved. The next kernel sets up its
-+	 * own invalidation queue, page request queue and fault interrupts, so
-+	 * stop the hardware from using the ones of this kernel. This must be
-+	 * done after the above invalidations, as they use the invalidation
-+	 * queue. Page requests can't be disabled at the IOMMU level while
-+	 * translation is enabled, but PRI is not enabled for the preserved
-+	 * devices.
-+	 */
-+	dmar_disable_qi(iommu);
-+	intel_iommu_mask_interrupts(iommu);
++	return NULL;
 +}
 +
- static void unpreserve_iommu_context_tables(struct intel_iommu *iommu,
- 					    struct iommu_hw_ser *ser)
++int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
++				   void *arg);
++struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
+ int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+ void iommu_unpreserve_domain(struct iommu_domain *domain);
+ int iommu_preserve_device(struct iommu_domain *domain,
+@@ -68,6 +119,27 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
+ 	return NULL;
+ }
+ 
++static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
++{
++	return NULL;
++}
++
++static inline struct iommu_domain_ser *
++iommu_domain_restored_state(struct iommu_domain *domain)
++{
++	return NULL;
++}
++
++static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
++{
++	return NULL;
++}
++
+ static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
  {
+ 	return -EOPNOTSUPP;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
