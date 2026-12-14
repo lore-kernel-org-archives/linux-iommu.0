@@ -1,66 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261513;
-	b=U/7j9jmCRSFzqqhkV4sxyYpEMETT/1cffOp3XT5G23mKKWrwp18eVY0QR9r+6fp7BceL
-	 mT/HiqkimfMWgrnZtSvfmgGq6skfQGNxsxTvG42uPntlWeQ+xox5+QZzmgL7GULZONRV+
-	 XzuOtROHSGHocXzJYaDQji2fmqvWPuMSBEoNnnZYP/Dem4HqiRH2GB8gk/ARBXDdDcDzS
-	 IUViSCxRO3hfdNYxpk+7K8/b941hOR4isJnZErJaHf079j4GD7+p9jUAAAK5DJcJiqRIj
-	 QcWi5/HURNs4Q7AcN9WucAM1qo3tv22NnykWxBRqNnZWSbsmf2+O4L2ErGC4yKbJUPw==
+	t=1797261510;
+	b=tTRgdFGjb3J11D0PY4cShUPlg8dmGEenPs6KicuY3klUxRGYwGAUxsk6YXU/Po4LutR9
+	 0zrspldLBuPFEeQhcyWy7LezK6jPbya3OV7/Q2rmB6qExFQJhOKv6JJds9m4Qq9i0oINP
+	 hN/AN5H/JDKJ3JZcpjfHniiakGLVSIrUFyum5fts9FmyQfzCIghX+KH1clrYL5aKvoIfn
+	 mSLFJcawETXa3/Pbn490KKKvv5tdjoKqe1ZtwflKOqz1b7nN+3Ru76W+ZB4XQqT5qEBSL
+	 9e4cFG0egRpuUWdyhxuWSh7wmurtXMKJLEM+U0MUizX1Hk4ohHrZLUj4AhGm7ih28Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=;
-	b=ulB4coq5bHl9UE4CVvx0NyGseZmhEeiWeWiWq/rwJ2r3y1YyiAxUv4kKWnhoxa4Ds4Tj
-	 /GttHPB5e4Y3+61TbZFuZPXJagNTo8EGatMK8n0fZgQrtbnYmuWtcax4LeKyoOVCp134J
-	 O0StKonFErVRmy0NEdzq3UCWZ7aXXmA57t9ZCjM1wsrVEZt5HUx51g3fVMfevirNLuuas
-	 MlzEXPKrUeVACpQAX42n72TaQfmqQS1HOOlM4Qu61yadOnHYrOVmCJk3XcRG7PxNsj8XW
-	 aMMadIBPtW3SZTomrjqnSzEUjs1xfCqhssIB63hyfLIlNF/ma3q3P83BMxQ33+vJetw==
+	bh=1dyjYHX5IlayPDVyCbcpXiwaTh9BuuR7ar+aC4p/mP0=;
+	b=kKy6xZcoemIXryxkyfanr+ci6t+wz2z+nzDw73QMEh6Ff6/oe9UVr693HGmoFXT+cpAg
+	 SteW25f6I7r1ILZxuBZ2ns1gdWavgMCJLJTsmlyFwDRjKXnz+RWxvgAi22uejNPXV5d3c
+	 sjlT8ONMLg2bXS6wIxA00g8mi/HPMwdbcG+VSkDGbBFGvKNzX1Hxo1a1WbP/gBDc1xRZy
+	 LMkoJKL1UN7e5jm9dTLDGKBhB63CzdGJqx9T9fIW7utHbC7Ga/Wwnm39X1Mgb4RYDSJr4
+	 qE/lwE7NIvhKsySYOi/ZaizaRh0v2nKvmS21NOoCwPb5lvDkiDZ41wHj73MLyu97tog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkaio0b+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk+wqgx6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0AD606A682;
-	Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkaio0b+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB5A1F01570;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A8F606A32F;
 	Mon, 14 Dec 2026 15:18:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk+wqgx6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE81F1F01568;
+	Mon, 14 Dec 2026 15:18:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261513;
-	bh=wFlFy+mj3mC0YDtqQLpLogtfE0OQG1UGNKWycgbwRRU=;
+	s=k20260515; t=1797261509;
+	bh=1dyjYHX5IlayPDVyCbcpXiwaTh9BuuR7ar+aC4p/mP0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mkaio0b+3Izxu5M6R92WE4PTO1WlYU2kJintiHviC0TPhbg/Qc56j1Yy4fUnGj7Xl
-	 NW3HnH4ULXO2ZcFIIK7+LT5gRFyQ+a2LHAvTZecIM4p70+l1yrvJ42IBY1y9JaEXhY
-	 z7LB1ShUO5NAISjNxH5avpqkIcbCH1DQhnlYt2/40AvMvcsD3oeZxfXD+qVnNk3271
-	 Hw9fvKQ2Lg55/cA9OKo/gEKqshQoKYAyyT7wHJBaup1fgJlMqio0HcA0L17YNEcjAk
-	 V9t/WJX9mlK8DQRBHE8N8O98Jqou6CFCIqOZs8i4NgKvP//3d0pHw0jCrDS/3qhzm6
-	 tGxebUhxfNurg==
+	b=Lk+wqgx6uuvkLu1zjXtO6b2Olyac1PNuhm6P1xXE5SEQGAdcBC5ubvEQqqq2q+Hp9
+	 3Fyjrz0fzN4xeb758YDQI6Ox0H4pyNSqzawRUz4v3KyOsnaND1mywENq/YpGbcwDxV
+	 zaT8oi50ax4qw3SS6gT7Lt2KwZIqk7HZklrHhUZmSQaJbKEz7yLtDJhNw/A3g9jw1x
+	 qxOA1BDqtxddzoLlg2YF4MD7pDUANt4HsD40vBNd6hN9JHnT2C2m0/lgXiUOiA2zKE
+	 g+W5DUNynYShjtlX5n2g6YaPAJ9F754m5sNr1yRhwS17pwt6sGGgp7iwXGvT/l28uQ
+	 WABCRCdZBvUXQ==
 From: Will Deacon <will@kernel.org>
-To: iommu@lists.linux.dev,
-	Rob Clark <robin.clark@oss.qualcomm.com>
+To: Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Ishu Brar <patches@brar.si>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
 	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Robin Murphy <robin.murphy@arm.com>
-Subject: Re: [PATCH 0/2] iommu/qcom+msm: Use identity domain for display/GPU
-Date: Mon, 14 Dec 2026 15:17:05 +0000
-Message-ID: <179725181517.344239.3629707910087543482.b4-ty@kernel.org>
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] iommu/arm-smmu-qcom: Add SM7250 support
+Date: Mon, 14 Dec 2026 15:17:04 +0000
+Message-ID: <179724807573.258661.12621669849174279780.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
-References: <20261029212344.346069-1-robin.clark@oss.qualcomm.com>
+In-Reply-To: <20261023-smmu-sm7250-v2-0-8bb881ce19f5@brar.si>
+References: <20261023-smmu-sm7250-v2-0-8bb881ce19f5@brar.si>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -73,28 +75,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 29 Oct 2026 14:23:41 -0700, Rob Clark wrote:
-> Similar to what is already done in arm-smmu-qcom, match display and GPU
-> compatible strings to pick identity domain type for them.
+On Fri, 23 Oct 2026 13:24:30 +0530, Ishu Brar wrote:
+> This documents SMMUs of Qualcomm SM7250 (Snapdragon
+> 765/765G/768G) and skips Adreno SMMU PRR setup on it.
 > 
-> So far, we have an "evil twin" domain kicking around after drm/msm
-> attaches it's own domain.  Until now, that has been relatively harmless.
-> But it becomes a problem with [1] when we start using sg_dma_len()/
-> sg_dma_address() for setting up mappings.  Which is required to avoid
-> problems with CONFIG_DMABUF_DEBUG (dma_buf_wrap_sg_table()).
+> As on SM8250, firmware resets device when PRR registers are
+> written, which happens as soon as GPU creates its first per-process
+> pagetable. Patch 1 adds the compatible to binding (apps SMMU and GPU
+> SMMU). Patch 2 excludes it from PRR callbacks.
 > 
 > [...]
 
-Argh, this caused me quite some grief as it conflicts with ("iommu/qcom:
-Use identity default domains for the MSM GPU and display") by adding the
-same stuff in a different part of the file. You even reviewed that one :/
+Applied bindings and driver changes to iommu (arm/smmu/bindings and
+arm/smmu/updates), thanks!
 
-Anyway, I think I untangled it all after running into the build failure.
-
-Applied SMMU change to iommu (arm/smmu/updates), thanks!
-
-[1/2] iommu/qcom: Use identity domain for GPU and display
-      https://git.kernel.org/iommu/c/76c5490c99a7
+[1/2] dt-bindings: arm-smmu: Document SM7250 SMMU
+      https://git.kernel.org/iommu/c/9ab39c4df55a
+[2/2] iommu/arm-smmu-qcom: Skip PRR setup on SM7250 GPU SMMU
+      https://git.kernel.org/iommu/c/0afbbd65ea85
 
 Cheers,
 -- 
