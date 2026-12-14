@@ -1,97 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280991;
-	b=KzJGFz/WNseSsNKCj2AGPzz4oV8FOzlyf3J75C0XrEiU6Irw5fo0NDfHTsQ1+8CXBmY8
-	 FRyA7Cd/0JSmow8cVuAUaXJK3gM59D8qjX1Q8oEu2+x4jHpdJKFZsiITQLIiHDPslZLIl
-	 fW6vX+TxXzHSfxliUjvFpEfXEA3V+NcWt/6rpTdNN9mQVTKOUnQ4KDNrgpvv0WEjokdgA
-	 lfIv7wKlCF/dk1ghRIrUZpLJdEQcADQfzn509MH6I6fvgvyZah0TFM++LU/w6CmP1TQ9L
-	 AB/QtCC+5UknnTY9CWIreXWK0/p9bWj1GeRnt85BNnUGGL9M3zfq4EyRpQpogMbrDwQ==
+	t=1797281162;
+	b=hpsjCcuqg7cOacGV0UUMGnbiyc5RFfkODbcB4zcmO5vzgNUqozx2cJlaIiW1YG14MM0C
+	 gEJDXfDF3V43o6vYFXC+MOAa1H7XiMH9EG/XFJrx8RHyY1OUp6lwp4gWi3QaWPNdmrkcd
+	 ouXp5OC4im2E7qdwLk+8/jqxxJ+ZVlJhv5f7+hxaaJLzkj1EB0DTOEnwCYMaaoEi87w8M
+	 p3+uSC87QcGKbXDC3VzFuFizIwB1eLVyqcM57Ua6SBNJFGOvtvXFdSBQGLypkP86YmrS5
+	 gjrT7zSsDyQH+sdAj5d/7EIb/v9aRlaF0RfPo+JjM9+Bta17LQCXSRUqGP82S6qM2YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280991;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=X0De3a2uqi/I7hMLf1RuLpCgjUsHhGYKFMkS1mMGvHs=;
-	b=IZTgqYDX2HvmaHzIx3p6WEggMFqoRtrtapqEN4PlnpAU8HKy+/vZZIP2YroMNphyRgU4
-	 qKiczFtntBRp28+ivXMMLvKAghSMldPNhWXfggfCIPfYCaoh6Q1iI9q0oqpwv3mfOsNpD
-	 pof7ypT8ficIwtx7CvSLJqgWsUvdSxk61wdhXhbQxiBJJF9KVIDxbThxKw9yB8MbNgcB9
-	 zmLsNm6VHuPURGPiHe5QmhV5SwN5uTJATbOIbDsXysen2KB8VZwDQdTL0+IF3FZPIw6Bz
-	 wA8EY5sGVZOPTZ5DmyI73L356rvgP0EeJVrDA5DzWHZ/+zfr6Mck/DJIijlch7atBmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281162;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Gp+HUSQG5TNuYQ/jT8pqpIGOG1h/aiRBZipgQrSZ704=;
+	b=xG7oqdcOxSpCOGmtG1ILKNxFpZpN57mmMc2y1zdyRdmhVH9d1TGQYiII5AiwDzJX3rTK
+	 S7vLxo5oAALcNlBsOAwVfaw7HrQk+omjbZXakdBIhtlXO6hx7YET0n6MIugNPXnDtLLTK
+	 XksZLpx19FrtuH7wxzZ9sDQcFES+zBitJqbbQqDiFoG8xJbElG5y9c5e7b1B7jOAWu23U
+	 P2YgH/sCcq1VAwZV+4qcyFuQ+Xos5NIjj61abCPNy4ZwEO4uIiPVWR/OSfVZTNJf0i2Me
+	 PBeq/wRDmJP25G7ArBGjJ9nZVSuJLex10ATJ20AFpDYiTak4IXmX3ERTDHAMurmCozw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YeEKvfiA;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXUK3zVJ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8B0606A33F;
-	Mon, 14 Dec 2026 20:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8B0606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45123606A33A
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 20:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45123606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YeEKvfiA
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJUOo22485379;
-	Mon, 14 Dec 2026 20:42:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=X0De3a2uqi/I7hMLf1RuLpCgjUsHhGYKFMkS1mMGv
-	Hs=; b=YeEKvfiAaC4iJCVJn3L+TMezeoiKSX/mdZA/7ofwnujbU5wp6FfCdZjHx
-	dJIatWZg/h8cbQ8dul87zFEVDXYMGpfSF4d2zUFy4M5lX7YbEKwYBJJozs9QwDI0
-	aGkoqYlW7C6oWG3/vLYg4QUVqwgNlktDEKE9fYxKrd8/2AJzcIwwlpmexTQ8HrPt
-	ZGHhP2qB4dZjihTx9dJXniDOi4qxr6s6Wz9+pcsaPZOHRd/tmRbs1+oo1sl3KgbI
-	c6vZ+v9UG9q5XjGkz1MLmQeb5d4PRnCo2wjokQyAf83uM7tdDoJ5iBH5/zn/HRcF
-	AoQ4w1VNIcE85Dm0+NbtU0Y3sg3cQ==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbb1r3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 20:42:57 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJJMRD1232157;
-	Mon, 14 Dec 2026 20:42:56 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhgkppsb8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEKg1C515663642
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 20:42:01 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CD3F95803F;
-	Mon, 14 Dec 2026 20:42:54 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 98FE55804E;
-	Mon, 14 Dec 2026 20:42:54 +0000 (GMT)
-Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 14 Dec 2026 20:42:54 +0000 (GMT)
-Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 55390)
-	id 25270161427; Mon, 14 Dec 2026 21:42:53 +0100 (CET)
-From: Sven Schnelle <svens@linux.ibm.com>
-To: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
-        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org,
-        Sven Schnelle <svens@linux.ibm.com>
-Subject: [PATCH v3 0/3] Add arm on s390 accelerator driver ("ibm-sfa")
-Date: Mon, 14 Dec 2026 21:42:43 +0100
-Message-ID: <20261214204250.1165227-1-svens@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXUK3zVJ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so547305e9.3
+        for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 12:46:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797281159; x=1797885959; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gp+HUSQG5TNuYQ/jT8pqpIGOG1h/aiRBZipgQrSZ704=;
+        b=sXUK3zVJxsALFtjjkAqiPdNGye3nGcd/WaDDRNzzX1pmwshsMwO+XsvpIEaSqLNy2e
+         eRcKXTFiLMZx05ooOLUC3G5sNxIYgyBVCdWW2/MLFrjfcvWGboM30++tmO+sWIDV+dER
+         SLLVFMbqeLM5LAoJP2l6yI6vcjxBJrvREflWe4p71Bf9UcFlsJ0gIZDNoOy/8zXeoehT
+         lmtpLB7eJG1wmSQ21ytFgwpOeA4x4E95xP+IqS5RUwqD27CsmXqcnJ6gBQNN1/yZw28y
+         REWZDQ1qAH3dXjE75JKt6eah+QF7RVOo/t3XYH9kOzKVWoWepJFkK4fgIS4KSccuU91d
+         t6fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797281159; x=1797885959;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gp+HUSQG5TNuYQ/jT8pqpIGOG1h/aiRBZipgQrSZ704=;
+        b=1IVvL6j7ZadHrRn41rA1q8dNLWnaagYlJFAQd6E48BJx0j2JNr5md4Xh7GSherbNBO
+         xUXFoPQo4CRbrCT+qOheJpBEJAwfjPb0oh2zaXyAc4k27uJnufxqAfPIljZ0zfk4zjQt
+         fnBr+t9PRbeegPrABAA1neWITD4BjLO3vPWmIhw/e1n0Ceg+TaKX0Yt2OYTzS1RcQODM
+         aDmc6NorwEZm68fqSanIa3UuyP1cWOHNNZbNQA4PABJ8Jb9gLVFsBXS0x6E0PJtv0nMa
+         qeLu3u1u6vWZwE3ILvjf3ExnHCN9HYzj7rzfTfeSQpem4AUnUUBowrEOhjlTY4iAJ7ul
+         5tpw==
+X-Forwarded-Encrypted: i=1; AL+hErEzwE9qcB2mvQZ1Bj17Y9MoljT3mbiq9POkT1ZKLVTW9mfanu1jlcRrqMwdJkEpMKpxlH4FlA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+AZwliXJpLxlZGSv6/xuynJvIuF5y9bZPCmnW6O8H8t26oct27
+	m+ZnSjoran9ydeKKdYpxZEegpYwXukQL/OEMjYYYdIIjNnfQf+yyK2jT
+X-Gm-Gg: AZFdTZcvj5tosSK3vSiFk8l3B9LknkwLqJg8/IjJ+q0p0kEvip4LQTsrdIB7p97DNA7
+	VXckdQL6qeCy6ypcxieOofAZKvkAj60FVz1tTQ4r8s28yeqUl0w/X9QeBiQ/qTyce4Obcsa/hxm
+	v6UgkJguRDzAxO2qH6/Z1GGzgvfM/PX8GY0GUv/lcfyTGms7hWR2GbEWTa+uPICs98nxXx9Uo9E
+	StOPNTV14VkK0aWXC8TL/kz488Gs6AC04Em+VJyRnefscFgEEve/5Lx/LxqKbE6824nW1+fy4hV
+	2S9W1nO5c6/GEvhUxLg9uOVtdjliYyrcGy4ksDV0a2RFc0ZN5eNLKeJeGUbVqAeqKQ/FJkKCXyK
+	H3IgdDCzp8ycDMzi9Q4n3K5Qa3lGSnVIwUOpITEgyoQOhz4egkEwNMWUHoj2CWQ0G+kuEi2sSy3
+	52mQXMP9sFa8DZut3gFGtbtSqaZGvRNQ4JpxMsyv/5d1zECcHp2cKgHlc4ccTkecxd6i3Prjl81
+	Zv988CtXqbXYbYI+YZxDhzUq757SAG8P+fSR+Y58wxERZwmtZOpU7bg34sxbJXuJ2mUpZpV0xnS
+	v+BxbvvQ7m5Oz5V8x09bXBI4PdCpKx6TgeYiOHhk/WCwMCC4hc8MIVhQAlHoYdGFvw==
+X-Received: by 2002:a05:600c:6290:b0:4bc:3a74:5cdd with SMTP id 5b1f17b1804b1-4bc3a745ec6mr107230175e9.18.1797281158486;
+        Mon, 14 Dec 2026 12:45:58 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm192497225e9.0.2026.12.14.12.45.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:45:58 -0800 (PST)
+Date: Mon, 14 Dec 2026 20:45:56 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Tobias Laas <tobias.laas@posteo.de>
+Cc: Baolu Lu <baolu.lu@linux.intel.com>, Laurence Oberman
+ <loberman@redhat.com>, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev, Johnathan
+ Chan <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
+ Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal
+ <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
+ <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
+ <cassel@kernel.org>, Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+Message-ID: <20261214204556.36907b3d@pumpkin>
+In-Reply-To: <0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+	<sashiko-outbox-256317@kernel.org>
+	<E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+	<7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+	<52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+	<c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
+	<20261213103130.4117b1ae@pumpkin>
+	<0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -101,87 +115,286 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: F3zliWkQY4_8XHoRnxzYUpTiFsVjMsbp
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b2054d1 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=3f9mIDHCJTQkNOJ6ch4A:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfX1210UXN/ZDCr
- sHrBpFsuuush9xy87Jg5dVrpPKhzYMG6K7u9OicbeCO63TgYr07JCPQ0TMpm9RjbjXU9vsbqGcv
- z90t4nE3b81SomHi2U3d99WyMgf6XJGgcpO+4L7NULYfTummihGsmPsfJhlfMsZia9D+F1fn/B1
- gE8wlBWG7B1+gucMGguDePPESISdGw/GS1CAVoVS/IzcTqaBYefNP8I8gciIcd9MsTk38qTdXf7
- W1kk3UOrhDy7JoatiSmfwiloV+nsaaSxBYC3r7z4u8S6TORTiEviYgFNjMvaXdIkYtIkNSa9Snv
- 93znEpKZm3yXTDgbPs4tku6+EYl/8p9Qgv5K1j+0j1+W6chTtetuXZCgjaE/ZXq7av3cNx4THsK
- 9Atw9G5ZgIn60lRKjtbynQKxLLWDWj4kzgZn3faAK9j3u1Xr3guccNyhNk//EI6MeYU7wazU42s
- 7bA22xllEa8x0H0hlWQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfXy9Ow5l/KSBs3
- 3Loid8FPtCvFjl1HXiPilpnsnxtl2iciMo/rSBoQBm0vQhZzYNZvwTf6ZqeAWd6N5o5zLWYBWFU
- FOtkApcZu6lW13CC5XYG3PatgP1b76U=
-X-Proofpoint-GUID: F3zliWkQY4_8XHoRnxzYUpTiFsVjMsbp
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140081
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Upcoming s390 machines will support crypto/deflate hardware acceleration
-for arm64 guests. This works by providing a memory region to the guest
-which can be written to via the st64bv0 instruction. In order to use this
-instruction from userspace programs, a driver is needed that allows to map
-the accelerator memory region via mmap(). Programs can then call
-acceleration functions by writing a parameter block + function code with
-st64bv0 to this memory region.
+On Sun, 13 Dec 2026 22:18:01 +0000
+Tobias Laas <tobias.laas@posteo.de> wrote:
 
-st64bv0 writes 32 bits of data taken from the ACCDATA_EL1 register together
-with the other data. An additional patch is needed to make it possible to
-use st64bv0 without a PASID. I agreed with Arnd that I send the patch
-with this driver, as it is the use case for it.
+> Am 13.12.2026 11:31 schrieb David Laight:
+> > On Sun, 13 Dec 2026 16:20:47 +0800
+> > Baolu Lu <baolu.lu@linux.intel.com> wrote:
+> >  =20
+> >> On 12/10/2026 4:00 PM, Tobias Laas wrote: =20
+> >> > Intel Haswell client processors have two DMAR units, one for the
+> >> > integrated graphics (dmar0) and one for all other devices (dmar1). W=
+hile
+> >> > the latter supports superpages, they must be disabled when the integ=
+rated
+> >> > graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> >> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-=
+006
+> >> > and 329001-007), the BIOS is required to disable superpages in this =
+case,
+> >> > but unfortunately some implementations fail to do so.
+> >> >
+> >> > This can result in DMAR faults such as:
+> >> > DMAR: DRHD: handling fault status reg 3
+> >> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> >> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+> >> >
+> >> > Before v6.13-rc1, the superpage level used was the smallest common
+> >> > denominator across all DMAR units. Since the Haswell graphics DMAR u=
+nit
+> >> > reports SLLPS =3D 0, superpages were not used when the integrated gr=
+aphics
+> >> > was enabled. In this case, the BIOS exposes two DMAR units; it only
+> >> > exposes one DMAR unit when integrated graphics is disabled.
+> >> >
+> >> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> >> > changed this by determining the supported superpage level independen=
+tly
+> >> > for each DMAR unit. So the non-graphics DMAR unit can now use superp=
+age
+> >> > mappings even though the graphics DMAR unit does not support them,
+> >> > resulting in the faults described above.
+> >> >
+> >> > Various non-graphics devices can trigger these when intel_iommu=3Don,
+> >> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM gue=
+st,
+> >> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2=
+).
+> >> >
+> >> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> >> > Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the def=
+ault
+> >> > max_sectors limit from 2560 to 8192. Since a superpage mapping can b=
+e used
+> >> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncove=
+rs the problem
+> >> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA S=
+SD
+> >> > connected to the Intel AHCI controller due to DMAR faults.
+> >> >
+> >> > The issue can also be reproduced with the following commands:
+> >> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+> >> >                                                  # v6.17-rc1
+> >> > echo 64 > /proc/sys/vm/nr_hugepages
+> >> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+> >> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengi=
+ne=3Dlibaio \
+> >> >      --runtime=3D30 --time_based
+> >> >
+> >> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disab=
+le
+> >> > superpages early during boot with a PCI class fixup when a Haswell
+> >> > integrated graphics device is present (using INTEL_HSW_IDS from
+> >> > include/drm/intel/pciids.h ).
+> >> >
+> >> > The issue appears to be limited to Haswell client processors: earlier
+> >> > Intel Core generations do not support superpages in their IOMMUs, wh=
+ile
+> >> > both DMAR units support superpages starting with Broadwell.
+> >> >
+> >> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel C=
+ore
+> >> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+> >> >
+> >> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> >> > Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> >> > Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@no=
+vasilicon.dev
+> >> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> >> > Reported-by: Aigeus <info@aigeus.net>
+> >> > Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509=
+@linux.intel.com
+> >> > Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> >> > Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@pos=
+teo.de
+> >> > Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> >> > Suggested-by: Laurence Oberman <loberman@redhat.com>
+> >> > Link: https://askubuntu.com/q/1565093
+> >> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> >> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> >> > Link: https://bugs.debian.org/1112627
+> >> > Link: https://github.com/omacom/omarchy/issues/12550
+> >> > Assisted-by: LLM
+> >> > Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> >> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> >> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> >> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> >> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> >> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> >> > Cc: stable@vger.kernel.org =20
+> >>=20
+> >> I would like to express my sincere thanks to everyone who helped repor=
+t,
+> >> test, root-cause, and ultimately put together this fix. Great team
+> >> effort across the community!
+> >>  =20
+> >> > ---
+> >> > Changes in v4:
+> >> > - Resending because my email client broke the lines incorrectly
+> >> > Changes in v3:
+> >> > - Minor update of the loop to only call risky_device when there is a=
+ match
+> >> >    to avoid warnings for devices where the quirk does not apply
+> >> >    (identified by Sashiko AI review)
+> >> > Changes in v2:
+> >> > - Fixed a logical error in the description identified by Sashiko AI =
+review
+> >> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+> >> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+> >> >    include/drm/intel/pciids.h as suggested by Sashiko AI review
+> >> > ---
+> >> >   drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
+> >> >   1 file changed, 29 insertions(+)
+> >> >
+> >> > diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu=
+.c
+> >> > index 5a2e705a2f2e..4121656cb269 100644
+> >> > --- a/drivers/iommu/intel/iommu.c
+> >> > +++ b/drivers/iommu/intel/iommu.c
+> >> > @@ -23,6 +23,7 @@
+> >> >   #include <linux/syscore_ops.h>
+> >> >   #include <linux/tboot.h>
+> >> >   #include <uapi/linux/iommufd.h>
+> >> > +#include <drm/intel/pciids.h>
+> >> >
+> >> >   #include "iommu.h"
+> >> >   #include "../dma-iommu.h"
+> >> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=
+ 0x2e30, quirk_iommu_rwbf);
+> >> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_=
+rwbf);
+> >> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_=
+rwbf);
+> >> >
+> >> > +#define INTEL_DEV_ID(_id, ...) (_id)
+> >> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> >> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> >> > +};
+> >> > +
+> >> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> >> > +{
+> >> > +	int i;
+> >> > +	/*
+> >> > +	 * Haswell requires superpages to be disabled when integrated
+> >> > +	 * graphics is enabled
+> >> > +	 */
+> >> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> >> > +		    && (intel_iommu_superpage !=3D 0); i++) {
+> >> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> >> > +			if (risky_device(dev))
+> >> > +				return;
+> >> > +
+> >> > +			pci_info(dev, "Disabling IOMMU superpages\n");
+> >> > +			intel_iommu_superpage =3D 0;
+> >> > +			break;
+> >> > +		}
+> >> > +	} =20
+> >>=20
+> >> One minor suggestion: could we return early if
+> >> "intel_iommu_superpage =3D=3D 0"? For example:
+> >>=20
+> >> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> >> index 4121656cb269..2b9e6351d56f 100644
+> >> --- a/drivers/iommu/intel/iommu.c
+> >> +++ b/drivers/iommu/intel/iommu.c
+> >> @@ -4152,12 +4152,15 @@ static const unsigned short
+> >> intel_haswell_igfx_dev_ids[] =3D {
+> >>   static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> >>   {
+> >>          int i;
+> >> +
+> >> +       if (!intel_iommu_superpage)
+> >> +               return;
+> >> +
+> >>          /*
+> >>           * Haswell requires superpages to be disabled when integrated
+> >>           * graphics is enabled
+> >>           */
+> >> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> >> -                   && (intel_iommu_superpage !=3D 0); i++) {
+> >> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++)=
+ {
+> >>                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i])=
+ { =20
+> > 	&& =20
+> >>                          if (risky_device(dev))
+> >>                                  return;
+> >>  =20
+> >> > +}
+> >> > +
+> >> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> >> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+> >> > +
+> >> >   #define GGC 0x52
+> >> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+> >> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8) =20
+> Hi David, hi Baolu,
+>=20
+> of course I can move the early return for intel_iommu_superpage =3D=3D 0 =
+from the for-loop condition to a separate if statement before the loop for =
+better readability.
+>=20
+> But before sending out a v5, I would like to understand David's comment: =
+what is the motivation for merging both if statements?
 
-NOTE: the patchset depends on patches 2-4 of the series from:
+I may have misread the diff due to the lines following not being
+included.
 
-https://lore.kernel.org/all/20261203095703.655796-1-arnd@kernel.org/
+(and keep email lines down to sane length)
 
-Changes in v3:
-- add cleanup list to prevent circular locking dependencies
-- rename driver to ibm-sfa ("Specialized-function-assist")
-- fix filename in MAINTAINERS for devicetree file
-- select IOMMU_API
-- don't mix guards with goto style error handling
+David
 
-Changes in v2:
-- add missing dependencies to Kconfig
-- set VMA_DONTCOPY/VMA_DONTDUMP
-- add VM_SHARED check
-- add page size alignment check
-- unmap memory range on unbind/remove
-- convert to mmap_prepare()
-- use guards instead of lock()/unlock()
-- syntactic cleanups
-
-Arnd Bergmann (1):
-  iommu: sva: allow SVA without PASID
-
-Sven Schnelle (2):
-  dt-bindings: firmware: ibm,sfa: add yaml documentation
-  firmware: ibm-sfa: add ARM on s390 accelerator driver
-
- .../devicetree/bindings/firmware/ibm,sfa.yaml |  37 +++
- MAINTAINERS                                   |   7 +
- drivers/firmware/Kconfig                      |  12 +
- drivers/firmware/Makefile                     |   1 +
- drivers/firmware/ibm-sfa.c                    | 264 ++++++++++++++++++
- drivers/iommu/iommu-sva.c                     |  33 ++-
- drivers/iommu/iommu.c                         |  21 +-
- include/linux/iommu.h                         |   8 +
- 8 files changed, 375 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
- create mode 100644 drivers/firmware/ibm-sfa.c
-
--- 
-2.56.1
+> To be honest, I don't see how this improves the code, because I would sti=
+ll need an extra if statement to set intel_iommu_superpage =3D 0 when dev->=
+device =3D=3D intel_haswell_igfx_dev_ids[i] && !risky_device(dev) .
+>=20
+> For comparison, the suggested approach would look like this:
+> for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
+>         if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i] && risky_dev=
+ice(dev))
+>                 return;
+>=20
+>         if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+>                 pci_info(dev, "Disabling IOMMU superpages\n");
+>                 intel_iommu_superpage =3D 0;
+>                 break;
+>         }
+> }
+>=20
+> compared to the original approach
+>=20
+> for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
+>         if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+>                 if (risky_device(dev))
+>                         return;
+>=20
+>                 pci_info(dev, "Disabling IOMMU superpages\n");
+>                 intel_iommu_superpage =3D 0;
+>                 break;
+>         }
+> }
+>=20
+> >> If you respin this as v5, could you also address the findings from
+> >> "./scripts/checkpatch.pl --strict"? =20
+> Okay, if I understand correctly I should remove "Assisted-by: LLM".
+>=20
+> Regarding the checkpatch.pl warning about a too long line in the commit d=
+escription: I believe this is a false positive. The following line is 74 co=
+lumns long, which is within the 75 column limit documented at https://docs.=
+kernel.org/process/submitting-patches.html :
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers th=
+e problem
+> However, checkpatch.pl seems to count =E2=89=A5 as 3 columns, presumably =
+because it is 3 bytes long in UTF-8 encoding.
+>=20
+> Best regards,
+> Tobias Laas
+> >>=20
+> >> Thanks,
+> >> baolu
+> >>  =20
 
