@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285525;
-	b=FIwFgfcJQmCCHBx8QzXHET48T4RIVDfNGmkQC1MsDYOhShXtKuNqaPW/QwmXp5+f2gNe
-	 UjjxwQBfuBWKFDUUHR6WOCQLjubiW288KrqoGXu1oZFJmq2Z8KJ+eGqrytiKjMg3WfOjb
-	 LU7KaK6rMN8u+XpayBAGzSzgjcvEKchldN8hjNDcVEfaaQ4sgbCW5AW/z2DFZtE4fpgyW
-	 QIa098vmnraY2R2e3G88J2I8PShrl4bBv/F+hw+zCouOcnQLlhyYs2RVkSv7dfj3ORpWs
-	 CR6/vXyrZlpB4VNsxzrgoUGpZ/xtaRpaACylZp5BEyGYt5Imv5lIERLIg/aW/c69eRQ==
+	t=1797289219;
+	b=1+te+RztHb5x3f2+LQ4xJKI/B6KPf6TS5Mg9m88jr05KlheXPk1J8OyB47yQGiSBQzPv
+	 fpjguIY5uxHn51Jk88n9oobwxYcMde/+G2M8cXfpFoYMPQkC+nywGgfT/YjXu0LVftztv
+	 cleIQCxopmJP1ADCgyyxGUq7ql8Y4h+A0vcZjVJB3PEFJzE9ZVVz417+aOU0QBF95Ew/b
+	 eYHrkP3FDxZjZwRPCFHmWMsET4V0sjGdUlHgLXEkOAuc4b/WS/IRHTxC5SmYElOs2gbon
+	 ECqMG387L9qBuz28QTtTMa6YPbTFi0z3TF5kNcoURHDyvVumtKwwU4miev/IzWTFWzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285525;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=8ZyHY4dBH1FSZ56PsNOjYyLJr/juoU+D9Gy5+tGAu+w=;
-	b=jJJhu3a892Ws5h5v2VKPxjauyiF7CPz33VASPVt9qPXDyIzWK41iue3lhLyttoYik6J8
-	 4bxhrSA7ILmtamm9JTZ2I6WaEeRnLZBi9uyPeU2CLzzXbFyHLk+2m8JEOmHxFGebRypGV
-	 y0oSIbuvbRgDaNAu7IHGgHL/8jY96eYL/tt0OO9RF9Jyd8MG9ys5fY32s7x+PlcyDsaAI
-	 ldUrWFtPeM5f9PDpyT3bc5AEzUqwIGcxcfsuDUtUMQHA0ZreXpJtm2jCewhxyt86+Gceg
-	 8zDqCtSq7OvqIIfb9iBsRg64hs/tz7V+/taStVD2FEj+/MUjlFxu4mtMmDVXpIdUiFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=gfH2g69XPz5bE/NJ637d559Uf/Ha73FF/T16ikDgjO0=;
+	b=r+jRIxW8WqLgmdKOHf7GmmiMFH1fmsX7+fkHAyn5cKa6UgULVoivXWCPyXwYUsQKkVWk
+	 naWxBp6vXnXATZebyPDAdTZdUuHsVHlL86HxtIAigYnO9Nf+Un/kxb7uoS8LfgJW8eMBN
+	 cflG7d0jkJiW5ifIzmW3j6MNFPL7ewDYzqzxwQaAb4X7r0PKciBPT31jtad86mzZ4e6jK
+	 bR7FyXQmxgBl0yAXiwg4oTZ8RksQ/1gvX/DLOSM4jzJM4SRFFjPngUqjGWsXKtb1urQL6
+	 bzCj3ik8xkIUqXaUijZAATjSZiyw2K7BO+7s+GUiB1PbWugCYbj8QdrKKJEo0sCEtZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eDd4D5Mp;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1E75606A324
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 21:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E75606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nmDz5jDz;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF54606A32D
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 23:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF54606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eDd4D5Mp
-Received: from administrator-PowerEdge-R660.corp.microsoft.com (unknown [167.220.2.7])
-	by linux.microsoft.com (Postfix) with ESMTPSA id B040C20B7168;
-	Mon, 14 Dec 2026 13:58:37 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B040C20B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797285517;
-	bh=8ZyHY4dBH1FSZ56PsNOjYyLJr/juoU+D9Gy5+tGAu+w=;
-	h=From:To:Cc:Subject:Date:From;
-	b=eDd4D5Mp8dKPrKgQnz9cby5ToSspbk7U9WHiBivRYPOyjZrPpXzhh3bgGh3tADQ+/
-	 nTDTP23iuJgl2/zzgTMBlYIUKeiMo1YyeBPp1ZwReKSn7W4YXc5j2KF8N0d98dbiAl
-	 QQoM0ZO3//lMUg/61cTDQji/cLJUQqcb3vn9Wu1g=
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	linux-kernel@vger.kernel.org,
-	Robin Murphy <robin.murphy@arm.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: jroedel@suse.de,
-	mrathor@linux.microsoft.com,
-	Zhang Yu <zhangyu1@linux.microsoft.com>
-Subject: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime transition
-Date: Mon, 14 Dec 2026 13:58:43 -0800
-Message-ID: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nmDz5jDz
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8651b60905fso37163a34.3
+        for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 15:00:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797289217; x=1797894017; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gfH2g69XPz5bE/NJ637d559Uf/Ha73FF/T16ikDgjO0=;
+        b=nmDz5jDzyaiOtr8+19RvBWS1IcAol/2R0sdNEPQHyCNE5zh7kI0w19Y+PQQBSZGJSP
+         Pk3+eTwmmx2S37m6xWIKTKklq7XoT7tG5ZKKMmXSkWJL65vt1eEdLFnW6seDVlj4TWyj
+         DvucdzRSthLTrAl1C5MwUyu6prgt809++VPdmh104cYbrBV1ZfJToCL0D3By/2GZijes
+         GovEPXDL02Nxw68Q918xSN6TNT7y+kXQ6ZFQkBflDpNCivj10iL/zj/KwXR/qZqPCdtF
+         d190ZugsNgc8HYBXasErapA0WKGfm+YH21b6yVwaT7etrmwAhAV6xHH10BSPjwclAZ6e
+         gnFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797289217; x=1797894017;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gfH2g69XPz5bE/NJ637d559Uf/Ha73FF/T16ikDgjO0=;
+        b=1bX+5ovnf6kxmiscmbBqqBYJYAeE0tvnXcA9mQRb0wme41RO3Ktti98gSSEcNZq7eI
+         LhldKTtyQzuij1DTgG41pc40efvOgkhqHbPQpQjekmibwzBXltKZkuG9KBee/bfQscaz
+         AvV2A8EQ7nXhXP4mMT5RTuuWfx9d8iCbOXVwl2vIM3PHhB1eTYB3YWybO+n4cJQp1nKK
+         dz/HRzluPU76Kg5vScnxRdEUHMa1I4bA+B+Lk4MhyQXk7dHzHSUIPzfGIvekYrhd1O1C
+         e7kFnDugTHrL3Vam1PNuc+mzOEklqQestMspaz2pJX9QOYrCBQ1OgTovXzkT3U/99Cgq
+         5rYg==
+X-Forwarded-Encrypted: i=1; AL+hErFm7xyu/kvm+/pIZYFgcFXXkRLcfFpyeP+1wGH/MN4nAn0LJoI0Ov3bKBKd4tDrCcLQLR7muA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z812KcxxNrHazMQavX5EAj1vp1J7GgpQ7rKeaqwMpqy+ID2elG9
+	JG6tnYdGwVY3vE2yRevIYeKZg+tNku24pzgdn38kxp1Q0j/bC79WgfUR1yJ0q3jLuL6ts8crIKC
+	N9ZXLriLodv0nDQ==
+X-Received: from ilej7-n1.prod.google.com ([2002:a05:6e02:6207:10b0:54e:9334:25f5])
+ (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:34d4:b0:71a:f1f3:558d with SMTP id 006d021491bc7-71dfa22e88fmr158081eaf.89.1797289217452;
+ Mon, 14 Dec 2026 15:00:17 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:00:09 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -63,102 +75,78 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261214230009.2959636-1-skhawaja@google.com>
+Subject: [PATCH] iommu/vt-d: Drop goto labels from domain_attach_iommu()
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Lu Baolu <baolu.lu@linux.intel.com>, Joerg Roedel <joro@8bytes.org>
+Cc: David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Samiullah Khawaja <skhawaja@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
-transition to DMA-FQ should be prohibited. Otherwise, it may cause null
-pointer dereference when flush queue is used w/o driver provided
-flush_iotlb_all(). One example is the hyperv pv iommu driver that
-implements hypercall based map/unmap ops without direct IOTLB flush
-control.
+domain_attach_iommu() takes iommu->did_lock with guard(mutex) but still
+unwinds its error paths with goto. include/linux/cleanup.h says goto and
+the cleanup helpers should not be mixed in the same function.
 
-Fixes: a4fdd9762272 ("iommu: Use flush queue capability")
-Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+Free the resources and return directly in each error path, and drop the
+labels.
+
+No functional change.
+
+Tested with the vfio_pci_driver_test selftest on an Intel Sapphire
+Rapids host using an Intel DSA device. All tests pass.
+
+Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
 ---
- drivers/iommu/dma-iommu.c | 11 ++++++++---
- drivers/iommu/dma-iommu.h |  5 +++--
- drivers/iommu/iommu.c     |  4 +++-
- 3 files changed, 14 insertions(+), 6 deletions(-)
+ drivers/iommu/intel/iommu.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-index 78742aeba932..868f85d120f9 100644
---- a/drivers/iommu/dma-iommu.c
-+++ b/drivers/iommu/dma-iommu.c
-@@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
- static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
- bool iommu_dma_forcedac __read_mostly;
- 
-+static bool iommu_domain_supports_fq(struct device *dev,
-+				     struct iommu_domain *domain);
-+
- static int __init iommu_dma_forcedac_setup(char *str)
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 1a44c438603c..806a467ef59e 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -1033,7 +1033,7 @@ static bool first_level_by_default(struct intel_iommu *iommu)
+ int domain_attach_iommu(struct dmar_domain *domain, struct intel_iommu *iommu)
  {
- 	int ret = kstrtobool(str, &iommu_dma_forcedac);
-@@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct iommu_dma_cookie *cookie)
- }
+ 	struct iommu_domain_info *info, *curr;
+-	int num, ret = -ENOSPC;
++	int num;
  
- /* sysfs updates are serialised by the mutex of the group owning @domain */
--int iommu_dma_init_fq(struct iommu_domain *domain)
-+int iommu_dma_init_fq(struct iommu_domain *domain, struct device *dev)
- {
- 	struct iommu_dma_cookie *cookie = domain->iova_cookie;
- 	int rc;
- 
-+	if (!iommu_domain_supports_fq(dev, domain))
-+		return -EOPNOTSUPP;
-+
- 	if (cookie->fq_domain)
+ 	if (domain->domain.type == IOMMU_DOMAIN_SVA)
  		return 0;
+@@ -1054,7 +1054,8 @@ int domain_attach_iommu(struct dmar_domain *domain, struct intel_iommu *iommu)
+ 			      iommu->max_domain_id - 1, GFP_KERNEL);
+ 	if (num < 0) {
+ 		pr_err("%s: No free domain ids\n", iommu->name);
+-		goto err_unlock;
++		kfree(info);
++		return -ENOSPC;
+ 	}
  
-@@ -717,8 +723,7 @@ static int iommu_dma_init_domain(struct iommu_domain *domain, struct device *dev
+ 	info->refcnt	= 1;
+@@ -1063,17 +1064,12 @@ int domain_attach_iommu(struct dmar_domain *domain, struct intel_iommu *iommu)
+ 	curr = xa_cmpxchg(&domain->iommu_array, iommu->seq_id,
+ 			  NULL, info, GFP_KERNEL);
+ 	if (curr) {
+-		ret = xa_err(curr) ? : -EBUSY;
+-		goto err_clear;
++		ida_free(&iommu->domain_ida, info->did);
++		kfree(info);
++		return xa_err(curr) ? : -EBUSY;
+ 	}
  
- 	/* If the FQ fails we can simply fall back to strict mode */
- 	if (domain->type == IOMMU_DOMAIN_DMA_FQ &&
--	    (!iommu_domain_supports_fq(dev, domain) ||
--	     iommu_dma_init_fq(domain)))
-+	    iommu_dma_init_fq(domain, dev))
- 		domain->type = IOMMU_DOMAIN_DMA;
- 
- 	return iova_reserve_iommu_regions(dev, domain);
-diff --git a/drivers/iommu/dma-iommu.h b/drivers/iommu/dma-iommu.h
-index 040d00252563..208f952c46cf 100644
---- a/drivers/iommu/dma-iommu.h
-+++ b/drivers/iommu/dma-iommu.h
-@@ -15,7 +15,7 @@ int iommu_get_dma_cookie(struct iommu_domain *domain);
- void iommu_put_dma_cookie(struct iommu_domain *domain);
- void iommu_put_msi_cookie(struct iommu_domain *domain);
- 
--int iommu_dma_init_fq(struct iommu_domain *domain);
-+int iommu_dma_init_fq(struct iommu_domain *domain, struct device *dev);
- 
- void iommu_dma_get_resv_regions(struct device *dev, struct list_head *list);
- 
-@@ -31,7 +31,8 @@ static inline void iommu_setup_dma_ops(struct device *dev,
- {
+ 	return 0;
+-
+-err_clear:
+-	ida_free(&iommu->domain_ida, info->did);
+-err_unlock:
+-	kfree(info);
+-	return ret;
  }
  
--static inline int iommu_dma_init_fq(struct iommu_domain *domain)
-+static inline int iommu_dma_init_fq(struct iommu_domain *domain,
-+				    struct device *dev)
- {
- 	return -EINVAL;
- }
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..15fb580609ad 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -3277,7 +3277,9 @@ static ssize_t iommu_group_store_type(struct iommu_group *group,
- 	/* We can bring up a flush queue without tearing down the domain. */
- 	if (req_type == IOMMU_DOMAIN_DMA_FQ &&
- 	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
--		ret = iommu_dma_init_fq(group->default_domain);
-+		gdev = list_first_entry(&group->devices,
-+					struct group_device, list);
-+		ret = iommu_dma_init_fq(group->default_domain, gdev->dev);
- 		if (ret)
- 			goto out_unlock;
- 
+ void domain_detach_iommu(struct dmar_domain *domain, struct intel_iommu *iommu)
 -- 
-2.43.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
