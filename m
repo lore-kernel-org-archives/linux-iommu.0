@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275668;
-	b=EHZ4l+7yTpTNnIQ0V93iEZL12hmilUhnSvaPB/vWm8mAO5mrmb6fxF6FQd8N6x11gmpi
-	 01cymFifCrRk/U93uptjlwFT7RzoR3xI9qP1vq3a9c/pj6g9HBQdeiMLdMFm20DbJxpdw
-	 v2G/jeAsr4crSHIl1m2PfsaF4lwkWyZNGGiEjDMyrhgt30WNv9SHx24plZgZfQeolBX+5
-	 qSxBexDjg6pRPmPdgfq51S3NwHbD9GhaqZJAsHPd4ooNPU+e2xITzELNDVdykw1cz+J2Z
-	 j82WsnSyS8Y7EO17AayI3te2d2sGFeV+3F4anZt1yYlVk7JpLUnFC4WTt8/MX6inSBw==
+	t=1797279607;
+	b=yvCYMQrWHqSb54sP/agpTJmFBSUnvZdnSs9l9PpUwyM4G/8uiE40cWDKUnB97xLalC/R
+	 /QrbmPa8Z0+EsDvp1IunGQ98nI30JXS32chLO9YiwEHIDkPwFoEys80hZgKHVSnusHI9l
+	 uxwCV5+taztoUjZ77D1sXw1MPtBpk4XEd9cNBgtb/nln6mVZQoK4KCuC0Wi2Ohb/AcJ85
+	 mnK2qQgeyJwZLlq0VpePVrTTaAUV1g5+Mx/24oxHOTDhI61YCHCPniCWVFc671ZDikTdU
+	 +ke2OyS/T7sqPqOruMRgTIaYcqFxdte8f0GY4mwEm5YsoVxM+hZPCRWnFyz0NIBe/6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275668;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2iH4SMLS5oR3iX7WOlfqxf5RxbNl3o1axeWA60zN6Dc=;
-	b=kBr1//sFYlMrWlbDf47l53VXANO6b5W9NN5OO3KMqsq00XU2mD4jAmmrCjCTFnRdBC1/
-	 zu7jOhZpA8k+uUDoccWcaSVOvdbBD8ZRH9Y/jYC3XgTjfxUeJoqgkgHCYHNJ9/mwNduAS
-	 joRxx4r37axRb9DUhqspeD6NTA9YTt4/BhJnsgoRpB0NzY3G5rrnOgsoaffTCDMqHwEwO
-	 O/TbaLTdOJegrmTeqjG3TZijhcHu1kAmUUWBc5oRQhnqiVbwmlQMwue/4wijewT6r+obU
-	 YlzXGL3bC5Oc0d7OLAxaQb/ItELJVCzp59PknN2RgNnZgUKd79SfE0Tjs6NLhFJWdAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279607;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qEpUHIIx2AnIMLJHVlnHQGGrZycRARmyHu/Ojptp2wM=;
+	b=qozF+s7Jyt7vlUUIvg2QT3GX9Q9Ugy5fCoXK+GMszqzehJPIYa9zF3KV5046GETnQdi3
+	 84RNfWckjBSUBUmhKVKL/wX7oHktCDzgzjRqXkc+D4neUCZQxpmsXjgIUtjRmdd5v6XSh
+	 60GqkxDE1yRM3OoGRelE2vrwJjafDUph8/4ikRkgJpm49G0LxT9dlS2zCE12FqIidFqGx
+	 QMxc+4SjBQfLVybm4n6PGfXJV8XKCZOUnw+Dn/EAddSlu4Y78DQ7AyxJm33VEU6yCP4bT
+	 darEhDCOJVw8t+a6Hu5M5nrS1W4bSIxvCvFTsqsyt4CzvtCqoizMc9+fQiuTwnH+0Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY2Ie4dR;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV;
+	arc=none smtp.remote-ip=95.215.58.100
+Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74F5606A31D;
-	Mon, 14 Dec 2026 19:14:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74F5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88050606A31D
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 20:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88050606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY2Ie4dR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275668; x=1828811668;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=2iH4SMLS5oR3iX7WOlfqxf5RxbNl3o1axeWA60zN6Dc=;
-  b=VY2Ie4dRvf9mePsTuwZh3t7p9y8RYV7Rj9ssytIQZYKOvogzz0l3bH+V
-   kv4Ijq7hs93zmAZ4nVgddG5d0DOpQSS+jyBtKpPM9X8k0OAAi3q8wOUau
-   wNrCPI5+IFASr/0949bqOVOPcm2rOvvlPuY28uMo6agbXkfbo5dl1Myjz
-   UcF+J8eLuiOjSTVlgtjKw0AEMcXN3OFIL32Eus8+lMWKpsao+AniT0pBu
-   CrbrAQWM2i0GwlzvXZfKqxs2BtqoEuQ1t4l7BFO7gmRBuNyiS4O9ETpse
-   iFuDZn0cedGK7imDbKvVn13FEiS+DGdeWS7v/1GGiAnotCkDB87jSloF+
-   A==;
-X-CSE-ConnectionGUID: nmk1uI3dQmqyLeZTksQmDw==
-X-CSE-MsgGUID: XNukooqaRy+ufc/dMflesA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6188711"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6188711"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:27 -0800
-X-CSE-ConnectionGUID: mjEvHTsjS4CFAcMaswg33Q==
-X-CSE-MsgGUID: 22gIzHdASMKJYwM9la5eLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16651709"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:24 -0800
-Message-ID: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
-Date: Mon, 14 Dec 2026 11:14:23 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV
+X-Envelope-To: iommu@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=aaOjf2u+XWt16ZoHQ2Ag7ZHv7NkWZlS5oqwhu0nOio8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797279603; v=1; x=1797884403;
+ b=JXJk3LgVbxzPq+sjWDBn8jyFcHAxziI297U9Z5b0gaDnABoSW9pO7lhHsKxhQAEigJNvEZvx
+ b8pT43+dwqvOjxbnh65GX/y21J66QftpFhe1w8adQDrFSxQCdk1zUl4YJYGjsicw5XaCKpWWyt0
+ Vqg7hjBYgmU3LB9rWMwswTZw=
+X-Envelope-To: iommu@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 2231649b4c9c07b7;
+	Mon, 14 Dec 2026 20:20:02 +0000
+X-Mizu-Trace-ID: 2231649b4c9c07b7
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
+Date: Mon, 14 Dec 2026 12:19:56 -0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -74,82 +59,89 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
- Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
- xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
-From: Dave Hansen <dave.hansen@intel.com>
+Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
+ sizing
+To: Kohei Enju <enju.kohei@fujitsu.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Robin Murphy <robin.murphy@arm.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+References: <asYZFXGyafRjjBS0@arm.com> <asYiOgskwi8JYLe_@willie-the-truck>
+ <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
+ <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
+ <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
+ <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
+ <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
 Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261212035940.504658-4-baolu.lu@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/11/26 19:59, Lu Baolu wrote:
-> +#define TDX_IOMMU_MT_IQ_NR	2
-> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
-> +
-> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
-> +struct tdx_iommu_mt_param {
-> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
-> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
-> +};
-> +
-> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
 
-Wait a sec. Is this just a host "gift" of memory for the TDX module? We
-have an interface for that, no? Why does this need to be yet another one
- but IOMMU specific?
+On 11/27/26 12:32 AM, Kohei Enju wrote:
+> On 11/12 15:43, Aneesh Kumar K.V wrote:
+>> Kohei Enju <enju.kohei@fujitsu.com> writes:
+>>
+>>> Hi Aneesh,
+>>>
+>>> On 11/01 09:47, Aneesh Kumar K.V wrote:
+>>> [...]
+>>>>> Hi Aneesh,
+>>>>>
+>>   [ ... 35 lines skipped ... ]
+>>
+>>> Overall, I would prefer the dynamic sizing approach. However, I believe
+>>> the initial pool size still matters.
+>>>
+>>> Also, as Catalin pointed out earlier in the following message:
+>>>
+>>>      https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
+>>>
+>>> the arm64 adjustment also reduces the target size used for dynamic
+>>> pool allocation, since both the initial pool and dynamic allocation
+>>> currently use default_nslabs.
+>>>
+>>> I am testing the patch below to decouple the initial pool size from the
+>>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
+>>> callers that only want to reduce the initial allocation, while keeping
+>>> the existing swiotlb_adjust_size() semantics for callers that want to
+>>> adjust both sizes.
+>>>
+>> Should we instead update the logic so that reducing the swiotlb size
+>> leaves the dynamic allocation size unchanged, while increasing it also
+>> bumps the dynamic allocation size?
+> Sorry for the late response.
+>
+> That makes sense for the arm64 and RISC-V cases. However, for
+> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
+> sure whether we also want to preserve the dynamic allocation target when
+> reducing the initial pool size.
+>
+> Do we want that change on Octeon too? If not, I'd prefer a separate API
+> so that we can preserve the existing behavior and explicitly update only
+> the callers that need to reduce the initial pool size independently of
+> the dynamic allocation target.
+
+I tested both approaches on Nvidia Grace hardware for pKVM guests with 
+1G/2G with ACPI.
+It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the 
+below warning still appears 3-4 times as the virtio-block keeps using 
+the default
+pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the 
+workqueue.
+
+virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 
+512 (slots), used 481 (slots)
+virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), 
+total 1024 (slots), used 929 (slots)
+
+
+Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall 
+or subsys_initcall) just for confidential guests (mem->cc_shared)
+to avoid these spurious warnings ? Any other mechanism would do as well.
+
+Happy to test it in our setup whatever approach is agreed upon.
+
+> Thanks,
+> Kohei
