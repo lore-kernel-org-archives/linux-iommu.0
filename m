@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797230019;
-	b=zkIOt3fpfQroZd8ofDrCSt9d1LUfaMe2EqugzVJFeVnMgC0TGhgJBTwA8pzs5+G9TjKc
-	 sKLwLnw3/83z8OjBUsMlzX0oT8OGekiIOYHk7SqYNtF6tgdrk/KyMQF97Jp4ffjGLu7qJ
-	 npX1f3NXXRqDQSIHYgN3JdaB+H2srGGiwvsmX1aaolbafMgJemGAFSaEZFcIvYWpEkz9D
-	 T9pswYr3jRET4zW/mQOliMpJ1sKTH6SRsNN7G6bJDIHh6g0506xcXUpsrWrV6oUmS/Je9
-	 1etZ2pC47jYK5QMY6pEAUn4iDGmewPOzw7sFs1d++6h1qhS2ws5IOahDPmZBiJf3ofA==
+	t=1797232895;
+	b=KJZwqmF3keHcG/Uq2lcYS3h0QIez2Vm8ykvDWvzYlMKyZshQbmKM8yMMm/5hfoHsgrSP
+	 h+XLq3PcgCyAPuQ0ZHXYfgL0JPDf1T6ZiJ5d0FVfTPteezbLXM3nq8p0fw432ANXPwDqd
+	 hSUeErIxapVggAxvEqStmSI8fcb38Z+hPiv+Jc7/MZU9bsGmSrCjtSI7Gy8JFfaXbWDXZ
+	 KXyokrFQwL67I0JmdTFbibGTptwnXhSj+S6CIk7pxJY48+NTEZ+QPSEgMJGbSdYDlsa16
+	 7g+SWxVCMSI+FrksLD4XilRetNBO3cb3IqBZAENO/Qmq+Yg0CYSQnv3xFoIFhUej5dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230019;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=y74G3Xz7DgRoADbL3gv/AoLblylVgTF2KxoYzo7Cbdw=;
-	b=atMl+qp7UduJMwTsDVyEFWnDjw9wHM6wM7T5nlBLs4oj3YKaKaeYBsZVTc99xnDaXcbw
-	 rB2muwj4UA/1qZzzPUd6mnJd4yTAUhfODKpLCw+EdIsy+ojMLriLppXmO5MIHsBrgxnzq
-	 mJnKqqq0TCYasT+1+4vuAk9yUjSzukcwyTqFAHMfCs9g3FicbAAMA95qzy5A4CAaY1meE
-	 VCozYDE3rDjV+80Md+bxS0yRPXJY28O03Duhpp+Mjn07twrpm/x1ny25pM8GLl+P57yyg
-	 S8PZK+zZHfxuvv2EWhJsC+tnGnxnOVl8Pfmq3Oi8YxsGpPw2c9mLf3AOa/Z9C2RpJvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=emqymTo7wPcZCV2HP6qJsAa+sObD5LIoMKVdBkthtpg=;
+	b=EkQOpX+RjK/6LS6fyYXIXYUv0l9usyoahR1P2MuNFHJ8xWI79I6en92Yzr3ORHpLOjaS
+	 0lQmQ/XAJMwRu3hLWnsFzFmV2E33eIEfNI3h0Xl5Lx2b7bHIk27nUavEmbZimdUZvrfki
+	 l4JYVoMdNTgp+4srZB1QwNkQFWZ2s2LXEFkdi+Kq0WpMC/ckbCs/jGryY/zct9KF0d0dR
+	 A4Oe5ut4IYl8dwFFAHnLBXg/DgVK22cL5PiXvmLossR8MVl2brawkliM0+kNgt5+f8AiS
+	 fQRTVqM6djhMlXNFhpoldcvKapyb46QcSq3UlxOCWgNV1LTiauX9QypHmB/45YOy4Rg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nJRRLW6X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.70
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010070.outbound.protection.outlook.com [52.101.46.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDVZ+WPn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC9A606A68D;
-	Mon, 14 Dec 2026 06:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC9A606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFD2606A31D
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 07:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFD2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nJRRLW6X
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SoRgZ2wMdZY+riHsvaCICQ0CfQNocJj2uRWpDG4CoRX4fhodHhU5G09jVxehVY+hFc76jL7pbAgiTxPSQCF3SM1YtrXk2V3kscMAmGEL3JZYTrcFcrIxo6oLkXK9p6PvK8Hp+nee+KAPrlWTzhPYgH2BQNkTUBZJwAZUS0ANqILqMF7QV4dK2vqXWn5MiWE9IhMOr8jY14HBI9XeM6CjjLqLIBSnCgRk6q71nYBSG4aFzi+ToRPaFAq4AIlp98gJkmG9szidom1BeQBPTW7Y6AkEctRtvRTAQl7l13H7yD/RBjNT1T1dLLnJ0ZA22dglH9NR77Yak4ZrPLtrrzy8Hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y74G3Xz7DgRoADbL3gv/AoLblylVgTF2KxoYzo7Cbdw=;
- b=wcNbkw9DGU4pPUUgkEZPfEzErRrWkSAsaxdX9zI8XxuJdjdHFBHWiRWQ5x1Q4DVdGKTgFp7yFJttmR8qESTwPaFi85supmesvzwVagVDl8E8ege3VJ0ipzOiXiaYzWuK5XLjrFDrmwckBe8ZLNot5sLJExL2ROPQwNPc5pnI5pRh+MsR9KEnjYhKB5R5N6Zx6qqGpf5wpSfHJW8yZO0X15TB9+zIB91QYTxoYXKqR0xM95VNM6PggX3duouw8i6/FIS2+DA0lHcD0B0ODNaAXsyy8lsm4DAdDBqnH6hA3kxRcswRQ8EIR2CxqoQLZUk8xQEEwvpu7ufdypS7Te8fpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y74G3Xz7DgRoADbL3gv/AoLblylVgTF2KxoYzo7Cbdw=;
- b=nJRRLW6X2EfecbHBqsd28IYMprtO3+f2iGxGHztGoSdlGJ4/uex7TXVfEeXX2mzH7HyVy8rG5+htIMCYGUFSyPZi9QbpvhSbl4NowbGJPy6+JOqPQswn8QM0ZYQaKm1qA+t35TI2nTC4dtw06wZu77fth/a7azSA60B6cOu+Edw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by LV9PR12MB9757.namprd12.prod.outlook.com
- (2603:10b6:408:2ed::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 06:32:23 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 06:32:23 +0000
-Message-ID: <9699f602-a246-40d0-b188-043e17e0f89f@amd.com>
-Date: Mon, 14 Dec 2026 17:32:12 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 07/18] iommufd/viommu: Keep a reference to the KVM
- file
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@nvidia.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-8-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261125081121.379481-8-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P300CA0046.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:1fe::8) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDVZ+WPn
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7956527eec.0
+        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 23:21:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797232894; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ma9V8mdV5qD84U0NBYtGWFaCF4U963Mk3H9ES1SqbyzCRE3kmWWJTpgONrPpD84bo3
+         p9TTg4fcLMS0PiqkiZLDIezBDlyZvr0seuSqlRYnM92Tvr12WxQeesATnQ7s9jhXzlBJ
+         ncySlhzqLB13ugFAR+5oiWZpZnlK1CVliO91olN3KMfage1NUsp5ob18jMbAIejcF0CJ
+         8rQGqyySYBGyQXtE1w2sdxV9HvqKSiO6+zNfGjfmiHmFkVVfzJBIGYKqgiAWBoaEBm5x
+         N0CLPyRwZNLt6OsNlzYMNn8AqWEu4zAOyOCExq6zIEO8qEDVMooA7tuWrQIBvE4vPWT5
+         OIuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=emqymTo7wPcZCV2HP6qJsAa+sObD5LIoMKVdBkthtpg=;
+        fh=bWlEXBsZBrKTdZmIsSBzSB1t5eJGYfB/n9LHAi5YzH4=;
+        b=BVHh9p8nToT0Nu1AGL/GaCPjGpMImQX911Na4ayHTgRhtWezekh4l1N+Yz3eI6QsCF
+         ywZgW58tpDZhPeBA8Lw1o0FrNwwJClCr2YJZmZ2iQfROFczp8zdFM27KdztRZeLh8c7k
+         gDU4VndLpAWtMzODmDktLrUwX7t2XL90FuAtZfpKK+fXDsdIROO4imNjO/qdOrha/ur9
+         Y6ph7d2OTXIiXXIZmvW5hV3ih0OqxRzUGzxScH4iKoKPN6RyPei7TWtp+gi3cIaqxeaw
+         S7T+Ln8ovxf2cQE7ewOGqbbwbuCXJpccTMhOJbUs2FxNqQwQowVOrPrDHdHA37+2fOZJ
+         et6g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797232894; x=1797837694; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=emqymTo7wPcZCV2HP6qJsAa+sObD5LIoMKVdBkthtpg=;
+        b=tDVZ+WPnUXHT0hxLUZBeESxjqrA8OIStfrP/ztN5AI7kupZLGxkpu4+Ezg8ASdYsGu
+         TUrlDs03Y9ZOf1EqsS+5ucS9tStQ/S/vyeHtVgEj3N2QgwNnF3pD5PP788AOVmHY7u3/
+         TkprL/legG6YGwANvCnZY4ojkgdYYPtu4sVG+fDINEbkEwMnpkv7OHuGFyVFoRSraONS
+         Afh0+hdzpkbw/jt1VFpvLC8V+YGb2N1cEKdFfQFKP8X09ms0L3e9vEHCWiT7WTnKovUt
+         amJ2cSbIxZokz6TXO7hVTJZqAeBYc9piD0Tf7xcmZOHaOBMRvp9dMfRll3MoRL1xB8O+
+         +yKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797232894; x=1797837694;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=emqymTo7wPcZCV2HP6qJsAa+sObD5LIoMKVdBkthtpg=;
+        b=T5nYqax5QnIrX+4w9lw0FBnomxSggN094WYnkVmpoICiNZdRxcMmFi1L4b5BgLAQ/B
+         F66Kr0ccbWFxpk/fJEJI1hrJPcc1auIyG8sFskDblavT4U7olZlnA5N2f5J0mIighZlj
+         woNq5fZ/OHQc5tsZwlTuPnMd1jXFtZJXqa0LbhQs/HXHwmUonOMTmGEBG8/H10233TQc
+         ZQ6XHJKyHRrVvy2fqXWsuwqwR66rN+LqpyEiJujDHGXMGCOr8dhrWWNUn3eH3hgb6Qo8
+         Oxwez7fD+xiihGky/CtZZ+E6bf0ohjRsgLFjYv3kdB7+7pXJ1rTe/mT4OeVFJBJOzViz
+         cWfA==
+X-Forwarded-Encrypted: i=1; AL+hErFm6t0Tjk6DkuRBTvjHMXR6rjgBYC9U8Y9ra+8gjwQpCegznunYuUdrU7BFG7Q90BlrNuUmsw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG7CP+hygGEMjcx5CUKzp4vW0SpnB001BVP9RPwy+GKvq2g/UHI
+	xKU5qGxPiXiXwE3ClEAMCq9kB4bLSjxMxiHWKHn4NVN51BwQT91wr3sOAIuRl/kiCLjv1W2DC+8
+	cjiGyW/wEM3Syr+KMw1GatEFAd4OPhA0=
+X-Gm-Gg: AZFdTZd/PgTHvMQW/UfqgssYURpQPRRIu6owPVmQpyNInTPFgHyTs3bYRCoYKqd/AW6
+	c87KHcoHsQCWBAWLLpqA4BZz6YfwltRqvzSetkIUAN+4Ec/s2Ybxv19Lh3n0lQwcwMTIXPBoOoP
+	OfvZpycYsakyWn3+Wzy3Vm/uVDwaI9tZ7IhXmEnBtlffz/0B6kUxsA0SBMvH70EUm6bBCfrEdWX
+	IxpLH79mG52cR3UOu1aJ4xfmtkXz6i96H5wYUqcThsdJYhKATAP0ak7Bfc5Mgo0cWMOFDL99p9s
+	bNgSfUlOkW9x9OLnrezX/uuej2cbhI3Tpxb/eNX6xlUodt8ylcnLEsqVVmjs40EzHAEoJDU4wrC
+	8gAXzmc8qWnDAY0StSXJEoFmRBvw/AyYDJkJM
+X-Received: by 2002:a05:7300:2d04:b0:386:a0c0:5e59 with SMTP id
+ 5a478bee46e88-389fc938f73mr7074375eec.20.1797232893990; Sun, 13 Dec 2026
+ 23:21:33 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -119,171 +104,112 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|LV9PR12MB9757:EE_
-X-MS-Office365-Filtering-Correlation-Id: 94bdc5d3-fc0e-4960-688a-08df59ac032f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|22082099003|18002099003|10067099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261021135927099003|261021121427099003|261021123027099003|261022105027099003|261022113327099003|261009223027099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	OC4so9klZ3E4641iPALcMrF+8JzqttnZONv7ayj7w8sLa3lmT/cnSPSeNpL8M/8nZrdLIfQrvFlPEm8IUOF+lqDVVkGXVz/zW17zaubPXGElrWcu1glYfWqt+QacRqvsNK+J/QrHSJdZBTWvm7JDiBb81yhOLxJINwcCmhdrq9z8w8yiLp9VH3TC/06dgZgFoqMJNG6B8ZObTavVkg0PGKJYZcqF1SHF5mhhLPMaKglKwLb3u36ytxoAtxfntLbwlg7wQ0BVb+v3irIhg4t6oVukfkGXxROi7wz5FRtEs0r0jGiQBYiDMCTX7MBMBbovMx6SYmlZbIHetWkdfrNGfcj2gHG5AqpNBQyN380b9+1HTxKthp5/0arv+XUhWERxSc082C0u5NhChBS89xgnRBbtllhSS8UNqy2fiKSrlNvu8l9U0AQgzaFLpDvELsPT52BeRzfb2AtaGXQcWdua0jMU7F7Mw5XaGCAEp2P1I1Hly+zs2EBzG81x5L+2IsmhxIYJqzXLZYXNIRZWMBYytxI/Ws7b/MOf0/1/lsd+btuRxsAKsYZ6wZEw6djM0FDO1lOHwUY81NdujdJKVpTsf3wyb3YiDUIH+m7UXHki2CmOfXNgdC5cV/SMPT5+qW7oBDA3iH3/9dLLuRjYHhloJzLTBXIbpPiSmo0rdfp5txU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022113327099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VXFOOHltV0dheWlzSG02T1Z6T1oxWEg0WnRXU0prOGpQU0IyNyszL01ibFpW?=
- =?utf-8?B?aW4rSFVwRExiL21JR2xNaW1xMXdpNEhkV3Nra21icXRCVHZwbk94ajljWC9H?=
- =?utf-8?B?VFQzTUR6SFJIY3VtQVpXYmFkb1FUK2dyT0w2V0QwR2tVV0xwS1Z5c3VsT3or?=
- =?utf-8?B?T3gwcWRKdjlKN2JyMmNaUEk4RTdqRTNwbDl1Z0pzME5BdEkxNXYwSHArQ3pq?=
- =?utf-8?B?SC92L0F5MkYrZ1RuUGRSMVF3em0rNW9WM0w2ZUtsL3ZadGV3cVZWZDNVR1Bs?=
- =?utf-8?B?UFUwQkNUdkRVd1NMblRnclErNVJkTmVDOFh2ZDMvMVlMZklReGJJcElWSlhw?=
- =?utf-8?B?TFVGMEpLTFAxazY5amdQNW81UDRkZUxnL1U0ZkRvZXJZVGxHT1g5OG1HVG9P?=
- =?utf-8?B?d0ZvVFF1L1VvTmk1Sys1N2N6UTN0OXdOV1Rib3NJTmpaUTc4WkVJUGNqL1kr?=
- =?utf-8?B?aERHRE80NktTZFltOCtDeGw3Ti9qMlp2THdzMXFJSWExM0daTG1mdWRyRmN3?=
- =?utf-8?B?SVF6QnpjMC9oaXZNWHBzSEQ3aTVFT1NYZEtCZFZiODQ5NjVZNGtRYlN2T0tx?=
- =?utf-8?B?ZGFFWEh6cjYwTFV2eEpYZjliWUhyQjZ1SmJIVUpWaWJQbFlNaUxKMXlvNDM0?=
- =?utf-8?B?S3F0QzdLOTY0UzI5RUtYYU5Wbm1aNDlYOGg0SFY1NlRVMGVWY3o5aXhlRzJC?=
- =?utf-8?B?cmtQcVpPeXkrK1AwRzZ2YVZUMk01MnlaeElJWWhUaUNEVUt1dWhQNFhpZ1JH?=
- =?utf-8?B?VkdrZlpHK29OQTRKNytZaTJLR0FDTWUyQ25lTGRQRi9BdWk5WWx6dmVjaFhG?=
- =?utf-8?B?TElaSG5ZMXJGTi9XeGgrck14cXhyTGJ3TUd0dGtTL0d5UmIvVDlFUkh6bHVp?=
- =?utf-8?B?Z092UXVuN2F4cGJMQXVoV205VUllNW1nOFBSOUlMUzF6cTJXTjNaL1JWdjlM?=
- =?utf-8?B?VkIxVmduSFIwK3NSR0JVdmRkc3JXRzNsSWc1QlNZQWpNa0Q3R2ZyS1gxOXlP?=
- =?utf-8?B?SkhCKzhvTlYzMEVYbWhhbWxTRlBWZTJxTkN0b3dCZFF5SUQ1bUxnOTQ3UWRH?=
- =?utf-8?B?SDBIdGlRbnMzQkNoK3lGT3MxQ2FpMzFhdCs3cVRGUlVuNGdoUkNwdmxndnB5?=
- =?utf-8?B?VW1UTlFLVy9oTmNrUlNKVEpMWWtkdnhRUUZRak90b1owYStsc3l4S2FtN1hT?=
- =?utf-8?B?czViUE51YVJ5T0xQdWNsemcxN2lFNlI2Ris5MW9LNFBhSnRRLzFxajcyNkRx?=
- =?utf-8?B?YmZVYTV4R2FpWGp6ditIN2ZQL3FrTEJyWElrbVdlbjFRR0lRM0JFYkhzUlJB?=
- =?utf-8?B?cGk4QUl0UWRyb28waFZ4Ym9HMnQwVnhmQVBMc1p4dVo3K2dxUmJpSHFmRG5z?=
- =?utf-8?B?QjAyZDlwbDFPMkZWWktQanAwZm16V3pVOEpIUytlaXE1bXplOFJMVDJTOUlM?=
- =?utf-8?B?dExZVkQzUFRvRlY4SWx0cHNCRnJ6ZGI1eGtoMmlJMFhMVy9EN1cva29DTmZi?=
- =?utf-8?B?cmxJbzFiNldMMzdZRzZENUdkL2ZrbG05aUNkVTRwSEU4TTl5dGRaSFp5Zi93?=
- =?utf-8?B?YnQ5KzVldW5sVmpRWHFrcThGYzdVdmtONUxmZ1hIbnM4QTJJN1JON1FJeDU4?=
- =?utf-8?B?VisycC8rT2RuR2IrT3pqOVBYOThEendiRURSamJLZDZnWVRTdzcxdG9KcDZk?=
- =?utf-8?B?Ni9Fb3VrYmcvc0pYbExMTlV2Rk5TbFBtM3pFNmVKS0QySEdPN3VIaWhLTmNy?=
- =?utf-8?B?czRRS3FBZjhQVDN3VEUzb0ZpNnl4ZEFtYTFlamkzMmhFc0ExR0tFdU42T0ZL?=
- =?utf-8?B?WTV3NHY5NjhzZ0hseEhFK3BDaDhubVJNc3BvcXdCY2Z2K3lKbFhtWHh6eENr?=
- =?utf-8?B?MXdBN0l0ZGhQeUxhVzJXSHUxbVZQL2NKZlFueHB3c3JITk4rcDQ5SGh0SE5n?=
- =?utf-8?B?Rngza2c0TnhtdUhCZWN5YXEzeUFDYTJ5clkxYUVTbE5GaS9PdkVHTDJqSVZW?=
- =?utf-8?B?MWd2a3M0WDUySnNjUVBTenZqYU5XQktXSDBCbVBxZUVCOXFmbmFJeFF2N3VX?=
- =?utf-8?B?am5lM0tBK0RDeVFpRzFsTG1SaUR3bG9reS8yS2Jkb09FRzVVQ3dMc0IvekpP?=
- =?utf-8?B?TWw2dHJmdGRuODhXb1I3V1V6TFdGWWxydjlla0wvZm0wQ1lvbUN2NDZPNlRq?=
- =?utf-8?B?MmpaWlhwTGFMQTRXdlUwSkF1SGlJcXhKZDNNY1VtQVVGU3hhLys3blQyTEtY?=
- =?utf-8?B?dlprczV1ZkhTbFdpVmlyWnVTTXJYdmZzRlRQRHJGWS9VV0dkK21KVmg5ZTRI?=
- =?utf-8?Q?309hR9lZyoXviIyezk?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 94bdc5d3-fc0e-4960-688a-08df59ac032f
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:32:23.5201
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QlOWaKbJwEd4YgvxlqslTeWC6bfvmpAEcrwtGPLKbSC33EVtNAJd/Ec99PbSjt3AOSZcp16g7ObFLMWLYZyJHg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV9PR12MB9757
+References: <CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com>
+ <3304e166-c2e6-4bda-bc75-46ca73f836e1@linux.intel.com> <CAGvcwsDMECLevqiy5iY2LOpPAoFknYVp+bJ+HDX8YemdzeUJCA@mail.gmail.com>
+ <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
+ <84d6edb4-b85c-405d-b22c-693d4ea5451a@arm.com> <CAGvcwsDGF5ZO+NFigkYcMemr5OmfeSkgvFFMdnSiX_R1sb19TA@mail.gmail.com>
+ <4cf3ea0f-2aea-4d55-a460-2b16d9f20464@arm.com> <4cdfd100-0c5e-41ce-ac5f-7c5407bc506a@linux.intel.com>
+In-Reply-To: <4cdfd100-0c5e-41ce-ac5f-7c5407bc506a@linux.intel.com>
+From: Pe3k <pe3cek@gmail.com>
+Date: Mon, 14 Dec 2026 08:21:21 +0100
+X-Gm-Features: Aa3M54rwHzVTylvYh4b6Xhux2j-7CB7BoTlhhfoiyP5RSu6owGcywz1EwcvFlE4
+Message-ID: <CAGvcwsAJM6BzDRsekD+xyYM_cTBykNOq4r9WzGHNMkJrBbq7xg@mail.gmail.com>
+Subject: Re: iommu/vt-d: data corruption, AHCI gets IOVAs inside its RMRR (HP Gen8)
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev, 
+	David Woodhouse <dwmw2@infradead.org>, Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, regressions@lists.linux.dev, 
+	Jerry Snitselaar <jsnitsel@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> From: Nicolin Chen <nicolinc@nvidia.com>
-> 
-> The TSM vDevice operations need access to the KVM associated with the
-> device's vIOMMU. Save the device's KVM file in the iommufd_viommu when the
-> vIOMMU is allocated, and take a file reference so it remains valid for the
-> lifetime of the vIOMMU.
+Hi Baolu, Robin,
 
-The previous patch added iommufd_device::kvm_file which does not reference the kvm_file.
+Thanks, both.
 
-This patch adds another kvm_file - iommufd_viommu::kvm_file - which is initialized from the above's unreferenced iommufd_device::kvm_file.
+Yes, that is the case on the Gen8. Slot 00:1f has only two functions,
+00:1f.0 (ISA bridge [8086:1c54]) and 00:1f.2 (AHCI [8086:1c02]). Both
+are conventional PCI endpoints on bus 0 (no PCIe capability, so no ACS),
+and they are the only members of IOMMU group 10:
 
-But the new kvm_file requires referencing, why exactly? iommufd_viommu can detach from or outlive iommufd_device?
-Asking because so far every user of vdev->viommu->kvm_file could use vdev->idev->kvm_file.
+  pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI end=
+point
+  pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI end=
+point
+  pci 0000:00:1f.0: Adding to iommu group 10
+  pci 0000:00:1f.2: Adding to iommu group 10
 
-It seems like iommufd_device::kvm_file is just a way to pass kvm from the userspace and iommufd_viommu::kvm_file is what we need, if that is so (or not) - some explanation would be great here. Thanks,
+The RMRRs at 0xf1f7e000-0xf1f94fff list 00:1f.2 in their device scope,
+but not 00:1f.0.
+
+Baolu, I would prefer that you post the patch, as you know the driver
+and its conventions much better than I do. I will test it on the spare
+Gen8 with the same setup as before (v7.4-rc4 or whatever base you
+prefer, translated default domain, 6 parallel copies, iommu:map trace
+on the RMRR range) and report back with a Tested-by.
+
+Thanks,
+Peter
+
+On Mon, Dec 14, 2026 at 2:37=E2=80=AFAM Baolu Lu <baolu.lu@linux.intel.com>=
+ wrote:
+>
+> Hi Robin and Peter,
+>
+> On 12/10/2026 12:19 AM, Robin Murphy wrote:
+> > On 09/12/2026 6:09 am, Pe3k wrote:
+> >> Hi Robin,
+> >>
+> >> Thanks for the explanation. Understood that the real fix is untangling
+> >> iommu_dma_init_domain() into its domain and device parts and hooking i=
+t
+> >> into iommu_setup_default_domain(), and that this is not a quick change=
+.
+> >>
+> >> Since the current behaviour silently corrupts disk data on these
+> >> machines (since 5.11), would a minimal interim fix be acceptable for
+> >> mainline and stable until then? For example the one-line change, or a
+> >> variant limited to the boot-time probe path. Or is it better to wait
+> >> for the rework?
+> >
+> > Yeah, we really should do something for stable, but having had a quick
+> > play with trying to pass extra flags through the existing flow, it seem=
+s
+> > hard to do something sufficiently simple from the iommu-dma end that
+> > isn't also horribly sketchy and liable to attract dozens more patches
+> > attempting to "fix" it further...
+> >
+> > While it's still a pretty yucky option, given that it does seem to be
+> > isolated to these particular HP systems, I wonder if a quirk in
+> > intel_iommu might be the least-troublesome workaround for right now? It
+> > seems that intel_iommu_get_resv_regions() already makes RMRRs common
+> > among devices downstream of a conventional PCI bridge, so doing the sam=
+e
+> > thing for functions of a conventional PCI device on the root bus - whic=
+h
+> > according to the logs on the bugzilla appears to be what we have here -
+> > seems like it could be simple and justifiable enough? Baolu, how much
+> > would you hate that idea?
+>
+> I don't hate this idea at all. In fact, I agree that an intel-iommu
+> specific workaround is the most practical approach right now, given that
+> the Intel VT-d community discourages expanding RMRR usage (it is
+> strictly treated as legacy compatibility), and the intel-iommu driver
+> already shares RMRRs across devices downstream of a conventional PCI
+> bridge.
+>
+> We can keep this workaround tightly scoped: limit it to functions of a
+> multi-function device on the root bus that lack ACS isolation and
+> therefore share the same iommu group. We need Peter to confirm whether
+> this is indeed the case for the HP Gen8.
+>
+> Peter, are you willing to submit a formal patch for discussion, or would
+> you like me to post one? I don't have a Gen8 machine handy, so either
+> way, we will need your help to verify it.
+>
+> Thanks,
+> baolu
 
 
-> Release the reference when the vIOMMU is destroyed.
-> 
-> Reject vdevice allocation when the device's KVM association differs from
-> the vIOMMU's, including when only one has a KVM association. Allow
-> allocation when both associations are NULL.
-> 
-> Based on an original patch by
-> Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>
-> 
-> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
-> Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
-> [nicolinc: hold kvm's users_count]
-> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
-> [aneesh.kumar: Switch to use kvm_file]
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Kevin Tian <kevin.tian@intel.com>
-> Cc: Joerg Roedel <joro@8bytes.org>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: iommu@lists.linux.dev
-> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
-> Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   drivers/iommu/iommufd/viommu.c | 10 ++++++++++
->   include/linux/iommufd.h        |  1 +
->   2 files changed, 11 insertions(+)
-> 
-> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
-> index f7951057a1e5..0dbd382eeb98 100644
-> --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -1,6 +1,7 @@
->   // SPDX-License-Identifier: GPL-2.0-only
->   /* Copyright (c) 2024, NVIDIA CORPORATION & AFFILIATES
->    */
-> +#include <linux/file.h>
->   #include "iommufd_private.h"
->   
->   void iommufd_viommu_destroy(struct iommufd_object *obj)
-> @@ -11,6 +12,8 @@ void iommufd_viommu_destroy(struct iommufd_object *obj)
->   	if (viommu->ops && viommu->ops->destroy)
->   		viommu->ops->destroy(viommu);
->   	refcount_dec(&viommu->hwpt->common.obj.users);
-> +	if (viommu->kvm_file)
-> +		fput(viommu->kvm_file);
->   	xa_destroy(&viommu->vdevs);
->   }
->   
-> @@ -82,6 +85,8 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	}
->   
->   	xa_init(&viommu->vdevs);
-> +	if (idev->kvm_file)
-> +		viommu->kvm_file = get_file(idev->kvm_file);
->   	viommu->type = cmd->type;
->   	viommu->ictx = ucmd->ictx;
->   	viommu->hwpt = hwpt_paging;
-> @@ -171,6 +176,11 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   		goto out_put_viommu;
->   	}
->   
-> +	if (idev->kvm_file != viommu->kvm_file) {
-> +		rc = -EINVAL;
-> +		goto out_put_idev;
-> +	}
-> +
->   	iommu_dev = iommufd_device_get_iommu_dev(idev);
->   	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->   		rc = -EINVAL;
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index b03ce0187454..c15d80f611b9 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -103,6 +103,7 @@ struct iommufd_viommu {
->   	struct iommufd_ctx *ictx;
->   	struct iommu_device *iommu_dev;
->   	struct iommufd_hwpt_paging *hwpt;
-> +	struct file *kvm_file;
->   
->   	const struct iommufd_viommu_ops *ops;
->   
 
--- 
-Alexey
-
+--
