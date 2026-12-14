@@ -1,98 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261499;
-	b=NMF99UCF1nNz5CivMi+3UXsX2DOLcBBaJevI1bHXsWe0vJ79IqL4VmuozcGq+4zd9FAC
-	 KLngpYXVAPE5/+g07I2qY/jl4EPXjhkanDsQ66erFTcngjYkj+oQ+UptsaaMu8+ORLOBt
-	 37vnx45GTr5jXnbn6J9dwSsYGZ9xtMxnBUU1G+neiRRvaJSqz1s/kEh8vNaASCOlynbeY
-	 kruxmM1VRlzKXN57DHtr/kh80prXw/Sl6j5DlApjsUhXeEEhwEOfz13XbXb6CSvpi95iA
-	 BjpCR7PW/zT4Gkxk3TIPui7famxhAZXCzzBhGktmS7jKXdCLKfx2rNjZchu5Suv3Uqw==
+	t=1797261502;
+	b=vY+kvzI1bkkvhcC6ICFF8XViJ1iB5H5JUy0T04D/dECD6xcs8TKTHv6ydK2HkkkiPuwn
+	 0+HSpzUyB9UugvIFlH16rhdTupb0b03TvlubkhOTyV5Rw5rHT7xx0xhs7lO7pVm031pZr
+	 7yeM8iV605Ua5n0R3WtN5ucJ1PD+g7s0a5uvcx8xl0LDFPCb6d8nvzUk7H/szrUbS/pyY
+	 XE79S1YV5I73Emy+VIrxdSy4u9eVRcMwmd+jkbiCjnuznSLsRdfsdyI0jB8JKr1IdnNvn
+	 y9S6fGKbYyLClmfQzvJccW7zGLh0s2n3+yfePpvvk/sInevSBHKcQXk7qip4sxE/48A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OjbrA4pPW0HuC3lVKEH9nWre+ULdu7fy2w8zwvwuJfU=;
-	b=MLcuzT9ivv8OrkoiJsNOG6fwcgekpHSSAzRLnsf0KizaJdS+iYiMs0zJelf5HBiE9OGx
-	 QeWDKkb6RnEWrqHOdbeCpCVf8/ZSZd3F4HbCfwRIpUsBqa2Cv51MWaskucC5vIJlOafJ0
-	 705LOuxpfmHAdDWWGWDN0J1QKhwCXWP/sToRcaG1OTms6EH75wyQhOcff7nCno8C4agzl
-	 S3StOKGNTTTUM25wuP7k7cgbetrNGnYECrybVY7x6E4O9F+RSVgmfJyYvL4DwMLKzL8x3
-	 xYKghjAkKYo9L5naWxr9ZAeCEloRG9mnPX+HCouh7i2Y5NLJDXlJmeWsZcqZexymb2Q==
+	bh=s14Bfn3KCQBNvgZW33IdksZxGDDV2XZeKMCsaO6OuUI=;
+	b=PqHKKvMdErnq6cr4AD77Hu65HyygkC6mzkaayeYXKnKgvzT12OLCaJQTtvQulPnjTViN
+	 mIkaiVLKRA0GQPhPCf6ZLH1CuYRlXjVykuMmt3Nck/yosSgGkHIYSu9IQoX/wiK0jWSIT
+	 ++WiifQyzVi/pz4BTEzhGB/IGsPgyHbGr12iRadGuAiNHgQafHdf7UBrP2Uq2PT8nlgYA
+	 FRhNsiJigD+1kB1IydGJLWRFYpHTBQLDOmYLoaha/2lXINCKOgMXdFZXzP8yoPV53Xb+I
+	 juf1nAvH83dRYyHkljo+qR1ST58i2evir4/VHTzGDDoHxb9OeLiEXYr2+QFZFM30oIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h92FrpHY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9xqyPAW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76098606A329;
-	Mon, 14 Dec 2026 15:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B36D606A33C;
+	Mon, 14 Dec 2026 15:18:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h92FrpHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D981F01568;
-	Mon, 14 Dec 2026 15:18:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9xqyPAW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90DE51F00936;
+	Mon, 14 Dec 2026 15:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261499;
-	bh=OjbrA4pPW0HuC3lVKEH9nWre+ULdu7fy2w8zwvwuJfU=;
+	s=k20260515; t=1797261502;
+	bh=s14Bfn3KCQBNvgZW33IdksZxGDDV2XZeKMCsaO6OuUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h92FrpHYb5wozgenWyAau7oSqxa4nbXJbgD89bCaFRJek+53aoaCGMiZXX6Yaw7Hh
-	 03e/3MNeL2yYKBKUc+F54d9lIHwfF5t4BRNDnRU4vvbILSeIPDcW5l28xRIY7kT0Wx
-	 /2WxduulXlraKakI6dv9oIuaW/FtkQYySH1bkplsRR3985z3yjvE/kVxqmkLNnk1fd
-	 g8OuCJNWj1U7wrgbCIb5RbfiLZGLrKbfbLzT7JSXP3Qb40qzy8Sz3H5pdFVqwEdBAd
-	 1Bu6of58Y9mWYydLHbsTvalM86z1dhnxEdZnV4Q9mtu49bf6eTdh+EuWZkSAfy62PT
-	 OWNpGZg6v6cug==
+	b=W9xqyPAWM0/5BptIgjXhambo8ruPlyry6CSmGcKAoMZiJwSZK0SfnSWG119Dogq8F
+	 zQxnAkVnERqyKLdX4zkFvMFTa+LxRVb4V/Ta7utmOs0lPgKFhVLVEcTJahPmRoZtbW
+	 7tFYFlMlYAaSLAbRYKaeVsA+O2yhxJEN5NVeSx6+grfaEqS3mcmOvQkva+gsQ1nPFG
+	 vS+OVvm/HcQZ/IK6l/o3J3c8GrifAjclbvWhaukhn9WDUaFmdFjm4HPA6QvKNbr1X9
+	 CCKT6+o/WbJRZOyk9Wj8DTvN8vN5lXu6jDp6AmlXKBr7uP4/fOdtQMhJfVB8y3x0h7
+	 xs05qEbax36jQ==
 From: Will Deacon <will@kernel.org>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Robin Murphy <robin.murphy@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Krishna Manikandan <quic_mkrishn@quicinc.com>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Muzaffer Kadir <muzafferkadir@mainlining.org>
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Nizat Mikayilli <nacht@dxdmail.cc>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	phone-devel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
 	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-remoteproc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v9 0/8] Add Initial Support For MSM8952, Add General Mobile Shamrock
-Date: Mon, 14 Dec 2026 15:17:01 +0000
-Message-ID: <179725631004.450057.15251488135242131470.b4-ty@kernel.org>
+	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/arm-smmu-qcom: Add SM8550 MDSS compatible
+Date: Mon, 14 Dec 2026 15:17:02 +0000
+Message-ID: <179725196713.347098.4299749729548807089.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
-References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+In-Reply-To: <20261107-b4-smmu-sm8550-v1-1-777d0a41170b@dxdmail.cc>
+References: <20261107-b4-smmu-sm8550-v1-1-777d0a41170b@dxdmail.cc>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -105,21 +71,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 22:43:42 +0300, Muzaffer Kadir wrote:
-> MSM8952 is a SoC with 8 core cpu and Adreno 405 gpu.
+On Sat, 07 Nov 2026 21:00:50 +0100, Nizat Mikayilli wrote:
+> Add the SM8550 MDSS compatible to the clients list, as it also needs an
+> identity domain at boot. Otherwise the scanout of the bootloader's
+> splash screen causes unhandled context faults and the screen goes
+> black.
 > 
-> Ported without uart connection. ramoops and usb
-> mainly used to debug.
-> USB is not enabled in this series because it
-> depends on the not yet upstreamed (and not developed by me)
-> pmi8950_smbcharger.
 > 
-> [...]
 
-Applied SMMU bindings change to iommu (arm/smmu/bindings), thanks!
+Applied to iommu (arm/smmu/updates), thanks!
 
-[1/8] dt-bindings: iommu: qcom,iommu: Add MSM8952 IOMMU to SMMUv2 compatibles
-      https://git.kernel.org/iommu/c/d543f9a0e17d
+[1/1] iommu/arm-smmu-qcom: Add SM8550 MDSS compatible
+      https://git.kernel.org/iommu/c/aa7466a0f119
 
 Cheers,
 -- 
