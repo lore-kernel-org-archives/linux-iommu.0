@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211017;
-	b=L/R3j02wsWN5P+ZtTtuu+rFSAUTtVT5WbGcu09D2aYJbhpRG4PDSnUSSaLxdbonDYdQx
-	 P54rWKQ2Cdv61cZJr5qKDPHWXLMAUaxun6l52l45jvfGAUqAOl2TaFJC0/xUs0RV5/gv/
-	 TNFZseImGjjs8AIcDiGMz/l99AksbbldmQos2DAhuE1+g+w5QiGh8pEVt4UUYDd53hcgh
-	 9j6Sz3n5P0UT1MI9hmht/RZta9C7on1hyBZ+ya81ctgp1h6aeoZ8AayNZQ69L3l+khQFj
-	 D9Cq9S/nx8cjpkD+BG2q2JJ3mMSSr91Xz+Bv56yjrCMR2k5JwH6Fn3o9Sp9dW7TuqjQ==
+	t=1797211018;
+	b=oZ153S0gU528roSCmT7Lxb3wbAL1zbtuSkw7Nhog9C4lTbJb5R6MYRMZ+5wYnDSD+pBA
+	 2Of12mJeibTC1Ma6jogusYkNxYUHMhw8SlFGDPoeXCPKoEic14P+PDU570CowHNlZehTG
+	 /lXBhk7sj37nIramFNz2Ucam6WnjQPQTX0c7Jod24ViViNKUn1KGin8tAycfksTg7fHJh
+	 7mvSGs8ciT4SDAEIEawOVZ4vG5buUhpdUK2mxqRavzioaZGwbPZP9vr+W4iaOUFDb55eR
+	 zg2aCDKUvlP7aYj+sT31vIDOLf296TWpCYSol0/PBYWQ0OeQR6I67LvV1sM5YKXzgwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211018;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=IIdWjz9f07mU0TmzmZmNRmTf9rnT6RJTm1k6jrUmJiU=;
-	b=iMrWFpeMhxc04gVUo8z/y5TuesqEKNMr8onQJgFbi3TwQDaZr5yIl2hRAj1MjH64OP/V
-	 xizV5CRQJbheJ4g7OXzskIH9ztjE7TbXM13mCsC887CsffrpJefLRybwuQf1pVtv3zpBo
-	 j9hwQXMx9vdRXOQzBJjuSFPhNvMeCzKpbz2YHtisyLc20zqHjO22HoajpOINRIRMQzhBY
-	 WguEKdT68RsrZO/xTdtEs1U0j02kY0+xpPe2Lu1JPv5S42nthVdbW+uNbnVvEEEFJ+56P
-	 xTnoRfGUt0SuIgfICvG+EF3PcLQm0JHYtII6ls8thheQ0LeDzgM8DfjZO94flrTTzYA==
+	bh=ti7sWzqIh1nryCyx9ZGi1cP9/rxW55tNZ0ZI31wkmyc=;
+	b=ydrf4lHbjzeSjxIEV05gQxloCx0saIb3qtPOvot/h3E0T2ErqvEjGislzmpPX+Y9K+pf
+	 wjeXGbB9T7WYYY26Kvnqsm4hGRgosHIb6aqqtLRst50CN5Byjl/kIBIr3j4ALXKBiuZPy
+	 yHU7ATxluJGk9HLeZmcrGf9Ygrf2bU9i52vC8Qo8WowCepGvgARTYgGgt9ToYrNCGA9DK
+	 i79OwCSV5hFM74N2tpgcc7fxKVrWfDO0kklmQv4824JdfAoQKBEJfDFdIXCMPyhSusc/N
+	 npy8cegGZp0wEfc7r4oaIj5KrR8X2m7Pmk5fWc4u364+Ar85U+m7wLwZCDtdu/2JZWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kMuBbVMa;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MxEoJ6wS;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56ABE60A2600
-	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 01:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56ABE60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABC060A2625
+	for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 01:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABC060A2625
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kMuBbVMa
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71ad1fd4f2eso2569814eaf.3
-        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 17:16:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MxEoJ6wS
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71ad7f06ab4so2761305eaf.1
+        for <iommu@lists.linux.dev>; Sun, 13 Dec 2026 17:16:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797211015; x=1797815815; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797211016; x=1797815816; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IIdWjz9f07mU0TmzmZmNRmTf9rnT6RJTm1k6jrUmJiU=;
-        b=kMuBbVMa2sjwgPDvF0oe6Oz1DDo2DVEUtccS81hLQ5HS9d9hj9f4ZU2akKg8ruHB5z
-         sqxZMmnxz1EjZMR2J5nt70X/GAfp+dhpjx9oci8Mxfzmh72WTxF8kdbnmheJTEADst0c
-         A0udTE/zLMj8jjNx05pxo8KE7giJorXakrLw4netnCc2MFSNb8lWsyUAHWVtuIHU5UbV
-         oFgv90HkkzjeEk6Th0I5xBxKavSdd7sJsfWKKoKRC4k8py8S+WP3h3P9WpOjUb8XV2TR
-         zurBlViOQfFCq0vDEii9XV4MnIuGq8zgltx267bzT1J/gbbnBe1UJG4mOmCTBfXUQNK+
-         QlFw==
+        bh=ti7sWzqIh1nryCyx9ZGi1cP9/rxW55tNZ0ZI31wkmyc=;
+        b=MxEoJ6wSXfV2iEj8cu51hyxAotC/qgP1z1NqRfdlp+A1nx80SPK/IFZIo6Cj/qaBEY
+         9yqogsVRhYPmkauLZFE4p0yDhfz4nzMzSVvVQglFKTO1CNHTPW/hfQX9nQHqd/upuPKT
+         xpfB8h934WpsLTWFVwA7zKFMfzRK4s7u889zElILhpXLD9+SiUGqgpKetM+TDYMVk/Wg
+         n6IPUymraUoKrquNauwUAPp2EOR/uwQ6s4Duva1nd6wAlxcfsSVwRiswBag8Zl9cgRyk
+         yDqqOXHMkm1qS1zMMVWsPqSXWCfBosutvY3/hfuj/6aXRZfmX/fnqH4YnPdAwwS0LG1N
+         0uzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211015; x=1797815815;
+        d=1e100.net; s=20260707; t=1797211016; x=1797815816;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IIdWjz9f07mU0TmzmZmNRmTf9rnT6RJTm1k6jrUmJiU=;
-        b=xv67cPIHf5MNAcA4RRDmXXeXpkXC0+R62vKkmY2t51RaaxJyo1XIGZLnLfVti20MLV
-         7UyTXPNDg8q6eVYuivlO5C3BgWHJ0teTCIebOrzVFonjW5gCY1OWPfI4MRISwWCIu7eH
-         LxPPm0w6IHxikHOjYs6Oci04dZA9dbZKgYRFoKumStf9RM0YII+FUC5FT5WNGD3wK0tM
-         9LPkfRb2ilSQchIWgDcXaGl57z7fcjPNmZwT5AuTDCE+wLdt06kDCB0lU8fyzqoKcJ00
-         DQ1FzH/bjgWsL4lJmjrBkN8YhVRrkoy5IKTQJxw9yw0OkSYZr435SZ8HHtsg7bNkQkNU
-         f8WQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3WD0iRyV0V174XNDlBqy8KWoZcyrG0Ix714dDGAI1nwMXJwXOMC8xfaz1NHmNwBM7pGlTsg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8n+Rgq6PiStMqSyA41sRenlbYz/2JQ7XnsaroIF2o0drmG5TfZ
-	jHIKNiYJcgeTCIJj/vRr3OpnvS2WorgUPY+dUBszGboNDCtJ4/2In3UIZ09al4FNa4v/LyLSheS
-	E6YEywPG42hUtkg==
-X-Received: from ilbdx17-n1.prod.google.com ([2002:a05:6e02:4211:10b0:54f:4b24:f5d9])
+        bh=ti7sWzqIh1nryCyx9ZGi1cP9/rxW55tNZ0ZI31wkmyc=;
+        b=OHiUMoSjwA3+6dSW8C0pCl+eSpPNNx/YOuYclVyzh0mMtP/P5r714JpXjr8pTMdZB2
+         w1n86YEe6zokjM992VVvW7u3p8ByHWRANkLU/VACW7PpPzMk6waZUK3kj4SjItUizIYv
+         i1usQ+ca9wiugPFWrhnjgQGUXdBTHgcvxxiukJRxB9WuhsPA5Zb+c99AH8Iko73/w96e
+         GRcOvsDLmVTo9g7NZqmpdz7/FDQ+n6EgGB5VLXIiajfX78QrmlZYB1YmF4ZoZZsLyAjW
+         DlglnLq9LkgfuPSiVv7q7EWCB9MEDGfoJScMR4zgeG59mI3ud9cWUHxfwLPFie7f2EaH
+         rPDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgP+OPGDbsLXH33peIkpSpduy+XB2uSAg9iKIzd5opHrsvRPXPU6awKIvp3RrhgFPRG+dgWQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+TIG4lNLxQ6PNN4DcJU6L2qYTq8BIFLSqPpegJmB95JHWUDqY9
+	q1jXbb0BDoqIenuzy33rWUe6xKcHoUdS9V7CuENE0UqX55Sn5A4fohSmdD66XZsDNdn2N8RfLRU
+	yAfCKlFFAZxqdIw==
+X-Received: from jabhr20.prod.google.com ([2002:a05:6638:7014:b0:624:4c19:b701])
  (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1523:b0:71b:b200:2696 with SMTP id 006d021491bc7-71c5fc33962mr4972081eaf.64.1797211015024;
- Sun, 13 Dec 2026 17:16:55 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:16:33 +0000
+ 2002:a05:6820:1620:b0:717:163:aeac with SMTP id 006d021491bc7-71c623d7fbbmr5395355eaf.68.1797211016106;
+ Sun, 13 Dec 2026 17:16:56 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:34 +0000
 In-Reply-To: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -81,15 +81,14 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214011648.1324877-4-skhawaja@google.com>
-Subject: [PATCH v9 03/18] iommu/pages: Add APIs to preserve/unpreserve/restore
- iommu pages
+Message-ID: <20261214011648.1324877-5-skhawaja@google.com>
+Subject: [PATCH v9 04/18] iommupt: Implement preserve/unpreserve/restore callbacks
 From: Samiullah Khawaja <skhawaja@google.com>
 To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
 	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	David Woodhouse <dwmw2@infradead.org>
-Cc: Samiullah Khawaja <skhawaja@google.com>, Pranjal Shrivastava <praan@google.com>, 
-	Ankit Soni <Ankit.Soni@amd.com>, Robin Murphy <robin.murphy@arm.com>, 
+Cc: Samiullah Khawaja <skhawaja@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Pranjal Shrivastava <praan@google.com>, Robin Murphy <robin.murphy@arm.com>, 
 	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
 	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
 	Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
@@ -97,208 +96,306 @@ Cc: Samiullah Khawaja <skhawaja@google.com>, Pranjal Shrivastava <praan@google.c
 	Vipin Sharma <vipinsh@google.com>, Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
 Content-Type: text/plain; charset="UTF-8"
 
-IOMMU pages are allocated/freed using APIs using struct ioptdesc. For
-the proper preservation and restoration of ioptdesc add helper
-functions.
+Add iommupt ops for preservation, unpreservation and restoration of iommu
+page tables for liveupdate. Use the existing page walker to preserve the
+ioptdesc of the top_table and the lower tables.
+
+Preserve top_level, VASZ and FEAT Sign Extended to restore the domain in
+the next kernel. On restore, the domain has only the preserved features
+enabled and all the other features are zeroed. This is ok since the
+restored domain is made immutable and can only be freed. A kunit test is
+added to verify that the IOMMU domain free can be done with trimmed
+features.
 
 Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
 Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
+Reviewed-by: Pranjal Shrivastava <praan@google.com>
 ---
- drivers/iommu/iommu-pages.c | 109 ++++++++++++++++++++++++++++++++++--
- drivers/iommu/iommu-pages.h |  30 ++++++++++
- 2 files changed, 135 insertions(+), 4 deletions(-)
+ drivers/iommu/generic_pt/iommu_pt.h       | 155 ++++++++++++++++++++++
+ drivers/iommu/generic_pt/kunit_iommu_pt.h |  33 +++++
+ include/linux/generic_pt/iommu.h          |  30 +++++
+ 3 files changed, 218 insertions(+)
 
-diff --git a/drivers/iommu/iommu-pages.c b/drivers/iommu/iommu-pages.c
-index 3bab175d8557..0aa18c771baa 100644
---- a/drivers/iommu/iommu-pages.c
-+++ b/drivers/iommu/iommu-pages.c
-@@ -6,6 +6,7 @@
- #include "iommu-pages.h"
+diff --git a/drivers/iommu/generic_pt/iommu_pt.h b/drivers/iommu/generic_pt/iommu_pt.h
+index 566cae4bc217..145e8521b564 100644
+--- a/drivers/iommu/generic_pt/iommu_pt.h
++++ b/drivers/iommu/generic_pt/iommu_pt.h
+@@ -16,6 +16,7 @@
+ #include "../iommu-pages.h"
+ #include <linux/cleanup.h>
  #include <linux/dma-mapping.h>
- #include <linux/gfp.h>
-+#include <linux/kexec_handover.h>
- #include <linux/mm.h>
++#include <linux/iommu-liveupdate.h>
  
- #define IOPTDESC_MATCH(pg_elm, elm)                    \
-@@ -28,6 +29,13 @@ static inline size_t ioptdesc_mem_size(struct ioptdesc *desc)
- 	return 1UL << (folio_order(ioptdesc_folio(desc)) + PAGE_SHIFT);
+ enum {
+ 	SW_BIT_CACHE_FLUSH_DONE = 0,
+@@ -996,6 +997,155 @@ static int NS(map_range)(struct pt_iommu *iommu_table, dma_addr_t iova,
+ 	return ret;
  }
  
-+static inline void iommu_folio_update_stats(struct folio *folio,
-+					    unsigned long nr_pages)
++#ifdef CONFIG_IOMMU_LIVEUPDATE
++static void NS(unpreserve)(struct pt_iommu *iommu_table, struct iommu_domain_ser *ser)
 +{
-+	mod_node_page_state(folio_pgdat(folio), NR_IOMMU_PAGES, nr_pages);
-+	lruvec_stat_mod_folio(folio, NR_SECONDARY_PAGETABLE, nr_pages);
-+}
++	struct pt_common *common = common_from_iommu(iommu_table);
++	struct pt_range range = pt_all_range(common);
++	struct pt_iommu_collect_args collect = {
++		.pending.free_list = IOMMU_PAGES_LIST_INIT(
++			collect.pending.free_list),
++	};
 +
- /**
-  * iommu_alloc_pages_node_sz - Allocate a zeroed page of a given size from
-  *                             specific NUMA node
-@@ -80,8 +88,7 @@ void *iommu_alloc_pages_node_sz(int nid, gfp_t gfp, size_t size)
- 	 * rather large, i.e. multiple gigabytes in size.
- 	 */
- 	pgcnt = 1UL << order;
--	mod_node_page_state(folio_pgdat(folio), NR_IOMMU_PAGES, pgcnt);
--	lruvec_stat_mod_folio(folio, NR_SECONDARY_PAGETABLE, pgcnt);
-+	iommu_folio_update_stats(folio, pgcnt);
- 
- 	return folio_address(folio);
- }
-@@ -95,8 +102,7 @@ static void __iommu_free_desc(struct ioptdesc *iopt)
- 	if (IOMMU_PAGES_USE_DMA_API)
- 		WARN_ON_ONCE(iopt->incoherent);
- 
--	mod_node_page_state(folio_pgdat(folio), NR_IOMMU_PAGES, -pgcnt);
--	lruvec_stat_mod_folio(folio, NR_SECONDARY_PAGETABLE, -pgcnt);
-+	iommu_folio_update_stats(folio, -pgcnt);
- 	folio_put(folio);
- }
- 
-@@ -131,6 +137,101 @@ void iommu_put_pages_list(struct iommu_pages_list *list)
- }
- EXPORT_SYMBOL_GPL(iommu_put_pages_list);
- 
-+#if IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE)
-+/**
-+ * iommu_unpreserve_pages - Unpreserve pages that were preserved in KHO
-+ * @virt: Virtual address of page to be unpreserved
-+ */
-+void iommu_unpreserve_pages(void *virt)
-+{
-+	kho_unpreserve_folio(ioptdesc_folio(virt_to_ioptdesc(virt)));
-+}
-+EXPORT_SYMBOL_GPL(iommu_unpreserve_pages);
-+
-+/**
-+ * iommu_preserve_pages - Preserve pages using KHO
-+ * @virt: Virtual address of page to preserve
-+ *
-+ * Returns 0 on success, negative error on failure
-+ */
-+int iommu_preserve_pages(void *virt)
-+{
-+	return kho_preserve_folio(ioptdesc_folio(virt_to_ioptdesc(virt)));
-+}
-+EXPORT_SYMBOL_GPL(iommu_preserve_pages);
-+
-+/**
-+ * iommu_unpreserve_pages_list - Unpreserve a list of KHO preserved pages
-+ * @list: List of pages to unpreserve
-+ */
-+void iommu_unpreserve_pages_list(struct iommu_pages_list *list)
-+{
-+	struct ioptdesc *iopt;
-+
-+	list_for_each_entry(iopt, &list->pages, iopt_freelist_elm)
-+		kho_unpreserve_folio(ioptdesc_folio(iopt));
-+}
-+EXPORT_SYMBOL_GPL(iommu_unpreserve_pages_list);
-+
-+/**
-+ * iommu_restore_pages - Restore pages that were preserved in KHO
-+ * @phys: Physical address of page to restore
-+ */
-+void iommu_restore_pages(u64 phys)
-+{
-+	struct ioptdesc *iopt;
-+	struct folio *folio;
-+	unsigned long pgcnt;
-+	unsigned int order;
-+
-+	folio = kho_restore_folio(phys);
-+	if (!folio)
-+		panic("Failed to restore preserved IOMMU page %llx\n", phys);
-+
-+	iopt = folio_ioptdesc(folio);
++	iommu_pages_list_add(&collect.pending.free_list, range.top_table);
 +
 +	/*
-+	 * For the restored pages incoherent is set to false as these are not
-+	 * mapped using the DMA_API. The remapping of these pages using DMA_API
-+	 * is not needed as these are not going to be written to by the new
-+	 * kernel.
++	 * pt_walk_range() will never fail as check_mapped is not set in the
++	 * collect args.
 +	 */
-+	iopt->incoherent = false;
++	pt_walk_range(&range, __collect_tables, &collect);
 +
-+	order = folio_order(folio);
-+	pgcnt = 1UL << order;
-+	iommu_folio_update_stats(folio, pgcnt);
++	iommu_unpreserve_pages_list(&collect.pending.free_list);
 +}
-+EXPORT_SYMBOL_GPL(iommu_restore_pages);
 +
-+/**
-+ * iommu_preserve_pages_list - Preserve list of pages using KHO
-+ * @list: List of pages to preserve
-+ *
-+ * Returns 0 on success, negative error on failure
-+ */
-+int iommu_preserve_pages_list(struct iommu_pages_list *list)
++static int NS(preserve)(struct pt_iommu *iommu_table, struct iommu_domain_ser *ser)
 +{
-+	struct ioptdesc *iopt;
++	struct pt_common *common = common_from_iommu(iommu_table);
++	struct pt_range range = pt_all_range(common);
++	struct pt_iommu_collect_args collect = {
++		.pending.free_list = IOMMU_PAGES_LIST_INIT(
++			collect.pending.free_list),
++	};
 +	int ret;
 +
-+	list_for_each_entry(iopt, &list->pages, iopt_freelist_elm) {
-+		ret = kho_preserve_folio(ioptdesc_folio(iopt));
-+		if (ret)
-+			goto err;
++	iommu_pages_list_add(&collect.pending.free_list, range.top_table);
++
++	/*
++	 * pt_walk_range() will never fail as check_mapped is not set in the
++	 * collect args.
++	 */
++	pt_walk_range(&range, __collect_tables, &collect);
++
++	ret = iommu_preserve_pages_list(&collect.pending.free_list);
++	if (ret)
++		return ret;
++
++	ser->top_table_phys = virt_to_phys(range.top_table);
++	ser->top_level = range.top_level;
++
++	/*
++	 * VASZ and SIGN_EXTEND will be needed in next kernel for collector page
++	 * table walk to restore and free pages.
++	 *
++	 * Use the max_vasz_lg2 from range, as that is the current one if
++	 * DYNAMIC_TOP is supported.
++	 */
++	ser->max_vasz_lg2 = range.max_vasz_lg2;
++	ser->sign_extend = pt_feature(common, PT_FEAT_SIGN_EXTEND);
++
++	return 0;
++}
++
++static int __restore_tables(struct pt_range *range, void *arg,
++			    unsigned int level, struct pt_table_p *table)
++{
++	struct pt_state pts = pt_init(range, level, table);
++	int ret;
++
++	if (!pt_can_have_table(&pts))
++		return 0;
++
++	for_each_pt_level_entry(&pts) {
++		if (pts.type == PT_ENTRY_TABLE) {
++			iommu_restore_pages(virt_to_phys(pts.table_lower));
++
++			/*
++			 * pt_descend can only fail if pts.table_lower is not
++			 * init. So the if statement below is dead code.
++			 */
++			ret = pt_descend(&pts, arg, __restore_tables);
++			if (ret)
++				return ret;
++		}
 +	}
 +
 +	return 0;
-+
-+err:
-+	list_for_each_entry_continue_reverse(iopt, &list->pages, iopt_freelist_elm)
-+		kho_unpreserve_folio(ioptdesc_folio(iopt));
-+
-+	return ret;
 +}
-+EXPORT_SYMBOL_GPL(iommu_preserve_pages_list);
++
++static void NS(deinit)(struct pt_iommu *iommu_table);
++static const struct pt_iommu_ops NS(ops_immutable) = {
++	.deinit = NS(deinit),
++};
++
++static int NS(restore)(struct pt_iommu *iommu_table, struct iommu_domain_ser *ser)
++{
++	struct pt_common *common = common_from_iommu(iommu_table);
++	struct pt_range range;
++
++	if (ser->max_vasz_lg2 > common->max_vasz_lg2 ||
++	    ser->top_level > PT_MAX_TOP_LEVEL)
++		return -EINVAL;
++
++	/*
++	 * Override the max_vasz_lg2 here to the one calculated using top_range
++	 * in previous kernel. This makes sure that any later page walks use the
++	 * clamped max_vasz_lg2 instead of using the full hardware maximum
++	 * max_vasz_lg2.
++	 */
++	common->max_vasz_lg2 = ser->max_vasz_lg2;
++
++	/*
++	 * Restored page tables are strictly transient and only permitted to be
++	 * destroyed via deinit() op. Because we only preserve user-assigned
++	 * devices utilizing pass-through frameworks (VFIO / IOMMUFD), any
++	 * concurrent or subsequent map/unmap operations on a restored domain
++	 * are explicitly blocked at the subsystem boundary (e.g., via IOAS
++	 * immutability).
++	 */
++	iommu_table->ops = &NS(ops_immutable);
++
++	/*
++	 * It is safe to override this here since this domain is immutable and
++	 * can only be freed. This also means that for non-coherent pages DMA
++	 * mappings will not be created using the DMA API.
++	 *
++	 * Note that the FMT specific bits are not cleared as they might be
++	 * set/preserved/restored by the driver to handle special cases that are
++	 * required for page walks.
++	 */
++	common->features &= ~GENMASK(PT_FEAT_FMT_START - 1, 0);
++	if (ser->sign_extend)
++		common->features |= BIT(PT_FEAT_SIGN_EXTEND);
++
++	range = pt_all_range(common);
++	iommu_restore_pages(ser->top_table_phys);
++
++	/*
++	 * The old top_table can be freed here as it is not used for any IOMMU
++	 * mappings yet, because the restore happens during device probe.
++	 */
++	iommu_pages_free_incoherent(range.top_table,
++				    iommu_table->iommu_device);
++
++	/* Set the restored top table */
++	pt_top_set(common, phys_to_virt(ser->top_table_phys), ser->top_level);
++
++	/* Restore all pages*/
++	range = pt_all_range(common);
++	return pt_walk_range(&range, __restore_tables, NULL);
++}
 +#endif
 +
- /**
-  * iommu_pages_start_incoherent - Setup the page for cache incoherent operation
-  * @virt: The page to setup
-diff --git a/drivers/iommu/iommu-pages.h b/drivers/iommu/iommu-pages.h
-index e9e605b5fa3a..3c409ec3d170 100644
---- a/drivers/iommu/iommu-pages.h
-+++ b/drivers/iommu/iommu-pages.h
-@@ -53,6 +53,36 @@ void *iommu_alloc_pages_node_sz(int nid, gfp_t gfp, size_t size);
- void iommu_free_pages(void *virt);
- void iommu_put_pages_list(struct iommu_pages_list *list);
+ struct pt_unmap_args {
+ 	struct iommupt_pending_gather pending;
+ 	pt_vaddr_t unmapped;
+@@ -1179,6 +1329,11 @@ static const struct pt_iommu_ops NS(ops) = {
+ #endif
+ 	.get_info = NS(get_info),
+ 	.deinit = NS(deinit),
++#ifdef CONFIG_IOMMU_LIVEUPDATE
++	.preserve = NS(preserve),
++	.unpreserve = NS(unpreserve),
++	.restore = NS(restore),
++#endif
+ };
  
-+#if IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE)
-+int iommu_preserve_pages(void *virt);
-+void iommu_unpreserve_pages(void *virt);
-+int iommu_preserve_pages_list(struct iommu_pages_list *list);
-+void iommu_unpreserve_pages_list(struct iommu_pages_list *list);
-+void iommu_restore_pages(u64 phys);
-+#else
-+static inline int iommu_preserve_pages(void *virt)
+ static int pt_init_common(struct pt_common *common)
+diff --git a/drivers/iommu/generic_pt/kunit_iommu_pt.h b/drivers/iommu/generic_pt/kunit_iommu_pt.h
+index 15db294c8754..75aa48277bcc 100644
+--- a/drivers/iommu/generic_pt/kunit_iommu_pt.h
++++ b/drivers/iommu/generic_pt/kunit_iommu_pt.h
+@@ -457,6 +457,38 @@ static void test_unmap_hole(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, gather.end, 0);
+ }
+ 
++static void test_restore_free(struct kunit *test)
 +{
-+	return -EOPNOTSUPP;
++	struct kunit_iommu_priv *priv = test->priv;
++	struct pt_range top_range = pt_top_range(priv->common);
++	u64 start = 0x3fe400ULL << 12;
++	u64 end = 0x4c0600ULL << 12;
++	pt_vaddr_t len = end - start;
++
++	if (top_range.last_va <= start || sizeof(unsigned long) == 4)
++		kunit_skip(test, "range is too small");
++	if ((priv->safe_pgsize_bitmap & GENMASK(30, 21)) != (BIT(30) | BIT(21)))
++		kunit_skip(test, "incompatible psize");
++
++	/* Map a large mixed range to populate multiple levels of page tables */
++	do_map(test, start, start, len);
++
++	/*
++	 * Simulate a restored state by clearing all generic features except
++	 * SIGN_EXTEND and DMA_INCOHERENT, and keeping the format specific
++	 * features as restore() does. This verifies that the generic page table
++	 * free walker can correctly tear down a populated domain when other
++	 * features are zeroed. Also set max_vasz_lg2 as done by the actual
++	 * restore() function.
++	 */
++	priv->common->features &= ~GENMASK(PT_FEAT_FMT_START - 1, 0) |
++				  BIT(PT_FEAT_SIGN_EXTEND) |
++				  BIT(PT_FEAT_DMA_INCOHERENT);
++	priv->common->max_vasz_lg2 = top_range.max_vasz_lg2;
++
++	/* The domain will be freed when the test exits. */
 +}
 +
-+static inline void iommu_unpreserve_pages(void *virt)
-+{
-+}
-+
-+static inline int iommu_preserve_pages_list(struct iommu_pages_list *list)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline void iommu_unpreserve_pages_list(struct iommu_pages_list *list)
-+{
-+}
-+
-+static inline void iommu_restore_pages(u64 phys)
-+{
-+}
-+#endif
-+
+ static struct kunit_case iommu_test_cases[] = {
+ 	KUNIT_CASE_FMT(test_increase_level),
+ 	KUNIT_CASE_FMT(test_map_simple),
+@@ -466,6 +498,7 @@ static struct kunit_case iommu_test_cases[] = {
+ 	KUNIT_CASE_FMT(test_pgsize_boundary),
+ 	KUNIT_CASE_FMT(test_mixed),
+ 	KUNIT_CASE_FMT(test_unmap_hole),
++	KUNIT_CASE_FMT(test_restore_free),
+ 	{},
+ };
+ 
+diff --git a/include/linux/generic_pt/iommu.h b/include/linux/generic_pt/iommu.h
+index 13ebb72a67de..617fb9af6bef 100644
+--- a/include/linux/generic_pt/iommu.h
++++ b/include/linux/generic_pt/iommu.h
+@@ -13,6 +13,7 @@ struct iommu_iotlb_gather;
+ struct pt_iommu_ops;
+ struct pt_iommu_driver_ops;
+ struct iommu_dirty_bitmap;
++struct iommu_domain_ser;
+ 
  /**
-  * iommu_pages_list_add - add the page to a iommu_pages_list
-  * @list: List to add the page to
+  * DOC: IOMMU Radix Page Table
+@@ -166,6 +167,35 @@ struct pt_iommu_ops {
+ 	 * table from all HW access and all caches.
+ 	 */
+ 	void (*deinit)(struct pt_iommu *iommu_table);
++
++	/**
++	 * @preserve: Preserve the iommu page table for liveupdate
++	 * @iommu_table: Table to preserve
++	 * @ser: Serialization struct to fill with preserved state
++	 *
++	 * Preserve iommu page table and the relevant state for liveupdate. The
++	 * caller must make sure that the page table is not updated during and
++	 * after preservation.
++	 */
++	int (*preserve)(struct pt_iommu *iommu_table, struct iommu_domain_ser *ser);
++
++	/**
++	 * @unpreserve: Unpreserve the iommu page table
++	 * @iommu_table: Table to unpreserve
++	 * @ser: Serialization struct that contains preserved state
++	 */
++	void (*unpreserve)(struct pt_iommu *iommu_table, struct iommu_domain_ser *ser);
++
++	/**
++	 * @restore: Restore the iommu page table after liveupdate
++	 * @iommu_table: Table to restore the state into
++	 * @ser: Serialization struct that contains preserved state
++	 *
++	 * The iommu_table is back filled with the restored state that was
++	 * preserved in the serialization struct.
++	 */
++	int (*restore)(struct pt_iommu *iommu_table, struct iommu_domain_ser *ser);
++
+ };
+ 
+ /**
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
