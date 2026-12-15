@@ -1,60 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333603;
-	b=tK0EG1h1zK5Rz1VHamEHgohNT9vxtCk4aO7QprT0Hx/PIz9MOAdvfEOU5EXV35arWB2p
-	 oqkz9gjYw7/6+tVwvoZlIROap9UbBUpvP/3uY4eBFDnPJuNcRrcwCkSsmT5QM8lOQXndH
-	 U5H9zZ7QBjaZRUSptmiCnt/xAceaLoFii89iTiy8BILvEewG2GWy475omoC565CqfuKB/
-	 VWEgHyyUMQ4X6UP/6AnUpBoMWXXcme+zPPx+AsWUVNAkIYskJRtxSsywirGDZBVR4Xgig
-	 dsp7oJvPRXWxYxnXO52pCnc/Bm/54tZPYfo6MUrwdY/2bg7OCzFhYJcCuCSp/839leg==
+	t=1797335890;
+	b=cNsfR3KSj+ddhc4xx+lBom6QntaGXywDoXSjrP9qYnZ5Uwkl8Ra7BLHn3AUgE+qxG42F
+	 +rQa6iZU06mhhWmz6HNbaBWnB0t6oOOz8tWNCCR6jvEW72E28Y5z8311tBBpCFtMcwJQG
+	 Uvto7WnNClA+jPtNebiY5dFbuvm2MK8NyUtx5y+98s0bJSNLtfotPzu654116kzTq/tNY
+	 le1MAR+XQkc4KgiW9WMob7ZzFwNGfnwWcEXCeN2Sb/yHLiS5ewDAJjhoY5/RTPvKwYdgH
+	 P4zTHgITwfARf9pJYj9ooe5yD+Albh2Ch0veJdQ7VrmCTYABM/krj8bcQ+RV1X+mV8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333603;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=+Iv7bMcUlrj/I72UxF06wiienbn7f06Fu9WT9de0/xI=;
-	b=D0uFK1av/yUBLegy39S6N7uiWLolUB0uOMrBa9wPPd3O7leHNW6LO3QOc/SzDlcHdort
-	 8CBhO6r3pLKVgpmvO64Z9ldLCSMTuT8Q+64OzAIWJfNS9cK9LZsxFPmpljGf2v1ZwyOz6
-	 f3V8huRjCIUVag000RluBE1ZRNCJGGMg1YBBokiHwNXbNfHobUjgE028S/YCiJbwjOetz
-	 Le2MaWCGQT5ARdHq5/F940IkI7Njr8pV5J4EIfykm0q0QS2xn1NksnHbcQbOpPSKyMe0A
-	 HY1HJ0CiBUxBDvHB3QW0yrYvT+lkz9O5/3xpfrNqbyzGZ8+E72ic+BIhQdnKOFMcxTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335890;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=zxMQPxaLN3xRtrROAQdusBD375YsMEoV/6Osbmcvbg0=;
+	b=Bn3m6zTz1eQCQdgW1hMnfh8f4weSH/DjNfqowQM71bsV+hKoQ0l8PYVcTgf8im4J9nZ4
+	 uh4AfQKdf4zFHJxFcELSLd4vNvU5pGqPIqkWp+zUXDk5ayyKlM1RXMY+DReQ/9/HMuIh7
+	 eAoa7/88padw+uesPJ27IRvsqXOhP9GKLMktz9N3S3CZGsGJE2Xr2lanIT6345wAz+BOI
+	 oPhP8Kpd/E+Lpqu2+t9HTIay59Yh2aUfd1/9i+U9Awi0xEGRarT3a7MsUPAXoar6zFgV3
+	 vC3CPnEeUjBfVnEiL496ZXu+DinKaMZ3RkcQ3wfI5sgOM/0gfhVFMl4RmdhEu1h3AgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PRi+ksdS;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZuzikiOW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J0v8tQSo;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8603A606A31F
-	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 11:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8603A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925CF606A33B
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 11:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 925CF606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PRi+ksdS
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261215111959euoutp01aad17d1435b2226cf1227b0b380f27a0~xaWLKhzWk2239022390euoutp01X
-	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 11:19:59 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261215111959euoutp01aad17d1435b2226cf1227b0b380f27a0~xaWLKhzWk2239022390euoutp01X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797333599;
-	bh=+Iv7bMcUlrj/I72UxF06wiienbn7f06Fu9WT9de0/xI=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=PRi+ksdSfgy7HDN+MLcSzIwiE75RE1rYSPBxW1DJiBmEgXo/yWjK/LaZBFMi49K7b
-	 kmCVIIuFa2lZ6ZSwdd2EPobOd97/vq+rei2yMCo4juElglFBSrAjMfbtJlFWvuFrHf
-	 HCaYAETH6aaST5ZTQ6PRPWeCyQ+J2iTd1PlMcefE=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261215111958eucas1p161549358b3eab54ad0d225de743ff73c~xaWKyaTJF0532305323eucas1p1O;
-	Tue, 15 Dec 2026 11:19:58 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261215111957eusmtip245604d1c70ccafbfd2c8738c55976723~xaWJ4cvaS0669306693eusmtip2N;
-	Tue, 15 Dec 2026 11:19:57 +0000 (GMT)
-Message-ID: <e5a7e51c-6bd6-404e-b647-d9e077faa5d3@samsung.com>
-Date: Tue, 15 Dec 2026 12:19:57 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZuzikiOW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J0v8tQSo
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8eduX2932530
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 11:58:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=zxMQPxaLN3xRtrROAQdusBD3
+	75YsMEoV/6Osbmcvbg0=; b=ZuzikiOWEBNNg4gZsWbyDDJ7La9lPljnbye9/S1p
+	W1of3V5tgo3ZBn+fE3YRe+FKCc+XcspG6hXlXoqks2hSqrOzalwa8MIVHyYUXsi2
+	HJZK/5w77f5HEkZqlYTilC8Ukw4TnrlSKBzADOVmUGyueC/DM7+gnmQTXe0fjYwy
+	eBJUpSCAXr16Efww9zE4tl34tEF16o+Uo1eMDyn7SK/IdWzptkCq7wssw6Q373xI
+	IiN1UMSJzCErgF1sCqg/ySeewIFbFaboEH9Mu+EAgRogLkOzA3iWOsEieE8UDfI9
+	dtYQCTPEXhGl49x1Ydef7kOi1iR8mJnGSTVJLD+OWIhgwA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd5254t-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 11:58:08 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55e8d663d7aso12551171cf.0
+        for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 03:58:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797335888; x=1797940688; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zxMQPxaLN3xRtrROAQdusBD375YsMEoV/6Osbmcvbg0=;
+        b=J0v8tQSowaDjEaD2FeBZeABaRXe5zrCyzSymytRu0Mnh91H135VePDv/djFx+Q8ViV
+         VvW5XSNM+cAsjDtdKIUZYqyHnlKH3FtZorK/+oi3MqQfMO3v0A37GX/ciss3Yt1wzo3b
+         37VnCYNtJiD+H2Akg1dvbH1aQkCioApor+cqs3Ky8BLwSjkzX7oy9Nl5jfXWiO5Hm4OH
+         DDK0klmtKjcuZ2eM7X0u2HrCJxCSxdnkCfvaAtnJesaPlDtEo6LBPC7G7WyWmC+bhVYk
+         Rp2F+dpLgx+jBjsuhbTu0ZgK8B01STrEAUSvdumqYBl38LK9cs30e+/Db+FAovUqnuaJ
+         z7Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797335888; x=1797940688;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zxMQPxaLN3xRtrROAQdusBD375YsMEoV/6Osbmcvbg0=;
+        b=mzku/JmVwLLeppUMzhb57RAhkPXvnYJ8vy1pyO8dCu4UnZOoK+6FPs8mvz3ZwKPx69
+         rb9sZFIIt89esh8bSt4fPluXo/isQHtM50AbvxSfWVpeDFd7N+fsr/UmDI5XwAK2aS2g
+         kiGi/T9fq5+znp1RVt91HfliFXJcjWW8+/nm822Q2/hnvFBYm3YFZUSjBkw3ipG5pZAM
+         XSeZH4awpwTi4fpz7r6IA3+0bygGgPuiWMSTh6dJpAatzCFvxaaZS2gIEPop7KMleDJr
+         41jspZuGXt694k+QZ3uySalf69+Gm62tijrdAzmRqfPaXqTgZ3wMIrWIEXKzJaLSXvNU
+         JxGA==
+X-Forwarded-Encrypted: i=1; AL+hErFP/AoQXHb1cdohTTWwcfVyB8shmVLR8C9VGxlDIVzpiqSo4YLryUn7nXsQYGTdnvDcuqIWkQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEgERRcH52QYfFAW2swTVJ0gFpNqWZbgDiEhI0xaFG3QldGQgAH
+	3IWbSnw574ghAhD4upuKc53zvJ0PMlWsok4TAP2KOZU7j0Sd4b+5TOhDOBnpt5Yoqcv+2fBOzrT
+	7x2GcPJDMtaOBsiD6uVI7IyCqtp99RyUhC2tYpLcaA04+mWRCDYG9mW26EA==
+X-Gm-Gg: AZFdTZfTmjLpnYLFzU5GuiR0F1FICqLqPZop2KxYJ694FjIB3wCMWfARiSZVKPYeUSg
+	YJQWPLQyHtjZlR+te3zk7d4OAW5MbgVMXgSzED5oZEojkHDuYUOA1OoqVGEhxCN07YFP55stGMq
+	9ooX/Do0PtFoAZn/uCEzil71S35jNjKgNgYZkg3QJ9LnCdqKe7JgJmW+7F6Np8jFaTdVS2BXGQ1
+	bFl48Qk6Gu4sbzuT/145n817nLUeIInVXHk6EV+Ur4CxL13JAyyW8SnYhmc/JKp3RJFXFFgYxL7
+	4g4msrBIyheYkVKxanS4esjqEaEOs1H0v9H0NBysv1hzWYU7y/Pl0M29Nm4LbJUsyFMvfrz6abM
+	Fkc+aHhe3tIO5ySV1amma1mH+94LKLU+qdLgzdnDQqoJg13WnE2QCYyGa9hup/rzz+2a/BNoQLA
+	==
+X-Received: by 2002:a05:622a:c86:b0:530:ea8c:1b6b with SMTP id d75a77b69052e-55eab4d1f0amr159503801cf.3.1797335887707;
+        Tue, 15 Dec 2026 03:58:07 -0800 (PST)
+X-Received: by 2002:a05:622a:c86:b0:530:ea8c:1b6b with SMTP id d75a77b69052e-55eab4d1f0amr159503061cf.3.1797335887092;
+        Tue, 15 Dec 2026 03:58:07 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fe0esm3295644f8f.2.2026.12.15.03.58.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:58:06 -0800 (PST)
+Date: Tue, 15 Dec 2026 13:58:03 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: muzafferkadir@mainlining.org
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Jassi Brar <jassisinghbrar@gmail.com>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        Krishna Manikandan <quic_mkrishn@quicinc.com>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Kees Cook <kees@kernel.org>,
+        Tony Luck <tony.luck@intel.com>,
+        "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+        David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-remoteproc@vger.kernel.org,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v9 8/8] arm64: dts: qcom: generalmobile-shamrock: new
+ device
+Message-ID: <sl5vcu5qbw5h3vouacwvi7fdcx4eeuz32h63zrmahppyetqokz@6z3htns6eu4a>
+References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+ <20261201-msm8952-initial-support-v9-8-06eea7c97f69@mainlining.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,342 +148,50 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [RFC PATCH] iommu/exynos: Handle PAGE faults on v1-v3 SysMMUs
- without fault handlers
-To: Young-Jun Hong <nirvanahyj@gmail.com>
-Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>, "Joerg Roedel (AMD)"
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin
-	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261212035537.4056442-1-nirvanahyj@gmail.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261215111958eucas1p161549358b3eab54ad0d225de743ff73c
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261212035551eucas1p1e1125649765f5ec9b6d921c2859e00ee
-X-EPHeader: CA
-X-CMS-RootMailID: 20261212035551eucas1p1e1125649765f5ec9b6d921c2859e00ee
-References: <CGME20261212035551eucas1p1e1125649765f5ec9b6d921c2859e00ee@eucas1p1.samsung.com>
-	<20261212035537.4056442-1-nirvanahyj@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-msm8952-initial-support-v9-8-06eea7c97f69@mainlining.org>
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b212b50 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=NCdQflJRAAAA:20 a=OuZLqq7tAAAA:8 a=EUspDBNiAAAA:8 a=gPgdecO3v_1KJYKv7AYA:9
+ a=CjuIK1q_8ugA:10 a=kacYvNCVWA4VmyqE58fU:22 a=AKGiAy9iJ-JzxKVHQNES:22
+ a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NyBTYWx0ZWRfX6pK6cDz03qPA
+ TemjdKyfOauYhRYy+HlSMApPDLSADR34tNtlBlFImM3m5bg7efGESJb83X92DdHopp7x44SoV5w
+ s6QdeROK0smkBgwbXU/YDX3/WShC5s+T17SISBKCLLwhTtbjykdKfkNCW4+8rVIaYwRM5wlugM4
+ zMzVug3chHhgNWQCZ3xI4+b7U0WoKPTAkT29Hro7hrIQSRmRbApAi6MNRVMsbqx2LCyXmTm9dJX
+ X5cW4TeYyNmceU0gZShFmsZaoiRHTTrYSwJs0CAohcFPLCgTI3SIF3MLYUK/QS1jTcsa3wjpm17
+ FnqmnisjEgFN5U4TI7j7wH4d0uqUyo6Vo51NhZr7ARkKX/Ef25ATGWiF06EvDRg0YOYA8twDGEX
+ tsjJw21SYf07PyjPSBTB8l2y5o0pj/qIkxk1lUuOz0kv0UFCKdjPJKlSLkhzQOa5llnpl3OxpCr
+ ojIlFwpAAU8LnVDD04w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NyBTYWx0ZWRfXxSZRAEV+m+gG
+ uRazHTzjNFN5V7Zlp5jESEfLCbOIZ6a6xlaei21q/xR78yAHYzQ6k3nU9zekGi5J22m2o3NXoaG
+ haZUKJWMK9zVyQWUioN8mNIY+a7ttV8=
+X-Proofpoint-ORIG-GUID: 6ydzAThIEgDZWeJ3xjf3yOwHkjuaVLBI
+X-Proofpoint-GUID: 6ydzAThIEgDZWeJ3xjf3yOwHkjuaVLBI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150047
 
-On 12.12.2026 04:55, Young-Jun Hong wrote:
-> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
->
-> Several Exynos media and graphics drivers use SysMMUs without
-> installing an IOMMU fault handler. On v1-v3 SysMMUs, a PAGE fault from
-> such a device currently escalates into a system-wide panic.
->
-> On Exynos5422 this was reproduced on the v3.3 SysMMU at 13e90000
-> during 1080p-to-720p NV12 conversion. The immediate cause was a GSC
-> buffer-selection bug, which is fixed separately, but the resulting
-> PAGE fault still panicked the entire system.
->
-> Simply leaving the SysMMU blocked is not sufficient. About 45 seconds
-> later the system reports failed GSC power-domain shutdowns, then stops
-> making progress until the watchdog eventually reboots the board.
-> Simply unblocking it is not sufficient either: in our test the fault
-> was raised again at once (the log rate limiter suppressed 82
-> messages), and the board again ended with failed power-domain
-> shutdowns and a watchdog reboot.
->
-> Instead, install a scratch mapping for handler-less PAGE faults on
-> v1-v3 SysMMUs. The scratch page is initially zero-filled and writable.
-> Faulting reads and writes are redirected to this shared page.
->
-> After installing the mapping, the handler invalidates TLB state,
-> clears all pending fault bits, and unblocks the SysMMU. Clearing only
-> bit 0 is not sufficient because a later bit 7 interrupt can trigger a
-> synchronous external abort when the fault-address register is read.
->
-> To keep the fault path usable from interrupt context, the handler uses
-> only a trylock on pgtablelock and allocates second-level tables with
-> GFP_ATOMIC. If trylock fails, the SysMMU is unblocked without installing
-> a mapping and a later fault retries the recovery path. When a valid
-> mapping is later installed for the same IOVA, the scratch mapping is
-> replaced and all client TLBs are invalidated.
->
-> Testing was performed on Exynos5422 using the original GSC fault
-> scenario rather than synthetic fault injection. After a PAGE fault,
-> the output MD5 matched the pre-fault result in 12/12 runs.
->
-> Correct replacement of scratch mappings was verified separately. A
-> fault-free conversion completed successfully after overwriting a scratch
-> mapping with a normal mapping in 3/3 tests, and an instrumented test
-> kernel observed 81 scratch-to-normal mapping replacements through the
-> DMA-IOMMU path, plus 20 for 1 MiB section mappings made directly by a
-> test hook.
->
-> The implementation also handled simultaneous faults from GSC0 and GSC1
-> while GPU workloads were running. On a debug kernel containing the
-> final implementation, lockdep and DMA_API_DEBUG reported no issues
-> while handling the reproduced GSC fault scenario.
-> In separate stress tests using an instrumented kernel, 1691 handled
-> faults completed without atomic-context, RCU or BUG reports. One
-> lockdep warning was observed and triggered by a dma-debug report
-> that the accompanying DMA unmap fix eliminates.
-> No slab leaks were observed and 12 module reload cycles completed
-> successfully.
->
-> The fault remains visible through a new ratelimited dev_err() report,
-> rather than terminating the system.
->
-> This approach has limitations. The reproduced fault came from GSC on a
-> v3.3 SysMMU; older v1.x/v2.x and v3.2 implementations share the same
-> code path but were not tested directly. Device detach scenarios were
-> not tested. Validation was performed on a 6.12.55-based kernel, while
-> 7.4-rc1 has only been build-tested.
->
-> The scratch page is also shared between devices. As a result, data
-> written by one bus master could be observed later by another bus
-> master, creating a potential information disclosure issue.
->
-> The code and this changelog were generated with Claude Code (Anthropic),
-> a coding assistant; I designed the experiments, reviewed the generated
-> changes, and verified the results on hardware.
->
-> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+On 26-12-01 22:43:50, Muzaffer Kadir via B4 Relay wrote:
+> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+> 
+> Add General Mobile Shamrock (GM 5 Plus). Shamrock is designed
+> similar to L9300. Downstream reference is [1].
+> 
+> [1] https://github.com/Asderdd/android_kernel_generalmobile_shamrock/blob/cm-14.1/arch/arm/boot/dts/qcom/msm8952-l9300.dtsi
+> 
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
+I'd change the Subject line to something like:
 
-I agree that handling an access faults in Exynos IOMMU is not nice, but I
-remember that it was really hard to do anything what would let the system
-get out of the blocked device or interrupt storm.
-
-I agree that such 'trash page', mapped on demand, is a very convenient for
-debugging purposes. However I'm not sure if this has to be Exynos SYSMMU
-specific feature. I would rather see such thing as a generic IOMMU domain
-debug aid and Exynos SYSMMU extended/fixed for that.
-
-
-> ---
-> RFC questions:
->
-> 1. Is avoiding a board-wide panic for PAGE faults on handler-less
->    v1-v3 SysMMUs an acceptable direction, or should such faults remain
->    fatal?
->
-> 2. Would it be preferable to require individual drivers to install
->    fault handlers instead of providing a generic fallback in the
->    Exynos IOMMU driver?
->
-> 3. The fallback uses a shared scratch page. Data written by one bus
->    master could later be read by another bus master. Is this acceptable,
->    or would a different recovery mechanism be preferred?
->
-> 4. If the overall approach is not acceptable, what alternative would
->    be preferred for systems that still use devices without fault
->    handlers?
->
->  drivers/iommu/exynos-iommu.c | 113 +++++++++++++++++++++++++++++++++--
->  1 file changed, 107 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-> index 0d2e2a7986bb..93078c6f58de 100644
-> --- a/drivers/iommu/exynos-iommu.c
-> +++ b/drivers/iommu/exynos-iommu.c
-> @@ -579,19 +579,87 @@ static void show_fault_information(struct sysmmu_drvdata *data,
->  	}
->  }
->  
-> +/*
-> + * A master whose domain has no fault handler cannot recover from a page fault:
-> + * stalling it (the System MMU stays blocked) hangs the bus when its power domain
-> + * is turned off, and plain unblocking faults again at once. Map the faulting page
-> + * to a scratch page instead, so that the transaction completes. The page is
-> + * zeroed once and shared by all System MMUs: data a master writes there stays
-> + * and can be read by a later faulting access. The map path replaces such entries.
-> + */
-> +static void *scratch_page;
-> +static phys_addr_t scratch_page_phys;
-> +
-> +static bool lv2ent_scratch(sysmmu_pte_t *pent)
-> +{
-> +	return scratch_page && lv2ent_small(pent) &&
-> +	       spage_phys(pent) == scratch_page_phys;
-> +}
-> +
-> +static inline void exynos_iommu_set_pte(sysmmu_pte_t *ent, sysmmu_pte_t val);
-> +static void exynos_iommu_tlb_invalidate_entry(struct exynos_iommu_domain *domain,
-> +					      sysmmu_iova_t iova, size_t size);
-> +
-> +/* Called with data->lock held. Returns 0, -EBUSY (retry) or another -errno. */
-> +static int sysmmu_map_scratch_page(struct sysmmu_drvdata *data, sysmmu_iova_t iova)
-> +{
-> +	struct exynos_iommu_domain *domain = data->domain;
-> +	sysmmu_pte_t *sent, *pent;
-> +	int ret = 0;
-> +
-> +	/* the map path takes pgtablelock before data->lock */
-> +	if (!spin_trylock(&domain->pgtablelock))
-> +		return -EBUSY;
-> +
-> +	sent = section_entry(domain->pgtable, iova);
-> +	if (lv1ent_section(sent)) {
-> +		ret = -EEXIST;
-> +		goto out;
-> +	}
-> +	if (lv1ent_fault(sent)) {
-> +		dma_addr_t handle;
-> +
-> +		pent = kmem_cache_zalloc(lv2table_kmem_cache, GFP_ATOMIC);
-> +		if (!pent) {
-> +			ret = -ENOMEM;
-> +			goto out;
-> +		}
-> +		handle = dma_map_single(dma_dev, pent, LV2TABLE_SIZE, DMA_TO_DEVICE);
-> +		if (dma_mapping_error(dma_dev, handle)) {
-> +			kmem_cache_free(lv2table_kmem_cache, pent);
-> +			ret = -ENOMEM;
-> +			goto out;
-> +		}
-> +		kmemleak_ignore(pent);
-> +		exynos_iommu_set_pte(sent, mk_lv1ent_page(virt_to_phys(pent)));
-> +		domain->lv2entcnt[lv1ent_offset(iova)] = NUM_LV2ENTRIES;
-> +	}
-> +	pent = page_entry(sent, iova);
-> +	if (lv2ent_fault(pent))
-> +		exynos_iommu_set_pte(pent,
-> +				     mk_lv2ent_spage(scratch_page_phys,
-> +						     IOMMU_READ | IOMMU_WRITE));
-> +out:
-> +	spin_unlock(&domain->pgtablelock);
-> +	return ret;
-> +}
-> +
->  static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
->  {
->  	struct sysmmu_drvdata *data = dev_id;
->  	unsigned int itype;
->  	struct sysmmu_fault fault;
->  	int ret = -ENOSYS;
-> +	u32 status, clear;
->  
->  	WARN_ON(!data->active);
->  
->  	spin_lock(&data->lock);
->  	clk_enable(data->clk_master);
->  
-> -	itype = __ffs(readl(SYSMMU_REG(data, int_status)));
-> +	status = readl(SYSMMU_REG(data, int_status));
-> +	itype = __ffs(status);
-> +	clear = 1 << itype;
->  	ret = data->variant->get_fault_info(data, itype, &fault);
->  	if (ret) {
->  		dev_err(data->sysmmu, "Unhandled interrupt bit %u\n", itype);
-> @@ -602,12 +670,28 @@ static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
->  	if (data->domain) {
->  		ret = report_iommu_fault(&data->domain->domain, data->master,
->  					 fault.addr, fault.type);
-> +		/* v1-v3 PAGE fault without a handler: use the scratch page */
-> +		if (ret && MMU_MAJ_VER(data->version) < 5 && itype == 0 &&
-> +		    scratch_page) {
-> +			ret = sysmmu_map_scratch_page(data, fault.addr);
-> +			if (!ret)
-> +				__sysmmu_tlb_invalidate_entry(data, fault.addr, 1);
-> +			if (!ret || ret == -EBUSY) {
-> +				dev_err_ratelimited(data->sysmmu,
-> +						    "%s: unhandled fault at %#x mapped to the scratch page%s\n",
-> +						    dev_name(data->master), fault.addr,
-> +						    ret ? " later (page table busy)" : "");
-> +				ret = 0;
-> +				/* the other pending bits belong to the same transaction */
-> +				clear = status;
-> +			}
-> +		}
->  	}
->  	if (ret)
->  		panic("Unrecoverable System MMU Fault!");
->  
->  out:
-> -	writel(1 << itype, SYSMMU_REG(data, int_clear));
-> +	writel(clear, SYSMMU_REG(data, int_clear));
->  
->  	/* SysMMU is in blocked state when interrupt occurred */
->  	sysmmu_unblock(data);
-> @@ -1209,7 +1293,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
->  		       int prot, short *pgcnt)
->  {
->  	if (size == SPAGE_SIZE) {
-> -		if (WARN_ON(!lv2ent_fault(pent)))
-> +		if (WARN_ON(!lv2ent_fault(pent) && !lv2ent_scratch(pent)))
->  			return -EADDRINUSE;
->  
->  		exynos_iommu_set_pte(pent, mk_lv2ent_spage(paddr, prot));
-> @@ -1222,7 +1306,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
->  					sizeof(*pent) * SPAGES_PER_LPAGE,
->  					DMA_TO_DEVICE);
->  		for (i = 0; i < SPAGES_PER_LPAGE; i++, pent++) {
-> -			if (WARN_ON(!lv2ent_fault(pent))) {
-> +			if (WARN_ON(!lv2ent_fault(pent) && !lv2ent_scratch(pent))) {
->  				if (i > 0)
->  					memset(pent - i, 0, sizeof(*pent) * i);
->  				return -EADDRINUSE;
-> @@ -1274,6 +1358,8 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->  	sysmmu_iova_t iova = (sysmmu_iova_t)l_iova;
->  	unsigned long flags;
->  	int ret = -ENOMEM;
-> +	bool had_scratch = false;
-> +	size_t off;
->  
->  	BUG_ON(domain->pgtable == NULL);
->  	prot &= SYSMMU_SUPPORTED_PROT_BITS;
-> @@ -1283,6 +1369,9 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->  	entry = section_entry(domain->pgtable, iova);
->  
->  	if (size == SECT_SIZE) {
-> +		if (lv1ent_page(entry))
-> +			for (off = 0; off < NUM_LV2ENTRIES; off++)
-> +				had_scratch |= lv2ent_scratch(page_entry(entry, 0) + off);
->  		ret = lv1set_section(domain, entry, iova, paddr, prot,
->  				     &domain->lv2entcnt[lv1ent_offset(iova)]);
->  	} else {
-> @@ -1291,11 +1380,14 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->  		pent = alloc_lv2entry(domain, entry, iova,
->  				      &domain->lv2entcnt[lv1ent_offset(iova)]);
->  
-> -		if (IS_ERR(pent))
-> +		if (IS_ERR(pent)) {
->  			ret = PTR_ERR(pent);
-> -		else
-> +		} else {
-> +			for (off = 0; off < size / SPAGE_SIZE; off++)
-> +				had_scratch |= lv2ent_scratch(pent + off);
->  			ret = lv2set_page(pent, paddr, size, prot,
->  				       &domain->lv2entcnt[lv1ent_offset(iova)]);
-> +		}
->  	}
->  
->  	if (ret)
-> @@ -1304,6 +1396,11 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
->  	else
->  		*mapped = size;
->  
-> +	/* scratch entries replaced: drop their cached translations */
-> +	if (!ret && had_scratch)
-> +		for (off = 0; off < size; off += SPAGE_SIZE)
-> +			exynos_iommu_tlb_invalidate_entry(domain, iova + off, SPAGE_SIZE);
-> +
->  	spin_unlock_irqrestore(&domain->pgtablelock, flags);
->  
->  	return ret;
-> @@ -1546,6 +1643,10 @@ static int __init exynos_iommu_init(void)
->  		goto err_zero_lv2;
->  	}
->  
-> +	scratch_page = (void *)get_zeroed_page(GFP_KERNEL);
-> +	if (scratch_page)
-> +		scratch_page_phys = virt_to_phys(scratch_page);
-> +
->  	ret = platform_driver_register(&exynos_sysmmu_driver);
->  	if (ret) {
->  		pr_err("%s: Failed to register driver\n", __func__);
-
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+arm64: dts: qcom: msm8952: Add General Mobile Shamrock
