@@ -1,63 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304190;
-	b=C320yRwEm89zxXMoe61N4/4/OU7nmyknbJ4ktCoA9ECzpSHNG6Fw8E2NpoWPPy2p+Svi
-	 8xxYMxcArQDZW2S0rAan5jXdAIS00xxei4zu/l9DvwFnlPw4F+cxLoOWZNaURqVb4bp3I
-	 f6W7tcDTZHQIV2OiQXNIHMttIF5SmVaJlpmptWgh/6+ihtIhtK+oOMCoa0YLZoBg81SQj
-	 nLahs0D+g/2GAcD/86rD+ovrXrQrxkWK0BoV/lga5SE21Ho6Cs6rPY99TaubtMYEPsRtJ
-	 BE4HxzVnMVOHAjJpcdR12Ij83g4Qxm2cKw46vHa7/635zcX3aG0I2oUad46cEC/awIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304190;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=zxucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=;
-	b=S4uPmnOnOA4m6bg4tRLB4BLuT+34cBh9cW3006ig050TSzWcTfYER5Tzic1oYTHspWMK
-	 bUaZC/cbIEG95zSwP4Au+pfzzDpNlagR7wi59/UgNDddcWmZLbpcuLEcSo//a1Cju1aBK
-	 g2sFp+hoKiNQ9dCLIm86FOhO01X12hCc8rEZ4HNCc9ED1yBVTJ7c0XdQRpIQbJwxRybJH
-	 hmFE43KBBKFqEavBg4aMDwlAeDknmFdpiZa7SflfdGf7+xJtL1NwYV7fMGvWlR7XJjUS+
-	 M/eQgFhE0eHpICqdug9FPqZ+SMX6RWmSCgyaIuNTQGbpjQBQlzBJHrfHOeAcOvsuM+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb3huaHz;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797305004;
+	b=OSgcuFOEQbCsc+QJo5ItQzimE9nXHShCxMAGRHnbXfsV0OSLMBnpWR8PLM7lwGHdk+Mx
+	 OZXOFZT4+3YoxuYpkvT3CFJeAdDrIccTWwB5ceMz1r5RcoeSkmmufgecFDSj3yE+upqs9
+	 WahLYl+I/xwHUcrZAX1u8ClcI2xTeCGm9eIARSXAoqhCuhr45Z1fgnpEwTkqH8WYdrZ9t
+	 +a/rolzwk3snEcIw4swSTwn7vEjrYjqbxnX9sttTjKrm3J+epv6WRbZYY7r8gdlHOCKt0
+	 Xw1oeWjNAKb6+AZ/p1Qj/bmXx/Yk9m8w4KGbRpfSWWY/b1KvOe5grUFUce0GSAtyj5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305004;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TYpqYwK0t5nAaPRkaQ+8PapGAJ/6aHSaUlpPQeoLPxY=;
+	b=1hDB1iwhtn4xcohw0yFT65gE4FggbtKKsD8vyDGdyBuNeZ2bWRn+5B/4U2PL+H+0t8/1
+	 2vCrCBCpxONPTBq9/KfVCe9Dt4zuNx1aaeTeTOdkuG3RDCaEaJZkslv1w+FFr6RvUnw52
+	 ZJWRQ2MhOsElYCJSXqE1jIU4m7Fo7H2FUd1I+cvMlx1YC9nIQ3I992qo9O0PoNNTfTr4m
+	 l1RJjUWm8DrYn5LAk3J4ZOJf6MnPobELj3kW0IYRcjWMZY1uPvEABOkBi5B20+vctdTgz
+	 S4DNiq1RnLHfu7Uqoadr8F4crnkxYqtMU17toK4FAKlCG6kzr7LBg13WGk1ksoKjs4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xflWamfw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.67
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013067.outbound.protection.outlook.com [40.107.201.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B3606A31D
-	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 03:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723BA606A31D;
+	Tue, 15 Dec 2026 03:23:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 723BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb3huaHz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zx
-	ucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=; b=Bb3huaHzkOhbGXb1p8
-	G5g8F2TNRleVjDG2vXvF4ceMXfD5ridRoWkbhv7/M5TSuHUNJ6MLyFoC6g84fP0g
-	TPjFZ/Plcmq2MMCv2mOwGKgG8EpDfCV4bMLvrGqCniyEko70zNJpIh8E7CiIiVr1
-	a4CgYGHc8+baoN7KAspOTB/6E=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3V6FbryBrWWIZPw--.43074S2;
-	Tue, 15 Dec 2026 11:09:16 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Yong Wu <yong.wu@mediatek.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: iommu@lists.linux.dev,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iommu/mediatek-v1: clear m4u_dom before freeing domain
-Date: Tue, 15 Dec 2026 11:09:15 +0800
-Message-ID: <20261215030915.276361-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xflWamfw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=M9uuPbfOGtY9TCvCcaotjI3d5KwxG8eaWJzmO2atY1TduqIv/mGbZ0cjlkaLWa89GGZ0JDr7ApG4pUPAazsn8lkyYQcQZw3QnmrVuPf8bQOu0ErGe+Wa7MrRjPx86gWtxysi9H0wlD6Ej/1u8xVZdkUuzfTpSdnKjcj22w6tXGhwmWTVgWdUlyz2/dPBEnDNPjE0a9G4Mzu7Gs8m/fGnlwSS3MYZV3NC9wNHVylly65SXvxNNB5TP7mprqbDVwm46G4re0bqcZRhs00x+FqwdZW+Y9mlnqQeX6v3vy6a+4wGR977ROBQexJq130/Ie4rWvy5r7LYz1QLoVkP4UAdsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TYpqYwK0t5nAaPRkaQ+8PapGAJ/6aHSaUlpPQeoLPxY=;
+ b=KDLwY0IU+03AGcRxic/dh2nZIkdbNW4YHxBR3jv46N2QIg4QR+uUAEDFrxC7OK6JnIyhP7YffR+XbGnQY+j4kzV5KGJc+LKtKSj30MQWO9DwoRu+oKxTdxN168udIhXxVLJJkwKIaERxTQfOnZZr/XMhsJo7RtsPnViJLGPAJlqx0s5piPaKjSeKYG851QwEbbRJ9SQFarUjxXWl8CeFeyQWjmQLu2MRFjmxMJyyTAEGJDI5GVyKU7W6nFDw7QXzeIDAEfJj12dZyCo9FhV9QaGzA3h+uLQdyZhpNZDExjBvPmllr63HhYaz3TqJVscsn47IdxX6D6E5nwdCaYMj1g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TYpqYwK0t5nAaPRkaQ+8PapGAJ/6aHSaUlpPQeoLPxY=;
+ b=xflWamfwIrCdm9nvpzpjGRTZ71+GcXZqsczCbxgdK6rkaU+0a0h+bM4t7MsKvdx+rdhVUVsdZCF8CTGNhd+46zfya6GYVwrHeCSrX+w/NxXojAmAs8rQVFScSz9N4WeCQZsKheVSEp5nf/go/+6L3re+NflnpqCamcJkibGlT+w=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by DM4PR12MB6614.namprd12.prod.outlook.com
+ (2603:10b6:8:bb::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Tue, 15 Dec
+ 2026 03:23:17 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 03:23:17 +0000
+Message-ID: <9c9ae6cc-2ab5-4769-aa62-87bd5cda86c2@amd.com>
+Date: Tue, 15 Dec 2026 14:23:07 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 11/18] PCI/TSM: Remove the legacy bind and unbind
+ interface
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-12-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261125081121.379481-12-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5PR01CA0010.ausprd01.prod.outlook.com
+ (2603:10c6:10:1fa::19) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -67,171 +118,427 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3V6FbryBrWWIZPw--.43074S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtFWUGF1DAw17uF1xArW3GFg_yoWxJF13pF
-	WUGFsxtr4UJr18AFnrur47u34Fqrs2vFy7Ww15Kan3Wry3KryqkanrAFyFkFyIyrWxCw42
-	qr45CrZxur1jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jACztUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9x3leWsgr10jNwAA3b
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DM4PR12MB6614:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1ea5ffab-f341-4071-683b-08df5a5ac2dc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261021123027099003|261022075727099003|261022105027099003|261009223027099003|261026121527099003|261021121427099003|261022113327099003|261026140227099003|261102123227099003|261028144727099003|261102130727099003|6133799003|56012099006|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	gFtwEEEkNt1RwQLc18DiSpvygq/8q73p+9pHPPf8q98B3gDsiU6baltuvATlFQgoI/tt3PRA2po8lr9H0lR5c1D0TZ8EOVhN5ysOwiug8JJWpDQoQ+1t6nY+7bbnb7As0g/SIXEto/w3QnoFrpIWG7GXlaRMXIIiOorjq5GZXlmg3qT8vVmyHsfSOwVPUeOQXgUIjjgN99Dz37c5ptcj44rZP7VnrcK8c2j4jfPKXuEl0liucJl1XnWYt7XQknjv00RxokBiD/xXSfMXWCZ+g6y1tLOtaDuKi/8Ze+NLvpGx96mAaMdHnm5xjji76pHoBqbOPZQa0pcSK3n36E8VMSYZhnZvhZqxlRQ8+6fyqZfteau0KWKQH7hj1iTxqUGc61st5fQpTvruSU9haAZ08e9pGQfm90d3WBWHV5rw4UTKmpm1ZgDsPdtrww3WMwX8QVPQXse59u5fIL9CPwvQEwyBqcFBTyLCLie08n0B8Ug7pJSL+R40XzkFhuvChJWUiADhceugWa7AW4bD6yE/u9+DtlUricna2JsmqqRprCxg6OSNf+Z7f76Y1zzufWmhEipeY+/ywhWsYBXsnIcmecYBsfxer6yzW03J3iH0XAkiwnxFbAcVNsZgvCli+hnu3ggHXj4U1n/fjrkIipszsRS3BN7i8WBu7dg4QrO15zM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026121527099003)(261021121427099003)(261022113327099003)(261026140227099003)(261102123227099003)(261028144727099003)(261102130727099003)(6133799003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bnVydVJFL1ArWi85Y2tyTXdmRVZZWThma3lPaWdlYTVPcGxMZi9yOEdkekVP?=
+ =?utf-8?B?ditBYS9ISjMwTEViNDcwVldHcnpsVVoyckxKTEVYeWxXVm5DTVUrYkkrMlFG?=
+ =?utf-8?B?WWUrb004OStiTDdGaGswMGMvejQwcFVKTm1kZlNMRkpzV3UxTGZ6b1k4bS9u?=
+ =?utf-8?B?NURsTHlvSU1KalJnMGRDdTkvTkpnY2l4dnJRV2p0ZFJSM3pJaG0wSHVjTW1a?=
+ =?utf-8?B?bzlQdURmUGxtQUhrRzVlV1VhT2c0cXNpVXdGVVVoZXRBTmJSS0ZsZnViVjF3?=
+ =?utf-8?B?OGZrdC9SeGVUMG1KbVdxZ2dpb3p6enRYM2o3WTJRS3NDRU9NOTZFSjNvWGR6?=
+ =?utf-8?B?V1BPajh6NmZLUm5ZaWVCbndxVlRsb05SaWVFZW16S2o1WGsyRW13UGhvZ3pP?=
+ =?utf-8?B?aG04TWNqS2FYTmZQeWVCTTY0WFlWclJ4UCtQVnNOeHdhRDVrV0NjazhkR0Iw?=
+ =?utf-8?B?MGJKS0xHbnlEQnp1V0JVZVVLU3ZzWVJDd0VGdVRWOUFpZXVncDJDeEJtSmxX?=
+ =?utf-8?B?VG1OWWh4Q3FTYVhJUnU1YkxqVlNWQmIzaEhSUEp1K0FqM0JIMUgxUkpTQzgv?=
+ =?utf-8?B?SHpsVGlVS3hHMzVKMVVkNi8wR3NyMHdJLzI4VW9GYndjbFlUZlhCVzgvcnlh?=
+ =?utf-8?B?bFM2M1BiRzR0SG5JUUQzQ08renkrNzVUVkdRZW1GSERyT0t0YzF3cWYyVEpE?=
+ =?utf-8?B?MU5nSlk1NEx4WTRWY21pS3hDRm9DLzV3Ti9IUElpSkU3UjFNeWx3a2ttK2Nj?=
+ =?utf-8?B?eCtYdHZnMWJpeUVIbVpJU0xCUmo0RnJoUjJJbTY5SGJyMmpvU0RaY2pMbjRG?=
+ =?utf-8?B?R0VDRFF5QjdLS0tSdHdaQ0ZrbEhlUWwzL1YxNk82bFdKcENiUzlQTmtHRTlR?=
+ =?utf-8?B?SmFRSTBNQWF4UlRmVHd4bFBPWlU5em1nMXlTaXNQdHV1bER6UzdQTCt6TGNk?=
+ =?utf-8?B?RkRkRkZUR3hIMWMyUWRkMEpIT1dLenoxWHV0WDRzMGN5dURYaGFnNjZtSU54?=
+ =?utf-8?B?UlRPRlZINU8zeUllY3lPVVRlVmJDVU9CbWxzNHFYSVkrWmorL1R2NmkwdHhz?=
+ =?utf-8?B?NXp6cmg5ZUxPQ3phdVg0WHZwaCswZnBDTEg5bUVUc2xlUENRS1NMNDhQZGNn?=
+ =?utf-8?B?NWFkckFaSnU2YlZhVmRGeUhEWmRVNTNRUnVaZlhPRC85Z0RWU3ZzYnJERWcw?=
+ =?utf-8?B?N0pxNmovMGp6M1Q5c2FhcFJKMVFYM1VBeGZTY3psYlB3MUlkbkp1MlAxR0pm?=
+ =?utf-8?B?b3U5cXNESEtxbVdtVi9mTDlkQTRvU0ZFWW5RZW96TW4zbTFSOWVPWFBScUdw?=
+ =?utf-8?B?ZWtxc0IybzFWb0krYlJYUldYVk02N2JFOGFqTmd1dHlxeGd3L2RUUi8zbHI4?=
+ =?utf-8?B?RnltMS84dVJvTDdJa1FPQmtMV0o3V0hjUDV0OGxscEprZGErM2g5bS9jU3Vr?=
+ =?utf-8?B?TVFwQTZweFV5NVdQUVp3Y3lCNE1ONXhFVzhyTEgwSVYrMmtEYXZUWDI4czNO?=
+ =?utf-8?B?cmRId3QreUhHTGdvRk43dVpnOTN1bkJOTU9GU0c0eW8xY3NZM2dyOVdWTG9H?=
+ =?utf-8?B?UEtJbVJqVDdxTnhLTmpoaXM1WVh5bTRXRklnaHUyZ2dTMm1LVERvMWdNNTIx?=
+ =?utf-8?B?NFIrWERGbzB4UHpGT0JJSDRPNUlZa04xYnJXRDFMREwvQzFRZVEvVGkyUXl2?=
+ =?utf-8?B?ZzhzeFQ4U2hSTjk5WHJGSk8rRTI5U3hpK29GMHRhTXh5U1ptaC9WSUFvOE9S?=
+ =?utf-8?B?alVDbFhMelN3ejFBdmZzWXBpdkx6ZUdzd0N3em5qNVduNUxxWG9lTzkvVG5T?=
+ =?utf-8?B?bXE3WFJZS0JCVnV1eWthTi9VWlBtTld2YTMxVldmYndoSHB0dUowSmNDRkZi?=
+ =?utf-8?B?ZU9tNVNUSk9ML2pjanh6UW9XNmc2WUdRWjMvcjhNNFNlckdLTlIvVU5zWjZN?=
+ =?utf-8?B?V3lUaFRUWEYxbUJMdUFBKzNkcW96VERldlBKUjJRMEJmQVFhUVp5eDExT0g4?=
+ =?utf-8?B?NmZEdld2a0lTTHFSZnZUR0xlZ0ZTRkViNnEvNitHNzdWeFRJY0xSS2o0Rjhv?=
+ =?utf-8?B?SHozcmMwY3Z3Ukl6c2NYNGE3ZWJsQkE0ei9BVnp2ZFIxanNCcndRQVoyVU1M?=
+ =?utf-8?B?OWJwQ3BvTDJoWW9DQnpHTW5DMlFHNnZoQmZjbm1rRWhFekdjNWtWNDUwS2Ft?=
+ =?utf-8?B?Q0orNlhEdzUreDlDdWNUajdXZGlVZUc1TzF5WFBVVzhYYmk1czAyUFJzVGdD?=
+ =?utf-8?B?bDZub3U2ek5LaTZ6aENDK244NHk3eFkvOU5YM2NFRTMvdmRiUitzSEQzOWVO?=
+ =?utf-8?B?a0NqUzQ1bzVQKzkvK1BBWUFKb2xCZFZkVUhSR2lDUFhYS0FhQk1hQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ea5ffab-f341-4071-683b-08df5a5ac2dc
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 03:23:17.3859
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6jyD5ScKNRKyZ1IVs0f9ShaATasyusSYvBOjkjZe0nuZW/BX2rZWPhTtYrbG4S/7WBVuzk7j+QOkuGNK7qL2EQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6614
 
-mtk_iommu_v1_domain_free() frees the page table and domain without
-clearing data->m4u_dom or synchronizing with mtk_iommu_v1_isr(), leaving
-a dangling pointer for fault interrupts.  It also dereferences
-dom->data for domains that were never finalized.  In addition,
-mtk_iommu_v1_attach_device() modifies and publishes data->m4u_dom
-without serialization across client devices sharing the IOMMU, and
-mtk_iommu_v1_resume() dereferences data->m4u_dom unconditionally.
+On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
+> Remove pci_tsm_bind(), pci_tsm_unbind(), their callbacks and the pci_tdi
+> structure. Device security state will be managed through vIOMMU
+> operations.
+> 
+> Remove the bound sysfs attribute and its ABI documentation, since they
+> report state maintained by the removed interface.
+> 
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   Documentation/ABI/testing/sysfs-bus-pci |  14 ---
+>   drivers/pci/tsm.c                       | 150 +-----------------------
+>   include/linux/pci-tsm.h                 |  34 +-----
+>   3 files changed, 2 insertions(+), 196 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
+> index 2906257eb610..ab9083f3b0d3 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-pci
+> +++ b/Documentation/ABI/testing/sysfs-bus-pci
+> @@ -678,20 +678,6 @@ Description:	(RO) Return PCI device name of this device's DSM (Device
+>   		PCIe switch port. This is a "link" TSM attribute, see
+>   		Documentation/ABI/testing/sysfs-class-tsm.
+>   
+> -What:		/sys/bus/pci/devices/.../tsm/bound
+> -Contact:	linux-coco@lists.linux.dev
+> -Description:	(RO) Return the device name of the TSM when the device is in a
+> -		TDISP (TEE Device Interface Security Protocol) operational state
+> -		(LOCKED, RUN, or ERROR, not UNLOCKED). Bound devices consume
+> -		platform TSM resources and depend on the device's configuration
+> -		(e.g. BME (Bus Master Enable) and MSE (Memory Space Enable)
+> -		among other settings) to remain stable for the duration of the
+> -		bound state. This attribute is only visible for devices that
+> -		support TDISP operation, and it is only populated after
+> -		successful connect and TSM bind. The TSM bind operation is
+> -		initiated by VFIO/IOMMUFD. This is a "link" TSM attribute, see
+> -		Documentation/ABI/testing/sysfs-class-tsm.
+> -
+>   What:		/sys/bus/pci/devices/.../authenticated
+>   Contact:	linux-pci@vger.kernel.org
+>   Description:
+> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
+> index 73f16a9a78ef..ddff81554372 100644
+> --- a/drivers/pci/tsm.c
+> +++ b/drivers/pci/tsm.c
+> @@ -337,95 +337,6 @@ void pci_tsm_context_put(struct pci_dev *pdev)
+>   }
+>   EXPORT_SYMBOL_GPL(pci_tsm_context_put);
+>   
+> -/*
+> - * Note, this helper only returns an error code and takes an argument for
+> - * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
+> - * always succeeds.
+> - */
+> -static int __pci_tsm_unbind(struct pci_dev *pdev, void *data)
+> -{
+> -	struct pci_tdi *tdi;
+> -	struct pci_tsm_pf0 *tsm_pf0;
+> -
+> -	lockdep_assert_held(&pci_tsm_rwsem);
+> -
+> -	if (!pdev->tsm)
+> -		return 0;
+> -
+> -	tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+> -	guard(mutex)(&tsm_pf0->lock);
+> -
+> -	tdi = pdev->tsm->tdi;
+> -	if (!tdi)
+> -		return 0;
+> -
+> -	to_pci_tsm_ops(pdev->tsm)->unbind(tdi);
+> -	pdev->tsm->tdi = NULL;
+> -
+> -	return 0;
+> -}
+> -
+> -void pci_tsm_unbind(struct pci_dev *pdev)
+> -{
+> -	guard(rwsem_read)(&pci_tsm_rwsem);
+> -	__pci_tsm_unbind(pdev, NULL);
+> -}
+> -EXPORT_SYMBOL_GPL(pci_tsm_unbind);
+> -
+> -/**
+> - * pci_tsm_bind() - Bind @pdev as a TDI for @kvm
+> - * @pdev: PCI device function to bind
+> - * @kvm: Private memory attach context
+> - * @tdi_id: Identifier (virtual BDF) for the TDI as referenced by the TSM and DSM
+> - *
+> - * Returns 0 on success, or a negative error code on failure.
+> - *
+> - * Context: Caller is responsible for constraining the bind lifetime to the
+> - * registered state of the device. For example, pci_tsm_bind() /
+> - * pci_tsm_unbind() limited to the VFIO driver bound state of the device.
+> - */
+> -int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u32 tdi_id)
+> -{
+> -	struct pci_tsm_pf0 *tsm_pf0;
+> -	struct pci_tdi *tdi;
+> -
+> -	if (!kvm)
+> -		return -EINVAL;
+> -
+> -	guard(rwsem_read)(&pci_tsm_rwsem);
+> -
+> -	if (!pdev->tsm)
+> -		return -EINVAL;
+> -
+> -	if (!is_link_tsm(pdev->tsm->tsm_dev))
+> -		return -ENXIO;
+> -
+> -	tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+> -	guard(mutex)(&tsm_pf0->lock);
+> -
+> -	/* Resolve races to bind a TDI */
+> -	if (pdev->tsm->tdi) {
+> -		if (pdev->tsm->tdi->kvm != kvm)
+> -			return -EBUSY;
+> -		return 0;
+> -	}
+> -
+> -	tdi = to_pci_tsm_ops(pdev->tsm)->bind(pdev, kvm, tdi_id);
+> -	if (IS_ERR(tdi))
+> -		return PTR_ERR(tdi);
+> -
+> -	pdev->tsm->tdi = tdi;
+> -
+> -	return 0;
+> -}
+> -EXPORT_SYMBOL_GPL(pci_tsm_bind);
+> -
+> -static void pci_tsm_unbind_all(struct pci_dev *pdev)
+> -{
+> -	pci_tsm_walk_fns_reverse(pdev, __pci_tsm_unbind, NULL);
+> -	__pci_tsm_unbind(pdev, NULL);
+> -}
+> -
+>   static int __pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+>   	struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+> @@ -434,8 +345,6 @@ static int __pci_tsm_disconnect(struct pci_dev *pdev)
+>   	/* disconnect() mutually exclusive with subfunction pci_tsm_init() */
+>   	lockdep_assert_held_write(&pci_tsm_rwsem);
+>   
+> -	pci_tsm_unbind_all(pdev);
+> -
+>   	/*
+>   	 * Refuse to disconnect the link until all contexts have been released.
+>   	 *
+> @@ -489,33 +398,6 @@ static ssize_t disconnect_store(struct device *dev,
+>   }
+>   static DEVICE_ATTR_WO(disconnect);
+>   
+> -static ssize_t bound_show(struct device *dev,
+> -			  struct device_attribute *attr, char *buf)
+> -{
+> -	struct pci_dev *pdev = to_pci_dev(dev);
+> -	struct pci_tsm_pf0 *tsm_pf0;
+> -	struct pci_tsm *tsm;
+> -	int rc;
+> -
+> -	ACQUIRE(rwsem_read_intr, lock)(&pci_tsm_rwsem);
+> -	if ((rc = ACQUIRE_ERR(rwsem_read_intr, &lock)))
+> -		return rc;
+> -
+> -	tsm = pdev->tsm;
+> -	if (!tsm)
+> -		return sysfs_emit(buf, "\n");
+> -	tsm_pf0 = to_pci_tsm_pf0(tsm);
+> -
+> -	ACQUIRE(mutex_intr, ops_lock)(&tsm_pf0->lock);
+> -	if ((rc = ACQUIRE_ERR(mutex_intr, &ops_lock)))
+> -		return rc;
+> -
+> -	if (!tsm->tdi)
+> -		return sysfs_emit(buf, "\n");
+> -	return sysfs_emit(buf, "%s\n", dev_name(&tsm->tsm_dev->dev));
+> -}
+> -static DEVICE_ATTR_RO(bound);
+> -
+>   static ssize_t dsm_show(struct device *dev, struct device_attribute *attr,
+>   			char *buf)
+>   {
+> @@ -570,13 +452,6 @@ static umode_t pci_tsm_attr_visible(struct kobject *kobj,
+>   	if (pci_tsm_link_group_visible(kobj)) {
+>   		struct pci_dev *pdev = to_pci_dev(kobj_to_dev(kobj));
+>   
+> -		if (attr == &dev_attr_bound.attr) {
+> -			if (is_pci_tsm_pf0(pdev) && has_tee(pdev))
+> -				return attr->mode;
+> -			if (pdev->tsm && has_tee(pdev->tsm->dsm_dev))
+> -				return attr->mode;
+> -		}
+> -
+>   		if (attr == &dev_attr_dsm.attr) {
+>   			if (is_pci_tsm_pf0(pdev))
+>   				return attr->mode;
+> @@ -603,7 +478,6 @@ DEFINE_SYSFS_GROUP_VISIBLE(pci_tsm);
+>   static struct attribute *pci_tsm_attrs[] = {
+>   	&dev_attr_connect.attr,
+>   	&dev_attr_disconnect.attr,
+> -	&dev_attr_bound.attr,
+>   	&dev_attr_dsm.attr,
+>   	NULL
+>   };
+> @@ -693,22 +567,6 @@ static struct pci_dev *find_dsm_dev(struct pci_dev *pdev)
+>   	return NULL;
+>   }
+>   
+> -/**
+> - * pci_tsm_tdi_constructor() - base 'struct pci_tdi' initialization for link TSMs
+> - * @pdev: PCI device function representing the TDI
+> - * @tdi: context to initialize
+> - * @kvm: Private memory attach context
+> - * @tdi_id: Identifier (virtual BDF) for the TDI as referenced by the TSM and DSM
+> - */
+> -void pci_tsm_tdi_constructor(struct pci_dev *pdev, struct pci_tdi *tdi,
+> -			     struct kvm *kvm, u32 tdi_id)
+> -{
+> -	tdi->pdev = pdev;
+> -	tdi->kvm = kvm;
+> -	tdi->tdi_id = tdi_id;
+> -}
+> -EXPORT_SYMBOL_GPL(pci_tsm_tdi_constructor);
+> -
+>   /**
+>    * pci_tsm_link_constructor() - base 'struct pci_tsm' initialization for link TSMs
+>    * @pdev: The PCI device
+> @@ -788,12 +646,6 @@ int pci_tsm_register(struct tsm_dev *tsm_dev)
+>   	return 0;
+>   }
+>   
+> -static void pci_tsm_fn_exit(struct pci_dev *pdev)
+> -{
+> -	__pci_tsm_unbind(pdev, NULL);
+> -	tsm_remove(pdev->tsm);
+> -}
+> -
+>   /**
+>    * __pci_tsm_destroy() - destroy the TSM context for @pdev
+>    * @pdev: device to cleanup
+> @@ -831,7 +683,7 @@ static void __pci_tsm_destroy(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+>   		if (pci_tsm_disconnect(pdev))
+>   			pci_warn(pdev, "TSM connection is still in use\n");
+>   	} else {
+> -		pci_tsm_fn_exit(pdev);
+> +		tsm_remove(pdev->tsm);
 
-Add a mutex in struct mtk_iommu_v1_data to serialize
-mtk_iommu_v1_domain_finalise(), domain publication via
-smp_store_release(), resume register restore, and clearing of
-data->m4u_dom in mtk_iommu_v1_domain_free().  Call synchronize_irq()
-after clearing data->m4u_dom before freeing the page table and domain,
-and guard the ISR and free paths against NULL pointers.
+Tested-by: Alexey Kardashevskiy <aik@amd.com>
+Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+it is not this patch problem but I have a question - for a PF __pci_tsm_disconnect() + tsm_remove() execute but for a VF - only tsm_remove(), no unlock(), feels asymmetrical. May be the host wants to do something on that VF on teardown (then I'd keep pci_tsm_fn_exit() as a placeholder)? Thanks,
 
-Fixes: b17336c55d89 ("iommu/mediatek: add support for mtk iommu generation one HW")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-v1 -> v2:
-- Add mutex data->lock in struct mtk_iommu_v1_data to serialize
-  mtk_iommu_v1_domain_finalise(), data->m4u_dom publication via
-  smp_store_release(), resume restore, and teardown clearing.
-- Pair smp_load_acquire(&data->m4u_dom) in mtk_iommu_v1_isr() with
-  smp_store_release() in attach.
 
-v1: https://lore.kernel.org/r/20261212040240.44448-1-junlin_0118@163.com
- drivers/iommu/mtk_iommu_v1.c | 49 +++++++++++++++++++++++++++---------
- 1 file changed, 37 insertions(+), 12 deletions(-)
+>   	}
+>   }
+>   
+> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
+> index 38b03d71e3f3..e6fe099f2cc9 100644
+> --- a/include/linux/pci-tsm.h
+> +++ b/include/linux/pci-tsm.h
+> @@ -6,7 +6,6 @@
+>   
+>   struct pci_tsm;
+>   struct tsm_dev;
+> -struct kvm;
+>   
+>   /*
+>    * struct pci_tsm_ops - manage confidential links and security state
+> @@ -30,16 +29,12 @@ struct pci_tsm_ops {
+>   	 * @connect: establish / validate a secure connection (e.g. IDE)
+>   	 *	     with the device
+>   	 * @disconnect: teardown the secure link
+> -	 * @bind: bind a TDI in preparation for it to be accepted by a TVM
+> -	 * @unbind: remove a TDI from secure operation with a TVM
+>   	 *
+>   	 * Context: @probe, @remove, @connect, and @disconnect run under
+>   	 * pci_tsm_rwsem held for write to sync with TSM unregistration and
+>   	 * mutual exclusion of @connect and @disconnect. @connect and
+>   	 * @disconnect additionally run under the DSM lock (struct
+>   	 * pci_tsm_pf0::lock) as well as @probe and @remove of the subfunctions.
+> -	 * @bind and @unbind run under pci_tsm_rwsem held for read
+> -	 * and the DSM lock.
+>   	 */
+>   	struct_group_tagged(pci_tsm_link_ops, link_ops,
+>   		struct pci_tsm *(*probe)(struct tsm_dev *tsm_dev,
+> @@ -47,9 +42,6 @@ struct pci_tsm_ops {
+>   		void (*remove)(struct pci_tsm *tsm);
+>   		int (*connect)(struct pci_dev *pdev);
+>   		void (*disconnect)(struct pci_dev *pdev);
+> -		struct pci_tdi *(*bind)(struct pci_dev *pdev,
+> -					struct kvm *kvm, u32 tdi_id);
+> -		void (*unbind)(struct pci_tdi *tdi);
+>   	);
+>   
+>   	/*
+> @@ -69,25 +61,12 @@ struct pci_tsm_ops {
+>   	);
+>   };
+>   
+> -/**
+> - * struct pci_tdi - Core TEE I/O Device Interface (TDI) context
+> - * @pdev: host side representation of guest-side TDI
+> - * @kvm: TEE VM context of bound TDI
+> - * @tdi_id: Identifier (virtual BDF) for the TDI as referenced by the TSM and DSM
+> - */
+> -struct pci_tdi {
+> -	struct pci_dev *pdev;
+> -	struct kvm *kvm;
+> -	u32 tdi_id;
+> -};
+> -
+>   /**
+>    * struct pci_tsm - Core TSM context for a given PCIe endpoint
+>    * @pdev: Back ref to device function, distinguishes type of pci_tsm context
+>    * @dsm_dev: PCI Device Security Manager for link operations on @pdev
+>    * @tsm_dev: PCI TEE Security Manager device for Link Confidentiality or Device
+>    *	     Function Security operations
+> - * @tdi: TDI context established by the @bind link operation
+>    *
+>    * This structure is wrapped by low level TSM driver data and returned by
+>    * probe()/lock(), it is freed by the corresponding remove()/unlock().
+> @@ -103,7 +82,6 @@ struct pci_tsm {
+>   	struct pci_dev *pdev;
+>   	struct pci_dev *dsm_dev;
+>   	struct tsm_dev *tsm_dev;
+> -	struct pci_tdi *tdi;
+>   };
+>   
+>   /**
+> @@ -163,10 +141,6 @@ int pci_tsm_pf0_constructor(struct pci_dev *pdev, struct pci_tsm_pf0 *tsm,
+>   void pci_tsm_pf0_destructor(struct pci_tsm_pf0 *tsm);
+>   int pci_tsm_doe_transfer(struct pci_dev *pdev, u8 type, const void *req,
+>   			 size_t req_sz, void *resp, size_t resp_sz);
+> -int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u32 tdi_id);
+> -void pci_tsm_unbind(struct pci_dev *pdev);
+> -void pci_tsm_tdi_constructor(struct pci_dev *pdev, struct pci_tdi *tdi,
+> -			     struct kvm *kvm, u32 tdi_id);
+>   int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
+>   void pci_tsm_context_put(struct pci_dev *pdev);
+>   #else
+> @@ -177,13 +151,7 @@ static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
+>   static inline void pci_tsm_unregister(struct tsm_dev *tsm_dev)
+>   {
+>   }
+> -static inline int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u64 tdi_id)
+> -{
+> -	return -ENXIO;
+> -}
+> -static inline void pci_tsm_unbind(struct pci_dev *pdev)
+> -{
+> -}
+> +
+>   static inline int
+>   pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+>   {
 
-diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
-index 66df5bb67..6dd374a50 100644
---- a/drivers/iommu/mtk_iommu_v1.c
-+++ b/drivers/iommu/mtk_iommu_v1.c
-@@ -19,6 +19,7 @@
- #include <linux/iopoll.h>
- #include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/of_platform.h>
-@@ -109,6 +110,8 @@ struct mtk_iommu_v1_data {
- 	struct device			*dev;
- 	struct clk			*bclk;
- 	phys_addr_t			protect_base; /* protect memory base */
-+	/* Serializes m4u_dom finalisation, resume, and teardown */
-+	struct mutex			lock;
- 	struct mtk_iommu_v1_domain	*m4u_dom;
- 
- 	struct iommu_device		iommu;
-@@ -204,7 +207,8 @@ static void mtk_iommu_v1_tlb_flush_range(struct mtk_iommu_v1_data *data,
- static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
- {
- 	struct mtk_iommu_v1_data *data = dev_id;
--	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
-+	/* Pairs with smp_store_release() in mtk_iommu_v1_attach_device() */
-+	struct mtk_iommu_v1_domain *dom = smp_load_acquire(&data->m4u_dom);
- 	u32 int_state, regval, fault_iova, fault_pa;
- 	unsigned int fault_larb, fault_port;
- 
-@@ -222,8 +226,8 @@ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
- 	 * MTK v1 iommu HW could not determine whether the fault is read or
- 	 * write fault, report as read fault.
- 	 */
--	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
--			IOMMU_FAULT_READ))
-+	if (!dom || report_iommu_fault(&dom->domain, data->dev, fault_iova,
-+				       IOMMU_FAULT_READ))
- 		dev_err_ratelimited(data->dev,
- 			"fault type=0x%x iova=0x%x pa=0x%x larb=%d port=%d\n",
- 			int_state, fault_iova, fault_pa,
-@@ -262,9 +266,9 @@ static void mtk_iommu_v1_config(struct mtk_iommu_v1_data *data,
- 	}
- }
- 
--static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data)
-+static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data,
-+					struct mtk_iommu_v1_domain *dom)
- {
--	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
- 
- 	spin_lock_init(&dom->pgtlock);
- 
-@@ -298,9 +302,22 @@ static void mtk_iommu_v1_domain_free(struct iommu_domain *domain)
- 	struct mtk_iommu_v1_domain *dom = to_mtk_domain(domain);
- 	struct mtk_iommu_v1_data *data = dom->data;
- 
--	dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
--			dom->pgt_va, dom->pgt_pa);
--	kfree(to_mtk_domain(domain));
-+	if (data) {
-+		bool need_sync = false;
-+
-+		mutex_lock(&data->lock);
-+		if (data->m4u_dom == dom) {
-+			WRITE_ONCE(data->m4u_dom, NULL);
-+			need_sync = true;
-+		}
-+		mutex_unlock(&data->lock);
-+
-+		if (need_sync)
-+			synchronize_irq(data->irq);
-+		dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
-+				  dom->pgt_va, dom->pgt_pa);
-+	}
-+	kfree(dom);
- }
- 
- static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
-@@ -317,14 +334,17 @@ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
- 	if (mtk_mapping->domain != domain)
- 		return 0;
- 
-+	mutex_lock(&data->lock);
- 	if (!data->m4u_dom) {
--		data->m4u_dom = dom;
--		ret = mtk_iommu_v1_domain_finalise(data);
-+		ret = mtk_iommu_v1_domain_finalise(data, dom);
- 		if (ret) {
--			data->m4u_dom = NULL;
-+			mutex_unlock(&data->lock);
- 			return ret;
- 		}
-+		/* Publish domain after pgt_va/pgt_pa init for ISR readers */
-+		smp_store_release(&data->m4u_dom, dom);
- 	}
-+	mutex_unlock(&data->lock);
- 
- 	mtk_iommu_v1_config(data, dev, true);
- 	return 0;
-@@ -620,6 +640,7 @@ static int mtk_iommu_v1_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	data->dev = dev;
-+	mutex_init(&data->lock);
- 
- 	/* Protect memory. HW will access here while translation fault.*/
- 	protect = devm_kcalloc(dev, 2, MTK_PROTECT_PA_ALIGN,
-@@ -751,7 +772,11 @@ static int __maybe_unused mtk_iommu_v1_resume(struct device *dev)
- 	struct mtk_iommu_v1_suspend_reg *reg = &data->reg;
- 	void __iomem *base = data->base;
- 
--	writel_relaxed(data->m4u_dom->pgt_pa, base + REG_MMU_PT_BASE_ADDR);
-+	mutex_lock(&data->lock);
-+	if (data->m4u_dom)
-+		writel_relaxed(data->m4u_dom->pgt_pa,
-+			       base + REG_MMU_PT_BASE_ADDR);
-+	mutex_unlock(&data->lock);
- 	writel_relaxed(reg->standard_axi_mode,
- 		       base + REG_MMU_STANDARD_AXI_MODE);
- 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM);
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.43.0
+Alexey
 
