@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351290;
-	b=og0eDY8I61eZ79GyBXNIkM3LF4w/Wb9MfqckILfbp2jjG/n0JUSdHOODwKvbc8zQxQ+H
-	 PjBW6z5DPjhj5S3rBF5DGagJXOEHdq7GOnbTEqCdcNtabSj2r71ij3eNN3MSYsOYAw2bv
-	 TVMJZ3wDtkL78TzpoQQtZyXZZ0bG2jHSjP02+Ya9tCdZ7ZY8XB8qDMoI11lrFdLBdF9UT
-	 ia6qQn2jCoN5KPb1Vnoo/PkDi36vP7EjEez+8aBj0G091RKyX6uNXV6NPFVf+yMB6SsNy
-	 QMWMA+znGHgfyvKJHeNPBsnKlrLXBxZ60RqojtLL10gv9jV/tjr2vAgCsqG9HqhHpRw==
+	t=1797362105;
+	b=nvxMFEnF2brf2DIMil9RxAI7nQ8Hte08uCIQPB6/+SzfEIlO1JloDZnhgmRYLFbBFTRV
+	 CgWxv5TnWu6bRJrriNXLuFUNQhvtRZsk/6S0vUceH2ETaviJFX3r+nRDlkWygDtWwGlMx
+	 x+/zhJBRXUecE50QfFcaf2WJqLXmO9kfBAhZT2o/WtVzTcrZMkY7/hvB2b86qPoaM6Ipc
+	 He2oZ0BE9nlRU5h4i1S+LOqzXUJr3WfWwO2gPpMVcMsJietQ6RWwlHS5D3RwBxNk7QcAl
+	 OA/JiEda0VFMIdhwQC+KiJZ/+Yk9vLLkpebeG0iij4ywQKcxNBA5OIsUjtxLXyf9D/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351290;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R77oWq6iTNi/qar5oPmukwLtuIE00JqIvg5tJUB6Bzw=;
-	b=H8AyrsZ8km8OMsxGL01BdNDUHNJdijBippv6bmKZgMS6TnK9x5mGzjMpqxlDPy9OL4El
-	 0c3f12qh8Me1VnEvJUFKEicwatzZeFYpMvAGTxtAKdA7Pes6XPY3C0h7dFUOIczdCgpU1
-	 QkOf+3vPF0yfR3fiREc0Ajiy99rz/EDvjGKGuoUPRnb9Tvb5xALX4p2S3ADjeVRGlkMlj
-	 +/BGnJmaQWxTwha8/aFYgthzYuDF4RffM4bfeze/DNuNOnKPlE7jej+AzAwZDKiXPY+Xq
-	 8PmWLvdW19NZ87poNsQlxRjWpD19GteRaYLAFK4HN96v+C70AGJ5JH8qw9aZ0n6rWKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362105;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3AkniGgJlNBj8oSSJMt/mBDEfhyD5jYmpuI9RawwzgM=;
+	b=rypwKMJpxNujYAq/T5boCT8vwJPc8adWbWSCfH441vH+w1zlh3yUboKfJ2BQpTDJEaTE
+	 MlCZLMeUPo+IL8DDH3LFXmSv/teP2dRkcwazqFNCubKTb61j1EAKxWmZLML97XhBYWBI1
+	 5GO6TWQnVQj2qxyGKl/QGCETh2Feaod+80Sw6eM3OGIPZxrTvwdJZDWHZ83+5FlUsUR+W
+	 ulR508c77IJRM2EU0PYpxYeHAHiLrfgunKtzLX2hnM/ggy4zq+GV/g1c6+KSgvJc3GBng
+	 ZIeg/o76Vw7j36XgDmFLIUwheA/kJCXwW3G15UimXT/ZGBnXdg3Cpi/70st7JnYzI+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLp0npcu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBC5606A31D;
-	Tue, 15 Dec 2026 16:14:50 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DIG88gGf;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9690E606A331
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 19:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9690E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLp0npcu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC4C1F00936;
-	Tue, 15 Dec 2026 16:14:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351290;
-	bh=R77oWq6iTNi/qar5oPmukwLtuIE00JqIvg5tJUB6Bzw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VLp0npcu7LWq3f+2pOqyzBbngeXt3A2fR/mRWK1yrCNl0ZhewtiM5Eyi4MX8h8hz5
-	 kfGXczCkPrlse0t55JbWbL6Zjld+10g3ywX+pj/T2cZsmNUF2dp6vXlIadrMPULgJX
-	 TvVmUPwc5guEnErctYYpxRrWvIVw6eYaQEclDAfB+Uud1Ct9myE1F/M69eK/1k2aok
-	 XVRfsxnZL1wtB0gbVQv2YychhI8cX5uDe/195hPSzsCDFiKrtXgiiBKvRmp/tgkxeP
-	 j2j6NLugxKVFKzg6/mL9icRWNtzk/mlFFgKPoDP/uwIoJo+557Q8Xi2R2T2v1T5uq8
-	 IINjDVUxmNv6g==
-Message-ID: <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
-Date: Tue, 15 Dec 2026 17:14:39 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DIG88gGf
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E1A7C497;
+	Tue, 15 Dec 2026 11:15:00 -0800 (PST)
+Received: from [10.57.34.16] (unknown [10.57.34.16])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2C8F63F628;
+	Tue, 15 Dec 2026 11:15:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797362103; bh=EMDQIWNktnCy9MZD9T91JWOo34I2GUDd92A25kwfuJU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DIG88gGfbQDGG3rYQs1qTK4CqKM6CCamwguxB+X6LQXTKxXIJkGtsex4mGHQxaTFT
+	 7oS9vn63rvB0lDrS1FuVw0Cn9+PWOM99ITDX1lA8b5FFT84c4HOU9KnI0jraJspWnC
+	 sSUTBwd8qmQHXM2Fb5DDDfiC7SAqxfhGoQyjH668=
+Message-ID: <f8ae550d-593f-4d9f-bfa5-d291208a399c@arm.com>
+Date: Tue, 15 Dec 2026 19:14:59 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -52,92 +54,126 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Ding Feng <dingf3ng@gmail.com>, Andrew Morton <akpm@linux-foundation.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215142008.23424-1-dingf3ng@gmail.com>
- <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+To: Jacob Pan <jacob.pan@linux.microsoft.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: jroedel@suse.de, mrathor@linux.microsoft.com,
+ Zhang Yu <zhangyu1@linux.microsoft.com>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 12/15/26 15:55, Christian König wrote:
-> On 12/15/26 15:20, Ding Feng wrote:
->> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
->> know whether its caller is going to write to them. udmabuf does, and so does
->> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
->> file is open for writing, and iommufd does not check the write seals.
->>
->> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
->> new shared writable mapping apply: the call fails with EACCES if the file is
->> not open for writing, and with EPERM if it is sealed against writing.
+On 2026-12-14 9:58 pm, Jacob Pan wrote:
+> For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
+> transition to DMA-FQ should be prohibited. Otherwise, it may cause null
+> pointer dereference when flush queue is used w/o driver provided
+> flush_iotlb_all(). One example is the hyperv pv iommu driver that
+> implements hypercall based map/unmap ops without direct IOTLB flush
+> control.
 > 
-> I think we should just always assume that the pinned memory will be written.
+> Fixes: a4fdd9762272 ("iommu: Use flush queue capability")
 
-Yeah, that's what I would want as well, if we can do that.
+Hmm, I'm struggling to see how that commit affected this path at all? If 
+anything this assumption might go all the way back to 452e69b58c28...
 
-Does iommufd have weird use cases?
+> Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> ---
+>   drivers/iommu/dma-iommu.c | 11 ++++++++---
+>   drivers/iommu/dma-iommu.h |  5 +++--
+>   drivers/iommu/iommu.c     |  4 +++-
+>   3 files changed, 14 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..868f85d120f9 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
+>   static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
+>   bool iommu_dma_forcedac __read_mostly;
+>   
+> +static bool iommu_domain_supports_fq(struct device *dev,
+> +				     struct iommu_domain *domain);
+> +
+>   static int __init iommu_dma_forcedac_setup(char *str)
+>   {
+>   	int ret = kstrtobool(str, &iommu_dma_forcedac);
+> @@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct iommu_dma_cookie *cookie)
+>   }
+>   
+>   /* sysfs updates are serialised by the mutex of the group owning @domain */
+> -int iommu_dma_init_fq(struct iommu_domain *domain)
+> +int iommu_dma_init_fq(struct iommu_domain *domain, struct device *dev)
+>   {
+>   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+>   	int rc;
+>   
+> +	if (!iommu_domain_supports_fq(dev, domain))
 
--- 
-Cheers,
+Just check domain->ops->flush_iotlb_all - that's the thing we actually 
+depend on, and it was always the intent that even if a driver doesn't 
+think flush queues are worthwhile by default, the user would still be 
+able to try them out via sysfs to check any performance difference.
 
-David
+Thanks,
+Robin.
+
+> +		return -EOPNOTSUPP;
+> +
+>   	if (cookie->fq_domain)
+>   		return 0;
+>   
+> @@ -717,8 +723,7 @@ static int iommu_dma_init_domain(struct iommu_domain *domain, struct device *dev
+>   
+>   	/* If the FQ fails we can simply fall back to strict mode */
+>   	if (domain->type == IOMMU_DOMAIN_DMA_FQ &&
+> -	    (!iommu_domain_supports_fq(dev, domain) ||
+> -	     iommu_dma_init_fq(domain)))
+> +	    iommu_dma_init_fq(domain, dev))
+>   		domain->type = IOMMU_DOMAIN_DMA;
+>   
+>   	return iova_reserve_iommu_regions(dev, domain);
+> diff --git a/drivers/iommu/dma-iommu.h b/drivers/iommu/dma-iommu.h
+> index 040d00252563..208f952c46cf 100644
+> --- a/drivers/iommu/dma-iommu.h
+> +++ b/drivers/iommu/dma-iommu.h
+> @@ -15,7 +15,7 @@ int iommu_get_dma_cookie(struct iommu_domain *domain);
+>   void iommu_put_dma_cookie(struct iommu_domain *domain);
+>   void iommu_put_msi_cookie(struct iommu_domain *domain);
+>   
+> -int iommu_dma_init_fq(struct iommu_domain *domain);
+> +int iommu_dma_init_fq(struct iommu_domain *domain, struct device *dev);
+>   
+>   void iommu_dma_get_resv_regions(struct device *dev, struct list_head *list);
+>   
+> @@ -31,7 +31,8 @@ static inline void iommu_setup_dma_ops(struct device *dev,
+>   {
+>   }
+>   
+> -static inline int iommu_dma_init_fq(struct iommu_domain *domain)
+> +static inline int iommu_dma_init_fq(struct iommu_domain *domain,
+> +				    struct device *dev)
+>   {
+>   	return -EINVAL;
+>   }
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fc..15fb580609ad 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -3277,7 +3277,9 @@ static ssize_t iommu_group_store_type(struct iommu_group *group,
+>   	/* We can bring up a flush queue without tearing down the domain. */
+>   	if (req_type == IOMMU_DOMAIN_DMA_FQ &&
+>   	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
+> -		ret = iommu_dma_init_fq(group->default_domain);
+> +		gdev = list_first_entry(&group->devices,
+> +					struct group_device, list);
+> +		ret = iommu_dma_init_fq(group->default_domain, gdev->dev);
+>   		if (ret)
+>   			goto out_unlock;
+>   
+
