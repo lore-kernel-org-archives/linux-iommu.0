@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374538;
-	b=R7m+q/HcZAgzYuS4MCsRRCAqNvh8p2SM3vFYVxhIKN5wyEJC6mScSZA6wt6C3C2EuRQ5
-	 jEvCOq427NFQkcvqxiV1eMRcmaPp/FrOCkpzkqWP0nL0sldtRurWg8U4L93b5aNwHqPqS
-	 KlqvKFoiUsNiwEevaZ3OMcjUbKWW0W6FrwsVha/6l0BZ3f7RKcGKym0F+FaBp9UE29fiM
-	 NxoEl2aryFOQMjxFIcf4U6hDNXJAcpLuxYwysx+HMzsuAA9KxDOK5UZC264i0QzBr0aC3
-	 fVdHlFi+OGP5mlz9X8lJ870M9/TA5OWzzfgW2b6Hx4jMnoc+6UVV8xB94zvojT2nxkg==
+	t=1797374571;
+	b=z86sqyTCLABwbVBeVVoziPpcGR7Nnxn5gmz0IwFl3Q+4psohbkyWSRvOF1fjhdEpTP0c
+	 N6XMl+lfEztvQrIs+T37Wgd1fTwL1sko6MlxdI7d8oOqIUdB3GosbafG9TM7KR21TlMrK
+	 t6/bh4+9ktwNaH1ahoLxF7Z3t2kZCXUwmlJqeb6JxkvQUIgiYzWZhRFmntjNBGYf7iEZC
+	 Mv0Wy9oNS3Fh70Fw51pTi2FGQogZKQL6bTNSJJ+/4Vytz95iigF67atPZG5R4TjbYmiaP
+	 VtbELrEHDNRKwgoUCMFxTcw5CXXfvemu0g2+YhNcu4g/aO6qvJXo3886X+FdaAPNeiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374571;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=C/3/3HhQS5mc2iUMz5NFPk06v66OERUBgmtCU2QospE=;
-	b=zqD4FGVvBl1EGXug4qdL1CAy8lhbVbsjTSc7PAcqELy2DH8TAGDKuCkFoYeGcmMqMyXS
-	 WLsRS6/Id8aiC4oUPq9YoUvbC7XMyMsLTXNukvaFmLLxdqbJyZUpwHS1GJ4SE7dsEe0q7
-	 2qIHguU7D6LlR4yVpi5HWpLfCbTv4hXAxi+NDlyaZ9GmEg5FaLvsi/OFVLOGgONmkAEDM
-	 X+GrDdQCvYka4lAyVFV/VXmD06mwkkksTaOYUFrE7jJ8VSZCQeIF0/H41nhSN538ux76t
-	 IHCLa1TKa+b+5XxwgQ8DjoP7tJUs3GVTXnN/DphK47YDPuoN/BOi3PV3LfHZwJPd9yw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=Waf20n7l6Ft8oRmgFqE0tPuP/2+Xs99zBpIGYk+Nnfo=;
+	b=qLFKNUigq0Mmn2PfBU6c9qBGBqwcS/5WLrlujIZrDZM8Ag+nh/mlV0BwLx2z0bc0y5bT
+	 Kn/bGWvO0FC/2Bh5abrN2TjZvPbsk+7d7LjuskS0qFZklh8/7WhLn2i1sKdUIsd4WX36W
+	 6/6uyNma+mpgSosi+KSQ/gMpMigYwNNv5lW4+sxGILWRrpmNkiAOKUa56aFz9TnygAnKN
+	 5Iz4Bx6NxHkvqKbxJTnlpEMRQsZ06i7lpPH+r2oddTsdXQ0KnWUT1+yix/NUEF8HKQTvN
+	 ZwUof3TRogYuAzmzTqtZ5+3g++v9nby3bzGewAWyb2KNqhpa8wBjJX8XgWvF4SDhxUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=molgen.mpg.de;
 	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=kAi7MXy1;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=RQb2rOLf;
 	arc=none smtp.remote-ip=141.14.17.11
 Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1549E606A31D
-	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 22:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1549E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858F7606A31D
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 22:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858F7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=kAi7MXy1
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=RQb2rOLf
 Received: from abreu (ip-095-090-245-083.vkd79.pools.vodafone-ip.de [95.90.245.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 158F54C5E4F201;
-	Tue, 15 Dec 2026 23:41:30 +0100 (CET)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id A92004C5E4F282;
+	Tue, 15 Dec 2026 23:41:32 +0100 (CET)
 From: Paul Menzel <pmenzel@molgen.mpg.de>
 To: Robin Murphy <robin.murphy@arm.com>,
 	Marek Szyprowski <m.szyprowski@samsung.com>
@@ -60,10 +61,12 @@ Cc: Joerg Roedel <joro@8bytes.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [RFC PATCH 0/2] s5p-mfc: Firmware IOVA window with IOMMU-DMA on arm64
-Date: Tue, 15 Dec 2026 23:41:18 +0100
-Message-ID: <cover.1797370235.git.pmenzel@molgen.mpg.de>
+Subject: [RFC PATCH 1/2] media: s5p-mfc: Put the firmware right above the reserved IOVAs
+Date: Tue, 15 Dec 2026 23:41:19 +0100
+Message-ID: <af8891db7a59507fc71b94b4a954de82f3a98b7a.1797372665.git.pmenzel@molgen.mpg.de>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <cover.1797370235.git.pmenzel@molgen.mpg.de>
+References: <cover.1797370235.git.pmenzel@molgen.mpg.de>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -73,109 +76,140 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1797374491; 
+	t=1797374494; 
 	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=C/3/3HhQS5mc2iUMz5NFPk06v66OERUBgmtCU2QospE=; 
-	b=kAi7MXy1/HNYTqIXvFMoXUgyWS8Qt4bfsakRQf8te1uvFiA/0encT1q/PslUBmIOiXuzG7b+kJvY
-	YZtL77cQ/bOfhLIqivW/oUBk+nlrLEy4y5Z9jw+SGz6tJfFk+PCBx88YD7lh6arkB0GSxptkyAzJed
-	SFpTbGLTC3LfJXNl/UbHiKK/SS8qmjSZsN11TL+GC+0auG0SwtosDOmlHc71K9+7qEiXS6CXLVpCTo
-	4Vg6zuN/2o/eWQbELtVgrEmr6+mX6CG/ToT2l1Vt6AzXMHIuX7qeg/xxQYBFB18Lwq49UMGq0ngG0n
-	pwBrUJVtkcxXnWfTUsFt3LS/lZUsAdHQ==
+	bh=Waf20n7l6Ft8oRmgFqE0tPuP/2+Xs99zBpIGYk+Nnfo=; 
+	b=RQb2rOLfAjA1gAlDjVTmcM94Y68bczjVEwRixBd9LToK+EBA8oKlU3qOi70U4HVLRHKE83ywpL9q
+	TQkWn0C+CgnVpjo+6DiQS5DygUfxoJvJ2KxwHmmGjUUT/3ikLbm9e+oMz6i+EQBhZMZEuZtw7emQRZ
+	jHgjOrmvHIN5Re5qkKfYbO3Iwg+AcKzROW43fvzalhcVaGGCN6Ci68EVcMzrs8lU1aLwincQGlxfEz
+	e3KAHY55c/EZi+uQ27b9FR51B2Vvxq3PLDeEOkqppT2SJm2F8cXecXOs6uUiZXy/kkAYTRlFWuyYFX
+	Y9yFByZwZjtdlunSv0JJDMg8HRGOioLQ==
 
-Dear Robin, dear Marek,
+The MFC firmware rejects buffers below its own base address. With the
+ARM DMA-IOMMU glue code, the first allocation of the device, the block
+for the firmware and the context buffers, got the lowest IOVA, so every
+later buffer was above it. The generic IOMMU-DMA code, used on arm64,
+allocates IOVAs from the top downwards, so the firmware block gets the
+highest IOVA and every buffer lies below it. On the Exynos7885 (MFC
+v11), the firmware then fails parsing the first stream header with error
+0x37 (the firmware image contains the string "Illegal address"):
 
+    s5p_mfc_set_dec_stream_buffer_v6:594: inst_no: 0, buf_addr: 0xfbfc0000,
+    buf_size: 0x000029f3 (10739)
+    s5p_mfc_init_decode_v6:1759: InstNo: 0/3
+    s5p_mfc_init_decode_v6:1761: BUFs: fbfc0000 fbfc0000 fbfc0000
+    s5p_mfc_cmd_host2risc_v6:19: Issue the command: 3
+    s5p_mfc_irq:672: Int reason: 32 (err: 00000037)
 
-In 2022 the DMA_ATTR_LOW_ADDRESS series for s5p-mfc ended with Robin’s
-point that a driver with such constraints should not rely on the order
-of a generic allocator, and Marek’s question whether drivers could mark
-parts of their IOVA space as reserved [1]. I ran into the same
-constraint while porting the MFC v11 of the Exynos7885 (Samsung Galaxy
-Tab A 10.1, SM-T510) to mainline. This RFC proposes using the
-iommu-addresses property of reserved-memory nodes for it, and I would
-like to know whether you would accept this direction.
+(the firmware block was at 0xfc000000). Putting the block at the bottom
+through a small coherent DMA mask alone does not help: the allocator
+goes on downwards from its last allocation, and the next buffer lands
+right below the block (the first line is a debug print):
 
-What I measured with the vendor firmware (MFC v11.2, 2019-02-08):
+    s5p-mfc 12c30000.codec: TEST iova mode 1: 64 MiB firmware block at 0x0000000004000000
+    s5p_mfc_set_dec_stream_buffer_v6:601: inst_no: 0, buf_addr: 0x03e00000,
+    s5p_mfc_irq:681: Int reason: 32 (err: 00000037)
 
-1.  The firmware rejects buffers below its base address. With IOMMU-DMA
-    the firmware block, the first allocation of the device, gets the
-    highest IOVA, and parsing the first header fails with error 0x37
-    (the firmware image contains the string "Illegal address").
+DMA_ATTR_LOW_ADDRESS, proposed in 2020 and 2022 [1][2], was rejected,
+as a driver with such constraints should not rely on the order of a
+generic allocator. The vendor kernel gives the MFC the IOVAs from
+0x10000000 up and puts the firmware there.
 
-2.  Allocating the firmware block with a small coherent DMA mask puts it
-    at the bottom, but the allocator continues downwards from there, so
-    the next buffer lands right below it (block at 0x04000000, buffer at
-    0x03e00000, error 0x37 again).
+Let the device tree reserve the IOVAs below the firmware with
+iommu-addresses, which the IOMMU-DMA code never hands out, and allocate
+the firmware block with a coherent DMA mask ending right above the
+reservation, so it lands at its end, and every other buffer above it.
+Without such a reservation nothing changes.
 
-3.  The firmware also rejects buffers far above its base (block at
-    0x00800000, buffer at 0xffe00000). The vendor kernel gives the MFC
-    the window 0x10000000-0x7fffffff (dma-window = <0x10000000
-    0x70000000>) with the firmware at its bottom.
+Tested on a Samsung Galaxy Tab A 10.1 (SM-T510, Exynos7885, MFC v11.2,
+firmware 2019-02-08) with ffmpeg 9.1 (v4l2m2m): the firmware block is at
+0x10000000, all buffers are below 0x80000000, and H.264, HEVC, VP8 and
+VP9 decode bit-exact with the software decoders; encoding works.
 
-The two patches:
+Link: https://lore.kernel.org/all/20200925141218.13550-9-m.szyprowski@samsung.com/ [1]
+Link: https://lore.kernel.org/all/20220511121544.5998-1-ajaykumar.rs@samsung.com/ [2]
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
 
--   Patch 1: s5p-mfc looks up its reserved regions with
-    iommu_get_resv_regions(), takes the end of the reservation starting
-    at IOVA 0, and allocates the firmware block with the coherent DMA
-    mask set to base + size - 1 for that one allocation, so it can only
-    land at the base. Without such a reservation nothing changes.
+Notes:
+    Written with an LLM (Claude Code, claude-opus-5-5), see the cover
+    letter.
 
--   Patch 2: exynos7885.dtsi reserves the IOVAs outside the window for
-    the MFC:
-
-        mfc_iova: mfc-iova {
-                iommu-addresses = <&mfc 0x0 0x10000000>,
-                                  <&mfc 0x80000000 0x80000000>;
-        };
-
-With both, the firmware block is at 0x10000000, all buffers are below
-0x80000000, and H.264, HEVC, VP8 and VP9 decode bit-exact with ffmpeg’s
-software decoders.
-
-So nothing depends on the allocation order any more, only on the
-reservation and on the mask being honoured. Questions:
-
-1.  Is describing the window in the device tree like this acceptable,
-    or is it policy rather than hardware description? The limits come
-    from the firmware, not from the bus.
-
-2.  Is lowering the coherent DMA mask for one allocation acceptable, or
-    would you prefer another way to get the firmware block to a given
-    IOVA, for example an IOMMU_RESV_DIRECT region with reg and
-    iommu-addresses, which costs a fixed carve-out of physical memory?
-
-3.  Marek, the Exynos5433 (MFC v8) also runs with IOMMU-DMA on arm64.
-    Does s5p-mfc work there today? If not, the same reservation in
-    exynos5433.dtsi might be needed.
-
-The patches apply on top of the Exynos7885 MFC support (clocks, power
-domain, MFC v11 variant, device tree node), which I have not posted
-yet; I will post everything as one series after your feedback.
-
-Tool use: I used an LLM, Claude Code (claude-opus-5-5), in a long
-interactive session asking it to port the MFC to the SM-T510. It
-compared the vendor driver, wrote the code and the commit messages, ran
-the test kernels on the device and analysed the logs. I reviewed the
-result.
-
-[1]: https://lore.kernel.org/all/27b927de-4523-1327-b850-aa389c8c8638@samsung.com/
-
-
-Kind regards,
-
-Paul
-
-Paul Menzel (2):
-  media: s5p-mfc: Put the firmware right above the reserved IOVAs
-  arm64: dts: exynos: exynos7885: Reserve the IOVAs outside the MFC
-    window
-
- arch/arm64/boot/dts/exynos/exynos7885.dtsi    | 17 ++++++++
  .../media/platform/samsung/s5p-mfc/s5p_mfc.c  | 39 +++++++++++++++++++
- 2 files changed, 56 insertions(+)
+ 1 file changed, 39 insertions(+)
 
+diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
+index bdd32fb81505e..6d63853da7586 100644
+--- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
++++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
+@@ -10,6 +10,7 @@
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
++#include <linux/iommu.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/sched.h>
+@@ -1227,10 +1228,41 @@ static void s5p_mfc_unconfigure_2port_memory(struct s5p_mfc_dev *mfc_dev)
+ 	vb2_dma_contig_clear_max_seg_size(mfc_dev->mem_dev[BANK_R_CTX]);
+ }
+ 
++/*
++ * The firmware rejects buffers below its base address. If the IOVAs from 0
++ * up are reserved for the device, return where the reservation ends, so the
++ * firmware can go there and every other buffer comes above it.
++ */
++static dma_addr_t s5p_mfc_iova_base(struct device *dev)
++{
++	struct iommu_resv_region *region;
++	LIST_HEAD(resv_regions);
++	dma_addr_t base = 0;
++	bool grown;
++
++	iommu_get_resv_regions(dev, &resv_regions);
++	do {
++		grown = false;
++		list_for_each_entry(region, &resv_regions, list) {
++			if (region->type != IOMMU_RESV_RESERVED ||
++			    region->start > base ||
++			    region->start + region->length <= base)
++				continue;
++			base = region->start + region->length;
++			grown = true;
++		}
++	} while (grown);
++	iommu_put_resv_regions(dev, &resv_regions);
++
++	return base;
++}
++
+ static int s5p_mfc_configure_common_memory(struct s5p_mfc_dev *mfc_dev)
+ {
+ 	struct device *dev = &mfc_dev->plat_dev->dev;
+ 	unsigned long mem_size = SZ_4M;
++	dma_addr_t iova_base = 0;
++	u64 mask;
+ 
+ 	if (IS_ENABLED(CONFIG_DMA_CMA) || exynos_is_iommu_available(dev))
+ 		mem_size = SZ_8M;
+@@ -1242,8 +1274,15 @@ static int s5p_mfc_configure_common_memory(struct s5p_mfc_dev *mfc_dev)
+ 	if (!mfc_dev->mem_bitmap)
+ 		return -ENOMEM;
+ 
++	/* Limit the firmware block to the IOVAs right above the reservation */
++	mask = dev->coherent_dma_mask;
++	if (exynos_is_iommu_available(dev))
++		iova_base = s5p_mfc_iova_base(dev);
++	if (iova_base)
++		dma_set_coherent_mask(dev, iova_base + mem_size - 1);
+ 	mfc_dev->mem_virt = dma_alloc_coherent(dev, mem_size,
+ 					       &mfc_dev->mem_base, GFP_KERNEL);
++	dma_set_coherent_mask(dev, mask);
+ 	if (!mfc_dev->mem_virt) {
+ 		bitmap_free(mfc_dev->mem_bitmap);
+ 		dev_err(dev, "failed to preallocate %ld MiB for the firmware and context buffers\n",
 -- 
 2.56.1
 
