@@ -1,109 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371033;
-	b=p0J+CbfOCnNenvu2A0pc1kgtGzKPbVnXWwLA1ByWnOFM1sIjZCfmQB5p+InSZWvxN1LP
-	 k2/q1yEXX4TY1cxu+o3nP6u0f/toxi+wJdjPtlx8IBUnuJHfuVI02sndN3WbUDwx+aKt1
-	 OvKEok/KHyX1gVWU4bCpeIbOnuid7c9NrTOavAzjKF1lBo6Kh0VVnvQhroQPcQtN5U5Eu
-	 p0TIZulH4pgPraw91hkWMkV3V53Y0BGdY1FQ3ZWWabIq+ZVPrCXlsrws2b95J8NdePHlS
-	 3K0DIUb3hW4sMJXr4HakHE+GWVfaQisU9f1ReYMauWgcaaMNDDamOtJFisjue1jXvag==
+	t=1797372179;
+	b=Lp3jXqiko/7B17ukLzxVClgS2UrEtXUri17Meo8PYx9jQfT67geIGUhhcVOHitbYoQdy
+	 I0aAI7r4oFXWVcA8J2UGlFoj92vCgoTDQwqur6QfjK1STtNAn86ItcPK0Mk1c7h4hN6aB
+	 EWKfW2vmFIpe//Eo+QM0V9zP+G5hdPqHUGV14CRXRawJ1KDMImDDge+VB33EYB1iiHkWE
+	 WGS548r6jInJoe0Q663FR2ZyOSnNEx/w/ROR4horPQmHtA5hEOZMswb9WMTdQlKTUqMP4
+	 MqYMHin+G4qF3kI5/127IvgvyZdEboOGlmRmNTMuu/PucQC12kriFxlI1H2S8Y8v2UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371033;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
-	b=5O0DnSw+zDGjDf0NVxTPw4IJB/zyRq8HmytqRgGKEXTP8Wl++WpORo6h7g6dRiA7vH4x
-	 oEUM0BPHp7LFcrdeMoA64558dHBwBqnCWoJZRNldfXTUjWODbofyzGez0E9YLYTTMECzi
-	 nkQPYC3qUJcsHBYnaviohpCg+yCeExZtHD+/W4GYKbrSeGrcK4nyQ/pD/ULVkuacDiK1C
-	 mHi5ajfZbXAbmFWDgXQczkXLky68ImqdHLv5jHruIDA71cgM9dmlA6U0PRm1aJHw86Td+
-	 IRDacZ3FYnoIyD2nHWXO1B70wn8uVhys7PEd9e0SnvxHw72Ko3XJ9YtZGm226jMjXmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372179;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=B6BQFQYYflx97AGSpGC61a+Gs0lBadYj7TMSjjpHcyg=;
+	b=2cao2oDVgD6kB1ZXOYCBKQqYNNotLOruWMzrkmKfqPG39Ak3rK4Kw9y+Rtx5zQBJ+7wg
+	 lny+pueXWfxuLWQiNHjJlri3o9PgOij5fKgVtOvG5krHjRZdHB8YHE75IU8y3RZM9GTEQ
+	 iOo/bOlff7ctNr9OCf+4/EJcs+jLlUelzTAX1+bmcPrJ0/DFPpryoA3pRo40P9atxY6ly
+	 Z3QT3QV76tJZgYa/IpkdsAqwWA58YlOXrr7O0NnEq74NFMN5dE29mOQc1TmldKi9dFpDA
+	 R/TJVHR9WwfcdwGV1H6t4sShP/wCFDiulJS3sUR6BM4M5s3N1RguZnIbQPnZ9FaKpFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB97D606A31D;
-	Tue, 15 Dec 2026 21:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB97D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=obtvUMjF;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B68B606A31F
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 22:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B68B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id EB7AE40E021D;
-	Tue, 15 Dec 2026 21:43:49 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id bPr_Qg5zY02i; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797371026; bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fifTbgEqaeAVyOyfFpOPMC5YVsbi82SIYvPb0TGy0104Ngq64ON87BkvzB+guNF89
-	 mA9u4Ntdf+UIvlOPMihk4bInCmeEK8R/vevB1txBWKx/TRLul4pfJISkGdRnvBsKRM
-	 IP5aviZ5R03J58NpiCTdRD/qQEUK0z54xg4QHg+Cna/w86ukuX1XHWYIrG/xKQuAxx
-	 oEkjQi7JfKNUcmbYALQv/f8OB/qRdHmUYX0Y+X4+i7DSLSk4+apVDaMTECAc9xYYmq
-	 HKJ83jaCu3W3+noOQuvwszag/PargdL8LrYMNfbvlEtivS9wasVsswDEHzcFo/4u7Y
-	 RuseWl/lpaYNO+A5lK5/09YlHdb6kP5r9pXjRO00gkvehEone3jhye9BAKoqHgpOu1
-	 mSC3HMasj1NzTp5MXiyTYB+GYKAFmwGdP7RxLLc6CLB+iwMev37xPh66soSlNdXBlU
-	 xrdV+15AN7SdMMBJ+hpMYHesDvIHRE5zeegcglNf7B4j5LStfqAa04Ay7cGy+f3ado
-	 Ws2tGCPE725aNPkVzVW5UONa5EEpR60JLseMRbwVOTXHei3xQablvyyJjNaZm+dYku
-	 x1/uCFfTSljG46fMEbZ02gOOn++GXnk+xJgnEMYhD17gEieOdbd7oh5O0y66U5iJQ9
-	 kmvMywsKMZABCMCZvFsx5fx8=
-Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
-	id 55E3440E023A; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
-Date: Tue, 15 Dec 2026 21:43:46 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261215214346.GCayG0koH39qO5YH67@fat_crate.local>
-References: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
- <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
- <yq5azeu9e7jt.fsf@kernel.org>
- <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
- <yq5ase00344m.fsf@kernel.org>
- <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
- <yq5ald5s2x7i.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=obtvUMjF
+Received: from localhost (unknown [4.194.122.144])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3CAD120B716D;
+	Tue, 15 Dec 2026 14:02:43 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3CAD120B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797372172;
+	bh=B6BQFQYYflx97AGSpGC61a+Gs0lBadYj7TMSjjpHcyg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=obtvUMjFuQAwHEg1K2p85kHAtn70UAGbGi9yX+qxmVDdCJRI08k4Qo5n2w768tTod
+	 e+A/lY7uimCiStVkjd13Tlf+BtCCh5kWojnBkYwuTWOu9FddU2zLuEWmJ7Ndxd/Jpc
+	 2QNsIIkDMkvpNWuMrXXVn7k38U5pwHaExBL+CtOA=
+Date: Tue, 15 Dec 2026 14:02:46 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: Yu Zhang <zhangyu1@linux.microsoft.com>
+Cc: Mukesh R <mrathor@linux.microsoft.com>, linux-hyperv@vger.kernel.org,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arch@vger.kernel.org, jgg@nvidia.com, haiyangz@microsoft.com,
+ wei.liu@kernel.org, decui@microsoft.com, tglx@kernel.org, mingo@redhat.com,
+ bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, arnd@arndb.de,
+ jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH V5 5/5] x86/hyperv: Implement root partition IOMMU
+ kernel only driver
+Message-ID: <20261215140246.000071c8@linux.microsoft.com>
+In-Reply-To: <s6ozyck3wnksjtolipiy43rzwj5kfeeexpn6xp2mbxv5rpcbyh@tls4jkrqdq2l>
+References: <20261211014556.972667-1-mrathor@linux.microsoft.com>
+	<20261211014556.972667-6-mrathor@linux.microsoft.com>
+	<h3sn6752hs7sszg4g25e3k2iwnrlkxslzjp7v4irshbx3xin3r@rx5eillllrtr>
+	<000725f0-8312-928c-f16a-290df1790f30@linux.microsoft.com>
+	<s6ozyck3wnksjtolipiy43rzwj5kfeeexpn6xp2mbxv5rpcbyh@tls4jkrqdq2l>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -113,27 +72,44 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5ald5s2x7i.fsf@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 11:49:03AM +0530, Aneesh Kumar K.V wrote:
-> I have v12 ready to post. It splits the changes more finely and includes
-> some of the x86-specific changes I discussed in my previous email. Would
-> you prefer to review that version, or should I wait for your feedback on
-> this series before posting it?
+Hi Yu,
 
-I can look at v12, that's fine.
+On Tue, 15 Dec 2026 18:17:27 +0800
+Yu Zhang <zhangyu1@linux.microsoft.com> wrote:
 
-On Mon, Dec 14, 2026 at 11:57:45AM +0530, Aneesh Kumar K.V wrote:
-> The reason I avoided that approach is that we would need to add the new
-> helper to all supported architectures, and there would be no users of
-> set_memory_decrypted() outside x86 afterward. If you feel strongly about
-> this, I can use arch_make_cc_shared() as the architecture helper and
-> update the series accordingly.
+> > > And for AMD platforms, amd_iommu_detect() only checks the ACPI
+> > > IVRS table without probing its registers, so  "amd_iommu=off"
+> > > may be useful - but still not kinda annoying.
+> > > Could we instead write:
+> > >       pci_swiotlb_detect();
+> > >       if (hv_root_partition()) {
+> > >           hv_root_iommu_detect();
+> > >       } else {
+> > >           gart_iommu_hole_init();
+> > >           amd_iommu_detect();
+> > >           detect_intel_iommu();
+> > >       }
+> > >       swiotlb_init(x86_swiotlb_enable, x86_swiotlb_flags);
+> > > This can remove the need for the cmdline workaround in below
+> > > Kconfig.  
+> > 
+> > It is a suggestion to avoid any unnecessary processing.
+> >   
+> 
+> Avoiding the unnecessary Intel flow (and its spurious "[Firmware Bug]"
+> taint) is one part. And my concern is also about relying on manual
+> kernel command-line parameters as a workaround.
+>  
+We definitely want to avoid requiring command-line options.
 
-If set_memory_decrypted() becomes x86-only, that's fine if the code has been
-converted properly and you can't deal with x86 cases because you don't have
-the hw, you can't test, ... that's fine, we will fix things up eventually.
+IMHO, exposing both native and PV IOMMU interfaces is a Hyper-V bug or
+misconfiguration. Just as we would not expect a DMAR table on an AMD
+platform with an AMD IOMMU, why would Hyper-V expose DMAR when it
+provides the Hyper-V PV IOMMU?
 
-Thx.
+No changes to this patch are needed if Hyper-V is fixed not to expose
+the native ACPI IOMMU tables when it provides the Hyper-V PV IOMMU.
+
