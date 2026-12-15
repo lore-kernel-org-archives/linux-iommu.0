@@ -1,113 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306723;
-	b=cJRroEvJGdHdYos1RHw2R84aVWCfH/YKXJqLbDEueQs7KoTv4xLUVHY5oyWd6ke7EkBb
-	 za0ormSWmH2eg2E50J/dhl3IGIlrUnyt+lKgQNaXjG5z9mv2RaUIlHbMm5z7wLMs9pIN3
-	 nZ4hoD5tIpq5eAlylsuYnDnDsWzMwXaEQoSa81jhomZZsAtQnU8Qmu7+QhHyVbnmv+cND
-	 x8ICFD/uW5iGprVS/rfZqJdUxfcTI+9tjmtC5Q2uX0SJrosTnHV5/V2Oudgvzhkx0mcew
-	 taFfrTEfhZYpoUNKu/5HFPlVU7xPiYP+A6d8nqWqjBFUegguww8Ip1NYc3pJcxu87jA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BoiqW2zgAmFN7DReg5l9y+Z/afgeakC1XJABTtgSGtw=;
-	b=q1xf9WsQPG89vAwfZ9I9Wf37Bw++pSob6kGYNdPKPTgtj7sWTXl8JMMT4wj9HoRe7rO6
-	 4q5tCNgcvMv/hj8qKSDFrM95h9j/U9S+raK20lS5Xj9RbaZ6eIOThvh8lg8tdJub5sqZs
-	 Bw1m/TGNLt1eHIvG/xHd3UGzAHV/msHaH7UVQlw6uUKlhhrNBUlzzFx51ZpS8oNwieQ7q
-	 W3RU5HgKXYtH9zNy7n70sQbiWOwt3rdxUbPpbPHx3CQ1bG/Jsg/MoMUTg6hbZJ31svv7N
-	 JgHxOWjgCiRmJTFs+8Qbw0rdrlHyNSB687fUdIABIi4xHwVdXdAJ9k3Fj2LfLQDBVBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lUcn6U9A;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797308527;
+	b=hX7/sv1KGtWBonTVIepmzn5l1vCVvM3CGroaaD2T6Yz8btfeieU9a0M+6wueakRUPEgk
+	 b/B1JQRc6ccbkpjufzocHGpd/E3siX2pn8xsr0aORAKjo6SDtJCQs9XUJOcfvQ1yg0MR7
+	 +XunRWFzaxMKm22G71Hkm/DUwoXtQj5Kks3Jy8bZwUL4T3nZRVlRU6wjt4wapuJNkzxhA
+	 awlqCWG2XMFspJ0YtI4+ltNAVlPD3NCHqAUCsi6yTOvJCuRIydJm/DnWQyKvqU846K/vt
+	 EziL8NE1m+9aSHCmmPlKGhTQpDsF/x218Ayxv7p5MnkC08kfULnThD2X9M5Yj5J/XtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308527;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NjxvnoHh+a3SPUYFOCDpDmZgQ2PpuhEgOJiwAbDKcbw=;
+	b=kPsk//YNG5cyoAtOCv8zGgbhEJ4hXS0SPrItrRkqWK50bCniScytpqZ7KzzRoLrBHjHK
+	 1R9EihDtvtgiXLCQlpCKfJQsEjb0jtPPtHGzyYmdlsRhgE4vCl5iAiHzXjK5a7Qb/LIDB
+	 gpsvJE31WvFCc4N2Qd6Y0p3eoDeYE53XqAkugA3jVVFTIesz2GyeecTulB12soKgVpJGI
+	 Cvk2uI1L5YyZ2veGsQSzpWV55tJMoJXkk/HuaTq0C93xAOggyKc4ixRSP1zq6TpT5sZJ+
+	 Cs6OTCA92n6p3ymoA4itmmPfp0UAJQ3bMXth3HQUjzyu2FrxiuhMoILuWwCfKKM8/+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eFxz77+c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011057.outbound.protection.outlook.com [40.93.194.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD78606A331
-	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 03:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD78606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5612E606A31F;
+	Tue, 15 Dec 2026 04:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5612E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lUcn6U9A
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so526984c88.0
-        for <iommu@lists.linux.dev>; Mon, 14 Dec 2026 19:52:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797306721; x=1797911521; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BoiqW2zgAmFN7DReg5l9y+Z/afgeakC1XJABTtgSGtw=;
-        b=lUcn6U9AsCDqSjVGsfnwNhG3BrtxDUHcBmoyxgznSh+pQIxCjeQYdOvkkwPE3EyNwN
-         EJsicEIejcpJGHEdTqGpFn8ULrrUpCfVDUnenRVsxzbNk675lnR/apdk0ceVsKRmkbBY
-         7gpiK/Svvp3KuWzh4KAoYvGcWc3vkVd3gE9H0o9c5jqpQYnZz9F+ClmO71HB25HFuTuj
-         cx6HAbwoZRtQDSmrW5sefypwIv1NuseAzKlZiqSZY2QUMqfm95OhizcaEV4STYAAP0OX
-         QQaiX3hQ9WdU5YchGHquC/0OQ4n6L3McnWSwIQK65lJW9W3ZCNjYVyCOccWamG24hdrX
-         yTsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797306721; x=1797911521;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BoiqW2zgAmFN7DReg5l9y+Z/afgeakC1XJABTtgSGtw=;
-        b=AZG01Bd5uZPhZBTYvRHVtjkJvu2bUElw8PRS4hr/iLid/uLovV66gEFuCGGEWM1yra
-         1dpxxsDiJkOGFPiee8PlVP0O+bT0be+VY4xzncaxOLeyeBssUgIg4tmImnKzHuoO4HCU
-         Jz6TuL3lKK7UJsK78DnaSW6hozOY6pBrMuZ5h4bVqGZPM7f6dQJduY6hntjjJSPGwGaQ
-         7HopYguom7KMyAkDLcPU0YKNqq9W038Q6zVVZjAdNbdOk101vWH6Um85IIlkqwqfWh2i
-         QwlAZPcTM0mSQvpLQ7ZxgTRLJvYnZY0yXJ9N4e+Jb88pOYAd/67ECfAO3zWvwWJIIwiD
-         Z7NA==
-X-Forwarded-Encrypted: i=1; AL+hErEhM0bmU+qIlKrgIHfYrDmr46SLKrPo3GsGT3hx/++6vAMrvRveBjj3CLk68kJ0lkPokbJv7Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFHbTmMr3atYkk4tPPqyffRD5ClutAuuE5EQ41MlGSztcn2FI1v
-	LgZlHuh8tx1lVNS8yzQ6AK4U1iAwEVwtQNY+daYkoNm7dlOAEElDddyG3XjVdthp4As=
-X-Gm-Gg: AZFdTZc5VmuSkWSezslJL3aRNl96P/advbOrqjaTHJVSbkVCSldHeEP7Bt5Hu1w3WSm
-	CMOSPSDPNufDwgIk4IXrTGGcfdVzpml1LEDMhF9OtCDjtopd57CLER2iJx1dbzyyUgRWQQW6xkA
-	hNC8Ou50wWMY06Ydczh/TzvoWcQJUi2b5FuVzBziWty5EsKaOTuPD43x21BJ+U11njtbyYQD0xV
-	ohnjCmk2Ct4ux0mE3nJVqwPQRozK9T/0rTbgoJnl40yan5zEusnFuKr4LF075vqzKltHtybI4Du
-	qICKvvvIhZhFwZbU23qDssm/rcjnAcYbD6+lXjM0oniF/TJws6SFXyChOHvi3fkbE0M+JpdZtOr
-	Ps7H7LZRMk2AztK7u56/xEA8R1b/oKFEMKDDmtrPmTMuW/9vgopjuHZ9K0g4r0Xwcc5Xqiv0HTR
-	1xCleGje0HxLB9F0NimF44J972p/RsjPT3btkQzL9azknTvKU3MEkWkYv78NyVsU/bPRuoQLWsC
-	64a41PbxDcvVS8SHTGxBJhvU7CKV5ENfP/nDyU+2gK3DoEWirYWC9hfa3PYSoK0ZeM9sRcRD6mo
-	oSAYxih6y4y5XOALHQ4LQxe6I4IrQ673xrFKUa+BAXEeDKqGcUBTIwagKnYAZDs=
-X-Received: by 2002:a05:7301:5f0a:b0:389:cc12:c59b with SMTP id 5a478bee46e88-38a40b2ca51mr1136500eec.24.1797306720640;
-        Mon, 14 Dec 2026 19:52:00 -0800 (PST)
-Received: from sw04.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm1726943eec.22.2026.12.14.19.51.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:52:00 -0800 (PST)
-From: Zong Li <zong.li@sifive.com>
-To: tomasz.jeznach@linux.dev,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	mark.rutland@arm.com,
-	andrew.jones@oss.qualcomm.com,
-	guoren@kernel.org,
-	david.laight.linux@gmail.com,
-	zhangzhanpeng.jasper@bytedance.com,
-	yang.yicong@picoheart.com,
-	nutty.liu@hotmail.com,
-	iommu@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org
-Cc: Zong Li <zong.li@sifive.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Fangyu Yu <fangyu.yu@linux.alibaba.com>
-Subject: [PATCH v17 1/2] drivers/perf: riscv-iommu: add risc-v iommu pmu driver
-Date: Mon, 14 Dec 2026 19:51:53 -0800
-Message-ID: <20261215035156.3008945-2-zong.li@sifive.com>
-X-Mailer: git-send-email @GIT_VERSION@
-In-Reply-To: <20261215035156.3008945-1-zong.li@sifive.com>
-References: <20261215035156.3008945-1-zong.li@sifive.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eFxz77+c
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CEpZJ2PnzMAZSmvJ3RUaTWToMou5JaK9EofQJFnhiQUSFn4F8Drbv/ucMtE6oFLdPp6RYBKzag382IuDn5UjkNNK5Bs+c2agT/g+nYuc3aruFCLm1/fTU6OdBWOASzlFKx5u68FjiyMAo8sjqEnaWiurgwGQqe+o/KThnrls4/6Ya/Si7Y/aw9hhHhoxGdJ8weuuagpTzfU0mfxXl6fBk3lfpi8ia+ggEqFwyty35IWt7NKcm51eGG7KyCTo6FvNtUAJwXkE9LvNQussS6GImkiN914rX2qjiuNQmdUbwNyshacV1szdL7+55c9QD5e8WNvD/FeNyPpE5a1Ybj49VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NjxvnoHh+a3SPUYFOCDpDmZgQ2PpuhEgOJiwAbDKcbw=;
+ b=v9hCSgMHIrVjnX2yER+7IIQuXG9RUdtnuQPKFImif1B2H4Gg71Y/Y+VKB1l07WlR2ivNb8Ix+voVNzJ4UOfqkZvaGZ9ixtTN4XLUMqC3ZNUOZH5BrzzxS1ca7JPIWtLlHmKGig8dnXoPb6TUrmfiSd0rBGEpNovgVlK3m1zspye3RH+qflzTOA7qQBnlCZzM069/iuHGuTJhzUOAdZK5G0yoBGIJUc236xTZkCgXR5A+9bietYaxkeog7YHdbuqBtEPAIOjfv5R4pz54FvokAsrBPYRzgONlPmbZDkkYhlrMesd88XpPoSYUU9GYrqTAwvYxR0eme7mL8/199MnJ/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NjxvnoHh+a3SPUYFOCDpDmZgQ2PpuhEgOJiwAbDKcbw=;
+ b=eFxz77+cgTPuaWp2R7zi0r0/9wobMX4ys/7uBEqkekA+UYFH8vLqKtZEQA9hzkfvvnOVVesbI5prNZROgb807gGF7+QUQdtAW0uTokuXbS3dzcZ9Cc4KPwcYD6WVWoEpFhrBXO7/HBM4lfBGf2Rn0k6N74S1Sd74CWS9tdmxJAQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by DS6PR12MB777192.namprd12.prod.outlook.com
+ (2603:10b6:8:411::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Tue, 15 Dec
+ 2026 04:22:02 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 04:22:02 +0000
+Message-ID: <3c5b5405-988a-4f46-9d2d-528cd04c3199@amd.com>
+Date: Tue, 15 Dec 2026 15:21:50 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 12/18] iommufd/viommu: Select vIOMMU operations before
+ allocation
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev, Lu Baolu <baolu.lu@linux.intel.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-13-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261125081121.379481-13-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P300CA0079.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:247::23) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -117,1364 +118,679 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS6PR12MB777192:EE_
+X-MS-Office365-Filtering-Correlation-Id: d46ffe58-8bab-436c-3513-08df5a62f7d6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|4143699003|56012099006|11063799006|6133799003|3023799007|22082099003|18002099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261026121527099003|261022075727099003|261026140227099003|261009223027099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	+sA6+hqAqKLd423ll+v/GmAl3JFNOHSSFkSYzZrR3u0Ml98pscBO/d9SU1/x3IQUUiFrjgI9QyH3w9uOzYRWY/assrmaDzfNfdVHpLsk1hUWlfPlmY2iXG/CCdjVYcHSiNRdThZXeCxAOiIPLe3sG8H+U/n7hiKdazq0Hy/Tb5pWiGavhaW46H/n/GkNGm0LO5EIO43BZj5KVEMtlZmp6dOIGsEZv2/epogw3ZlWj44kdkJDNRNUMYcF0FmELrVFKz4LYi5LD+vfHHQ92rcO8iZIsEX+yYvyge9Pi5VHZ09VnrbnSG1SLM+VU78yJ4B5Oh6cosOhPwHWAqlor/ENX1WQMuBBXWyJKs5Etp7zPPNQpEohj++3onb0HbApaZSn1iE1di44Jd67Nk+OoBAPVJJflWYb9ArQ/65mJtMgxUrSE9kDHDaESQGCRiPBT0Oqx2Xc9JQPe+9frGZ2svNEdLJcFdwdWQmctdo5IjU92Kazgiy9r8NlcWXmY3GWLpwjsDR0QdB7vdMwx29WPYY9EgPFkHYV2INFXnvjcNvM0lg/XvPGREpkIRjwBBBnzk8TmmRx3KN5/aLOxPqYIukjJW1r2lfICQ9vLKuiIzZ3XLhOvedN07noq1yWItK5eCLHqPCvGrn6EgjRpJ6Bx/TzguF5FxgwY3J5G5wRUGnkDXc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(4143699003)(56012099006)(11063799006)(6133799003)(3023799007)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022075727099003)(261026140227099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cTZ5VlVGVVNoRCszN3QzSXY3dzU0NzJCMjRXVm8ycHJZY210UjhVbGhURFUv?=
+ =?utf-8?B?SmYrbTRBcnM2amJmVzk2RGFrU0NUT3k3SkJnL1ZObzNteXdzQ3E1eWNpRVBZ?=
+ =?utf-8?B?Ym10VkNBOG50SEtHTkptVVpvZVMzbUZpdG81SmRoZytYTG15RkV2RDFTZ0Zq?=
+ =?utf-8?B?bmRBWHFsTGo0eS8vcWhzYW41dkhVZ1p2Yys4Q1BTWTc2WE5GSDVoaWJaR1pM?=
+ =?utf-8?B?VFlrTFMwcURhdUZoRDJ2OFNnOW1TdXJWbmpuaEJ2b3U5eHV3WUIyN3FPV0Rx?=
+ =?utf-8?B?RFVaTVlka1dOM0VVS0hKZ3N1djdKdEUzYnkwc0tIMG5QQWlBSGM3aGdmeldy?=
+ =?utf-8?B?eWFrRWhlSG5TS3FNSW1PZW1TV0RLdEI2OGVpN04rMlg2YnN3ZnpPVHUxcXlH?=
+ =?utf-8?B?RGZJdDJWTkpLNFd1S25KZkFJcDhJd3FKUDNsYWZnT0dtSXJPSUdDcDNsTmJj?=
+ =?utf-8?B?cmFrbWZEZzNQN2lxakNCS0F6WTZlUmllenUreVBjZUxBZWRCdHdtSW9Gbk15?=
+ =?utf-8?B?SjRQc2JoUEo4M0J2dXAwTUN4amx5dmwwSVByaWIzR3ZKbjhRb2M5bEJya25B?=
+ =?utf-8?B?anUzWk1mQ2NPY1ZZM2JvaXB5Qnh2WnV3VWpML1ZJeXNsS2lYbEdIVHE2NmJ3?=
+ =?utf-8?B?SEc4YzhjSUdmeVhvdGwvSU56NUNtaFRrYnpPNzQxSGdXOEw0OWtMa1dITEoz?=
+ =?utf-8?B?WFc3R0JxRnp2MXVNbk1nUlRGSGVET3ZCNTZWcnlWTXBHNWlPL3ErejRCMkY0?=
+ =?utf-8?B?WDF6UkVKdjl3MGY2SE5YQVlCaUdCeG01d3NkalFrbVVvMHR3SC9aZG9yTXBR?=
+ =?utf-8?B?V2xsdm12TEF2bVkrUVNUZjk4ZFVrQ1hHQ3BkdjY1MFhKU1BVdUdLdlNYM0l1?=
+ =?utf-8?B?WWJuZTcyemZPenFVMVNxaFo4WWMzdXdNL0JodWN0aVFESzFrSEJoYTNkQk11?=
+ =?utf-8?B?ZzBTdVJQQitZRmdMNkRkNit1M2lyU29kcTlTTzl2cE10ZkJYeDh3azdvemY5?=
+ =?utf-8?B?bnZMZXlacmZWVS9PeVdOTjZXNUYzZ0NTRDFwem5mcFJ6L0JoampwcnBvSlNH?=
+ =?utf-8?B?ekRTWGYxazhOVHdic1B6cXZyNlU0bk5EbmtYVzh5WDAzVjNDSG1iWFA3dFlD?=
+ =?utf-8?B?cnExcTJsRUpLLzhHeVpPWW5MWFNJQVM3Z2NYL0NETk5Qd0ZRRHBsUHZReWhy?=
+ =?utf-8?B?azlVcjZRU05wcStjTzc2TFJGMG8rQjJxZ0Y3VmJXTXc4eVNtZERTUEZXZjFZ?=
+ =?utf-8?B?Z3RjdnVISGRQMmNZanFiSmlhK3Q0STczbGhJakl5R2hrY0crVGVVUFRveU9p?=
+ =?utf-8?B?a1NXSzZBa21oZE9yZVNXZWorSUVGRHlITEd4cFZVU1ZBZHV3SEdUUnQ2MWFW?=
+ =?utf-8?B?NXRHbnIxRERHanh3NHFCWXZEUDdRVk9WZVB3OTIvYnpMcHRoNzRMRkNiaEdj?=
+ =?utf-8?B?elJCZVFLMStScVJHeWE3TExWdjN0a0ZaditiM2wzamlXQ1AwZzJCWjhMWEwv?=
+ =?utf-8?B?Tnd1eW1UQmhzY1FSNUNueDI5bjlTcEdEVU1rRjFOSkoxb2hlOU1hTlNOTEkr?=
+ =?utf-8?B?MDhkSjVWbXVvTGJwODI5MW9TQ1lFUXZ0U2lXaTRIRWZyRmlNdW9JUHlLcklV?=
+ =?utf-8?B?c1daNFNxTUZ1MU4zV1NtWGdlVnZHbHBEVTJieWFuWlZFZUhQNlZaTXphamtM?=
+ =?utf-8?B?WlE3alJPWEFXcE1XWEVYb0NMeldXQUkzekloeEFzalBDTmFTOXBncnZJZnVo?=
+ =?utf-8?B?Y2FBMzdPTFRLa1gvK2xIYnFVM1E5bC9HYlJtS1lxRlVDckJPRjVJK1dpZlNv?=
+ =?utf-8?B?V2E4SWRZUXozZzJtTktsb2RaY0dhakN1Tldma1ViRTFVZ3R5Q0dJeFdJeDZa?=
+ =?utf-8?B?RlFscXZIU1pCNVdPc1ViU0NOeDg1dkFwdVJWK0s2KzhiMERiQjBmZVdROTBz?=
+ =?utf-8?B?c0hrVWlvS2VINTNqZlkwUHU5M0tYSW9LUXhvUm5kd3lOWUtFSk5CSTBYblRv?=
+ =?utf-8?B?eUdERUlmaFVrVFAzV2ZyS0tNQnU2MXNmVk5VeWFRWUNPbG5ZdWE3N2lkcERn?=
+ =?utf-8?B?ZkV2cERvOFNFQnlBVjQxWnhNVU4wNTNWcjhCSFpjS1c2N0R0UmMxQWp5MFds?=
+ =?utf-8?B?eUlBSmE0ZGQ0QmQ1Sjdob1VTRlFLZGU0OUxCbVE2YzU1ZWQzMnA0Y1BuSWN6?=
+ =?utf-8?B?RkhmeWovUEdLbjF0dlRYdXRWS3U0ZGlmMzhKTDJWbnRxYnZoRVd0Y0p2RjM3?=
+ =?utf-8?B?RUpBOHUvWGw3SlB6UlZjeG11WFp3eDludFFVOGUrVXVQYmVVdlBkQzVHOW9T?=
+ =?utf-8?B?WWNqdXRNVjhNbDAxUHNqS29abXdaRTE3bXZRZ2ZLT0tRVFhIN1Mwdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d46ffe58-8bab-436c-3513-08df5a62f7d6
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 04:22:02.3967
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: uAEkj+xlWkvsqN5uh2U/J3SBEEe1653sHwKav742kbB7a0WnHVy6w4nUA5XI/H0dGWIJZHahqoEAwPDbX7Sm3w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB777192
 
-Add a new driver to support the RISC-V IOMMU PMU. This is an auxiliary
-device driver created by the parent RISC-V IOMMU driver.
+On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
+> Physical IOMMU drivers currently provide the vIOMMU size and
+> initialization callbacks through iommu_ops. The initialization callback
+> then selects and installs the corresponding iommufd_viommu_ops.
+> 
+> Add iommu_ops::get_viommu_ops() to select the operations from the
+> physical device and requested vIOMMU type before allocation. Move the
+> size and initialization callbacks into iommufd_viommu_ops. The core can
+> then validate the selected operations, allocate the driver structure,
+> initialize it, and install the operations.
+> 
+> Convert AMD, Arm SMMUv3, Tegra CMDQV, and the selftest backend to the
+> new interface.
+> 
+> The current code requires a valid parent HWPT before calling
+> viommu_init(), which selects the vIOMMU operations. A later patch adds
+> an operations flag indicating that a vIOMMU type does not require a
+> parent HWPT. Selecting the operations earlier allows the core to check
+> that flag before deciding whether to look up and validate a parent HWPT.
+> 
+> Temporarily disable AMD vIOMMU allocation by returning NULL from
+> amd_iommufd_get_viommu_ops() while the vIOMMU interfaces are being
+> updated.
+> 
+> Cc: Joerg Roedel <joro@8bytes.org>
+> Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
+> Cc: Vasant Hegde <vasant.hegde@amd.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Thierry Reding <thierry.reding@kernel.org>
+> Cc: Krishna Reddy <vdumpa@nvidia.com>
+> Cc: Jonathan Hunter <jonathanh@nvidia.com>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Kevin Tian <kevin.tian@intel.com>
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-tegra@vger.kernel.org
+> Cc: iommu@lists.linux.dev
+> Based on original patch by Jason Gunthorpe <jgg@nvidia.com>
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com> (For changes in iommufd/viommu common code)
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/amd/iommu.c                     |  3 +-
+>   drivers/iommu/amd/iommufd.c                   | 18 ++++++---
+>   drivers/iommu/amd/iommufd.h                   | 11 ++++--
+>   drivers/iommu/amd/nested.c                    |  4 +-
+>   .../arm/arm-smmu-v3/arm-smmu-v3-iommufd.c     | 38 +++++++++++--------
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |  7 ++--
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h   | 16 ++++----
+>   .../iommu/arm/arm-smmu-v3/tegra241-cmdqv.c    | 25 ++++++++----
+>   drivers/iommu/iommufd/selftest.c              | 32 +++++++++++-----
+>   drivers/iommu/iommufd/viommu.c                | 32 ++++++++--------
+>   include/linux/iommu.h                         | 20 +++-------
+>   include/linux/iommufd.h                       | 14 +++++++
+>   12 files changed, 133 insertions(+), 87 deletions(-)
+> 
+> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+> index 41ee4ad1dcf8..2b318d8c82a0 100644
+> --- a/drivers/iommu/amd/iommu.c
+> +++ b/drivers/iommu/amd/iommu.c
+> @@ -3265,8 +3265,7 @@ const struct iommu_ops amd_iommu_ops = {
+>   	.is_attach_deferred = amd_iommu_is_attach_deferred,
+>   	.def_domain_type = amd_iommu_def_domain_type,
+>   	.page_response = amd_iommu_page_response,
+> -	.get_viommu_size = amd_iommufd_get_viommu_size,
+> -	.viommu_init = amd_iommufd_viommu_init,
+> +	.get_viommu_ops = amd_iommufd_get_viommu_ops,
+>   };
+>   
+>   #ifdef CONFIG_IRQ_REMAP
+> diff --git a/drivers/iommu/amd/iommufd.c b/drivers/iommu/amd/iommufd.c
+> index 52300b867c1f..dcbe80fcb8c7 100644
+> --- a/drivers/iommu/amd/iommufd.c
+> +++ b/drivers/iommu/amd/iommufd.c
+> @@ -32,13 +32,21 @@ void *amd_iommufd_hw_info(struct device *dev, u32 *length, enum iommu_hw_info_ty
+>   	return hwinfo;
+>   }
+>   
+> -size_t amd_iommufd_get_viommu_size(struct device *dev, enum iommu_viommu_type viommu_type)
+> +static size_t amd_iommufd_get_viommu_size(struct device *dev,
+> +		enum iommu_viommu_type viommu_type)
+>   {
+>   	return VIOMMU_STRUCT_SIZE(struct amd_iommu_viommu, core);
+>   }
+>   
+> -int amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct iommu_domain *parent,
+> -			    const struct iommu_user_data *user_data)
+> +const struct iommufd_viommu_ops *
+> +amd_iommufd_get_viommu_ops(struct device *dev, enum iommu_viommu_type viommu_type)
+> +{
+> +	return NULL;
+> +}
+> +
+> +int amd_iommufd_viommu_init(struct iommufd_viommu *viommu,
+> +		struct device *dev, struct iommu_domain *parent,
+> +		const struct iommu_user_data *user_data)
+>   {
+>   	unsigned long flags;
+>   	struct protection_domain *pdom = to_pdomain(parent);
+> @@ -47,8 +55,6 @@ int amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct iommu_domain *
+>   	xa_init_flags(&aviommu->gdomid_array, XA_FLAGS_ALLOC1);
+>   	aviommu->parent = pdom;
+>   
+> -	viommu->ops = &amd_viommu_ops;
+> -
+>   	spin_lock_irqsave(&pdom->lock, flags);
+>   	list_add(&aviommu->pdom_list, &pdom->viommu_list);
+>   	spin_unlock_irqrestore(&pdom->lock, flags);
+> @@ -73,5 +79,7 @@ static void amd_iommufd_viommu_destroy(struct iommufd_viommu *viommu)
+>    * struct iommufd_viommu_ops - vIOMMU specific operations
+>    */
+>   static const struct iommufd_viommu_ops amd_viommu_ops = {
+> +	.get_viommu_size = amd_iommufd_get_viommu_size,
+> +	.viommu_init = amd_iommufd_viommu_init,
+>   	.destroy = amd_iommufd_viommu_destroy,
+>   };
+> diff --git a/drivers/iommu/amd/iommufd.h b/drivers/iommu/amd/iommufd.h
+> index 62e9e1bebfbe..0d8e7c0902cf 100644
+> --- a/drivers/iommu/amd/iommufd.h
+> +++ b/drivers/iommu/amd/iommufd.h
+> @@ -8,13 +8,16 @@
+>   
+>   #if IS_ENABLED(CONFIG_AMD_IOMMU_IOMMUFD)
+>   void *amd_iommufd_hw_info(struct device *dev, u32 *length, enum iommu_hw_info_type *type);
+> -size_t amd_iommufd_get_viommu_size(struct device *dev, enum iommu_viommu_type viommu_type);
+> -int amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct iommu_domain *parent,
+> -			    const struct iommu_user_data *user_data);
+> +const struct iommufd_viommu_ops *
+> +amd_iommufd_get_viommu_ops(struct device *dev,
+> +		enum iommu_viommu_type viommu_type);
+> +int amd_iommufd_viommu_init(struct iommufd_viommu *viommu,
+> +		struct device *dev, struct iommu_domain *parent,
+> +		const struct iommu_user_data *user_data);
+>   #else
+>   #define amd_iommufd_hw_info NULL
+>   #define amd_iommufd_viommu_init NULL
+> -#define amd_iommufd_get_viommu_size NULL
+> +#define amd_iommufd_get_viommu_ops NULL
+>   #endif /* CONFIG_AMD_IOMMU_IOMMUFD */
+>   
+>   #endif /* AMD_IOMMUFD_H */
+> diff --git a/drivers/iommu/amd/nested.c b/drivers/iommu/amd/nested.c
+> index f1c7987fc585..a4d856689e57 100644
+> --- a/drivers/iommu/amd/nested.c
+> +++ b/drivers/iommu/amd/nested.c
+> @@ -90,7 +90,7 @@ static void *gdom_info_load_or_alloc_locked(struct xarray *xa,
+>   
+>   /*
+>    * This function is assigned to struct iommufd_viommu_ops.alloc_domain_nested()
+> - * during the call to struct iommu_ops.viommu_init().
+> + * during the call to struct iommufd_viommu_ops.viommu_init().
+>    */
+>   struct iommu_domain *
+>   amd_iommu_alloc_domain_nested(struct iommufd_viommu *viommu, u32 flags,
+> @@ -198,7 +198,7 @@ static void set_dte_nested(struct amd_iommu *iommu, struct iommu_domain *dom,
+>   
+>   	/*
+>   	 * The nest parent domain is attached during the call to the
+> -	 * struct iommu_ops.viommu_init(), which will be stored as part
+> +	 * struct iommufd_viommu_ops.viommu_init(), which will be stored as part
+>   	 * of the struct amd_iommu_viommu.parent.
+>   	 */
+>   	if (WARN_ON(!ndom->viommu || !ndom->viommu->parent))
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c
+> index e68b46485095..ab02e8b72ab6 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c
+> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c
+> @@ -533,20 +533,29 @@ int arm_vsmmu_cache_invalidate(struct iommufd_viommu *viommu,
+>   	return ret;
+>   }
+>   
+> +static size_t arm_vsmmu_get_size(struct device *dev,
+> +				 enum iommu_viommu_type viommu_type)
+> +{
+> +	return VIOMMU_STRUCT_SIZE(struct arm_vsmmu, core);
+> +}
+> +
+>   static const struct iommufd_viommu_ops arm_vsmmu_ops = {
+> +	.get_viommu_size = arm_vsmmu_get_size,
+> +	.viommu_init = arm_vsmmu_init,
+>   	.alloc_domain_nested = arm_vsmmu_alloc_domain_nested,
+>   	.cache_invalidate = arm_vsmmu_cache_invalidate,
+>   	.vdevice_init = arm_vsmmu_vdevice_init,
+>   };
+>   
+> -size_t arm_smmu_get_viommu_size(struct device *dev,
+> -				enum iommu_viommu_type viommu_type)
+> +const struct iommufd_viommu_ops *
+> +arm_smmu_get_viommu_ops(struct device *dev,
+> +		enum iommu_viommu_type viommu_type)
+>   {
+>   	struct arm_smmu_master *master = dev_iommu_priv_get(dev);
+>   	struct arm_smmu_device *smmu = master->smmu;
+>   
+>   	if (!(smmu->features & ARM_SMMU_FEAT_NESTING))
+> -		return 0;
+> +		return NULL;
+>   
+>   	/*
+>   	 * FORCE_SYNC is not set with FEAT_NESTING. Some study of the exact HW
+> @@ -554,7 +563,7 @@ size_t arm_smmu_get_viommu_size(struct device *dev,
+>   	 * any change to remove this.
+>   	 */
+>   	if (WARN_ON(smmu->options & ARM_SMMU_OPT_CMDQ_FORCE_SYNC))
+> -		return 0;
+> +		return NULL;
+>   
+>   	/*
+>   	 * Must support some way to prevent the VM from bypassing the cache
+> @@ -566,19 +575,20 @@ size_t arm_smmu_get_viommu_size(struct device *dev,
+>   	 */
+>   	if (!arm_smmu_master_canwbs(master) &&
+>   	    !(smmu->features & ARM_SMMU_FEAT_S2FWB))
+> -		return 0;
+> +		return NULL;
+>   
+>   	if (viommu_type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3)
+> -		return VIOMMU_STRUCT_SIZE(struct arm_vsmmu, core);
+> +		return &arm_vsmmu_ops;
+>   
+> -	if (!smmu->impl_ops || !smmu->impl_ops->get_viommu_size)
+> -		return 0;
+> -	return smmu->impl_ops->get_viommu_size(viommu_type);
+> +	if (!smmu->impl_ops || !smmu->impl_ops->get_viommu_ops)
+> +		return NULL;
+> +
+> +	return smmu->impl_ops->get_viommu_ops(viommu_type);
+>   }
+>   
+> -int arm_vsmmu_init(struct iommufd_viommu *viommu,
+> -		   struct iommu_domain *parent_domain,
+> -		   const struct iommu_user_data *user_data)
+> +int arm_vsmmu_init(struct iommufd_viommu *viommu, struct device *dev,
+> +		struct iommu_domain *parent_domain,
+> +		const struct iommu_user_data *user_data)
+>   {
+>   	struct arm_vsmmu *vsmmu = container_of(viommu, struct arm_vsmmu, core);
+>   	struct arm_smmu_device *smmu =
+> @@ -593,10 +603,8 @@ int arm_vsmmu_init(struct iommufd_viommu *viommu,
+>   	/* FIXME Move VMID allocation from the S2 domain allocation to here */
+>   	vsmmu->vmid = s2_parent->s2_cfg.vmid;
+>   
+> -	if (viommu->type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3) {
+> -		viommu->ops = &arm_vsmmu_ops;
+> +	if (viommu->type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3)
+>   		return 0;
+> -	}
+>   
+>   	return smmu->impl_ops->vsmmu_init(vsmmu, user_data);
+>   }
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> index 100b34f07032..62dd769f1f6c 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> @@ -4597,8 +4597,7 @@ static const struct iommu_ops arm_smmu_ops = {
+>   	.get_resv_regions	= arm_smmu_get_resv_regions,
+>   	.page_response		= arm_smmu_page_response,
+>   	.def_domain_type	= arm_smmu_def_domain_type,
+> -	.get_viommu_size	= arm_smmu_get_viommu_size,
+> -	.viommu_init		= arm_vsmmu_init,
+> +	.get_viommu_ops	= arm_smmu_get_viommu_ops,
+>   	.user_pasid_table	= 1,
+>   	.owner			= THIS_MODULE,
+>   	.default_domain_ops = &(const struct iommu_domain_ops) {
+> @@ -5761,8 +5760,8 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
+>   
+>   	ops = new_smmu->impl_ops;
+>   	if (ops) {
+> -		/* get_viommu_size and vsmmu_init ops must be paired */
+> -		if (WARN_ON(!ops->get_viommu_size != !ops->vsmmu_init)) {
+> +		/* get_viommu_ops and vsmmu_init ops must be paired */
+> +		if (WARN_ON(!ops->get_viommu_ops != !ops->vsmmu_init)) {
+>   			ret = -EINVAL;
+>   			goto err_remove;
+>   		}
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+> index bb048e08d613..d93388e8eefb 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+> @@ -931,7 +931,8 @@ struct arm_smmu_impl_ops {
+>   	 */
+>   	void *(*hw_info)(struct arm_smmu_device *smmu, u32 *length,
+>   			 enum iommu_hw_info_type *type);
+> -	size_t (*get_viommu_size)(enum iommu_viommu_type viommu_type);
+> +	const struct iommufd_viommu_ops *(*get_viommu_ops)(
+> +		enum iommu_viommu_type viommu_type);
+>   	int (*vsmmu_init)(struct arm_vsmmu *vsmmu,
+>   			  const struct iommu_user_data *user_data);
+>   };
+> @@ -1321,11 +1322,12 @@ struct arm_vsmmu {
+>   #if IS_ENABLED(CONFIG_ARM_SMMU_V3_IOMMUFD)
+>   void *arm_smmu_hw_info(struct device *dev, u32 *length,
+>   		       enum iommu_hw_info_type *type);
+> -size_t arm_smmu_get_viommu_size(struct device *dev,
+> -				enum iommu_viommu_type viommu_type);
+> -int arm_vsmmu_init(struct iommufd_viommu *viommu,
+> -		   struct iommu_domain *parent_domain,
+> -		   const struct iommu_user_data *user_data);
+> +const struct iommufd_viommu_ops *
+> +arm_smmu_get_viommu_ops(struct device *dev,
+> +		enum iommu_viommu_type viommu_type);
+> +int arm_vsmmu_init(struct iommufd_viommu *viommu, struct device *dev,
+> +		struct iommu_domain *parent_domain,
+> +		const struct iommu_user_data *user_data);
+>   int arm_smmu_attach_prepare_vmaster(struct arm_smmu_attach_state *state,
+>   				    struct arm_smmu_nested_domain *nested_domain);
+>   void arm_smmu_attach_commit_vmaster(struct arm_smmu_attach_state *state);
+> @@ -1337,7 +1339,7 @@ arm_vsmmu_alloc_domain_nested(struct iommufd_viommu *viommu, u32 flags,
+>   int arm_vsmmu_cache_invalidate(struct iommufd_viommu *viommu,
+>   			       struct iommu_user_data_array *array);
+>   #else
+> -#define arm_smmu_get_viommu_size NULL
+> +#define arm_smmu_get_viommu_ops NULL
+>   #define arm_smmu_hw_info NULL
+>   #define arm_vsmmu_init NULL
+>   #define arm_vsmmu_alloc_domain_nested NULL
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
+> index 710a4c694b94..83968116615e 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
+> +++ b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
+> @@ -892,11 +892,15 @@ static void *tegra241_cmdqv_hw_info(struct arm_smmu_device *smmu, u32 *length,
+>   	return info;
+>   }
+>   
+> -static size_t tegra241_cmdqv_get_vintf_size(enum iommu_viommu_type viommu_type)
+> +static const struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops;
+> +
+> +static const struct iommufd_viommu_ops *
+> +tegra241_cmdqv_get_viommu_ops(enum iommu_viommu_type viommu_type)
+>   {
+>   	if (viommu_type != IOMMU_VIOMMU_TYPE_TEGRA241_CMDQV)
+> -		return 0;
+> -	return VIOMMU_STRUCT_SIZE(struct tegra241_vintf, vsmmu.core);
+> +		return NULL;
+> +
+> +	return &tegra241_cmdqv_viommu_ops;
+>   }
+>   
+>   static struct arm_smmu_impl_ops tegra241_cmdqv_impl_ops = {
+> @@ -907,7 +911,7 @@ static struct arm_smmu_impl_ops tegra241_cmdqv_impl_ops = {
+>   	.device_remove = tegra241_cmdqv_remove,
+>   	/* For user-space use */
+>   	.hw_info = tegra241_cmdqv_hw_info,
+> -	.get_viommu_size = tegra241_cmdqv_get_vintf_size,
+> +	.get_viommu_ops = tegra241_cmdqv_get_viommu_ops,
+>   	.vsmmu_init = tegra241_cmdqv_init_vintf_user,
+>   };
+>   
+> @@ -1289,7 +1293,15 @@ static int tegra241_vintf_init_vsid(struct iommufd_vdevice *vdev)
+>   	return 0;
+>   }
+>   
+> -static struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops = {
+> +static size_t tegra241_cmdqv_get_vintf_size(struct device *dev,
+> +					    enum iommu_viommu_type viommu_type)
+> +{
+> +	return VIOMMU_STRUCT_SIZE(struct tegra241_vintf, vsmmu.core);
+> +}
+> +
+> +static const struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops = {
+> +	.get_viommu_size = tegra241_cmdqv_get_vintf_size,
+> +	.viommu_init = arm_vsmmu_init,
+>   	.destroy = tegra241_cmdqv_destroy_vintf_user,
+>   	.alloc_domain_nested = arm_vsmmu_alloc_domain_nested,
+>   	/* Non-accelerated commands will be still handled by the kernel */
+> @@ -1312,7 +1324,7 @@ tegra241_cmdqv_init_vintf_user(struct arm_vsmmu *vsmmu,
+>   	int ret;
+>   
+>   	/*
+> -	 * Unsupported type should be rejected by tegra241_cmdqv_get_vintf_size.
+> +	 * Unsupported type should be rejected by tegra241_cmdqv_get_viommu_ops.
+>   	 * Seeing one here indicates a kernel bug or some data corruption.
+>   	 */
+>   	if (WARN_ON(vsmmu->core.type != IOMMU_VIOMMU_TYPE_TEGRA241_CMDQV))
+> @@ -1364,7 +1376,6 @@ tegra241_cmdqv_init_vintf_user(struct arm_vsmmu *vsmmu,
+>   	dev_dbg(cmdqv->dev, "VINTF%u: allocated with vmid (%d)\n", vintf->idx,
+>   		vintf->vsmmu.vmid);
+>   
+> -	vsmmu->core.ops = &tegra241_cmdqv_viommu_ops;
+>   	return 0;
+>   
+>   free_mmap:
+> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+> index b17cca7096b6..c6a1126cf8ae 100644
+> --- a/drivers/iommu/iommufd/selftest.c
+> +++ b/drivers/iommu/iommufd/selftest.c
+> @@ -767,7 +767,19 @@ static int mock_hw_queue_init_phys(struct iommufd_hw_queue *hw_queue, u32 index,
+>   	return rc;
+>   }
+>   
+> -static struct iommufd_viommu_ops mock_viommu_ops = {
+> +static int mock_viommu_init(struct iommufd_viommu *viommu, struct device *dev,
+> +		struct iommu_domain *parent_domain,
+> +		const struct iommu_user_data *user_data);
+> +
+> +static size_t mock_get_viommu_size(struct device *dev,
+> +				   enum iommu_viommu_type viommu_type)
+> +{
+> +	return VIOMMU_STRUCT_SIZE(struct mock_viommu, core);
+> +}
+> +
+> +static const struct iommufd_viommu_ops mock_viommu_ops = {
+> +	.get_viommu_size = mock_get_viommu_size,
+> +	.viommu_init = mock_viommu_init,
+>   	.destroy = mock_viommu_destroy,
+>   	.alloc_domain_nested = mock_viommu_alloc_domain_nested,
+>   	.cache_invalidate = mock_viommu_cache_invalidate,
+> @@ -775,17 +787,19 @@ static struct iommufd_viommu_ops mock_viommu_ops = {
+>   	.hw_queue_init_phys = mock_hw_queue_init_phys,
+>   };
+>   
+> -static size_t mock_get_viommu_size(struct device *dev,
+> -				   enum iommu_viommu_type viommu_type)
+> +static const struct iommufd_viommu_ops *
+> +mock_get_viommu_ops(struct device *dev,
+> +		enum iommu_viommu_type viommu_type)
+>   {
+>   	if (viommu_type != IOMMU_VIOMMU_TYPE_SELFTEST)
+> -		return 0;
+> -	return VIOMMU_STRUCT_SIZE(struct mock_viommu, core);
+> +		return NULL;
+> +
+> +	return &mock_viommu_ops;
+>   }
+>   
+>   static int mock_viommu_init(struct iommufd_viommu *viommu,
+> -			    struct iommu_domain *parent_domain,
+> -			    const struct iommu_user_data *user_data)
+> +		struct device *dev, struct iommu_domain *parent_domain,
+> +		const struct iommu_user_data *user_data)
+>   {
+>   	struct mock_iommu_device *mock_iommu = container_of(
+>   		viommu->iommu_dev, struct mock_iommu_device, iommu_dev);
+> @@ -827,7 +841,6 @@ static int mock_viommu_init(struct iommufd_viommu *viommu,
+>   	mutex_init(&mock_viommu->queue_mutex);
+>   	mock_viommu->s2_parent = to_mock_domain(parent_domain);
+>   
+> -	viommu->ops = &mock_viommu_ops;
+>   	return 0;
+>   
+>   err_destroy_mmap:
+> @@ -854,8 +867,7 @@ static const struct iommu_ops mock_ops = {
+>   	.probe_device = mock_probe_device,
+>   	.page_response = mock_domain_page_response,
+>   	.user_pasid_table = true,
+> -	.get_viommu_size = mock_get_viommu_size,
+> -	.viommu_init = mock_viommu_init,
+> +	.get_viommu_ops = mock_get_viommu_ops,
+>   };
+>   
+>   static void mock_domain_free_nested(struct iommu_domain *domain)
+> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+> index a3a22b0e7c37..472381b96a8e 100644
+> --- a/drivers/iommu/iommufd/viommu.c
+> +++ b/drivers/iommu/iommufd/viommu.c
+> @@ -33,7 +33,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	struct iommufd_viommu *viommu;
+>   	struct iommufd_device *idev;
+>   	struct iommu_device *iommu_dev;
+> -	const struct iommu_ops *ops;
+> +	const struct iommufd_viommu_ops *ops;
+>   	size_t viommu_size;
+>   	int rc;
+>   
+> @@ -49,23 +49,26 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   		rc = -EOPNOTSUPP;
+>   		goto out_put_idev;
+>   	}
+> -	ops = iommu_dev->ops;
+> -	if (!ops->get_viommu_size || !ops->viommu_init) {
+> +	if (!iommu_dev->ops->get_viommu_ops) {
+>   		rc = -EOPNOTSUPP;
+>   		goto out_put_idev;
+>   	}
+> -
+> -	viommu_size = ops->get_viommu_size(idev->dev, cmd->type);
+> -	if (!viommu_size) {
+> +	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
+> +	if (!ops) {
+>   		rc = -EOPNOTSUPP;
+>   		goto out_put_idev;
+>   	}
+> -
+>   	/*
+> -	 * It is a driver bug for providing a viommu_size smaller than the core
+> -	 * vIOMMU structure size
+> +	 * It is a driver bug to omit the required operations or provide a size
+> +	 * smaller than the core vIOMMU structure.
+>   	 */
+> -	if (WARN_ON_ONCE(viommu_size < sizeof(*viommu))) {
+> +	if (WARN_ON_ONCE(!ops->get_viommu_size || !ops->viommu_init)) {
+> +		rc = -EOPNOTSUPP;
+> +		goto out_put_idev;
+> +	}
+> +
+> +	viommu_size = ops->get_viommu_size(idev->dev, cmd->type);
+> +	if (!viommu_size || WARN_ON_ONCE(viommu_size < sizeof(*viommu))) {
+>   		rc = -EOPNOTSUPP;
+>   		goto out_put_idev;
+>   	}
+> @@ -104,16 +107,13 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	 */
+>   	viommu->iommu_dev = iommu_dev;
+>   
+> -	rc = ops->viommu_init(viommu, hwpt_paging->common.domain,
+> +	rc = ops->viommu_init(viommu, idev->dev,
+> +			      hwpt_paging->common.domain,
+>   			      user_data.len ? &user_data : NULL);
+>   	if (rc)
+>   		goto out_put_hwpt;
+>   
+> -	/* It is a driver bug that viommu->ops isn't filled */
+> -	if (WARN_ON_ONCE(!viommu->ops)) {
+> -		rc = -EOPNOTSUPP;
+> -		goto out_put_hwpt;
+> -	}
+> +	viommu->ops = ops;
+>   
+>   	cmd->out_viommu_id = viommu->obj.id;
+>   	rc = iommufd_ucmd_respond(ucmd, sizeof(*cmd));
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a36..f27064917df7 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -46,6 +46,7 @@ struct iommu_dma_msi_cookie;
+>   struct iommu_fault_param;
+>   struct iommufd_ctx;
+>   struct iommufd_viommu;
+> +struct iommufd_viommu_ops;
+>   struct msi_desc;
+>   struct msi_msg;
+>   
+> @@ -669,16 +670,8 @@ __iommu_copy_struct_to_user(const struct iommu_user_data *dst_data,
+>    *		- IOMMU_DOMAIN_DMA: must use a dma domain
+>    *		- 0: use the default setting
+>    * @default_domain_ops: the default ops for domains
+> - * @get_viommu_size: Get the size of a driver-level vIOMMU structure for a given
+> - *                   @dev corresponding to @viommu_type. Driver should return 0
+> - *                   if vIOMMU isn't supported accordingly. It is required for
+> - *                   driver to use the VIOMMU_STRUCT_SIZE macro to sanitize the
+> - *                   driver-level vIOMMU structure related to the core one
+> - * @viommu_init: Init the driver-level struct of an iommufd_viommu on a physical
+> - *               IOMMU instance @viommu->iommu_dev, as the set of virtualization
+> - *               resources shared/passed to user space IOMMU instance. Associate
+> - *               it with a nesting @parent_domain. It is required for driver to
+> - *               set @viommu->ops pointing to its own viommu_ops
+> + * @get_viommu_ops: Return the vIOMMU operations supported by @dev for a type.
+> + *                  Return NULL if the type is unsupported.
+>    * @owner: Driver module providing these ops
+>    * @identity_domain: An always available, always attachable identity
+>    *                   translation.
+> @@ -729,11 +722,8 @@ struct iommu_ops {
+>   
+>   	int (*def_domain_type)(struct device *dev);
+>   
+> -	size_t (*get_viommu_size)(struct device *dev,
+> -				  enum iommu_viommu_type viommu_type);
+> -	int (*viommu_init)(struct iommufd_viommu *viommu,
+> -			   struct iommu_domain *parent_domain,
+> -			   const struct iommu_user_data *user_data);
+> +	const struct iommufd_viommu_ops *(*get_viommu_ops)(
+> +		struct device *dev, enum iommu_viommu_type viommu_type);
+>   
+>   	const struct iommu_domain_ops *default_domain_ops;
+>   	struct module *owner;
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index d1fd7888fc91..5f5c67b24134 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -148,6 +148,15 @@ struct iommufd_hw_queue {
+>   
+>   /**
+>    * struct iommufd_viommu_ops - vIOMMU specific operations
+> + * @get_viommu_size: Get the size of a driver-level vIOMMU structure for a given
+> + *                   @dev corresponding to @viommu_type. Driver should return 0
+> + *                   if vIOMMU isn't supported accordingly. It is required for
+> + *                   driver to use the VIOMMU_STRUCT_SIZE macro to sanitize the
+> + *                   driver-level vIOMMU structure related to the core one
+> + * @viommu_init: Init the driver-level struct of an iommufd_viommu on a physical
+> + *               IOMMU instance @viommu->iommu_dev, as the set of virtualization
+> + *               resources shared/passed to user space IOMMU instance. Associate
+> + *               it with a nesting @parent_domain.
+>    * @destroy: Clean up all driver-specific parts of an iommufd_viommu. The memory
+>    *           of the vIOMMU will be free-ed by iommufd core after calling this op
+>    * @alloc_domain_nested: Allocate a IOMMU_DOMAIN_NESTED on a vIOMMU that holds a
+> @@ -190,6 +199,11 @@ struct iommufd_hw_queue {
+>    *                      does, it should set it to the @hw_queue->destroy pointer
+>    */
+>   struct iommufd_viommu_ops {
+> +	size_t (*get_viommu_size)(struct device *dev,
+> +		enum iommu_viommu_type type);
+> +	int (*viommu_init)(struct iommufd_viommu *viommu, struct device *dev,
+> +		struct iommu_domain *parent_domain,
+> +		const struct iommu_user_data *user_data);
 
-The performance monitor provides counters with filtering support to
-collect events for specific device ID/process ID, or GSCID/PSCID.
+The "viommu_" makes sense in the iommu_ops hook names but not so much here in iommufd_viommu_ops.
 
-The RISC-V IOMMU PMU separates the cycle counter from the event counters.
-The cycle counter is not associated with iohpmevt0, so a software-defined
-cycle event is required for the perf subsystem.
+I do realize it is still better for grepping but I find myself ai-grepping more these days so dunno :)
 
-The number and width of the counters are hardware-implemented and must
-be detected at runtime.
+otherwise
 
-Leave out all the dead cleanup code (i.e. .remove() operation) if the
-PMU driver is tied to the IOMMU driver and can never realistically be
-removed.
+Tested-by: Alexey Kardashevskiy <aik@amd.com>
+Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-PMU-related definitions are moved into the perf driver, where they are
-used exclusively.
+Thanks,
 
-According to RISC-V IOMMU specification Chapter 6:
-Whether an 8 byte access to an IOMMU register is single-copy atomic is
-UNSPECIFIED. Use two separate 4 byte accesses for hardware
-compatibility.
+>   	void (*destroy)(struct iommufd_viommu *viommu);
+>   	struct iommu_domain *(*alloc_domain_nested)(
+>   		struct iommufd_viommu *viommu, u32 flags,
 
-Tested-by: Chen Pei <cp0613@linux.alibaba.com>
-Tested-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-Reviewed-by: Guo Ren (Alibaba DAMO Academy) <guoren@kernel.org>
-Reviewed-by: Yicong Yang <yang.yicong@picoheart.com>
-Suggested-by: David Laight <david.laight.linux@gmail.com>
-Suggested-by: Guo Ren <guoren@kernel.org>
-Link: https://lore.kernel.org/linux-riscv/20260618143634.7f3dd6c5@pumpkin/
-Signed-off-by: Zong Li <zong.li@sifive.com>
----
- drivers/iommu/riscv/iommu-bits.h |   61 --
- drivers/perf/Kconfig             |   12 +
- drivers/perf/Makefile            |    1 +
- drivers/perf/riscv_iommu_pmu.c   | 1200 ++++++++++++++++++++++++++++++
- 4 files changed, 1213 insertions(+), 61 deletions(-)
- create mode 100644 drivers/perf/riscv_iommu_pmu.c
-
-diff --git a/drivers/iommu/riscv/iommu-bits.h b/drivers/iommu/riscv/iommu-bits.h
-index f2ef9bd3cde9..6b5de913a032 100644
---- a/drivers/iommu/riscv/iommu-bits.h
-+++ b/drivers/iommu/riscv/iommu-bits.h
-@@ -192,67 +192,6 @@ enum riscv_iommu_ddtp_modes {
- #define RISCV_IOMMU_IPSR_PMIP		BIT(RISCV_IOMMU_INTR_PM)
- #define RISCV_IOMMU_IPSR_PIP		BIT(RISCV_IOMMU_INTR_PQ)
- 
--/* 5.19 Performance monitoring counter overflow status (32bits) */
--#define RISCV_IOMMU_REG_IOCOUNTOVF	0x0058
--#define RISCV_IOMMU_IOCOUNTOVF_CY	BIT(0)
--#define RISCV_IOMMU_IOCOUNTOVF_HPM	GENMASK_ULL(31, 1)
--
--/* 5.20 Performance monitoring counter inhibits (32bits) */
--#define RISCV_IOMMU_REG_IOCOUNTINH	0x005C
--#define RISCV_IOMMU_IOCOUNTINH_CY	BIT(0)
--#define RISCV_IOMMU_IOCOUNTINH_HPM	GENMASK(31, 1)
--
--/* 5.21 Performance monitoring cycles counter (64bits) */
--#define RISCV_IOMMU_REG_IOHPMCYCLES     0x0060
--#define RISCV_IOMMU_IOHPMCYCLES_COUNTER	GENMASK_ULL(62, 0)
--#define RISCV_IOMMU_IOHPMCYCLES_OF	BIT_ULL(63)
--
--/* 5.22 Performance monitoring event counters (31 * 64bits) */
--#define RISCV_IOMMU_REG_IOHPMCTR_BASE	0x0068
--#define RISCV_IOMMU_REG_IOHPMCTR(_n)	(RISCV_IOMMU_REG_IOHPMCTR_BASE + ((_n) * 0x8))
--
--/* 5.23 Performance monitoring event selectors (31 * 64bits) */
--#define RISCV_IOMMU_REG_IOHPMEVT_BASE	0x0160
--#define RISCV_IOMMU_REG_IOHPMEVT(_n)	(RISCV_IOMMU_REG_IOHPMEVT_BASE + ((_n) * 0x8))
--#define RISCV_IOMMU_IOHPMEVT_EVENTID	GENMASK_ULL(14, 0)
--#define RISCV_IOMMU_IOHPMEVT_DMASK	BIT_ULL(15)
--#define RISCV_IOMMU_IOHPMEVT_PID_PSCID	GENMASK_ULL(35, 16)
--#define RISCV_IOMMU_IOHPMEVT_DID_GSCID	GENMASK_ULL(59, 36)
--#define RISCV_IOMMU_IOHPMEVT_PV_PSCV	BIT_ULL(60)
--#define RISCV_IOMMU_IOHPMEVT_DV_GSCV	BIT_ULL(61)
--#define RISCV_IOMMU_IOHPMEVT_IDT	BIT_ULL(62)
--#define RISCV_IOMMU_IOHPMEVT_OF		BIT_ULL(63)
--
--/* Number of defined performance-monitoring event selectors */
--#define RISCV_IOMMU_IOHPMEVT_CNT	31
--
--/**
-- * enum riscv_iommu_hpmevent_id - Performance-monitoring event identifier
-- *
-- * @RISCV_IOMMU_HPMEVENT_INVALID: Invalid event, do not count
-- * @RISCV_IOMMU_HPMEVENT_URQ: Untranslated requests
-- * @RISCV_IOMMU_HPMEVENT_TRQ: Translated requests
-- * @RISCV_IOMMU_HPMEVENT_ATS_RQ: ATS translation requests
-- * @RISCV_IOMMU_HPMEVENT_TLB_MISS: TLB misses
-- * @RISCV_IOMMU_HPMEVENT_DD_WALK: Device directory walks
-- * @RISCV_IOMMU_HPMEVENT_PD_WALK: Process directory walks
-- * @RISCV_IOMMU_HPMEVENT_S_VS_WALKS: First-stage page table walks
-- * @RISCV_IOMMU_HPMEVENT_G_WALKS: Second-stage page table walks
-- * @RISCV_IOMMU_HPMEVENT_MAX: Value to denote maximum Event IDs
-- */
--enum riscv_iommu_hpmevent_id {
--	RISCV_IOMMU_HPMEVENT_INVALID    = 0,
--	RISCV_IOMMU_HPMEVENT_URQ        = 1,
--	RISCV_IOMMU_HPMEVENT_TRQ        = 2,
--	RISCV_IOMMU_HPMEVENT_ATS_RQ     = 3,
--	RISCV_IOMMU_HPMEVENT_TLB_MISS   = 4,
--	RISCV_IOMMU_HPMEVENT_DD_WALK    = 5,
--	RISCV_IOMMU_HPMEVENT_PD_WALK    = 6,
--	RISCV_IOMMU_HPMEVENT_S_VS_WALKS = 7,
--	RISCV_IOMMU_HPMEVENT_G_WALKS    = 8,
--	RISCV_IOMMU_HPMEVENT_MAX        = 9
--};
--
- /* 5.24 Translation request IOVA (64bits) */
- #define RISCV_IOMMU_REG_TR_REQ_IOVA     0x0258
- #define RISCV_IOMMU_TR_REQ_IOVA_VPN	GENMASK_ULL(63, 12)
-diff --git a/drivers/perf/Kconfig b/drivers/perf/Kconfig
-index 8cef4bdef76a..259fef8ab253 100644
---- a/drivers/perf/Kconfig
-+++ b/drivers/perf/Kconfig
-@@ -105,6 +105,18 @@ config RISCV_PMU_SBI
- 	  full perf feature support i.e. counter overflow, privilege mode
- 	  filtering, counter configuration.
- 
-+config RISCV_IOMMU_PMU
-+	depends on RISCV || COMPILE_TEST
-+	depends on RISCV_IOMMU
-+	bool "RISC-V IOMMU Hardware Performance Monitor"
-+	default y
-+	help
-+	  Say Y if you want to use the RISC-V IOMMU performance monitor
-+	  implementation. The performance monitor is an optional hardware
-+	  feature, and whether it is actually enabled depends on IOMMU
-+	  hardware support. If the underlying hardware does not implement
-+	  the PMU, this option will have no effect.
-+
- config STARFIVE_STARLINK_PMU
- 	depends on ARCH_STARFIVE || COMPILE_TEST
- 	depends on 64BIT
-diff --git a/drivers/perf/Makefile b/drivers/perf/Makefile
-index eb8a022dad9a..90c75f3c0ac1 100644
---- a/drivers/perf/Makefile
-+++ b/drivers/perf/Makefile
-@@ -20,6 +20,7 @@ obj-$(CONFIG_QCOM_L3_PMU) += qcom_l3_pmu.o
- obj-$(CONFIG_RISCV_PMU) += riscv_pmu.o
- obj-$(CONFIG_RISCV_PMU_LEGACY) += riscv_pmu_legacy.o
- obj-$(CONFIG_RISCV_PMU_SBI) += riscv_pmu_sbi.o
-+obj-$(CONFIG_RISCV_IOMMU_PMU) += riscv_iommu_pmu.o
- obj-$(CONFIG_STARFIVE_STARLINK_PMU) += starfive_starlink_pmu.o
- obj-$(CONFIG_THUNDERX2_PMU) += thunderx2_pmu.o
- obj-$(CONFIG_XGENE_PMU) += xgene_pmu.o
-diff --git a/drivers/perf/riscv_iommu_pmu.c b/drivers/perf/riscv_iommu_pmu.c
-new file mode 100644
-index 000000000000..bbe2ff4f6c1f
---- /dev/null
-+++ b/drivers/perf/riscv_iommu_pmu.c
-@@ -0,0 +1,1200 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 SiFive
-+ *
-+ * Authors
-+ *	Zong Li <zong.li@sifive.com>
-+ */
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/cpu.h>
-+#include <linux/cpumask.h>
-+#include <linux/io-64-nonatomic-hi-lo.h>
-+#include <linux/irq_work.h>
-+#include <linux/perf_event.h>
-+
-+#include "../iommu/riscv/iommu.h"
-+
-+/* 5.19 Performance monitoring counter overflow status (32bits) */
-+#define RISCV_IOMMU_REG_IOCOUNTOVF	0x0058
-+#define RISCV_IOMMU_IOCOUNTOVF_CY	BIT(0)
-+#define RISCV_IOMMU_IOCOUNTOVF_HPM	GENMASK_ULL(31, 1)
-+
-+/* 5.20 Performance monitoring counter inhibits (32bits) */
-+#define RISCV_IOMMU_REG_IOCOUNTINH	0x005C
-+#define RISCV_IOMMU_IOCOUNTINH_CY	BIT(0)
-+#define RISCV_IOMMU_IOCOUNTINH_HPM	GENMASK(31, 0)
-+
-+/* 5.21 Performance monitoring cycles counter (64bits) */
-+#define RISCV_IOMMU_REG_IOHPMCYCLES	0x0060
-+#define RISCV_IOMMU_IOHPMCYCLES_COUNTER	GENMASK_ULL(62, 0)
-+#define RISCV_IOMMU_IOHPMCYCLES_OF	BIT_ULL(63)
-+#define RISCV_IOMMU_REG_IOHPMCTR(_n)	(RISCV_IOMMU_REG_IOHPMCYCLES + ((_n) * 0x8))
-+
-+/* 5.22 Performance monitoring event counters (31 * 64bits) */
-+#define RISCV_IOMMU_REG_IOHPMCTR_BASE	0x0068
-+#define RISCV_IOMMU_IOHPMCTR_COUNTER	GENMASK_ULL(63, 0)
-+
-+/* 5.23 Performance monitoring event selectors (31 * 64bits) */
-+#define RISCV_IOMMU_REG_IOHPMEVT_BASE	0x0160
-+#define RISCV_IOMMU_REG_IOHPMEVT(_n)	(RISCV_IOMMU_REG_IOHPMEVT_BASE + ((_n) * 0x8))
-+#define RISCV_IOMMU_IOHPMEVT_EVENTID	GENMASK_ULL(14, 0)
-+#define RISCV_IOMMU_IOHPMEVT_DMASK	BIT_ULL(15)
-+#define RISCV_IOMMU_IOHPMEVT_PID_PSCID	GENMASK_ULL(35, 16)
-+#define RISCV_IOMMU_IOHPMEVT_DID_GSCID	GENMASK_ULL(59, 36)
-+#define RISCV_IOMMU_IOHPMEVT_PV_PSCV	BIT_ULL(60)
-+#define RISCV_IOMMU_IOHPMEVT_DV_GSCV	BIT_ULL(61)
-+#define RISCV_IOMMU_IOHPMEVT_IDT	BIT_ULL(62)
-+#define RISCV_IOMMU_IOHPMEVT_OF		BIT_ULL(63)
-+#define RISCV_IOMMU_IOHPMEVT_EVENT	GENMASK_ULL(62, 0)
-+
-+/* The total number of counters is 31 event counters plus 1 cycle counter */
-+#define RISCV_IOMMU_HPM_COUNTER_NUM	32
-+
-+/* Counter index 0 is the cycle counter, the event counters start at index 1 */
-+#define RISCV_IOMMU_HPM_CYCLE_IDX	0
-+
-+static int cpuhp_state;
-+
-+/**
-+ * enum riscv_iommu_hpmevent_id - Performance-monitoring event identifier
-+ *
-+ * @RISCV_IOMMU_HPMEVENT_CYCLE: Clock cycle counter
-+ * @RISCV_IOMMU_HPMEVENT_URQ: Untranslated requests
-+ * @RISCV_IOMMU_HPMEVENT_TRQ: Translated requests
-+ * @RISCV_IOMMU_HPMEVENT_ATS_RQ: ATS translation requests
-+ * @RISCV_IOMMU_HPMEVENT_TLB_MISS: TLB misses
-+ * @RISCV_IOMMU_HPMEVENT_DD_WALK: Device directory walks
-+ * @RISCV_IOMMU_HPMEVENT_PD_WALK: Process directory walks
-+ * @RISCV_IOMMU_HPMEVENT_S_VS_WALKS: First-stage page table walks
-+ * @RISCV_IOMMU_HPMEVENT_G_WALKS: Second-stage page table walks
-+ * @RISCV_IOMMU_HPMEVENT_MAX: Value to denote maximum Event IDs
-+ *
-+ * The specification does not define an event ID for counting the
-+ * number of clock cycles, meaning there is no associated 'iohpmevt0'.
-+ * Event ID 0 is an invalid event and does not overlap with any valid
-+ * event ID. Let's repurpose ID 0 as the cycle for perf, the cycle
-+ * event is not actually written into any register, it serves solely
-+ * as an identifier.
-+ */
-+enum riscv_iommu_hpmevent_id {
-+	RISCV_IOMMU_HPMEVENT_CYCLE	= 0,
-+	RISCV_IOMMU_HPMEVENT_URQ        = 1,
-+	RISCV_IOMMU_HPMEVENT_TRQ        = 2,
-+	RISCV_IOMMU_HPMEVENT_ATS_RQ     = 3,
-+	RISCV_IOMMU_HPMEVENT_TLB_MISS   = 4,
-+	RISCV_IOMMU_HPMEVENT_DD_WALK    = 5,
-+	RISCV_IOMMU_HPMEVENT_PD_WALK    = 6,
-+	RISCV_IOMMU_HPMEVENT_S_VS_WALKS = 7,
-+	RISCV_IOMMU_HPMEVENT_G_WALKS    = 8,
-+	RISCV_IOMMU_HPMEVENT_MAX        = 9
-+};
-+
-+/*
-+ * Section 6.23 reserves event IDs 16384-32767 for custom events. IDs between
-+ * RISCV_IOMMU_HPMEVENT_MAX and this are reserved by the specification.
-+ */
-+#define RISCV_IOMMU_HPMEVENT_CUSTOM_FIRST	16384
-+
-+struct riscv_iommu_pmu {
-+	struct pmu pmu;
-+	struct hlist_node node;
-+	void __iomem *reg;
-+	int on_cpu;
-+	unsigned int irq;
-+	int numa_node;
-+	unsigned int num_counters;
-+	/* Per-counter writable width; index 0 is IOHPMCYCLES */
-+	u64 cntr_mask[RISCV_IOMMU_HPM_COUNTER_NUM];
-+	/* IOCOUNTINH value which inhibits every implemented counter */
-+	u32 inhibit_all;
-+	struct perf_event *events[RISCV_IOMMU_HPM_COUNTER_NUM];
-+	/* Defers the software half of overflow handling to on_cpu */
-+	struct irq_work work;
-+	/* Counter indices the hardware actually implements */
-+	DECLARE_BITMAP(implemented_counters, RISCV_IOMMU_HPM_COUNTER_NUM);
-+	DECLARE_BITMAP(used_counters, RISCV_IOMMU_HPM_COUNTER_NUM);
-+	/* Overflows already acked in hardware, software update still pending */
-+	DECLARE_BITMAP(ovf_pending, RISCV_IOMMU_HPM_COUNTER_NUM);
-+	/*
-+	 * Serialises used_counters/events[]/ovf_pending/IOCOUNTINH against the
-+	 * CPU hotplug window, where perf core can call ->add()/->del() on a
-+	 * different CPU than the one the interrupt lands on.
-+	 *
-+	 * It does NOT serialise the prev_count/hardware-counter pairing: that
-+	 * relies on the software update only ever running on pmu->on_cpu.
-+	 * See riscv_iommu_pmu_read().
-+	 */
-+	raw_spinlock_t lock;
-+};
-+
-+#define to_riscv_iommu_pmu(p) (container_of(p, struct riscv_iommu_pmu, pmu))
-+
-+#define RISCV_IOMMU_PMU_ATTR_EXTRACTOR(_name, _mask)			\
-+	static inline u32 get_##_name(struct perf_event *event)		\
-+	{								\
-+		return FIELD_GET(_mask, event->attr.config);		\
-+	}								\
-+
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(event, RISCV_IOMMU_IOHPMEVT_EVENTID);
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(partial_matching, RISCV_IOMMU_IOHPMEVT_DMASK);
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(pid_pscid, RISCV_IOMMU_IOHPMEVT_PID_PSCID);
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(did_gscid, RISCV_IOMMU_IOHPMEVT_DID_GSCID);
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(filter_pid_pscid, RISCV_IOMMU_IOHPMEVT_PV_PSCV);
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(filter_did_gscid, RISCV_IOMMU_IOHPMEVT_DV_GSCV);
-+RISCV_IOMMU_PMU_ATTR_EXTRACTOR(filter_id_type, RISCV_IOMMU_IOHPMEVT_IDT);
-+
-+/* Formats */
-+PMU_FORMAT_ATTR(event,            "config:0-14");
-+PMU_FORMAT_ATTR(partial_matching, "config:15");
-+PMU_FORMAT_ATTR(pid_pscid,        "config:16-35");
-+PMU_FORMAT_ATTR(did_gscid,        "config:36-59");
-+PMU_FORMAT_ATTR(filter_pid_pscid, "config:60");
-+PMU_FORMAT_ATTR(filter_did_gscid, "config:61");
-+PMU_FORMAT_ATTR(filter_id_type,   "config:62");
-+
-+static struct attribute *riscv_iommu_pmu_formats[] = {
-+	&format_attr_event.attr,
-+	&format_attr_partial_matching.attr,
-+	&format_attr_pid_pscid.attr,
-+	&format_attr_did_gscid.attr,
-+	&format_attr_filter_pid_pscid.attr,
-+	&format_attr_filter_did_gscid.attr,
-+	&format_attr_filter_id_type.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group riscv_iommu_pmu_format_group = {
-+	.name = "format",
-+	.attrs = riscv_iommu_pmu_formats,
-+};
-+
-+/* Events */
-+static ssize_t riscv_iommu_pmu_event_show(struct device *dev,
-+					  struct device_attribute *attr,
-+					  char *page)
-+{
-+	struct perf_pmu_events_attr *pmu_attr;
-+
-+	pmu_attr = container_of(attr, struct perf_pmu_events_attr, attr);
-+
-+	return sysfs_emit(page, "event=0x%02llx\n", pmu_attr->id);
-+}
-+
-+#define RISCV_IOMMU_PMU_EVENT_ATTR(name, id)			\
-+	PMU_EVENT_ATTR_ID(name, riscv_iommu_pmu_event_show, id)
-+
-+static struct attribute *riscv_iommu_pmu_events[] = {
-+	RISCV_IOMMU_PMU_EVENT_ATTR(cycle, RISCV_IOMMU_HPMEVENT_CYCLE),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(untranslated_req, RISCV_IOMMU_HPMEVENT_URQ),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(translated_req, RISCV_IOMMU_HPMEVENT_TRQ),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(ats_trans_req, RISCV_IOMMU_HPMEVENT_ATS_RQ),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(tlb_miss, RISCV_IOMMU_HPMEVENT_TLB_MISS),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(ddt_walks, RISCV_IOMMU_HPMEVENT_DD_WALK),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(pdt_walks, RISCV_IOMMU_HPMEVENT_PD_WALK),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(s_vs_pt_walks, RISCV_IOMMU_HPMEVENT_S_VS_WALKS),
-+	RISCV_IOMMU_PMU_EVENT_ATTR(g_pt_walks, RISCV_IOMMU_HPMEVENT_G_WALKS),
-+	NULL,
-+};
-+
-+static const struct attribute_group riscv_iommu_pmu_events_group = {
-+	.name = "events",
-+	.attrs = riscv_iommu_pmu_events,
-+};
-+
-+/* cpumask */
-+static ssize_t riscv_iommu_cpumask_show(struct device *dev,
-+					struct device_attribute *attr,
-+					char *buf)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(dev_get_drvdata(dev));
-+	int on_cpu = pmu->on_cpu;
-+
-+	/*
-+	 * riscv_iommu_pmu_offline_cpu() leaves on_cpu at -1 when it cannot
-+	 * find another online CPU to migrate to. Report an empty mask rather
-+	 * than feeding -1 to cpumask_of(), which indexes out of bounds.
-+	 */
-+	if (on_cpu < 0)
-+		return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpu_none_mask));
-+
-+	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(on_cpu)));
-+}
-+
-+static struct device_attribute riscv_iommu_cpumask_attr =
-+	__ATTR(cpumask, 0444, riscv_iommu_cpumask_show, NULL);
-+
-+static struct attribute *riscv_iommu_cpumask_attrs[] = {
-+	&riscv_iommu_cpumask_attr.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group riscv_iommu_pmu_cpumask_group = {
-+	.attrs = riscv_iommu_cpumask_attrs,
-+};
-+
-+static const struct attribute_group *riscv_iommu_pmu_attr_grps[] = {
-+	&riscv_iommu_pmu_cpumask_group,
-+	&riscv_iommu_pmu_format_group,
-+	&riscv_iommu_pmu_events_group,
-+	NULL,
-+};
-+
-+/*
-+ * Register access wrapper
-+ *
-+ * According to RISC-V IOMMU specification Chapter 6:
-+ * A 4 byte access to an IOMMU register must be single-copy atomic.
-+ * Whether an 8 byte access to an IOMMU register is single-copy atomic is UNSPECIFIED
-+ *
-+ * Use two separate 4 byte accesses for hardware compatibility
-+ */
-+static u64 riscv_iommu_pmu_readq(void __iomem *addr)
-+{
-+	return hi_lo_readq(addr);
-+}
-+
-+static void riscv_iommu_pmu_writeq(u64 value, void __iomem *addr)
-+{
-+	hi_lo_writeq(value, addr);
-+}
-+
-+/* PMU Operations */
-+static void riscv_iommu_pmu_set_counter(struct riscv_iommu_pmu *pmu, u32 idx,
-+					u64 value)
-+{
-+	u64 counter_mask = pmu->cntr_mask[idx];
-+
-+	riscv_iommu_pmu_writeq(value & counter_mask, pmu->reg + RISCV_IOMMU_REG_IOHPMCTR(idx));
-+}
-+
-+/*
-+ * As stated in the RISC-V IOMMU Specification, Chapter 6:
-+ * Whether an 8 byte access to an IOMMU register is single-copy atomic
-+ * is UNSPECIFIED, and such an access may appear, internally to the
-+ * IOMMU, as if two separate 4 byte accesses - first to the high half
-+ * and second to the low half - were performed
-+ *
-+ * To make sure the driver works correctly on different hardware,
-+ * the software will always use two 4-byte access for the counter.
-+ *
-+ * This function implements the hi-lo-hi pattern to detect and handle
-+ * wraparound during the read operation:
-+ *   1. Read high half (hi)
-+ *   2. Read low half (lo)
-+ *   3. Read high half again (hi_again)
-+ *
-+ * If both reads of the high half agree, then the low half did not carry
-+ * into the high half in between, so the two halves belong together. If
-+ * they differ, the low half wrapped during the read and the whole
-+ * sequence is retried. A single re-read of the low half is not enough:
-+ * if the caller (or a hypervisor running it) is preempted for long enough,
-+ * the counter may wrap again before that re-read completes, pairing a
-+ * stale high half with a low half from yet another wrap. Retrying the
-+ * full hi/lo/hi sequence until two consecutive high-half reads agree
-+ * converges on a consistent pair regardless of how long the preemption
-+ * lasts.
-+ */
-+static u64 riscv_iommu_pmu_get_counter(struct riscv_iommu_pmu *pmu, u32 idx)
-+{
-+	void __iomem *addr = pmu->reg + RISCV_IOMMU_REG_IOHPMCTR(idx);
-+	u64 value, counter_mask = pmu->cntr_mask[idx];
-+	u32 hi, lo, hi_again;
-+
-+	do {
-+		hi = readl(addr + 4);
-+		lo = readl(addr);
-+		hi_again = readl(addr + 4);
-+	} while (hi_again != hi);
-+
-+	value = (((u64)hi << 32) | lo) & counter_mask;
-+
-+	/* The bit 63 of cycle counter (i.e., idx == 0) is OF bit */
-+	return idx ? value : (value & ~RISCV_IOMMU_IOHPMCYCLES_OF);
-+}
-+
-+static bool is_cycle_event(u64 event)
-+{
-+	return FIELD_GET(RISCV_IOMMU_IOHPMEVT_EVENTID, event) ==
-+	       RISCV_IOMMU_HPMEVENT_CYCLE;
-+}
-+
-+static void riscv_iommu_pmu_set_event(struct riscv_iommu_pmu *pmu, u32 idx,
-+				      u64 value)
-+{
-+	/* There is no associated IOHPMEVT0 for IOHPMCYCLES */
-+	if (is_cycle_event(value))
-+		return;
-+
-+	/* Event counter start from idx 1 */
-+	riscv_iommu_pmu_writeq(FIELD_GET(RISCV_IOMMU_IOHPMEVT_EVENT, value),
-+			       pmu->reg + RISCV_IOMMU_REG_IOHPMEVT(idx - 1));
-+}
-+
-+static void riscv_iommu_pmu_enable_counter(struct riscv_iommu_pmu *pmu, u32 idx)
-+{
-+	void __iomem *addr = pmu->reg + RISCV_IOMMU_REG_IOCOUNTINH;
-+	u32 value = readl(addr);
-+
-+	writel(value & ~BIT(idx), addr);
-+}
-+
-+static void riscv_iommu_pmu_disable_counter(struct riscv_iommu_pmu *pmu, u32 idx)
-+{
-+	void __iomem *addr = pmu->reg + RISCV_IOMMU_REG_IOCOUNTINH;
-+	u32 value = readl(addr);
-+
-+	writel(value | BIT(idx), addr);
-+}
-+
-+static void riscv_iommu_pmu_clear_ovf(struct riscv_iommu_pmu *pmu, u32 idx)
-+{
-+	u64 value;
-+
-+	/* Counter is disabled here, making it safe to read and write registers */
-+	if (idx == RISCV_IOMMU_HPM_CYCLE_IDX) {
-+		value = riscv_iommu_pmu_readq(pmu->reg + RISCV_IOMMU_REG_IOHPMCYCLES) &
-+					      ~RISCV_IOMMU_IOHPMCYCLES_OF;
-+		riscv_iommu_pmu_writeq(value, pmu->reg + RISCV_IOMMU_REG_IOHPMCYCLES);
-+	} else {
-+		/* Event counter start from idx 1 */
-+		value = riscv_iommu_pmu_readq(pmu->reg + RISCV_IOMMU_REG_IOHPMEVT(idx - 1)) &
-+					      ~RISCV_IOMMU_IOHPMEVT_OF;
-+		riscv_iommu_pmu_writeq(value, pmu->reg + RISCV_IOMMU_REG_IOHPMEVT(idx - 1));
-+	}
-+}
-+
-+static void riscv_iommu_pmu_start_all(struct riscv_iommu_pmu *pmu, u32 inhibit)
-+{
-+	writel(inhibit, pmu->reg + RISCV_IOMMU_REG_IOCOUNTINH);
-+}
-+
-+/* Returns the inhibit state prior to stopping, so callers can restore it later */
-+static u32 riscv_iommu_pmu_stop_all(struct riscv_iommu_pmu *pmu)
-+{
-+	void __iomem *addr = pmu->reg + RISCV_IOMMU_REG_IOCOUNTINH;
-+	u32 inhibit = readl(addr);
-+
-+	/*
-+	 * Inhibit exactly the implemented counters. A truncated mask would
-+	 * clear the inhibit bit of an implemented but out-of-range counter,
-+	 * letting it run unprogrammed until it overflows.
-+	 */
-+	writel(pmu->inhibit_all, addr);
-+
-+	return inhibit;
-+}
-+
-+/* PMU APIs */
-+static void riscv_iommu_pmu_set_period(struct perf_event *event)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	struct hw_perf_event *hwc = &event->hw;
-+	u64 counter_mask = pmu->cntr_mask[hwc->idx];
-+	u64 period;
-+
-+	/*
-+	 * Limit the maximum period to prevent the counter value
-+	 * from overtaking the one we are about to program.
-+	 * In effect we are reducing max_period to account for
-+	 * interrupt latency (and we are being very conservative).
-+	 */
-+	period = counter_mask >> 1;
-+
-+	riscv_iommu_pmu_set_counter(pmu, hwc->idx, period);
-+	local64_set(&hwc->prev_count, period);
-+}
-+
-+/*
-+ * Tally @config against what the hardware implements: one cycle counter plus
-+ * pmu->num_counters - 1 event counters. Returns false once the group would need
-+ * more of either than exist, so that groups which could never be scheduled are
-+ * rejected in ->event_init() instead of failing with -EAGAIN in ->add() forever.
-+ */
-+static bool riscv_iommu_pmu_claim_counter(struct riscv_iommu_pmu *pmu, u64 config,
-+					  unsigned int *nr_cycles,
-+					  unsigned int *nr_events)
-+{
-+	if (is_cycle_event(config))
-+		return ++(*nr_cycles) <= 1;
-+
-+	return ++(*nr_events) <= pmu->num_counters - 1;
-+}
-+
-+/*
-+ * Section 6.23 Table 19 only defines IDT=1 for these events. For the others an
-+ * unsupported IDT setting means the counter does not increment at all.
-+ */
-+static bool riscv_iommu_pmu_idt_supported(u32 event_id)
-+{
-+	switch (event_id) {
-+	case RISCV_IOMMU_HPMEVENT_TLB_MISS:
-+	case RISCV_IOMMU_HPMEVENT_S_VS_WALKS:
-+	case RISCV_IOMMU_HPMEVENT_G_WALKS:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static int riscv_iommu_pmu_event_init(struct perf_event *event)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	struct hw_perf_event *hwc = &event->hw;
-+	struct perf_event *sibling;
-+	unsigned int nr_cycles = 0;
-+	unsigned int nr_events = 0;
-+	int on_cpu;
-+
-+	if (event->attr.type != event->pmu->type)
-+		return -ENOENT;
-+
-+	if (is_sampling_event(event))
-+		return -EOPNOTSUPP;
-+
-+	if (event->cpu < 0)
-+		return -EOPNOTSUPP;
-+
-+	/*
-+	 * Reject the range reserved between the standard events and the custom
-+	 * event space.
-+	 * Custom IDs are passed through: their meaning is implementation-defined,
-+	 * so this driver cannot validate them any further.
-+	 */
-+	if (get_event(event) >= RISCV_IOMMU_HPMEVENT_MAX &&
-+	    get_event(event) < RISCV_IOMMU_HPMEVENT_CUSTOM_FIRST)
-+		return -EINVAL;
-+
-+	/*
-+	 * An IDT setting the event does not support makes the hardware simply
-+	 * not increment the counter, which is indistinguishable from an idle
-+	 * one. Reject it rather than silently reporting zero. Custom events are
-+	 * exempt: their IDT semantics are implementation-defined.
-+	 */
-+	if (get_filter_id_type(event) &&
-+	    get_event(event) < RISCV_IOMMU_HPMEVENT_MAX &&
-+	    !riscv_iommu_pmu_idt_supported(get_event(event)))
-+		return -EINVAL;
-+
-+	/*
-+	 * There is no IOHPMEVT register associated with IOHPMCYCLES, so none
-+	 * of the filtering fields can be programmed for the cycle event.
-+	 * Reject them here instead of counting unfiltered cycles behind the
-+	 * user's back.
-+	 */
-+	if (is_cycle_event(event->attr.config) &&
-+	    (event->attr.config & ~RISCV_IOMMU_IOHPMEVT_EVENTID))
-+		return -EINVAL;
-+
-+	/*
-+	 * All events are bound to the CPU the interrupt is affine to. That
-+	 * CPU is unset while no online CPU could be found for this PMU, and
-+	 * assigning -1 here would turn this into a task bound event, which is
-+	 * not something this PMU can serve.
-+	 */
-+	on_cpu = pmu->on_cpu;
-+	if (on_cpu < 0)
-+		return -ENODEV;
-+
-+	event->cpu = on_cpu;
-+
-+	hwc->idx = -1;
-+	hwc->config = event->attr.config;
-+
-+	/*
-+	 * Account for this event itself first. It has to be done before the
-+	 * check below, otherwise an event which is on its own would never be
-+	 * matched against the number of counters the hardware implements.
-+	 */
-+	if (!riscv_iommu_pmu_claim_counter(pmu, event->attr.config,
-+					   &nr_cycles, &nr_events))
-+		return -EINVAL;
-+
-+	/* On its own, so there is no group to validate */
-+	if (event->group_leader == event)
-+		return 0;
-+
-+	/*
-+	 * Software events never occupy a hardware counter, so they do not have
-+	 * to sit on this pmu and do not consume any of its budget. Anything
-+	 * else in the group does, starting with the leader.
-+	 */
-+	if (!is_software_event(event->group_leader)) {
-+		/* A hardware leader has to share this pmu's counters */
-+		if (event->group_leader->pmu != event->pmu)
-+			return -EINVAL;
-+
-+		if (!riscv_iommu_pmu_claim_counter(pmu,
-+						   event->group_leader->attr.config,
-+						   &nr_cycles, &nr_events))
-+			return -EINVAL;
-+	}
-+
-+	/*
-+	 * Then the rest of the group. This walks group_leader->sibling_list,
-+	 * which does not contain the event being initialised yet - hence
-+	 * accounting for it separately above.
-+	 */
-+	for_each_sibling_event(sibling, event->group_leader) {
-+		if (is_software_event(sibling))
-+			continue;
-+
-+		if (sibling->pmu != event->pmu)
-+			return -EINVAL;
-+
-+		if (!riscv_iommu_pmu_claim_counter(pmu, sibling->attr.config,
-+						   &nr_cycles, &nr_events))
-+			return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static void riscv_iommu_pmu_update(struct perf_event *event)
-+{
-+	struct hw_perf_event *hwc = &event->hw;
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	u64 delta, prev, now;
-+	u32 idx = hwc->idx;
-+	u64 counter_mask = pmu->cntr_mask[idx];
-+
-+	do {
-+		prev = local64_read(&hwc->prev_count);
-+		now = riscv_iommu_pmu_get_counter(pmu, idx);
-+	} while (prev != local64_read(&hwc->prev_count) ||
-+		 local64_cmpxchg(&hwc->prev_count, prev, now) != prev);
-+
-+	delta = (now - prev) & counter_mask;
-+	local64_add(delta, &event->count);
-+}
-+
-+static void riscv_iommu_pmu_start(struct perf_event *event, int flags)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	struct hw_perf_event *hwc = &event->hw;
-+	unsigned long irqflags;
-+
-+	if (WARN_ON_ONCE(!(event->hw.state & PERF_HES_STOPPED)))
-+		return;
-+
-+	if (flags & PERF_EF_RELOAD)
-+		WARN_ON_ONCE(!(event->hw.state & PERF_HES_UPTODATE));
-+
-+	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-+	hwc->state = 0;
-+	riscv_iommu_pmu_set_period(event);
-+	riscv_iommu_pmu_set_event(pmu, hwc->idx, hwc->config);
-+	riscv_iommu_pmu_enable_counter(pmu, hwc->idx);
-+	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+
-+	perf_event_update_userpage(event);
-+}
-+
-+static void riscv_iommu_pmu_stop(struct perf_event *event, int flags)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	struct hw_perf_event *hwc = &event->hw;
-+	unsigned long irqflags;
-+	int idx = hwc->idx;
-+
-+	if (hwc->state & PERF_HES_STOPPED)
-+		return;
-+
-+	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-+	riscv_iommu_pmu_disable_counter(pmu, idx);
-+	if ((flags & PERF_EF_UPDATE) && !(hwc->state & PERF_HES_UPTODATE))
-+		riscv_iommu_pmu_update(event);
-+	hwc->state |= PERF_HES_STOPPED | PERF_HES_UPTODATE;
-+	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+}
-+
-+static int riscv_iommu_pmu_add(struct perf_event *event, int flags)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	struct hw_perf_event *hwc = &event->hw;
-+	unsigned long irqflags;
-+	unsigned int idx;
-+
-+	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-+
-+	/* Reserve index zero for iohpmcycles */
-+	if (is_cycle_event(event->attr.config))
-+		idx = RISCV_IOMMU_HPM_CYCLE_IDX;
-+	else
-+		/*
-+		 * Pick a counter which is implemented and not already taken.
-+		 * The implemented set may be sparse, so the free index cannot be
-+		 * searched for within a consecutive range.
-+		 */
-+		idx = find_next_andnot_bit(pmu->implemented_counters,
-+					   pmu->used_counters,
-+					   RISCV_IOMMU_HPM_COUNTER_NUM,
-+					   RISCV_IOMMU_HPM_CYCLE_IDX + 1);
-+
-+	/* All event counters or cycle counter are in use */
-+	if (idx >= RISCV_IOMMU_HPM_COUNTER_NUM || pmu->events[idx]) {
-+		raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+		return -EAGAIN;
-+	}
-+
-+	set_bit(idx, pmu->used_counters);
-+
-+	pmu->events[idx] = event;
-+	hwc->idx = idx;
-+	hwc->state = PERF_HES_STOPPED | PERF_HES_UPTODATE;
-+	local64_set(&hwc->prev_count, 0);
-+
-+	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+
-+	if (flags & PERF_EF_START)
-+		riscv_iommu_pmu_start(event, flags);
-+
-+	/* Propagate changes to the userspace mapping. */
-+	perf_event_update_userpage(event);
-+
-+	return 0;
-+}
-+
-+static void riscv_iommu_pmu_read(struct perf_event *event)
-+{
-+	/*
-+	 * No lock here, deliberately.
-+	 *
-+	 * perf core always invokes ->read() on event->cpu with interrupts
-+	 * disabled
-+	 *
-+	 * Do not take pmu->lock here: a BPF program reading this event from NMI
-+	 * context via bpf_perf_event_read() enters ->read() directly and would
-+	 * self-deadlock against a CPU already holding the lock. A trylock is no
-+	 * answer either - it would silently skip the update and report a stale
-+	 * count.
-+	 */
-+	riscv_iommu_pmu_update(event);
-+}
-+
-+static void riscv_iommu_pmu_del(struct perf_event *event, int flags)
-+{
-+	struct riscv_iommu_pmu *pmu = to_riscv_iommu_pmu(event->pmu);
-+	struct hw_perf_event *hwc = &event->hw;
-+	unsigned long irqflags;
-+	int idx = hwc->idx;
-+
-+	riscv_iommu_pmu_stop(event, PERF_EF_UPDATE);
-+
-+	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-+	pmu->events[idx] = NULL;
-+	clear_bit(idx, pmu->used_counters);
-+	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+
-+	perf_event_update_userpage(event);
-+}
-+
-+/*
-+ * Pick the CPU perf assigns these events to: riscv_iommu_pmu_event_init()
-+ * sets event->cpu to pmu->on_cpu, and perf_pmu_migrate_context() moves
-+ * already-installed events to a new on_cpu when this changes. This has no
-+ * bearing on which CPU riscv_iommu_pmu_irq_handler() itself runs on -
-+ * pmu->lock serialises the two regardless of that, rather than requiring
-+ * them to run on the same CPU. Only consider CPUs which the irqchip
-+ * actually accepts - committing on_cpu to a CPU which irq_set_affinity()
-+ * then rejects would leave events bound to a CPU whose interrupt the
-+ * irqchip refuses to deliver.
-+ *
-+ * cpumask_local_spread() walks the online CPUs in order of NUMA distance from
-+ * the iommu, so the closest usable one wins.
-+ *
-+ * Returns the chosen CPU, or nr_cpu_ids if none could be used.
-+ */
-+static unsigned int riscv_iommu_pmu_bind_cpu(struct riscv_iommu_pmu *pmu,
-+					     unsigned int skip_cpu)
-+{
-+	unsigned int cpu, i;
-+
-+	for (i = 0; i < num_online_cpus(); i++) {
-+		cpu = cpumask_local_spread(i, pmu->numa_node);
-+		if (cpu == skip_cpu)
-+			continue;
-+		if (!irq_set_affinity(pmu->irq, cpumask_of(cpu)))
-+			return cpu;
-+	}
-+
-+	return nr_cpu_ids;
-+}
-+
-+static int riscv_iommu_pmu_online_cpu(unsigned int cpu, struct hlist_node *node)
-+{
-+	struct riscv_iommu_pmu *iommu_pmu;
-+	unsigned int target_cpu;
-+
-+	iommu_pmu = hlist_entry_safe(node, struct riscv_iommu_pmu, node);
-+
-+	if (READ_ONCE(iommu_pmu->on_cpu) != -1)
-+		return 0;
-+
-+	target_cpu = riscv_iommu_pmu_bind_cpu(iommu_pmu, nr_cpu_ids);
-+	if (target_cpu >= nr_cpu_ids) {
-+		/* on_cpu stays unset, so a later callback tries again */
-+		pr_debug("failed to point irq %u at any online cpu\n",
-+			 iommu_pmu->irq);
-+		return 0;
-+	}
-+
-+	WRITE_ONCE(iommu_pmu->on_cpu, target_cpu);
-+
-+	return 0;
-+}
-+
-+static int riscv_iommu_pmu_offline_cpu(unsigned int cpu, struct hlist_node *node)
-+{
-+	struct riscv_iommu_pmu *iommu_pmu;
-+	unsigned int target_cpu;
-+
-+	iommu_pmu = hlist_entry_safe(node, struct riscv_iommu_pmu, node);
-+
-+	if (READ_ONCE(iommu_pmu->on_cpu) != (int)cpu)
-+		return 0;
-+
-+	/*
-+	 * Drain any update deferred to this CPU before on_cpu moves, so the
-+	 * work cannot run here after the events have been migrated away.
-+	 *
-+	 * Not disable_irq(): this line is IRQF_SHARED with the IOMMU's command
-+	 * and fault queues, and masking it would stall IOMMU command completion
-+	 * and device page faults. This callback runs in process context with
-+	 * interrupts enabled, which is what irq_work_sync() requires.
-+	 */
-+	irq_work_sync(&iommu_pmu->work);
-+
-+	/*
-+	 * The last online CPU cannot be taken offline, and this callback runs
-+	 * before __cpu_disable() clears the outgoing CPU from cpu_online_mask,
-+	 * so there is always another online CPU to move to.
-+	 *
-+	 * Should that ever fail, unset on_cpu rather than leaving it pointing at
-+	 * the CPU which is going away. That keeps events from being bound to a
-+	 * dead CPU and lets riscv_iommu_pmu_online_cpu() pick again once a CPU
-+	 * comes back.
-+	 */
-+	target_cpu = riscv_iommu_pmu_bind_cpu(iommu_pmu, cpu);
-+	if (WARN_ON_ONCE(target_cpu >= nr_cpu_ids)) {
-+		WRITE_ONCE(iommu_pmu->on_cpu, -1);
-+	} else {
-+		WRITE_ONCE(iommu_pmu->on_cpu, target_cpu);
-+		/*
-+		 * perf_pmu_migrate_context() runs ->del() on cpu and ->add()
-+		 * on target_cpu with a synchronize_rcu() gap in between.
-+		 * riscv_iommu_pmu_irq_handler() can run concurrently with
-+		 * either step, on whichever CPU the interrupt physically
-+		 * lands on - pmu->lock serialises it against them instead of
-+		 * racing. The software update it defers here follows on_cpu, so
-+		 * it lands on target_cpu once this returns.
-+		 */
-+		perf_pmu_migrate_context(&iommu_pmu->pmu, cpu, target_cpu);
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Acknowledge the overflow in hardware. Safe on any CPU: this only touches
-+ * MMIO and ovf_pending, never prev_count.
-+ *
-+ * Both latches have to be cleared here rather than deferred along with the
-+ * software update. ipsr.pmip is only raised on a 0->1 edge of a counter's own
-+ * overflow bit, so leaving that bit set would stop the counter from ever
-+ * raising an interrupt again; leaving pmip set would keep a wire-signalled
-+ * line asserted and storm.
-+ */
-+static void riscv_iommu_pmu_ack_overflow(struct riscv_iommu_pmu *pmu)
-+{
-+	DECLARE_BITMAP(ovf_bitmap, BITS_PER_TYPE(u64));
-+	unsigned long irqflags;
-+	u32 ovf, idx, inhibit;
-+
-+	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-+
-+	inhibit = riscv_iommu_pmu_stop_all(pmu);
-+
-+	ovf = readl(pmu->reg + RISCV_IOMMU_REG_IOCOUNTOVF);
-+	if (ovf) {
-+		bitmap_from_u64(ovf_bitmap, ovf);
-+
-+		/*
-+		 * Record the overflow even when no event is bound to the
-+		 * counter: the bit is cleared here either way, and
-+		 * riscv_iommu_pmu_process_pending() simply finds nothing to do.
-+		 */
-+		for_each_set_bit(idx, ovf_bitmap, RISCV_IOMMU_HPM_COUNTER_NUM) {
-+			riscv_iommu_pmu_clear_ovf(pmu, idx);
-+			set_bit(idx, pmu->ovf_pending);
-+		}
-+	}
-+
-+	/* Clear performance monitoring interrupt pending bit */
-+	writel_relaxed(RISCV_IOMMU_IPSR_PMIP, pmu->reg + RISCV_IOMMU_REG_IPSR);
-+
-+	riscv_iommu_pmu_start_all(pmu, inhibit);
-+
-+	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+}
-+
-+/*
-+ * ovf_pending is consumed into a local copy under the lock rather than walked
-+ * in place: that keeps the iteration off shared state, and makes each acked
-+ * overflow processed exactly once even when this runs twice. The latter is
-+ * possible because irq_work_single() clears IRQ_WORK_PENDING before invoking
-+ * the callback, so a re-queue landing during the callback schedules it again.
-+ * A second run then only sees bits acked in the meantime; counters already
-+ * reprogrammed here are no longer in the bitmap.
-+ */
-+static void riscv_iommu_pmu_process_pending(struct riscv_iommu_pmu *pmu)
-+{
-+	DECLARE_BITMAP(pending, RISCV_IOMMU_HPM_COUNTER_NUM);
-+	unsigned long irqflags;
-+	u32 idx;
-+
-+	raw_spin_lock_irqsave(&pmu->lock, irqflags);
-+
-+	bitmap_copy(pending, pmu->ovf_pending, RISCV_IOMMU_HPM_COUNTER_NUM);
-+	bitmap_zero(pmu->ovf_pending, RISCV_IOMMU_HPM_COUNTER_NUM);
-+
-+	for_each_set_bit(idx, pending, RISCV_IOMMU_HPM_COUNTER_NUM) {
-+		struct perf_event *event = pmu->events[idx];
-+
-+		/*
-+		 * pmu->events[idx] only means the counter is allocated, not
-+		 * that it is counting. A counter which has not been started has
-+		 * no valid prev_count to compute a delta against, and one which
-+		 * has been stopped must not be reprogrammed here.
-+		 */
-+		if (event && !(event->hw.state & PERF_HES_STOPPED)) {
-+			riscv_iommu_pmu_update(event);
-+			riscv_iommu_pmu_set_period(event);
-+		}
-+	}
-+
-+	raw_spin_unlock_irqrestore(&pmu->lock, irqflags);
-+}
-+
-+static void riscv_iommu_pmu_work(struct irq_work *work)
-+{
-+	riscv_iommu_pmu_process_pending(container_of(work, struct riscv_iommu_pmu,
-+						     work));
-+}
-+
-+static irqreturn_t riscv_iommu_pmu_irq_handler(int irq, void *dev_id)
-+{
-+	struct riscv_iommu_pmu *pmu = (struct riscv_iommu_pmu *)dev_id;
-+	int target_cpu;
-+
-+	/* Check whether this interrupt is for PMU */
-+	if (!(readl_relaxed(pmu->reg + RISCV_IOMMU_REG_IPSR) & RISCV_IOMMU_IPSR_PMIP))
-+		return IRQ_NONE;
-+
-+	riscv_iommu_pmu_ack_overflow(pmu);
-+
-+	/*
-+	 * PCI MSI/MSI-X on IMSIC sets IRQCHIP_MOVE_DEFERRED, so
-+	 * irq_set_affinity() reports success while only recording the request,
-+	 * and the move is applied later, in interrupt context. Until then this
-+	 * can land on a CPU other than the one the events are bound to, where
-+	 * touching prev_count would race with riscv_iommu_pmu_read().
-+	 *
-+	 * The hardware is already acked above and the counters are running
-+	 * again, so hand the software update over to on_cpu. The irq_work is
-+	 * delivered by IPI and does not depend on the device interrupt in any
-+	 * way.
-+	 *
-+	 * If there is no CPU to defer to, on_cpu is unset and no event can be
-+	 * scheduled, so there is nothing to update: the pending bits stay set
-+	 * and are folded into a single delta by the next successful run.
-+	 */
-+	target_cpu = READ_ONCE(pmu->on_cpu);
-+	if (target_cpu == smp_processor_id())
-+		riscv_iommu_pmu_process_pending(pmu);
-+	else if (target_cpu >= 0 && cpu_online(target_cpu))
-+		irq_work_queue_on(&pmu->work, target_cpu);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static unsigned int riscv_iommu_pmu_get_irq_num(struct riscv_iommu_device *iommu)
-+{
-+	/* Reuse ICVEC.CIV mask for all interrupt vectors mapping */
-+	int vec = (iommu->icvec >> (RISCV_IOMMU_INTR_PM * 4)) & RISCV_IOMMU_ICVEC_CIV;
-+
-+	return iommu->irqs[vec];
-+}
-+
-+static int riscv_iommu_pmu_request_irq(struct auxiliary_device *auxdev,
-+				       struct riscv_iommu_device *iommu,
-+				       struct riscv_iommu_pmu *pmu)
-+{
-+	/*
-+	 * Bind the handler to the auxiliary device, which is the same devres
-+	 * scope that frees @pmu. Requesting it on the parent iommu device
-+	 * would keep the handler registered with a dangling dev_id once @pmu
-+	 * is freed, either on a later probe failure or on device removal.
-+	 *
-+	 * IRQF_SHARED is required because ICVEC maps the performance
-+	 * monitoring source onto one of the vectors the iommu driver already
-+	 * requested for its queues whenever fewer than RISCV_IOMMU_INTR_COUNT
-+	 * vectors are available. Both requesters have to agree on sharing, or
-+	 * this one is rejected with -EBUSY. IRQF_ONESHOT does not have to be
-+	 * matched by hand: devm_request_irq() adds IRQF_COND_ONESHOT, so this
-+	 * handler adopts whatever the first requester picked.
-+	 */
-+	return devm_request_irq(&auxdev->dev, pmu->irq, riscv_iommu_pmu_irq_handler,
-+				IRQF_SHARED | IRQF_NOBALANCING,
-+				dev_name(iommu->dev), pmu);
-+}
-+
-+static void riscv_iommu_pmu_flush_work(void *data)
-+{
-+	struct riscv_iommu_pmu *pmu = data;
-+
-+	irq_work_sync(&pmu->work);
-+}
-+
-+static void riscv_iommu_pmu_remove_cpuhp_instance(void *data)
-+{
-+	struct riscv_iommu_pmu *pmu = data;
-+
-+	cpuhp_state_remove_instance_nocalls(cpuhp_state, &pmu->node);
-+}
-+
-+static void riscv_iommu_pmu_do_unregister(void *data)
-+{
-+	struct riscv_iommu_pmu *pmu = data;
-+
-+	perf_pmu_unregister(&pmu->pmu);
-+}
-+
-+static int riscv_iommu_pmu_probe(struct auxiliary_device *auxdev,
-+				 const struct auxiliary_device_id *id)
-+{
-+	struct riscv_iommu_device *iommu_dev = dev_get_platdata(&auxdev->dev);
-+	struct riscv_iommu_pmu *iommu_pmu;
-+	void __iomem *addr;
-+	unsigned int idx;
-+	char *name;
-+	u32 inhibit;
-+	int ret;
-+
-+	iommu_pmu = devm_kzalloc(&auxdev->dev, sizeof(*iommu_pmu), GFP_KERNEL);
-+	if (!iommu_pmu)
-+		return -ENOMEM;
-+
-+	iommu_pmu->reg = iommu_dev->reg;
-+
-+	raw_spin_lock_init(&iommu_pmu->lock);
-+
-+	/*
-+	 * Which counters exist and how wide each one is are both
-+	 * hardware-implemented, detected by writing 1s and reading back which
-+	 * bits stuck.
-+	 *
-+	 * Section 6.22 defines each IOHPMCTR as an independent 64-bit WARL
-+	 * register, so neither the set of implemented counters nor their widths
-+	 * can be assumed uniform. Keep an implemented-counter bitmap and a
-+	 * per-counter mask rather than a count and one shared width: a
-+	 * consecutive index bound derived from a popcount would both hand out
-+	 * counters which do not exist and leave overflows of implemented
-+	 * counters above the bound unacknowledged, which makes pmip reassert
-+	 * forever.
-+	 *
-+	 * The per-counter masks are still assumed to be a contiguous run of
-+	 * bits starting at bit 0, which is what riscv_iommu_pmu_update() relies
-+	 * on when it masks the difference of two samples to handle wraparound.
-+	 *
-+	 * The specification requires a minimum of one programmable event
-+	 * counter besides the cycles counter when capabilities.HPM is 1, which
-+	 * is the condition under which this device is created. So a compliant
-+	 * implementation always provides at least two counters, and both
-+	 * IOHPMCYCLES and the first IOHPMCTR are always present. A readback
-+	 * which says otherwise is non-compliant hardware and is rejected rather
-+	 * than worked around.
-+	 */
-+	addr = iommu_pmu->reg + RISCV_IOMMU_REG_IOCOUNTINH;
-+	writel(RISCV_IOMMU_IOCOUNTINH_HPM, addr);
-+	inhibit = readl(addr);
-+	bitmap_from_arr32(iommu_pmu->implemented_counters, &inhibit,
-+			  RISCV_IOMMU_HPM_COUNTER_NUM);
-+
-+	/* Bit 63 of IOHPMCYCLES is the OF bit, not part of the counter */
-+	addr = iommu_pmu->reg + RISCV_IOMMU_REG_IOHPMCYCLES;
-+	riscv_iommu_pmu_writeq(RISCV_IOMMU_IOHPMCYCLES_COUNTER, addr);
-+	iommu_pmu->cntr_mask[RISCV_IOMMU_HPM_CYCLE_IDX] =
-+		riscv_iommu_pmu_readq(addr) & RISCV_IOMMU_IOHPMCYCLES_COUNTER;
-+	if (!iommu_pmu->cntr_mask[RISCV_IOMMU_HPM_CYCLE_IDX]) {
-+		dev_err(&auxdev->dev, "cycles counter is not implemented\n");
-+		return -ENODEV;
-+	}
-+
-+	/* Detect the width of each implemented event counter individually */
-+	idx = RISCV_IOMMU_HPM_CYCLE_IDX + 1;
-+	for_each_set_bit_from(idx, iommu_pmu->implemented_counters,
-+			      RISCV_IOMMU_HPM_COUNTER_NUM) {
-+		addr = iommu_pmu->reg + RISCV_IOMMU_REG_IOHPMCTR(idx);
-+		riscv_iommu_pmu_writeq(RISCV_IOMMU_IOHPMCTR_COUNTER, addr);
-+		iommu_pmu->cntr_mask[idx] = riscv_iommu_pmu_readq(addr);
-+
-+		/* A counter with no writable bits is not really there */
-+		if (!iommu_pmu->cntr_mask[idx])
-+			clear_bit(idx, iommu_pmu->implemented_counters);
-+	}
-+
-+	iommu_pmu->num_counters = bitmap_weight(iommu_pmu->implemented_counters,
-+						RISCV_IOMMU_HPM_COUNTER_NUM);
-+	if (iommu_pmu->num_counters < 2) {
-+		dev_err(&auxdev->dev, "hardware reports %u counter(s)\n",
-+			iommu_pmu->num_counters);
-+		return -ENODEV;
-+	}
-+
-+	bitmap_to_arr32(&iommu_pmu->inhibit_all, iommu_pmu->implemented_counters,
-+			RISCV_IOMMU_HPM_COUNTER_NUM);
-+
-+	iommu_pmu->pmu = (struct pmu) {
-+		.module		= THIS_MODULE,
-+		.parent		= &auxdev->dev,
-+		.task_ctx_nr	= perf_invalid_context,
-+		.event_init	= riscv_iommu_pmu_event_init,
-+		.add		= riscv_iommu_pmu_add,
-+		.del		= riscv_iommu_pmu_del,
-+		.start		= riscv_iommu_pmu_start,
-+		.stop		= riscv_iommu_pmu_stop,
-+		.read		= riscv_iommu_pmu_read,
-+		.attr_groups	= riscv_iommu_pmu_attr_grps,
-+		.capabilities	= PERF_PMU_CAP_NO_EXCLUDE,
-+	};
-+
-+	auxiliary_set_drvdata(auxdev, iommu_pmu);
-+
-+	name = devm_kasprintf(&auxdev->dev, GFP_KERNEL,
-+			      "riscv_iommu_pmu_%u", auxdev->id);
-+	if (!name) {
-+		dev_err(&auxdev->dev, "Failed to create name riscv_iommu_pmu_%u\n",
-+			auxdev->id);
-+		return -ENOMEM;
-+	}
-+
-+	iommu_pmu->numa_node = dev_to_node(iommu_dev->dev);
-+	iommu_pmu->irq = riscv_iommu_pmu_get_irq_num(iommu_dev);
-+
-+	/*
-+	 * IRQ_WORK_INIT_HARD, not IRQ_WORK_INIT: without IRQ_WORK_HARD_IRQ,
-+	 * irq_work_queue_on() puts the work on a lazy list to be run by a
-+	 * thread on PREEMPT_RT, which would lose the interrupts-disabled
-+	 * context that serialises it against ->read().
-+	 */
-+	iommu_pmu->work = IRQ_WORK_INIT_HARD(riscv_iommu_pmu_work);
-+
-+	/*
-+	 * Registered before the interrupt so that devres, which releases in
-+	 * reverse order, frees the interrupt first and only then waits for an
-+	 * in-flight work item.
-+	 */
-+	ret = devm_add_action_or_reset(&auxdev->dev, riscv_iommu_pmu_flush_work,
-+				       iommu_pmu);
-+	if (ret)
-+		return ret;
-+
-+	ret = riscv_iommu_pmu_request_irq(auxdev, iommu_dev, iommu_pmu);
-+	if (ret) {
-+		dev_err(&auxdev->dev, "Failed to request irq %s: %d\n", name, ret);
-+		return ret;
-+	}
-+
-+	/*
-+	 * Bind all events to the same cpu context to avoid race enabling.
-+	 * riscv_iommu_pmu_online_cpu() picks the CPU and sets the irq
-+	 * affinity for us once the instance is registered below.
-+	 */
-+	iommu_pmu->on_cpu = -1;
-+
-+	ret = cpuhp_state_add_instance(cpuhp_state, &iommu_pmu->node);
-+	if (ret) {
-+		dev_err(&auxdev->dev, "Failed to register hotplug %s: %d\n", name, ret);
-+		return ret;
-+	}
-+
-+	ret = perf_pmu_register(&iommu_pmu->pmu, name, -1);
-+	if (ret) {
-+		dev_err(&auxdev->dev, "Failed to register %s: %d\n", name, ret);
-+		cpuhp_state_remove_instance_nocalls(cpuhp_state, &iommu_pmu->node);
-+		return ret;
-+	}
-+
-+	/*
-+	 * Plain devm_add_action(), not _or_reset(): on failure the action must
-+	 * not run before the cpuhp instance is gone. _or_reset() would call
-+	 * perf_pmu_unregister() immediately, freeing the per-CPU contexts while
-+	 * the instance is still on the global cpuhp list, so a concurrent CPU
-+	 * offline could reach perf_pmu_migrate_context() through
-+	 * riscv_iommu_pmu_offline_cpu() and walk freed memory. Unwind here
-+	 * instead, in the same order as the unbind path below.
-+	 */
-+	ret = devm_add_action(&auxdev->dev, riscv_iommu_pmu_do_unregister,
-+			      iommu_pmu);
-+	if (ret) {
-+		cpuhp_state_remove_instance_nocalls(cpuhp_state, &iommu_pmu->node);
-+		perf_pmu_unregister(&iommu_pmu->pmu);
-+		return ret;
-+	}
-+
-+	/*
-+	 * Registered after do_unregister so it runs first (LIFO) on unbind:
-+	 * the cpuhp instance must be gone before perf_pmu_unregister() runs.
-+	 */
-+	ret = devm_add_action_or_reset(&auxdev->dev,
-+				       riscv_iommu_pmu_remove_cpuhp_instance,
-+				       iommu_pmu);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The PMU name only carries the aux dev id, not the iommu dev name, so
-+	 * find the iommu dev name here to map this PMU back to its iommu dev.
-+	 */
-+	dev_info(&auxdev->dev, "%s: Registered with %u counters (iommu %s)\n",
-+		 name, iommu_pmu->num_counters, dev_name(iommu_dev->dev));
-+
-+	return 0;
-+}
-+
-+static const struct auxiliary_device_id riscv_iommu_pmu_id_table[] = {
-+	{ .name = "riscv-iommu.pmu" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(auxiliary, riscv_iommu_pmu_id_table);
-+
-+static struct auxiliary_driver iommu_pmu_driver = {
-+	.driver = {
-+		.suppress_bind_attrs = true,
-+	},
-+	.probe		= riscv_iommu_pmu_probe,
-+	.id_table	= riscv_iommu_pmu_id_table,
-+};
-+
-+static int __init riscv_iommu_pmu_init(void)
-+{
-+	int ret;
-+
-+	cpuhp_state = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
-+					      "perf/riscv/iommu:online",
-+					      riscv_iommu_pmu_online_cpu,
-+					      riscv_iommu_pmu_offline_cpu);
-+	if (cpuhp_state < 0)
-+		return cpuhp_state;
-+
-+	ret = auxiliary_driver_register(&iommu_pmu_driver);
-+	if (ret)
-+		cpuhp_remove_multi_state(cpuhp_state);
-+
-+	return ret;
-+}
-+module_init(riscv_iommu_pmu_init);
-+
-+MODULE_DESCRIPTION("RISC-V IOMMU PMU");
-+MODULE_LICENSE("GPL");
 -- 
-2.43.7
+Alexey
 
