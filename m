@@ -1,70 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303530;
-	b=hxpPWjpVZoXKx8HGqzzN0zzDv+jWfoJ+XGOqH6uWECdqUu5e5Jmw/3+vArtb7c8yqn4o
-	 /3mUln6DlB8iDbtm4mIzq+5ybxGrZgYyf/6izF12iGRvogJLKsAv/EocA7ehhPZPFcVIT
-	 kXoOPmXfOTTGQPF5xDCTJxHjlUoSCH8uU1BFpAZhZ9qDX5kjuC1lVyiNTiWK16H7SZknA
-	 oOO59BDXjHg7J2L998zdG8IHJEoU93ucdwhVYH0jcTUuxGZ5mEB5N28m+ae5MMZfeoCwj
-	 DZZHKc2S4llyM7egDZIQ9PjRK0uM5xxNAL5nZneQj3B+TeGsoJVopV8WuU8I7+JvtXg==
+	t=1797304190;
+	b=C320yRwEm89zxXMoe61N4/4/OU7nmyknbJ4ktCoA9ECzpSHNG6Fw8E2NpoWPPy2p+Svi
+	 8xxYMxcArQDZW2S0rAan5jXdAIS00xxei4zu/l9DvwFnlPw4F+cxLoOWZNaURqVb4bp3I
+	 f6W7tcDTZHQIV2OiQXNIHMttIF5SmVaJlpmptWgh/6+ihtIhtK+oOMCoa0YLZoBg81SQj
+	 nLahs0D+g/2GAcD/86rD+ovrXrQrxkWK0BoV/lga5SE21Ho6Cs6rPY99TaubtMYEPsRtJ
+	 BE4HxzVnMVOHAjJpcdR12Ij83g4Qxm2cKw46vHa7/635zcX3aG0I2oUad46cEC/awIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303530;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ocaldKA1zy+jUhOKO7wvc0Q9Wx+dUoWZH85EepS4kAQ=;
-	b=fnQ5744Rjxqez8Jf9h663tSPwq46hfRDcY/lS67MO92guOC+tWunEMZR8UvEGbwl41ik
-	 ccbNplQLCAxhRo2mSkqsjSoGEvqdL4dAJ3djpYbeDIJ1AHogp90m/EBYp9+Dnh5XpLJXu
-	 AEHopzSigdIa29lNGoqtfyWZ/KfkJ0RWmKpLzBts+MfKcPM6Eh4rNRvczc3OdZQiYBLb2
-	 X8xc5WOnExNzD4UnTYalp1kpJ9MZTK/JxmIWawHYYCqvs9/+1OfRCfrPu+FYkuJFMmYnQ
-	 RgMhNQ/hFKId4Mb55CbIFlfmaEhpdQ1zAX2NcZMX02zDjj0ArnMh3GWTwkw+BV8UXhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304190;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zxucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=;
+	b=S4uPmnOnOA4m6bg4tRLB4BLuT+34cBh9cW3006ig050TSzWcTfYER5Tzic1oYTHspWMK
+	 bUaZC/cbIEG95zSwP4Au+pfzzDpNlagR7wi59/UgNDddcWmZLbpcuLEcSo//a1Cju1aBK
+	 g2sFp+hoKiNQ9dCLIm86FOhO01X12hCc8rEZ4HNCc9ED1yBVTJ7c0XdQRpIQbJwxRybJH
+	 hmFE43KBBKFqEavBg4aMDwlAeDknmFdpiZa7SflfdGf7+xJtL1NwYV7fMGvWlR7XJjUS+
+	 M/eQgFhE0eHpICqdug9FPqZ+SMX6RWmSCgyaIuNTQGbpjQBQlzBJHrfHOeAcOvsuM+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="MT/1kIPh";
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C9E3606A31F
-	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 02:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9E3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb3huaHz;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B3606A31D
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 03:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=MT/1kIPh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=MT/1kIPhLSyvuF9HjTRLzEa4ozyVbYdVDHi3K6mN+vVPiRi5Gd3koIE4HerJVoMp+PgItcW1/Z1Mw
-	 4ALIPZntlBpylmpXS1iD/bw6i7ll9dMJfw8NmAcpJP8pmFOsDmlksmrHpRuIRzToZdyjwB/LIq2GyQ
-	 xfbx329ZvGDYGB9A=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b20acddeed-fe99b;
-	Tue, 15 Dec 2026 10:58:38 +0800 (CST)
-X-RM-TRANSID:2ee56b20acddeed-fe99b
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from DESKTOP-3K8GUTQ (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b20acdd499-f85d0;
-	Tue, 15 Dec 2026 10:58:38 +0800 (CST)
-X-RM-TRANSID:2ee46b20acdd499-f85d0
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-To: joro@8bytes.org
-Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	heiko@sntech.de,
-	iommu@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iommu/rockchip: Fix device reference leak in rk_iommu_of_xlate()
-Date: Tue, 15 Dec 2026 10:58:36 +0800
-Message-ID: <20261215072000.1037-2-laixiangwu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <aw_c9oc_lkawuQQb@8bytes.org>
-References: <aw_c9oc_lkawuQQb@8bytes.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb3huaHz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zx
+	ucQxKV8/TYRJaYLRA9+ryNybyfR2GMeZNqi6Tg698=; b=Bb3huaHzkOhbGXb1p8
+	G5g8F2TNRleVjDG2vXvF4ceMXfD5ridRoWkbhv7/M5TSuHUNJ6MLyFoC6g84fP0g
+	TPjFZ/Plcmq2MMCv2mOwGKgG8EpDfCV4bMLvrGqCniyEko70zNJpIh8E7CiIiVr1
+	a4CgYGHc8+baoN7KAspOTB/6E=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3V6FbryBrWWIZPw--.43074S2;
+	Tue, 15 Dec 2026 11:09:16 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Yong Wu <yong.wu@mediatek.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: iommu@lists.linux.dev,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] iommu/mediatek-v1: clear m4u_dom before freeing domain
+Date: Tue, 15 Dec 2026 11:09:15 +0800
+Message-ID: <20261215030915.276361-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -74,34 +67,171 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3V6FbryBrWWIZPw--.43074S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtFWUGF1DAw17uF1xArW3GFg_yoWxJF13pF
+	WUGFsxtr4UJr18AFnrur47u34Fqrs2vFy7Ww15Kan3Wry3KryqkanrAFyFkFyIyrWxCw42
+	qr45CrZxur1jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jACztUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9x3leWsgr10jNwAA3b
 
-Hello Joerg,
+mtk_iommu_v1_domain_free() frees the page table and domain without
+clearing data->m4u_dom or synchronizing with mtk_iommu_v1_isr(), leaving
+a dangling pointer for fault interrupts.  It also dereferences
+dom->data for domains that were never finalized.  In addition,
+mtk_iommu_v1_attach_device() modifies and publishes data->m4u_dom
+without serialization across client devices sharing the IOMMU, and
+mtk_iommu_v1_resume() dereferences data->m4u_dom unconditionally.
 
-On Wed, 2 Dec 2026 09:56:40 +0100, Joerg Roedel wrote:
-> Skipping this in favour of
->
-> 	https://lore.kernel.org/all/ff3f2a5137ae91b5519ffef242837cc7a8abf87c.1796130963.git.robin.murphy@arm.com/
->
-> Also, this patch is not correctly formatted and does not apply using standard
-> git tooling.
+Add a mutex in struct mtk_iommu_v1_data to serialize
+mtk_iommu_v1_domain_finalise(), domain publication via
+smp_store_release(), resume register restore, and clearing of
+data->m4u_dom in mtk_iommu_v1_domain_free().  Call synchronize_irq()
+after clearing data->m4u_dom before freeing the page table and domain,
+and guard the ISR and free paths against NULL pointers.
 
-Understood, I'm withdrawing my v2.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-I've checked Robin's patch: it fixes the same reference in the same
-function, and his v2 rebases it for the devm_kzalloc_obj() conversion,
-which is what my v1 rebase was about as well.  Dropping the reference
-right after the of_find_device_by_node() lookup is also the cleaner
-shape, so nothing of mine is left to carry.
+Fixes: b17336c55d89 ("iommu/mediatek: add support for mtk iommu generation one HW")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+v1 -> v2:
+- Add mutex data->lock in struct mtk_iommu_v1_data to serialize
+  mtk_iommu_v1_domain_finalise(), data->m4u_dom publication via
+  smp_store_release(), resume restore, and teardown clearing.
+- Pair smp_load_acquire(&data->m4u_dom) in mtk_iommu_v1_isr() with
+  smp_store_release() in attach.
 
-  [PATCH v2] iommu/rockchip: Fix device reference leak in rk_iommu_of_xlate()
-  https://lore.kernel.org/all/20261202062923.1037-1-laixiangwu@cmss.chinamobile.com/
+v1: https://lore.kernel.org/r/20261212040240.44448-1-junlin_0118@163.com
+ drivers/iommu/mtk_iommu_v1.c | 49 +++++++++++++++++++++++++++---------
+ 1 file changed, 37 insertions(+), 12 deletions(-)
 
-Sorry for the formatting trouble with the v2, and thanks for the
-guidance.
+diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
+index 66df5bb67..6dd374a50 100644
+--- a/drivers/iommu/mtk_iommu_v1.c
++++ b/drivers/iommu/mtk_iommu_v1.c
+@@ -19,6 +19,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/of_platform.h>
+@@ -109,6 +110,8 @@ struct mtk_iommu_v1_data {
+ 	struct device			*dev;
+ 	struct clk			*bclk;
+ 	phys_addr_t			protect_base; /* protect memory base */
++	/* Serializes m4u_dom finalisation, resume, and teardown */
++	struct mutex			lock;
+ 	struct mtk_iommu_v1_domain	*m4u_dom;
+ 
+ 	struct iommu_device		iommu;
+@@ -204,7 +207,8 @@ static void mtk_iommu_v1_tlb_flush_range(struct mtk_iommu_v1_data *data,
+ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
+ {
+ 	struct mtk_iommu_v1_data *data = dev_id;
+-	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
++	/* Pairs with smp_store_release() in mtk_iommu_v1_attach_device() */
++	struct mtk_iommu_v1_domain *dom = smp_load_acquire(&data->m4u_dom);
+ 	u32 int_state, regval, fault_iova, fault_pa;
+ 	unsigned int fault_larb, fault_port;
+ 
+@@ -222,8 +226,8 @@ static irqreturn_t mtk_iommu_v1_isr(int irq, void *dev_id)
+ 	 * MTK v1 iommu HW could not determine whether the fault is read or
+ 	 * write fault, report as read fault.
+ 	 */
+-	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
+-			IOMMU_FAULT_READ))
++	if (!dom || report_iommu_fault(&dom->domain, data->dev, fault_iova,
++				       IOMMU_FAULT_READ))
+ 		dev_err_ratelimited(data->dev,
+ 			"fault type=0x%x iova=0x%x pa=0x%x larb=%d port=%d\n",
+ 			int_state, fault_iova, fault_pa,
+@@ -262,9 +266,9 @@ static void mtk_iommu_v1_config(struct mtk_iommu_v1_data *data,
+ 	}
+ }
+ 
+-static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data)
++static int mtk_iommu_v1_domain_finalise(struct mtk_iommu_v1_data *data,
++					struct mtk_iommu_v1_domain *dom)
+ {
+-	struct mtk_iommu_v1_domain *dom = data->m4u_dom;
+ 
+ 	spin_lock_init(&dom->pgtlock);
+ 
+@@ -298,9 +302,22 @@ static void mtk_iommu_v1_domain_free(struct iommu_domain *domain)
+ 	struct mtk_iommu_v1_domain *dom = to_mtk_domain(domain);
+ 	struct mtk_iommu_v1_data *data = dom->data;
+ 
+-	dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
+-			dom->pgt_va, dom->pgt_pa);
+-	kfree(to_mtk_domain(domain));
++	if (data) {
++		bool need_sync = false;
++
++		mutex_lock(&data->lock);
++		if (data->m4u_dom == dom) {
++			WRITE_ONCE(data->m4u_dom, NULL);
++			need_sync = true;
++		}
++		mutex_unlock(&data->lock);
++
++		if (need_sync)
++			synchronize_irq(data->irq);
++		dma_free_coherent(data->dev, M2701_IOMMU_PGT_SIZE,
++				  dom->pgt_va, dom->pgt_pa);
++	}
++	kfree(dom);
+ }
+ 
+ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
+@@ -317,14 +334,17 @@ static int mtk_iommu_v1_attach_device(struct iommu_domain *domain,
+ 	if (mtk_mapping->domain != domain)
+ 		return 0;
+ 
++	mutex_lock(&data->lock);
+ 	if (!data->m4u_dom) {
+-		data->m4u_dom = dom;
+-		ret = mtk_iommu_v1_domain_finalise(data);
++		ret = mtk_iommu_v1_domain_finalise(data, dom);
+ 		if (ret) {
+-			data->m4u_dom = NULL;
++			mutex_unlock(&data->lock);
+ 			return ret;
+ 		}
++		/* Publish domain after pgt_va/pgt_pa init for ISR readers */
++		smp_store_release(&data->m4u_dom, dom);
+ 	}
++	mutex_unlock(&data->lock);
+ 
+ 	mtk_iommu_v1_config(data, dev, true);
+ 	return 0;
+@@ -620,6 +640,7 @@ static int mtk_iommu_v1_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	data->dev = dev;
++	mutex_init(&data->lock);
+ 
+ 	/* Protect memory. HW will access here while translation fault.*/
+ 	protect = devm_kcalloc(dev, 2, MTK_PROTECT_PA_ALIGN,
+@@ -751,7 +772,11 @@ static int __maybe_unused mtk_iommu_v1_resume(struct device *dev)
+ 	struct mtk_iommu_v1_suspend_reg *reg = &data->reg;
+ 	void __iomem *base = data->base;
+ 
+-	writel_relaxed(data->m4u_dom->pgt_pa, base + REG_MMU_PT_BASE_ADDR);
++	mutex_lock(&data->lock);
++	if (data->m4u_dom)
++		writel_relaxed(data->m4u_dom->pgt_pa,
++			       base + REG_MMU_PT_BASE_ADDR);
++	mutex_unlock(&data->lock);
+ 	writel_relaxed(reg->standard_axi_mode,
+ 		       base + REG_MMU_STANDARD_AXI_MODE);
+ 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM);
 
-Best regards,
-Xiangwu Lai
-
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
