@@ -1,114 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797312012;
-	b=uraSN/GWPcy8mEXMwo560FEDBHmdcnfQxAm5uwb71wClcyQhcEdfXJ1aFuy5s3FwrFZS
-	 JA2tJkyLKDdgESvLyLnDUUQWWcDSkoSWPrXPqoQ267xGQegUemIpLru/f450G8wir+5m7
-	 Zt2s6yu6N44KchKLkO1vuJdgebdocE7sNHVK/+LzzCC9QwAg6GV0U2HKDFnMeVM4OaUhm
-	 GTMXKkpyxQxAOuelIesRVPeUkvyS5d62OwlCtiDiKrpXr4LsW9A8dCnyPwaPJRbKNw6S6
-	 HUmZWKqVV3ZB25oRfUNp4pLUf8blOcBUP4gEalVqu5dSVhf9wxxPU7Z3Qd5wqJyFRxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312012;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
-	b=5grZU1B6Hz0tBcPY4tEZrFy5pPQIxGW9gIcVDKovvVb/gvZuGx8ZCGmY0cuYqGZM466U
-	 Zwf4RdTNEXVqyNUWr0veqfvUMZBkJp7LpLjP67Aw8MzbgSfaFHMYVlDJErP+37XzkSH6Y
-	 LZSktPRHjSpJ/NxmKdHS3SnFKCIQurnNp1J0alZZ50qqXaVLpOSku3KmOO2K/CXwlsceT
-	 JMFIn6+n2PgcaVVf69oh0yYm+k8cf+rDf2ih/L4DR1o1G20E4KxFVN03Sb59WtzPLDayu
-	 +V5PSULN6lAYUmvlks9esGcpUiLtK9Zxs0U4JsUSahoN8rgjddIBrtlSadzknG7QDww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RYkEgvLm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.33
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010033.outbound.protection.outlook.com [52.101.85.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797313779;
+	b=Vxp8l6uZVpZ2c8xORU8VngIuSbGtUCbUYQ9pfDj+EoWG2LM5KwEjUWFyLIzphyI2CXuz
+	 xMhKBsKX1ZYhamhyyhSngN/7GiYz1ST9QbWu7oWdRKdeLHMuJTFSg/q/Q2VLB3SnyQB42
+	 ZSGM7J1OQi6WXqw1D/jBjSq0rNI7hDyGtRl9BtuaZkXWdA7jU5mRQcPsin4E64svWjyDH
+	 MnAeTmyFz8Qlmc8Eg9DRyGwoufrUfz2nKABSCXzWnQ9r7yL3abuvvJVwX4dS0g6mkZM53
+	 8BYThjK5pKiYzBEqGMQmrDBBFjGbalNcFZWZdsAl14D3VScIeFmwjeLKK8Zzy3Si2ZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313779;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DizuDRffC0nLVylGSHyU+1DZ7D6X0wn/78kMBLbVZMI=;
+	b=5EVKU81Yd14QNJGhInIavmGrMcZM2qm76tZapjoaJt2NW9mktowNKbCpDKU/bWTgRuw5
+	 DC/roSz/cZAYgcozk0oFNoKy1XKhLk9+OZxOaXWfYX5lQqKQ+73ZKnxVoWWsVwiEHMN2G
+	 uWwiIsdA7c0TLz23UaHSs4q3f5wFSGJ4qQVx3uPno4u1JMeItTLd6/zUXyVEl2oKmDq2a
+	 Tstd7cq4I4uXP+VdClEv/9KoY5d7SDd31JJh30jJ6QEGuhD1ko9050/1my5WSXZlwc8u0
+	 0pL9IY9OVN3B8g+6KnCFNBwQdAsef/ESxqqW6c3s7DMM+bm6nX2cz8ZHfjeTApUFoYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SI4EGm/h";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FA8606A31F;
-	Tue, 15 Dec 2026 05:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10FA8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622DA606A329
+	for <iommu@lists.linux.dev>; Tue, 15 Dec 2026 05:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622DA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RYkEgvLm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VJg5AwrWdKd4q4QS1apJtPmN4FqYaWp8fhTcjEGVRei9cq9tLqRihZpYzn6wzfuE40b63S3NAMHsaSwcsCPRVsmnfyKaYGMu5E3z9IDb7/iKru3RYjKAvaj92I/7/gwb31zbGW20beHg63l0NEqVT/AEsC6uU4aVU1MGxmHzvWC961duDor+S01UOV6ixnrVjwxTwUTsaGv8O2Jy3E0HBmwyQFyQVdXhKigbIOtctsrqpdwzHuJRX1BUbJbUxB2tME09aLp4Iyv07m0z+KZc7WNPC93hpAN0zUY4R9Q0O6aJkxtue+lXbNmpIQtMPx8oEeuVL0Dnm8+lUA8+I2c/Iw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
- b=DeKna4chQPJMF5vPSZiyhAnp5SfLDEbsNVe2nrZa/TWPfS7eduBbuJSBG09635gsFvJlajSChTJUF1OArlagZIrX0OOCGN+rNcbtnV3wfgCpq1biIM3o5usK4Uvx4iukNw6HxU8idwkdjdA5kSWGDg7mHiUAHieG/9Gdhpkn553I8BCIIypJVPChsja4gtG0UMajRb4mq9ezteWyYDQUBuzFGWEc2FN/bw9g4ePDQzWI7l1TeixwoF5QUetwK2OJ2KfHGccUFkeqKnOenY2vfQmyjhv7CwdXXCUbmhxluYvXq8IBELPwengbLXZLg94829mVuCF5+Dky+y8ySuDP+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
- b=RYkEgvLmz/yIJWMM+C7030+A5yod5frk7Mtgf5XlEbzGYMQoSmAIutY9qABRaBM4WiGMO35YjSX5eNxaTimMNp7GU2IumexMGWqyeOCGQ7gtpRXBJbRY64mjbfio3y5kqYG5mFZAuVb8SXksRv+AgTmFGq7+1iE7XUumPP9t2Y0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by SA6PPFB5FE90D78.namprd12.prod.outlook.com
- (2603:10b6:80f:fc04::fc7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 05:20:09 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 05:20:09 +0000
-Message-ID: <47abf12a-5aab-4125-a803-91a00e48187a@amd.com>
-Date: Tue, 15 Dec 2026 16:19:57 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference a
- device's TSM
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-14-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261125081121.379481-14-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0025.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:202::10) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI4EGm/h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797313778; x=1828849778;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=DizuDRffC0nLVylGSHyU+1DZ7D6X0wn/78kMBLbVZMI=;
+  b=SI4EGm/hluNQYe36AuoAga1znHR27wHEn/F/oXT0iBB3hrEO3m7FSyiI
+   nONpYjJTVzMvUipcktjU7MiD6LWiB8x0AP5MttZ96iSONQgHtiDwyN+Oj
+   1Ysu7HFsLiXbLSZRzX1Lst5ZGgAGS56pIMLwQW0ng0tUqaz4nDP11kEQT
+   7S33nXYo6WCjERJIHaSHPsO9woqqTVoDbP4T5NQbGZ/0TEWjhid5IlHsB
+   n2IYdlRYz1Arpr2oUiQKKho2pJY0JFo53pkdDDBWVzXSfvSh5naHiQkCI
+   5FX3dphwA5Cm0Jj6m/t3OqfQCz3lQaKTYlPtkR0k+wpST2HISldJYww2Z
+   g==;
+X-CSE-ConnectionGUID: oLFvtysIQO2jwXM1pZw1GQ==
+X-CSE-MsgGUID: lT1mNvG3QKuaDaTEO/x6vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6353742"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="6353742"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 21:49:37 -0800
+X-CSE-ConnectionGUID: 5muH8MLzQjGUGTSw6lQ/Gw==
+X-CSE-MsgGUID: uHchPUUxQiSUp1ZaO5qMLA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="16966068"
+Received: from allen-box.sh.intel.com ([10.239.48.101])
+  by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 21:49:36 -0800
+From: Lu Baolu <baolu.lu@linux.intel.com>
+To: iommu@lists.linux.dev
+Cc: Kevin Tian <kevin.tian@intel.com>,
+	Peter Nouza <pe3cek@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-kernel@vger.kernel.org,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/1] iommu/vt-d: Share RMRRs among functions of a root-bus PCI device
+Date: Tue, 15 Dec 2026 13:36:23 +0800
+Message-ID: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -118,274 +81,117 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|SA6PPFB5FE90D78:EE_
-X-MS-Office365-Filtering-Correlation-Id: db926650-d2e5-4d65-7b59-08df5a6b1621
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261102130727099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|261022075727099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	JIfsi1XHNUtfrTEN61InXV1yT1Bw6Eg7q9+QnfMWnNR8Yx/Qryyw4czp49KkEO+TX359pvY2knIlB13ZfUMtM2TWr+svu19L1JMNh/hEF8X7lbV9Bf7LGL4pL27OSwpTGomx8rzhXO1qVocBebijBgL5yFhiEYEty4Zm3Ioold9PMeZe4BAjFGcxDIM5pdSXU7icSfWUAGb1B9S1CXz9EWCzqXQyg9P1sfy3T+deR+7lDw2c53IaT4SqRJv0WWm/H6WzWJC8eYAoNtIVUSmpLX2Oqf6ial83a7S8X2FaSc5TL6Lfr8oB9T8UEYMwIE9Ez16F2G54GFa/mtbiI7QqZ0PFhIjxesMaDHFw+C2TMjzoQUrY2FYc/4Berr9OFbB0G0dWkhUe+1MvFY+dYYbQAdfjNipx+eq14dQy47aCdrHDIWz26omSOSTwfq1sDZ9krOpUQv1yNukSKBRHOYydz/rgf8qxQaCWBfPOj6DJqoFEuPXdHFGJ71dD2rkHxHfHPjicI0Xsr9oFdq1o07bZrGonB4xb1IveBswAk10fXwFjDLkWUU81ThamVvAgg8rA5MsN/pZvJIt09fGX9Pg/jpp6RJ6CAKTdlIBKd2D80XNxwT/P7Op/PUEDU/XZIt6XWc/YxymvbxQn5k5JODu96QX2YieQt4zZoN0KF8Se3FE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261022075727099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?K0JGbE9ub3EzZStpUHZGSDdXdDV1anpoYTJYaVBKVDNPR1J2bnV0SSt6Z1h1?=
- =?utf-8?B?Ui9kVkc3U3J4dktrWHdMb1c5aU5jY3RqVVNQOGRubkdPTGZtSWRreWxnQTdv?=
- =?utf-8?B?TXcyT2UvYmliY3JqQ0l0UEY2cVFqcTB6MnIrU0dkeldSeUtLTE81MlZ3Z0Uz?=
- =?utf-8?B?aCtOeUxJdDhaVE1TYkdER1lRSU1jYmFTUWpCbEhiWnpkQ0tOTDJ0K0Jla3Jz?=
- =?utf-8?B?QjBjMFFOR281dWUzKzhTTllNamRWU3NMa2RCK0RXcGNCNTJVMWpLa1N1cXR2?=
- =?utf-8?B?NG1WS0JtTmdNb3ZGV2hYc1k2Sk02TlhxQWFreDU5SFYrTWpkWWRXZXNabWhx?=
- =?utf-8?B?cDA2MFQ0S2svMGhGS2F2Y3JER3NNaXU0ZlYvakpIWkMwOUM5LzFLTW9xY2Nv?=
- =?utf-8?B?d2txdC9WMmo1a2tqTWg0dDl6M3N6MkN3bFU3TUNUd2tHZTZKMXhPOHQyK2Q2?=
- =?utf-8?B?d3QxS0pFVEo3ZkVZMnZOSHQ4bFJuQzVMU1dHeG5ZK09KdVRIaHB6dTVXajVr?=
- =?utf-8?B?VnVxYWN4bUtHbVJyc3VIbU8ycmdLanE4OTVxUFltYzI5ZkYzVGpPckhLWDNq?=
- =?utf-8?B?REdKdnNrbDRmWnkzNVh0ZlBrZjdLZGpGMDVsMTNmb09nRXZhMUpjeGs4SHlI?=
- =?utf-8?B?SXVxTGVVbEo4UkE5VXpvZ216c0pnMHYrSFBnWUk1MlJMOG95WFFtUUVGQytV?=
- =?utf-8?B?MEJvVld3MEdyUFJESGx0c2ErOHpnU1d5aWRzUzRLd3o2ckk4cHc3RjBBNGFy?=
- =?utf-8?B?a0xSS3Q4NCtJZ3cyalE4RTI2MEYyK3VsVXdwS3MxYUw3bVNRWGtFMEo2Z3VH?=
- =?utf-8?B?V1Y5Qmpvcys4bGs2R0VxVWY1VkxicVE2NkVSTm9FWE1pbzNhaEhWY2Z2M1Rm?=
- =?utf-8?B?RURsTE1EZkZ1dVg3Z2ZGZStsdy9BcnB5SGtxVHA3UDFSelRQdjJucUx4OHRp?=
- =?utf-8?B?U0t1akN4R1ZUb0RVNTkwanNoMHZrOXViNzZrdEZneW5Fc2Y3YzV2dkNpSmpz?=
- =?utf-8?B?Qlo5REx6SmVrRUk1NnBUbmIwQW1ETUpoamNiMElGSEpNMW5jNHl4bjdPNno2?=
- =?utf-8?B?NGo3Z29BN0lQUTZoV29CRk5iR0l1QUY4Qjlza2EwVjlJdWgxUUxMdVVPN0M1?=
- =?utf-8?B?S2xRWkxPRXBnNUovZnpuRHhFV0lvV1ZzWmZxTjg3YSs0M3NxQVp0Si9sNkh6?=
- =?utf-8?B?YXdMZnJ3ZVVEMUtlRVhFYVZKQ3BudG5LZUNvZ3FHNVlRSTRoS2pWTVMwWDh4?=
- =?utf-8?B?RXFFcFc0ajNuWHdoczBaYXZ4aVFjRnF4UElFZlBzT2ZhYnJFS3hHYVJJVEZE?=
- =?utf-8?B?K2lWa0l2dTU5Y0hyWG1DOGc5akZjMnVBK2dWSGpmMjdVcGFvcGZENlZMSTJR?=
- =?utf-8?B?aGVQSFNPYzB1cXRacHp3R1NJaDZWV2xkeG9ZODJqYk5iWjVIaDlHaEt2MEVD?=
- =?utf-8?B?cFZMcWdhVTRTYWtGUmFaRXY2UnQxNTdSSnEyampZU3ZJRHRIT3hTZDVzaDVy?=
- =?utf-8?B?cEdLYUVPSmVUVGtpWWFVM2ltaWEyTDN2cTU3VE8wM3MxZlVEQnJPbHBOWnlw?=
- =?utf-8?B?ajUvUXRWK2pnZjN1UkxyMkpmb0RSS1FKbys2ZzJHK0pHd00xd2tvcVBFR0o5?=
- =?utf-8?B?aXM1TFNQSkQwalVhTy9vZTRsNjJNVW0vTUYxWndBNnVtRjJ5THV2WVBUemI5?=
- =?utf-8?B?WG1sMVdwU3BSYWVnS2N2R1dXcmZkdEhabGsyOHNMMTYxWXluZkdjaFZvcFcx?=
- =?utf-8?B?bVFYanpJWjF5cUdZVk1oVUZ5NUdBdlVjbHd0cmJWUkNtVHpSVDB3cnlWN1dT?=
- =?utf-8?B?L1pPQlNYSVRyb2JXNG9vZU1OVXMzaVdjZTZqR3dISXg3YWtTSlZXblZKc0xD?=
- =?utf-8?B?SmdiYVl2YzgrZXlMVHRUejhVbERhemlqZWpPQmZ6OG1PQit3Z0ZJWmxTbmYv?=
- =?utf-8?B?UklSNGxiRHpRdjFlSHpqdFNkT1BtNHIwSGJ5aHZVcXYrR1RMUUp0ZnY3QzhN?=
- =?utf-8?B?N1dXRTg4NnlIUjRtSm51d0dhMUt1NGNMMnY0a3YyNjBlVmd6WmZza1V4elFP?=
- =?utf-8?B?eVZ5VUVzTWRrMEZoMTRsZy80bUhFaThnZjJucHpNOUw0ZGFCb042OXh2VTMx?=
- =?utf-8?B?QSt1dTlGMFZDckR3MjViM1lRZGRpdVB0QXRKT3dXZG1XZXBnempkckxmaWlQ?=
- =?utf-8?B?R3hkbWdrYStLU2pXWXlTYVkvNWMwWjVjUjd6STRjTzJ0OHdpSjFwZGY4UmxW?=
- =?utf-8?B?bjB6bk9Zb3pONk51dG56Wkh6eWdyV3pHeFdzY3dVMEo0US9RVWVpd0xESU9j?=
- =?utf-8?B?dTZ5VCtGK3JRaXVGTUg4azJJQ01ldXZYU2RCSkRDWTh6c3MydzV3Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: db926650-d2e5-4d65-7b59-08df5a6b1621
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 05:20:09.0801
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YjwqUf0Y7EhTzV45QGYx/6gffEu6Jp6ZTJKZu6Um8l7kVkgEHuFnZC91CNPOoxUV/oJgLmK3vVovjroPf/5YQA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PPFB5FE90D78
+Content-Transfer-Encoding: 8bit
 
-On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> Add tsm_get_device() to find and reference the TSM attached to a device,
-> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
-> under pci_tsm_rwsem and acquire TSM device and backend module
-> references. Return NULL when no TSM is attached and an error if the
-> module cannot be pinned.
-> 
-> Add tsm_put_device() to release the device reference before the module
-> reference, since the final device put may call into the backend module.
-> 
-> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
-> module implementing its callbacks.
-> 
-> Following patch lets IOMMUFD use vIOMMU operations implemented by the
-> selected device's TSM. vIOMMU allocation must look up that TSM to find
-> its operations. The vIOMMU keeps the TSM device and module references
-> until it is destroyed, so the TSM allocation cannot be freed and its
-> callback code cannot be unloaded while the vIOMMU can still call it.
-Out of curiosity - is a real bug seen on ARM or general improvement?
+On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
+device on the root bus with only two functions, both conventional PCI
+functions without a PCIe or ACS capability:
 
-At the moment in my tree as long as IOMMUFD holds KVM - tsm_unregister() won't be called (unless QEMU does KVM-device-add after IOMMUFD-bind-to-VFIO) so in practice this new referencing does not help anything.
+  pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI endpoint
+  pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI endpoint
+  pci 0000:00:1f.0: Adding to iommu group 10
+  pci 0000:00:1f.2: Adding to iommu group 10
 
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
->   drivers/pci/tsm.c                | 19 +++++++++++++++++++
->   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
->   include/linux/pci-tsm.h          | 10 ++++++++++
->   include/linux/tsm.h              | 19 +++++++++++++++++++
->   5 files changed, 81 insertions(+)
-> 
-> diff --git a/drivers/crypto/ccp/sev-dev-tsm.c b/drivers/crypto/ccp/sev-dev-tsm.c
-> index 46f2539d2d5a..45f2995c3e4d 100644
-> --- a/drivers/crypto/ccp/sev-dev-tsm.c
-> +++ b/drivers/crypto/ccp/sev-dev-tsm.c
-> @@ -340,6 +340,7 @@ static void dsm_disconnect(struct pci_dev *pdev)
->   }
->   
->   static struct pci_tsm_ops sev_tsm_ops = {
-> +	.owner = THIS_MODULE,
->   	.probe = dsm_probe,
->   	.remove = dsm_remove,
->   	.connect = dsm_connect,
-> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
-> index ddff81554372..88e88fc9aec6 100644
-> --- a/drivers/pci/tsm.c
-> +++ b/drivers/pci/tsm.c
-> @@ -9,6 +9,7 @@
->   #define dev_fmt(fmt) "PCI/TSM: " fmt
->   
->   #include <linux/bitfield.h>
-> +#include <linux/module.h>
->   #include <linux/pci.h>
->   #include <linux/pci-doe.h>
->   #include <linux/pci-tsm.h>
-> @@ -35,6 +36,24 @@ static const struct pci_tsm_ops *to_pci_tsm_ops(struct pci_tsm *tsm)
->   	return tsm->tsm_dev->pci_ops;
->   }
->   
-> +struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev)
-> +{
-> +	const struct pci_tsm_ops *ops;
-> +	struct tsm_dev *tsm_dev;
-> +
-> +	guard(rwsem_read)(&pci_tsm_rwsem);
-> +	if (!pdev->tsm)
-> +		return NULL;
-> +
-> +	tsm_dev = pdev->tsm->tsm_dev;
-> +	ops = tsm_dev->pci_ops;
-> +	if (!try_module_get(ops->owner))
-> +		return ERR_PTR(-ENODEV);
-> +	get_device(&tsm_dev->dev);
+The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
+not isolated from each other and share IOMMU group 10 and its default
+DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
+device scope lists only 00:1f.2.
 
-18/18 ditches most of it, looks like some of this patch can be just dropped, pretty much? Thanks,
+The default DMA domain is initialized by iommu_dma_init_domain() for
+the first device of the group, 00:1f.0, and only that device's reserved
+regions are carved out of the IOVA space. As a result, the RMRR range
+stays allocatable although it is identity mapped in the domain. AHCI
+then gets IOVAs inside the RMRR, which shows up as
 
+  DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
 
-> +	return tsm_dev;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_get_device);
-> +
->   static inline bool is_dsm(struct pci_dev *pdev)
->   {
->   	return pdev->tsm && pdev->tsm->dsm_dev == pdev;
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index bf09bb4546de..4f735c628ec3 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
->   };
->   static DEFINE_IDA(tsm_ida);
->   
-> +/**
-> + * tsm_get_device() - Pin the TSM attached to a device
-> + * @dev: device whose TSM is to be pinned
-> + *
-> + * A successful lookup takes a TSM device reference and pins the backend
-> + * module. Release both with tsm_put_device(). The TSM must remain registered
-> + * while the module is pinned.
-> + * Return: NULL if no TSM is attached, an error if the module
-> + * cannot be pinned, or the TSM device associated with the pinned backend.
-> + */
-> +struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	if (!dev_is_pci(dev))
-> +		return NULL;
-> +
-> +	return pci_tsm_get_device(to_pci_dev(dev));
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_get_device);
-> +
-> +void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +	struct module *owner;
-> +
-> +	if (!tsm_dev)
-> +		return;
-> +
-> +	owner = tsm_dev->pci_ops->owner;
-> +	put_device(&tsm_dev->dev);
-> +	module_put(owner);
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_put_device);
-> +
->   static int match_id(struct device *dev, const void *data)
->   {
->   	struct tsm_dev *tsm_dev = container_of(dev, struct tsm_dev, dev);
-> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
-> index e6fe099f2cc9..6e31faa2c36c 100644
-> --- a/include/linux/pci-tsm.h
-> +++ b/include/linux/pci-tsm.h
-> @@ -4,6 +4,7 @@
->   #include <linux/mutex.h>
->   #include <linux/pci.h>
->   
-> +struct module;
->   struct pci_tsm;
->   struct tsm_dev;
->   
-> @@ -15,12 +16,15 @@ struct tsm_dev;
->    * @devsec_ops: Lock, unlock, and interrogate the security state of the
->    *		function via the platform TSM (typically virtual function
->    *		operations).
-> + * @owner: Module implementing the PCI TSM operations
->    *
->    * This operations are mutually exclusive either a tsm_dev instance
->    * manages physical link properties or it manages function security
->    * states like TDISP lock/unlock.
->    */
->   struct pci_tsm_ops {
-> +	struct module *owner;
-> +
->   	/*
->   	 * struct pci_tsm_link_ops - Manage physical link and the TSM/DSM session
->   	 * @probe: establish context with the TSM (allocate / wrap 'struct
-> @@ -143,6 +147,7 @@ int pci_tsm_doe_transfer(struct pci_dev *pdev, u8 type, const void *req,
->   			 size_t req_sz, void *resp, size_t resp_sz);
->   int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
->   void pci_tsm_context_put(struct pci_dev *pdev);
-> +struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev);
->   #else
->   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
->   {
-> @@ -152,6 +157,11 @@ static inline void pci_tsm_unregister(struct tsm_dev *tsm_dev)
->   {
->   }
->   
-> +static inline struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev)
-> +{
-> +	return NULL;
-> +}
-> +
->   static inline int
->   pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
->   {
-> diff --git a/include/linux/tsm.h b/include/linux/tsm.h
-> index 19dedf971f14..dc03b2e38eaf 100644
-> --- a/include/linux/tsm.h
-> +++ b/include/linux/tsm.h
-> @@ -124,4 +124,23 @@ int tsm_report_unregister(const struct tsm_report_ops *ops);
->   struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *ops);
->   void tsm_unregister(struct tsm_dev *tsm_dev);
->   struct tsm_dev *find_tsm_dev(int id);
-> +
-> +#ifdef CONFIG_TSM
-> +struct tsm_dev *tsm_get_device(struct device *dev);
-> +void tsm_put_device(struct tsm_dev *tsm_dev);
-> +#else
-> +static inline struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	return NULL;
-> +}
-> +
-> +static inline void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +}
-> +#endif
-> +
-> +DEFINE_FREE(tsm_put_device, struct tsm_dev *,
-> +	if (!IS_ERR_OR_NULL(_T))
-> +		tsm_put_device(_T))
-> +
->   #endif /* __TSM_H */
+on older kernels, and as failed FPDMA commands with "Emask 0x40
+(internal error)" on newer ones, with silent data corruption under
+write load in both cases.
 
+intel_iommu_get_resv_regions() already reports RMRRs for every device
+downstream of a PCI bridge. Do the same for the functions of a
+multi-function device on the root bus that share an IOMMU group, and
+hence the default domain, so that whichever function initializes the
+domain reserves the RMRR. Compare the IOMMU groups rather than test
+ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
+scopes are walked under rcu_read_lock().
+
+This covers devices present at boot, where bus_iommu_probe() adds all
+group members before setting up the default domain. Handling
+late-joining devices dynamically attaching to an already initialized
+domain will be addressed separately in the core.
+
+Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu ops")
+Cc: stable@vger.kernel.org
+Reported-by: Peter Nouza <pe3cek@gmail.com>
+Closes: https://lore.kernel.org/r/CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221713
+Suggested-by: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+---
+ drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 5a2e705a2f2e..058f2108688d 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -409,6 +409,29 @@ is_downstream_to_pci_bridge(struct device *dev, struct device *bridge)
+ 	return false;
+ }
+ 
++static bool is_root_bus_func_sibling(struct device *dev, struct device *rmrr_dev)
++{
++	struct pci_dev *pdev, *rmrr_pdev;
++
++	if (!dev_is_pci(dev) || !dev_is_pci(rmrr_dev))
++		return false;
++
++	pdev = to_pci_dev(dev);
++	rmrr_pdev = to_pci_dev(rmrr_dev);
++
++	if (!pci_is_root_bus(pdev->bus) || pdev->bus != rmrr_pdev->bus ||
++	    PCI_SLOT(pdev->devfn) != PCI_SLOT(rmrr_pdev->devfn))
++		return false;
++
++	/*
++	 * Compare groups rather than test ACS, as ACS quirks may sleep under
++	 * rcu_read_lock(). At boot, all group members are probed before the
++	 * default domain is set up.
++	 */
++	return dev->iommu_group &&
++	       dev->iommu_group == READ_ONCE(rmrr_dev->iommu_group);
++}
++
+ static bool quirk_ioat_snb_local_iommu(struct pci_dev *pdev)
+ {
+ 	struct dmar_drhd_unit *drhd;
+@@ -3533,17 +3556,21 @@ static void intel_iommu_get_resv_regions(struct device *device,
+ 	for_each_rmrr_units(rmrr) {
+ 		for_each_active_dev_scope(rmrr->devices, rmrr->devices_cnt,
+ 					  i, i_dev) {
++			struct device *type_dev = device;
+ 			struct iommu_resv_region *resv;
+ 			enum iommu_resv_type type;
+ 			size_t length;
+ 
+ 			if (i_dev != device &&
+-			    !is_downstream_to_pci_bridge(device, i_dev))
+-				continue;
++			    !is_downstream_to_pci_bridge(device, i_dev)) {
++				if (!is_root_bus_func_sibling(device, i_dev))
++					continue;
++				type_dev = i_dev;
++			}
+ 
+ 			length = rmrr->end_address - rmrr->base_address + 1;
+ 
+-			type = device_rmrr_is_relaxable(device) ?
++			type = device_rmrr_is_relaxable(type_dev) ?
+ 				IOMMU_RESV_DIRECT_RELAXABLE : IOMMU_RESV_DIRECT;
+ 
+ 			resv = iommu_alloc_resv_region(rmrr->base_address,
 -- 
-Alexey
+2.53.0
 
