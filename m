@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453509;
-	b=TyyuZ6PHzWX61CXZBLacyvQRRFXl6/lMZ0LB0ad+15dzsFpIrSjEaAsGujlw4pvqSBbU
-	 KajsXe61ErbIH1E5ihBxWcmwYrQ/YrcBTjQuFKJZS1q2CQ8oPupeFRw4Ovt2zIw8OJktP
-	 WmFuCZgH+J3d0RpLS7Dvp4SDQNilfyrGGyF2SAl5qoc8gq7hZ9/i0mDXcQC5gNAd1lA0W
-	 Q6jnTirw5VqvwOTdrJGFEtL1S0fS55LyynRFUkaQQ7FGS9W9rMmbgp1CnYSMO3xOVk/WZ
-	 0LhMhckcVqvDuTmOZ6/pI+lTZ/nfY+gAmbdNMHrrV1ToFYFUWD8/FyPl+FhXEw9TyGQ==
+	t=1797458322;
+	b=h99N/QGRnwMl/1KXoetTI5pyUD7qm5O1+qgjXaYqbFRkg+buONZQQWCOQw0uG2f1zHX6
+	 cn35Cuos3AkEY4Al1Ob6+bi2V7vDSyzyhiqfZ8yDN8r9m4fuT5x/nFlvx98UUEgZJAzp/
+	 Z/ldP/6JA89xdZalf/lYldzFULYRGD7Kd9xMJd8HWnx69R+nMLeWDSM452Rc+P4dhzs54
+	 dH6YHcdsaknFd/hNksQC+fF8da4kTJSEfXBkq7+y+d2Mh1M7pTEUgwhIvzf9+dTVNLpRF
+	 /gDlMvkTSL1SrukbKrRHYIFy/lUo9fTU6sg1Ej8tEkCYpXEmBZQBz44KiDdcAP+ilow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453509;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OFXkjyN5GVQ3EYu+IpLzeRGSvhMM+oBb9O/vRHfzwAA=;
-	b=cryQDlZbgk8Vt3I8dvJCYJpO1G03kuAnPkmyKvxWBH9Gu/N4icBQKa/h+54CVzDdkTls
-	 FoEgAkdawpOFefrhqL0119mSkvLo9gZe9POTotv0Zd6KMzVcjeFepCzPGqb9kbzQuuCnm
-	 2D1rQfBiq5DW1FJz1BlBUpPCzDxEwip6I/28/rTrQkYGmJnB3mMC+OKKQpXyUV8B+ikVs
-	 yO4DFTFKql4MvA9qMOHt7KkAI/pq7IRh3nwmEJjN9SLq9ZR/78eJae00FmOtSX6swyjgr
-	 yRzuE0uDm/day7mzAwiynemmov3VoROO6I8MzuH6wqyUuYx11RpiuwuO2JqRJHRaCHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458322;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ovc9TE1RlKvItlI8jxN0Sr2itQEt2Bq61zE2ZTrhdqM=;
+	b=q1ByNmARv00Jx+o0avOqnL6arevUPkHTiFr8G3tGxtPb73oyd3oG7gMuIXQ6qfaSR2zR
+	 U7ZBIya1huqAGIffEbfN/L2giimeU1Fi46tHytJmxz01A6OYQLFaC6xps/e4Wv6ulFHSL
+	 F2B7fuAW7DI2H/Ms6DbBqBAZemg9FCdwGVYaJhY+PRWfXFWwOhJltc/lQl7GBTAOackl4
+	 jnNuJo8sfVWYYPdRd+2mYCp/uVz2DDMDRuB2gFuMnxG1Vs91gkVFAK1Ye7ruS7x12Og0G
+	 uzXTXA6HMBvesPfL+TNJfUgiq5UhOy1f5SpfEcixwhuLLKkVsSRo2ORfKIxJ/KOtTyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkR2f1+m;
-	arc=none smtp.remote-ip=91.218.175.17
-Received: from mta0.migadu.com (out-17.mta0.migadu.com [91.218.175.17])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hb6eBxPm;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06B4606A690
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 20:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D06B4606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF07606A31D
+	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 21:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkR2f1+m
-X-Envelope-To: iommu@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OP10HXQwqEsV4jhm1xX7tvWAAA9gwvXO5mOyjwbgru4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797453506; v=1; x=1798058306;
- b=mkR2f1+mHWbiGoHAvIsUK8qLaAr5PkTQWlt68a4YcWMArMJG9fZNzkH0k+3RY9JnRO5ffZCS
- 9XYfs+TOgiIAVXZbFYn6IatHEWyItKVFhZifUfWcO3RDSS+zb+adVoPBRkFhUPUmE4DRGIs8oys
- sn3URN9u18xI6iJPH12T1l7U=
-X-Envelope-To: iommu@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 044c7ea2608035c2;
-	Wed, 16 Dec 2026 20:38:26 +0000
-X-Mizu-Trace-ID: 044c7ea2608035c2
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0484ce15-9225-4dd8-9336-6ff1baebd1ef@linux.dev>
-Date: Wed, 16 Dec 2026 12:38:22 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hb6eBxPm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797458321; x=1828994321;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Ovc9TE1RlKvItlI8jxN0Sr2itQEt2Bq61zE2ZTrhdqM=;
+  b=hb6eBxPm00xN47GfTuDBCAMYfiyy2b6un6NJq0zHLg7AubsfxOBXbx5J
+   fGQCSVL95PRfjYxC7CB6AFm7Ue/rZK4tWJmEWfbPRKChSitugHy4JBIcF
+   NUHzhrYssNRQfZU4hilcV0FR9ah8RMlpqwFJ7crdE5ohdLZttvRDJpJNk
+   aIpjY44vEDFNX4J1srVVd4lLlKI8mCFQGfG18NhMX5pnhVh/85ED2+hYW
+   +3f1+rZFfgVQ8N/6kimeo2AEnIQPSbE9B+xnP4f60oZ+MSK34UEXr9wMM
+   j6lCehWFNTUpzaOOWZtAIg+isW/3nGCz+QLugNunuTbuYW3q3AGhKfqCA
+   Q==;
+X-CSE-ConnectionGUID: 5KhsNdXbQmqrnHurqnzGZQ==
+X-CSE-MsgGUID: L4FcJ1klT/qoI+86pEQRXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6569625"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6569625"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:58:40 -0800
+X-CSE-ConnectionGUID: ckpXyFnRSaaj29NzZQ0Oig==
+X-CSE-MsgGUID: i+0kXT1IQIihQ37Rzd8/jQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17236942"
+Received: from dut4463arlhx.fm.intel.com ([10.105.10.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:58:40 -0800
+From: Stuart Summers <stuart.summers@intel.com>
+To: 
+Cc: intel-xe@lists.freedesktop.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com,
+	alan.previn.teres.alexis@intel.com,
+	fei.yang@intel.com,
+	anoop.c.vijay@intel.com,
+	riana.tauro@intel.com,
+	matthew.d.roper@intel.com,
+	matthew.brost@intel.com,
+	Stuart Summers <stuart.summers@intel.com>
+Subject: [PATCH 0/3] Work around 52-bit limitation in CRI media
+Date: Wed, 16 Dec 2026 21:58:37 +0000
+Message-ID: <20261216215837.89235-5-stuart.summers@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -58,135 +89,132 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
- sizing
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>, Will Deacon <will@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- =?UTF-8?B?UGV0ciBUZXNhxZnDrWs=?= <ptesarik@suse.com>
-References: <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
- <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
- <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
- <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
- <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
- <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
- <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Casting a bit of a wide net on the review here since this workaround
+is now touching a few things in the IOMMU subsystem. More details
+on the overall series below. Let me know if there are any questions
+or concerns here.
 
-On 12/16/26 12:22 AM, Kohei Enju wrote:
-> On 12/14 12:19, Atish Patra wrote:
->> On 11/27/26 12:32 AM, Kohei Enju wrote:
->>> On 11/12 15:43, Aneesh Kumar K.V wrote:
->>>> Kohei Enju <enju.kohei@fujitsu.com> writes:
->>>>
->>>>> Hi Aneesh,
->>>>>
->>>>> On 11/01 09:47, Aneesh Kumar K.V wrote:
->>>>> [...]
->>>>>>> Hi Aneesh,
->>>>>>>
->>>>    [ ... 35 lines skipped ... ]
->>>>
->>>>> Overall, I would prefer the dynamic sizing approach. However, I believe
->>>>> the initial pool size still matters.
->>>>>
->>>>> Also, as Catalin pointed out earlier in the following message:
->>>>>
->>>>>       https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
->>>>>
->>>>> the arm64 adjustment also reduces the target size used for dynamic
->>>>> pool allocation, since both the initial pool and dynamic allocation
->>>>> currently use default_nslabs.
->>>>>
->>>>> I am testing the patch below to decouple the initial pool size from the
->>>>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
->>>>> callers that only want to reduce the initial allocation, while keeping
->>>>> the existing swiotlb_adjust_size() semantics for callers that want to
->>>>> adjust both sizes.
->>>>>
->>>> Should we instead update the logic so that reducing the swiotlb size
->>>> leaves the dynamic allocation size unchanged, while increasing it also
->>>> bumps the dynamic allocation size?
->>> Sorry for the late response.
->>>
->>> That makes sense for the arm64 and RISC-V cases. However, for
->>> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
->>> sure whether we also want to preserve the dynamic allocation target when
->>> reducing the initial pool size.
->>>
->>> Do we want that change on Octeon too? If not, I'd prefer a separate API
->>> so that we can preserve the existing behavior and explicitly update only
->>> the callers that need to reduce the initial pool size independently of
->>> the dynamic allocation target.
->> I tested both approaches on Nvidia Grace hardware for pKVM guests with 1G/2G
->> with ACPI.
-> Hi Atish,
->
-> Thanks for testing both approaches.
->
->> It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the
->> below warning still appears 3-4 times as the virtio-block keeps using the
->> default
->> pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the
->> workqueue.
->>
->> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 512
->> (slots), used 481 (slots)
->> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), total
->> 1024 (slots), used 929 (slots)
-> When the existing pools cannot satisfy a mapping, SWIOTLB queues the
-> worker and also tries to allocate a transient pool for that request.
-> The warning means that the DMA mapping failed on that attempt, but it
-> doesn't tell us whether the block I/O ultimately failed. Were the
-> warnings the only symptom, or did you also see I/O errors or noticeable
-> boot delays?
-Warnings are only symptoms and confusing. Since these are smaller 
-VMs(1G2/2G, 2vcpu), I did not
-see any noticeable boot delays.
+Previous revision is here: https://patchwork.freedesktop.org/series/181705/
 
-I/O error or boot failure only happens if SWIOTLB_DYNAMIC is not 
-specified or the swiotlb size is not specified in the command line 
-argument.
+Individual commits have the detail of the workaround. Essentially
+we are now disabling media by default on CRI devices to give a more
+consistent user experience given that media can only be used in
+specific configurations. To enable, there is certain criteria
+that must be met, but essentially this means host addresses above
+46 bits must be translated down to within 46 bits before being
+sent into the media IP. Compute GT address width is kept at 52 bits
+where possible. If the KMD cannot guarantee this, media is disabled.
 
->> Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall or
->> subsys_initcall) just for confidential guests (mem->cc_shared)
->> to avoid these spurious warnings ? Any other mechanism would do as well.
-> I think the initial pool size is still an open question. My earlier
-> proposal was to let arm64 reduce the initial allocation without also
-> reducing the target size for dynamic allocations. That lets us tune the
-> two independently, but it doesn't tell us how much space we need for
-> early boot I/O.
->
-> I'd be reluctant to trigger an early allocation based on mem->cc_shared
-> alone. As Will pointed out in the earlier sizing discussion [1], some
-> guests may never use the default pool. If the warnings were the only
-> symptom, I'd prefer to keep the on-demand behavior.
+Where the IOMMU comes in to play here, we are relying on the IOMMU
+to translate down to 46 bits for us and determining this with
+use_dma_iommu(). Sashiko correctly called out that we can
+hit a p2p case where a device with higher than 46 bits can be
+added to the same PCI switch and the p2pdma sg list imported
+in a device driver can forward an address that is essentially
+invalid for the peer device.
 
-Understood. So how about kicking the dynamic allocation on that first 
-mapping in a CC guest, instead of waiting for the pool to fill?
-I think restricted DMA pools never set can_grow so all devices in the 
-bounce through a restricted pool.
-But this doesn't close the race between usage and allocation fully but 
-narrow down significantly.
+I'm doing two things to solve this here - the first is in the
+xe driver, in our sg buffer object allocation, I'm walking the
+list and ensuring everything requested fits. This will at least
+allow the device to work here. Then in a separate patch I'm adding
+similar functionality to the p2pdma driver itself to prevent
+forwarding these addresses (top patch in the series). This is
+where I'm hoping to get feedback.
 
-If that is not feasible as well, we should document this behavior for 
-pKVM guests with
-ACPI boot so that other users are aware of it ?
+I'm hoping we can merge these first two patches early if there is
+concern about the approach in p2pdma and I'll follow up with the
+core subsystem separately. This also will allow us to more easily
+add these changes to the various backport kernels supported for
+CRI.
 
-> [1] https://lore.kernel.org/all/asYiOgskwi8JYLe_@willie-the-truck/
->
-> Thanks,
-> Kohei
->
->> Happy to test it in our setup whatever approach is agreed upon.
->>
->>> Thanks,
->>> Kohei
+I tested this on a Xeon based CRI that was seeing the original
+issue and confirmed this is no longer present with the workaround
+and the appropriate changes in the IFWI.
+
+The series overall was codeveloped with claude opus 5.5.
+
+v2: Addressed the review feedback from Rodrigo and Sashiko.
+    I decided to go with an upleveled macro for the architecture
+    physical limit.
+    Using the GMD ID instead of the media_gt structure to
+    determine media presence now.
+    Moved a few of the logs from xe_info to xe_dbg. I had
+    them mistakenly as info for debugging, but no need to
+    spam here.
+    I didn't remove the module parameter for now. I know
+    there is still some ongoing discussion there. I'd like
+    to conclude on that before making any changes.
+    Retested all the basic cases here on a 52-bit system
+    that was previously hitting the issue and it isn't
+    reproducible.
+v3: Address more review feedback from Rodrigo and Sashiko.
+    For the max physical address, I'm using iomem_resource.end
+    and checking for the encryption bits now as recommended
+    by Sashiko. This should ensure we are covered here over
+    the previous macro.
+    Handle the invalid parameter flag from the gfsp response
+    message.
+    Still keeping the module parameter while that discussion
+    concludes on the first series revision...
+v4: More sashiko feedback addressed.
+    Dropped the modparam patch after some internal discussion.
+    This required moving the configfs for the gt_types_allowed
+    around a bit to support the CRI defaults.
+v5: Address more sashiko review feedback:
+    - Send ATS disable on teardown to re-enable media so it
+      doesn't get stuck behind an SBR.
+    - Reorder some of the error logging so it shows up consistently
+      on VF and PF.
+    - Send media disable on every resume now just to simplify the
+      code without the need for extra documentation on the expected
+      FW/HW behavior.
+v6: More sashiko feedback... The most interesting change here is
+    a move to use the use_dma_iommu() function over the previous
+    "device uses the IOMMU" check. The main reason I was avoiding
+    this previously is because of a worry about using an inline
+    function from the iommu driver, even though it is available
+    from the header. I don't think the corner cases Sashiko was
+    bringing up were really valid for CRI, but just to avoid
+    those cases in the potential future we do need them, going
+    with this approach for now.
+v7: Use the correct WA number and split the change for MEDIA_VER == 0
+    from the engine fuse check into it's own patch.
+    Also now send the media ATS disable system controller message
+    on teardown for a best effort to re-enable media for the next
+    driver load.
+v8: Cover case where a device on the same PCI switch has a higher
+    address width than 46 bits.
+
+Stuart Summers (3):
+  drm/xe: Only set up media interrupts on the primary GT when media
+    exists
+  drm/xe: Work around media 52-bit limitation on CRI
+  PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
+
+ block/blk-mq-dma.c                            |  16 +-
+ drivers/dma-buf/dma-buf-mapping.c             |   9 +-
+ drivers/gpu/drm/xe/xe_bo.c                    |  36 +++
+ drivers/gpu/drm/xe/xe_configfs.c              |  59 +++-
+ drivers/gpu/drm/xe/xe_configfs.h              |   4 +-
+ drivers/gpu/drm/xe/xe_device.c                |  26 ++
+ drivers/gpu/drm/xe/xe_device.h                |   1 +
+ drivers/gpu/drm/xe/xe_device_types.h          |   2 +
+ drivers/gpu/drm/xe/xe_device_wa_oob.rules     |   1 +
+ drivers/gpu/drm/xe/xe_irq.c                   |  26 +-
+ drivers/gpu/drm/xe/xe_pci.c                   | 100 ++++++-
+ drivers/gpu/drm/xe/xe_pm.c                    |  17 +-
+ drivers/gpu/drm/xe/xe_sysctrl.c               | 251 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sysctrl.h               |   3 +
+ drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  35 +++
+ drivers/gpu/drm/xe/xe_sysctrl_types.h         |   6 +
+ drivers/iommu/dma-iommu.c                     |  16 +-
+ include/linux/pci-p2pdma.h                    |  19 +-
+ kernel/dma/direct.c                           |   6 +-
+ mm/hmm.c                                      |   6 +-
+ 20 files changed, 588 insertions(+), 51 deletions(-)
+
+-- 
+2.43.0
+
