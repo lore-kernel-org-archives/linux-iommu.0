@@ -1,94 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410138;
-	b=kopZW3SMsfhuCbwhYA9Xv+yMZTfLuNSzDMGqAUm5pbAu8SfgxaqIaJs+/59kkyVWBFmQ
-	 pAEyLOKxZRusNWcBTZ0ciA1dXMuXUst6mH9qiPrW2FcRH3mxCLbgvzUul0pKjFQQ5vx1z
-	 ESj4EgYCFB0ioQGbinQKul7V+wp41Ho3q3dr0+xz96Yr2euHIxrHy58p5G+aWu1+wPKoX
-	 sNrMeHlCWJuIqVAS20/CwieWjk8ssa1Rnkk3m6Le4VDmiBouktq+sQnN/nKAfHdCsSmbC
-	 5yVZd2oQxnZe3kanL/xcm4IyvxIgYUu90bB93o0Hn0/KID3VOos4UcK3HRD6J9mc4ug==
+	t=1797411790;
+	b=TvmXqVga4uZ4Nr0U8YX49KVB8/WYkW/SN/V/Y4LoydGSumyWfR4bnkfjHlg0PksM1fOK
+	 fmY+Yy7gC3/5T0Km2CzaSqwKI6rQCrhSkuQX0gdmfnqcKVQTTT7mctzwsmf51fCobaGM3
+	 VQtW/ADR7EKSbftGCbHtaRQvxi4rFQkwI9fVWnYa8k+cAVVIEgaS8fTgULryooij3+HCD
+	 4LysP7xLXp/QZThDwlmppF0Bn5WPSALeLTiXkG5x3wWfgI085juKbqjuOpy4AZ1qjhljF
+	 0G5mg/APbTdc1DGpFc/BFuh3WQ8SdREFj+1l9p8du5kFvWTjd+RKYxY8LAnlj0Dlg7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410138;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
-	b=rec+zJ91q8HOzgIxxbAVlA44ONVE9Xe8AU9v8yyJxEI8JX12WEEiyZP23I9RPcReLa6l
-	 WDEZ7qxgJjhEwT/4KK/Jie2WISwuuuAjn5yovohf1UxaVFhj6BQBje/2BtMbJdopCnSMu
-	 +6Uh/Xx5vbx4gAEfGk18dKbTRmBoUEbMxl1Gfzo3/nqNJjHyX8/4rMmG/FmjM9rydlv6c
-	 +HfqqhZwwkYI9I5AzcW9aggQOBfKbjdS2rDEqYjgh+ED4mnP5sNV/iQr2Mlpt16FG/mgF
-	 LhWDQdBpf3s3wsq1m3YuTbZiRUQy6TdMc+FG8uQcHs3sO5jG/DKTFsZRLzWpFnIVJJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=kt06A0MH+qfG9ZvKxjypQZh5+ddUmNw+wBhAmL1WFHU=;
+	b=bS7azp7tArDqgseyAkc4VzMAxBE3WWvc+H1IeKbTkRfiDp36UYpuEZd7moNOGIFk5EJ0
+	 HTfG6Wb/wdQ+DsnmOPqgsc59J1irGZgB/6CUACr9lDvuRqtD17ARwE2dVx0c1+Sw2mqHy
+	 wRfPKAyiY1C94XW6ZtbSQBVGd0jIBq40Cgske0I94RZ/C3YPix2Xpbfmz22sMVii8fXf/
+	 hVIopvM/lhSU7sws5aAvlqOAYX7JqILo0s/TYzcLCuolc9+iACXQCZgfu1nrDym5aKEUN
+	 96BKoCbGtNWZm82fJUyaYL583XtTQUatz+n3Ssy/uOr8dKvtfFgduUbUtmgRw+c6NSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=r6dq5k95;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388F606A31F;
-	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00873606A31F
+	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 09:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00873606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
-	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410137;
-	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
-	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
-	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
-	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
-	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
-	 L8mumdMkc6o3A==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-Date: Wed, 16 Dec 2026 14:05:19 +0530
-Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=r6dq5k95
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c566b9e2899so133635866b.0
+        for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 01:03:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797411787; x=1798016587; darn=lists.linux.dev;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kt06A0MH+qfG9ZvKxjypQZh5+ddUmNw+wBhAmL1WFHU=;
+        b=r6dq5k95PtQ21F70Z86lxALw+1brsiXUm2W7lZQa7jtL36ttAvPvHr/X6F34SXAXh0
+         2DCnEkSxVYYa4ifugiaIwHCp97AUPtw8B4nohuCtoJCf3HF0vBMG6/aHCiGgT1ofdbvy
+         TpeRdIXjtGUKBt7CFpLX+L5f+4LxPt9dLxz9V6KlBUklcywjk251vzDWjMrWpNVtbqp1
+         Kk92Dh2A6f5QZjU05IooCCK8ya08jr3jrME/oFvxiDaCeviSSBTwp/9IbHUiMYidnjeK
+         VtZAD5/SW2DSkSluzXHFo/HUvS3/GyqtnH854igPF8qXx8lufO8d39O9SNKlpm3gqo3+
+         MNuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797411787; x=1798016587;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kt06A0MH+qfG9ZvKxjypQZh5+ddUmNw+wBhAmL1WFHU=;
+        b=DFP+qJMN7ooVo/ymOfx2yPV8qUZrAdd7MyxwAYxJ328LNGgHQ7jPd8wAOrkVqP/Ycx
+         cVavFbx9WDz+VP14QOquLvGpszhthFLYC8RV/4cxPCvbN2QTN0fbv635bWNTMm0Qb+pl
+         JnpLdbOvMxwaHCUcUvlR3ACwWSIEG7W8BF2twbDn0txZJ4J3uCW31+RRgvPu69Gehpuy
+         AGtIzrCSIzrQr5bww3YkeMlEl2nG/FPiCEle1YXf0Fw0yZ/pjHPIocMeXhpfr17YLHMC
+         xEvFkN64p0RfaRFetMu6EKovN9KVSyjhbTduyoeun6tbUH1lRXgvraBLkmnk4FqXUTQJ
+         Iabw==
+X-Forwarded-Encrypted: i=1; AL+hErG+/1kTf2Oi80aE72amrLFSr4UEg55sHjyXGSEvfdEqYJGQ49hbA1FrekkbdVFfY5fDevkw7A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG0hcLhHV0y01ZEK9NXXdY2vYtf1l3PIZDXmPg8yG+eEQqkYJlL
+	iJGCNlwt1FMbJfCzBWlhBJYw/ZPhEKhNp478VRtbjQO9N97cTM/63RIpFDv4SbS1m0g=
+X-Gm-Gg: AZFdTZfq75X8qhmsp7OA0IYOQ5qV9dK7pgtjB099D49UzKx8QumAXqqOixzpVAHDIJd
+	sCbLzFPsRe1lSVZFI3zJlZuhnk5I9cf5vILelahH/25X2wkX0PFW4mAEO7KXDxXPqVM6Ak8mdna
+	ZYwnRyfugg21ZjaYa3rh/dUDEMs4zp4+prQL+lkVmiEX3QzPQhS4DnpjldG3mV3VxSG9E5tm4yw
+	f/Qn2IdvrmgoYeVv9dIw/z9B2XGVw+gQoAgk5Ux0GgPCFsK48TT9vAe1EGAICIWWCGauB38B+aM
+	9OVbyTPTTpRwauk7CalQwBW0FUUC2+ET2m9DOt0Q8uislYxnIy/iQMzx0A0TqjlL1jehRE/RjGZ
+	GwqZSnI7+qDCkB+hIwgODvwZS1H2D8lZi/eEwnuYaFWHC396myy1QiBL+HFg1XY+dSiFwJsg1Qp
+	ctYgyjbdSlv6OgG/qfoAGLm1fr6vnXO/x19Jl9Ct2ubmCz3EqfOGYW+pharbwlkfuM2OxKG4Y71
+	1+Ww2B6RUDybHklUMrcrsCfsMuW4bxUl5HGb/jnsyDgndlZHjLiIkpmshsfwBpJ9jTojHqN5hb3
+	s5KBrT0RfarFiGRoY8XYylq17QE1ZUY5qKnZdv7NGvuM2SSNKfrqe0MkXAfoIBxVJCWOozCgh+/
+	YvcSMlaOvus+2eOuhrreQgZMOmvSuGq3B1zsXFoGH
+X-Received: by 2002:a17:906:4fce:b0:c51:9ab1:d1e8 with SMTP id a640c23a62f3a-c566e626aa7mr188778566b.47.1797411787100;
+        Wed, 16 Dec 2026 01:03:07 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90830sm61102066b.14.2026.12.16.01.03.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:03:06 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -97,127 +88,98 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 10:03:06 +0100
+Message-Id: <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
+Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
+ instances on MSM8974
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Luca Weiss" <luca.weiss@fairphone.com>,
+ =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>, "Dmitry
+ Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel (AMD)"
+ <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
+ <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
+ <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com> <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com> <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
+In-Reply-To: <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
 
-Borislav Petkov <bp@alien8.de> writes:
+On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
+> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
+>> On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
+>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+>>>
+>>>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GP=
+U,
+>>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
+>>>
+>>> Hi Dmitry,
+>>>
+>>> sorry to barge in but I just wanted to let you know that I=C2=A0
+>>> gave this series a try on the Motorola Moto X 2014 (victara,
+>>> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
+>>> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
+>>> GENPD_FLAG_NO_STAY_ON".
+>>>
+>>> Display (command mode panel) works through the MDP IOMMU. The GPU
+>>> works too: the Sailfish OS compositor renders on freedreno (Mesa
+>>> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
+>>> on FP2. I tried 3D acceleration, and it works without issues.
+>>
+>> Could you please share your kernel branch, .config and kernel cmdline?
+>>
+>> Even trying on exactly v7.3-rc7 with the changes I hit the same issue
+>>
+>> [   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_=
+fw [msm]] loaded qcom/a330_pm4.fw from new location
+>> [   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_=
+fw [msm]] loaded qcom/a330_pfp.fw from new location
+>> [   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting=
+ to drain ringbuffer 0 rptr/wptr =3D 20/12
+>> (and then many many kernel errors on screen, but USB is already dead
+>> apparently)
+>>
+>> I'm essentially on a branch with these commits:
+>>
+>>
+>> * ARM: dts: qcom: msm8974: add MDSS reset
+>> * clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
+>>
+>> * dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
+>> * iommu: arm-smmu: add global register definitions used by the QSMMU
+>> * iommu: qcom_iommu: extract context bank programming into a helper
+>> * iommu: qcom_iommu: support the short-descriptor pagetable format
+>> * iommu: qcom_iommu: handle the SMMU global register space
+>> * iommu: qcom_iommu: support non-TZ-managed instances
+>> * iommu: qcom_iommu: restore context bank state after power collapse
+>> * iommu: qcom_iommu: halt the micro-MMU while programming context banks
+>> * iommu: qcom_iommu: allow faulting transactions to terminate
+>> * iommu: qcom_iommu: program BFP (prefetch) settings
+>> * iommu: qcom_iommu: add the MSM8974 instances
+>> * ARM: dts: qcom: msm8974: add the IOMMUs
+>>
+>> Kernel cmdline being "cma=3D256m console=3Dtty0"
+>>
+>> @Dmitry: I still need to try your suggestion... didn't have much time
+>> for this platform lately :(
+>
+> Quick self-update: tried with this diff that I made a while ago and it
+> works much much better! When starting up kmscube there's still a hang
+> but after it works.
 
-> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
->> Clear the final mapping after __set_memory_enc_dec() succeeds.
->> Conversion may change the contents, so zeroing must follow the
->> successful transition. This applies to the common x86 wrapper, including
->> when no encryption change is needed.
->> 
->> Cc: Dave Hansen <dave.hansen@linux.intel.com>
->> Cc: Andy Lutomirski <luto@kernel.org>
->> Cc: Peter Zijlstra <peterz@infradead.org>
->> Cc: Thomas Gleixner <tglx@kernel.org>
->> Cc: Ingo Molnar <mingo@redhat.com>
->> Cc: Borislav Petkov <bp@alien8.de>
->> Cc: x86@kernel.org
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->>  1 file changed, 11 insertions(+), 1 deletion(-)
->> 
->> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
->> index 2aea3c72dd75..17379586093e 100644
->> --- a/arch/x86/mm/pat/set_memory.c
->> +++ b/arch/x86/mm/pat/set_memory.c
->> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->>  
->>  int set_memory_decrypted(unsigned long addr, int numpages)
->>  {
->> -	return __set_memory_enc_dec(addr, numpages, false);
->> +	int ret = __set_memory_enc_dec(addr, numpages, false);
->> +
->> +	/*
->> +	 * Firmware may scrub pages with nonzero values during private-to-shared
->> +	 * conversion.
->
-> Which firmware? Where?
->
+So I tried a bit more now, just oxili_gdsc is not enough but ".flags =3D
+ALWAYS_ON," for oxilicx_gdsc (which also keeps oxili_gdsc on since
+that's the parent) is what's making it work (with that initial hang, but
+still)!
 
-I meant the CoCo firmware stack. As you can see from the existing x86
-callers that need zeroed memory, they do memset() after a
-private-to-shared conversion because the conversion can modify the
-contents.
+Dmitry, any clue what a proper fix would be?
 
-
->
->>	 * Clear the final shared mapping after the transition so
->> +	 * that callers receive zeroed memory.
->> +	 */
->> +	if (!ret)
->> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
->
-> So I looked.
->
-> Lemme see if I understand it correctly:
->
-> "Zero memory at the point required by each arm64 sharing implementation."
-> - that sounds like some ARM requirement.
->
-> So you're adding alloc_cc_shared() and basically making it a rule that if some
-> sort of memory encryption is in use, then memory should always be zeroed.
-> I fail to find an explanation why, maybe there is one.
->
-> Oh and caller should be careful not to zero it twice.
->
-> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-> a good place to unconditionally clear memory - the name is fitting </irony>
-> - so let's do it there. You're basically dancing around a bad choice
-> - something I've been trying to explain so many times already - by toggling
->  the GFP flags.
->
-> Dunno, I would've done the straight-forward thing:
->
-> void *alloc_cc_shared_node(int nid, gfp_t gfp
->
-> ...
->
-> 	if (encrypted && cc_make_shared(addr, size)) {
-> 		...
-> 	}
->
-> 	if (gfp &= __GFP_ZERO)
-> 		memset()
->
-> That's it. Plain and simple. Clear the memory when the caller requests it.
->
-
-
-But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
-
->
-> No hijacking of existing interfaces, no adding of a _nozero() new ones.
-> Setting memory to decrypted did not really have anything to do with clearing
-> that memory.
->
-> But maybe I'm missing an aspect and this needs to be that unnecessarily
-> confusing for some reason.
->
-
-From the SME host memory encryption point of view, I agree that there is
-no requirement for zeroing, and we are overloading that API.
-
-For pKVM, memory needs to be scrubbed before sharing to avoid exposing
-private data to the host. For other CoCo implementations, a page that
-was zeroed before conversion may not remain zeroed afterwards, because
-the conversion can modify its contents. Callers needing zero-filled
-shared memory therefore need a memset() after conversion.
-
-The conclusion from the earlier discussion was that the API converting
-memory from private to shared state would also ensure that the memory is
-zeroed on return. Having this clear guarantee lets callers in different
-parts of the code avoid doing memset() multiple times. The architecture
-backend handles zeroing at the appropriate point in the conversion.
-
-As I mentioned in the other email thread, I can switch this to
-arch_cc_make_shared() for CoCo private-to-shared conversions and leave
-set_memory_decrypted() untouched.
-
-Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
-zeroing guarantee and using that for CoCo private-to-shared conversion?
-
--aneesh
+Regards
+Luca
