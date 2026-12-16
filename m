@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434600;
-	b=qnkx/RAHlZgo5ySX9m+mL+KVHn3H5sivc5EGG8TV7/BN1sW38EdIC257iknjApLIS/Uf
-	 SCY35/+6xsIJazVBRjRFNCXVTe6VcQ8LXa8uEcFgHfDdo1dHIiC/dle7HT+5yZLTa+SzT
-	 1uvIay3GR7XjZvGJnM6pYpaL5qszxhr5xKlm2thgHoBRONTNRN9x0jDnrg2ovSa4PqACW
-	 CZL3HT6OimDnquGryBFRIbMb9QWHEfzkN7+EcjRlg/d7znZe7gy7uMzcE5rIZpi/UGzWB
-	 Ytw73kVTTwi9ffQxV+AVrchD4y3CO5SgRqX2WmhX08Fk5aG2QSj7NODLeIW/4GyXh+A==
+	t=1797437183;
+	b=XIvGUInsGbGyGMxqArBNlk5JdlrLybGvKPbVXAHYii3FjrdBCTOdpm8Qncg6A9+EJxDo
+	 7iWvqWfFcmMy+dklKjd0CMSHtKlzWp4zktgH4hTTuLVBCNkhRO/TeeqvE1x0iJbL6WCLl
+	 wQoVYXSq5TFIU3WFACwL4VWM6hUiKjVN0W1/Ee47bWDOOnnoNhw014mHmUQQLPLCR5Ssr
+	 nLm1KgMSvY++JjzJZCMhalGE49wocBJiexuMHKfrYV+BMF+ycue8tO5pb/MGIEaqk5ko4
+	 BPKjxEPYXa8RFWADNphaDcvnjGnKaPu8ATl51uO0ObzZ5R/Eonrm8AUQOB/ZR8iCNjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
-	b=KMQM/FKhRu2q8TK3R7XZST9a4miGN2Px6CXTgvKSOzGUuq5gGJunrPM1RX7QbUI5h0wh
-	 sZ5aAkHcrhA6MgZ58CtmNoMhi2G0tjFcfOiz9FltNYfOLssgJk517FwlOjGiMmGHrkjPj
-	 KCvTkMeQYmkXJHcw/EOMjvzG9/ZbJ4IuTnQFTg7GqbjI7zUVHqKOYX/itdhCLQw6D7VKT
-	 nLnFwlzZSscY7IBbeL1LT7IyAgnl2PI2NkYIkyIwnBkS8l/9gRCIPZWdddoJfSrwtMBnZ
-	 2wvch4HDsdsDmQ4H4VDW+c4EDo5wonJv5Nq10wiw/4cNG5AxDaZYNvDlTUUsKb9Qe+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437183;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=U/JZLtrKjXK3VF4UQMl41xj50L2i88BIfD5iMk/nVB8=;
+	b=ILID7Hw5Y1J+PDrfHep78Ntg4XfnpGd1Mf3Blx6nGlpQiZbxYGf7PGYWKCJpmwBe3RTp
+	 ckZLBPc3RLmrhGhAB83I7Iwp/U9Kv1kn5IEdIx2Q21vH/DjNrdPcwq61hiEODed1Icm+L
+	 2l0IlN5/J+UGo1a+2DZ6bf1L9071B5PN8uMGlukSuJHUqIfoTmO1YpTZEVEONhptJ/JnI
+	 6z0nr0FIh5FZ+EbyWoGXJMxQhD1f39iLsCGjbjRmcT4YERjsncs1pWhlbKVS6C65sR+R/
+	 KECHru5Zv2lQfi6Ujjw6UwXc05/gXaiaHlXD1jzpnB25N36LRskqtVMH6PHQM4ps4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52E606A321;
-	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjlc95fU;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36252606A32D;
+	Wed, 16 Dec 2026 16:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36252606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B981F00936;
-	Wed, 16 Dec 2026 15:23:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434599;
-	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bbcoeae4dwNRImsGdhxN6dqpFl1KDjLUpzOG6+ZE5WR4x+G5pzSRHg+33pxSU5OI0
-	 j8iO5rU5lXynJ8NTnBldogLy6X+XJUWhDspvW6p1kqEDpLJHB5Uij5Vdz0nu7zqoj8
-	 i0OWBK3b2qQTW8W4nacVeBJIt4WfW318Cr904XRiQLEGh1y8++UiOWrYWeI7iv7fMJ
-	 rQmKVzQdS1QVZR5RwT5eXfCQQ2NFqtcUjZx38X1gEC1skogtlW8/Vqjgm6avqMwgn4
-	 vhzg29+fS6Cf+xjaeKPMIl3jK4twdz4lW9HfqWYiH8DcUQxFHWbopJxzYvV2stg25/
-	 ooGJFRQ6sErIg==
-Date: Wed, 16 Dec 2026 17:23:15 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
- interfaces
-Message-ID: <20261216152315.GL32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
- <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjlc95fU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7295D143D;
+	Wed, 16 Dec 2026 08:06:18 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9693A3F628;
+	Wed, 16 Dec 2026 08:06:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797437181; bh=eJtW1hE8oTgr5KY2fBOqnjnLCFWLjlkVAxCodQUD3oM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=rjlc95fUl6g+mt7UJvzS9qtNYyiL4p4xwjS2GFzJM7hCjHk1OMXo7W6Z066YH+Huh
+	 eFizP9+eNzHE3unTZTFn0NqwOOLxku1TFmlzbwGKyli3HA/XT35SMNmURa7LW0ZcJB
+	 cMwJYdRtqN3vB06qIwYaak8F+BnROb4ZVNLZu+OY=
+Message-ID: <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
+Date: Wed, 16 Dec 2026 16:06:12 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -102,69 +53,120 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
+ confidential vIOMMU
+To: Nicolin Chen <nicolinc@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: joro@8bytes.org, Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org,
+ Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
+ Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, driver-core@lists.linux.dev,
+ Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+ shameerali.kolothum.thodi@huawei.com
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
+ <179675319894.947151.6138163221081549696.b4-review@b4>
+ <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
+ <20261211203448.GA3108195@nvidia.com> <axx1rksrpuHf7Yg8@nvidia.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <axx1rksrpuHf7Yg8@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 11:55:00PM +1100, Alexey Kardashevskiy wrote:
-> On 3/12/26 23:03, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > An initrd must be able to authorize a blocked device after attestation and
-> > distinguish that permission from a successful driver binding. Existing bus
-> > authorization interfaces also need a way to grant access without bypassing
-> > the common policy.
-> > 
-> > Expose policy and active trust through sysfs, with shared authorization
-> > rules for bus callers. Authorizing a blocked device fixes the choice for
-> > its lifetime, so a failed probe cannot reopen the decision. Require boot
-> > opt-in for the new writable interface to preserve legacy attachment
-> > assumptions.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> > ---
-> >   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
-> >   MAINTAINERS                                   |   1 +
-> >   drivers/base/base.h                           |   2 +
-> >   drivers/base/core.c                           |  15 ++-
-> >   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
-> >   include/linux/device.h                        |   5 +
-> >   include/linux/device/trust.h                  |   3 +
-> >   7 files changed, 186 insertions(+), 1 deletion(-)
-
-<...>
-
-> > +/**
-> > + * device_trust_set_policy_locked - Request policy with the device locked
-> > + * @dev: registered device
-> > + * @policy: requested policy
-> > + *
-> > + * Apply the admission rules while the caller holds the device lock.
-> > + *
-> > + * Return: 0 on success, -EBUSY if the policy can no longer change, or
-> > + * -ENODEV if the device is being removed outside explicit unrestricted mode.
-> > + */
-> > +int device_trust_set_policy_locked(struct device *dev,
-> > +				   enum device_trust_policy policy)
-> > +{
-> > +	device_lock_assert(dev);
-> > +	if (device_trust_policy_frozen())
+On 11/12/2026 10:14 pm, Nicolin Chen wrote:
+> On Fri, Dec 11, 2026 at 04:34:48PM -0400, Jason Gunthorpe wrote:
+>> On Fri, Dec 11, 2026 at 08:00:16PM +0000, Robin Murphy wrote:
+>>> On 08/12/2026 6:06 pm, Jason Gunthorpe wrote:
+>>>>> [ ... 14 lines skipped ... ]
+>>>>> Linux's model requires a device to either use T=0 or T=1. Aside from MSI,
+>>>>> it cannot use T=0 for normal DMA once moved into T=1 mode, since the device
+>>>>> will have IOVA's that are not valid in T=0.
+>>>>>
+>>>>> A strict IOMMU_RESV_DIRECT region sets require_direct for the device. One
+>>>>> such region is the MSI doorbell RMR that the VMM creates for an accelerated
+>>>>> vSMMU. The core then refuses the blocking domain for that device, and the
+>>>>> IOMMU fails to register. At release, the core also moves such a device to
+>>>>> an identity domain. Skip both for a device behind a bypassed vIOMMU. This
+>>>>> vIOMMU is not in the DMA path of the device, so it needs no 1:1 mappings.
+>>>>> Keep require_direct as reported by firmware, for a future paging domain.
+>>>>
+>>>> This argument gets a bit lost.
+>>>>
+>>>> We need to decide what RMR even means for a CC device. IMHO RMR is
+>>>> supposed to mean a translation that is continuously in effect from
+>>>> boot and into the OS. The only translations that could possibly meet
+>>>> that have to be T=0, so implicitly a RMR must be describing a T=0 DMA
+>>>> as well.
+>>>>
+>>>> It has to be this way because the T=1 translation MUST be blocked
+>>>> during the period of LOCKED -> RUN, so it is nonsense to ask for a RMR
+>>>> on the T=1 space.
+>>>>
+>>>> Thus if RMR only applies to T=0 traffic, by our definition, then we
+>>>> should ignore it in the vIOMMU driver that handles only T=1 traffic.
+>>>
+>>> At least in Arm CCA terms, I would go as far as loudly rejecting any RMRs
+>>> associated with a Realm SMMU at all as a firmware bug.
 > 
-> a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
+> In that case, maybe arm_smmu_rmr_install_bypass_ste() should error
+> out for T=1 vSMMU, instead of silently skipping?
 
-Let's change to "immutable".
+Yes, that is where I believe we should start from, at least. If we're 
+booting up our confidential environment and find we're being told "oh 
+hey here's this unidentified device you didn't necessarily ask for and 
+by the way you must give it uninterrupted access to all your private 
+memory at all times", does it really seem like a good idea to blindly 
+accept that?
 
-> 
-> > +		return policy == dev->trust_policy ? 0 : -EBUSY;
-> 
-> a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
+>> I would love that, unfortunately we still rely on RMR to setup the MSI
+>> mappings for the guest due to the unresolved issues over there..
+>>
+>> Ah, but maybe we just shouldn't do that anymore?? If there is no T=0
+>> vIOMMU then we don't need the RMR!
 
-I agree that -EPERM will be cleaner.
+Right. the VMM still needs to do all the host-side S2 IOMMUFD stuff to 
+marshal T=0 traffic same as any regular Non-Secure assignment, 
+accordingly with however it's doing any kind of interception and 
+rewriting of MSI address/payload data, but all of that is invisible to 
+the Realm itself, since the Non-Secure (T=0) address space is entirely 
+separate from even the Realm (T=1) view of shared pages from NS PAS.
 
-> 
-> 
-> 
-> Tested-by: Alexey Kardashevskiy <aik@amd.com>
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+Also remember that IORT RMRs can't specifically express "MSI" regions 
+anyway, so it would take some pretty grotty hacks in the IORT code to 
+attempt to guess what might mean what beyond the existing hard-coded 
+HiSilicon quirk.
 
-Thanks
+>> Nicolin what do you think about that from a qemu side?
+> 
+> I gave it a try. QEMU uses a separate model/driver for a T=1 vSMMU.
+> It can just skip the RMR in IORT, while a regular T=0 vSMMU should
+> still expose one.
+> 
+>> Though I heard rumors we might see T=1 MSI down the road, so we'd have
+>> to really fix the MSI troubles before we get there.
+
+As I've said before, T=1 should actually be much less of a concern, 
+because the fact that the MSI-X capability is locked means that 
+VFIO-style interception is then impossible from the host side anyway. 
+The VMM just has to make sure that whatever the Realm might program into 
+the endpoint will work, which means the only real option is presenting a 
+vITS topology which can just be statically mapped to the underlying 
+Realm ITS(es) at S2 (and the main issue is getting the Realm ITS driver 
+to agree with the RMM/host about EventIDs).
+
+Thanks,
+Robin.
+
+> We have some shared interest with riscv, as you might remember:
+> https://lore.kernel.org/linux-iommu/atoeGhJkcgy2G1tO@orel/
+> 
+> It'd be nice that we should push it forward eventually.
+> 
+> Thanks
+> Nicolin
+
