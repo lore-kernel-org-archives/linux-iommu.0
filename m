@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415825;
-	b=ZkyHJVazlmRLTPD4FPlAqNDiVg5uIiLEEioiO+B2fe6OFsVvBwVSlFgDi6/EfSl29MkH
-	 6uoI2b5CL5v9pvkSNQAYh1VN43H1GnYjOZZKbPj+O7q64cevBHOR+GQLqbRsyb9qnIA91
-	 27em/lDsBDlE0AKpyKge55L/Eh3/Cg2Hz97m35joDMD8Cf5oDAFK0BREP29qwY5F7OGgk
-	 2qYlvRfQrAPNjAkPCVxGQdE7oojGOEAGedc3r9Fe6YvAF7JN2sB3tB9xQ1ZGctZmmWNCR
-	 aDMnsRuv5ulxLZI6bQk0nXelubbH8CccnTZpxVY1ykdzBmlA+vb7FVrdgl16I7Ey25g==
+	t=1797415861;
+	b=jJQCk5T1Q6VxHH+MxiK1qmRjudQHhlnmUpFhBBx4gt4Zha6Dh9b09R6iTFKbLhNea618
+	 UIEEvXUIE4hHn8wjJF57Me8DxpGBizDUq1JMSsSy/jS4DkiR0GvCr8+GM4K3Uf2dYxSra
+	 OZfA1g9tAbrXeUjLvwj2ScdeW+az40yfTmXJKN2oP9FbJ+FoZBNWq11jQMmSNGV0hVLpx
+	 p6nqO0j7j+x7N3AaYO2moHgWBqHXgIH+hqDqd+jWV6nYLZeILJKRZH0cYrbW0WCNjF2ke
+	 xePbhduG6C9cvJ/hMl14HmAJkR5R2NmU79Mc4adNTLU9/j4AkRPuD/o6BGW9zk6yO6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415861;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=xSWKLtmIsaGHnOge3S7Gu1Z9tCd7fXlRE4XQMxM7H2I=;
-	b=TQ6P1qs0VftwGpWjKNyTsrK6HPmR1lHwHSQwUFjpL0hDYuMZJ4z+3qBUC1RoQgdvBBJk
-	 +0qfgZQREnIsJgMUtRKFyyCEJ8VSRda3Nnu5I88tU7yAPBf6x+5OQss3m+fYg0SRc9pg4
-	 NKhkgxOVscppwJr78i6PTApwiy0KCJW4nK+7F1N90I68gyK5f0kaMRAVKkiPY9QgHxJKx
-	 uQ4TkkewuX1hmhfRu0xttcuROPxMuf81v20EpQC134WrMhhKp3a40wvN6wesim5xwqeYe
-	 dFXh8cDOIqeyaPM/SBxrj01zdQesx/VmRSVNQYEO9ImjTk/If2jiptFgHHnc/FdZ+Pw==
+	bh=3PwQgUP5kjd3odBNLydufYHnietehqgx5l8IREDPVTM=;
+	b=FZ005iLfJcdla2KDmuXfQpNgsWWflNMnd3s7qu3SiEObw/S4aWKiL1FvBmoaub07CPza
+	 7kUe5axT2kfys+LmxhWaHyghjSJm5xbduc1pYnzL+TiQc5MuDIggfla6JcbOA4sZwG7ry
+	 y0oS+MiT/k6N5lmRczlWmfmWOuHq3vnSe2JxuARvipgsCFZSoLzFOOUBMBl8BaGP3sxTM
+	 ZbEl0mnn6VeTZ+1olMGurI3MA9wLU1em/hDVIGpaCwWgHSR5qxSifgUEFgu48DWY9vf7k
+	 DWPfkqwhyIjFAbA354p2HixFMUkq9GkX6e1U3jLVtXpowuESYf8p6iToA2VYFS9nqmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=oujdwjnm;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="QfUYzzo/";
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3F0606A320;
-	Wed, 16 Dec 2026 10:10:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA3F0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CED606A322;
+	Wed, 16 Dec 2026 10:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5CED606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=oujdwjnm
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QfUYzzo/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415824; x=1828951824;
+  t=1797415860; x=1828951860;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=xSWKLtmIsaGHnOge3S7Gu1Z9tCd7fXlRE4XQMxM7H2I=;
-  b=oujdwjnm0Fq3r7WvBgfBT8q+rVd0snEGW2XOwWtbSsQ7iImB/ljPyePs
-   zukEQt0AVcTHbz4YDOY7MJbKIjv6BjJ248OO9qFhL7RhKL2GOWggj2iL5
-   A9DCso1qQPZYIDlKl57xKLl3TSD01iclGHAYxl5YWSxmovndX1PMJgKsq
-   rkuJ6s21gefiDlOHbXX0z3zNvCOl7GoDaSdlwvd3O2JT6WSpDATeiiZ0i
-   f5fQ5ELwBTzKoar6YZG281gJMVpD4XhdJI4xqmGFSxd0VkEnwmOhcEd5g
-   5qu2PyNePOk6QWY4EoqSs6q63KSXKoITJA4jLTzdpueFG7UviVsxn2WuP
-   g==;
-X-CSE-ConnectionGUID: To7cePLXSGCnjg/Vln4/iA==
-X-CSE-MsgGUID: dwEIU7LGSu6CIG6nmWIhaA==
+  bh=3PwQgUP5kjd3odBNLydufYHnietehqgx5l8IREDPVTM=;
+  b=QfUYzzo/Kw51UiQfhN+8h50KM2qdyrw3HwiV47JbbTL96hvRDJRsVM3h
+   EGqCBsalTCyU0z7KGluV1a+ivSkqrMVgEH7SWGf76SIaDG1UkWE8u//WF
+   CYmGky+sbj4FXFplknIvjA/ifOTTCvWfYEuycyUUE4dpMPNEvlM5QiDNp
+   U6Fteh4STaz0/ogILwa0DlQsHj9sSO/eCfGoJD7xQSo/3vmvKaQWX31Ds
+   X8xsXylxhL1U+gQsD4tPsQOzi6kcgHaH84zUJl8aN9XugUQwtDsNZZSMA
+   oV4jeK17jWxs21KWatUBFudNTnnbGvKzoHzm/8ijNmuzqPsQbJ0MeSqD6
+   Q==;
+X-CSE-ConnectionGUID: bl9FCa06SnamjUTdlGiKJA==
+X-CSE-MsgGUID: t+OTrIqeSkOZetvOgtUk7A==
 X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37097801"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:10:24 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:19832]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
- id e8ef2c9c-1445-4dd3-99d2-27388bd24076; Wed, 16 Dec 2026 10:10:24 +0000 (UTC)
-X-Farcaster-Flow-ID: e8ef2c9c-1445-4dd3-99d2-27388bd24076
+   d="scan'208";a="37193819"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:11:00 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:11520]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id 64849dcb-db45-4513-8f9c-e5110d0fd2f0; Wed, 16 Dec 2026 10:11:00 +0000 (UTC)
+X-Farcaster-Flow-ID: 64849dcb-db45-4513-8f9c-e5110d0fd2f0
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:10:23 +0000
+ Wed, 16 Dec 2026 10:10:59 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:10:20 +0000
+ Wed, 16 Dec 2026 10:10:55 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
 	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
 	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 25/40] nitro_enclaves: Read the interrupt multiplexer geometry at probe
-Date: Wed, 16 Dec 2026 09:55:01 +0000
-Message-ID: <c9fba807d0455aafd7938df4702b315f83e8cd78.1797067768.git.graf@amazon.com>
+Subject: [PATCH v2 26/40] nitro_enclaves: Donate a bitmap page per multiplexed vector
+Date: Wed, 16 Dec 2026 09:55:02 +0000
+Message-ID: <250a9f32dd8df1d90f779d01dc544d8d0c9f1041.1797067768.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062402.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
@@ -96,180 +96,273 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-In preparation to support per-virtqueue events for Nitro Sandboxes, read
-the geometry of the interrupt multiplexer at probe. The interrupt
-multiplexer is built into the nitro_enclaves device. It is a pool of
-MSI-X vectors that the device shares between the virtqueues of every
-sandbox: it raises a pooled vector and records in a bitmap which queues
-signalled. NE_MUX_NUM_VECTORS holds the size of the pool and
-NE_MUX_VECTOR_BASE its first vector.
+In preparation to support the interrupt multiplexer, give the device the
+bitmaps it records events in. At probe, donate one zeroed page per
+pooled vector by writing its address to the matching NE_MUX_DONATE_BASE
+slot, and read the outcome from NE_MUX_DONATE_ERR. A page holds
+NE_MUX_MAX_BITS queue bits. The device sets the bit of a queue and then
+raises the vector even when other bits are set already, which the
+dispatch code relies on.
 
-Read them only on a device with the PCI vendor-specific capability that
-defines them. Leave the pool unused when it is larger than
-NE_MUX_MAX_VECTORS or than the vectors of the device, or when it
-overlaps the reply and event vectors.
+On teardown, write NE_MUX_SHUTDOWN before the pages go back to the
+allocator.
 
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 60 ++++++++++++++++++++++--
- drivers/virt/nitro_enclaves/ne_pci_dev.h | 27 ++++++++++-
- 2 files changed, 81 insertions(+), 6 deletions(-)
+ drivers/virt/nitro_enclaves/ne_pci_dev.c | 87 +++++++++++++++++++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h | 50 ++++++++++++++
+ 2 files changed, 136 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index d2dbad05a6ee8..eb4abc995a465 100644
+index eb4abc995a465..fbee1bca520cc 100644
 --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -559,6 +559,55 @@ static void ne_teardown_msix(struct pci_dev *pdev)
+@@ -11,6 +11,7 @@
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/err.h>
++#include <linux/io-64-nonatomic-lo-hi.h>
+ #include <linux/iopoll.h>
+ #include <linux/jiffies.h>
+ #include <linux/kstrtox.h>
+@@ -559,6 +560,32 @@ static void ne_teardown_msix(struct pci_dev *pdev)
  	pci_free_irq_vectors(pdev);
  }
  
 +/**
-+ * ne_mux_setup() - Read the interrupt multiplexer geometry from the device.
-+ * @pdev:	PCI device to read the multiplexer geometry of.
-+ *
-+ * The multiplexer registers only exist on a device that publishes a
-+ * vendor-specific capability, so a device without one leaves the pool unused
-+ * and reads no multiplexer register at all.
++ * ne_mux_teardown() - Take the interrupt multiplexer bitmaps back from the
++ *		       device.
++ * @pdev:	PCI device to take the multiplexer bitmaps back from.
 + *
 + * Context: Process context.
-+ * Return:
-+ * * 0 on success.
 + */
-+static int ne_mux_setup(struct pci_dev *pdev)
++static void ne_mux_teardown(struct pci_dev *pdev)
 +{
 +	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	int msix_nr_vecs = 0;
-+	u32 nr_vecs = 0;
-+	u32 vec_base = 0;
++	u32 i = 0;
 +
-+	if (!ne_pci_dev->has_vendor_cap)
-+		return 0;
++	if (!ne_pci_dev->mux)
++		return;
 +
-+	nr_vecs = ioread16(ne_pci_dev->iomem_base + NE_MUX_NUM_VECTORS);
-+	if (!nr_vecs)
-+		return 0;
++	iowrite32(NE_MUX_SHUTDOWN_ON, ne_pci_dev->iomem_base + NE_MUX_SHUTDOWN);
 +
-+	vec_base = ioread16(ne_pci_dev->iomem_base + NE_MUX_VECTOR_BASE);
-+	msix_nr_vecs = pci_msix_vec_count(pdev);
++	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++)
++		free_page((unsigned long)ne_pci_dev->mux[i].bitmap);
 +
-+	/*
-+	 * An enclave whose queues cannot reach the pool binds them to the
-+	 * reply and event vectors instead, which costs interrupt throughput
-+	 * and no functionality. Refusing to probe would take Nitro Enclaves
-+	 * away from the parent altogether.
-+	 */
-+	if (nr_vecs > NE_MUX_MAX_VECTORS || vec_base <= NE_VEC_EVENT ||
-+	    msix_nr_vecs < 0 || vec_base + nr_vecs > (u32)msix_nr_vecs) {
-+		dev_dbg(&pdev->dev, "Unusable multiplexer pool of %u vectors at vector %u\n",
-+			nr_vecs, vec_base);
++	kfree(ne_pci_dev->mux);
 +
-+		return 0;
-+	}
-+
-+	ne_pci_dev->mux_nr_vecs = nr_vecs;
-+	ne_pci_dev->mux_vec_base = vec_base;
-+
-+	return 0;
++	ne_pci_dev->mux = NULL;
++	ne_pci_dev->mux_nr_vecs = 0;
 +}
 +
  /**
-  * ne_pci_dev_enable() - Select the PCI device version and enable it.
-  * @pdev:	PCI device to select version for and then enable.
-@@ -1616,10 +1665,11 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_pci_dev->pdev = pdev;
+  * ne_mux_setup() - Read the interrupt multiplexer geometry from the device.
+  * @pdev:	PCI device to read the multiplexer geometry of.
+@@ -570,6 +597,7 @@ static void ne_teardown_msix(struct pci_dev *pdev)
+  * Context: Process context.
+  * Return:
+  * * 0 on success.
++ * * Negative return value on failure.
+  */
+ static int ne_mux_setup(struct pci_dev *pdev)
+ {
+@@ -577,6 +605,8 @@ static int ne_mux_setup(struct pci_dev *pdev)
+ 	int msix_nr_vecs = 0;
+ 	u32 nr_vecs = 0;
+ 	u32 vec_base = 0;
++	int rc = -EINVAL;
++	u32 i = 0;
  
- 	/*
--	 * The registers past the command interface only exist on a device that
--	 * publishes a vendor-specific capability, and a read of a register the
--	 * device does not implement has no defined value. The answer holds for
--	 * the life of the device, so look it up once here.
-+	 * Launch flags, the multiplexer and the slot pool registers are
-+	 * implemented by a device that publishes a vendor-specific capability,
-+	 * and a read of a register the device does not implement has no defined
-+	 * value. The answer holds
-+	 * for the life of the device, so look it up once here.
- 	 */
- 	ne_pci_dev->has_vendor_cap =
- 		pci_find_capability(pdev, PCI_CAP_ID_VNDR) != 0;
-@@ -1640,6 +1690,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (!ne_pci_dev->has_vendor_cap)
+ 		return 0;
+@@ -602,10 +632,54 @@ static int ne_mux_setup(struct pci_dev *pdev)
+ 		return 0;
+ 	}
+ 
++	ne_pci_dev->mux = kcalloc(nr_vecs, sizeof(*ne_pci_dev->mux),
++				  GFP_KERNEL);
++	if (!ne_pci_dev->mux)
++		return -ENOMEM;
++
+ 	ne_pci_dev->mux_nr_vecs = nr_vecs;
+ 	ne_pci_dev->mux_vec_base = vec_base;
+ 
++	for (i = 0; i < nr_vecs; i++) {
++		u16 donate_err = 0;
++
++		ne_pci_dev->mux[i].bitmap = (u64 *)get_zeroed_page(GFP_KERNEL);
++		if (!ne_pci_dev->mux[i].bitmap) {
++			rc = -ENOMEM;
++
++			goto teardown_mux;
++		}
++
++		/*
++		 * On a kernel without a 64-bit MMIO accessor this write is two
++		 * 32-bit writes, low half first, so the device sees a complete
++		 * address only once the high half has arrived. The device is
++		 * expected to take the donation from the high half and not from
++		 * the low one, which is also what lets the outcome be read back
++		 * right after.
++		 */
++		writeq(virt_to_phys(ne_pci_dev->mux[i].bitmap),
++		       ne_pci_dev->iomem_base + NE_MUX_DONATE_BASE +
++		       i * sizeof(u64));
++
++		donate_err = ioread16(ne_pci_dev->iomem_base +
++				      NE_MUX_DONATE_ERR);
++		if (donate_err) {
++			dev_err(&pdev->dev, "Error in bitmap donate for vector %u [err=%u]\n",
++				i, donate_err);
++
++			rc = -EIO;
++
++			goto teardown_mux;
++		}
++	}
++
+ 	return 0;
++
++teardown_mux:
++	ne_mux_teardown(pdev);
++
++	return rc;
+ }
+ 
+ /**
+@@ -1690,7 +1764,12 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
  		goto teardown_msix;
  	}
  
-+	ne_mux_setup(pdev);
+-	ne_mux_setup(pdev);
++	rc = ne_mux_setup(pdev);
++	if (rc < 0) {
++		dev_err(&pdev->dev, "Error in mux setup [rc=%d]\n", rc);
 +
++		goto pci_dev_disable;
++	}
+ 
  	down_write(&ne_devs.lock);
  
- 	/*
+@@ -1759,6 +1838,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	ne_devs.ne_pci_dev = NULL;
+ unlock_ne_devs:
+ 	up_write(&ne_devs.lock);
++pci_dev_disable:
++	ne_mux_teardown(pdev);
+ 	ne_pci_dev_disable(pdev);
+ teardown_msix:
+ 	ne_teardown_msix(pdev);
+@@ -1797,6 +1878,8 @@ static void ne_pci_remove(struct pci_dev *pdev)
+ 
+ 	ne_devs.ne_pci_dev = NULL;
+ 
++	ne_mux_teardown(pdev);
++
+ 	ne_pci_dev_disable(pdev);
+ 
+ 	ne_teardown_msix(pdev);
+@@ -1839,6 +1922,8 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
+ 
+ 	ne_devs.ne_pci_dev = NULL;
+ 
++	ne_mux_teardown(pdev);
++
+ 	ne_pci_dev_disable(pdev);
+ 
+ 	ne_teardown_msix(pdev);
 diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 599234de6abb4..80fec90199a89 100644
+index 80fec90199a89..35388fa1aed6d 100644
 --- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
 +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -56,6 +56,12 @@
+@@ -96,6 +96,30 @@
   */
- #define NE_COMMAND		(0x0004)
+ #define NE_MUX_NUM_VECTORS	(0x01f0)
  
 +/**
-+ * NE_MUX_VECTOR_BASE - (2 bytes) Register holding the first MSI-X vector of
-+ *			the interrupt multiplexer pool (Read-Only).
++ * NE_MUX_DONATE_ERR - (2 bytes) Register holding the outcome of the last
++ *		       interrupt multiplexer bitmap donation (Read-Only).
 + */
-+#define NE_MUX_VECTOR_BASE	(0x0008)
++#define NE_MUX_DONATE_ERR	(0x01f4)
 +
- /**
-  * NE_EVTCNT - (4 bytes) Register to notify the driver that a reply or a device
-  *	       event is available (Read-Only):
-@@ -84,6 +90,12 @@
-  */
- #define NE_RECV_DATA		(0x0100)
- 
 +/**
-+ * NE_MUX_NUM_VECTORS - (2 bytes) Register holding the number of MSI-X vectors
-+ *			in the interrupt multiplexer pool (Read-Only).
++ * NE_MUX_SHUTDOWN - (4 bytes) Register to tell the device to stop using every
++ *		     donated interrupt multiplexer bitmap (Write-Only).
 + */
-+#define NE_MUX_NUM_VECTORS	(0x01f0)
++#define NE_MUX_SHUTDOWN		(0x01f8)
++#define NE_MUX_SHUTDOWN_ON	(0x01)
++
++/**
++ * NE_MUX_DONATE_BASE - (8 bytes per pooled vector) Array of registers to hand
++ *			the device the bitmap of one pooled vector (Read/Write).
++ *
++ * The device sets the bit of an enclave queue in the bitmap of the vector that
++ * queue shares, and then raises that vector's interrupt. It raises for every
++ * bit it sets, whatever the bitmap holds at the time, so bits a driver leaves
++ * in a bitmap never keep a later kick from arriving.
++ */
++#define NE_MUX_DONATE_BASE	(0x0800)
 +
  /**
   * DOC: Device MMIO buffer sizes
   */
-@@ -148,6 +160,11 @@
+@@ -165,6 +189,20 @@
   */
- #define NE_VEC_EVENT		(1)
+ #define NE_MUX_MAX_VECTORS	(256)
  
 +/**
-+ * NE_MUX_MAX_VECTORS - Largest interrupt multiplexer pool the driver accepts.
++ * NE_MUX_MAX_BITS - Largest number of enclave queues one pooled vector
++ *		     multiplexes, which is how many bits the page donated as its
++ *		     bitmap holds.
 + */
-+#define NE_MUX_MAX_VECTORS	(256)
++#define NE_MUX_MAX_BITS		(PAGE_SIZE * BITS_PER_BYTE)
++
++/*
++ * A bitmap is read in u64 words, so the words that span NE_MUX_MAX_BITS bits
++ * have to stay inside the one page donated for it.
++ */
++static_assert(NE_MUX_MAX_BITS / BITS_PER_TYPE(u64) * sizeof(u64) <= PAGE_SIZE,
++	      "the bitmap of a pooled vector has to fit its donated page");
 +
  /**
   * enum ne_pci_dev_cmd_type - Device command types.
   * @INVALID_CMD:		Invalid command.
-@@ -606,9 +623,13 @@ struct ne_slot_pool_run {
-  *				enclave state scanning and propagation to the
-  *				enclave process.
-  * @has_vendor_cap:		Whether the PCI device publishes a vendor-specific
-- *				capability, and with it the registers past the
-- *				command interface.
-+ *				capability, and with it the multiplexer and slot
-+ *				pool registers.
+@@ -607,6 +645,16 @@ struct ne_slot_pool_run {
+ 	unsigned long		nr_pages;
+ };
+ 
++/**
++ * struct ne_mux_vec - Interrupt multiplexer state of one pooled MSI-X vector.
++ * @bitmap:			Page-sized bitmap in which the device sets a bit
++ *				for every enclave queue that signalled through
++ *				this vector.
++ */
++struct ne_mux_vec {
++	u64			*bitmap;
++};
++
+ /**
+  * struct ne_pci_dev - Nitro Enclaves (NE) PCI device.
+  * @cmd_reply_avail:		Variable set if a reply has been sent by the
+@@ -626,6 +674,7 @@ struct ne_slot_pool_run {
+  *				capability, and with it the multiplexer and slot
+  *				pool registers.
   * @iomem_base :		MMIO region of the PCI device.
-+ * @mux_nr_vecs:		Number of MSI-X vectors in the interrupt
-+ *				multiplexer pool.
-+ * @mux_vec_base:		First MSI-X vector of the interrupt multiplexer
-+ *				pool.
-  * @notify_work:		Work item for every received out-of-band event.
-  * @pci_dev_mutex:		Mutex for accessing the PCI device MMIO space.
-  * @pdev:			PCI device data structure.
-@@ -638,6 +659,8 @@ struct ne_pci_dev {
++ * @mux:			Per-pooled-vector interrupt multiplexer state.
+  * @mux_nr_vecs:		Number of MSI-X vectors in the interrupt
+  *				multiplexer pool.
+  * @mux_vec_base:		First MSI-X vector of the interrupt multiplexer
+@@ -659,6 +708,7 @@ struct ne_pci_dev {
  	struct workqueue_struct	*event_wq;
  	bool			has_vendor_cap;
  	void __iomem		*iomem_base;
-+	u32			mux_nr_vecs;
-+	u32			mux_vec_base;
++	struct ne_mux_vec	*mux;
+ 	u32			mux_nr_vecs;
+ 	u32			mux_vec_base;
  	struct work_struct	notify_work;
- 	struct mutex		pci_dev_mutex;
- 	struct pci_dev		*pdev;
 -- 
 2.47.1
 
