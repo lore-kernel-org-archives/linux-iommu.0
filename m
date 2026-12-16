@@ -1,107 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450184;
-	b=XXQHnwCqviYUKV7Z2TRf0UTwLm6fTbTcpaTyfxkteWMNwpS4H9T43KmFGOFeccdoAHeR
-	 OzOvHT+o74dN3aPIwwPQmxGZNyyTDdb+Cy084/CcCZ0vLGP1AEFrx4yqtVYQ4io24DWZ3
-	 MDVzhGEb/3z65NlDpEDACLqz9mQZqaXIn75aaShju3OjQdPyGOHxYZGs4Ps5jsI6v8D+5
-	 VSI5GQBzukZyz+HXVDUXXKcAcAe2X7rXVsaP5cuQ3y4MAF5+xHvfEl3Dc+50gkxEKJXVy
-	 DbLm4UYsQs+Oa8STdpixkeux3eU3eJZ3Oa7uKhZMhaWn6w0CAfXtHD5c1Rpa3KMUVmQ==
+	t=1797450504;
+	b=NP7yPtrFwLhZFAh/Rg/F5P1j6S/MNQwzB0v21G2CgJ6bs5KbMKKRLXUHg3I/pWIVPxDF
+	 ZRifB/ostO3Gmwd8dMdavICQZHRaFPh3gVJ8ZI4LQailVFMr9+aiEosHyhHvo/upC8eR6
+	 kfG8QPQdPdbgB9jrM06wi0qxc9t8FUREi5Xho9CIhcJ2Ed+Pxibxj9Y7qX+EjF+XDJd+A
+	 r3cMuCOri6ShQi+tBisMCZvLX43eBRTIsH9FASKITr2YYM5NV7qx/HsSgLgL/eF1S+DRW
+	 UFqP9vVWGof9UhIyOr9EmcDhMR42C9r1j3KJ8dgkCiHVc4B8XoKYnr7o1EzHBEYXgQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=D2EjgxIX3QK3Uary96geyTiHT+FYqnndMArb8U1rlk0=;
-	b=HV93ad3XOE6eL8pjUaAeQqZARFTxxQflGF8nPmhD9u210ge5esUx22HwTGQjn0xPfMdE
-	 aGeT343ZFltS++Gl+naKHxBxu/DGuuoLmU/epobXyOHuF//pPEAHO0FQvLc0FDxY200RV
-	 VQdi+rdfapS+C6fj7JnVwERBnqU6RlQ5i/GjnKUU1uiPGl1hZ4svHqBY5zEnYZV+GvUIC
-	 bUnRu7Sz/fqQcJyt3BuU44q53otsne1JJ/NK9ESVeCXbFLvU4FozG71Xv5Quoxh+JEOgk
-	 T5noTxBzVIVKm0HZHzqBouqrD0gArxpnee1CV7S3jjPiP4UUd8h0mBB++G8MNvhcLeA==
+	bh=ErKe0OLMt2vbyr1lqqa9myZQp+bUyVHIyT8R2iIldtk=;
+	b=wBUXYLPBg0AZE9CGJ/YPx5qbhAzzhuxXkc8B60mvdXvlnkn35kGN41DOYiifbgbBWhgK
+	 D+JD6TTRfOY97PPX93Snw/xJnz6Ni//8dcFemK7NYr6JsTgPUMOpgL7t6WDMo7INa/pIw
+	 qgvtryky2VA3MaS4vgadmOClXcSUheVreFSayr02RXSvzT3uJVkxziAEEU3M8eUztPuQV
+	 59G/WRji0+ASW4WSUoLeWKQImksOME1cWZd5+zEUtd8LmiKsrwexZBVimw2BCmlrimb70
+	 byFiLKFxKplgtuKSbjIjXKpeB2pr69HaFH+JQaCVRKXopkayEQfnGmx/qgyglPtePfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TH+ZWTqv;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VuYwAmCo;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE78606A320
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 19:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE78606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0723D606A31D
+	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 19:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0723D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TH+ZWTqv
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso13775e9.0
-        for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 11:43:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VuYwAmCo
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso14115e9.0
+        for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 11:48:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797450182; x=1798054982; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797450502; x=1798055302; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=D2EjgxIX3QK3Uary96geyTiHT+FYqnndMArb8U1rlk0=;
-        b=TH+ZWTqvrsuiyPy0DLPYeGV0+pkXeHV4HdGZ1UtE7UnvOvjd1Cs9JHOAm5SU3nvf2G
-         /7ss8rFrUHSWrEdtu7tbDODqqRsvnkIV1QVjyPO4UFBeSOO0fKX7mvZz9P4g50BTwPNs
-         7hWPz/0Vftgc/o4hgog4ypAStQanuKwuMV5GP64oCiYd43n+NEGDt5266oktPmRcMChS
-         H2tlx9BKItDu3A+YLktj8O+JUZsiO230jtP0+P5Kbv8qPQSU7knz0w7zdVDnFptSJ02p
-         I3kQ28UG6k6XH6jOvnSNY9dMmUb/DRUWe8e/ciGQBkXbtVFpWxuLDvGMfJdUGqi0JOxi
-         Vz8g==
+        bh=ErKe0OLMt2vbyr1lqqa9myZQp+bUyVHIyT8R2iIldtk=;
+        b=VuYwAmCoxUYPVnpxp4k97KVr8HaaCBYfWbsdFqbUgkLkCKHjJszV0wzdMZbLhBk2bU
+         LCyUDjI56ZOkBM4Eo1IDoz5JR3BRU/0E3AiMn8zwMr6E564G6FvHggTq86Bc1WzrwFyB
+         w6eoq7c2gpLPqrTEWUrMNddvOxEQZes6ORLvHOnAHZi2BYP3fldRaFkrofpcA9670naP
+         lCURa7EcmV7g0D7KvsbU7QXNZrNH+f1MSNxtXfS5zcxCHuPTEcA5DNt7xJDzqTxV2PqW
+         6oYD1Tv9SxbpLmHGv9lCPqKsvFFoPY2+wKM0b+xE5xk0kWNCav8uOCXm4K3j2Mzofv19
+         ZJqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797450182; x=1798054982;
+        d=1e100.net; s=20260707; t=1797450502; x=1798055302;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=D2EjgxIX3QK3Uary96geyTiHT+FYqnndMArb8U1rlk0=;
-        b=YjAhpLLw0838xP8vNl6tBjBo9zU23mVnZtJsJMdN/kcgmFb/CaixdMF/Fy2sMPdRyI
-         S/lsE0rFfKDSUVoJQAsCW5w6AhWPz2ZFTg6pU4uZKWxf99tuZ4tcYD/IYr3HVd02GO49
-         OIKXm2yjA0GHMBlmMTjXa5vgcHUrCUXC9Yc7j1+RcKxnDSAqBwynv3gOzmoimvIOQiME
-         f7/S5dgIdtihXDP9+A0d1Sm7oMqL1BhBwaLLHQQZ5Nz24dgRY4eMKOQpd0NiV0PIl7gU
-         3lBBgNDea2HoSgmj+gBbiIgcFhkXsDc4YrKmlesM8UzWSGuEDJp302xzeYIOgQqHhA6G
-         j9gA==
-X-Forwarded-Encrypted: i=1; AL+hErEC2k7Z25USCKjhZx8vPKl6EH4ZKj/KBTCYn2cfp0T6l131wKSdeXb0+5KjDH7Lkfsf0+d1xQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG2g3PgB/bX0D058qUpmduX4UgMbpUkLCiJVMgyJghQUaRMoucz
-	JA5ELV0Ht0+ajY/tkDIx0uNQpKbEKPyiCExzGvozVSmtttXwxbob9LbSBCkVk3tJ2A==
-X-Gm-Gg: AZFdTZd7qq52e24rgZXUZuWejGyALxeMs1UUer124Cxl7YJeURPZQmj2ZB6MMGie6oV
-	EZ8PM/07qdyYdzR4D1nvsQwIP6AJblJld0nYqY7jTyJ8pOc2n+i0uSe5qH0qCa0tpMVMDlezWXQ
-	LPgccOEm2PYwfMxfAi6XDxJFvyS9AHkiyhuob5ro8dQsmLwtz1Vp6uDMQlJrN/B5jSWFEjfViCS
-	YD5/QevEPKT+TASkW30DXa2M7iLSBrnk5ReybPh/PDqf7I5Ur01dKci/ywUQg2W2JZUjz0offHq
-	B/oO0KLbLNSL3xFtGqhb6nCXZk49hA9JljXAiE1sY4w1toEXelwTi8sWzF2JNrM1ngNsDTHz5L4
-	i2AdLGjKcLPKv0rxwWRM3EmzK8C2FB2XaoKuuCzhyAHYV13x7Ixkjjc9ONYHyys92MbReMxj9EN
-	uwie5TuI/8le0KDVLSYMiDmuNpV9b5csVeYajI8G4mfJUa67HsUF5djnByQSIGnuS9/ZMZRo6rI
-	wIVlXsrCyx4pAYZoyvjeHuQAUTiODsPXvid69AmhY1Vq1pT5RawebxfCxZLVmooXGZLVhrR7dsL
-	VrzCnB88brlPn+vZsLwpBzsx6owvJVaLxZCMlDx8x4gce+q0tzliYEfbFO9FFS+8VrRdAgh0MXY
-	yzwBWfldpj9pxO7PY
-X-Received: by 2002:a05:600c:a30a:b0:4bc:899:729b with SMTP id 5b1f17b1804b1-4bd9a243ff2mr22105e9.32.1797450182196;
-        Wed, 16 Dec 2026 11:43:02 -0800 (PST)
+        bh=ErKe0OLMt2vbyr1lqqa9myZQp+bUyVHIyT8R2iIldtk=;
+        b=A/GtvKz9sUET3g8+y5B55kD3vV56j0ccOu/jOgk9SehM5NgyNKvmmhZnTS2mojdHkg
+         c+PQyJWSltIl/UEX3vi0fVk5QYO0Lgny9g80d1QIphKzsLNzlCsYi51Ncp9osbYBJjRr
+         VanlfBsqVc686mmYj9oAvhqejm6Thqv/P5r9dleHfLaff2qeGrLvpHvVLKgPEj8R5htl
+         1v5QYdrrXgEu0nhRNKYNJpLH+Q4icEN98wvFMsjOSXZheDDHb7EAUXB6MUs6CW0hgt49
+         XBACwJo5k9N/gAO7oyAEPpLD/RC3LoHgHU+HWBx8IhQFnJvoCKgbORTtHk1rWMHGlPTV
+         yGZw==
+X-Forwarded-Encrypted: i=1; AL+hErFeJ/J3g6uqhsI4OTUSHJXO6yThLwfW39NsTG7gxQAjDzZEQYoUe2WLOwGuU1poWNHCa8GDtA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uECPR6va14t7BixMA485h18st9378NE7po1HSrWJAXFV+mtCWyk
+	ghwBixNWsI7XHMNm/IJGLk1e5HJ79kjBCB7Zb+FLZKTwrgoyvGAV3DzEwogIPyFKSQ==
+X-Gm-Gg: AZFdTZen5pqyXSiqeplql2WjqwFi2uTV12dGuZAWwSFEpPjDeGcaBlB/nkxyDmoUofc
+	8VwNgWwIcLZH6V+M+tb6GnfZTYwk+u/gcMwffXK04A3oz5+lce1ErfdAglfYVLRlh6p4k6QWCH1
+	v2vJbUA+foSF8c/ih9HUVKVW3H9IERSV878aKi3VyA9gvC1rr+VArC4+UlSvh1K/Wrnpdu+z1hm
+	TSpcHeXFqgJAIQ2UPkTp3cfZ1qTea/2pEWG1ndS0dn4NJRpwP8YTsejaiZ+hvsEBYHYp1bSG4C/
+	lOb22XhahK4vaN4d/Cj0T7+4DYBaWwMTbvGqhj3LxHwATeavwPXaINvpbN0Qr6h1MVY5VFwroen
+	qqyEOB/xdV5t9zBQ3m89nZqv9JRtnhDsrKyjza2Pz+HVtrYq53JIwvcVtNLXv2+cXS8GVCGHZB+
+	yCw8BmnsscZ6rKQQ38xj/wLKAX6A/xAz1tIV1uo11XoNd3oQdiST2a9aL5hW82xCI5ZkXU+Umxl
+	d6thW2fpfcZ48vJPr56AyPU4n22U8BRzgaIvccQkGBDQDuKv+VSnI8+kZE5rWajIFPH4PTw+7Sw
+	3sAlgIdnDuijYN5zIbdJXeY/R08ghAkp+fzARhoGZy7e8gzkacABN4+UqndrFaYB2x3Mo8sM/34
+	T//s3z84Ee17lB658
+X-Received: by 2002:a05:600c:3e15:b0:4bd:7fd6:e242 with SMTP id 5b1f17b1804b1-4bd9a1ffa37mr39735e9.13.1797450501826;
+        Wed, 16 Dec 2026 11:48:21 -0800 (PST)
 Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm150215885e9.5.2026.12.16.11.43.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd934852a2sm37222885e9.2.2026.12.16.11.48.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:43:01 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:42:58 +0000
+        Wed, 16 Dec 2026 11:48:21 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:48:16 +0000
 From: Mostafa Saleh <smostafa@google.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Pranjal Shrivastava <praan@google.com>, Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayLpwmTtdOXym2V_@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
- <ayLb0nMus7Nw6dHx@nvidia.com>
+	Kevin Tian <kevin.tian@intel.com>,
+	Daniel Mentz <danielmentz@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Logan Odell <loganodell@google.com>, iommu@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/5] iommupt: Introduce IO page table shrinker
+Message-ID: <ayLrAJhj2ox9qvj3@google.com>
+References: <20261001230219.818128-1-praan@google.com>
+ <20261002150844.GC3481470@ziepe.ca>
+ <asMuigioXmHZmjO2@google.com>
+ <avG97sxE2NFZFtvE@google.com>
+ <20261109145250.GO663069@ziepe.ca>
+ <aw2Xw-YHULUaP3Iy@google.com>
+ <20261209144939.GD1074888@ziepe.ca>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -113,59 +110,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayLb0nMus7Nw6dHx@nvidia.com>
+In-Reply-To: <20261209144939.GD1074888@ziepe.ca>
 
-On Wed, Dec 16, 2026 at 10:43:30AM -0800, Nicolin Chen wrote:
-> On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
-> > On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
-> > > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
-> > >  	struct platform_device *pdev;
-> > >  	struct device_node *np;
-> > >  
-> > > +	/*
-> > > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> > > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> > > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> > > +	 * standard SMMU for now.
-> > > +	 */
-> > > +	if (is_realm_world())
-> > > +		return;
-> > > +
+On Wed, Dec 09, 2026 at 10:49:39AM -0400, Jason Gunthorpe wrote:
+> On Mon, Nov 30, 2026 at 03:35:31PM +0000, Pranjal Shrivastava wrote:
+> > On Mon, Nov 09, 2026 at 10:52:50AM -0400, Jason Gunthorpe wrote:
+> > > On Mon, Nov 09, 2026 at 12:34:54PM +0000, Mostafa Saleh wrote:
+> > > 
+> > > > I believe there is a value in supporting other users beyond IOMMUFD/VFIO
+> > > > (eg. DMA domains) or even outside of iommupt, I haven't investigated this,
+> > > > but it's worth looking into either integrating the "iommupt clean(gap)"
+> > > > idea in the IOVA allocator or more generally rely on refcounting +
+> > > > shrinker (or other method).
+> > > 
+> > > The main point is to avoid the refcounting because that is going to be a
+> > > perf negative for everyone..
+> > > 
 > > 
-> > This seems like the wrong place to have such checks. Shouldn't the RMM
-> > or the guest bootloader enforce that and not the driver code (i.e
-> > there is no handle for it and this function will return anyway in the
-> > next line?)
-> > 
-> > For example in pKVM, pvmfw will check the DTB to reject any silly
-> > configs from the untrusted host.
+> > IIUC, we are also wanting to avoid refcounting for observability, right?
 > 
-> But CMDQV is not a "silly" config. The SMMU HW supports CMDQV in
-> both T=0 and T=1 world. Rejecting in the firmware would be wrong.
+> Yes, I think we can lock and count just fine for that purpose. A new
+> iommufd ioctl to query what is under an IOVA range would be
+> appropriate.
+> 
+> We don't need to maintain live counters, IMHO.
 > 
 
-By silly I mean inconsistent, if the guest can see a cmdqv, it should
-be able to use it, otherwise it shouldn't be in the firmware tables.
-The device tree describes the virtual topology of the guest not the
-physical one, and then make the guest rely on some heuristics.
+I have been thinking about the way forward for the reclaim part for the
+DMA(or IOMMU) API case as it is important for mobile, and locking +
+IOCTLs wouldn't be re-used easily in that case.
 
-> > I'd expect that CCA to have something similar or it can attest
-> > it from RSI?
-> 
-> That's the missing piece. RMM spec needs to define the RSI first.
-> We'll have our CCA team working on this. So, until the kernel can
-> attest via RSI, it has to avoid enabling the feature like this.
+So the path forward can be either:
+1) Add a generic iommu_clean() helper, that can be called from the
+   IOVA allocator (while trying to avoid the fast path free_iova_fast()) or
+   unmanaged domains can do it themselves handling the locking.
 
-But that's more than just the cmdqv, if the device tree is not trusted,
-what happens if the VMM adds "arm,instdata-override", or add/remove
-"dma-coherent"... at some point it becomes hard to reason about the
-guest correctness.
+2) Look more into refcounting, that can be gated by config/cmdline
+   and/or certain DOMAIN types?
 
-I am also curious, is there any sort of validation done on the DT/ACPI
-(for virtual devices, GIC ...) in CCA?
+Jason, does any of those approaches make sense to start digging into?
+
+And do we want to tie those together in one series or split them to
+not block the IOMMUFD work, (maybe we need to make one depend on the
+other)?
+
+And who would look into the initial design for the DMA part?
+
+I believe Daniel (in CC) also is looking into this at the moment.
 
 Thanks,
 Mostafa
 
-> 
-> Nicolin
+> Jason
