@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415533;
-	b=5HMVIdLyd3N6VK0pxbY0XXjrRsD2T4j64so1zevTIJipgjsHpe37g+2WHZFvDcPr+bDf
-	 51fc6RMwOjM83cbQiFqmPMQt0IWD+A47NVdBYOu8UayPOuk5R31HGTQHwK6+aG7cCO32E
-	 3xY7daL5rMjhDbmrChdCvznPjwRfhvmcrHxrjysO2FVt8K/eTg/4FYBlH35uJfkHmLPD4
-	 5CPVfVlqcP6Pt9nvot3S9Bn2TkLzfXcyBwqP4x20WKeexKiFChBG7zb5+7eoTJ5WyxdqP
-	 5EAqspAfZJt0EkVWBlPam/huqeWQQj6ZDvJQsXPvFyqv4arkYDOMsn4HJhFZw1sCIeQ==
+	t=1797415539;
+	b=D+u6oT+BDZyvKP0FnGPjfzG4usS+r8maeRmvGEj8zVTgBD8LukRf+1MY2b2ucRjmajwh
+	 J4JSPJcg/ZPMkvoQhlH49SoDZ0vcodqURgfGCAajLuj9TdES4kbQvNqfuM09h+nhx+ady
+	 DNR+R3JWAvPF6kGcjeRgKA3x8+as2fDZNj5l9i4XNLAs7r1LfNy8ieomYcFbJEdkSlHVb
+	 tABA8ae+0uDCfmx/p5GudQKXZBrsrqCFBAHjSP4mMHvUhLaZOqDKvwG0bSJm18mye5yPi
+	 tWeQJGeOELT6MS0cKnNQGlnqhVd2cEf0ob81iJb/poWooeqy5d/E3TxcIQq+aoGj2hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415533;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
-	b=Da8q5niv/2coCz67HY7xQK+VOpilqPvPhvZOkNqnZkCK80k/lV31+iYmpsJ10NlgFPi7
-	 dIXAclZr3i9lCuYXDcmAzmFsozUOGGK2ZOennQIX3WzwNmr6LEhSXgfTf7OOahXAVsG8o
-	 8nN5jk3zmsRUEgNKS+Z/d2LuSiQvbsbCm7mwIxfG+LHcrQeYqyzK0/s0sVci1xZSahK59
-	 5D2ErXCGTULC8S0YEK4PGV4C/qTZQ9Zw9c981eYYU7zvjeX61GXWMZe7+2CCMTmKxcfNm
-	 OwzELYhbOCG8it2mtawFJHBefksNOmzM17jeBGQVyFXJkjUe0chUGStGoJM2bIquQ/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415539;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ypa+r2s4A9SAqXr/vpkmJz3SivRrLwANRgHPApPsHaw=;
+	b=01+2EsYVaiV4WadEqcxNiUn2YO1LL5dMZ3CRD6ClOocL7fuwuD0OxQnss3NjvWj6zo3P
+	 whd3mQLJ3FTvlYmPs5ZHH0Lhn1cDZjUV/lkgeHPGqC4LOal65oiWqgx4fPIJiHMh2VzAR
+	 3yz+eJu+XoRxVTYqyvowuwpCpfn5gsrEHsBYBKytVgS3Uy1Mgz5A4DBJjQ4at33EmBxGY
+	 dx5a3TVl5eYu0EdydV4echmQo4FhO+H6nirMonP5kGA+yfcbJk6ImR4iMbM0YudXUw/fA
+	 TgzhuvDjms5BIiyVgDTatC71KOzmAcwAYCFmzofhriFulUkFzntdvF/LDJqHXtniggg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fCQ+qaNl;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54294606A321;
-	Wed, 16 Dec 2026 10:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD7F606C0A3;
+	Wed, 16 Dec 2026 10:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD7F606C0A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FAE1F00936;
-	Wed, 16 Dec 2026 10:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415533;
-	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U7+YCVgN0XvXAixY4+wrHLpBVw5fbhbgHoULr4q5hh8N0DUJh3p37+kSYJ2uQeVzw
-	 7wDCbA1FmPCNtxUhTCab1Ab4f8sAIDEa+lY9MqlTmmIVwQmmfwMyWnf5vS6Cxx5tPb
-	 jop1atzdxOIn85YeY+I3PcoI0nH5Jm2xjCsOnVUIxB5bMTHKVznBXyzh+z5T/iz1gP
-	 Yz4Ie3kDZYWvBO15+MXZKKphNiNBC5wlwBEBjhwc261ph+mvlSNMlntmusdb9dgowF
-	 pobvflCUIjBJ04ydkwGmEX/yWfNxqoMdULp9SVc63pHXYBtKON9sbDkZccWcNV5GUE
-	 iMBFAHjQ29PtA==
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fCQ+qaNl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415539; x=1828951539;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ypa+r2s4A9SAqXr/vpkmJz3SivRrLwANRgHPApPsHaw=;
+  b=fCQ+qaNlahMqNxXrGENizDr7Nwlh6dfNi9Fps+6InMgwQsnvjsDuP6/W
+   g04fgfJ9jbCmhJg/4okG7dsC+iLmCjJ2mjc/NNZmG0IVLpSZQuWcLP0Jk
+   QV6i/ZnOrvqG1uiBb+T/+qDN6Y/vRDTj4KmanrgABI0qVHfS04yZm1yE7
+   SDZU3O3TX1xMW7eqzJ7V9VC1fJ8m9mf1ol4Vfvva68F43yP+S/nddAXs2
+   WsNhFTrqBznayVPpLQQfuPALGAk+H+J/3OpTi1cHatJOhFVFJLlqgyTyF
+   Dldlx1cUKhIKjkoFChThO5KsM68ZsAVUG+p8TDbNgk6BUxlx1B9RcIGdb
+   g==;
+X-CSE-ConnectionGUID: wwHhWXO1QXSykJ1W3rY6lw==
+X-CSE-MsgGUID: YMuk/WgrQwmNXFViM//zEw==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36853739"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:05:38 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:22772]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id 75d4edad-b133-4f99-b755-3288621d818e; Wed, 16 Dec 2026 10:05:38 +0000 (UTC)
+X-Farcaster-Flow-ID: 75d4edad-b133-4f99-b755-3288621d818e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:05:38 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:05:34 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 17/40] nitro_enclaves: Add the slot pool donation commands
+Date: Wed, 16 Dec 2026 09:54:53 +0000
+Message-ID: <65e8bbf6ec4ae8e254198b553a3ee4a2b619191f.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -49,58 +94,116 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 01/22] soc: qcom: socinfo: Add SoC ID for SM7550
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
- dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:05:29 +0100
-Message-Id: <179741552966.18224.1257184164713787364.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
-> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  drivers/soc/qcom/socinfo.c       | 1 +
->  include/linux/soc/qcom/socinfo.h | 1 +
->  2 files changed, 2 insertions(+)
+Nitro Sandboxes introduce the concept of memory donations. In order to
+launch more sandboxes, the parent instance needs to donate some of its
+memory. A device that supports Nitro Sandboxes keeps its slot pool in
+that memory: the descriptors of its slots and the memory the slots run
+on. In preparation to donate that memory, add the commands that donate
+memory for the slot descriptors and the registers that say how much of
+it the device wants.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_pci_dev.h | 60 ++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
 
-Best regards,
-Krzysztof
-
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 1752b78b3c021..27e9aab9e2e73 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -97,6 +97,42 @@
+  */
+ #define NE_RECV_DATA_SIZE	(240)
+ 
++/**
++ * DOC: Slot pool registers in the NE PCI device MMIO BAR
++ */
++
++/**
++ * NE_SLOT_POOL_MAX - (2 bytes) Register reporting the highest number of
++ *		      slots the device lets the pool grow to, or zero on a
++ *		      device that needs no donation (Read-Only).
++ */
++#define NE_SLOT_POOL_MAX	(0x01f2)
++
++/**
++ * NE_SLOT_POOL_LIMIT - (2 bytes) Register reporting how many slots the
++ *			pool has room for with the pages donated so far
++ *			(Read-Only).
++ */
++#define NE_SLOT_POOL_LIMIT	(0x01f6)
++
++/**
++ * NE_SLOT_POOL_GRAN_SIZE - (4 bytes) Register reporting the size, in bytes,
++ *			    of one donation to the pool (Read-Only).
++ */
++#define NE_SLOT_POOL_GRAN_SIZE	(0x0200)
++
++/**
++ * NE_SLOT_POOL_GRAN_ALIGN - (4 bytes) Register reporting the alignment a
++ *			     donation to the pool has to meet (Read-Only).
++ */
++#define NE_SLOT_POOL_GRAN_ALIGN	(0x0204)
++
++/**
++ * NE_SLOT_POOL_BASE_SIZE - (4 bytes) Register reporting the size, in bytes,
++ *			    of the base donation (Read-Only).
++ */
++#define NE_SLOT_POOL_BASE_SIZE	(0x0208)
++
+ /**
+  * DOC: MSI-X interrupt vectors
+  */
+@@ -127,6 +163,10 @@
+  * @SLOT_ADD_BULK_VCPUS:	Add a number of vCPUs, not providing CPU ids.
+  * @SLOT_ADD_INFO_PAGE:		Give a slot the info page, a memory region the
+  *				device writes.
++ * @SLOT_POOL_DONATE:		Donate one page of parent memory to the slot
++ *				pool.
++ * @SLOT_POOL_SHUTDOWN:		Give the whole slot pool back.
++ * @SLOT_POOL_BASE_DONATE:	Donate the base run of the slot pool.
+  * @MAX_CMD:			A gatekeeper for max possible command type.
+  */
+ enum ne_pci_dev_cmd_type {
+@@ -144,6 +184,9 @@ enum ne_pci_dev_cmd_type {
+ 	SLOT_ADD_BULK_VCPUS	= 11,
+ 	/* 12 is a command this driver does not implement. */
+ 	SLOT_ADD_INFO_PAGE	= 13,
++	SLOT_POOL_DONATE	= 16,
++	SLOT_POOL_SHUTDOWN	= 17,
++	SLOT_POOL_BASE_DONATE	= 25,
+ 	MAX_CMD,
+ };
+ 
+@@ -286,6 +329,23 @@ struct slot_add_info_page_req {
+ 	u64	info_size;
+ };
+ 
++/**
++ * struct slot_pool_donate_req - SLOT_POOL_DONATE and SLOT_POOL_BASE_DONATE
++ *				 request.
++ * @paddr:	Physical address of the donated run of pages.
++ */
++struct slot_pool_donate_req {
++	u64	paddr;
++};
++
++/**
++ * struct slot_pool_shutdown_req - SLOT_POOL_SHUTDOWN request.
++ * @unused:	In order to avoid weird sizeof edge cases.
++ */
++struct slot_pool_shutdown_req {
++	u8	unused;
++};
++
+ /**
+  * struct ne_pci_dev_cmd_reply - NE PCI device command reply.
+  *
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.47.1
+
