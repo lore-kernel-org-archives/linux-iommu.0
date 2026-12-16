@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419103;
-	b=Qf0JXUcCL3kFoZw2c8re/kuSrfHu8l7WWf2PcKJGhso2dcCD4u2VgfuCm00UcK/+/t1U
-	 nROCHo89i0WDGTc4mKGQuRhIGRqVtB+E+nst6n/2u5QZQf8tXJJc52iL0R3UFvHIDMIdN
-	 EO8YeyLM+RkAHV5i6ccFiAE74DAwSuWXiWWxKuCtnO//FKnv9e2F9VhXV2Q7XbhDJ9qqz
-	 pOSVdng/uM8w8X302lNEr3CHliJIJvdr127kBSoDfVufmi6kqKMj85DQ/R5u5ph2cI8tJ
-	 17hqx/uPb8Jtd0FltFsNSGx+ByFXB04OWR5x0+lGV0YIrWbn7Vt/ixDqCWwbQekFbNA==
+	t=1797419387;
+	b=S564PznnD71deDvuZpgiucWy8vKur4kRbVOEZHOFi6Egs0UjWwj7c0z7h0f9awX04l4t
+	 4vGlcFfm2OfSEH0238R3pB8q9YhuQM0T1G/U5aI/4F6yj6lOaUwIOE46sUyUhfCYRwro4
+	 gjEWYnVMcJcS6X28E9KNFQOSIPwdjBkPV5MKlJq6KgF6zd5JkjQtbxC+DE+STcK1ffAu5
+	 hstVdHen7rromprAXkUAiZb4OkPAooJdEisJd83kfZP/2I7ZoWdEwbe9M9CK/YxpNRwqD
+	 jIjcNJOajdHQSrfGTPvbdmyXhitdKtj9AiinCnsPHMKQqBWaYxNh0QrwCDY4V5RFk1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419103;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=;
-	b=KbEZBfVP7ExwEGoCMQuyo0c/eiw2sEh8T1418jnHj4qBDG1mCINjsz3t25M9vYhHuQ5Z
-	 USoPMw3WuUS9SiHRDdjBRZ9cl+MwU9mxSK4/WIXHcBARfYI8TN5vZMsNw2Lic+BLT0iSa
-	 0EQQVUS42RFa/8WGOYXLP8VzAKyfCVT2IP1oqmWLeCKLa8I6evlVHJxhn1Y74O8acWV7G
-	 jUfJ3Zq3Ixs6ieu+EV9vHGQyrO3TVPcni7Z7eOBQ6/x0Mxe6JBulrMufZyBQ5ycO1k2Cq
-	 jAsVdqmd6uF1rYqd/tI873RvosavCD52BMo+ks/yWxrV9lhBsmyMByFLCo16PpM61tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419387;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=+Zt8dcbplEGesO6Q17NaBhcGJh6kMaYEaEcUYJVUHqc=;
+	b=1IKWl6bZ7yFUGvffQzASF7h4pr3/LO3uiyxPObnP0VQJDR88iPZ/+jnww2nEr/e9e9Nj
+	 AgV21WFzGh2d7/atyLuNrJFN1E/31dxcLUL7lW9S3TJUt7YPR0MGzn/EjCAYfqUCgn/bA
+	 UrvHtP4JBL4qtNcTJoRFMh7v2jJKuNhGpoLbSsQ9tSSTmsE+Z5GfcGvSZFt9s0DGhEPDa
+	 pfbMZRgyv6IP4Q4EkvYAn5SlHNem9ezRUa272H993S26SY2LoDYZU5gf9IqzTbXWM1FQ2
+	 AGA3QKFKlFj67WzRRRLocTXn0pMw8aoMzCVGIL3YD82Ss8TAv+D3jsiRx824wYxJzBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PK5rj4Ie;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hiqucnkd;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=ZaVZJtPL;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E76606A322
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 11:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E76606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EFF606A324
+	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 11:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84EFF606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PK5rj4Ie;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hiqucnkd
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8Bswd939631
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 11:05:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=; b=PK5rj4IernxL51pr
-	Jw/oVqPg6xJmmaRjCM75bYEug6xdm0Mypn3AwLqNJBbPzwVJ5Iatardeh86mT8bH
-	dzU8oKSrlMld3L2PwrFMyppRJiu6nEd5YmVFUX8eier6EDPYvm9uH6rWTB524aWk
-	Bvu9TyRcvQSyPI5sgk4+pnDR1vMhNu8qDRxsajQ92Zo+Og0oYmgoi3tgae6KsHvx
-	PiJGalWe67IHHQF8woJ+121Now+plcQS9vB7cN4WMbFagkCRWNVEP0dZ+Nzk4rpV
-	x1x8jCe28MoU8gz7smfLm4JcMhb7WdXeHwje5TBwtNCsCQoNXG4EDc42IVeTXFZy
-	sPtN2A==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbp5bcpk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 11:05:02 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-530cd3dff25so2741161cf.0
-        for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 03:05:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=ZaVZJtPL
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5588e01920so383504066b.0
+        for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 03:09:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797419101; x=1798023901; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=;
-        b=hiqucnkdJqUIqolLaMovGWiwgGKfIDDlDxU1/0blUXhFGxgMj0qP6yEzWM2FFVvxa4
-         6p7JZ9IDgKJXyNB9oG2xytDOLvrs0M1yBn+PzaujVmLWSwKIZ5/g995FYF61MKUQ0cMn
-         kqULa5leOjtvTu3kHAYZrA33TVQKtIm4vhi3RdICoHCZ/UN+wyqvVSFHze5aMTTNs31L
-         KpIDO5dSay0fEZVh5nC3xW1ZJV008acVxamaPP7msm7RBId47LW4MXATEESGOpJiDAAi
-         xgZ6uFF5meaJRIMgMZKnb1T+LKjwukfBcDf5aRAH6EqNNaLBoZ44JQvjgJB5FqVHonk1
-         D43w==
+        d=fairphone.com; s=fair; t=1797419385; x=1798024185; darn=lists.linux.dev;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+Zt8dcbplEGesO6Q17NaBhcGJh6kMaYEaEcUYJVUHqc=;
+        b=ZaVZJtPLQeCoJSQ4UD5FBChTa9mpsXYEw/i05SEePw/8qjhYa7iUvNT2pFG1r3CbLg
+         kX7uq6GbtmQVsUORguw36z57e7qZY26yRanzEVDJihU1IVP1SrXifVLATOhlkAdMTQ5F
+         MM2cKJjLnFkochhk3rcyrOozj/ao8ym2EbnsFbmxlN9YqdL3Zt1Kq9PQoys52MZ3eF9u
+         AItU/uL7yEuHq94R01zYY9ggq3bp38dKrXN18etfASwnCfS6oxmJ+8AILc1Dk/s21iAD
+         JMDicr4UtrdluAaRiTslFF70MXbpM/Yp097u6N5XRwB5HHyp3iQE9fldBcoL6l/iisTc
+         ShJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419101; x=1798023901;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=;
-        b=BEHzdAr8q916z7Lflck0CF7ke8GvBdHvc+uqT6Tl3nX+rH893o19RXw6JRsR2q00zo
-         Az1zH6GEILm1A75GmtvpdxAFo43f+f0786ujX5lJ4X/gyMeawHQzaWrJBvGMyhROffS+
-         HCx+k8CkPBgwjE4Uhq7FeMCcsMxM5VSVvoGBqNV3BCnV4H9KfcqHwskk0DyrN53v6eEn
-         Lxdq0q10ciGfHlynCWhYEyStOvo+wqacEhHSy1XE4sHLqg0HZCBp8B+IarM/ef/Picfm
-         +u/tamp+v6qKvEyoVd3PQaqQqi9cW6BOPplfI75NT3msyFKr+Nqc4oeJHWY6qkxlixTw
-         S3iw==
-X-Forwarded-Encrypted: i=1; AL+hErEjme8mI13kl8r7gJvDUjtU2efiZYAApHoLf7wXL6wbJGC9kwHybnFj1T0sYAeepyBo17+l6Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uETFqVwFMCZG1Dy/JMgWOxnyXk50RKGLkA0YD9bKNKNRQ6rFWWS
-	03uU9z7td49PhgSItlyVyPhLlVMeqnhsQ3/rE9gxgsBVJmTnJsXFFvSz5uRQBYu87QKcD3ubA8i
-	ophFFFInDQgVzuNcel+A3n6RclXOy54Z8SR5S3Wan9nYTH36f/X3Gb6ipJ4MjzrQxaQ==
-X-Gm-Gg: AZFdTZeupD59NoJEMyGu6/LbZwAEwdc+6SNaYZQ2frsjMlWYr3ZQgePlfr61LCjvFDN
-	cKwUFbTuQMm2Lkjaar2WS0lxNflb4O96AFIGr9P42RpAT2CG4i+I0KIHyIBvF44LV9lPcCySrxu
-	rM+jEWXZ7bZPYc8BpbgGoJPoK31WrgQs+V4uguKx+Qm5LX1G8AI/o8y0mV+XeTNeq+I0BA3EkmH
-	W0PsYfHbWYmm/SeeryE3W7yIj4U6GzC8BacUfeka/zt/5ftEBn0Ok3Fml/5kgKnC6S3XhD7eQc9
-	EDXPTRxeD7vHfUZfZivGoix/WLn57sNew7dhZmEvD2K8vxkCszcZL4+YiDLWcAvB7Bx8uXUfOHw
-	Gf3odt4JKxNd9zlLgAwq1stTPHhqbwpoqMKyeaBIa5zD+TE0NX09t1VzCOpGXlqBRjx79rXs5zh
-	BptzyOUw==
-X-Received: by 2002:a05:622a:6f03:20b0:560:369c:1a62 with SMTP id d75a77b69052e-5603dcd7f59mr38046321cf.1.1797419101243;
-        Wed, 16 Dec 2026 03:05:01 -0800 (PST)
-X-Received: by 2002:a05:622a:6f03:20b0:560:369c:1a62 with SMTP id d75a77b69052e-5603dcd7f59mr38045741cf.1.1797419100632;
-        Wed, 16 Dec 2026 03:05:00 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1a2csm68025166b.36.2026.12.16.03.04.56
+        d=1e100.net; s=20260707; t=1797419385; x=1798024185;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Zt8dcbplEGesO6Q17NaBhcGJh6kMaYEaEcUYJVUHqc=;
+        b=yeO/5hwYX1fSpPKirLv6tfSqWZHORhmrR/rOxJc0QxV6NZLOrEtqxcYZF+otxPlkDs
+         kwr72v/vF0hNaBlP9A8tPyHjvPEHZ1bU++RRZ7ygSn1DgJUAGdgv2NLwtzqCRDoeiG8D
+         QO/sE+WV6lOxEFqviK65MxpxN3p2ioEoFl9nRtEP+eiVJCwHViRY4j3Dh0FpppsX/D34
+         KTUz1gKk2VeA/rvEIFbxcJoN7J4I0qem0qBQuaP32B7zBS2bCrCNezVOe8o68uB+zGKW
+         gC4140yxb9xAIevajPOL9BqWhUoWOPkyuO8trG/xAexdOoQUpkgbZTUN4KHEZ+P/ikss
+         zqww==
+X-Forwarded-Encrypted: i=1; AL+hErFG1yRi/A6E2QHr84K/CLVHJ+Q/zymCJU+XrQ3t4R2SZ8P07aQ1d+Pmw4/DLGp5HpzpqsJKhw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHqKKFzDhLOqXRDFOtClFiGHkZZQDFoaU/isuc8dA39ov9skvAD
+	le9Z7oElvU0TL5Sjq7VTNhIaAhlp3J4E7mYrwumCqTyGlLDb6kqlI8U2r1GZUfw9oiE=
+X-Gm-Gg: AZFdTZcEyWpWCAPLGkGupGTzLUJus6/3oUGjY3hrh2gh8wUp1GLwAMfL/cnZc+cOM3x
+	iqS+JUTfI8VCkFK+ugPjLCpoLoCCOFbJEuJB1q2j+8OuNFC5uliSBcZ4T4VvBM99G+2W7WgKXgO
+	2cWwfrPPT1x24iS0lkx+Bi1Li4d17wKMuuJHE1k9Cv879MyRg5BdDu4qF9T7shui7nEzb40PG37
+	vetnlqnCIU3UyfeJKUXZ2QrloA+XM5NtprOwQK/7LkNAlBGRznukT0Iw0eKQrhYx4VDDovNxHHw
+	hB3UOk21Qhqv5BlGc3wTIyFo10wPBogvCBrLSkNvaj2ScHWPjHSItv/hF1t66K6DE8wGHDzPOuk
+	zwnJfvlaw0fpL8g5Mox7MPzB0/OCDwTMTkjWJPM5zeupApKwkS/gA+nVWjU7ckycXV6ZKTlLehI
+	nabBliixjAVQNGN4J6Wqh/PNii9Z1sc/E6uTrAt8WVZuIo35YC0f/pkm794l8IYqmE9kY10ozgE
+	gPXQRfJ67BAn9ypUjXDKKrVBPabqSWj8+nriiugc7qKx3kilEj8vUfRG6AIkNuI3AuE+5lR/K8O
+	s3NFixhtCj7r6EABON3jlKpMF2VnT2YkMllk6dKEHdlR+Jy7qVeO5pcuQoQ+ZrHIyBQr62AAjFn
+	nPNxzyKU9Qap1elu5fKs=
+X-Received: by 2002:a17:907:c715:b0:c51:34ae:dd7 with SMTP id a640c23a62f3a-c5674ea2305mr146750266b.17.1797419384858;
+        Wed, 16 Dec 2026 03:09:44 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ece8acsm68586366b.49.2026.12.16.03.09.44
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:04:59 -0800 (PST)
-Message-ID: <d8a8bd3f-2c21-44b0-9387-a4bd91bc2da0@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 12:04:54 +0100
+        Wed, 16 Dec 2026 03:09:44 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -115,98 +88,168 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for instances
- on MSM8974
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Luca Weiss <luca.weiss@fairphone.com>
-Cc: =?UTF-8?Q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org,
-        iommu@lists.linux.dev, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
- <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
- <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
- <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
- <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
- <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com>
- <DNM1Y8O2Z2UN.2WPZMZ2YEWZP3@fairphone.com>
- <iyus27b47mkkwmaycamr3o42xrbs5us4br57k5mzdov22pcnvf@g55sx7n7d4po>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <iyus27b47mkkwmaycamr3o42xrbs5us4br57k5mzdov22pcnvf@g55sx7n7d4po>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MyBTYWx0ZWRfX0ZhR38ZWxNVQ
- PCg+C4Lz25SvJCSIot7HkDfS3rtI+1qGfscDzH8Y/z91+GqMusfp2rhitV5dofok6f/8pingaC0
- gLt9YMvHXYOobMpoQ0RX/Vnxyr5cwlw=
-X-Proofpoint-GUID: iTcWILn1jTjwVQ5snxhKtSZX5zryIGA-
-X-Proofpoint-ORIG-GUID: iTcWILn1jTjwVQ5snxhKtSZX5zryIGA-
-X-Authority-Analysis: v=2.4 cv=PddqFShd c=1 sm=1 tr=0 ts=6b22705e cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=mpfPiu8ox980EHx7jnYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MyBTYWx0ZWRfXz3KzYGJG/TMU
- 2GjZ+KA/w0uhGBULwZBG+rtSUbHlC21DDChbmfIQeG4O/vXouIVBav7mPY80bV9PObbio3xaftP
- IujADf30+Hmff6MpSPghDFLbusH2GYw7kM33Qfu0wrpBybYTqPcXF5nJL2lQxcbjLblCQk3/q0Q
- Qub0O62Gu38fQpPB721W+2y4/H+iZQr21+AiCNs1T8fQFrqnJqDEgnv0LiZTWd+wc0Dx5ayBIMc
- HVCQfKOKzykTcNUqBdtACktwQX4wdNpbSQx5no1yK2yxmi7uNelYEjvRWf9mpHsKB087hLCawdh
- HdOln8IgSvJihu58DGOZfehlWrSaLJNsSWthZIzD67MGSS/pXaFuU+mj8V/vj7O45Z7D7JRGR8W
- /C7gamYuTg3GCmMxt7moRAW1IPOzRjKZoXJ9OuE9YSYXsOdkGcj6ZmFd1AvWWxjPWdjkEAt1JJk
- f6v/F1z/77D3+bzR7Yw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 suspectscore=0
- adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160043
+Date: Wed, 16 Dec 2026 12:09:43 +0100
+Message-Id: <DNM3ZTR3HK9G.3SRKJ78R2HWI2@fairphone.com>
+Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>, "Joerg
+ Roedel (AMD)" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
+ <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
+ instances on MSM8974
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com> <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com> <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com> <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com> <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com> <DNM1Y8O2Z2UN.2WPZMZ2YEWZP3@fairphone.com> <iyus27b47mkkwmaycamr3o42xrbs5us4br57k5mzdov22pcnvf@g55sx7n7d4po>
+In-Reply-To: <iyus27b47mkkwmaycamr3o42xrbs5us4br57k5mzdov22pcnvf@g55sx7n7d4po>
 
-On 12/16/26 11:33 AM, Dmitry Baryshkov wrote:
+On Wed Dec 16, 2026 at 11:33 AM CET, Dmitry Baryshkov wrote:
 > On Wed, Dec 16, 2026 at 10:33:37AM +0100, Luca Weiss wrote:
 >> Hi Konrad,
->>
+>>=20
 >> On Wed Dec 16, 2026 at 10:23 AM CET, Konrad Dybcio wrote:
->>> On 12/16/26 10:03 AM, Luca Weiss wrote:
->>>> On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
->>>>> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
->>>>>> On Thu Oct 15, 2026 at 9:59 PM CEST, Michał Szczepaniak wrote:
->>>>>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
-
-[...]
-
-
+>> > On 12/16/26 10:03 AM, Luca Weiss wrote:
+>> >> On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
+>> >>> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
+>> >>>> On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
+>> >>>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+>> >>>>>
+>> >>>>>> Qualcomm MSM8974 platform has five SMMU instances, used by displa=
+y, GPU,
+>> >>>>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SM=
+MU v1
+>> >
+>> > [...]
+>> >
+>> >
+>> >>>> @Dmitry: I still need to try your suggestion... didn't have much ti=
+me
+>> >>>> for this platform lately :(
+>> >>>
+>> >>> Quick self-update: tried with this diff that I made a while ago and =
+it
+>> >>> works much much better! When starting up kmscube there's still a han=
+g
+>> >>> but after it works.
+>> >>=20
+>> >> So I tried a bit more now, just oxili_gdsc is not enough but ".flags =
+=3D
+>> >> ALWAYS_ON," for oxilicx_gdsc (which also keeps oxili_gdsc on since
+>> >> that's the parent) is what's making it work (with that initial hang, =
+but
+>> >> still)!
+>> >>=20
+>> >> Dmitry, any clue what a proper fix would be?
+>> >
+>> > oxilicx_gdsc powers the MMU. Downstream also takes the gx(/non-cx)
+>> > gdsc vote on that (also on a4xx, but not on a5xx onwards)
+>>=20
+>> gpu_iommu already has "power-domains =3D <&mmcc OXILICX_GDSC>;" in
+>> Dmitry's patches, so it should already be on when required.
+>>=20
+>> And oxilicx has set the parent to oxili(gx), so that one should also be
+>> on then.
+>>=20
+>> Then I'm thinking about gdsc flags but I don't see any reference in
+>> downstream to any flag that should be different. I think I've seen
+>> patches for various SoCs to change PWRSTS_OFF_ON to some other one. Not
+>> sure...
+>
+> Could you please try the following patch? If it fixes an issue for you,
+> I'll include it in v2.
+>
+> From 41b43ccdd678687cd10a773c1c929c002fb1744f Mon Sep 17 00:00:00 2001
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Date: Wed, 16 Dec 2026 06:37:05 +0200
+> Subject: [PATCH] clk: qcom: mmcc-msm8974: power cycle the Oxili GX GDSC a=
+t
+>  probe
+>
+> On msm8974 the GPU never initialises: the first hw_init already times
+> out waiting for the ringbuffer to drain ("rptr/wptr =3D F8/12") and fails
+> with -EINVAL, while RBBM_HW_VERSION reads back fine. All later attempts
+> fail the same way.
+>
 > The bootloaders power the Oxili GX GDSC on and leave it on, with OXILICX
-> off.
+> off. The core does not run from that state; it needs GX to have been
+> collapsed once. Downstream gets this as a side effect: KGSL drops both
+> rails at the end of its one-time init, before the first real start.
+> Upstream used to get it from genpd powering off unused domains at late
+> init, but since that was deferred to ->sync_state(), genpd keeps GX on,
+> and by then the GPU and its IOMMU already hold OXILICX, and thus GX, on.
+>
+> Collapse OXILICX and GX at probe, before the GDSCs are registered, so
+> that the first GPU power-up starts from a power-collapsed GX. MSM8226
+> has no GX GDSC and is left alone.
 
-:///
+Yes, this really seems to work for me!!
 
-[...]
+No GDSC hack needed anymore, so GPU works at all, and there's no initial
+GPU hang every time kmscube is started.
 
-> +static void mmcc_msm8974_collapse_gdsc(struct device *dev, struct regmap *regmap,
+Also tried now to start Phosh UI and it works nicely :)
+
+Regards
+Luca
+
+>
+> Fixes: 13a4b7fb6260 ("pmdomain: core: Leave powered-on genpds on until la=
+te_initcall_sync")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/clk/qcom/mmcc-msm8974.c | 20 ++++++++++++++++++++
+>  1 file changed, 20 insertions(+)
+>
+> diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm8=
+974.c
+> index f2e802cf6afc..c6aa7da577d7 100644
+> --- a/drivers/clk/qcom/mmcc-msm8974.c
+> +++ b/drivers/clk/qcom/mmcc-msm8974.c
+> @@ -2747,6 +2747,22 @@ static void msm8226_clock_override(void)
+>  	cpp_clk_src.freq_tbl =3D ftbl_camss_vfe_cpp_clk_msm8226;
+>  }
+> =20
+> +#define GDSC_PWR_ON		BIT(31)
+> +#define GDSC_SW_COLLAPSE	BIT(0)
+> +
+> +static void mmcc_msm8974_collapse_gdsc(struct device *dev, struct regmap=
+ *regmap,
 > +				       struct gdsc *sc)
 > +{
 > +	u32 val;
 > +	int ret;
 > +
-> +	regmap_update_bits(regmap, sc->gdscr, GDSC_SW_COLLAPSE, GDSC_SW_COLLAPSE);
-
-regmap_set_bits()
-
-> +	ret = regmap_read_poll_timeout(regmap, sc->gdscr, val,
+> +	regmap_update_bits(regmap, sc->gdscr, GDSC_SW_COLLAPSE, GDSC_SW_COLLAPS=
+E);
+> +	ret =3D regmap_read_poll_timeout(regmap, sc->gdscr, val,
 > +				       !(val & GDSC_PWR_ON), 1, 2000);
 > +	if (ret)
 > +		dev_warn(dev, "%s GDSC failed to power off\n", sc->pd.name);
+> +}
+> +
+>  static int mmcc_msm8974_probe(struct platform_device *pdev)
+>  {
+>  	struct regmap *regmap;
+> @@ -2763,6 +2779,10 @@ static int mmcc_msm8974_probe(struct platform_devi=
+ce *pdev)
+>  	if (desc =3D=3D &mmcc_msm8974_desc) {
+>  		clk_pll_configure_sr_hpm_lp(&mmpll1, regmap, &mmpll1_config, true);
+>  		clk_pll_configure_sr_hpm_lp(&mmpll3, regmap, &mmpll3_config, false);
+> +
+> +		/* The bootloaders leave Oxili GX on; the GPU needs it cycled once */
+> +		mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxilicx_gdsc);
+> +		mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxili_gdsc);
+>  	} else {
+>  		msm8226_clock_override();
+>  	}
 
-Konrad
+
