@@ -1,112 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414572;
-	b=snpKWVueJAXFR2qaGsczDTFyyZOu7F9BKAOvjYPhuCAPAwxHE7kUFVv5HdEY061Gw7Sp
-	 szrf1xDTg8CO78qNzR1htG+SrsE0OdKL6XsFJX4NU3tex4Q2Ne94cGICznvcT9WyLs4GP
-	 emb7JVePdB1XLgcAUeHa58L6DKdfFTiEL1nd3byS+POluUm9OdeaXY9wMZ1YKAPXAmQ+3
-	 chu8JOoihtpkLvW+LmCDoL9VsAUwYHo2w5A/3PUcuKhKYTIGkAlSKDZJQa30hn06iqcVe
-	 Jsu3KieRcjNrNzJrwoNZ7vsvxA8C/al4z+zfDNE/r7W5Dg8ZwKF7WJMgs+gCd5Fk57Q==
+	t=1797414932;
+	b=gP0fXBUd9Ai5TXO94Xxb2F1D6EuGJxuTy9M9BLwrGWuwfYn+0SPeoXtii35z88aJe4KY
+	 v9WD+uL02V3PwI7p9mivn94P3nAxvoOT+p1vcsvcvq6medpYSOUUAzDwE5nwFk7fyF+Cs
+	 44tur1G6DsqTQ/JcQqfPUBpCn+JMHiu6CelzNU4OLeZY6p6wwbXwAuuXDtsxRzY7X1MxR
+	 ff8BlxY+USng/I7pDR5u5ADRUVX824Px02eLqJKtQfrpExbz+6kso7p8NSbpvvQQVgb/L
+	 01XDGPuG19R47Oyk+3D66ll6c4jMryiZmTEEq12IsePIcVJO2Zerq4zf2sDNlMYqiyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414572;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=RxnWIjyx65599chmxDNC4IjX0fK2KKxZVNX4DVdHqN0=;
-	b=dyfDo1sX/ufVNQ64kbYYoqwVn9RZJu5/z41Z9p8uutTsHQx3Qvr/EmILvC1dwezyQzMv
-	 apU027E9L2cE+MIX7tUHu1qgovoBY4WWlECUTaGNfyTIWwzA5Va6c7aRf+6KG2c11okd0
-	 4b2zXUh4SawvChG/ytCENjqAdbFm4BCF0R7sq1mRcCMe8HzpcLTg+8qOBzdbE4Do4zUcN
-	 xaa7O4wIhd00H9IGWW/k33AYX/kk/2A29GAF9OYx8W7Kl2OSDyFw78Bmz0InIRiokA1aW
-	 EC4dCHjzvVTFKG3aKFr4YmeoKGRcCiWkhbq2IbumDCQOhh4LYNDk9p9a+DGGNmktHbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414932;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=c7QocI3XKCp3fN5AtAozsxMTvbQKTiWKP5Zp8UHGfEY=;
+	b=TMdFyqL2WVOj7iEcRp420rTBCZiAHIljWoNlx/bCvZXoFUS2DT40vgs01mUcl92W/Yl1
+	 sWWJL94GHFXb1BNFjiIVyHLMpOD1+AUsIWBBf0Zu3AvN4XpryIkw2VniGDDqRkloVf6Pl
+	 zkvpW78XeGm8E82y3ybDpPEo/2fJcalzNkhOQZMTO2mLodC1R2GdY0U6gcvEt/voaRTwk
+	 KCzUJgu2w5rhPxJ5VO6/udILEgGFa/grJKxi7N6cqCulmjupgy18GPxiXwRQD0JHtvEP0
+	 VN5bC30SygV/Tk4z96zmMal0yyDh4rmR2YH53FSCe4pR0P4K4VndD545SQCx0tl33PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TReiu6zx;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KtgKFgcY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=U7fXuPUv;
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64480606A329
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 09:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64480606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C16606A320;
+	Wed, 16 Dec 2026 09:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C16606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TReiu6zx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KtgKFgcY
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8CtLm941567
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 09:49:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	RxnWIjyx65599chmxDNC4IjX0fK2KKxZVNX4DVdHqN0=; b=TReiu6zxbwu3HANm
-	uJe3gnyIowJiotRUsGpzzCHAq86S0paAe8V1lEvVAEfUTCQ5m3IdYHktfH4TSBps
-	KYB/kgmO5ofcMFybLgdHdXIpApNoNd3TtzXGH45wiAbcBm1rrkrfD5ZLPA95fOvN
-	kxLWPAChPPuJFBesWlxE7W6yugwT+Cc6s4cx1qdTBsOefQRPtmxY6thg3GGjBNLT
-	3BQ/Bw3xW5p2b77dk3cksccLB3IERFoICO1me0y7sH0DieSIlV5tYc9EoCekpdWc
-	v2410YtAJ3PR47JxHgecfK/DPXXLreSnKEB7Y3+KBB4WMCON150HV3qfu0vqavHr
-	JIcyuA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbp5b02m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 09:49:31 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55eafd730b4so3237981cf.3
-        for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 01:49:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=U7fXuPUv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797414570; x=1798019370; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RxnWIjyx65599chmxDNC4IjX0fK2KKxZVNX4DVdHqN0=;
-        b=KtgKFgcYdvZRzmt32oI/BW7nrfl1aaFIaE/rDxBhSz3YIfivJHmEoDhcgSqbQl41y1
-         I7Jie0roOeRxV+mvmvnYa3kxSMNNXIT4Widqx9oZ5jyuTQc9I8foWzfkz63JYocj8AZX
-         +EhUOnEaE14LilgzbfXMHpJdXI2QvQ02Vj46IH+7/d2QzWVNi5SCn0aCJ6x4voZ6ptB1
-         YshjstnF3q94/2IYYVQdmxf9k/dUieouSUzsrf7A5RgZ3sHGAkDN3Y040qDwE7qbBX49
-         iPoshdCK2XaQlErsS/oJIVABWJqSNJ2jQE740YALa7BoQNghg6lu/bAiLgXMRBwk0xfw
-         qmiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414570; x=1798019370;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RxnWIjyx65599chmxDNC4IjX0fK2KKxZVNX4DVdHqN0=;
-        b=Mmbld7xM10tntdJM/T1N2pZxhZGMpZ6hxtEdNUiZ3QGb/kaNzTtCt7EhPdfBtzCwlD
-         lkoVZ2sjBIIXsPi5mqiPNP0xRdAvcNHOlD35IbEH6eRnRvKmpgYXXKytjHyEAqnEzDhV
-         a56raotI17Ld4HKwydpaTUCujepq5P7qodVCKP3kJwX/1gke/a7MBRAuqJGq09AWjZSn
-         hJlYwfdN8KERGWlrdo4tk+ru0s0HTXjpqLlNOHDnqSAGETm3IoFGy71I0OnkxVuwyqZE
-         14Mz7P2mShP9m+gU3KLKgc+UbAgREC0qz/w38v1FK9uKHXrE3IMtVRCrnzEZ+jZWsAgK
-         OW5g==
-X-Forwarded-Encrypted: i=1; AL+hErFB2PACaHAOTl09q746xVqo1ZMKxw7uTUTigBdMPBwNk2ztGb+XOule32XcWvpaW8mcyzkI1Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFwnIKwcByv/3SbYp263qfTnKfy+hDsoDfo7YkkqvIDbLhBKDNo
-	o2GduG8XQ304iCDvU3nWScEC9tI9W43/VJ1yP2GByKOqivWg82j5gl3iFFSgrxSdZKz1nYcVSUu
-	ZRPj2QLDGu4BjuwKyDP8fU5V/YPQvJTLuAqN0J5iJ67bzUrws4eCCEBv3jQ==
-X-Gm-Gg: AZFdTZdzGFI4bMAiFuh8f6N3ueRKBXarOtp7rFfyzTG7eMvpwJtvA2a74VIhxxqYtsy
-	0uPPESW7Yp8dZFoU/nL4qS9oHIbl//2kbFnyMN0nUQEszkWA5G1ZdUa7hIHRmLn8gYZ2FH+A+jG
-	3lix186TvRRyQZEZCVbet3WpG83O4u/mCYl+tC0ApmM5I6T0lqRSTyCuenS4RruOQk4JlVnkL0A
-	uoviqqMsdbHoN8kg6zxhm8dJAD6JZp4knIRq1FHrnjo0HbT2igyEX1rdbinSsKyTZjT/MfLAvsn
-	hk2zN4CjIju3MQllRmrWJ0u7dxiEsu2guI0/AZas8Kelg33Z2r+oQnGTQ5WlwrJ/44TLSpzNJjt
-	qISNEB4JNmT734XEZIp6soyYQXz0xQPIiPZwAc9ygSz5vHWOxEfMCvFGzaTigXNzVGHTOVqeslM
-	g3b8UA/A==
-X-Received: by 2002:a05:622a:5c1a:b0:560:370d:1426 with SMTP id d75a77b69052e-5603dd99193mr53548851cf.3.1797414570013;
-        Wed, 16 Dec 2026 01:49:30 -0800 (PST)
-X-Received: by 2002:a05:622a:5c1a:b0:560:370d:1426 with SMTP id d75a77b69052e-5603dd99193mr53548401cf.3.1797414569506;
-        Wed, 16 Dec 2026 01:49:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb4ca1sm62425066b.47.2026.12.16.01.49.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 01:49:28 -0800 (PST)
-Message-ID: <ef475eaf-7ee9-417f-85e9-902aa7f60c3a@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 10:49:26 +0100
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797414931; x=1828950931;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=c7QocI3XKCp3fN5AtAozsxMTvbQKTiWKP5Zp8UHGfEY=;
+  b=U7fXuPUv1JhZQtbVDRdJkqxBqDMtkM8FSf2JpyZwoKsmcni1Gg+Ca1oT
+   BdM47yqKAMCAM/YxjgHiLiZb4Kf7Pmm17ZzXFLMxWi3nfSsEoTkDPeC1q
+   tsMZWgIhDdvnrGslpnXxXQxfTOrCK2JyHOmKQuLJXZMEc0/ecFQDEY4y0
+   t/xrSQvNrjlCOIuXGlGCy1inG8pVyvDe7OnSmBgtqtBk542YhJvixnAOD
+   LXtVSTW55QJepKG/owcheCda8ZsUvVd/OfwaT0lfHgctSb5ZP4AMcIXZ+
+   McT4dZICF7VaIQwdzcbNWvO25/wcWlec4i5UrmAKhUF7ZM98yov6WAeOM
+   g==;
+X-CSE-ConnectionGUID: tpTI2r//SBaT3gfHYxq2zg==
+X-CSE-MsgGUID: Uh/e016HTjSdVhxn93IzDw==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36949746"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:55:29 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:22612]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
+ id 3aef8c6a-9114-4bdf-b73e-ad1e7f0e39f1; Wed, 16 Dec 2026 09:55:28 +0000 (UTC)
+X-Farcaster-Flow-ID: 3aef8c6a-9114-4bdf-b73e-ad1e7f0e39f1
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 09:55:28 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 09:55:24 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 00/40] nitro_enclaves: Add support for Nitro Sandboxes
+Date: Wed, 16 Dec 2026 09:54:36 +0000
+Message-ID: <cover.1797062402.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,108 +92,170 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for instances
- on MSM8974
-To: Luca Weiss <luca.weiss@fairphone.com>,
-        =?UTF-8?Q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
- <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
- <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
- <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
- <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
- <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com>
- <DNM1Y8O2Z2UN.2WPZMZ2YEWZP3@fairphone.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <DNM1Y8O2Z2UN.2WPZMZ2YEWZP3@fairphone.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX6nLiF9UR0Z7j
- 0ik4lG3qWICFrFC+XuxeB0un9h4fLtq2j6yGz8jcJRJuHlZlr5omGQT+30ltc6x4YbZAuz0Dt1d
- LRgeEL+Fhhp/6nhNsmezM+DbOsUAvPI=
-X-Proofpoint-GUID: -JV_XNB2uH5vLSMR38I0QE74IIbPC28D
-X-Proofpoint-ORIG-GUID: -JV_XNB2uH5vLSMR38I0QE74IIbPC28D
-X-Authority-Analysis: v=2.4 cv=PddqFShd c=1 sm=1 tr=0 ts=6b225eab cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=gD8edJ-M6nVBg6rRyhQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX6gerZZxJE9Wi
- 5n2KJye8LEDa3rIkpQGPpBKDWl13aFVfb2GdXNHmdOOS/WLgRv1pXiVZm4dXGy8AjwLCmZ4WPnb
- mD4B6EFzAdVeTrlmyFnVkHmWVdZIi3qZy6Gew088T1tOjjGOFzGEti+hH9lipGo372ed2qHUaK9
- Ax9FXhi8/OlOlAHQQM9BZdKRydNZ4yRjEeyhuiKqPmgKe+zoP7IZngQNWWFxKKUA3ZkVa/U/jYR
- GPhvB6GqazgRaEL9LPVOZv0IwQduHhlbABM1RRhdfnwYjO7MA27+OBg6kBhVCcLqBjullZUFhS1
- pBAAsYeZqQlRHtGbMwyGBKQa43gPciw52nhO7c8Y9pJluUeQKuxtdfVrb0ZNIZ5qMddnmzlndZH
- qsApK2ooF0smNSOmayGuu0ZzyNHeiYostZI5C7N9Z3LOqS+CLcqoU5Fph5eM3hlH1/ycbhO2yTS
- 56FIZ7WqyOs9gce6PkA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 suspectscore=0
- adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160038
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 12/16/26 10:33 AM, Luca Weiss wrote:
-> Hi Konrad,
-> 
-> On Wed Dec 16, 2026 at 10:23 AM CET, Konrad Dybcio wrote:
->> On 12/16/26 10:03 AM, Luca Weiss wrote:
->>> On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
->>>> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
->>>>> On Thu Oct 15, 2026 at 9:59 PM CEST, Michał Szczepaniak wrote:
->>>>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
->>>>>>
->>>>>>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU,
->>>>>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
->>
->> [...]
->>
->>
->>>>> @Dmitry: I still need to try your suggestion... didn't have much time
->>>>> for this platform lately :(
->>>>
->>>> Quick self-update: tried with this diff that I made a while ago and it
->>>> works much much better! When starting up kmscube there's still a hang
->>>> but after it works.
->>>
->>> So I tried a bit more now, just oxili_gdsc is not enough but ".flags =
->>> ALWAYS_ON," for oxilicx_gdsc (which also keeps oxili_gdsc on since
->>> that's the parent) is what's making it work (with that initial hang, but
->>> still)!
->>>
->>> Dmitry, any clue what a proper fix would be?
->>
->> oxilicx_gdsc powers the MMU. Downstream also takes the gx(/non-cx)
->> gdsc vote on that (also on a4xx, but not on a5xx onwards)
-> 
-> gpu_iommu already has "power-domains = <&mmcc OXILICX_GDSC>;" in
-> Dmitry's patches, so it should already be on when required.
-> 
-> And oxilicx has set the parent to oxili(gx), so that one should also be
-> on then.
-> 
-> Then I'm thinking about gdsc flags but I don't see any reference in
-> downstream to any flag that should be different. I think I've seen
-> patches for various SoCs to change PWRSTS_OFF_ON to some other one. Not
-> sure...
+Nitro Sandboxes [1] are a new EC2 feature that build on top of the
+technical foundations of Nitro Enclaves - an EC2 feature that allows
+you to spawn a virtio-vsock-only VM sibling constructed out of resources
+donated by the VM you execute in.
 
-Can you enable pm tracing? Maybe something silently drops the vote
-when it shouldn't be..
+Nitro Sandboxes build on that concept and the same hypervisor interface,
+but add the ability to implement virtio devices in the parent, run vCPUs
+oversubscribed, add device hotplug support and allow to spawn a sandbox
+without attestation, but shared memory. They also boot a full EC2-like VM
+that runs with a UEFI stack and executes the EIF-wrapped kernel as UEFI
+executable.
 
-Konrad
+In combination, Nitro Sandboxes provide a way to create a confidential
+compute VM for almost all workloads, but without the biggest gaps that
+other confidential compute offerings have: The parent has no timing
+control and the parent also has no control over the base device model,
+such as timers, PCIe, UART, etc. All base devices are implemented in
+Nitro.
+
+This series adds parent-side support for Nitro Sandboxes to the
+nitro_enclaves driver.
+
+This supports adds a few non-obvious technical foundations:
+
+guest_memfd like CMA allocator - With Nitro Enclaves, memory came from
+hugetlbfs and user space maintained visibility into it. That led to a
+few problems. With this new enablement, we add a guest_memfd like
+allocator that seeds from CMA, allows the parent to seed the EIF before
+hand-over and then loses any mechanism to access donated memory. Thanks
+to CMA, it also provides much larger contiguous chunks than 2M huge pages.
+
+Virtio notifications - To implement virtio in the parent, we need to
+handle notifications in both directions. Parent to sandbox goes through
+a BAR write; sandbox to parent through multiplexed IRQs. We provide
+eventfd support in both directions, which also enables vhost support.
+
+NUMA - With Nitro Sandboxes, NUMA became a first class citizen and all
+APIs now support NUMA targeting.
+
+Memory Donations - Every sandbox requires hypervisor memory. To allow
+for a larger scale of sandboxes you can run, we add a way to donate
+memory from the parent to the hypervisor. The user visible effect of
+that is that there is a slot limit sysfs file which you can increase.
+On write, we allocate physically contiguous CMA memory and donate it.
+
+This series depends on v3 of "nitro_enclaves: Fix enclave release, command
+retries and the CPU pool", which I posted earlier at
+https://lore.kernel.org/r/cover.1797062400.git.graf@amazon.com
+
+I used Kiro, an AI coding assistant running Claude Opus and GPT models,
+to draft the initial code and patch descritptions.
+
+I validated all new functionality on x86_64 and arm64 as well as ensured
+that Nitro Enclaves are still fully functional after this patch series.
+
+[1] https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html
+
+Alex
+
+Changes in v2:
+
+  - Rebase onto v7.4-rc6
+  - Allow NE_ALLOC_MEMORY on a running enclave
+  - Say "flags" instead of "flag word" in the uapi header
+  - Rebase onto the reworked CPU pool fixes (Sashiko)
+  - Say the slot pool granule size in the donation patch
+  - Charge NE_ALLOC_MEMORY to the user instead of to the mm
+  - Copy from user space before taking a lock the event worker waits for
+  - Show slot_pool only on a device with a slot pool, and make limit root
+    only
+  - Refuse NE_SET_INFO_PAGE, NE_ADD_DEVICE and NE_UPDATE_DEVICE_CONFIG on a
+    slot without NE_ENCLAVE_PCIE_MODE
+
+v1: https://lore.kernel.org/r/cover.1794300002.git.graf@amazon.com
+
+Alexander Graf (40):
+  nitro_enclaves: Allow the CPU pool to span NUMA nodes
+  nitro_enclaves: Add NE_ADD_ANY_VCPU
+  nitro_enclaves: Expose CPU pool state under sysfs
+  nitro_enclaves: Document multi-NUMA CPU pools
+  dma-contiguous: add dma_get_numa_cma_area() accessor
+  nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
+  nitro_enclaves: Add NE_MEMORY_SHARED
+  nitro_enclaves: Add NE_ADD_MEMORY_REGION
+  nitro_enclaves: Document the memory pool
+  nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
+  nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
+  nitro_enclaves: Name the device's error codes in the UAPI header
+  nitro_enclaves: Log a reached device limit at info level
+  nitro_enclaves: Add NE_SET_INFO_PAGE
+  nitro_enclaves: Document the info page in the memory pool
+  nitro_enclaves: Turn the command reply into a per-command union
+  nitro_enclaves: Add the slot pool donation commands
+  nitro_enclaves: Donate memory for the slot pool
+  nitro_enclaves: Add the slot pool growth commands
+  nitro_enclaves: Add a helper to grow the slot pool
+  nitro_enclaves: Document the slot pool
+  nitro_enclaves: Expose slot pool state under sysfs
+  nitro_enclaves: Add the device add command
+  nitro_enclaves: Add NE_ADD_DEVICE
+  nitro_enclaves: Read the interrupt multiplexer geometry at probe
+  nitro_enclaves: Donate a bitmap page per multiplexed vector
+  nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
+  nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
+  nitro_enclaves: Report the device's info notification
+  nitro_enclaves: Count multiplexed interrupts under debugfs
+  nitro_enclaves: Map the doorbell window at probe
+  nitro_enclaves: Add NE_SET_VRING_CALL
+  nitro_enclaves: Assert the layout of the ioctl argument structs
+  nitro_enclaves: Pass on the Nitro Sandbox launch flags
+  nitro_enclaves: Add NE_ENCLAVE_DIRECT_MODE
+  nitro_enclaves: Add NE_ENCLAVE_PCIE_HOTPLUG_MODE
+  nitro_enclaves: Add NE_ENCLAVE_CPU_OVERCOMMIT_MODE
+  nitro_enclaves: Add NE_GET_CAPS
+  nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
+  nitro_enclaves: Document the driver side of Nitro Sandboxes
+
+ .../sysfs-devices-virtual-misc-nitro_enclaves |  235 +
+ Documentation/virt/ne_overview.rst            |  256 +-
+ MAINTAINERS                                   |    1 +
+ drivers/virt/nitro_enclaves/Kconfig           |    3 +
+ drivers/virt/nitro_enclaves/ne_misc_dev.c     | 5071 +++++++++++++++--
+ drivers/virt/nitro_enclaves/ne_misc_dev.h     |  206 +-
+ .../virt/nitro_enclaves/ne_misc_dev_test.c    |   22 +
+ drivers/virt/nitro_enclaves/ne_pci_dev.c      | 1600 +++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h      |  599 +-
+ include/linux/dma-map-ops.h                   |    7 +
+ include/linux/sched/user.h                    |    2 +-
+ include/uapi/linux/nitro_enclaves.h           | 1184 +++-
+ kernel/dma/contiguous.c                       |   36 +
+ samples/nitro_enclaves/ne_ioctl_sample.c      |   10 +-
+ 14 files changed, 8546 insertions(+), 686 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+prerequisite-patch-id: 258b8c18168db49aacbda5156e33978b539666ab
+prerequisite-patch-id: 542b3d78fda912095b75a49becd1b93109befdbc
+prerequisite-patch-id: d7dba80cf6cdbf80d26679dffff1d65cfb3792ac
+prerequisite-patch-id: 318368e966c1925652b7976948f435d42b87c72f
+prerequisite-patch-id: eb35b5d713e7f50f6d1d02310c9afe10b1628fc6
+prerequisite-patch-id: 39a95bffd55d3e0bd5a182da5693a56feb3458de
+prerequisite-patch-id: 3e5dd7616829c0abbb67e96bb0a85e70d2ffa595
+prerequisite-patch-id: 759b5920f842d70e675770608d9088639c10559e
+prerequisite-patch-id: 99c6606e7b7703701a4eb6f3143d5594e148ec62
+prerequisite-patch-id: 9ddb5b971ed5bc15b8d3299b2d8a1be6a02e8263
+prerequisite-patch-id: e9cc48b0a3df828a115fbca1614cb9e0db1739ea
+prerequisite-patch-id: cd88e7e7f3fc9f53d05c980425b3a4495bf2a4be
+prerequisite-patch-id: a0c3a56907acac2297c800209faa2849a8df0e48
+prerequisite-patch-id: 5b5b5f137ac6385c24e6fe7e4a3a0aafe2194e19
+prerequisite-patch-id: ddda591788e29d6e811920b733ff00e7064bb806
+prerequisite-patch-id: b94dfc8bb1039740d88a30535445bb7b3dd1fe74
+prerequisite-patch-id: 35f5f0582930d62f9976cfc2dbb093e98d99b632
+prerequisite-patch-id: 883f545a287b207705785ae2b7043dc17c6b83ab
+prerequisite-patch-id: 9085d4b799e82556e746b9804f2cb6330edc6953
+prerequisite-patch-id: ea86014bb784ac8a8e69a1ccc60cbbcbdb412f13
+prerequisite-patch-id: 63dff43da52934a6e6f5e65c3e235a7114b6b4dc
+prerequisite-patch-id: 6474ee2f62b79962a32f166348518d172cfcb938
+prerequisite-patch-id: f53ee22764b5f13708cacd3e48a59a82d71a270c
+-- 
+2.47.1
+
