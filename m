@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416362;
-	b=ZyXeLR372CqpE8ORyF8nMy78s9jbZctMGnvYtnxlUn79lF5PxKROShD6en3AgdaZXPzN
-	 6oqYcjeXTWh71D5iarssgrdzJQ/emshlvvTgQCwhY5s3MU7NznWa+GEiDPbkFha6Lg5Rf
-	 Qt6vnjH+ETDlwZVYENIDlDOtJr7p3sd2nwSR0AKoMmzrEQc0be9/GQ3nsh8Yx7dY0svTi
-	 ylSLxkWglwoBOKlZdAFYzxUHVFHPC8tKcjY4fiwSRaVrKYeTDX6+kPsu5Lq4Ep1yTKgrf
-	 wRou1wd9HsGgIOnLT+HohXXbMr6XPItAZnCbGprojlIIJww/Uhw1ntU1/oF15Ys7PUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416362;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=r3+S1ai27SYNmAdo0Xz47lffi23Qv6W3amTvwcw5q50=;
-	b=QznJ/T83EEQq3eTuZOU4YkH4wFFWwgqEnTzdJPofyDsWHODuVwCDHQXAsO/8BOMAcGY5
-	 ZXkcrPvwd6my8JXkgmdWTCXi21B2G8gPcmH9zdM9D3bDonO1rHzbEPaeq0ioEvnmgoTq2
-	 V2mfZGPbbYY4B5I0d51y8gaObPjsm6A78lD8a+/eHTXyqS4NyT9AkRoooOvT1/aN7YWkJ
-	 weF03L+V0xT5PFfyf0Ud1zK83plL02RYsWM+vpIiMZW7bTtIDSUJ8oYRxLSrXlfJ+QWbq
-	 yzd8gSnPPHX6Xs+v85V5uAgn6RUYD8srNW+r6Qg2o/qCmbgj486l/YsHr1wd/pSuHCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=prRGL5ST;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416904;
+	b=e0opvIqqo+/JRLxpIsmq3DOoeEhXf/FWcRoLUMEUjWQngsHrAcDyGhn8xv4JfAi3h3j3
+	 /mnzMQeyAkIao1/mRJ6bqWcvf7E0JP5g4j8+pKPdB+un0Uiu3z9j0CGt2GM2121cKm5+j
+	 hGDjzhS4bGucNBOyZx5p2a6TzrnQJRS5rL6WqG8B6taaUrBV8RJ2Yj4SDKzHah4wwNYmh
+	 tOY5DbrEc635DVeCHuoOmzWoXcmnWXrcQl/MXK4KkaDfKjHlja9lXIxK7VCFHiWULSoPf
+	 Mkku9InIVvSwtS/iDWIHhV+eaIsIl/WJdkl+FIst6QlMPFqNitmQnjteKOWujdHO0hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416904;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=;
+	b=i18Z+p37ywNABjHrwRt0QxapF4xD8pVTZ6paDkpOKZNt9ATNTGyBfw4tl+U1IS9Z8bIT
+	 0cgeYe6ql03QbQl8TFgrTur8MwB0Zh42LxtPT1YFtaudWzl4Rg6T/saf8Mz8hPDyoTuii
+	 8fqcB1itGulbeYkmqqiBSw0+U/0afhN4wC/T+sp84p/qMAbp5bNWvvZErSkII8G1RYam7
+	 cA/Cvpx8RaHnosWxrovDdetoC+VJj5Qq6zbNnlfUi57KTMTjwNBBGq0kBObV3eyEzF4oB
+	 3xY5drypVALqp0Ve7bydzCW3YdpCbOkavBo5fz5qJZTTunKFh1SmJ9r4ox/vrk0mTwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BE7606A31F;
-	Wed, 16 Dec 2026 10:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BE7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D12E606A321
+	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 10:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D12E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=prRGL5ST
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416361; x=1828952361;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=r3+S1ai27SYNmAdo0Xz47lffi23Qv6W3amTvwcw5q50=;
-  b=prRGL5STYWBmaqETEYyhCIEQViygfQws+ywO7eLgex4gZc3D+6x3bGJz
-   wMLzBN2O18/bHEM/74XBKn6tMfYRUk/6lb3do5sz9jLe68a8sx0+Ywzf+
-   oAbmYXBNW1gWg6fSLg3B0/Y6uJfIajhOfv96Dgod/ViZMlmcL+YrOjEUJ
-   s987DGhyfmI+c2Jqrs2ekWePAJBZf4WJ+70VFjwrMti1WjzNS70B9Y5Uy
-   tFN86/wIyRIKtdGp+nhg4CVQWUq00ECV6oR8H3S2LmAP4jmIsEeCbZkGo
-   wDn0gUjwPDUUK0dYZ/cO+aHZRaLxnxmjOtyyhZRiTXpU33hXcDchWCgUc
-   Q==;
-X-CSE-ConnectionGUID: r6yrmYU6Qt+LW7jBN4gyfA==
-X-CSE-MsgGUID: FFnlHQEpSie8S3yK6LyxNw==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37046623"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:19:21 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:22189]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
- id 73d48794-e125-4d22-8a6c-fc229ce5d11e; Wed, 16 Dec 2026 10:19:20 +0000 (UTC)
-X-Farcaster-Flow-ID: 73d48794-e125-4d22-8a6c-fc229ce5d11e
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:19:20 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:19:16 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 40/40] nitro_enclaves: Document the driver side of Nitro Sandboxes
-Date: Wed, 16 Dec 2026 09:55:16 +0000
-Message-ID: <09c0e5e4316f4bcf20687a8a4293169a01c12b61.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa
+ARC-Seal: i=1; a=rsa-sha256; t=1797416847; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=QPqDV+QHuKhCKjVHoHwwCYnK1O2Cr0wRAdD+t6c/MqPpoopxK+/uj+eaQFbbVWKN7iAlI2bJjcypgxYYsvPL1D2QEsS84anIe8QYYrer6TWCANR1R7M2rCvtLrifx7LCpSxgSpQl17FjDgmly+/UfuBGI9x2YCFTPPcc559KLuQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797416847; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; 
+	b=Eyz6X1REu1waZWmTg5qMtEbTSRvbha9AFb6W3URdwpOmZEAUMCtAplYpq/HCjgzPz/9LwjcE98Dl8OgTX21AwodVtQRpRZuJJxFDJTQStwsZ53dIkwn5IHEFY3V1D9uw0um78WW/J2GkW18c9RrgTDkQbUcF3Yh5DNlHbrysudY=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=WChB+XRaOxgANHepwvTGWiVVHykHY+u/59ssII1wqatdzT69VenKh7UYMqJadNSSS2FYMvHcSoIcBgXWjAevWIkdpDbE5B0VsFrsLJbvQqPJhpQrvm+yP8wp8gnlXGopi6eDXEzG5oEYVesdZPY/gFZKNTLiC0LlKou0rgJwBgY=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797416845547667.5044756420624;
+	Wed, 16 Dec 2026 15:57:25 +0530 (IST)
+Date: Wed, 16 Dec 2026 10:27:16 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
+Message-ID: <ayJmpthtWoVCUucb@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+ <179741558089.18224.8584241042442924455.b4-reply@b4>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -94,116 +99,38 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.380.65
+X-ZohoMailClient: External
 
-Users of Nitro Sandboxes and authors of their parent tooling need one
-place that explains how the calls that Nitro Sandboxes add fit together.
+On Wed, Dec 16, 2026 at 11:06:20AM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> > Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
+> 
+> Here "Nord CE 4" but compatible "benz". Please explain the naming
+> reasons here.
+> 
 
-Document the driver functionality that Nitro Sandboxes add in
-ne_overview.rst: what NE_GET_CAPS reports, the launch flags
-NE_CREATE_VM2 takes, direct mode, why a slot needs its info page first,
-what NE_ADD_DEVICE names and returns, and the two directions an event
-travels. Link the public AWS documentation of Nitro Sandboxes for the
-user side.
+Nord CE 4 is the marketing name, benz is the name OnePlus uses for
+the device in its sources, e.g. its devicetree [1].
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- Documentation/virt/ne_overview.rst | 82 ++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
+I'll add this in the commit message in v3.
 
-diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_overview.rst
-index 3aa33d3f06cf2..ee9a2f8c1bc1d 100644
---- a/Documentation/virt/ne_overview.rst
-+++ b/Documentation/virt/ne_overview.rst
-@@ -270,3 +270,85 @@ The device holds every donated page until it is told to let go, so the driver
- takes the whole pool back when a probe fails after donating, when it is unbound
- and when the machine shuts down, and the pages reach the allocator only after
- that has returned. Pages the device will not give back stay with it.
-+
-+Nitro Sandboxes
-+---------------
-+
-+Nitro Sandboxes [9] build on top of Nitro Enclaves technology. They provide
-+a sandbox VM with parent backed virtio devices on a PCIe bus, so it can have
-+block devices, network interfaces and a console like any other virtio guest,
-+and the parent provides them from an ordinary user space process. The driver
-+functionality that Nitro Sandboxes add is described here.
-+
-+NE_GET_CAPS reports what this kernel implements: NE_CAP_DEVICES covers
-+NE_SET_INFO_PAGE, NE_ADD_DEVICE, NE_SET_NOTIFY_EVENTFD, NE_SET_VRING_CALL and
-+NE_UPDATE_DEVICE_CONFIG. The argument carries its own length in struct_size and
-+the kernel writes back how many bytes it filled, so a caller built against a
-+header this kernel predates can tell a field this kernel never wrote from one it
-+wrote a zero into.
-+
-+NE_CREATE_VM2 takes a word of launch flags, and NE_CREATE_VM is the same call
-+with a zero one. NE_ENCLAVE_PCIE_MODE asks for a slot with a PCIe bus, and the
-+other launch flags shape that bus or the slot. The flags in
-+NE_ENCLAVE_FLAG_MATCHED_MASK are the ones the hypervisor enumerates, and two
-+fields answer for them. ne_caps.supported_matched_flags reports which of them
-+this kernel passes on, and is the same on every host.
-+ne_caps.hypervisor_matched_flags reports which of them the host behind the
-+device says it implements. A caller requires a flag in supported_matched_flags
-+always, and in hypervisor_matched_flags as well when that field is non-zero.
-+A zero hypervisor_matched_flags means that the host gave no answer, because it
-+reports no flag or because there is no device to ask, and NE_CREATE_VM2 is then
-+the only test. On a device that takes no launch flags at all, it fails with
-+EOPNOTSUPP. For the flags in NE_ENCLAVE_FLAG_UNMATCHED_MASK the answer comes
-+from allocating a slot with them. Bits outside the matched mask read zero in
-+both fields whatever the hypervisor does with them, so a caller masks its
-+request before comparing.
-+
-+Nitro Sandboxes introduce a mode called direct mode, selected with
-+NE_ENCLAVE_DIRECT_MODE, in which the parent keeps access to most of the memory
-+it donates to the sandbox. Direct mode disables attestation, but lets guest
-+kernels that do not place their virtqueues in device-provided memory run in a
-+sandbox. A slot in direct mode takes NE_MEMORY_SHARED allocations as memory
-+regions.
-+
-+A slot needs its info page before it can be given a device. The device reports
-+how the sandbox reaches each of its virtqueues by writing the info page, and
-+NE_ADD_DEVICE reads those entries back out of it, so NE_SET_INFO_PAGE comes
-+first; see `Memory pool`_.
-+
-+NE_ADD_DEVICE names the device with a type whose top 16 bits are the class, of
-+which NE_DEVICE_TYPE_VIRTIO is the only one, and whose low 16 bits carry the
-+virtio device id the sandbox sees. It carries the feature bits the parent offers
-+for the device and the opening bytes of the device's configuration space, and
-+names the NE_ALLOC_MEMORY allocations the device works out of. Each of those has
-+to be NE_MEMORY_SHARED, because the parent drives its end of the queues through
-+a mapping of one, and each is named with the id the sandbox knows that region
-+by. The driver puts that id in the top 8 bits of the size it reports for every
-+run of the allocation, which is how a device made of several regions tells them
-+apart; the parent and the sandbox agree on the numbering and the driver does not
-+read it. A device that works out of the sandbox's own memory regions says so
-+with NE_DEVICE_NO_SHM_REGIONS and names no region. An allocation is a device's
-+memory, an enclave's memory or an info page, never two of those, and the driver
-+holds it until the enclave is gone, so closing the descriptor does not take the
-+runs away from the device. The call returns the id the device was given and, for
-+each of its virtqueues, the interrupt vector, the notify index and the doorbell
-+offset. It takes a device on a running sandbox when the slot was allocated with
-+NE_ENCLAVE_PCIE_HOTPLUG_MODE.
-+
-+Notifications travel both ways. Towards the parent, the device signals through
-+an interrupt multiplexer built into the nitro_enclaves device: it raises one of
-+a pool of MSI-X vectors, and records in a bitmap page per vector, which the
-+driver donates, which notifications were raised. NE_SET_NOTIFY_EVENTFD binds an
-+eventfd to one of them, which is the kick of one of the sandbox's virtqueues or
-+the change of a device's entry in the info page. Towards the sandbox,
-+NE_SET_VRING_CALL binds an eventfd whose signal rings a virtqueue doorbell, so
-+the sandbox learns that the queue has data waiting for it. Either takes
-+NE_EVENTFD_UNBIND in place of a descriptor to release the binding, and binding
-+one the caller already holds replaces the eventfd on it.
-+
-+NE_UPDATE_DEVICE_CONFIG writes the configuration space of a device a sandbox
-+already has, naming it by the id NE_ADD_DEVICE returned.
-+ne_caps.max_config_update_size bounds how many bytes one call moves, not how far
-+into that space they reach.
-+
-+[9] https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html
--- 
-2.47.1
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/7447cf6fa218387da96be52e1592b26f30f4ff93/kernel_platform/qcom/proprietary/devicetree/oplus/Makefile#L17
+
+> With this addressed:
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
+
+Best regards,
+Aditya Choudhury
 
