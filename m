@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408522;
-	b=JQfLASWvLK8G89SOHkSnYbVW7m9oQnIAO3rwzVdmF+Sd+gXgJFK1q6OSCsEAYzy0/Oaa
-	 6+jmy1oUFqy4+yUwKy9hSAqTCZOVnPRDVQKoi0zQYQXzO6B3ZHC00GQVjt6VEH7TB+83y
-	 EXD+A28agUuatxg2X2Lbb/k8RuLtIQ2iNhAW+MGyWycHBf9NO7pnoMyvQVhiycs2F1XQR
-	 0xk5vk0VUjJ+pdMrlUsWb8ZgYouoXyq/8imEZSbIOy/cW+VtMcYkG4sxFm951pPz1CL6x
-	 qTvccsRw/XmQBpoZnaHke7mjF5EeT/CQ//00x+v/3WMtKDYA3JuZt0pJpHrVEB/I+Iw==
+	t=1797408523;
+	b=cov0AobEwC+nlPAPY3/h2snyvWc4CcBEna+Ni/NV9yc5a+rVAW9xjOFKrv8Z+KydZw3L
+	 0ldYsvqq0xz0cYOWU2fcleyJ2ag+SJo6rzmRzNCQoKMCn/zfCVIiMHRevRdMKVmxpZKH0
+	 TpdJS92DuwbpAMgCRd8fUJjnZcTUDtotg2B/SpkOzgkD+2QtpYWHsIYE2A0Zzc3zizqvc
+	 XKocUHCczaFjE80sXNIT/lmPcDSQpXwHN1ODpB5o92IDdKbofdIkniuNORJAW3SVnv4v7
+	 fxXbzZU86stQg176+6aG34I+/xvl7i739N2NQETSsl9o/FTE2FXXTA+dVp6Hgq3zHWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408523;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=N55cR16dm8kailfZXltn3MQ4q2O5fP/xhgpMAszk+Bo=;
-	b=bzZD3WsthBv5JlAhFIWaH/Cg3gq6xHncsDTlv6eV/3R/pZ/CnUnoIqDLIrmrSjmDClQv
-	 3YMEukjBRxBaQHI5z/2yZ4DSpVQEW3JfmRo1/2kw8qwhPgBJV4lrKGUD1yCHMBGMOhJlj
-	 Dz0wkiNMxS5ZDLc+V9Xwl/GaCNISGCdUuOy0aVYZmiCMamdEQFZuKNUfpavd2/v6l1Sxw
-	 kcuUADdBa0qetQZNETM+eHFhwTF/MTTm8v8mAThpFCZBipDD0gfYUUdV0zZ+YbDMPztIV
-	 gWjC1vRRpBMwsXkUtRb8Ss88zEPbtJzdAEjUfaFbMM7cDlg148X9QN+waq6+iXdOmew==
+	 Content-Transfer-Encoding;
+	bh=F1ww5m58dzAw8AQVqf2FXMhvhE4wO0WziC1vR0nuH+o=;
+	b=Z+cYAJ6/qrsggFPQbDgDc2wNzhryEj2Mkk1ClibMMOT9KtRNhgFbvqxRXzkRTaBBmLrT
+	 77Saacd603UjXet+yiSVQvAZIe/geFPGN7p1xGBaw7Wh3jSxrlxXrkgXsgX9cFJOumBTx
+	 0emioUG3LDo61CoL0vsljV5jeF1yZJtT8Sgb9Efksalk/uX8dvy3l4A5qwf4h+tZLkPcc
+	 XWfl1cJdLts/0vaxiauRdQDxL/IX4ZZtNAu+OUz21ITR6HSfuPnd1vRS6lfOiShtnaJlf
+	 oaX/8vcL2FsgseagZ+w3qe4YxyXTM4hep5lADb0LBILvjMlBUjqOerv2SX9hBi2BwWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gEt2G8SG;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AdWnMxH2;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E5B606A31D
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 08:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E5B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C55606A329
+	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 08:08:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C55606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gEt2G8SG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AdWnMxH2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797408521; x=1828944521;
+  t=1797408522; x=1828944522;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=N55cR16dm8kailfZXltn3MQ4q2O5fP/xhgpMAszk+Bo=;
-  b=gEt2G8SGxZ6ZSIRyzWT7lrIN+qvdNEW+OH37KWVSB9FgCcVv4ieWKf5m
-   aVWnw0NpYND+9W0IoIawkNrmRIeMACRIkwU1+NyUd2veSnTT+tajSsLdS
-   74UvK95g5i6IB/WBtbi5SW0B09JOiyTJ7HHkqLrv0TqtOKovb/YDfS28R
-   NB4O77lxfGGXN1pWGo7g7VcP/c9l2cb2rmzGcptHfpmGR5ursVK9iOXk/
-   G2x9QQdgOFKC31OSXY5Q6fkOTP4fn+WURjp0BU6qi2AnPUl1xaXmmO805
-   cVRfEyxEaRIOBtL4H2SPl6ag6Ur5AUzFaECX+NbplozzdfLfS506/FDS6
-   A==;
-X-CSE-ConnectionGUID: 6PWg+xcfTKujrSsdTKc1qg==
-X-CSE-MsgGUID: +j0ani1bSmmwDFM/F+HbGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440707"
+  bh=F1ww5m58dzAw8AQVqf2FXMhvhE4wO0WziC1vR0nuH+o=;
+  b=AdWnMxH2U98JPkcnDN41zu5M9aUQ8KcGImiBn3KIojWqtSNjTwb2TUcA
+   jqBv3xo2gtkRE85UVjyBrYTSeySkQ9iVUQCyYQeJQT0SCh2ebXqKJDlXP
+   FH2PlrevkpsXG4jfPDhfdPUTqXUhrQ23824Xja0QnGDA4jX8qqAParCHg
+   BTyp0+TLynCXozUTsPS5dkGUaNewi04BORV2wTKEj6mChM4cN1gb49oaM
+   lWwN+ec7fxUVMjhFEDc0SZS6I5ZFC0fSil81+CRU9LhYz3Y5/eB8Oyh0/
+   +zOjxYusmhhFyURFDJyjRTA/T4mLcdRG4978uyVgI1QchpXlm1AbnhhRp
+   Q==;
+X-CSE-ConnectionGUID: qtF5t0wDS0yW4BzrTaCkyg==
+X-CSE-MsgGUID: rRBcKR2gRu+NA1H1div+8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440718"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6440707"
+   d="scan'208";a="6440718"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:08:37 -0800
-X-CSE-ConnectionGUID: AFqprb/VRe69URzH7pNsKA==
-X-CSE-MsgGUID: cs0093LnTNC58UO0sZz/tA==
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:08:38 -0800
+X-CSE-ConnectionGUID: 2ckIY5B/TIKSvhnlkH18Ew==
+X-CSE-MsgGUID: UuY1k94aTMOC8rHzt9GAFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17178646"
+   d="scan'208";a="17178649"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 00:08:35 -0800
+  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 00:08:37 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: Joerg Roedel <joro@8bytes.org>
 Cc: Peter Nouza <pe3cek@gmail.com>,
@@ -68,9 +68,9 @@ Cc: Peter Nouza <pe3cek@gmail.com>,
 	Laurence Oberman <loberman@redhat.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] iommu/vt-d: Disable superpages on Haswell when integrated graphics is enabled
-Date: Wed, 16 Dec 2026 15:55:21 +0800
-Message-ID: <20261216075524.2117895-2-baolu.lu@linux.intel.com>
+Subject: [PATCH 2/3] iommu/vt-d: Share RMRRs among functions of a root-bus PCI device
+Date: Wed, 16 Dec 2026 15:55:22 +0800
+Message-ID: <20261216075524.2117895-3-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216075524.2117895-1-baolu.lu@linux.intel.com>
 References: <20261216075524.2117895-1-baolu.lu@linux.intel.com>
@@ -83,153 +83,118 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tobias Laas <tobias.laas@posteo.de>
+On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
+device on the root bus with only two functions, both conventional PCI
+functions without a PCIe or ACS capability:
 
-Intel Haswell client processors have two DMAR units, one for the
-integrated graphics (dmar0) and one for all other devices (dmar1). While
-the latter supports superpages, they must be disabled when the integrated
-graphics is enabled to avoid DMAR faults. According to section 3.1 of
-volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-and 329001-007), the BIOS is required to disable superpages in this case,
-but unfortunately some implementations fail to do so.
+  pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI endpoint
+  pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI endpoint
+  pci 0000:00:1f.0: Adding to iommu group 10
+  pci 0000:00:1f.2: Adding to iommu group 10
 
-This can result in DMAR faults such as:
-DMAR: DRHD: handling fault status reg 3
-DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
+not isolated from each other and share IOMMU group 10 and its default
+DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
+device scope lists only 00:1f.2.
 
-Before v6.13-rc1, the superpage level used was the smallest common
-denominator across all DMAR units. Since the Haswell graphics DMAR unit
-reports SLLPS = 0, superpages were not used when the integrated graphics
-was enabled. In this case, the BIOS exposes two DMAR units; it only
-exposes one DMAR unit when integrated graphics is disabled.
+The default DMA domain is initialized by iommu_dma_init_domain() for
+the first device of the group, 00:1f.0, and only that device's reserved
+regions are carved out of the IOVA space. As a result, the RMRR range
+stays allocatable although it is identity mapped in the domain. AHCI
+then gets IOVAs inside the RMRR, which shows up as
 
-Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-changed this by determining the supported superpage level independently
-for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-mappings even though the graphics DMAR unit does not support them,
-resulting in the faults described above.
+  DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
 
-Various non-graphics devices can trigger these when intel_iommu=on,
-including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+on older kernels, and as failed FPDMA commands with "Emask 0x40
+(internal error)" on newer ones, with silent data corruption under
+write load in both cases.
 
-The issue is more easily triggered with commit 9b8b84879d4a ("block:
-Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
-for I/O requests when max_sectors >= 4089, this change uncovers the problem
-on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-connected to the Intel AHCI controller due to DMAR faults.
+intel_iommu_get_resv_regions() already reports RMRRs for every device
+downstream of a PCI bridge. Do the same for the functions of a
+multi-function device on the root bus that share an IOMMU group, and
+hence the default domain, so that whichever function initializes the
+domain reserves the RMRR. Compare the IOMMU groups rather than test
+ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
+scopes are walked under rcu_read_lock().
 
-The issue can also be reproduced with the following commands:
-echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-                                                # v6.17-rc1
-echo 64 > /proc/sys/vm/nr_hugepages
-fio --name=sp --filename=/dev/sda --direct=1 --readonly \
-    --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
-    --runtime=30 --time_based
+This covers devices present at boot, where bus_iommu_probe() adds all
+group members before setting up the default domain. Handling
+late-joining devices dynamically attaching to an already initialized
+domain will be addressed separately in the core.
 
-Since booting with intel_iommu=on,sp_off avoids the problem, disable
-superpages early during boot with a PCI class fixup when a Haswell
-integrated graphics device is present (using INTEL_HSW_IDS from
-include/drm/intel/pciids.h ).
-
-The issue appears to be limited to Haswell client processors: earlier
-Intel Core generations do not support superpages in their IOMMUs, while
-both DMAR units support superpages starting with Broadwell.
-
-Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-
-Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
-Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-Reported-by: Šimon Pospíchal <70sp@protonmail.com>
-Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
-Reported-by: Aigeus <info@aigeus.net>
-Closes: https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
-Reported-by: Tobias Laas <tobias.laas@posteo.de>
-Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-Reported-by: Łukasz Sobala <lsobala1@gmail.com>
-Closes: https://lore.kernel.org/CAMmVqTEg=iT5-MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
-Suggested-by: Bart Van Assche <bvanassche@acm.org>
-Suggested-by: Laurence Oberman <loberman@redhat.com>
-Suggested-by: Łukasz Sobala <lsobala1@gmail.com>
-Suggested-by: Baolu Lu <baolu.lu@linux.intel.com>
-Link: https://askubuntu.com/q/1565093
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=220693
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221545
-Link: https://bugs.debian.org/1112627
-Link: https://github.com/omacom/omarchy/issues/12550
-Link: https://github.com/omacom/omarchy/issues/14160
-Link: https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
-Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
-Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-Co-developed-by: Šimon Pospíchal <70sp@protonmail.com>
-Signed-off-by: Šimon Pospíchal <70sp@protonmail.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Tested-by: Łukasz Sobala <lsobala1@gmail.com>
-Tested-by: Johnathan Chan <johnathanc@novasilicon.dev>
+Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu ops")
 Cc: stable@vger.kernel.org
+Reported-by: Peter Nouza <pe3cek@gmail.com>
+Closes: https://lore.kernel.org/r/CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221713
+Tested-by: Peter Nouza <pe3cek@gmail.com>
+Suggested-by: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 1a44c438603c..46c468254756 100644
+index 46c468254756..86525d0f2052 100644
 --- a/drivers/iommu/intel/iommu.c
 +++ b/drivers/iommu/intel/iommu.c
-@@ -23,6 +23,7 @@
- #include <linux/syscore_ops.h>
- #include <linux/tboot.h>
- #include <uapi/linux/iommufd.h>
-+#include <drm/intel/pciids.h>
+@@ -410,6 +410,29 @@ is_downstream_to_pci_bridge(struct device *dev, struct device *bridge)
+ 	return false;
+ }
  
- #include "iommu.h"
- #include "../dma-iommu.h"
-@@ -4153,6 +4154,37 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e30, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
- 
-+#define INTEL_DEV_ID(_id, ...) (_id)
-+static const unsigned short intel_haswell_igfx_dev_ids[] = {
-+	INTEL_HSW_IDS(INTEL_DEV_ID)
-+};
-+
-+static void quirk_iommu_no_superpage(struct pci_dev *dev)
++static bool is_root_bus_func_sibling(struct device *dev, struct device *rmrr_dev)
 +{
-+	int i;
++	struct pci_dev *pdev, *rmrr_pdev;
 +
-+	if (!iommu_detected || !intel_iommu_superpage)
-+		return;
++	if (!dev_is_pci(dev) || !dev_is_pci(rmrr_dev))
++		return false;
++
++	pdev = to_pci_dev(dev);
++	rmrr_pdev = to_pci_dev(rmrr_dev);
++
++	if (!pci_is_root_bus(pdev->bus) || pdev->bus != rmrr_pdev->bus ||
++	    PCI_SLOT(pdev->devfn) != PCI_SLOT(rmrr_pdev->devfn))
++		return false;
++
 +	/*
-+	 * Haswell requires superpages to be disabled when integrated
-+	 * graphics is enabled
++	 * Compare groups rather than test ACS, as ACS quirks may sleep under
++	 * rcu_read_lock(). At boot, all group members are probed before the
++	 * default domain is set up.
 +	 */
-+	for (i = 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
-+		if (dev->device == intel_haswell_igfx_dev_ids[i]) {
-+			if (risky_device(dev))
-+				return;
-+
-+			pci_info(dev, "Disabling IOMMU superpages\n");
-+			intel_iommu_superpage = 0;
-+			break;
-+		}
-+	}
++	return dev->iommu_group &&
++	       dev->iommu_group == READ_ONCE(rmrr_dev->iommu_group);
 +}
 +
-+DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL, PCI_ANY_ID,
-+			       PCI_BASE_CLASS_DISPLAY, 16,
-+			       quirk_iommu_no_superpage);
-+
- #define GGC 0x52
- #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
- #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+ static bool quirk_ioat_snb_local_iommu(struct pci_dev *pdev)
+ {
+ 	struct dmar_drhd_unit *drhd;
+@@ -3534,17 +3557,21 @@ static void intel_iommu_get_resv_regions(struct device *device,
+ 	for_each_rmrr_units(rmrr) {
+ 		for_each_active_dev_scope(rmrr->devices, rmrr->devices_cnt,
+ 					  i, i_dev) {
++			struct device *type_dev = device;
+ 			struct iommu_resv_region *resv;
+ 			enum iommu_resv_type type;
+ 			size_t length;
+ 
+ 			if (i_dev != device &&
+-			    !is_downstream_to_pci_bridge(device, i_dev))
+-				continue;
++			    !is_downstream_to_pci_bridge(device, i_dev)) {
++				if (!is_root_bus_func_sibling(device, i_dev))
++					continue;
++				type_dev = i_dev;
++			}
+ 
+ 			length = rmrr->end_address - rmrr->base_address + 1;
+ 
+-			type = device_rmrr_is_relaxable(device) ?
++			type = device_rmrr_is_relaxable(type_dev) ?
+ 				IOMMU_RESV_DIRECT_RELAXABLE : IOMMU_RESV_DIRECT;
+ 
+ 			resv = iommu_alloc_resv_region(rmrr->base_address,
 -- 
 2.53.0
 
