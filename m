@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409370;
-	b=IHJo4tALms11B0FICjJA1AAhe4/jJtRekKlt9Q//pMJDZzM/PHTM57mDOd9L0PmS3fHb
-	 dIbCfF3RsbneDkUbsaU3FbvWHfRPhC7BERfQe2t9yEkenayjknddo08eABqn9NWBGxHiZ
-	 yDy60LrKmY3G06skKJexta7tPN3a3KsRenjZyffSJnbHvaPP8WXRUzMftURDlqsgQz3PO
-	 qJJkNhqv2AQvUtmCKrj63AgiPHbJXY07lEBHMbekOImcGt9HQjUZHTkxWwSObBjNcCsQG
-	 2D82ykp3BXN2Lze/5wCrJfh9/RVRH3Zq3kTbtoRLhawz+U/oPtD2m/So4OVO02mMG2A==
+	t=1797410138;
+	b=kopZW3SMsfhuCbwhYA9Xv+yMZTfLuNSzDMGqAUm5pbAu8SfgxaqIaJs+/59kkyVWBFmQ
+	 pAEyLOKxZRusNWcBTZ0ciA1dXMuXUst6mH9qiPrW2FcRH3mxCLbgvzUul0pKjFQQ5vx1z
+	 ESj4EgYCFB0ioQGbinQKul7V+wp41Ho3q3dr0+xz96Yr2euHIxrHy58p5G+aWu1+wPKoX
+	 sNrMeHlCWJuIqVAS20/CwieWjk8ssa1Rnkk3m6Le4VDmiBouktq+sQnN/nKAfHdCsSmbC
+	 5yVZd2oQxnZe3kanL/xcm4IyvxIgYUu90bB93o0Hn0/KID3VOos4UcK3HRD6J9mc4ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409370;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=9jphEumrSi8X9lMAs/Sr/aC2il9DTi2Ls3Q6NBRjnGk=;
-	b=xN9sGqAazUR9rW5zbUckP9I7eH0wp9qBC+wCLLQyI6O+mTsZKqQs20JCZenS+sWgLMGE
-	 jC0T1Ph6yOnJJ/tURBuoFsG8YHbQ8eTkjkjgyEbQSWde+XxL08DeH3e0Qv+2U+va40tYU
-	 K8PmsEtq042q3SvR2luYq4e6xeBKZtsv2yC8aE1q38KpVKhN/nw9DyXGSSOeVffsmLi6s
-	 /29QuTUbND/264gsD2OYU9UYTxcpFYYb1dXReLROpH6Xvy46EN+Pg9bijGpkGXbokGkdZ
-	 VDnaUcTpDAiL6GJWWyUoumK0gR7NB9JapZhPcFjlhI6ja1hLfy3TLHlGkvSlpzCFLBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410138;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	b=rec+zJ91q8HOzgIxxbAVlA44ONVE9Xe8AU9v8yyJxEI8JX12WEEiyZP23I9RPcReLa6l
+	 WDEZ7qxgJjhEwT/4KK/Jie2WISwuuuAjn5yovohf1UxaVFhj6BQBje/2BtMbJdopCnSMu
+	 +6Uh/Xx5vbx4gAEfGk18dKbTRmBoUEbMxl1Gfzo3/nqNJjHyX8/4rMmG/FmjM9rydlv6c
+	 +HfqqhZwwkYI9I5AzcW9aggQOBfKbjdS2rDEqYjgh+ED4mnP5sNV/iQr2Mlpt16FG/mgF
+	 LhWDQdBpf3s3wsq1m3YuTbZiRUQy6TdMc+FG8uQcHs3sO5jG/DKTFsZRLzWpFnIVJJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=CT1Y3D37;
-	arc=none smtp.remote-ip=207.54.90.49
-Received: from esa3.hc1455-7.c3s2.iphmx.com (esa3.hc1455-7.c3s2.iphmx.com [207.54.90.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04D1606A31F
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 08:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04D1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388F606A31F;
+	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=CT1Y3D37
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797409370; x=1828945370;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SgDjcIUkXqhCjZdOJhKBfIGMdjpQGFYpRWzmLba/j2k=;
-  b=CT1Y3D37uoYAHdB25mYqRKQ+7qrcB4WbbEVHXbfM5JL3+Gl31VSyMT8q
-   ZW1gUmDSRXHvdWj7Eu+uQiv83omIo6SgD3mFybEgD1n+BBHsobjh1Hpm8
-   37gAU+A2pqAea7P8OQC08vj40XI8SgcypxPaX+HEd3BHksOxdHVSgMAUS
-   5v69iwwfJZSBQybRv+u8KXDj3GeoItInakxMOUutlvmOBndvHQPXfJ6qf
-   5QD4MYKDCDkKrnMQPcFXMG2Wb5SyjVgiZEDbs5RTJAdCQ9JT1rS4CUbKl
-   GPnY/xcLJpZ/att00H6Vi0sEMlyriL2MMztvQQQf241ObBe4KcWCG878x
-   w==;
-X-CSE-ConnectionGUID: 4q6eIM+KSWyu7An6E2bH2g==
-X-CSE-MsgGUID: LKtcHe7mSLqFtyAUuRRD7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="265576005"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794841200"; 
-   d="scan'208";a="265576005"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa3.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:22:42 +0900
-Received: from az2nlsmgm3.fujitsu.com (unknown [10.150.26.205])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id A81AF1C000F3
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 08:22:41 +0000 (UTC)
-Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm3.fujitsu.com (Postfix) with ESMTPS id 624CC1802AC9
-	for <iommu@lists.linux.dev>; Wed, 16 Dec 2026 08:22:41 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.238.150])
-	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id 98879100036B;
-	Wed, 16 Dec 2026 08:22:37 +0000 (UTC)
-Date: Wed, 16 Dec 2026 17:22:35 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Atish Patra <atish.patra@linux.dev>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Will Deacon <will@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Petr =?utf-8?B?VGVzYcWZw61r?= <ptesarik@suse.com>
-Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
- sizing
-Message-ID: <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
-References: <yq5awlrt3dwo.fsf@kernel.org>
- <yq5av77c92oo.fsf@kernel.org>
- <aseRzPshcoys7AJS@arm.com>
- <yq5ao6d48dqr.fsf@kernel.org>
- <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain>
- <yq5a8q3d9oe6.fsf@kernel.org>
- <avRKiCBs81XSYMqW@FCCLS0092175.localdomain>
- <yq5a33t6qrvc.fsf@kernel.org>
- <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
- <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
+	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410137;
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
+	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
+	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
+	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
+	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
+	 L8mumdMkc6o3A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+Date: Wed, 16 Dec 2026 14:05:19 +0530
+Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -98,104 +98,126 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
+Content-Type: text/plain
 
-On 12/14 12:19, Atish Patra wrote:
-> 
-> On 11/27/26 12:32 AM, Kohei Enju wrote:
-> > On 11/12 15:43, Aneesh Kumar K.V wrote:
-> > > Kohei Enju <enju.kohei@fujitsu.com> writes:
-> > > 
-> > > > Hi Aneesh,
-> > > > 
-> > > > On 11/01 09:47, Aneesh Kumar K.V wrote:
-> > > > [...]
-> > > > > > Hi Aneesh,
-> > > > > > 
-> > >   [ ... 35 lines skipped ... ]
-> > > 
-> > > > Overall, I would prefer the dynamic sizing approach. However, I believe
-> > > > the initial pool size still matters.
-> > > > 
-> > > > Also, as Catalin pointed out earlier in the following message:
-> > > > 
-> > > >      https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
-> > > > 
-> > > > the arm64 adjustment also reduces the target size used for dynamic
-> > > > pool allocation, since both the initial pool and dynamic allocation
-> > > > currently use default_nslabs.
-> > > > 
-> > > > I am testing the patch below to decouple the initial pool size from the
-> > > > dynamic allocation target. It adds swiotlb_adjust_initial_size() for
-> > > > callers that only want to reduce the initial allocation, while keeping
-> > > > the existing swiotlb_adjust_size() semantics for callers that want to
-> > > > adjust both sizes.
-> > > > 
-> > > Should we instead update the logic so that reducing the swiotlb size
-> > > leaves the dynamic allocation size unchanged, while increasing it also
-> > > bumps the dynamic allocation size?
-> > Sorry for the late response.
-> > 
-> > That makes sense for the arm64 and RISC-V cases. However, for
-> > plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
-> > sure whether we also want to preserve the dynamic allocation target when
-> > reducing the initial pool size.
-> > 
-> > Do we want that change on Octeon too? If not, I'd prefer a separate API
-> > so that we can preserve the existing behavior and explicitly update only
-> > the callers that need to reduce the initial pool size independently of
-> > the dynamic allocation target.
-> 
-> I tested both approaches on Nvidia Grace hardware for pKVM guests with 1G/2G
-> with ACPI.
+Borislav Petkov <bp@alien8.de> writes:
 
-Hi Atish,
+> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Clear the final mapping after __set_memory_enc_dec() succeeds.
+>> Conversion may change the contents, so zeroing must follow the
+>> successful transition. This applies to the common x86 wrapper, including
+>> when no encryption change is needed.
+>> 
+>> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+>> Cc: Andy Lutomirski <luto@kernel.org>
+>> Cc: Peter Zijlstra <peterz@infradead.org>
+>> Cc: Thomas Gleixner <tglx@kernel.org>
+>> Cc: Ingo Molnar <mingo@redhat.com>
+>> Cc: Borislav Petkov <bp@alien8.de>
+>> Cc: x86@kernel.org
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+>>  1 file changed, 11 insertions(+), 1 deletion(-)
+>> 
+>> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+>> index 2aea3c72dd75..17379586093e 100644
+>> --- a/arch/x86/mm/pat/set_memory.c
+>> +++ b/arch/x86/mm/pat/set_memory.c
+>> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+>>  
+>>  int set_memory_decrypted(unsigned long addr, int numpages)
+>>  {
+>> -	return __set_memory_enc_dec(addr, numpages, false);
+>> +	int ret = __set_memory_enc_dec(addr, numpages, false);
+>> +
+>> +	/*
+>> +	 * Firmware may scrub pages with nonzero values during private-to-shared
+>> +	 * conversion.
+>
+> Which firmware? Where?
+>
 
-Thanks for testing both approaches.
+I meant the CoCo firmware stack. As you can see from the existing x86
+callers that need zeroed memory, they do memset() after a
+private-to-shared conversion because the conversion can modify the
+contents.
 
-> It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the
-> below warning still appears 3-4 times as the virtio-block keeps using the
-> default
-> pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the
-> workqueue.
-> 
-> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 512
-> (slots), used 481 (slots)
-> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), total
-> 1024 (slots), used 929 (slots)
 
-When the existing pools cannot satisfy a mapping, SWIOTLB queues the
-worker and also tries to allocate a transient pool for that request.
-The warning means that the DMA mapping failed on that attempt, but it
-doesn't tell us whether the block I/O ultimately failed. Were the
-warnings the only symptom, or did you also see I/O errors or noticeable
-boot delays?
+>
+>>	 * Clear the final shared mapping after the transition so
+>> +	 * that callers receive zeroed memory.
+>> +	 */
+>> +	if (!ret)
+>> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+>
+> So I looked.
+>
+> Lemme see if I understand it correctly:
+>
+> "Zero memory at the point required by each arm64 sharing implementation."
+> - that sounds like some ARM requirement.
+>
+> So you're adding alloc_cc_shared() and basically making it a rule that if some
+> sort of memory encryption is in use, then memory should always be zeroed.
+> I fail to find an explanation why, maybe there is one.
+>
+> Oh and caller should be careful not to zero it twice.
+>
+> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
+> a good place to unconditionally clear memory - the name is fitting </irony>
+> - so let's do it there. You're basically dancing around a bad choice
+> - something I've been trying to explain so many times already - by toggling
+>  the GFP flags.
+>
+> Dunno, I would've done the straight-forward thing:
+>
+> void *alloc_cc_shared_node(int nid, gfp_t gfp
+>
+> ...
+>
+> 	if (encrypted && cc_make_shared(addr, size)) {
+> 		...
+> 	}
+>
+> 	if (gfp &= __GFP_ZERO)
+> 		memset()
+>
+> That's it. Plain and simple. Clear the memory when the caller requests it.
+>
 
-> 
-> Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall or
-> subsys_initcall) just for confidential guests (mem->cc_shared)
-> to avoid these spurious warnings ? Any other mechanism would do as well.
 
-I think the initial pool size is still an open question. My earlier
-proposal was to let arm64 reduce the initial allocation without also
-reducing the target size for dynamic allocations. That lets us tune the
-two independently, but it doesn't tell us how much space we need for
-early boot I/O.
+But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
 
-I'd be reluctant to trigger an early allocation based on mem->cc_shared
-alone. As Will pointed out in the earlier sizing discussion [1], some
-guests may never use the default pool. If the warnings were the only
-symptom, I'd prefer to keep the on-demand behavior.
+>
+> No hijacking of existing interfaces, no adding of a _nozero() new ones.
+> Setting memory to decrypted did not really have anything to do with clearing
+> that memory.
+>
+> But maybe I'm missing an aspect and this needs to be that unnecessarily
+> confusing for some reason.
+>
 
-[1] https://lore.kernel.org/all/asYiOgskwi8JYLe_@willie-the-truck/
+From the SME host memory encryption point of view, I agree that there is
+no requirement for zeroing, and we are overloading that API.
 
-Thanks,
-Kohei
+For pKVM, memory needs to be scrubbed before sharing to avoid exposing
+private data to the host. For other CoCo implementations, a page that
+was zeroed before conversion may not remain zeroed afterwards, because
+the conversion can modify its contents. Callers needing zero-filled
+shared memory therefore need a memset() after conversion.
 
-> 
-> Happy to test it in our setup whatever approach is agreed upon.
-> 
-> > Thanks,
-> > Kohei
+The conclusion from the earlier discussion was that the API converting
+memory from private to shared state would also ensure that the memory is
+zeroed on return. Having this clear guarantee lets callers in different
+parts of the code avoid doing memset() multiple times. The architecture
+backend handles zeroing at the appropriate point in the conversion.
+
+As I mentioned in the other email thread, I can switch this to
+arch_cc_make_shared() for CoCo private-to-shared conversions and leave
+set_memory_decrypted() untouched.
+
+Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+zeroing guarantee and using that for CoCo private-to-shared conversion?
+
+-aneesh
