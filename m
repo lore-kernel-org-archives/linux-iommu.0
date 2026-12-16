@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415470;
-	b=zrMkPq6vr0QoTePa/P/0nI6y5D+TDoejtFdzPixojOIIfzwZudfPFaYK83lQF2N4INeR
-	 joYeooZMzJtgAJJl8zuiXvc2hJogXm4MGRtFTIey8bR7ShLV7AnC38V2NCizxMjLPNpsN
-	 SEsR0f4g6DZ7FAZO++Qc4FLlDSqNZvi8ESKM8dhg1Cyy9X+mwmCYxLBnytAV0ZTJo1q0l
-	 /XTB0HIiUfw2Xut8ncAinb7Wr9i/VUqYEmYO+fhMB44Egz5XwK9M5egNoZMEo68U9h/Xg
-	 /4pVgelOHtmShWz1k0Lc8Qf2AwAQxhfyzCT3bRv0kCb5b+rGSc+1O/BeTjjaRA3Mggw==
+	t=1797415504;
+	b=nesuEXPDRrLXMO2MCFY3YZb5WIkZNlaLN8ylHttvicYOj9/JwkBinGOuqUvAz2V8xsMC
+	 csiVr8Ix173q2r2ceUX69L+DAny13lj0uTRpISsukEhpL5ySvNBNYeddWLwTJpZzKDzxs
+	 m7jnXdNHySAayLty7Q8DZk5hk7bEmW9drCwWtAsOJtP6GaME322IWzjbMOHtGTLTCWPLS
+	 YIVFhKQ7x/eozUuOV2RrVZirIwF+06uiz5D++SVatXa593FJwcL/YtKUejvlYJZZ0UVUy
+	 OSt2doDZeBUKcO+KuZZMMCv8Cp1LpdMfRsY01PRV4VyXZqfsVyP5yqWv/AxE/tfPXlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415504;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=NxlZ3d0PBPnk05nrYhRlkiXhE+5MZd2ltaw+yg5jqDs=;
-	b=3egzwE+LB4bfyc3ElYbgiPIpSXjWuUa0s/JyA/mDJQOmT3YwTmeo/Y43xaOkXzUJyt1X
-	 JkGbMx4rhiWue9pO1QVd//VCG2jX0+dd1TKQsftyNRbXyYcafgTw5XnCADloGi39YcwnZ
-	 ktx+rLygSMskdeObpAtSGs/6Ya4sYkI0ReA7KItomPGhgWiNSdDFROcQUW4bahpof4q5M
-	 yaUbz5JrQ34sBLejlNUmUf4r9UTKQVL3JLLb0H6DFHd2XlMADUvALQj4lundkyIPjbxa7
-	 2EeQS3AiYm3cg+vxyVHL9yXJFBx38SmrQDQebfkLTWAq1dg6lhPwCm/t3s2ZjvXfE0A==
+	bh=cjGlEzNGJaYEgsRGuMhpeJz1eSvnShKZmibYuakJGCw=;
+	b=JfbFWN62kE5sSqZ/TguLExDrHcWAw0yR9L2hEqFrRqcRTshx1RN08iDZzUkj++YH71Ed
+	 4fZ2MqeFGjxSB8C99RTb+wr781JIf/Re+ofYc4mgBOdiBIriH0yWubfyz/0jCipAqkQXd
+	 AiBNMB4NKpgX2N3Mfaz8tocVmP1mjXiIInJPdMCfawEUNpfa1m2GQnSATkXERYy7tRPFZ
+	 lVQ6zB2XzveTgJnYH+NrmRyHoCiEQXlWzpTPjvkw8N7E4XIJomZcRK+wkkIzLb2/hWtLL
+	 gimJqFmLd/MpbfmhelM3Tq6uVFevitpyYqApNnsCxFcpaaLjWvb4CBk7UbVJ6QskyZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=BVSLCT2Q;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=dr4Tjf86;
 	arc=none smtp.remote-ip=52.35.192.45
 Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6805606A320;
-	Wed, 16 Dec 2026 10:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6805606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB4F60A381C;
+	Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB4F60A381C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=BVSLCT2Q
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=dr4Tjf86
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415469; x=1828951469;
+  t=1797415503; x=1828951503;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=NxlZ3d0PBPnk05nrYhRlkiXhE+5MZd2ltaw+yg5jqDs=;
-  b=BVSLCT2QDHA+NTiz3kLosTf3dpebZcMGO2V+HulIIG+mzRKE2NV0TJkT
-   f+v/vGKDaqEWnifD2waflZhEEzAkuW0f/QF3rVQrOq5dXP04kmgX1u9pU
-   yzwWvatO78H8O29LkNAyinlLcuQrBvnsDa6YybwCQF81YREtG8zXI/jB2
-   TBQzmvuB8NpDV+a5bkYv4G7S8lsuLLxMlpr1ibr5SsJL6U45QnODVwIE3
-   lv2aZccIcWSUdm6gRdzCAabYVVSF77xJEYUM/VrsZxU41NCnWuDLXDl8f
-   qfD7fJwy7UFkIFMY7EKMGqZIV3VjjZxKBbsqhJ1jkmzgvZ4wr6RFAE8Qg
-   A==;
-X-CSE-ConnectionGUID: CJ9fSw4iRkWBIKiqoUInCg==
-X-CSE-MsgGUID: L/2pvvorRk+bWtqNeq+Yjg==
+  bh=cjGlEzNGJaYEgsRGuMhpeJz1eSvnShKZmibYuakJGCw=;
+  b=dr4Tjf865vJiwb+9rB/iLO55eUzurFlIKOtBDqMzVlDgu6bn7P6uuRCX
+   2BfhTvwpwU7vr/lowJ6rLmwmuttJI/DHxmgrY878KAEo/lzMqJ2IMc2Sw
+   i+5dAWwKGuvw63dHLYzh7tQsrZSNNJa/QRWX6JTGJjPiytqoCnEE0ruYW
+   i+aQFj0afh3ZQVUt24vqGCBTI6IHbq3cxwS+2+eEe8jjvUtQiKbyHxZWr
+   PDDtWqkMWmLthK2W76NaWDlyCeaQ3wLZjYgC+dNLuqVf8q/HY/eoq5zlI
+   tCvNZr7OCDODjf4dq5gdDz5e5sFsV3D0hMWGteQTJjStXxL6NQqA0+//E
+   Q==;
+X-CSE-ConnectionGUID: B/mBwJtHTXmyKAt3uZ1rcw==
+X-CSE-MsgGUID: rv4wGud7RNqaEK8DcIYqBg==
 X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36853579"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:04:27 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:30791]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 40825a97-5239-4846-8197-7dceb9cd18b1; Wed, 16 Dec 2026 10:04:27 +0000 (UTC)
-X-Farcaster-Flow-ID: 40825a97-5239-4846-8197-7dceb9cd18b1
+   d="scan'208";a="36853689"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:05:03 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:5910]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
+ id ecfa25e7-4fb6-4bf3-9320-dabdf2ce1a90; Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
+X-Farcaster-Flow-ID: ecfa25e7-4fb6-4bf3-9320-dabdf2ce1a90
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:04:26 +0000
+ Wed, 16 Dec 2026 10:05:02 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:04:22 +0000
+ Wed, 16 Dec 2026 10:04:58 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
 	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
 	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 15/40] nitro_enclaves: Document the info page in the memory pool
-Date: Wed, 16 Dec 2026 09:54:51 +0000
-Message-ID: <03acda925a777632b56af184e7fe197847a5ffd4.1797067767.git.graf@amazon.com>
+Subject: [PATCH v2 16/40] nitro_enclaves: Turn the command reply into a per-command union
+Date: Wed, 16 Dec 2026 09:54:52 +0000
+Message-ID: <e11c0c2b4ae9dfd5f2e6feb7742ee5036daa2603.1797067767.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062402.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
@@ -96,67 +96,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-An info page takes one contiguous allocation from the same CMA
-reservation as enclave memory, so an admin reserving the pool needs to
-leave room for it. Document its size, that it is registered before it is
-mapped and is read-only to user space from then on, and that it keeps
-its allocation alive like a memory region does. Also say that a larger
-NE_ALLOC_MEMORY request comes back in several runs where it has to.
+In preparation to support Nitro Sandboxes, whose commands carry
+unrelated payloads in their replies, convert struct ne_pci_dev_cmd_reply
+into a per-command union. A command with fields of its own in the reply
+gets an arm holding them, and a caller reads the reply through the arm
+for the command it issued.
+
+The device writes every reply into the same 72 byte window of the PCI
+BAR and picks the offset of each field itself, so we place an arm's
+fields at the offsets the flat struct gave them and name the holes where
+another command owns the bytes. static_assert() on every offset and on
+the total size pins each arm to the layout the device uses.
 
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- Documentation/virt/ne_overview.rst | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c |  6 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  |  4 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  | 86 +++++++++++++++++------
+ 3 files changed, 71 insertions(+), 25 deletions(-)
 
-diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_overview.rst
-index 4c4b7febaff0a..3cfc50f788433 100644
---- a/Documentation/virt/ne_overview.rst
-+++ b/Documentation/virt/ne_overview.rst
-@@ -150,10 +150,11 @@ node enables to name the node a reservation lands on. cma= needs neither, so
- on a host with one online node the driver's own select is the whole
- requirement.
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index a1a24b80e0f72..b7752fd2d6f59 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -1884,7 +1884,7 @@ static int ne_start_enclave_ioctl(struct ne_enclave *ne_enclave,
+ 	 */
+ 	queue_work(ne_devs.ne_pci_dev->event_wq, &ne_devs.ne_pci_dev->notify_work);
  
--NE_ALLOC_MEMORY on the enclave file descriptor allocates 2 MiB aligned,
--physically contiguous memory from one host NUMA node's CMA area. A request
--that area cannot serve fails with -ENOMEM, so the reservation bounds what the
--enclaves on a node can take between them.
-+NE_ALLOC_MEMORY on the enclave file descriptor allocates 2 MiB aligned memory
-+from one host NUMA node's CMA area, in one physically contiguous run where it
-+can and several where it cannot. A request that area cannot serve fails with
-+-ENOMEM, so the reservation bounds what the enclaves on a node can take
-+between them.
- It returns a file descriptor for the allocation. For an enclave whose cores
- all sit on one node the ioctl refuses any other node, so name the same node
- here and in NE_ADD_ANY_VCPU. An enclave built out of a pool that spans nodes
-@@ -195,9 +196,22 @@ a caller reaches and not for all of it. It keeps the memory reachable from the
- parent for as long as it lives, so an allocation that is only being handed to
- an enclave stays private.
+-	enclave_start_info->enclave_cid = cmd_reply.enclave_cid;
++	enclave_start_info->enclave_cid = cmd_reply.start.enclave_cid;
  
-+An enclave can also have an info page: an allocation the NE PCI device writes,
-+provided to the device by NE_SET_INFO_PAGE. It does not become the enclave's
-+memory. Only the device writes it, so from NE_SET_INFO_PAGE on it is read-only
-+to user space: write() on the descriptor fails and a mapping has no write
-+access. The call fails while a mapping made before it exists, so a caller
-+maps the page after it. It is asked for as NE_MEMORY_SHARED, since a mapping is
-+the only way for the parent to read back what the device wrote. The device is
-+given one address and one length for it, so it has to be one contiguous run,
-+and 2 MiB is the only size that cannot come back split. Ask for 2 MiB per
-+enclave that will have one, on the node its cores sit on, or on every node it
-+may draw from where the pool spans nodes.
+ 	return 0;
+ }
+@@ -2747,11 +2747,11 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
+ 	init_waitqueue_head(&ne_enclave->eventq);
+ 	ne_enclave->has_event = false;
+ 	mutex_init(&ne_enclave->enclave_info_mutex);
+-	ne_enclave->max_mem_regions = cmd_reply.mem_regions;
++	ne_enclave->max_mem_regions = cmd_reply.alloc.mem_regions;
+ 	INIT_LIST_HEAD(&ne_enclave->contig_regions_list);
+ 	INIT_LIST_HEAD(&ne_enclave->mem_regions_list);
+ 	ne_enclave->mm = current->mm;
+-	ne_enclave->slot_uid = cmd_reply.slot_uid;
++	ne_enclave->slot_uid = cmd_reply.alloc.slot_uid;
+ 	ne_enclave->state = NE_STATE_INIT;
+ 
+ 	list_add(&ne_enclave->enclave_list_entry, &ne_pci_dev->enclaves_list);
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 1aed899fa9e93..a4cdc84bfd2cf 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -413,8 +413,8 @@ static void ne_event_work_handler(struct work_struct *work)
+ 		}
+ 
+ 		/* Notify enclave process that the enclave state changed. */
+-		if (ne_enclave->state != cmd_reply.state) {
+-			WRITE_ONCE(ne_enclave->state, cmd_reply.state);
++		if (ne_enclave->state != cmd_reply.info.state) {
++			WRITE_ONCE(ne_enclave->state, cmd_reply.info.state);
+ 
+ 			ne_enclave->has_event = true;
+ 
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 6ae1728148f7c..1752b78b3c021 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -288,32 +288,78 @@ struct slot_add_info_page_req {
+ 
+ /**
+  * struct ne_pci_dev_cmd_reply - NE PCI device command reply.
+- * @rc :		Return code of the logic that processed the request.
+- * @padding0:		Padding for the overall data structure.
+- * @slot_uid:		Valid for all commands except SLOT_COUNT.
+- * @enclave_cid:	Valid for ENCLAVE_START command.
+- * @slot_count :	Valid for SLOT_COUNT command.
+- * @mem_regions:	Valid for SLOT_ALLOC and SLOT_INFO commands.
+- * @mem_size:		Valid for SLOT_INFO command.
+- * @nr_vcpus:		Valid for SLOT_INFO command.
+- * @flags:		Valid for SLOT_INFO command.
+- * @state:		Valid for SLOT_INFO command.
+- * @padding1:		Padding for the overall data structure.
++ *
++ * The device writes the reply of every command into the same 72-byte
++ * window. A command whose reply carries fields of its own has an arm of
++ * the union below holding them, at the offsets the device writes them
++ * to, and a caller reads through the arm for the command it issued.
++ *
++ * @rc :			Return code of the logic that processed the
++ *				request.
++ * @padding0:			Padding for the overall data structure.
++ * @start:			Fields ENCLAVE_START fills.
++ * @start.slot_uid:		ENCLAVE_START. Slot of the started enclave.
++ * @start.enclave_cid:		ENCLAVE_START. Context ID of the enclave
++ *				vsock device.
++ * @alloc:			Fields SLOT_ALLOC fills.
++ * @alloc.slot_uid:		SLOT_ALLOC. Slot unique id of the new slot.
++ * @alloc.reserved8:		SLOT_ALLOC. Bytes owned by other commands.
++ * @alloc.mem_regions:		SLOT_ALLOC. Maximum number of memory
++ *				regions the slot accepts.
++ * @info:			Fields SLOT_INFO fills.
++ * @info.slot_uid:		SLOT_INFO. Slot the reply describes.
++ * @info.enclave_cid:		SLOT_INFO. Context ID of the enclave vsock
++ *				device.
++ * @info.reserved24:		SLOT_INFO. Bytes owned by other commands.
++ * @info.mem_regions:		SLOT_INFO. Maximum number of memory regions
++ *				the slot accepts.
++ * @info.mem_size:		SLOT_INFO. Memory size added to the slot.
++ * @info.nr_vcpus:		SLOT_INFO. Number of vCPUs added to the slot.
++ * @info.flags:			SLOT_INFO. Slot flags.
++ * @info.state:			SLOT_INFO. Slot state.
++ * @info.padding1:		SLOT_INFO. Padding for the overall data
++ *				structure.
+  */
+ struct ne_pci_dev_cmd_reply {
+ 	s32	rc;
+ 	u8	padding0[4];
+-	u64	slot_uid;
+-	u64	enclave_cid;
+-	u64	slot_count;
+-	u64	mem_regions;
+-	u64	mem_size;
+-	u64	nr_vcpus;
+-	u64	flags;
+-	u16	state;
+-	u8	padding1[6];
++	union {
++		struct {
++			u64	slot_uid;
++			u64	enclave_cid;
++		} start;
++		struct {
++			u64	slot_uid;
++			u64	reserved8[2];
++			u64	mem_regions;
++		} alloc;
++		struct {
++			u64	slot_uid;
++			u64	enclave_cid;
++			u64	reserved24;
++			u64	mem_regions;
++			u64	mem_size;
++			u64	nr_vcpus;
++			u64	flags;
++			u16	state;
++			u8	padding1[6];
++		} info;
++	};
+ };
+ 
++static_assert(sizeof(struct ne_pci_dev_cmd_reply) == 72);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, start.slot_uid) == 8);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, start.enclave_cid) == 16);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.slot_uid) == 8);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.mem_regions) == 32);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.slot_uid) == 8);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.enclave_cid) == 16);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_regions) == 32);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_size) == 40);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.nr_vcpus) == 48);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.flags) == 56);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.state) == 64);
 +
- NE_SET_USER_MEMORY_REGION is unchanged and still takes the address of a
- hugetlbfs region.
- 
--The allocation lives until the last of its descriptor, its mappings and the
--regions given from it is gone, so neither closing the descriptor nor
--unmapping takes memory away from a running enclave.
-+An allocation lives until the last of the things holding it is gone: its
-+descriptor, its mappings, the regions given from it and the enclave it is the
-+info page of. So neither closing the descriptor nor unmapping takes memory away
-+from a running enclave.
+ /**
+  * struct ne_pci_dev - Nitro Enclaves (NE) PCI device.
+  * @cmd_reply_avail:		Variable set if a reply has been sent by the
 -- 
 2.47.1
 
