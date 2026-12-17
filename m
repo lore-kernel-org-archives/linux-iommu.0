@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797498616;
-	b=odsXcKtQh++hdyQD0WNie8PwlWQ7yYg1qCpK5MOrV6cbfOXYk0FZWXqN0JJe0msS79FB
-	 Q2tt6BNBS4q+hZgZDcEYPkSxrLKxNU+1LjSoZ7ioQAyutjgtV9eo49phym3cN2jN38JEP
-	 SEzxb+jBA94TfNpqETCzgWTVkZl4mtyn0zG5/Xu63d2FS3N55c88zEvKIUzM6tcvcjUys
-	 tVDOWEGPpkOZovM/kPmV3SWDqZLayUQLCii4DpieRbmZ/nQSH0Q0utjVhztjFpbYcd7Al
-	 lnmUOEVbAumxWAxR1Zgq6p+ysru2H7TiFbG+mkrmkFQ7ZHnve7F6E3YathqbJHNyyrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498616;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
-	b=uDXk+qD/QtTSCWuyqL9dfmIOQEjFXsqqYEhUWYw+FfZk/wzr4YLRZZ3zuF3mXsUknLLm
-	 5CDLfwv6uVmKGq8ePxd5/l1rHUfcZqCBmP+C/moMbmFdo89+s1w7aUPDJpdlPgpSMBlm+
-	 DQ1+tPR1+RKRF4T2PJzYgG3QaAWtKV8Er2Nlx3MqAU9dNT4Qa2pCkBjxvUXmnMDYJ77vH
-	 hXT8+/9Sfxrn1OCjvKDh17rOKpKJxFayOcDD5E6QtmvXAArTU++3vqb6Ivive4CsWFXXK
-	 spgp0Vom8KEmOYdCkwSPXi35aot3j7X4p7QCVWdUeWCWR9jzi4Bq/rhmA+KOV3dHIzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0z2Clcj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.42
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012042.outbound.protection.outlook.com [40.107.200.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797499159;
+	b=gkCbKOoBSggNR0jcZO9sjdlRyChxVJwh2xTFJ2qXZAIuP7o83XNDfOQFnBtym4oAMv/w
+	 SMQsCYlycKvGVWzjt6irPHD5AnlC5OyTihrV0U4gougzx8PVxzQaZ2Vd7pRvA7QKdSqqs
+	 26ztNWWOoCBG7EHfuPoYxVZAZWFok4JQDBEYVm0p6fT/yHHmIKZnLrtTeuw3iH/+1g05N
+	 1cCw08NBoO0PUh2cEVX7TnaE+RzYv3VS4jgbbXziDyMLgkUPzHTE+YAhqDgz1/RkqpjIS
+	 H1RSHN2LFLfQZjozsgqiR8dp0L3L1wqR2mu5zZgAxraWIaeSgf57aGqPA+YjYygkRkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499159;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
+	b=KTI9QFXl88pklGzf8eMscXAPNvrxbHmIPazG0jt7Z35G64STTvP4cE6FI6jmoGHNLCZP
+	 KmVvAKGK5C33NQSgQGTTn+V26RSCFvQS2c5AsasKoQIX5mA/HMoOofTZQhk1anzDu972/
+	 kfUwMuPSF3jPYh33c68nevct/1LrZbmGtKDqsC+36FlGGoI4M4fKLU1gjq+Lj9495YT6h
+	 j5oOAA96wvxUYGcKHzs1QIp9xOtsHwxi9Nqyxx+UPJ1z47TpyR6Qyz6kPtVmnHvT1knlv
+	 jpRary3GSYfhzoZ99AEM94xgHIk+P1QeCiQzrq5I+Hw02CtHby/NwIEW90ZXRRT7F3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F7C606A329
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 09:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F7C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E599606A31D
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 09:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E599606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0z2Clcj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fxel+I4AYkD6f5QXRGzJrpq8lDCtnpHnwraGOE6Vv8ZlyzPYtDZRZgSD04X+vkPywb//bHj0HUTgtsCafHSgnxMOrOCyqP5PLJd1HV9GAi5MT1hniB/b6Du2SGdzry16wARf475nrIfQayD9oO5aS7t2r8fzG6Svs/RBVtHVLqMLrrbxbhkRbC3hl0INON741zmEZIEGaGuu/DFRykarLi9vqihS9tOdbrHFSizg01KAKTsdX7JPnRtual0591URGLgl2U4L7DMbYd0uUpirR5FcF+6d8Gq5SzgHsRD605/UbVlRWoyR5FrlnmGt32pXG9bH93GDcOWeHW43MhhWLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
- b=JpB5Vbt3I6lpHlYnEg/a4h/D7pPbxNmv+QrLlQz3cUik+0Z5aNnBnWAeYrD2CYDxqgdjqUSf+BnOve87ptdmZ+8tAsduXvsBmuXbw8YMmwcS+NfOSMUd3c1CNaZ00iZebrG14t9H79DHeWW0zze2bRxeRKEGUwpt60HJbvWXDibC3HN0z/hMPWUdzA73S1QgYBYoXItW/ZuHqakAed7kFIgB8AyvvHvhQL4yFCV/LLRmZamv8cnHyw8gYb60urdWSdAw7kPsTQgNMWXqPN960WP9i5XcYw/CBFIGrwj4IWf2aADmWzkEltCMVrlldqmIKwAGr5VY7XcqBubaglosgA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
- b=T0z2ClcjD20WJARI442MrnN1L5VcmBe3lGsAIQkSznaDL9GIPbUjXjF4ORuuFDVOL7ynN8Wn3ZXSTqyN8D35+soICQkAsVXJemsmP6u19wyvb3USfWQViMjkr6qPU28pCwjRR6vT1llkEL0+92DdEppsNM9ewwygp9wN1vK53U4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS7PR12MB8370.namprd12.prod.outlook.com (2603:10b6:8:eb::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 09:10:11 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 09:10:11 +0000
-Message-ID: <b5114247-0b80-499a-9980-420d931fcda1@amd.com>
-Date: Thu, 17 Dec 2026 10:10:02 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0162.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ba::16) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261217091910euoutp023fd30f0a542e61eeb279f50118316a3b~x--QVG0TY2298522985euoutp024
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 09:19:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261217091910euoutp023fd30f0a542e61eeb279f50118316a3b~x--QVG0TY2298522985euoutp024
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797499150;
+	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=pWGOtRcPrXxu9VdAWrxEwoeE0magt4CErgV3jCYv1sxWoiQwfGiMdkaqusweErVPf
+	 q/kUX1jN7yEy6Ai8RmSW1P5K1f4tD4qB8D4fLtmSNHjQQYqKIjgPr5bvxF3JvR3W7k
+	 L6BpblBmY24fSlSZp45AQ/taalJ+V8TV3KeSjNmA=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675~x--P6OPzg2946929469eucas1p1J;
+	Thu, 17 Dec 2026 09:19:09 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261217091908eusmtip2955732435a26a5cfb1f35bc957a33273~x--OupLAt1460414604eusmtip2c;
+	Thu, 17 Dec 2026 09:19:08 +0000 (GMT)
+Message-ID: <706a8e72-39cc-435d-a5a9-0a69e886ca48@samsung.com>
+Date: Thu, 17 Dec 2026 10:19:08 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -108,228 +64,146 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB8370:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|56012099006|11063799006|261009223027099003|6133799003|13003099007|22082099003|18002099003|261026140227099003|261102130727099003|261022075727099003|261022115727099003|261026130827099003|261022113327099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261021135927099003|261021130227099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	HnvdPU7dNi1ggLC98hE2Rakhe4LJEa0TP4bDF+l6mq3CED7JvCBGhZPL6sxByshnJsfNCUxJ0OfGjdgejdtkVOhb5KCp26+xUg2RKUGwSXPNz4swP0wIRipKHWOr++Ieq4uFIjxe6p00sX3v6JHmCf1EjpF1A5+Jzt0T6DH/J5JlV9VTBZpl67c2eBw4giQoENjgw7giqdFfQUvnpo8TFGQKbbCh4Z+qAf1+vOmdo8PPUpQN7b6/cXK6Q8H8zlrN6/ilS4u0uKxQc6cpnJXJ+QMga5HjgFu78OOukBj5bj7R6AzFDNbstKWIDX8E7znJzejS87/1V4xm1XGXMQ06Fu/JpprcYZ4TLI4jqTQxb4IoIgt/MuPqkISMNrSILMDdOCaEwGomTHFt6Wfns9qJnrv/cfwzw3DVjnHOVp8Fspa/RNBN82ynWz9UtZ6m6fCAIBEQHixj/cQCXLJCXSCqxHWXe9xK7bKhAPXTryAvZxUCsKOZeLsFVqoM/q5j5ZY5uQpnvsH5OKRjy/dzVAJA1NG5J12bEwVzIUGc0bwx5k/lSlqvJzmbBLu8dhFTUX2MZRWVEp5fGJ8PXL9X84DszxBAtTTfLAl0MGiRXDCY5eM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(261009223027099003)(6133799003)(13003099007)(22082099003)(18002099003)(261026140227099003)(261102130727099003)(261022075727099003)(261022115727099003)(261026130827099003)(261022113327099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261021130227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TlVVVzJxMjJLT3QwYkJTN3ZtNWdPV2NnMzZjMzJJRkZ4QjlsL3krL1JHbWZz?=
- =?utf-8?B?Slpwc1g2V1BmcXllY29rdDAySU9CdDVvaHU4bWlVbjd1dUM5d3FtR3VuajlN?=
- =?utf-8?B?eTJWdzdCTnNWNXpSNnBkb2s3Sis4c01QNGFqbU44cnBablcrbkhjS2Z4WFM0?=
- =?utf-8?B?REpZRVBEY1J5M2N5QUpiQUtyaXlTRXZsOUN5VTV6VGd3eUhFOER6bkJBaTlW?=
- =?utf-8?B?V0Z3Zy9JMTdFT2t3d2VxTlJ4amE2Tlg1akhSQ2lMNWxsRzNPdCtBanZhSWRu?=
- =?utf-8?B?clUyN3NJdU9RVHE3WUM5ZzJMa1dTUlM0elZYY0NGaTNxMHB5TnQwQlVWRi9n?=
- =?utf-8?B?V01kdkMwK3ZBeUs0eDNJZGZ1a0hVT3U2WkFKSG5XM3F2RFpmRzJLaUxGeWgz?=
- =?utf-8?B?Y2VqdFA5UHlkZU9tQWk0L0dLdmhtUnllOXVETUNOdUoza1laRlBHdlFOS0hq?=
- =?utf-8?B?RHNLSHE2YjBSemJNTE9wUVhncmNZRVd3clBRSGh3TjJrSGgvbkkvcWFlZXBo?=
- =?utf-8?B?c1EycDMrdk9PUi9LMk5wMkt0N05iV2JObCtRcnpRT2JrR29lOWt1WGNQOVN0?=
- =?utf-8?B?NWR5bTdhVFBxUEh2VVdQSk1vbURYWHREcFFMTUlrVjFDaUd0NW55amxmV2Zq?=
- =?utf-8?B?NjBaTEVuUWlUWmM3aHljZkpRb2FWeG5HUnJIQmRJODBiNVRKcEZ0eGJyUkov?=
- =?utf-8?B?ZDFSU25GcEVtdCtnYXpnUE1NaWpRRkR3NlJLb0k2QkpRVHFiT2hmakgzVHFO?=
- =?utf-8?B?RkM1MTBhMk9mOTMxc3JWcEJ1L05kSlNKb0xuWjBnNkR4ZGNuR0pUaW9jYU8y?=
- =?utf-8?B?QnJ2a0FWeGpiZVlkR2JPRVBMMU1ocms4V1JsZjlyQzB4bUlBR2RucklaenBT?=
- =?utf-8?B?QXRwMU0zcGFueTZqYVlJejhXUnhiS0VNbTNCZkwxSDlidFkwZ25nbVpGN1Vs?=
- =?utf-8?B?T2JVZE9FL0g5NWNtNDI4RWYvS3kwT3c2TkdJakdGZzRoMHVCUzdtNm5KWTV0?=
- =?utf-8?B?QklPM0l5Q2djNjEwYjQxMUZoS0xFcWwxNXRDQTFUQnBJTzZNbm8rblJQS1h0?=
- =?utf-8?B?QnRlS2NWT0ljY04rKzI5enVkVjVuOHlrcUUxQ1gxdEo3cDJJTE1hbFQ5WkhJ?=
- =?utf-8?B?ZUVITS9GR3ZDL3ozZ0pVOUVFREVITDhPandkWWE3RzRsS0NxdGdjaU9WU1VM?=
- =?utf-8?B?ZU4wRmhjOEZuYjFuVU5Ia01sYkdkOXN1dThVSjFXRUFHcmJLOXAvMVpRaTdT?=
- =?utf-8?B?V0hqZitvNzR5c0NtN3poQXlkZkxPMWQzOUVObTFVWEoxWlduamRXNDE5cGx6?=
- =?utf-8?B?eFlQN0w3UE9Qb240TFBjb1ZwUEhxTnlOcDFpREZudFZNdGFsSC9tMmM5d1Rl?=
- =?utf-8?B?aWowYXlPaHFpL0lJSTFEWXZJTkRGYk1UVUtjbThuTis5Y09QQlFlMUxvWmJ4?=
- =?utf-8?B?a3Uzd1Z3WFNsWFp0bmNHeDYwdENUaDFEcHVIYnl0WmVPdm9LR3dmZzZGQjJN?=
- =?utf-8?B?bXRLaVlUWEMwYkt5R0pvV3NOVVUzZ3YvWjdNYkFteFVzK3BaMzJ1SFU0KzJT?=
- =?utf-8?B?T2h4eURwUGVrN0M4SzJVRHJnSk9OSUduOFl3R3B4SFQ5LzZPM0M3ejZ2N1d1?=
- =?utf-8?B?NWdmY1NEam9OWlZhMW1FbVRYdnRBNjhtZ3EvZkcvK1g5TWVkVjNQclVLYWZW?=
- =?utf-8?B?TFpEa0o0dXJzRVNDV29qS3pIWTBDNmxPc2NUaGNqYnJIS0NxY0JjZ3FqNTYy?=
- =?utf-8?B?Qk55bW5SSjZVQ2NYMnBUTW5MVzQxSU1ZUGIzaVpLMzdBdXVqMDF2VFpaZWtX?=
- =?utf-8?B?YjBYWnQrTi9VeGFSaXpCKzlTR0JheFBCSU9OZTFvMHorZ21UQWRDVjBPRTBB?=
- =?utf-8?B?V3VTaVNQT3B1NDFkcmVIRHI4eXRzYUc0aFoyR3hueEhlaUFSY2xrY3FVcWdQ?=
- =?utf-8?B?OVIrNmpHOUVLNEdDbkZidkhxTkt2VWhweWpoMWkzSTNLc3daYlJaN2t5ZDZN?=
- =?utf-8?B?NTVkdjQ5YWtrcVc4Sm1TN3B3WkFHcFNBSlJvd2poTDJvVFFoOFJYbGFpUlVT?=
- =?utf-8?B?VllRRWhlZVN1MnV6MFhpZ1M1K2VmRk1QdW5LODMxYm9WS0RBU29BaG5vdDFW?=
- =?utf-8?B?cGFzY21EOWc4UEVWTFpCOThDWnlXTUp0Q2txUVFBa0J0S2o5NVNYdGp5TVh6?=
- =?utf-8?B?NTBkd1ppMEVPQ25HbStJbDFwaHM1YkJabVluREhtNlFpajNkM0MvOWFJUktO?=
- =?utf-8?B?NVphR0ZseWgrM1VkNWtWSitGNXdSdk1XTW9RVHVKOUV3dW9RdVFWeHhJOGFj?=
- =?utf-8?Q?4ycSOnxNe2dRFWvQE7?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:10:11.3206
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3/OxCPlyTRVyzfcdnqCv2ptZ3JpSAe+bu07+0IxXYRzFcPb6CAJum/S+E4RzhUrs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8370
+User-Agent: Betterbird (Windows)
+Subject: Re: [RFC PATCH 0/2] s5p-mfc: Firmware IOVA window with IOMMU-DMA on
+ arm64
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Robin Murphy
+	<robin.murphy@arm.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Christoph
+	Hellwig <hch@lst.de>, Krzysztof Kozlowski <krzk@kernel.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
+	Verkuil <hverkuil@kernel.org>, Thierry Reding <thierry.reding@kernel.org>,
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Ajay
+	Kumar <ajaykumar.rs1989@gmail.com>, iommu@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <cover.1797370235.git.pmenzel@molgen.mpg.de>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
+X-EPHeader: CA
+X-CMS-RootMailID: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
+References: <CGME20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe@eucas1p1.samsung.com>
+	<cover.1797370235.git.pmenzel@molgen.mpg.de>
 
-On 12/16/26 19:11, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-> checking that its caller may write to them. udmabuf and a writable
-> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-> checks that the file is open for writing, and iommufd ignores the write
-> seals.
-> 
-> Treat every pin as a write and apply the checks of a new shared writable
-> mapping: EACCES if the file is not open for reading and writing or is
-> append-only, EPERM if it is sealed against writing. i_mmap_writable
-> stays raised for the duration of the call, so F_SEAL_WRITE cannot be
-> added before the folios are pinned. After that, memfd_add_seals() sees
-> the pins.
-> 
-> udmabuf exports a dma-buf that its importers may write, and already
-> refuses write-sealed memfds. For iommufd, a read-only
-> IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
-> append-only or is write-sealed now fails too.
-> 
-> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-> its own references to hand the contents to the next kernel and never
-> writes through them.
-> 
-> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-> there, where Jason Gunthorpe asked for the check to live in
-> memfd_pin_folios(). David Hildenbrand and Christian König asked for
-> every pin to count as a write.
-> 
-> The udmabuf case was found with the AI coding assistant Claude, which
-> was also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Suggested-by: Christian König <christian.koenig@amd.com>
-> Cc: stable@vger.kernel.org # 6.11.x
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+On 15.12.2026 23:41, Paul Menzel wrote:
+> Dear Robin, dear Marek,
+>
+>
+> In 2022 the DMA_ATTR_LOW_ADDRESS series for s5p-mfc ended with Robin’s
+> point that a driver with such constraints should not rely on the order
+> of a generic allocator, and Marek’s question whether drivers could mark
+> parts of their IOVA space as reserved [1]. I ran into the same
+> constraint while porting the MFC v11 of the Exynos7885 (Samsung Galaxy
+> Tab A 10.1, SM-T510) to mainline. This RFC proposes using the
+> iommu-addresses property of reserved-memory nodes for it, and I would
+> like to know whether you would accept this direction.
+>
+> What I measured with the vendor firmware (MFC v11.2, 2019-02-08):
+>
+> 1.  The firmware rejects buffers below its base address. With IOMMU-DMA
+>     the firmware block, the first allocation of the device, gets the
+>     highest IOVA, and parsing the first header fails with error 0x37
+>     (the firmware image contains the string "Illegal address").
+>
+> 2.  Allocating the firmware block with a small coherent DMA mask puts it
+>     at the bottom, but the allocator continues downwards from there, so
+>     the next buffer lands right below it (block at 0x04000000, buffer at
+>     0x03e00000, error 0x37 again).
+>
+> 3.  The firmware also rejects buffers far above its base (block at
+>     0x00800000, buffer at 0xffe00000). The vendor kernel gives the MFC
+>     the window 0x10000000-0x7fffffff (dma-window = <0x10000000
+>     0x70000000>) with the firmware at its bottom.
+>
+> The two patches:
+>
+> -   Patch 1: s5p-mfc looks up its reserved regions with
+>     iommu_get_resv_regions(), takes the end of the reservation starting
+>     at IOVA 0, and allocates the firmware block with the coherent DMA
+>     mask set to base + size - 1 for that one allocation, so it can only
+>     land at the base. Without such a reservation nothing changes.
+>
+> -   Patch 2: exynos7885.dtsi reserves the IOVAs outside the window for
+>     the MFC:
+>
+>         mfc_iova: mfc-iova {
+>                 iommu-addresses = <&mfc 0x0 0x10000000>,
+>                                   <&mfc 0x80000000 0x80000000>;
+>         };
+>
+> With both, the firmware block is at 0x10000000, all buffers are below
+> 0x80000000, and H.264, HEVC, VP8 and VP9 decode bit-exact with ffmpeg’s
+> software decoders.
+>
+> So nothing depends on the allocation order any more, only on the
+> reservation and on the mask being honoured. Questions:
+>
+> 1.  Is describing the window in the device tree like this acceptable,
+>     or is it policy rather than hardware description? The limits come
+>     from the firmware, not from the bus.
+>
+> 2.  Is lowering the coherent DMA mask for one allocation acceptable, or
+>     would you prefer another way to get the firmware block to a given
+>     IOVA, for example an IOMMU_RESV_DIRECT region with reg and
+>     iommu-addresses, which costs a fixed carve-out of physical memory?
+This is exactly the issue I've pointed in this thread:
+https://lore.kernel.org/all/874f643c-7958-4685-9b27-f185e976bc13@samsung.com/
 
-I'm seriously not an expert for this code, so I don't think I can judge the correctness of this change.
+IMHO this is a driver/firmware design detail, not a strict hardware limitation,
+thus I'm not really keen on exposing those arbitrary IOVA values in device-tree
+and, like Robin already pointed long time ago, hacking the DMA mask to force
+allocations in given IOVA range. It would be much clearer if DMA-IOMMU would
+provide an API to mark some DMA ranges as reserved (for whatever reasons) to
+let driver shape the IOVA layout according to its preference.
 
-But feel free to add:
+I've already tried other workarounds while trying to get ARM 32bit and legacy
+Exynos multimedia drivers working with generic DMA-IOMMU glue long time ago:
+https://lore.kernel.org/all/20200925141218.13550-1-m.szyprowski@samsung.com/
 
-Acked-by: Christian König <christian.koenig@amd.com>
 
-Regards,
-Christian.
+> 3.  Marek, the Exynos5433 (MFC v8) also runs with IOMMU-DMA on arm64.
+>     Does s5p-mfc work there today? If not, the same reservation in
+>     exynos5433.dtsi might be needed.
+Fortunately the MFC v8 uses absolute addressing and works fine with any ordering
+of firmware and video buffers in the IOVA space, but older MFC variants required
+the firmware to be allocated below the video buffers (like v11 according to Your
+research).
 
-> ---
-> v3:
-> - no flag: every pin is checked as a write, so udmabuf, iommufd and
->   include/linux/mm.h are unchanged (Christian, David)
-> - EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
->   file not open for reading
-> - argument checks run first (Sashiko)
-> - v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
-> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
-> 
-> Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
-> is not open for writing, is append-only or is write-sealed. QEMU's
-> iommufd backend maps every shared, fd-backed RAM block with
-> IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
-> with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
-> would fail to map its devices. If that has to keep working, I'll bring
-> back v2's flag.
-> 
-> Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
-> selftests give the same results with and without the patch: udmabuf
-> passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
-> 236 tests, every file mapping test among them, and fails 5
-> (area_auto_iova in four variants and reserved_overflow).
-> 
-> I have more tests, which I can send privately. udmabuf refuses a file
-> not open for reading, a file not open for writing and an append-only
-> memfd with EACCES. iommufd refuses a read-only file with EACCES and a
-> file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
-> F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
-> with the patch. Without it, the udmabuf cases and the read-only iommufd
-> case fail.
-> 
-> The check runs at pin time, so on an IOAS without a domain
-> IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
-> comes when a domain is attached. An error from the ioctl itself would
-> need a separate check in iommufd.
-> 
-> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-> different fix there.
-> 
->  mm/gup.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e68..6b920da 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
->  }
->  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->  
-> +/*
-> + * Applies the access and seal checks of a new shared writable mapping of
-> + * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
-> + * added until the caller lowers it with mapping_unmap_writable(). After that,
-> + * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
-> + */
-> +static int memfd_pin_writable(struct file *memfd)
-> +{
-> +	int seals = memfd_get_seals(memfd);
-> +
-> +	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
-> +	    IS_APPEND(file_inode(memfd)))
-> +		return -EACCES;
-> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +		return -EPERM;
-> +	return mapping_map_writable(memfd->f_mapping);
-> +}
-> +
->  /**
->   * memfd_pin_folios() - pin folios associated with a memfd
->   * @memfd:      the memfd whose folios are to be pinned
-> @@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->   * would be controlled by the userspace. This behavior is effectively the
->   * same as using FOLL_LONGTERM with other GUP APIs.
->   *
-> + * The folios are pinned for writing, so the rules of a new shared writable
-> + * mapping apply: the call fails with -EACCES if @memfd is not open for reading
-> + * and writing or is append-only, and with -EPERM if it is sealed against
-> + * writing.
-> + *
->   * Returns number of folios pinned, which could be less than @max_folios
->   * as it depends on the folio sizes that cover the range [start, end].
->   * If no folios were pinned, it returns -errno.
-> @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	if (end >= i_size_read(file_inode(memfd)))
->  		return -EINVAL;
->  
-> +	ret = memfd_pin_writable(memfd);
-> +	if (ret)
-> +		return ret;
-> +
->  	if (is_file_hugepages(memfd)) {
->  		h = hstate_file(memfd);
->  		pgshift = huge_page_shift(h);
-> @@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	} while (ret == -EAGAIN);
->  
->  	memalloc_pin_restore(flags);
-> +	mapping_unmap_writable(memfd->f_mapping);
->  	return ret ? ret : nr_folios;
->  err:
->  	memalloc_pin_restore(flags);
->  	unpin_folios(folios, nr_folios);
-> +	mapping_unmap_writable(memfd->f_mapping);
->  
->  	return ret;
->  }
+
+> The patches apply on top of the Exynos7885 MFC support (clocks, power
+> domain, MFC v11 variant, device tree node), which I have not posted
+> yet; I will post everything as one series after your feedback.
+>
+> Tool use: I used an LLM, Claude Code (claude-opus-5-5), in a long
+> interactive session asking it to port the MFC to the SM-T510. It
+> compared the vendor driver, wrote the code and the commit messages, ran
+> the test kernels on the device and analysed the logs. I reviewed the
+> result.
+>
+> [1]: https://lore.kernel.org/all/27b927de-4523-1327-b850-aa389c8c8638@samsung.com/
+>
+>
+> Kind regards,
+>
+> Paul
+>
+> Paul Menzel (2):
+>   media: s5p-mfc: Put the firmware right above the reserved IOVAs
+>   arm64: dts: exynos: exynos7885: Reserve the IOVAs outside the MFC
+>     window
+>
+>  arch/arm64/boot/dts/exynos/exynos7885.dtsi    | 17 ++++++++
+>  .../media/platform/samsung/s5p-mfc/s5p_mfc.c  | 39 +++++++++++++++++++
+>  2 files changed, 56 insertions(+)
+>
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
