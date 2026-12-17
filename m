@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540354;
-	b=lf+DMmQJffSzeWJfgvU4I3I0jScOeAC3IVQir2VTA1BLOU0bBvC1d6WOUNy8vhCIIV9U
-	 0cPyleOlQMWeDlrGlRgSRz50veDYN3XZLbTmJ+DYaJIXNrEkojlBk0fTn5kNXsp7XIgd8
-	 CQRckpkt6HZM2taVkgOX5ED2iY0SgzMZZ2Xb06q4VsZyR8KzpEI4frDogRTpZQXPuFZN0
-	 Gxcxr+Q2ZSsbzRihz+sOUdzUrVs13F12qz23B1Z35xEm8Fen6T8SZytuzbPb8+UTKAUFU
-	 JUCVJ0MfmW/03NSCLKPdW+/yGDZKyy5H7W0RtaFn22yERRc/M6npMnwFbu021KHALzw==
+	t=1797541383;
+	b=1ztsvQqbSRc966kSdSGP2eXap3WmuZ/95zGgPk6oL8NN9wHTKwvYE++KHcLoptF9QcHl
+	 6etgswcBaWFrB5Vx+XadnI8mt/nIAkRWcduu9J5P+ByAzgmN+2SL5ewYh/sTbyPoOvCLw
+	 2eWfSAvOplkdjtcxhOOMx45M6Y9j+SFaKE793iEWXsmc8ppbgZEaJEM0MHxM64cEtduJ8
+	 waQmZvsd38n9QB+bZrttKD9Xxrglm6bktyarbaFfd6FrKU/tU0mn++C0Z37Wyp8Rd9MDq
+	 NEUZeS71nES0hVVi+/Mv1gy9GBhX25wKw+8WflzRyb52/XpAF3D8D2Ty2ruAtnY8oAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540354;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qobEsKClCSbbAbobTCyYIgfXBLkdE2F38MaPzmshDOM=;
-	b=sYgDNCy1q9TzY8Lj1hZseEzsFz+vjERod6jsboQRI7hILfxaYVrvXbXjxmcliAU5XK4/
-	 8trqvJYuQ/uxkxmy45TKSIrEGQDNtc2TabseU3FS8Yl21Y57/hiSMNA5iKuWpCSZP8FOP
-	 eGX1bbD8gYVobX8Pl5RQkBTVAsNpOPYG94uDLKxV5sH+S4IG2Umzc6aCuuUX4enaP5ktA
-	 OrSosr66unpjg460S9knWTpLkGTe9AJB9eDrDYsR5Am855ILks1zGbhDn2SZRNJuyUJBX
-	 x9ezgtQEIW/W6k93e3fZ7RmzcgvpAYPq6ASNfy3fsDSaHpHPwBdHmB79jE0SniMtdOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=73KnX3hsfY4m1pwFWa9dJgGHfVW3VsWdbahyR0XJA2o=;
+	b=ysrjunmVuOwEA3euMEgLTiT7lXitKja6f/4bZ91yz5ng7yJ7A5CmHFq5i+P0fv/BTfbi
+	 aSB0uOjbCfXj81vlh9bo7xrXNaS/WMiRxYntVBVfK4YQxfLE0n5j/Ya2R/KzBnVQoM6jK
+	 OlbHUTgkBSxC8kwce8xDix41G2VQXdvdz9dICiM4V+SArLvYQQwTFv2BNjXeRVMAGpzfR
+	 1nICxRRTbmqJld1Pxc3bFj7ujtDJ0hFsdEF3Acvpn+DneZE698HmF2ClUh1g8kmiZB/sh
+	 GQUSZCFyUiPTLm1zRwuDAqaLmnMzKTBZfYmPvaWJPjzL/OlKkgFm46uiOzOpq0ueDGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cpYVqo9U;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45F66606A31D
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 20:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F66606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcuiFd5L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9704606A31D;
+	Thu, 17 Dec 2026 21:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cpYVqo9U
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A6BC0143D;
-	Thu, 17 Dec 2026 12:45:50 -0800 (PST)
-Received: from [10.57.33.50] (unknown [10.57.33.50])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8A2163F628;
-	Thu, 17 Dec 2026 12:45:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797540353; bh=BmUN406mXjehgXrzwyqPN8EvTsSQSKG2WAzhuHfBM+Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cpYVqo9UBCQ5fwhK84M7AVgu/UUdFvJtE685/9RA1+Y9kDDPUEiT/7nfMc+J0ttro
-	 LWXk47BYKSt8NkoXrUF4JzkZIYGmot5eb/Jrt72bEhvMe2E0HH6lq5NPqFO6RBMtDZ
-	 f0rh6/+bASUJv3xZxqxpGdr0Jk2tdiuO6iat15+w=
-Message-ID: <e358830e-9d52-4caf-8d76-468a7501e05f@arm.com>
-Date: Thu, 17 Dec 2026 20:45:48 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcuiFd5L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F941F000DA;
+	Thu, 17 Dec 2026 21:03:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797541383;
+	bh=73KnX3hsfY4m1pwFWa9dJgGHfVW3VsWdbahyR0XJA2o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BcuiFd5LXNVQKrjnmck/WNDB3SRYc0FUeCCJTdJDMeUB+Ff/Q0P2ZQ0BTG3rH+Fzw
+	 9xPTU/E+cAJg7lKqDqBS0R+UkHPopxc1XwF9TUxN0um2c4TsZGAEmX6ijt9oAoRHkG
+	 n50QRPvmgeAAa9c+ew0e5nDB8SgZ44dTU4rT9n2BnIaznwSzrVj1nXussxJFdo0VbA
+	 QyIalrTyk7Cg305bO15hLNpTbYTbM3ATfZrSQ2t3EpZU7Ou8R9rYPF2wG8jfX0GfZx
+	 +2BziS5/loEJhgCgl4Jq8C1xWfJVRNnmCODtBBYnC55IK4AaXKzO+Zw2F0OvsVLibL
+	 0V2TShgGWBb4g==
+Date: Thu, 17 Dec 2026 23:02:58 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>,
+	Stuart Summers <stuart.summers@intel.com>,
+	intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
+	fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
+	matthew.d.roper@intel.com, matthew.brost@intel.com,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
+	Marek Szyprowski <m.szyprowski@samsung.com>
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261217210258.GE32164@unreal>
+References: <20261217184021.GA2764435@bhelgaas>
+ <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,68 +67,79 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-To: Logan Gunthorpe <logang@deltatee.com>, Bjorn Helgaas
- <helgaas@kernel.org>, Stuart Summers <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
- iommu@lists.linux.dev, linux-block@vger.kernel.org, linux-mm@kvack.org,
- thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
- alan.previn.teres.alexis@intel.com, fei.yang@intel.com,
- anoop.c.vijay@intel.com, riana.tauro@intel.com, matthew.d.roper@intel.com,
- matthew.brost@intel.com, Leon Romanovsky <leonro@nvidia.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
- Marek Szyprowski <m.szyprowski@samsung.com>
-References: <20261217184021.GA2764435@bhelgaas>
- <12032760-a91e-43b9-a3b2-079a65897ea3@deltatee.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <12032760-a91e-43b9-a3b2-079a65897ea3@deltatee.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
 
-On 2026-12-17 8:27 pm, Logan Gunthorpe wrote:
+On Thu, Dec 17, 2026 at 08:33:41PM +0000, Robin Murphy wrote:
+> On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
+> > [+cc other P2PDMA and DMA mapping folks]
 > 
+> Thanks Bjorn.
 > 
-> On 2026-12-17 12:40 p.m., Bjorn Helgaas wrote:
->> [+cc other P2PDMA and DMA mapping folks]
->>
->> On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
->>> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
->>> with no IOVA allocation or dma_capable() check. A client with a DMA mask
->>> narrower than the provider's BAR bus address is handed an address it cannot
->>> reach, and silently truncates it.
->>>
->>> Return DMA_MAPPING_ERROR if the client can't support the address width
->>> requested.
->>>
->>> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+> > > with no IOVA allocation or dma_capable() check. A client with a DMA mask
+> > > narrower than the provider's BAR bus address is handed an address it cannot
+> > > reach, and silently truncates it.
+> > > 
+> > > Return DMA_MAPPING_ERROR if the client can't support the address width
+> > > requested.
 > 
-> I think the changes make sense to me. I have one minor nit below:
+> The general principle seems sound, however I'm not sure what the current
+> expectations are WRT whether devices with significant DMA limitations are
+> expected to be supported for P2P at all...
 > 
->>> +		case PCI_P2PDMA_MAP_BUS_ADDR: {
->>> +			dma_addr_t bus_addr;
->>> +
->>> +			bus_addr = pci_p2pdma_bus_addr_map(p2pdma_state.mem,
->>> +							   dev, sg_phys(s),
->>> +							   s->length);
->>> +			if (bus_addr == DMA_MAPPING_ERROR) {
->>> +				ret = -EREMOTEIO;
->>> +				goto out_restore_sg;
->>> +			}
->>> +
+> [...]
+> > > diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
+> > > index 873de20a2247..942674d9c058 100644
+> > > --- a/include/linux/pci-p2pdma.h
+> > > +++ b/include/linux/pci-p2pdma.h
+> > > @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
+> > >    * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
+> > >    *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> > >    * @provider:	P2P provider structure
+> > > + * @dev:	client device performing the DMA
+> > >    * @paddr:	physical address to map
+> > > + * @size:	length of the range
+> > >    *
+> > >    * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> > > + *
+> > > + * Such a transfer bypasses IOVA allocation and DMA address translation, so
+> > > + * nothing else ensures that the provider's bus address fits within the
+> > > + * client's DMA mask.
+> > > + *
+> > > + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
+> > >    */
+> > >   static inline dma_addr_t
+> > > -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
+> > > +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
+> > > +			phys_addr_t paddr, size_t size)
+> > >   {
+> > > -	return paddr + provider->bus_offset;
+> > > +	dma_addr_t addr = paddr + provider->bus_offset;
+> > > +
+> > > +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> > > +					   dev->bus_dma_limit))
 > 
-> I'd personally prefer if bus_addr was declared above the switch instead
-> of inside the case. Really, I try to avoid declarations inside
-> functions, to help reduce complexity, but this function has a lot of
-> variables declared all over the place already so maybe others disagree
-> with me on that. Still, not adding to the problem here may be worth it.
+> For PCI, bus_dma_limit almost always represents a constraint of how the host
+> bridge is wired to the upstream system interconnect beyond; I don't believe
+> PCI bridges are allowed to truncate addresses *within* a hierarchy so I
+> wouldn't think it applies here.
 
-Yeah, I don't think the extra variable is needed - as long as we add the 
-check after the sg_dma_mark_bus_address(), then it's fine if s->address 
-== DMA_MAPPING_ERROR, since the error path will do nothing with a "bus 
-address" other than overwrite it with DMA_MAPPING_ERROR anyway.
+I got the same impression from the spec: only the requester's DMA width
+limitations matter. Bridge doesn't mangle addresses and transfers TLPs
+as is.
 
-Thanks,
-Robin.
+Thanks
+
+> 
+> Thanks,
+> Robin.
+> 
+> > > +		return DMA_MAPPING_ERROR;
+> > > +
+> > > +	return addr;
+> > >   }
+> > >   #endif /* _LINUX_PCI_P2P_H */
+> 
