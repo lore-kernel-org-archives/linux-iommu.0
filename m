@@ -1,138 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485126;
-	b=S1Oi3E+LrdMKEQcIzqOGi7lK02GwlrpnHbLMCU2H2+xCobwWJ+5mBJIGZrPGyMLQ5Dzl
-	 tY6VqjVKkpHsyM1EmZFya4Ymd9Jag275alpZLWPTBQB9s7HuiTiImZ3YkrcetUsj9maGU
-	 LGTNCRLgVG+VfC4VCD/L+8bEukVeSRppwHP97yWb6Pdhr2Cx5UA7IhPczzPV9LuFehDZ6
-	 OjM8kqtSRg02P6JRzLGqctmr8fPS7St3KqHbhpoDDqyiE2+t29jvw3ddQrFaB+LplT8Bn
-	 0W62wzSz4L3E8c+3L6HKAsL5tQDg2YX+VS96CU0F8Aem7H/QrxIDM9u2s32oA/ZGlgw==
+	t=1797489476;
+	b=yimvB6rBHi5Oes+RlhAMpG8Iaq1S6K4x5Q/GzLMkeXdhYA1zrpOJM/b4q03LRbVSSh/a
+	 Ce4YrrKGSP193rk1D7BT5AmN5GZElgw3PuUhm8YueLqIPVLIDEQSpwHX+WAi0K3WAy6vY
+	 kp5EViMqX/bPFN+kUZ1ZRNooIaHOHPEdP3j8/sg/ojyCFHW4iFrJxZ4ZposycjHdvVZ1i
+	 evvY/Aa5t/0/C35uuONkvPicwJucA1tLv+bJaqr89SCghJQn+JSMLSIuiJRk7DfJjlg49
+	 zTvNJtWmA5rwKpSzZuVKs/femkLvnxugiHgkxQvrMYyBm5e8tFS4U4GgzxhwsCQ6cbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485126;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xhAT6OFg0cY/ZAPpXg3BsEDHeuBs+Co4/8QtsN5gsOY=;
-	b=yNk6zWKyLhTwAYoam62rCD1YDmXPmW19kuyxhT4u8z8aDulClckyHRH1DunaUi5v69qn
-	 sxqMhOps+KZ0uQ7s+Yhbu/vKA6Omcz5UzlYNBFhrwGNntuxBmuUHRfDbVcE0cb6cT/sDu
-	 8c8UA4wkvTo16O94chQfi5k1nwFMazvHBh8ukRl00Q6n4uAPHClp33ybNKabfCl0Qu9Gw
-	 +xQsJ4S/hFZA68IBwU6W893fIxak6Mt4uAOEVOBEWlBz+s4Tj0U5g3WF8JRbGmaimoLVy
-	 LZlneSPws/vr5DPJjLLiFCRHQWGtPBoNu/49/XMcKqIbPLpFjh3HTGRArUDnuJtJLBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489476;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=enUYWNRNhz6kNcMWqAD0vN8UdcKoMYoMdq1uq72rX3Y=;
+	b=wrHgvBsX996KnsUoBm4Cb2DFZzrtgG+R5b9jMYNI6DNfqwpj21FuJT8rkpW5LBZzoHVs
+	 E5J8BX3WbpGGQyniDGK5NXVyeiR4WdM12Fj70+1jKB9YvmFpcSWAxGDowFJNBO7YN7DxN
+	 A2ftsovcfZ4jfzpazj20GLY3CIDi6r9Bcm+Jai3uPXuCeGEdzmeHcO7sKsrTGv9hHFFJO
+	 ojU6np1KEBFVAUGmHnTwjShj6nEKCW/aEBfd85hA9p7aC90RWvajnfsz6sh48DupTqR4Z
+	 Hbf6z4p2eMpVhWU4QCjCDKjkLUOrYvoDKl59HBWWnvcmXR1d9jvGhVJ2mH6nrLhuiTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=fi3SgfnD;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=rFxamuTc;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MXLdqPjs;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC72606A33B
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 05:25:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC72606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A29606A31D
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 06:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A29606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=fi3SgfnD;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=rFxamuTc
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797485093; bh=xhAT6OFg0cY/ZAPpXg3BsED
-	HeuBs+Co4/8QtsN5gsOY=; b=fi3SgfnDqQQpN+5Ov3XVh1D4GCDLAVB79jF2UixSb2w489VC3c
-	EfyU9VZqGsmyemPc7iYFPd7Ix1RonNMndNBw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797485093; bh=xhAT6OFg0cY/ZAPpXg3BsED
-	HeuBs+Co4/8QtsN5gsOY=; b=rFxamuTcAM2ITxB6iU2oEa+toPj5pG8iD/4q0nl3yp6LFxNvIa
-	Zbpca2xXpdPIaSiVodh97/rXmQn0sSH3XVGHqUX8hcTNlk3roZdO1DYCkxvr7FRjz8/X+OgbNlv
-	xAgRGoUDr+PYXFZ02lwZXQbLXJk41MxetsYnbHjaJu4hnTFNNrqb+/QtSdSCF1Qf7L+w/RFLCP5
-	FgQcNUpE9B+FSRkT5PdQ/aGwSZxDkU3vzLGCL5TfKhD9ihh7MPoYspGCvweRdVMszJtFWRvULvn
-	75DfiE5zCDnfWnoLblkY/l5hqq4X7qZqcKGpujkRPUWTMPvrZTCM9ESKeL/0diiUSKQ==;
-Message-Instance: m=1; h=sha256:oZ1KRELhh8otfLeHh1ux6GBUIHQWmRyoHdc4cGvB
-	psc=:nPxXTlsbY7itE4bEYDLzgp17dpovUh0p36ELPP17LkA=;
-DKIM2-Signature: i=1; m=1; t=1797485093; d=mainlining.org; mf=PGRhbmcuaHV5
-	bmhAbWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHJvYmluLm11cnBoeUBh
-	cm0uY29tPg==,PHNlYmFzdGlhbi5yZWljaGVsQGNvbGxhYm9yYS5jb20+,PGFpeWVuZ2FyMTk5
-	MEBnbWFpbC5jb20+,PHByYWFuQGdvb2dsZS5jb20+,PGNhc3NlbEBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9y
-	Zz4=,PHdpbGxAa2VybmVsLm9yZz4=,PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFk
-	Lm9yZz4=,PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlvbW11QGxpc3Rz
-	LmxpbnV4LmRldj4=,PGZpbmxleS54aWFvQHJvY2stY2hpcHMuY29tPg==,PHNoYXduLmxpbkBy
-	b2NrLWNoaXBzLmNvbT4=,PHh4bUByb2NrLWNoaXBzLmNvbT4=,PGhlaWtvQHNudGVjaC5kZT4=,
-	PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5l
-	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:mm8Efe5WW/OjROJ7bS9DFKApBliX
-	LSXDFBvtst/LfSoTF2XeM1ufHgkJolEvUmrSMDhmczZeFpwQiCrVrg6fCg==|
-	v2-mldsa44-20261206:mldsa44:nJwOda6zO6tLDmbhVwN1V4oJ6keJJTTkecns8in9T/HH
-	klfCHbrCZFj87QGzZd/NapGQxGeIE9CIUoEpf2tZPf6f6heyY6ljJXfXcRYylZceQ6FeRi9D
-	5oaX1Niaaknb1Jnw6UuL373dS6vG+o/BiuLa0ezN7VR/FmdIJ2i1uq7hVFtDsJHg80pgyHN5
-	XaKSHYrCw/9sUuIl3YAezyOfjLYFqej8cd7Yjdi/LEfvtIobzIWeoAv1caMlBL4h0AKv5siT
-	6WZNFiNhN8uSm1U6CVDCkyr3hUjxMcBbWEXzRVGvF5wtBmjW8972c2vtZAs3DNzVx4tIJiOj
-	y+Jd2y3UwAY3lZ5NJC2kFkzS+5RAWzcz10eT+tqL18W+9N4jas0V+Rei1iSRmDYxBDb7jrjF
-	LEWlJCPxjuUVtspWB1PqDdEzOZjm51ubx+rHtdlIoDaLkX6c9M8aRorRiInxo6e1rdLNrbag
-	8rd3GwJCEHXHeHhS5ywfoDjRc8BWrYXHYCau0i3XNQbU7cn8Y0Vm8KkA1fV0qidHVaLywmOn
-	bB+1C1SBtCZX2nnlg5A62ECtHG/Pjf/vi/sMRX7hufpgV4knTZvoP4xi7fRFJjC32GdLrQgB
-	XHBa1e4SkYst25qahRsrE3ugo8jXmKWBk28eOgkCrVKCjppgwu54OeQJoeOgcWCFW0U+8FQu
-	GDnrofLn//Yueo/c6Y1B5Dta7Av/E9OTBWOAr0rneB7mxfKAziQNVwigXuQe5LulWP2eR9o0
-	RTwX4sRwsRoeyiOH09Hw+c31Mi2M3Pmd6m24YcuIh8Eyge3l20YNlce8jkyeJjr6OEY/T8H5
-	nxf/cwvs7e6mGIkilf9ea0FbiGwy49MJHEC2E16VIq/khAXZwQZ9KjZHa0Z7vsp/esOWXCSe
-	AghdUK55wKOlsgwy/0WlHLWmmyZIbP2qZ0OnlGGEqFKwfNf1juZNk3LspP+4Z/VTUZEIPdsU
-	Y4KqJ5ctP5r2zdSFBZNnPOZ1a0mOYRgREXAafVhySklN14bi4rtnlXKXLsWapPf9IzB95w/P
-	j7NovGo3ia9kBTBt6ODFpHQEL9E858ZvidIGxRNfGBdA7jvaaGt3pWzL1fYdXtOW2qgSW0Cw
-	p5NiRoNxv5DJXuR7Ysh00W60bzNiusQiMA1kDlhOpqMG74S+Lb8tXpki8FhxRNdatJPfg6pL
-	U2RWP1mBZDvweBMEx9fgyU5LoLaYJmDTkQ6VXG/MV4RkY1w9fuTr6+jIo0nqu9elySg5CDOE
-	oaZnqx94qvwqq0w266D+9eALzvD4ooSpGds/MmCk3Wy35vtBUrmr3dYP8pXr4ssVZHyhqmAV
-	Ny2td3g2BnvDNK5o2YHn60LiSxhQDcEqaX+oAhhnY3JYXLVeWOx72P7LHxWoe+OcKftYvQNS
-	gJSPylivRvuRz1cRfpKYjPn83xXGqFO9Ps16jRb2BVcNBYMkRUr9DAErkSOVB81p8mf/kACN
-	3mYMH9Xu5wl68+ArfN/loFUjS0fCu5ia1VAW8sYjW74VVcZUhxtUlgRC0EkIPojM0+Z7OZ5+
-	OWgzKNqfHNFsDGatUhFLsvauSQU1j34IbZokFi7k//5LCprjdBtQP2eiN9inAdtkEiMeJXIl
-	HAQl1ikBSDkLL0rfWIbWT4q2h8gZAo1dBDJeNXK0AMJ4LYKHHKwPlt4IYZJ5Ma1M/2P8JGwO
-	iSm+i+ngeFK8Bh6s5apTA4bvCXTlr0xeE2Ygm7110lz/yjfDNQlmEPmHcgn0exHg/lTi/zfB
-	URyR/lI8RP4aE4il+GjrPk96UR5lPgu0nXa3sw3r4jNDY9NSl8nIK29/6U0nHWW2SDGX3q9G
-	qcNWF8tU/ybhW7SWW7bmXhrszb3lRHMDGutawzHLKtR9y1qiaDfhs7Km1KCD9S0hc0WoSK3p
-	UAhw0L26uQ64E5xwgMxbXUpAbq6qu7e9p1tyzVM2zhxj1dDS61sDs3AXtA6mT6izzI+fqu4k
-	89OqpLLbVcAg5sz5DZTGaPM9WPfrwvDhAQfOKHXajAlUOukR+1jm3+wKjcxBmJWI3RmzqCha
-	GuzrGI03dYIfP5S5GGpkiIKmttofaWQvqgmCegeTEp68zKKh6xpAASVKt5MSgftUx6maVD0s
-	SkoRs8EkXnKI7vXdSeIVKozwG/GSWPlgI6E0LHFUuedOX/B6PXH566Sp+RqRqGZctV4eT8Gy
-	XoxEqhplGqlzQkNb3HPafEFiXK+9JvzuP/zZQ9FRyzJZ496MVUVbuxr0Fsk1Nol17jCqRzyt
-	jiom/NHqJGP11AIhfTs1Xmzwj9DKv/H5RyFef/K8svX4iG7JF61HuLyFdMbDVhdr4CX7eqPs
-	N3qTgWpI+/StAm0hOzDoIoSDUEB4P/I5wWM+f9te/zEM2F6Sz9BYZ+8TcClwOx8rsRaqhB5L
-	Fd1mNu2GKnVFrCKuCEnDFFl1iCai1CeRCeNjzKHfkMjNluybSLhJobvaWqFhbNWlbk5urE7n
-	CjLTDKoQgpuipNfIdzQwi5T4NBZDOfJvYgD/4v6pAOa2M0m8Zy4VFXIhvubMR5u8kmKf9t4A
-	K1sJwegiB5YR2Jihipn3qBP7cARFa7njutGmk0fuWvb3KeIsAS9mOQzP1zJhyIzJsUkG0/WY
-	qEZPEz/Qw3rn94bvyCdEwSN5eZvsSeE2i4w1NTA3fnef3UnAeMoGqXX67yPcmXtwlLC/qLNh
-	yqg5G+CkwZEmMmi5OeLXPQ2n/pY2QJc3QPyWRbWvKIoUpjojOlfz7eD8ZVF0wLcPyKflK/IZ
-	/MhAiUD5d82oEwY9humrCWyT+iN7SKNwY0FCzigoLJ1B4zQQPJhRKNun7GVxLV32mIrfMrrt
-	iQFqY1AzpHtpHpj5wGzcncduGh6cJ9qtLD2OL6TPRIIoGogw7xrcdwehZ7bwbCYOC6MXuKKx
-	cAvn6SGU3EfSpZhiqiRLORBE4n3Vt+gd+Qf9ME2fr04Ma1StSWuReS2YRzwI8ewmX5RJH8UQ
-	2BkKcxMpBwQ8TwH/Zj5h1Y4HFbr7PLMAE2Atd4zsXZD4tqEmLD/UxjzfetFNlknaQdQc4cJN
-	WwPIG7GUs4kg2DE+92nMUgTD5al9rdUfYIHkdZMRdKaoL5gORmKCm6XAyc3Q1wUvMz9Mmaa4
-	0N34QkRcYGiVs8HW2uXu9gQNDkBNTmVnf42rs7/Cw8fV7vsAAAAAAAAAAAAAAAAAAAAAAAAA
-	AAAAAAAAAAsWIzY=|v2-rsa-20261206:rsa-sha256:mqpaWHteUbepg+jILQokhxT2St2X
-	ZKB+TnLZM+/kR9hiRhVS3ZLa4mjzDE/hzBOa66E+og9Af6ftG2sBDiAjPIOoy/jtbfNoPVbT
-	w66iaXn3CAgMb66AzHqeDiGlnK1MTBrEjJX6f7Rg0TjQF7PGYdRneBnelIYHalwPrs+TU6fq
-	2HEHWdGA0bs54ZnrAmvHWrS/iQOZcN8hjNY+mAHZd7oXOlz6jD6+uMrnDA55g36Gh3/0W4Vg
-	9QT0Ue8d+46gwRuHzcyudsSMkjTUTJ1LN5I8oVsOGUuyxiRONdov6ArGk57lGeEMeTuxlm8F
-	K1In8mixDXcrmVzD9cHlarwi6g==;
-Date: Thu, 17 Dec 2026 12:24:44 +0700
-From: Dang Huynh <dang.huynh@mainlining.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Niklas Cassel <cassel@kernel.org>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>,
-	Finley Xiao <finley.xiao@rock-chips.com>
-Subject: Re: [PATCH v5 3/3] arm64: dts: rockchip: Add the clock and reset of
- the RK3588 PCIe SMMU
-Message-ID: <ayNyHA5hWQbqMWy9@melt-pi5>
-References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
- <20261210-smmu-v3-pcie-pd-v5-3-05caafd9401b@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MXLdqPjs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797489475; x=1829025475;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=enUYWNRNhz6kNcMWqAD0vN8UdcKoMYoMdq1uq72rX3Y=;
+  b=MXLdqPjs9oNcyHOKuPgFNqJZ6MQVPAuP8PBfKPvt7Fc3+MmkVrzRvIjS
+   u2WJE9/xmzFOk6kt9c6pRGA7Dnm/wSv9MxaEqQ1qr3m4xOhFvgznz63W8
+   wscmRJUKxF2KcHvjdfVRLjp7QQPZRX+gmqNt0WzmgU3rS9yuuaRU36w70
+   FxLXVWj55oTROQeN5L/KRoZLacdxvQ0e1r0aWnvzLnQXVW5w9H6lvVqTV
+   /TBmpJNPWI3L3KI3dVLivuwz3aqd3VQ9Murg9qQLdWV3MKXxm+iI+Q2ko
+   T8KCh//Ld9odu2kiI9DoV3iErJCn59pQUTE64TtYDIea9DRayzSRyK3BI
+   A==;
+X-CSE-ConnectionGUID: NEKCObxWTh+FZOGchKlz2g==
+X-CSE-MsgGUID: L0PiN2hKRi2/9nCEg7AyNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6478815"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6478815"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:37:54 -0800
+X-CSE-ConnectionGUID: lw3pEpd4SUq3bbFdmTOwrA==
+X-CSE-MsgGUID: XfV7PEn2Rv+5eOUuRYssIA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17481114"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 22:37:45 -0800
+Message-ID: <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
+Date: Thu, 17 Dec 2026 14:37:43 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -142,39 +72,122 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-3-05caafd9401b@gmail.com>
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Ning Sun <ning.sun@intel.com>,
+ Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ x86@kernel.org, iommu@lists.linux.dev, tboot-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, Mateusz Mowka <mateusz.mowka@intel.com>,
+ Adam Pawlicki <adamx.pawlicki@intel.com>,
+ Pawel Randzio <pawel.randzio@intel.com>,
+ Ranjan Dutta <ranjan.dutta@intel.com>,
+ Periyakaruppan Kumaran Kalaiyappan
+ <periyakaruppan.kumaran.kalaiyappan@intel.com>,
+ Tian Teck Chong <tian.teck.chong@intel.com>, Lili Li <lili.li@intel.com>,
+ Chun Yee Kong <chun.yee.kong@intel.com>,
+ Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
+ Prabu Renganathan <prabu.renganathan@intel.com>,
+ Ramanan Ganesan <ramanan.ganesan@intel.com>, Paul Mei <paul.mei@intel.com>,
+ Baoli Zhang <baoli.zhang@intel.com>,
+ Mirza S S Ilias <mirza.s.s.ilias@intel.com>,
+ Rabindra Paikaray <rabindra.paikaray@intel.com>
+Subject: Re: [PATCH v8 2/2] iommu/vt-d: Disable TXT TPRs before enabling
+ queued invalidation
+To: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+References: <20261029134149.3498677-1-michal.camacho.romero@intel.com>
+ <c7c6a9e88e0ce6ef0e4bf868b87e1f388b04bc9e.1793357321.git.michal.camacho.romero@linux.intel.com>
+ <5c1bbc21-d148-4d56-b540-28ff32d67035@linux.intel.com>
+ <20261215102528.672366-1-michal.camacho.romero@linux.intel.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261215102528.672366-1-michal.camacho.romero@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On 12/15/2026 6:25 PM, Michal Camacho Romero wrote:
+> Hi Baolu,
 
-On Thu, Dec 10, 2026 at 08:14:35PM +0000, Arun Iyengar wrote:
-> With no PCIe controller enabled (e.g. Orange Pi 5, M.2 in SATA mode),
-> ACLK_MMU_PCIE is gated as unused and reboot hangs in SMMU shutdown.
-Tested-by: Dang Huynh <dang.huynh@mainlining.org> (OPi5 v1.2)
+Hi Michal,
 
 > 
-> Fixes: da92d3dfc871 ("arm64: dts: rockchip: enable the mmu600_pcie IOMMU on the rk3588 SoC")
-> Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 2 ++
->  1 file changed, 2 insertions(+)
+> Thank you for reviewing "iommu/vt-d: Disable TXT TPRs before enabling
+> queued invalidation" [1].
 > 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-> index aa69fd3793fd..45c1bb335447 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-> @@ -559,6 +559,8 @@ mmu600_pcie: iommu@fc900000 {
->  			     <GIC_SPI 374 IRQ_TYPE_EDGE_RISING 0>,
->  			     <GIC_SPI 367 IRQ_TYPE_EDGE_RISING 0>;
->  		interrupt-names = "eventq", "gerror", "priq", "cmdq-sync";
-> +		clocks = <&cru ACLK_MMU_PCIE>;
-> +		resets = <&cru SRST_A_MMU_PCIE>;
->  		#iommu-cells = <1>;
->  	};
->  
+> I'm aware that memory wouldn't be protected from DMA attacks between the
+> TPR teardown in parse_dmar_table() and the point where intel_iommu_init()
+> enables DMA translation. Unfortunately, this gap can't be closed the way it is
+> for the PMRs. The PMRs never block the IOMMU itself: per the VT-d spec, it can
+> always reach its own remapping structures, even inside a protected region.
+> The TPRs have no such exception and block the IOMMU just like any other device.
+> If the TPRs are still active, the first QI submission in
+> intel_setup_irq_remapping() -> dmar_enable_qi() fails with an Invalidation
+> Queue Error and the boot hangs. We reproduced this on platforms that support
+> only Intel TPRs.
 > 
-> -- 
-> 2.55.0
+> We looked for another way to keep memory protected from that point, until DMA
+> translation is enabled. Our team isn't familiar with the IOMMU driver internal
+> code, so we used an AI coding assistant to analyze the driver and propose a
+> potential solution. It suggested using abort DMA mode. The current VT-d spec
+> (Intel® Virtualization Technology for Directed I/O Architecture Specification
+> Revision 5.20, section 3.4.4) recommends this mode for protecting memory during
+> DMA remapping initialization and the spec names it as the replacement for the
+> PMRs. The v10 2/2 patch below implements the following features:
 > 
+> - dmar_take_over_tpr_protection() function, which puts every DMAR unit into
+>    abort DMA mode with DMA remapping enabled and only then disables the TPRs
+>    through tboot_disable_tprs(). It is called from parse_dmar_table(), after a
+>    successful parse. In this mode the hardware aborts all DMA requests without
+>    reading any structure in memory, so no translation tables are needed yet.
+> 
+> - iommu_enable_abort_dma() switches each IOMMU engine into abort DMA mode,
+>    following the flow recommended in VT-d spec section 3.4.4. It sets the Root
+>    Table Address Register to abort DMA mode (TTM = 11b), applies it with the Set
+>    Root Table Pointer command and then enables translation. From that moment the
+>    engine aborts every inbound DMA request.
+> 
+> - intel_iommu_init() now installs the real root table, after DMA translation is
+>    enabled, which takes the units out of abort DMA mode. If DMA remapping ends
+>    up not being used, it disables translation again, so DMA isn't blocked
+>    forever.
+> 
+> The handoff requires every IOMMU to support:
+>    - abort DMA mode (ECAP.ADMS);
+>    - enhanced SRTP (CAP.ESRTPS), so the driver can later leave
+>      abort DMA mode without turning translation off
+>    - scalable mode (ECAP.SMTS), since only then does the driver use the 256-bit
+>      invalidation descriptors that abort DMA mode requires.
+> 
+> The handoff is also not possible when the DMAR table reports RMRRs. Devices
+> that use them may still need DMA to their reserved memory during boot and
+> abort DMA mode would block it.
+> 
+> If the handoff can't be done, dmar_table_init() fails before QI is enabled.
+> A forced TBOOT launch then stops with a panic in intel_iommu_init(), rather
+> than hanging on the first QI submission. With intel_iommu=tboot_noforce, the
+> user has opted for weaker DMA protection, so the TPRs are disabled without the
+> handoff.
+> 
+> Could you please take a look and let me know whether this direction is
+> acceptable for the IOMMU driver? If you'd rather implement the handoff
+> differently on the IOMMU side, I'm glad to keep patch 1/2
+> (x86/tboot: Add support for parsing DTPR table and disabling TPRs) as the
+> TBOOT part, so that the IOMMU driver only needs to call its hooks at
+> the right point.
+> 
+> 
+> [1]https://lore.kernel.org/all/5c1bbc21-d148-4d56- 
+> b540-28ff32d67035@linux.intel.com/
+Overall, this direction looks promising. However, since this would be
+the first time the Intel iommu driver enables abort dma mode, it needs
+careful review of the details - particularly around hardware capability
+checks, cache consistency across mode switches, compatibility with the
+existing boot flow, and even RMRR handling.
+
+Because of that, I'd suggest splitting the Intel iommu changes out of
+this mixed (x86 and iommu) series. That way, we can take the abort dma
+mode support first, and then build the TXT TPR handoff on top of it.
+
+> Thanks,
+> Michal
+
+Thanks,
+baolu
