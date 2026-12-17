@@ -1,96 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516505;
-	b=Jvt5Phv4c5aKwJ7Anbvm8u9avi5Yq0eabqwwzzIDcNm6jVI0nI5lmeGJAXNGP7Qhnl4+
-	 JE3vKk6wAbE/SZYc7kl6NyBWxnE4aiYtCYOLhtICe35orT6FWKIeyZ6cZyJL/mMy3JMEW
-	 7FjYPafC47sPdT9Y/G0cU0+9hD23poRhMueo10/f/AMCOPj8zXHNiUhQ1MqfG/kCeLYQG
-	 uCFOkXLfNIMjIMHnXu+VIAjlsh1jmGqEic1bcLiYC+FY9zuiDntRy+LCnbSq30J9SiEBQ
-	 DOiemh+ATyi0EdWDVDeMMBepNURfu4BCn8e5IDDzCcLdy4rRe3BwERGSt8J8szGBwjA==
+	t=1797518060;
+	b=k+6LYZTY4gn6IFNRo30or1FrirT9LylkGM9WXoNSeR9iQQ/OF6gXlI1VJdczz/JtQqAD
+	 y3UowW7tG1+krkc82IWqN2H5eeouvoGIRc7jT0uLfiQzu4JjppdGNYOj1Om2icF+U0J64
+	 Vz6STUZaAI6ERRPR7C63e7vmR5Lo8u9SUxpnTosy5FyjcKOYPfZWosCEWKD8GjcguIBee
+	 lQiZIUPidkMEiGHEtq9a+RVMsPIUVoVo3pahUsu/YAgsSpqNWGaqwXQBT+DqGzqyMnZ8I
+	 3O33DGniebsQL72mqGcS6rV7BUs2ijalf8Xr4K6D6VfV0l243G7r52ja3sqLqbpKRDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516505;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V1ywPJoRigY3F3nESdP0kkzLnep8kY8OrB4oy6TR910=;
-	b=Ko22Km1xW4/rbhY6i12kjxvZ3S+35qSECTzE2c0ogccXtQhBYwgBxZdUXQv0PkU8Y5eh
-	 YK0JCU0stT5KZUYq8F/MEzkdTinF4WSp43oiCv24GvOcIE/CKgu3AGGMQE1/813jx6u4E
-	 RizNmFDtGShS8iq5NSgGXApTCQXv+0Qg/lFnM2kX4Mi34iHf4vHjILnKgHIkciVZfJxtG
-	 mepYDelm+6UccpaiaLA5w0KgKlBcEixmzAlowXSi90dHDpvWAhtnnFgq+fPZGqCduKq22
-	 iOAhGUAvxy3HOjUdasHjTRQJxTF9J9F+Gt3uSJMCjHuq1qB58aEmIUb5upSRGBC7nzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518060;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
+	b=HroWAZhlXZ/1Vwr01RuYcIIi6VfekF33wRoNA8a1aiH5h3tVYJV7LdKlQWEjtBj4TNSB
+	 lwnFbCvsoECQOdsPLItvTwYYo7Dri/Wy/E0+AFitV9Caoot2Ovx2YcY3AsGXQIBzx86sD
+	 5M2YT7PYtsqNtzvEzGfDAI1iW65dJ8zCsRNfyfXYTaW+nIGKs5nlEFgby1hRbLcHBqE5T
+	 c+YLs7t8ANcotr3kZ3ITIqvwQbloz6IKTGw91tUjy3775sv8K+79NsiHaDnTnhzBbycyK
+	 AEBwFcRWlq7/lyQ22UYh4Euy2Ka4kVZ62erAr6PqYqOVkajjZGjFownu31/NdBpIhgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6P6gXDj;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75AB606A31D
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 14:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ED6606A323;
+	Thu, 17 Dec 2026 14:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6P6gXDj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797516505; x=1829052505;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Xu1Z37zZnaS+rgeKACXlinLm26yGgw2wLK5FjchF5yM=;
-  b=H6P6gXDjYXMQKXm3JBBqi6hmXeutiI3GBfdmJy3a5wLDI8qTbzAXEWHW
-   fqaNW88aw6/91f2wcpn+tdDReRRxWXS5pydzoKUo8gfCEjepWbhELXflv
-   hia6zLLW9mrFItu6/jOSWIkp4rtS5BDQf5qDNIDwhi4GITs124O7+SIwi
-   0WVEDh16hgthaFBCnNqvNmFguXgzsIC5UeqkJ0392DUXhGr/9aVOcHgE3
-   HINRYOzEsbmrGihPAisl8CPim836LJ/j0Nf8jeVpUGzUfQT+J+2I1Afbc
-   BoxEcLk/o4rrH1GSfj/R+unTpXQurZG68m3rATpFnT44YBYQ5yWpVlsTr
-   g==;
-X-CSE-ConnectionGUID: YfQ+y9k6QC+fygN4rzjhIg==
-X-CSE-MsgGUID: aJcpQ/HSTzi75kg94zlFPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="790765"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="790765"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:08:24 -0800
-X-CSE-ConnectionGUID: 7yTuk9GPQSCf/Mm1c+3L9A==
-X-CSE-MsgGUID: hcAmg7U6Q0+zefRi8dWTXA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18384096"
-Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
-  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 06:08:17 -0800
-From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>
-Cc: Ning Sun <ning.sun@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	iommu@lists.linux.dev,
-	tboot-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Mateusz Mowka <mateusz.mowka@intel.com>,
-	Adam Pawlicki <adamx.pawlicki@intel.com>,
-	Pawel Randzio <pawel.randzio@intel.com>,
-	Ranjan Dutta <ranjan.dutta@intel.com>,
-	Periyakaruppan Kumaran Kalaiyappan <periyakaruppan.kumaran.kalaiyappan@intel.com>,
-	Tian Teck Chong <tian.teck.chong@intel.com>,
-	Lili Li <lili.li@intel.com>,
-	Chun Yee Kong <chun.yee.kong@intel.com>,
-	Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
-	Prabu Renganathan <prabu.renganathan@intel.com>,
-	Ramanan Ganesan <ramanan.ganesan@intel.com>,
-	Paul Mei <paul.mei@intel.com>,
-	Baoli Zhang <baoli.zhang@intel.com>,
-	Mirza S S Ilias <mirza.s.s.ilias@intel.com>,
-	Rabindra Paikaray <rabindra.paikaray@intel.com>
-Subject: Re: [PATCH v8 2/2] iommu/vt-d: Disable TXT TPRs before enabling queued invalidation
-Date: Thu, 17 Dec 2026 15:04:30 +0100
-Message-ID: <20261217140430.700075-1-michal.camacho.romero@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
-References: <20261029134149.3498677-1-michal.camacho.romero@intel.com> <c7c6a9e88e0ce6ef0e4bf868b87e1f388b04bc9e.1793357321.git.michal.camacho.romero@linux.intel.com> <5c1bbc21-d148-4d56-b540-28ff32d67035@linux.intel.com> <20261215102528.672366-1-michal.camacho.romero@linux.intel.com> <204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41961F00936;
+	Thu, 17 Dec 2026 14:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518059;
+	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VxhsWIrtjg5j7W1wbwv6n9LXmZVJ0Mbsz54bF5F622FViVY07xGpx3jybDmdgPW8z
+	 vjRwfvxofcLLpizlKk/rUf8g4viplYh+6ygpEwvvbYa5XkSEslL2PqLKmyn9ZEvqWf
+	 02n4WqhKstPrAvxfLYllaga3qNJlprGqwbLy4Urw1Hcn1GNzNLiY6pCNGnNp8KyoP6
+	 D5GcH8rh1mqMgVXDV9RlNru2Fy7IMlFw1UFfN3eTJzlklw9mNcqoOJ66gFJlCW0xSp
+	 +t8L52evSVCBZ+XfuMtM967+jpeBIxSYfCmF39EQ/kJXtR60fXgcjsFakKGs8iWCtT
+	 uBsVBYsNNvOXw==
+Date: Thu, 17 Dec 2026 16:34:05 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Dave Airlie <airlied@redhat.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev,
+	linux-mm@kvack.org, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
+	Luca Boccassi <luca.boccassi@gmail.com>
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+Message-ID: <ayPy3eSzEWcAfZCw@kernel.org>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+ <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+ <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -100,39 +84,70 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
 
-Hi Baolu,
+On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/17/26 09:36, Hongfu Li wrote:
+> > 
+> > 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
+> >> On 12/15/26 11:29, Hongfu Li wrote:
+> >>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+> >>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+> >>> devices, such as an mdev, has no such domain, so the first access can come
+> >>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+> >>> worker.
+> >>>
+> >>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+> >>> reservation and folio charges resolve their target cgroups from
+> >>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+> >>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+> >>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+> >>> process confined to a hugetlb or memory cgroup can then bypass
+> >>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+> >>>
+> >>> The series makes the folio charges use the mm that owns the mapping:
+> >> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+> > 
+> > It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+> > case, and patch 2 handles the shmem memfd case.
+> 
+> Ah, I missed that piece, thanks.
+> 
+> > 
+> >> Charging to the owner is just like what we do during ordinary GUP, right?
+> > 
+> > Yes, charging to the owner is what ordinary GUP/faults do: when a
+> > fault or GUP faults in a page for an mm, the charge is resolved from that
+> > mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+> > 
+> > The memfd folios are populated without going through a VMA fault, so the
+> > series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+> > patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+> > memcg to the memcg of its owner for the shmem charge.
+> 
+> Ok, so the general idea of not charging the caller makes sense to me.
+> 
+> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
+> bit odd to me. Why not pass in a memcg?
+> 
+> But I also wonder: shouldn't we have a different mechanism to set/remember who
+> the memcg of a memfd is?
 
-On 12/17/2026 2:37 PM, Baolu Lu wrote:
-> Overall, this direction looks promising. However, since this would be
-> the first time the Intel iommu driver enables abort dma mode, it needs
-> careful review of the details - particularly around hardware capability
-> checks, cache consistency across mode switches, compatibility with the
-> existing boot flow, and even RMRR handling.
->
-> Because of that, I'd suggest splitting the Intel iommu changes out of
-> this mixed (x86 and iommu) series. That way, we can take the abort dma
-> mode support first, and then build the TXT TPR handoff on top of it.
+It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
+charge remains behind which is an issue for systemd's fdstore AFAIU.
+Adding Luca as well.
+ 
+> I have the faint recollection that this was raised before by Ackerley regarding
+> guest_memfd. Let me CC him if he remembers what I have in mind.
+> 
+> -- 
+> Cheers,
+> 
+> David
 
-Thank you for the review. I agree, and I will split the work into three
-parts:
-
-1. The TBOOT patch ("x86/tboot: Add support for parsing DTPR table and
-   disabling TPRs") goes upstream on its own, without the IOMMU part.
-
-2. Abort-dma mode support for the Intel IOMMU driver becomes a new,
-   separate patch with no TBOOT dependency. I will send it to the IOMMU
-   list for its own review.
-
-3. Once abort-dma mode support is merged, I will send the last patch,
-   which uses the abort-dma mode functions to keep DMA protected after
-   the TPRs are disabled.
-
-Neither I nor anyone on my team knows the IOMMU driver well. Could you
-and your team help us with the development and validation of part 2, in
-particular in the areas you listed above?
-
-Thanks,
-Michal
+-- 
+Sincerely yours,
+Mike.
