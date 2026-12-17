@@ -1,126 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797537852;
-	b=VQdZq18cb+PWOY4R32DxfaXuLRuyT78Tp2ey8syk1hXth+owIvKXkci11Ru4naEjjb+1
-	 S2ILyNo/isRdcggEOeqUS5T0XdBVUod3fl3HwAjz+QbOyFvD6OUul8StGHo2APoYtQlrg
-	 1F0jg7wzoO8UiQDkU4bz/l07epx0+vJJnhOSB9dITqq8/YthRxLgDIpM/cETw843+oBLt
-	 oUurPMvXDpyGjFVRblwNymXqGSpmz0G2RM3p/XxLYxvVkV+mKbT2Dw/fCu6jF03ZFm5fS
-	 CL4M43KNR/F8CKRecSfA/b+0M1d0rDHYWAboS0BPX4QlIA7hgIvFEqHH0rufuuab7+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537852;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k88qw+hvdm8fPDfJzeVBd9yizkG3igORpEf5ctu96Ak=;
-	b=Hay9LcNXTcf3ps1MXQYd2HcFbvfqkxafCnD5lUFEKKwIQ3aqm5VMDJVpV1c0qd9bQS9U
-	 56CEKZiUpBnBZJ/o6n7Ad51ootFxRSxhuIP6fH8RBqvjowiAcjSszJg0yw0g6tOxa5Ndl
-	 ZpCpzuofim/bzvu910r1d96pmcLf80aDAZoyP9BvzThseSYyUU5Tqgul+kin+lG6aWrXt
-	 5uyF/cno+9/nSt+CLngcd1UftEHzatW9FVbqQZIOioVzDv4p8mhU6fj42Fj8xV2HnH6MY
-	 am5mpekYSAfzdCwV9Z8GowEZbwyI0VxdiBYVb1Io5ApFaFev03VhA+BH30/rfinWt2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="qvd/KnEe";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.46
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013046.outbound.protection.outlook.com [40.107.201.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797539287;
+	b=jk9RslHiGi+f6YfD89HOLOdW39Mt82c/jWiEZW3BGGu87mA8TbYYxYT7HtBpRfLHB/lq
+	 3ar/HqKtzqXb4ebWiLb3Ll/E7U32Tg1HAnoB+MhI4FvGFerCw9ID8sskjY/kHU7dlbDGM
+	 Aycc7idp/ag+QDqZ3OhLOjdl6Jqj/wXBXRKmpiacY2cKCWU53SQN6xVfmwAhg6KRrldvo
+	 Z57ZFg+hBMGXOEL7RNncSf2BmfRY0vTdLOH0SZpBBpRnT07ouL9BVbDhFdzAOtAv3id+S
+	 35S05xfqpDJKIjwEtUEVd4tDQ8y1CJIWH5JBZMjNX7Sj1WhUh5DTHvEL3vYEq8Zow1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539287;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=1DTdhcDmNYHXV/yP+DBANSVn3w2UEQ/gvR80hPTFN84=;
+	b=qRldr7bjZaUxF+9JYQ0TsxZzE5S7zy5C15sMMY9AqGX68yehf3fxz3vGYw6O8AVjShjT
+	 g5wRWDsRExIgjSq6jMBiJbUKBVMSZRhxVdcA1nWUw47BD7Voz6cURUOih9oBCUqXYnszJ
+	 4JhBNKOQO2Ugm7yEXkV38y8jyj0B3R7PGg0mHQzfqrfEaqyo2pDSf0fmTVzCfpYJfG3M9
+	 hy84C42QrO117NyLqIGRH/xLXIo1CxkrgUPeP4xVmLANZmkgvlfGnVml3zDvoW4ojy2Bq
+	 JeHB3rnYj/k6YbqFwsQI3SQAGxRpoJD8hddDjljDmB2jZY/OtCZokRtjcgVKVaSuopQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=O7XAchdk;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2690606A323;
-	Thu, 17 Dec 2026 20:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2690606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADD0606A323
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 20:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ADD0606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qvd/KnEe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KD4wrU+egeKptn2yZR37OrIt6HVeqmnuSNaIJmMS/AG8oHqEF2ncYiz/TF+Rm/ojx2M9gaIf+Lgwt6BCzgbBrh7/vfLuOuxi1RbeZlgYKhgfa/vkoEx+f9SdlyZ9ilI/jXbZoeUASv+vWbGAbxNSpjvF63m+HgwgLO5k4w0O9qo9+rkXWc9K+GcNLcErZLXJI7TCcBxcJLx6TomUyXm5/THUlCXWCbYCk45NKsVVLSi0W8YeOTQQt92KBl9WyQ5a1kaDrPYeUdI89g3XpDi3Td6zNbV3Ui8NjLsqjiNZU/iqvHphKCXWt8iZr82g5rn2MAGuQu43d8YUwZtXyfUmxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k88qw+hvdm8fPDfJzeVBd9yizkG3igORpEf5ctu96Ak=;
- b=tnLsSo5bEijcbZoJWOCPXFXLUXV2PZiObemsG5evhN51GVTslV9kVxTyNQOxfpOn6pEReBWQ2DQ4iJFQWvO0NScgkcar0Jr39Rv6tnXd0P5aUOUn/kF4MqZq1AEutmAfUFHDxpi9S02F62/dmp8a71FmupVCxHWuHYknNtqKYEvxtiRtn9omKR1yw4SolAubwfxH+38sNbbVjkVkCglxOMkh0hFfuTTf0sJEhuuXsZjzhGObjMycpXT6tqbVU2bZ5qtpOqUGxJyb1QJovOOdBMZGW+0n35MzM8mQHF2hCvONIxfHo+334eXUswMYprj0tgVc9CaQkKkd4LwDDXxOsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=google.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k88qw+hvdm8fPDfJzeVBd9yizkG3igORpEf5ctu96Ak=;
- b=qvd/KnEeH9oE1fz/prjhDltNtCzBTM3R13fOYCPO2UufY3ce2ZjvRsEde88xvntUuwctQD84yLVTbYWbohmt0YfXDWLJZ7KLlRcDEjirugkJ3b1YnIgjZpAJZ5ua0OkJPaYKF4pIFglDfRaWJPL2UXhjo85zdux6LHdl4oT8P/2Vy9bQR19a0q0AKOGeP83oPCyysDD3ErgEiFKtPI2Yd0gp8lH/L2azgRrz4wzFdVUaBbACOsWWXaQK9U9cn1k7pnIcaepVc7AitI9M/lSsGqAyfIY4ZbAhm0Z4Lcjy/LDZ7wTi0OOd/W2hUdYxC274VbIZFGfF6ttjm0lFvSoNKw==
-Received: from SJ0PR13CA0117.namprd13.prod.outlook.com (2603:10b6:a03:2c5::32)
- by SA1PR12MB6679.namprd12.prod.outlook.com (2603:10b6:806:252::14) with
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=O7XAchdk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797539286; x=1829075286;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=1DTdhcDmNYHXV/yP+DBANSVn3w2UEQ/gvR80hPTFN84=;
+  b=O7XAchdkNd+Cf+4PuMYt9rUGUAV7AweTenYCJdhjV4c7yFhEDP9sf3dq
+   2jpzP19Mq8Q+zTpGMrd2KeCrosnbXcFMt+7hV/lqzhdDzu4lnSFyxfl0i
+   rRD/YdXzkF+00IFmO+YNkqUSYlKv3b1zagPnftvDKudV8oc1l1xTM9zsq
+   ux3LSD19dLfbyd8ik6LsgFNfDX48QGwsX8IhxqaVSmNx1/A9GFZEIT0KM
+   /+UnZtQxQ2geY0hAuR/oGw9/dwbLSLA8z4n1IAS1rJYIMsYuqwDup9vP+
+   uH5d3pPHbYKP0HJQBxH06Vikj7O1wl5Re69ovc7QZyFpsvfXBooaUTvvh
+   A==;
+X-CSE-ConnectionGUID: gr+aheOpRiqUDWMzV2T2Og==
+X-CSE-MsgGUID: aZ18Ftz7Qre3Ql0l0YqLjA==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37273174"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 20:28:01 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:25267]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id 437d11b9-17f1-49dc-8248-34954a00795c; Thu, 17 Dec 2026 20:28:01 +0000 (UTC)
+X-Farcaster-Flow-ID: 437d11b9-17f1-49dc-8248-34954a00795c
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 20:28:01 +0000
+Received: from dev-dsk-lshahed-1a-d9c3b839.eu-west-1.amazon.com
+ (172.19.123.145) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 20:03:50 +0000
-Received: from PH7PEPF0000000A.namprd04.prod.outlook.com
- (2603:10b6:a03:2c5:cafe::f) by SJ0PR13CA0117.outlook.office365.com
- (2603:10b6:a03:2c5::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
- Dec 2026 20:03:50 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- PH7PEPF0000000A.mail.protection.outlook.com (10.167.243.41) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 20:03:50 +0000
-Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 12:03:27 -0800
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail203.nvidia.com
- (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 12:03:27 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Thu, 17 Dec 2026 12:03:25 -0800
-Date: Thu, 17 Dec 2026 12:03:23 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Mostafa Saleh <smostafa@google.com>
-CC: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
-	<will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Catalin Marinas
-	<catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
-	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
-	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
- Shrivastava" <praan@google.com>, <linux-kernel@vger.kernel.org>,
-	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	<shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayRACzgxSzcBSYUi@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
- <ayLb0nMus7Nw6dHx@nvidia.com>
- <ayLpwmTtdOXym2V_@google.com>
- <ayMLTHgvf+ujUe3h@nvidia.com>
- <ayPIwqfWpLVZYClX@google.com>
- <ayQbBpmBdgxUoymV@nvidia.com>
- <ayQyZGV5zezIJVAy@google.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
+ 20:27:59 +0000
+From: Ibrahim Elshahed <lshahed@amazon.de>
+To: Lu Baolu <baolu.lu@linux.intel.com>, David Woodhouse <dwmw2@infradead.org>
+CC: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, Anselm Busse
+	<abusse@amazon.com>
+Subject: [PATCH v3] iommu/vt-d: Validate table addresses in dmar_fault_dump_ptes()
+Date: Thu, 17 Dec 2026 20:27:47 +0000
+Message-ID: <20261217202747.57794-1-lshahed@amazon.de>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -130,96 +85,183 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <ayQyZGV5zezIJVAy@google.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF0000000A:EE_|SA1PR12MB6679:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5c04d8b9-c4ab-480f-88f9-08df5c78de5f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|7416014|376014|18002099003|22082099003|10067099003|261021135927099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|6133799003|56012099006|11063799006|5023799004|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	LcJacAzLYu9NoEjjBw12vLMxaSnHHHtaupc1kilhZwQ4s8TrCTdd+lzTWRUw0FiDoxMUq83fB/RA7to0XBrF7IyvAb5JN3KY+8TcLYtvPM3U5f4YK+WrEQj214LmeTQ4Tzp85YFsIPsqx9vkhzNxGinPcKxt8fIRy63aqMg4JDBZGiC6/eOYX4YcMGoiOudHFB/u70Ocl0iapg7Klpi6xIorBX8/rgv4srpDqp+sKJrOLEV/8kGX1KTAms6MB/Wgee2R5oXSB0ibcUlK4n0JFRxpx29D1HyCPos3iKST4L35ZDHemRZ1wqMKE93KMUrQ7Uzn3k0xdgqSqHKwkehWa9yggB9NrgBYHrOQJre0kSbsZRhYrd54w5MJYl8/puPfRPW/TrRZ4DOLfUWExSPQbYwOT4FMsmFf+DbYljoBVOicEHFiDO3zkBs2NOnngfMjrdCAnfIEeGoQw0bNaJuSWN64sAhDSBXw7ArIzchlRpIdEvbftgQ8Nx2Bw4ManvHvqPmUXOyBXAnD9kqUTHQH+UzR6OUzXikuuf/9PFu2A1P5VGTXrYa7KsEblSRdod9ZOvRClMs5tUX+5JdgYOQ7PlrtaTp8eonWB7L2AINNWEAsquBMUsuOV+Cu9Je6DhUmmHFHeFLX85+pjPueCT77P8sIssIN13nllXgmpDuwzOJfNnhMwc9OxmQd8t1TGlHgE4xC1C/vtXx9fghbJHH/jg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021135927099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	IoV9PcrESq2VRkcCK+LcmNRa48Hm+ET/cq6ek0FZEZChKizqaZhj0J+yIODiUSv44NZghbOOXcSsPzJ/d1OrKTV0TWjPOkbLBGEmvli8D3ebbKM5h5kB7pcCWhbBOvCRKyfdn0YylUcIxtkdE70ms1tKf1WiFlDnN664LhsXL7+OIoRBcNWWkktIcGjEICjB4shSEl+vK8bu4mJvgmrRdpvYbueSwoxYY3atF+fCMFe9/S4VFWS6YcMrwRRpY0oZmOZ6qEhLNQZTsQomRCL3d3adQcihc32UFWb3yJ452ffB9k22tq1tzRwTGdE/6MWrbWs/6BzVu24WJYnLzYWliovqXtVN7Bqw2UbaExTc2m6K7om7FMojsEHBLWlicCekj+eewjfnlw0lU4JLfWxLaoWJ9CRc6MStbvYC33VB41zV02unrwyMR/PSWGdxrXr/
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:03:50.6105
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c04d8b9-c4ab-480f-88f9-08df5c78de5f
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH7PEPF0000000A.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6679
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, Dec 17, 2026 at 07:05:08PM +0000, Mostafa Saleh wrote:
-> On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
-> > But one can argue that FW (e.g. DTB) is supposed to describe the
-> > HW accurately, as it's not a "config" to turn on and off certain
-> > features. And the realm SMMU on NVIDIA chip does support CMDQV.
-> > So, such a FW describing CMDQV is accurate.
-> 
-> No, this is not about config vs HW, this is virtualization. The
-> hypervisor provides a virtual platform (with device passthrough in
-> some cases) and the HW description presented must match it, that
-> includes IPA, virtual SID, GSIs and interrupt controller, supported
-> features, CPU topology, etc... and many of those have nothing to do
-> with the real HW.
+dmar_fault_dump_ptes() walks the root entry, context entry, PASID
+tables and page tables of a device that has just taken a DMA fault.
+It translates each page-table address found in those entries with
+phys_to_virt() and dereferences the result, without checking that the
+address is backed by memory in the direct map. The walk runs from the
+DMAR fault interrupt handler.
 
-Again. The "HW description" is written by VMM. Neither kernel nor
-RMM could control. Letting it probe in the guest kernel does not
-sound safe per CC standard. So, kernel must do something about it.
+If an entry is corrupt and points at an address that has no struct
+page, such as one past the end of RAM, phys_to_virt() returns an
+unmapped virtual address and the dump faults in the interrupt handler.
+A recoverable device fault becomes a panic. Pointing a device's
+context entry past the end of RAM and letting the device DMA gives:
 
-> For example, KVM hides many CPU features from the VM, or vfio-pci
-> will trap and emulate the config space (vfio_pci_config.c) for the
-> guest and it hides many capabilities (/* not yet */) as PASID, instead
-> of the guest figuring out it is being virtualized and ignoring it
-> from the PCI driver code.
+  DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
+  DMAR: Dump dmar0 table entries for IOVA 0x100000
+  DMAR: root entry: 0x0000000100e0e001
+  DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
+  BUG: unable to handle page fault for address: ffff9fb940000000
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  Oops: Oops: 0000 [#1] SMP NOPTI
+  RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
 
-Both of the examples hide a feature in the device's own registers,
-not in a firmware table. On the other hand, CMDQV isn't detectable
-via any VSMMU register.
+A struct page alone does not make the address safe either: a reserved
+page inside a RAM section has one but no direct-map entry, and reading
+it faults the same way. On 32-bit x86, PHYS_PFN() and phys_to_virt()
+also narrow the address to unsigned long, so a corrupt address with
+high bits set aliases low memory, and a highmem page has a struct page
+but no direct-map entry.
 
-> > "arm,instdata-override" would end up in the STE in the IPA space
-> > where RMM has the full access so RMM can validate it.
-> 
-> But how would the RMM deal with that, would it ignore the guest or
-> throw an error?
+Reject page-table addresses whose page frame number, computed on the
+full 64-bit address, is not below max_low_pfn or has no struct page,
+before translating them, and read each page-table entry with
+get_kernel_nofault(), so a bad pointer ends the dump with a message
+instead of a crash. Pass the faulting IOVA's page frame number to
+pgtable_walk() as u64 so it is not truncated on 32-bit either. The
+root, context and PASID tables are allocated by the driver and are
+left as they are.
 
-RMM can and should abort the STE in such case.
+Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
+Co-developed-by: Anselm Busse <abusse@amazon.com>
+Signed-off-by: Anselm Busse <abusse@amazon.com>
+Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
+---
+v2: https://lore.kernel.org/all/20261204183842.3723-1-lshahed@amazon.de/
+v1: https://lore.kernel.org/all/20261128121255.66061-1-lshahed@amazon.de/
 
-> Anyway, this was just an example, there is still
-> dma-coherent or in the future other bindings can be added that alter
-> driver HW config, and in that case the RMM might not be aware of it.
+Changes in v3:
+- Compute the page frame number on the full 64-bit address and reject
+  it if it is not below max_low_pfn, so on 32-bit x86 a corrupt address
+  with high bits set or a highmem page is rejected before
+  phys_to_virt().
+- Pass the faulting IOVA's page frame number to pgtable_walk() as u64.
 
-And we should be careful with those. Otherwise, how can we ensure
-the CC VM is safe?
+Changes in v2:
+- Read the page-table entries with get_kernel_nofault(); pfn_valid()
+  alone lets a reserved page that is not in the direct map through.
+- Leave the PASID directory and PASID table lookups as they were.
+- Reword the comment above dmar_fault_table_virt().
+- Drop Cc: stable.
 
-> > CMDQV's MMIO range would not be attested by the RMM since we are
-> > missing the corresponding RSI. And it would be wrong that kernel
-> > carries on with it staying in the shared space. And RMM wouldn't
-> > validate either after that.
-> > 
-> > > We have to assume the firmware description is trusted, otherwise,
-> > 
-> > Robin's remarks on rejecting RMR in realm suggests differently.
-> > 
-> 
-> Robin says that the RMR is a firmware bug and should be rejected
-> loudly which is different from assuming what features the RMM have
-> based on is_realm_world().
+Tested on iommu/next with a test-only hook that rewrites a device's
+context entry before the device DMAs, legacy mode:
+- x86-64, QEMU and an Ice Lake bare-metal host: same results as v2.
+  A context entry pointing past the end of RAM, at the local APIC, at
+  a reserved page or at a 128 MiB block hidden with memmap= no longer
+  oopses; page tables above 4 GiB are walked as before.
+- i386 in QEMU (PAE and non-PAE HIGHMEM4G, and !HIGHMEM): v2 accepts
+  0x0000100000001000 (truncated to PFN 1) and a highmem page, v3
+  rejects both; lowmem tables and a normal fault are walked as before.
 
-It's not an assumption. But I think you made a good point: maybe
-we should put a rejection instead of a silent skip.
+ drivers/iommu/intel/iommu.c | 49 +++++++++++++++++++++++++++++++------
+ 1 file changed, 42 insertions(+), 7 deletions(-)
 
-Thanks
-Nicolin
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 1a44c438603c..b3293ea7b642 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -16,6 +16,7 @@
+ #include <linux/crash_dump.h>
+ #include <linux/dma-direct.h>
+ #include <linux/dmi.h>
++#include <linux/memblock.h>
+ #include <linux/memory.h>
+ #include <linux/pci.h>
+ #include <linux/pci-ats.h>
+@@ -552,15 +553,36 @@ static void free_context_table(struct intel_iommu *iommu)
+ }
+ 
+ #ifdef CONFIG_DMAR_DEBUG
+-static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
++/*
++ * A faulting device's page-table entries may hold garbage. Return NULL if
++ * @addr is not below max_low_pfn or has no struct page.
++ */
++static void *dmar_fault_table_virt(u64 addr)
++{
++	u64 pfn = addr >> PAGE_SHIFT;
++
++	if (pfn >= READ_ONCE(max_low_pfn) || !pfn_valid(pfn))
++		return NULL;
++
++	return phys_to_virt(addr);
++}
++
++static void pgtable_walk(struct intel_iommu *iommu, u64 pfn,
+ 			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
+ {
+-	struct dma_pte *pte;
++	struct dma_pte pte_val, *pte = &pte_val;
+ 	int offset;
+ 
+ 	while (1) {
+ 		offset = pfn_level_offset(pfn, level);
+-		pte = &parent[offset];
++		/*
++		 * A table address with a struct page can still lack a direct-map
++		 * entry (e.g. a reserved page); read the entry without faulting.
++		 */
++		if (get_kernel_nofault(pte_val, &parent[offset])) {
++			pr_info("page table at level %d is not readable\n", level);
++			break;
++		}
+ 
+ 		pr_info("pte level: %d, pte value: 0x%016llx\n", level, pte->val);
+ 
+@@ -572,7 +594,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+ 		if (level == 1 || dma_pte_superpage(pte))
+ 			break;
+ 
+-		parent = phys_to_virt(dma_pte_addr(pte));
++		parent = dmar_fault_table_virt(dma_pte_addr(pte));
++		if (!parent) {
++			pr_info("page table address is invalid at level %d\n",
++				level - 1);
++			break;
++		}
+ 		level--;
+ 	}
+ }
+@@ -621,7 +648,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+ 			return;
+ 		}
+ 		level = agaw_to_level(ctx_entry->hi & 7);
+-		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
++		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
++		if (!pgtable) {
++			pr_info("legacy mode page table address is invalid\n");
++			return;
++		}
+ 		goto pgtable_walk;
+ 	}
+ 
+@@ -659,10 +690,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+ 
+ 	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
+ 		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
+-		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
++		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
+ 	} else {
+ 		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
+-		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
++		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
++	}
++	if (!pgtable) {
++		pr_info("scalable mode page table address is invalid\n");
++		return;
+ 	}
+ 
+ pgtable_walk:
+
+base-commit: 10e6d57521eb1bf1f80748bafa2a3d65086b01b8
+-- 
+2.47.3
+
