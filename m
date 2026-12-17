@@ -1,112 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504745;
-	b=uSLgCSW4RmoJfe9Cy25d++YRSbnqeK5jBzvBCoyXmiktH+GVZvlpk2jrIMlUP1CalOS4
-	 CYn6JDJgw+26+tekrhPEsuOD2K/35LhvRkcjh9nrKEGyjeBzogGAra8sA8cbHbkVfIfV7
-	 341DfnauNK/WBCDo/W335d+ykuTaHyv70vIW4OPmCN0el4BWuQ7g1E1GN2VgsvMbeDq+R
-	 XXGT7QA43XjMMzMR0SKhIkbQgzoyd4+02Ug3jK2Rt3pTKgmhJDs8QyqFrcIty3Zhi90zk
-	 duin2K061t1uxrFLV/SRvLu83o3+gAGa1UkAjcxo+ljQuKSQ4V3trRJO0uOeo7DZkqw==
+	t=1797507280;
+	b=nkazSvgVPyoaDyFxsZPcT2Dc+J7k/lkbe81kz6l1lo3SkAi/Hmcmf3SjqMrg61L1mvee
+	 1vPUmDHdepznhNl3hh1/ZA6skj9fgGhNEjgsUhzrbi+LESCkyzllqCuKUHkRDxIrf4cd2
+	 WnHm3Krjp1gqmlsYPM3z+2L9k/aZ4HcXJEouxlwHq10UC5mtHt5WuTxnYl40VJCwJ9Sm+
+	 UND/MKAautP9cp4OMd9acX+fN9aub6TwhGzmwoCSaeH3/cbSPcayOTmZGx007dqxeJQZT
+	 4sFnfEBc9cUeEWh56oxQndZIYJ1Hw5fh6JUKiF8oLqc9DExhcvXSn0UfRsnyADz+Isg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504745;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KqA5t6u5MNjKcFhlzVD4VUrWiY0VACrojbmwNjiJZXs=;
-	b=R5dzku8Uga8whbq9pDTLF4faXbw8vZQypnKiPKWflZsifzwCjWnOzaoCjChCN0uwtVPb
-	 UfdKPFQPQyLpZIZtvFLGnOkca8huwIkgn0A7/GZVfS8UTtiqJ0sRmbD+PPMnBGBMT/TNG
-	 6VsWLJTTvkgbgCJtWynxr58L8RD+M1U3Zf5i41MrASEQTrOCSS5xpbzjKSrjiA8H2gNZu
-	 g5W5TYOopshdEQpSA1VHAX0/bEv97nYSSHedyH1wwIBhy3hIKNrpp5XjgFjcSBIGmEVz/
-	 hMQUya+uhIEX/1LQ/BpJFsULhTWyhUzeakLjD2KdqeHX1lR7zYb5lnpAS2YASYnNiQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507280;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=YYSbYOq/knn8D3KpcizNaNrEnMRaWMXcxVcGDfVl3No=;
+	b=kNqDSTp0BlHe7g5LzBHNBxVYPGP4A6oqB3m/j8P7qnWnWc+WW6uF/JuuHrgEaPGxA4aS
+	 q8eQI5WScOfHmr/Cqq89vFj/9e335+gkg6qtdBCrja+21WbM0jGh8sWAmCmWDS4pi70dG
+	 NyI8xdKhBOve+RDMDQ/0U6+txrrGc5ax029P8KeWQaktxRw2iquHLuRwP6fWfrnfUPPm0
+	 zFAmuf+pCXVNjf9DSrljh2hgr8Env5EsPoPMCH1cSWuv2fmT2Qrzz9/qttj95lBZDZrA3
+	 wA5wr3w0S9R+YoZKM37u1ehfrl5QoHrlFGQiaYz2i0ZFFeFOQ34FfXrCNuDc4VJaaOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bXM1AGdj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4hwySRj;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H5JPyHMM;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8CF606A329
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 10:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8CF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC128606A32F
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 11:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC128606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bXM1AGdj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4hwySRj
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHAooXs3381408
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 10:52:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KqA5t6u5MNjKcFhlzVD4VUrWiY0VACrojbmwNjiJZXs=; b=bXM1AGdjIpi+OJE7
-	BGGs/rCghTLRx0RAYCqU145RE4tpz4m0PFU15oX04z1mj568Nco3/HKhGg2gLMSI
-	SufkyHNmn2EWQb6pRplGy5MI5HKNyXyB2Mco3Vq03gsjK7lPk3s4hsirQA5cxSAJ
-	bzuwWwjl6+w0cvDNfwNcALqIeOAWy1zmagTjFEGnqMr2wXYf+ALnfp5GPIfqLX4z
-	etaRZeKb9oSDRMNZRznSBNj3IBhvwhswjo0ppV6N58Xw+3VPXIm1kKlw5suSDJyS
-	vBsIk99PCbEGZyXU7dgvGOeZ1NZE4w1RfZrKl332oLk3FiTksvEJ2nxP+q0pIU8y
-	0W+QaQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hghr67-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 10:52:22 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b08c7a969so18314385a.3
-        for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 02:52:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H5JPyHMM
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a018493d57so52145e9.0
+        for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 03:34:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797504742; x=1798109542; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KqA5t6u5MNjKcFhlzVD4VUrWiY0VACrojbmwNjiJZXs=;
-        b=S4hwySRjxDNU62QIXPmYFrpOgVKNiFc+/wt+6emtjhlJUvbXlRQMB3S3xpBAR/AbRl
-         P5oTrzeAWoeITqf/OpM7XOgU0iCvTxE+EalL1Ef3awkVEM2c3zGnu0LxBsvqTd/tHP3z
-         XuZq86cqumD3NODYvpF7Xtyflm4jYN+XbRBL+4DneDWqNltyGy7uGH5jSmlsojjswACf
-         uouJ/5u3T6ydbj8yH9LmfU1mD+FsamS54BbsbdbG704fe3wRVElzMtUspMQZOYVbHp94
-         HL+EPBcwnXtkU00GO2JeVhRLvTK7Zpw+rmUtxamQc+L2uF2eaLAdRs3rKLqaJqsvDVhc
-         0A7w==
+        d=google.com; s=20260707; t=1797507277; x=1798112077; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YYSbYOq/knn8D3KpcizNaNrEnMRaWMXcxVcGDfVl3No=;
+        b=H5JPyHMM8XjuOfXDgHPl3mzdEwYheIE7PHgcaZQsz+QzpOA9Csft2u19LOtgm9CEAN
+         0jdGY3AHTar830+/eX/Zxqbm3uvY1LkcJUBBwguT8MTnGS4aNWj4NojR8mkqNQHHdklu
+         KXZkzXBHWj3pOC+xWeFKgG8S8w8yIO6m4AmSB+srUVnwXXAP8j5WDAVJ+yvfFGGGvP1U
+         4hcoibsFIWPdwyOF+k7oWD12g51uC8dJvHPlgGm/W790I/1slxHWRPQS12g/5BlLL76c
+         +OYyVQ02G2B5rCzqfAoaWPTC8/6E7GwOTW+pZVxdacFPQh8BrL1fWC1E5waCz/jk8TGv
+         56yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504742; x=1798109542;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KqA5t6u5MNjKcFhlzVD4VUrWiY0VACrojbmwNjiJZXs=;
-        b=UapFlb1HXekpHvAdDBADJF3gz0pIbrvjbJ7N6co0X2Hc2+bAdhPBsbOnpMxbAN9Bh+
-         GpuHlOJt880gh1zSkiAI7TzZCgWpQq0XP/xr9RpW3w3OVblE7EcvVcddV6eCGjMlzMls
-         reqJif4DR/sNFvG3SP7IPBAHJ3+LWG3wUk8FVuTLgqTuGxOBz4O1oy6GJVGIZ1Lz31iW
-         KfJG32PKOWK5iAikJMEfsEVq0Sfjltla2Bpt+yqTa28O/zkcVmJwJH9zRCuO2ujhjluA
-         PFjCb6M24sWU4+LiI43eV5A/zi9ppYBvVspMIFSCGmi9guCxS075wVb03ItWCiR/NWq/
-         x72w==
-X-Forwarded-Encrypted: i=1; AL+hErHqBlqtWkQ4zqcabYzyR2DA6aEjjVsmF6CkJWTgmLgz4Y+wxEdlddJ+XIVnqekrL2+gpz9dow==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEBMx56uv5fS9Q80Ec/LpU3E3mRmB5G9GgIBMRTbepERz780hKU
-	KmYMI0DQNDx2p9velrnPnAkRDx4l39vyagSfCmT7OB6leIyhq53BNNR6oh8/ZBMmkgOWDc1bNmT
-	rbCjya/NAyx4i7M7Fv77bC4BVztwHfcSk8EDzySZeKTKbSv2jFXiRLiRU+Q==
-X-Gm-Gg: AZFdTZcI1mBx/Nn2OdxH26NdLo4H/v3V5fb3ceadnqAoeRWxp0mto/5MzTkZwTOjEnv
-	B/xu1HJNSXO+LQ3jmJ2vB/JbNWtbddP3cr1ODSLDt4GxpBYyUs9ZjCw7fZ5QjxaJNSzxYEzJlbH
-	iZt6slWoSKaqQfmJzZM29efM+fHG0sbCJqCzD6ZSHldvOLLPLQ8XJ4Vl1GIZ2o2q6VpBsIcEv+n
-	dCLGcPCK5ZtzU3YSdPAiG2dJ0HJ+QyohzAN5yPpvovvrxKCdgn0EylsMfpnS6QaPqyE8Lk7xdMR
-	YoxwY9jdRmDQb0zkVuaDxSyp99ZcQeHJceGF4ngtRwJ+DiYLQ0AoFCUHiXmw43XsUkwkjPfx5z3
-	9vi45iK5uKVVkDK+4kdO6ZyKWNg8ENLMZ1+o50hvc73encVYi7iOvpziiDrRZSzQlKxPjnUxu5B
-	hBKZBsvA==
-X-Received: by 2002:a05:620a:8fc6:b0:94b:7909:b201 with SMTP id af79cd13be357-94f123e2c95mr183114085a.4.1797504742167;
-        Thu, 17 Dec 2026 02:52:22 -0800 (PST)
-X-Received: by 2002:a05:620a:8fc6:b0:94b:7909:b201 with SMTP id af79cd13be357-94f123e2c95mr183111685a.4.1797504741719;
-        Thu, 17 Dec 2026 02:52:21 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf205sm157514666b.55.2026.12.17.02.52.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 02:52:20 -0800 (PST)
-Message-ID: <ab5d6e55-ddb6-4c30-8078-9e3275ace3d9@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 11:52:18 +0100
+        d=1e100.net; s=20260707; t=1797507277; x=1798112077;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YYSbYOq/knn8D3KpcizNaNrEnMRaWMXcxVcGDfVl3No=;
+        b=tEbMShnKItQuT4SbYGpKwZTPxHow07TMvj3v5kxws1T0Rmtz78tcqTBsphuA2mYLtk
+         x8J2BIgr2EynQ9pdgKdb8SX6A8ykj2QD0wT4RtvdsS97DQvefptBzwZPwNMSeWWncQkW
+         w2p61m8YnaC/OX/lV3ZujTYGcgNbjYLMdez15EOXeBctBtmvuDW6xY4OT60uhWrNuVJg
+         pM59ZFuDxHwMl2oFfe47w/t6Fp9roe3bPh+TDX2lbHIwBRuB7BkVPsj6j+YNnAfmL6SS
+         lg10cCUUV/Tdi71GHpdkCEkfV//FP85OGc/Gjro8ON12Io2HmFxtYOuixb6J1GfGLsMO
+         0mBg==
+X-Forwarded-Encrypted: i=1; AL+hErG3ooSlAS1MATWct2azI39xQAMHSgQ6Ge7YWInuf/I9A+BNqeGAtMWZ3XWGh1q8xgHGvtXobQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHLRC/ybUyGs3lUtAKwSSTNn8uI7aNwfJvoJ5BbEnOq+4yAjlq/
+	T50gTsO6fRPFlUXlFmT5YkEQ1X6KiIx0LOE7sMrgXejpDyvfNmytvozgQRGwZRnySQ==
+X-Gm-Gg: AZFdTZdNdacDA+VOwvP1VS1253gLGQ9WH6wKNE4j9hggFMKVWLzaVcm0dL1jrPAW8j7
+	WsQF9s3n1ot/Hpr8C9Jr3TEVc3ZboToLxXpln23e8zZywAADKivOW3b3bmuxUgEG9tf0YUfrWIv
+	Kv5N8sr0hLxEbgkxb2cFUm7wBco4maRzzzW5bVJZlj3FHoZZ7/n8vN1Vx7cPJhyu8PkJNIy5b2T
+	dggAvGtHaJLWxsuo6Gd4/rukoYXS0gJNxenSEpODDQKrUnxYmorA/XT86EJ8mi1s8dLuObhKdmb
+	GxiE1lKskUnBkUkPuK5zBilvH76mlSXXgCSGE8FwsAbne4pyrgC//dNlSVZ31t/RN/i+dw/r2j4
+	buQDjdM8A1MqFoUchTCBUnW8lqkqPlIKedHioSDPvtXQxPzbPwv5X2OzH/LKpOEHnSsi3y7EHWg
+	8LXcnHkZWBPrJoZ1esUMMjbwcGI5fBpz6IW23dHsIJv/OSoDPUAqdnrC0qShU7tbVomGg0cepW2
+	ECPlquJhmg1NHNbrYQwei+FFPX5WlohV87iP7w/DnhcBoaHhll0qlzdSBaK6oKkAKbThtUcinBe
+	cSgOW7KbmypqXt1t67nI3HknnTBlgWkMKDYhJL7LgYtcu40rXA8dd7+KWdVWvfvERuLxBSF/NP1
+	f1ethu5qWjD24Vsvs
+X-Received: by 2002:a05:600c:620b:b0:4bd:8010:3945 with SMTP id 5b1f17b1804b1-4bd9eae1594mr190325e9.29.1797507276894;
+        Thu, 17 Dec 2026 03:34:36 -0800 (PST)
+Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec1eaea34bsm3780054f8f.21.2026.12.17.03.34.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:34:36 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:34:26 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Nicolin Chen <nicolinc@nvidia.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <ayPIwqfWpLVZYClX@google.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
+ <ayLb0nMus7Nw6dHx@nvidia.com>
+ <ayLpwmTtdOXym2V_@google.com>
+ <ayMLTHgvf+ujUe3h@nvidia.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,95 +113,97 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/qcom: Undo the programmed contexts when domain init
- fails
-To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-        robin.clark@oss.qualcomm.com, will@kernel.org
-Cc: robin.murphy@arm.com, joro@8bytes.org, jroedel@suse.de,
-        sibi.sankar@oss.qualcomm.com, rajendra.nayak@oss.qualcomm.com,
-        iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org
-References: <20261217103757.3764736-1-gopikrishna.garmidi@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217103757.3764736-1-gopikrishna.garmidi@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: PhAjxuOfxLc4bF-7d7S0oOcYj7Lthq8K
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfXyri0k6pCLdfs
- AFGNX0uFr6kCzvfS/3Ze62pTlzdLNe+DQ8iSZGIAlBJEi2W00ukuaQ98zP0r2CkHpg5FtrYO/jW
- GYK6QbvajOg8Two9B/DHF4k7nES8Cj0pW30+3y11D4ZhIFely8sWKFkxGLn/5pxroBsYV+qQwWt
- v73qTvRyyxvkNGLu/CbdFWGUkAp2fAorCUAcl1Y3OYLPhLd2C0XV/hzVZQdsW7BkfO70kez7fpP
- eArEEh+SZIR0EZpsy7V1Tf/NmfH/+UsDJOAr43yxlg3FQ2t/nMLfHK0KWCyN0G4cH4xWN4375c4
- 1+xvjraxARIPkjaFQod8EXyaWINnuNhSXJ+l1dNteivIPEYPhU3kuc+8R1bCvJ2tVknDAZsyaG9
- AQRX5OI+GSxWKLkbp+Z73RhTSLe2OvA0R59tXCradePZKmQvKHCpzGW8ctCkIql00Et5j2pOirF
- mex5J0HpT3n5PCblmMw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX0U7mq9G+TjOa
- Ao4IocDmWKjYG9/ENoN3xKp8C8BsHMxnV4Sacb5Uf0s4XODK3jSAVoq84ZWVRxF/wZ+cjSXtlRk
- Sar3yCUukSdnZPhmdmYT6fgh3jGNctc=
-X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b23bee6 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=_2I056POfhFqIFb3TY8A:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: PhAjxuOfxLc4bF-7d7S0oOcYj7Lthq8K
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
- spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170042
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMLTHgvf+ujUe3h@nvidia.com>
 
-On 12/17/26 11:37 AM, Gopikrishna Garmidi wrote:
-> qcom_iommu_init_domain() enables the domain's context banks one by one.
-> If qcom_scm_restore_sec_cfg() fails for a later context, the error path
-> frees the page tables and clears qcom_domain->iommu, but the earlier
-> contexts are left enabled with TTBR0 pointing at the freed tables and
-> with ctx->domain still set. The hardware can then walk freed memory,
-> and a later attach sees a stale ctx->domain.
+On Wed, Dec 16, 2026 at 02:06:04PM -0800, Nicolin Chen wrote:
+> On Wed, Dec 16, 2026 at 07:42:58PM +0000, Mostafa Saleh wrote:
+> > On Wed, Dec 16, 2026 at 10:43:30AM -0800, Nicolin Chen wrote:
+> > > On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
+> > > > On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
+> > > > > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
+> > > > >  	struct platform_device *pdev;
+> > > > >  	struct device_node *np;
+> > > > >  
+> > > > > +	/*
+> > > > > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
+> > > > > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
+> > > > > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
+> > > > > +	 * standard SMMU for now.
+> > > > > +	 */
+> > > > > +	if (is_realm_world())
+> > > > > +		return;
+> > > > > +
+> > > > 
+> > > > This seems like the wrong place to have such checks. Shouldn't the RMM
+> > > > or the guest bootloader enforce that and not the driver code (i.e
+> > > > there is no handle for it and this function will return anyway in the
+> > > > next line?)
+> > > > 
+> > > > For example in pKVM, pvmfw will check the DTB to reject any silly
+> > > > configs from the untrusted host.
+> > > 
+> > > But CMDQV is not a "silly" config. The SMMU HW supports CMDQV in
+> > > both T=0 and T=1 world. Rejecting in the firmware would be wrong.
+> > > 
+> > 
+> > By silly I mean inconsistent, if the guest can see a cmdqv, it should
+> > be able to use it, otherwise it shouldn't be in the firmware tables.
+> > The device tree describes the virtual topology of the guest not the
+> > physical one, and then make the guest rely on some heuristics.
 > 
-> Disable the contexts that were already programmed and clear their
-> domain pointer before freeing the page tables.
-> 
-> Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
-> Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> ---
-> Found by reading the code with the help of an LLM.
-> 
->  drivers/iommu/arm/arm-smmu/qcom_iommu.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> index e5af6de4bda4..4652029e75a3 100644
-> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> @@ -257,7 +257,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
->  			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
->  			if (ret) {
->  				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
-> -				goto out_clear_iommu;
-> +				goto out_unwind_ctx;
->  			}
->  			ctx->secure_init = true;
->  		}
-> @@ -313,6 +313,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
->  	mutex_unlock(&qcom_domain->init_mutex);
->  
->  	return 0;
-> +out_unwind_ctx:
-> +	while (i--) {
-> +		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
-> +
-> +		if (!ctx->secured_ctx)
-> +			iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
-> +		ctx->domain = NULL;
-> +	}
-> +	free_io_pgtable_ops(pgtbl_ops);
+> Kernel cannot control VMM, thus shouldn't assume VMM won't do that.
 
-https://sashiko.dev/#/patchset/20261217103757.3764736-1-gopikrishna.garmidi%40oss.qualcomm.com
+I agree the VMM is not trusted, but the FW must be trusted by the
+guest kernel along with the tables it provides.
 
-Konrad
+In normal KVM, that's not a problem as the VMM can corrupt the guest
+in many ways as it can access its memory. For CoCo, the model is
+different as the VMM is not trusted, the hypervisor/guest bootloader
+have to be involved.
+
+> 
+> > > > I'd expect that CCA to have something similar or it can attest
+> > > > it from RSI?
+> > > 
+> > > That's the missing piece. RMM spec needs to define the RSI first.
+> > > We'll have our CCA team working on this. So, until the kernel can
+> > > attest via RSI, it has to avoid enabling the feature like this.
+> > 
+> > But that's more than just the cmdqv, if the device tree is not trusted,
+> > what happens if the VMM adds "arm,instdata-override", or add/remove
+> > "dma-coherent"... at some point it becomes hard to reason about the
+> > guest correctness.
+> > 
+> > I am also curious, is there any sort of validation done on the DT/ACPI
+> > (for virtual devices, GIC ...) in CCA?
+> 
+> RMM validates a given IPA window for a vSMMU. So, anything related
+> to the vSMMU, so long as it's within that window (e.g. IDR values),
+> can be validated by RMM. But CMDQV lives outside the window.
+> 
+> And note that, in ACPI world, SMMU is described by IORT that has no
+> trace of CMDQV at all. Instead, CMDQV is described by DSDT. And the
+> kernel probes CMDQV unconditionally (in acpi_smmu_iort_probe_model)
+> as there is no way to tell from the SMMU properties in IORT whether
+> CMDQV is supported or not.
+> 
+> Once RMM spec supports CMDQV, kernel can add RSI validation in the
+> CMDQV driver and drop that gate accordingly.
+
+But the DSDT is still generated by FW or the VMM in that case, no?
+
+And again this is beyond the cmdqv, will RSI provide a validation
+for each firmware property the driver consumes (as
+"arm,instdata-override")?
+We have to assume the firmware description is trusted, otherwise,
+we will need to add such defensive checks everywhere which breaks
+the point of virtualization.
+
+Thanks,
+Mostafa
+
+> 
+> Thanks
+> Nicolin
