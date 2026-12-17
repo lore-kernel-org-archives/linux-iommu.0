@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499159;
-	b=gkCbKOoBSggNR0jcZO9sjdlRyChxVJwh2xTFJ2qXZAIuP7o83XNDfOQFnBtym4oAMv/w
-	 SMQsCYlycKvGVWzjt6irPHD5AnlC5OyTihrV0U4gougzx8PVxzQaZ2Vd7pRvA7QKdSqqs
-	 26ztNWWOoCBG7EHfuPoYxVZAZWFok4JQDBEYVm0p6fT/yHHmIKZnLrtTeuw3iH/+1g05N
-	 1cCw08NBoO0PUh2cEVX7TnaE+RzYv3VS4jgbbXziDyMLgkUPzHTE+YAhqDgz1/RkqpjIS
-	 H1RSHN2LFLfQZjozsgqiR8dp0L3L1wqR2mu5zZgAxraWIaeSgf57aGqPA+YjYygkRkw==
+	t=1797500023;
+	b=3gM0hyEGL0dYG/GKm0c61/fFFLfS1fDeIAPe1tyRay4ZCHJw+fxjIT5EKHC4pVIw4SEt
+	 WxPo6SmpJXLSFRL7sfsvDVSmVYE5aTXjmIZYQMkq0KBMw8yid5hjspG1H922G1DxMXrbB
+	 34mKCni28KGa3pdhxhzRiD21e2CbgVLPcXG87ad75x5QE0Kpkqtm6nbGT802Wf1I4k8tk
+	 iK2KO7ob5D/BUfXSN868Pu18rBv/WXR13MnyshWC1vAmgmXchfO5PeaB6rIhfVJLStbYh
+	 QlHZrPdcdmO6aThGiY1u9vPPWszMlb6cK40Pii+hXvjL7kAK0tSQEobT9YxCUs45jYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499159;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
-	b=KTI9QFXl88pklGzf8eMscXAPNvrxbHmIPazG0jt7Z35G64STTvP4cE6FI6jmoGHNLCZP
-	 KmVvAKGK5C33NQSgQGTTn+V26RSCFvQS2c5AsasKoQIX5mA/HMoOofTZQhk1anzDu972/
-	 kfUwMuPSF3jPYh33c68nevct/1LrZbmGtKDqsC+36FlGGoI4M4fKLU1gjq+Lj9495YT6h
-	 j5oOAA96wvxUYGcKHzs1QIp9xOtsHwxi9Nqyxx+UPJ1z47TpyR6Qyz6kPtVmnHvT1knlv
-	 jpRary3GSYfhzoZ99AEM94xgHIk+P1QeCiQzrq5I+Hw02CtHby/NwIEW90ZXRRT7F3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500023;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
+	b=n0Ff/PGfhgLPUY9jMeErsMjZGgSAvEAfu7TFZKsqx7S2CrST1yZYSeEw72gbW2f3hqdK
+	 Op1snawCEkwqZlFF07/swrhRyNFp5rIw2GbHzkaQIa6DPqZIBKxhtSUANxt579+1Svv6C
+	 vdWWASEJg4vWHAYVnQirruhfjt5iaeOLh5SWMMh4p5iTwDa7+iRaahcY0BKAwbHgh7Aoc
+	 0Eo7ylugC0T5U2YYBDU0gavBj+XLnmzViB7IO2X3hLOfVhWsk4QRVgga0YmbCUWaq6bt8
+	 N3hOcCxDaal/dEeRoie4w74hWi0qrKKpVD04vxB7W1UugvP2VUPrYurZCKYYcKmnjcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E599606A31D
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 09:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E599606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C3E606A683;
+	Thu, 17 Dec 2026 09:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261217091910euoutp023fd30f0a542e61eeb279f50118316a3b~x--QVG0TY2298522985euoutp024
-	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 09:19:10 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261217091910euoutp023fd30f0a542e61eeb279f50118316a3b~x--QVG0TY2298522985euoutp024
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797499150;
-	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=pWGOtRcPrXxu9VdAWrxEwoeE0magt4CErgV3jCYv1sxWoiQwfGiMdkaqusweErVPf
-	 q/kUX1jN7yEy6Ai8RmSW1P5K1f4tD4qB8D4fLtmSNHjQQYqKIjgPr5bvxF3JvR3W7k
-	 L6BpblBmY24fSlSZp45AQ/taalJ+V8TV3KeSjNmA=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675~x--P6OPzg2946929469eucas1p1J;
-	Thu, 17 Dec 2026 09:19:09 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261217091908eusmtip2955732435a26a5cfb1f35bc957a33273~x--OupLAt1460414604eusmtip2c;
-	Thu, 17 Dec 2026 09:19:08 +0000 (GMT)
-Message-ID: <706a8e72-39cc-435d-a5a9-0a69e886ca48@samsung.com>
-Date: Thu, 17 Dec 2026 10:19:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A092C1F00936;
+	Thu, 17 Dec 2026 09:33:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500023;
+	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ngsv71pJxjjcy/8nzfObDu9kdpfXCxiCnBcWLFnAZz29FTrmR1WnrDQ9/s0A5jn6h
+	 HBD9/33zAtqzgFP2fmnT4+ohUFP8FCvv9I3PCgWXaoyCakyFr7D9/iDceL1IzXkoO9
+	 26r46qLBJH+YR/7lf3UGWNQ1Fhl3G7rF1zkakzldX9vx8NL05LYb8J5jqWMmeF6Lkb
+	 1J18yXc3JyEMlJQTsMMTUMjuriYcMkGT1SeTxuRwYudl4TGE4q54IFRfXCJdYUIT6E
+	 WNp2Ru87nBJObg+0RORbUZAMz3ZkB52QzrJ8Ugo2zSP8ORQmhfr0bYn+F93JT5p2N+
+	 2KKlnn6+/P2mg==
+Message-ID: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+Date: Thu, 17 Dec 2026 10:33:28 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,146 +51,133 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [RFC PATCH 0/2] s5p-mfc: Firmware IOVA window with IOMMU-DMA on
- arm64
-To: Paul Menzel <pmenzel@molgen.mpg.de>, Robin Murphy
-	<robin.murphy@arm.com>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Christoph
-	Hellwig <hch@lst.de>, Krzysztof Kozlowski <krzk@kernel.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
-	Verkuil <hverkuil@kernel.org>, Thierry Reding <thierry.reding@kernel.org>,
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Ajay
-	Kumar <ajaykumar.rs1989@gmail.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
+ <airlied@redhat.com>, Ackerley Tng <ackerleytng@google.com>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev, linux-mm@kvack.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Hongfu Li <lihongfu@kylinos.cn>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+ <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <cover.1797370235.git.pmenzel@molgen.mpg.de>
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
-X-EPHeader: CA
-X-CMS-RootMailID: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
-References: <CGME20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe@eucas1p1.samsung.com>
-	<cover.1797370235.git.pmenzel@molgen.mpg.de>
 
-On 15.12.2026 23:41, Paul Menzel wrote:
-> Dear Robin, dear Marek,
->
->
-> In 2022 the DMA_ATTR_LOW_ADDRESS series for s5p-mfc ended with Robin’s
-> point that a driver with such constraints should not rely on the order
-> of a generic allocator, and Marek’s question whether drivers could mark
-> parts of their IOVA space as reserved [1]. I ran into the same
-> constraint while porting the MFC v11 of the Exynos7885 (Samsung Galaxy
-> Tab A 10.1, SM-T510) to mainline. This RFC proposes using the
-> iommu-addresses property of reserved-memory nodes for it, and I would
-> like to know whether you would accept this direction.
->
-> What I measured with the vendor firmware (MFC v11.2, 2019-02-08):
->
-> 1.  The firmware rejects buffers below its base address. With IOMMU-DMA
->     the firmware block, the first allocation of the device, gets the
->     highest IOVA, and parsing the first header fails with error 0x37
->     (the firmware image contains the string "Illegal address").
->
-> 2.  Allocating the firmware block with a small coherent DMA mask puts it
->     at the bottom, but the allocator continues downwards from there, so
->     the next buffer lands right below it (block at 0x04000000, buffer at
->     0x03e00000, error 0x37 again).
->
-> 3.  The firmware also rejects buffers far above its base (block at
->     0x00800000, buffer at 0xffe00000). The vendor kernel gives the MFC
->     the window 0x10000000-0x7fffffff (dma-window = <0x10000000
->     0x70000000>) with the firmware at its bottom.
->
-> The two patches:
->
-> -   Patch 1: s5p-mfc looks up its reserved regions with
->     iommu_get_resv_regions(), takes the end of the reservation starting
->     at IOVA 0, and allocates the firmware block with the coherent DMA
->     mask set to base + size - 1 for that one allocation, so it can only
->     land at the base. Without such a reservation nothing changes.
->
-> -   Patch 2: exynos7885.dtsi reserves the IOVAs outside the window for
->     the MFC:
->
->         mfc_iova: mfc-iova {
->                 iommu-addresses = <&mfc 0x0 0x10000000>,
->                                   <&mfc 0x80000000 0x80000000>;
->         };
->
-> With both, the firmware block is at 0x10000000, all buffers are below
-> 0x80000000, and H.264, HEVC, VP8 and VP9 decode bit-exact with ffmpeg’s
-> software decoders.
->
-> So nothing depends on the allocation order any more, only on the
-> reservation and on the mask being honoured. Questions:
->
-> 1.  Is describing the window in the device tree like this acceptable,
->     or is it policy rather than hardware description? The limits come
->     from the firmware, not from the bus.
->
-> 2.  Is lowering the coherent DMA mask for one allocation acceptable, or
->     would you prefer another way to get the firmware block to a given
->     IOVA, for example an IOMMU_RESV_DIRECT region with reg and
->     iommu-addresses, which costs a fixed carve-out of physical memory?
-This is exactly the issue I've pointed in this thread:
-https://lore.kernel.org/all/874f643c-7958-4685-9b27-f185e976bc13@samsung.com/
+On 12/17/26 09:36, Hongfu Li wrote:
+> 
+> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
+>> On 12/15/26 11:29, Hongfu Li wrote:
+>>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+>>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+>>> devices, such as an mdev, has no such domain, so the first access can come
+>>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+>>> worker.
+>>>
+>>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+>>> reservation and folio charges resolve their target cgroups from
+>>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+>>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+>>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+>>> process confined to a hugetlb or memory cgroup can then bypass
+>>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+>>>
+>>> The series makes the folio charges use the mm that owns the mapping:
+>> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+> 
+> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+> case, and patch 2 handles the shmem memfd case.
 
-IMHO this is a driver/firmware design detail, not a strict hardware limitation,
-thus I'm not really keen on exposing those arbitrary IOVA values in device-tree
-and, like Robin already pointed long time ago, hacking the DMA mask to force
-allocations in given IOVA range. It would be much clearer if DMA-IOMMU would
-provide an API to mark some DMA ranges as reserved (for whatever reasons) to
-let driver shape the IOVA layout according to its preference.
+Ah, I missed that piece, thanks.
 
-I've already tried other workarounds while trying to get ARM 32bit and legacy
-Exynos multimedia drivers working with generic DMA-IOMMU glue long time ago:
-https://lore.kernel.org/all/20200925141218.13550-1-m.szyprowski@samsung.com/
+> 
+>> Charging to the owner is just like what we do during ordinary GUP, right?
+> 
+> Yes, charging to the owner is what ordinary GUP/faults do: when a
+> fault or GUP faults in a page for an mm, the charge is resolved from that
+> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+> 
+> The memfd folios are populated without going through a VMA fault, so the
+> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+> memcg to the memcg of its owner for the shmem charge.
 
+Ok, so the general idea of not charging the caller makes sense to me.
 
-> 3.  Marek, the Exynos5433 (MFC v8) also runs with IOMMU-DMA on arm64.
->     Does s5p-mfc work there today? If not, the same reservation in
->     exynos5433.dtsi might be needed.
-Fortunately the MFC v8 uses absolute addressing and works fine with any ordering
-of firmware and video buffers in the IOVA space, but older MFC variants required
-the firmware to be allocated below the video buffers (like v11 according to Your
-research).
+... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
+bit odd to me. Why not pass in a memcg?
 
+But I also wonder: shouldn't we have a different mechanism to set/remember who
+the memcg of a memfd is?
 
-> The patches apply on top of the Exynos7885 MFC support (clocks, power
-> domain, MFC v11 variant, device tree node), which I have not posted
-> yet; I will post everything as one series after your feedback.
->
-> Tool use: I used an LLM, Claude Code (claude-opus-5-5), in a long
-> interactive session asking it to port the MFC to the SM-T510. It
-> compared the vendor driver, wrote the code and the commit messages, ran
-> the test kernels on the device and analysed the logs. I reviewed the
-> result.
->
-> [1]: https://lore.kernel.org/all/27b927de-4523-1327-b850-aa389c8c8638@samsung.com/
->
->
-> Kind regards,
->
-> Paul
->
-> Paul Menzel (2):
->   media: s5p-mfc: Put the firmware right above the reserved IOVAs
->   arm64: dts: exynos: exynos7885: Reserve the IOVAs outside the MFC
->     window
->
->  arch/arm64/boot/dts/exynos/exynos7885.dtsi    | 17 ++++++++
->  .../media/platform/samsung/s5p-mfc/s5p_mfc.c  | 39 +++++++++++++++++++
->  2 files changed, 56 insertions(+)
->
-Best regards
+I have the faint recollection that this was raised before by Ackerley regarding
+guest_memfd. Let me CC him if he remembers what I have in mind.
+
 -- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+Cheers,
 
+David
