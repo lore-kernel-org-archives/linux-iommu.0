@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518060;
-	b=k+6LYZTY4gn6IFNRo30or1FrirT9LylkGM9WXoNSeR9iQQ/OF6gXlI1VJdczz/JtQqAD
-	 y3UowW7tG1+krkc82IWqN2H5eeouvoGIRc7jT0uLfiQzu4JjppdGNYOj1Om2icF+U0J64
-	 Vz6STUZaAI6ERRPR7C63e7vmR5Lo8u9SUxpnTosy5FyjcKOYPfZWosCEWKD8GjcguIBee
-	 lQiZIUPidkMEiGHEtq9a+RVMsPIUVoVo3pahUsu/YAgsSpqNWGaqwXQBT+DqGzqyMnZ8I
-	 3O33DGniebsQL72mqGcS6rV7BUs2ijalf8Xr4K6D6VfV0l243G7r52ja3sqLqbpKRDQ==
+	t=1797518145;
+	b=0a5ujqSq8NdeIK86nPKYJD6DzBgBXL0ZWWEdlyS7A+OayxomhJaqzDOMR6UiB6TtDAJO
+	 78h2GQ7tG55cg573WkpuoaWvcGHw3zAv2yZwwyeXlaZqvfp6wvS1FkrCSMjHHPbePMxCa
+	 xkPAF1wvCst7OTb9orPbw8qVkht3VS2iwSDrCPm7XzJ5Fnhl2miUAxMHNJOa6m6RVS2WC
+	 XQ6Ly8yUqJ2MH3lPL0bxJxZrdTjrgCryeWB/v6OYgVv5M8chxwzMS3lKyJmCKNC6nUzHn
+	 hKr1Qs5yhlVVIwLizXRI4Dd1WKzuBC9PJlilgtuKgYc7YaeGPxuezazALRduCPEilXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518060;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
-	b=HroWAZhlXZ/1Vwr01RuYcIIi6VfekF33wRoNA8a1aiH5h3tVYJV7LdKlQWEjtBj4TNSB
-	 lwnFbCvsoECQOdsPLItvTwYYo7Dri/Wy/E0+AFitV9Caoot2Ovx2YcY3AsGXQIBzx86sD
-	 5M2YT7PYtsqNtzvEzGfDAI1iW65dJ8zCsRNfyfXYTaW+nIGKs5nlEFgby1hRbLcHBqE5T
-	 c+YLs7t8ANcotr3kZ3ITIqvwQbloz6IKTGw91tUjy3775sv8K+79NsiHaDnTnhzBbycyK
-	 AEBwFcRWlq7/lyQ22UYh4Euy2Ka4kVZ62erAr6PqYqOVkajjZGjFownu31/NdBpIhgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518145;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BlrRNE0XrcMjNufy1391gVACXYlYOkB366bo/TMI8lg=;
+	b=ihvzzw31PQV3ZQ0eE6+wNhA590WbOzf1TqZ9/Ra3yceate89wXrVc5ioEp+ZMnSnFpD9
+	 Ab97szdKnrk1CTGO4BdluxlDAFizs5wJpOMqIaxaQ5A8o5Vbj5OyBlH5UFXdVNsidq/fA
+	 saTKJLsIIELTDUdz01Vi0NXu3M5AtEYVa40QkAs0kIX6Zxht316z6cwCL+ESFxBmSaXJE
+	 kvzUgDnIb/qaIBgGU3TfidaadayayG+AHP1YTlkz16VCeT8q9n/FXo1B4N/wnUCAP+mf9
+	 5apR8jssNLNsC77hqueh6/Q75Im520XgquUp8L2E4Cg35bKkzEO/IpbjzAFlR1QOvnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ED6606A323;
-	Thu, 17 Dec 2026 14:34:19 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tVB7etCi;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57AE6606A323
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 14:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AE6606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41961F00936;
-	Thu, 17 Dec 2026 14:34:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518059;
-	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VxhsWIrtjg5j7W1wbwv6n9LXmZVJ0Mbsz54bF5F622FViVY07xGpx3jybDmdgPW8z
-	 vjRwfvxofcLLpizlKk/rUf8g4viplYh+6ygpEwvvbYa5XkSEslL2PqLKmyn9ZEvqWf
-	 02n4WqhKstPrAvxfLYllaga3qNJlprGqwbLy4Urw1Hcn1GNzNLiY6pCNGnNp8KyoP6
-	 D5GcH8rh1mqMgVXDV9RlNru2Fy7IMlFw1UFfN3eTJzlklw9mNcqoOJ66gFJlCW0xSp
-	 +t8L52evSVCBZ+XfuMtM967+jpeBIxSYfCmF39EQ/kJXtR60fXgcjsFakKGs8iWCtT
-	 uBsVBYsNNvOXw==
-Date: Thu, 17 Dec 2026 16:34:05 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Dave Airlie <airlied@redhat.com>,
-	Ackerley Tng <ackerleytng@google.com>,
-	dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev,
-	linux-mm@kvack.org, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
-	Luca Boccassi <luca.boccassi@gmail.com>
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-Message-ID: <ayPy3eSzEWcAfZCw@kernel.org>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
- <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
- <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tVB7etCi
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E4A2E143D;
+	Thu, 17 Dec 2026 06:35:41 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6B57B3F628;
+	Thu, 17 Dec 2026 06:35:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797518144; bh=gcWXtii/Gb6QqQiZEjhL+/5YmBIUB2pji81904RawmA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tVB7etCiR+5rQi2bVKlIjBn4f70PU40NPLv6d2qF7nfywImEM4Cwwa7nVj+45U5oi
+	 Ei3RfloNFqgjmDIJiuRqFdjVjihAclU37l8krG1kWcMFqS/UbJlBaG/SQW2yqk0pq9
+	 QoMqtD9ZuK45U9rZNuw+vXQegdnmsrl5a4E9hJr4=
+Message-ID: <9af96131-0176-4c99-8a55-5b9b5b423d9a@arm.com>
+Date: Thu, 17 Dec 2026 14:35:42 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -84,70 +53,68 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu/exynos: Limit domain aperture to the 32-bit IOVA
+ space
+To: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
+ linux-samsung-soc@vger.kernel.org
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>
+References: <CGME20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a@eucas1p2.samsung.com>
+ <20261217140809.2272447-1-m.szyprowski@samsung.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261217140809.2272447-1-m.szyprowski@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/17/26 09:36, Hongfu Li wrote:
-> > 
-> > 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
-> >> On 12/15/26 11:29, Hongfu Li wrote:
-> >>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
-> >>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
-> >>> devices, such as an mdev, has no such domain, so the first access can come
-> >>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
-> >>> worker.
-> >>>
-> >>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
-> >>> reservation and folio charges resolve their target cgroups from
-> >>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
-> >>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
-> >>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
-> >>> process confined to a hugetlb or memory cgroup can then bypass
-> >>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
-> >>>
-> >>> The series makes the folio charges use the mm that owns the mapping:
-> >> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
-> > 
-> > It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
-> > case, and patch 2 handles the shmem memfd case.
+On 2026-12-17 2:08 pm, Marek Szyprowski wrote:
+> exynos_iommu_domain_alloc_paging() sets geometry.aperture_end to ~0UL,
+> which on 64-bit systems allows IOVAs at or above 4 GiB to reach a driver
+> whose page tables only address 32 bits (sysmmu_iova_t is u32). Because
+> aperture_end is ULONG_MAX, iopt_table_add_domain() also skips reserving
+> the addresses above 4 GiB for iommufd domains.
 > 
-> Ah, I missed that piece, thanks.
+> Such an IOVA is truncated to sysmmu_iova_t in exynos_iommu_map(),
+> exynos_iommu_unmap() and exynos_iommu_iova_to_phys_length(), so it
+> silently wraps modulo 4 GiB and aliases entries in the lower 32 bits of
+> the same domain. This can unmap unrelated entries, corrupt translations
+> or fail with -EADDRINUSE and kernel warnings.
 > 
-> > 
-> >> Charging to the owner is just like what we do during ordinary GUP, right?
-> > 
-> > Yes, charging to the owner is what ordinary GUP/faults do: when a
-> > fault or GUP faults in a page for an mm, the charge is resolved from that
-> > mm (vma->vm_mm / mm->owner), not from the task that triggers it.
-> > 
-> > The memfd folios are populated without going through a VMA fault, so the
-> > series uses the mapping owner's mm recorded in iopt_pages->source_mm:
-> > patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
-> > memcg to the memcg of its owner for the shmem charge.
+> Limit aperture_end to the maximum value representable by sysmmu_iova_t.
 > 
-> Ok, so the general idea of not charging the caller makes sense to me.
-> 
-> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
-> bit odd to me. Why not pass in a memcg?
-> 
-> But I also wonder: shouldn't we have a different mechanism to set/remember who
-> the memcg of a memfd is?
+> Fixes: 3177bb76a8c5 ("iommu/exynos: Implement DOMAIN_ATTR_GEOMETRY attribute")
 
-It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
-charge remains behind which is an issue for systemd's fdstore AFAIU.
-Adding Luca as well.
- 
-> I have the faint recollection that this was raised before by Ackerley regarding
-> guest_memfd. Let me CC him if he remembers what I have in mind.
-> 
-> -- 
-> Cheers,
-> 
-> David
+Technically,
 
--- 
-Sincerely yours,
-Mike.
+Fixes: 740a01eee9ad ("iommu/exynos: Add support for v5 SYSMMU")
+
+since at the time of 3177bb76a8c5 the driver was only buildable for 
+32-bit ARM so ULONG_MAX wasn't strictly wrong ;)
+
+However by now it's not like 3.6 vs. 4.6 makes any practical difference...
+
+Reviewed-by: Robin Murphy <robin.murphy@arm.com>
+
+> Closes: https://sashiko.dev/#/bug/linux-84920b6a-a6ab-42b3-b89b-e31bf39418f8
+> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> ---
+>   drivers/iommu/exynos-iommu.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
+> index 18a5360081ad..5c2b38082ec9 100644
+> --- a/drivers/iommu/exynos-iommu.c
+> +++ b/drivers/iommu/exynos-iommu.c
+> @@ -962,7 +962,7 @@ static struct iommu_domain *exynos_iommu_domain_alloc_paging(struct device *dev)
+>   	domain->domain.pgsize_bitmap = SECT_SIZE | LPAGE_SIZE | SPAGE_SIZE;
+>   
+>   	domain->domain.geometry.aperture_start = 0;
+> -	domain->domain.geometry.aperture_end   = ~0UL;
+> +	domain->domain.geometry.aperture_end   = (sysmmu_iova_t)~0;
+>   	domain->domain.geometry.force_aperture = true;
+>   
+>   	return &domain->domain;
+
