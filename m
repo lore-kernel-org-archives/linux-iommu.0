@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500023;
-	b=3gM0hyEGL0dYG/GKm0c61/fFFLfS1fDeIAPe1tyRay4ZCHJw+fxjIT5EKHC4pVIw4SEt
-	 WxPo6SmpJXLSFRL7sfsvDVSmVYE5aTXjmIZYQMkq0KBMw8yid5hjspG1H922G1DxMXrbB
-	 34mKCni28KGa3pdhxhzRiD21e2CbgVLPcXG87ad75x5QE0Kpkqtm6nbGT802Wf1I4k8tk
-	 iK2KO7ob5D/BUfXSN868Pu18rBv/WXR13MnyshWC1vAmgmXchfO5PeaB6rIhfVJLStbYh
-	 QlHZrPdcdmO6aThGiY1u9vPPWszMlb6cK40Pii+hXvjL7kAK0tSQEobT9YxCUs45jYg==
+	t=1797500607;
+	b=Mfr3kLiO8Y/fkH1UtWAn+L2lQOfgqnQvN0N8Y1fZAJlkNJDM0XFI4Cb2DvkSqkkKBasg
+	 mZ4cz+MT1vkLPiwS9DxQh6m5A1dML16ubm2M1KiLS+lzw+iV7P/AJHlqjHL2biOZziVyt
+	 H6tzOrJah3phglfeLpIsCxhF3dZdmfsD18O0bkaF1DySONpuQ8XaKDwYrJ+cr/e8Dg25o
+	 hdPP0peIPhnX31vfBBpv296BPplc6IT+yu0Cu1ingP7cmeU104O62RZxMXveXjDXrrXxI
+	 tTwB6CeXRBcgJ/YC144ozYMgcLsLCZ9kt6h14qzmiKbf2c7HrdsY16zoN2BxC/tKiwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500023;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
-	b=n0Ff/PGfhgLPUY9jMeErsMjZGgSAvEAfu7TFZKsqx7S2CrST1yZYSeEw72gbW2f3hqdK
-	 Op1snawCEkwqZlFF07/swrhRyNFp5rIw2GbHzkaQIa6DPqZIBKxhtSUANxt579+1Svv6C
-	 vdWWASEJg4vWHAYVnQirruhfjt5iaeOLh5SWMMh4p5iTwDa7+iRaahcY0BKAwbHgh7Aoc
-	 0Eo7ylugC0T5U2YYBDU0gavBj+XLnmzViB7IO2X3hLOfVhWsk4QRVgga0YmbCUWaq6bt8
-	 N3hOcCxDaal/dEeRoie4w74hWi0qrKKpVD04vxB7W1UugvP2VUPrYurZCKYYcKmnjcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500607;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=fidLP8rGfML9jXa9j1RTiB/50+p9yM0dZKp2LxEmmyk=;
+	b=hzcHeLVBhzYkfBDlN6WBBRlh2OD3T3Z7kLwtrXQVENj2r4fmsu1R9t5xlPIc7eBgTtIj
+	 50FeO6Ln9s0qgCxvzQeQjXqHIJNm6VJw1n7wnPZyKTrqnwcFGrOGjYHlGQE4TPZp4EGT+
+	 sSCZxXhPGZSSAscz6A1aGArkXydpj7c1gKm3lRYBnL/cDoVVSBDk81Equq7R7LcYn++bV
+	 Cj2pOnXsmcSn/Zl1+aBEzXjnW4FM5q8xIoSjc9ioK6x1ezHkEtnHdJzSpD/Dr+DthbVBc
+	 i4kOPRr8dvYaKTchy0/OSxJaX+b96nyBmPEMgCKRy3R5fGYreFqY560vBzm1WkdnpCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U0yda1kK;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C3E606A683;
-	Thu, 17 Dec 2026 09:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B19F606A31D
+	for <iommu@lists.linux.dev>; Thu, 17 Dec 2026 09:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B19F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A092C1F00936;
-	Thu, 17 Dec 2026 09:33:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500023;
-	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ngsv71pJxjjcy/8nzfObDu9kdpfXCxiCnBcWLFnAZz29FTrmR1WnrDQ9/s0A5jn6h
-	 HBD9/33zAtqzgFP2fmnT4+ohUFP8FCvv9I3PCgWXaoyCakyFr7D9/iDceL1IzXkoO9
-	 26r46qLBJH+YR/7lf3UGWNQ1Fhl3G7rF1zkakzldX9vx8NL05LYb8J5jqWMmeF6Lkb
-	 1J18yXc3JyEMlJQTsMMTUMjuriYcMkGT1SeTxuRwYudl4TGE4q54IFRfXCJdYUIT6E
-	 WNp2Ru87nBJObg+0RORbUZAMz3ZkB52QzrJ8Ugo2zSP8ORQmhfr0bYn+F93JT5p2N+
-	 2KKlnn6+/P2mg==
-Message-ID: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
-Date: Thu, 17 Dec 2026 10:33:28 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U0yda1kK
+DKIM2-Signature:  i=1; m=1; t=1797500597;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:iMT9ctcI7Thk3W+G0kNhPHl8YWjn
+   4y3Elyr88USc+lt60WSDs8BtXxeDIfs60D6aTwmdKH9Y4UbO5TFlnaAhAB4oJ4QgW4KM7i0VqVM
+   0tsePaXMpJ/15sCsDC6DD8WBUO3fMZkZeszplZ0iWDvH7z5CV2Cqcee424ADz9/mIXg8655buZH
+   XmIMEj9D9Fg4+PEGGw3zowyG9P6yvfH56NRy393izlt4g2dt98QkhGtkggXLoBBd7VX9pLGCmhd
+   YS53fUSAJFx14X2ky7Q7BWJaYedQrJNCQYzzv3pxGLv8oy8Ne5LR0ZjBg1MYdHlTTwlOUt++H8j
+   X4ppn9z7vZBE6A==;
+Message-Instance:  m=1;
+ h=sha256:
+   bZNd08KKPy8mGdZ5bUOxIglvTDN0/HWGFPvbdXcM89c=:
+   SfHyMn+yaOJKnWkHre9WX1kvLZ9OvqSzIMo2JdhEvBQ=,
+  sha512:
+   ENooZQWegX4gsJFlLa4RY/FI2CXdRxFIuQGrJQUQjOjJhwyUQrSzm3fyom2A24ROeEBwwNn8Tv+kkvlgcZvK9g==:
+   QNOZQSaXcv9UZL0Nk2xIwlqpRGdL8W++X4fSNOEGHjETuinHO+GtyN8sKczXnas/O4lq6nfv4jgbzWwM9+1Xig==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797500597; x=1798105397; i=markus.elfring@web.de;
+	bh=fidLP8rGfML9jXa9j1RTiB/50+p9yM0dZKp2LxEmmyk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=U0yda1kKwya5HeS1ICvEbst9X5SOG0Fb0lQieIKoP5xWpC76INOT2xIzlps55oDb
+	 by3JSH6lbYvnA17nCPaZZL+VcMb1xchWt37ULT02yYuKs8fx0MgIz0oTCF8cGfl5i
+	 RABPTiy+mVTJH60CiBZlIzJpINMsOufB091rmcWWmv2m1uLAgU0aDqpMh04E4cfWT
+	 ZFBTgfvrhADYRn0H1ZfAIMWx1SJgGpT13ccUS9GdP5YuQ11yYxaNOkn5SiWEvoDs5
+	 ZFSAcr3Q5WeUmQLmnR5RUD6gxZW4F/4giyQRpUBuqXvK5ZBrZuC3SeDIk43B6liEA
+	 AdWQ8mIbX3qawhlDOA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MLzmv-1xvWRY03Xt-00ProD; Thu, 17
+ Dec 2026 10:43:17 +0100
+Message-ID: <615272a7-b283-4730-b41e-36a3740804d4@web.de>
+Date: Thu, 17 Dec 2026 10:43:05 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -52,132 +80,152 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
- <airlied@redhat.com>, Ackerley Tng <ackerleytng@google.com>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev, linux-mm@kvack.org,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
- <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+To: Yangxi Xiang <xyangxi5@gmail.com>, iommu@lists.linux.dev,
+ linux-rt-devel@lists.linux.dev, David Woodhouse <dwmw2@infradead.org>,
+ =?UTF-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>,
+ Lu Baolu <baolu.lu@linux.intel.com>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
+ Fenghua Yu <fenghua.yu@intel.com>, Robin Murphy <robin.murphy@arm.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Will Deacon <will@kernel.org>
+References: <20261217083605.3841096-1-xyangxi5@gmail.com>
+Subject: Re: [PATCH] iommu/vt-d: convert latency_lock to raw_spinlock_t
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261217083605.3841096-1-xyangxi5@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:6OAVq/CNi4XmPgExvRFTRJfKwLG5742KI8oFQB14YzFs1G2u0pQ
+ 85hV/3IW0aOlSzCS3lcZWu5Pl2aKPf3PuBtXCyMbvf7s8LxDUn5K+ImIl0LVwzbp7dp8T7r
+ bpAeqBMZi+LK50sDE9ePaG74qeZFCAlO6Eywl+IcwDPZpInK/NhHwcUBO8aKs9mqL06XO52
+ dw25Y0qw4L9z30+KL2xVg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:uXR4Ms6wcSA=;vXReUBzb0YwRWJmeZRno6jGsJrw
+ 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
+ hlhvhKsslAKrKpmuZQm5shZnjmVP7hS0Q
 
-On 12/17/26 09:36, Hongfu Li wrote:
-> 
-> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
->> On 12/15/26 11:29, Hongfu Li wrote:
->>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
->>> devices, such as an mdev, has no such domain, so the first access can come
->>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
->>> worker.
->>>
->>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
->>> reservation and folio charges resolve their target cgroups from
->>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
->>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
->>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
->>> process confined to a hugetlb or memory cgroup can then bypass
->>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
->>>
->>> The series makes the folio charges use the mm that owns the mapping:
->> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
-> 
-> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
-> case, and patch 2 handles the shmem memfd case.
+=E2=80=A6
+> +++ b/drivers/iommu/intel/perf.c
+=E2=80=A6
+>  @@ -62,9 +66,9 @@ void dmar_latency_disable(struct intel_iommu *iommu, =
+enum latency_type type)
+>  	if (!dmar_latency_enabled(iommu, type))
+>  		return;
+> =20
+> -	spin_lock_irqsave(&latency_lock, flags);
+> +	raw_spin_lock_irqsave(&latency_lock, flags);
+>  	memset(&lstat[type], 0, sizeof(*lstat));
+> -	spin_unlock_irqrestore(&latency_lock, flags);
+> +	raw_spin_unlock_irqrestore(&latency_lock, flags);
+>  }
+=E2=80=A6
 
-Ah, I missed that piece, thanks.
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(raw_spinlock_irqsave, &latency_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
+L594-L597
+https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/iommu/intel/perf.=
+c#L57-L68
 
-> 
->> Charging to the owner is just like what we do during ordinary GUP, right?
-> 
-> Yes, charging to the owner is what ordinary GUP/faults do: when a
-> fault or GUP faults in a page for an mm, the charge is resolved from that
-> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
-> 
-> The memfd folios are populated without going through a VMA fault, so the
-> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
-> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
-> memcg to the memcg of its owner for the shmem charge.
-
-Ok, so the general idea of not charging the caller makes sense to me.
-
-... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
-bit odd to me. Why not pass in a memcg?
-
-But I also wonder: shouldn't we have a different mechanism to set/remember who
-the memcg of a memfd is?
-
-I have the faint recollection that this was raised before by Ackerley regarding
-guest_memfd. Let me CC him if he remembers what I have in mind.
-
--- 
-Cheers,
-
-David
+Regards,
+Markus
