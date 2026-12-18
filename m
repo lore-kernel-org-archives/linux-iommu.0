@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797630426;
-	b=cp4i2merb7tN+v8RkdHwhuWVlWYZrJUFmRQyeksq5TTUOpK05kYUoka8tqYWfdiEfGJU
-	 ThXNxnnbNBT+P9a6DDLIA8orlyZYXlej0P7HzuTqirqYhzsXPsXvKxls4JB4IyLUPJvlS
-	 e1DA8KRX+Gi5BjpqbF5JdEoj3GEHfyFuheEej2SU62s8XaPaRbFCEz3qJM04rY0FigMRY
-	 4yHcI5G3DbWkHLh0n0uTgTeSnsaY+RE+rwL2DL0W/N6KJD3i2Qy9eg/R2qHGVpZa2GLzg
-	 RGnY4tYvOTzDCjoGMMeRCyFU1YgOdet0hJ/PhgzXjCTg8uQIduB06UW5lAC+1n3RhSA==
+	b=bGdY2GmAivPaAwhbVdz/MmohKprnZGj3mPV9PH2bf5LQsa0uwkkNVxjJjPP8Fq8mtf3S
+	 svXMzVlGBm7mNjIGjH/pl96NNpXKZLC9JcHwgzPTIhLCj0UhA+wz+uX61UGBjb8jBubeU
+	 DVTiGjfvaQg3WSOjHo/P3od249WT68BU2IESEPDVjtgXVFj7IiW6L9bFXrJXE9ZWShrpu
+	 HUh3whylCwMJTbtz4cITHcNlktzYpcDJ09BkKlLm0YliPur4uyhBdnl0tR8nzjkokBqdj
+	 /+N0mhByfGkQGiE+gsrOiJm9uXqDCZiS0msuEvbt8113+goS40kVnOuFZjjKC/3sJLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797630426;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,54 +13,54 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/erlNZ5XRb9/xiLEsGOFyCopORfSTQI7I16p/CDkB6Y=;
-	b=GZ4D37p6NLknlIK+mYPhuotWLuKbzT72/oU8jw9cMzC13egdEyFfqWTdvIhr6hRCSt4k
-	 L9i1FuRZOoldVfIYMDYI2dUBADGSxk9A4HM/OeXXi6OWQNhFcQTHsvKGtoB4lI3qXre2t
-	 bFrwedpQtCc4BeTmmCD7qXJPgjTyruhfWlbtkrLqylwBZoubeoc4H4hoj960VREu76C95
-	 LKxxXM/LxXPGLOIyoaFUIGUNKXZrG+FroknVGDJyB53LRrTX/nngzbNhU9Lv9kgkhXiM1
-	 V/5tDB2Fvnl9xi/iuNuqY4w8EqSWc3S3MvuO/xK1HrVUYldsXj5XKa7jQTuJwAS5q4g==
+	bh=XNFIBjFCTCXGnDN09Vi6zHVvUuiywuLmYJl2jyAOAjg=;
+	b=5JlagcR+seQZg/rxwUDJBimeInw6IBmKF5huFZ4cjhKdSS/HJEZG2rM0Pkx8NjSy7K5n
+	 gvi+aXk7ZsdE4PdW+sFArGt0LcPj4M2LyRKYVuV9W+eiHd9HFYQwEo243tZr6NJOUG28C
+	 Edn9Mabpfez7qUf+K1eFsIzlFY58s10AGZq7rNuo9sEYMdibOVDawcVpOX6NAFD0ZcVUu
+	 rsweOZKnBmaEm4A1XGwiA3DmvQ0nqoB7Gv6btrzgRnuvmfvm54AQjcBRtsPnt3BU0ncQd
+	 LGjMO2HXbD1qPFku48tAe+gE96gLB8GoltOaXsZtcwXgUboL5wKRHZGznAO0EpBOAcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f6JZ3SDA;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLXZ6Q79;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1943606A338
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 21:47:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1943606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EDDA606A684
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 21:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EDDA606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f6JZ3SDA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLXZ6Q79
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797630425; x=1829166425;
+  t=1797630426; x=1829166426;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=/erlNZ5XRb9/xiLEsGOFyCopORfSTQI7I16p/CDkB6Y=;
-  b=f6JZ3SDA/oeh9lzKNfjTFBBZyzBThwbMl+P17NXu8RDRH1IeOBKQ+OZh
-   vHFtmBd+rG2U8DpX5aw7c8rCCssFoChLiOxESikj9hEPhuRmPhhc+ys2n
-   ZwFZH8eZrIAC5S7oJTA+XkDVx7vdFwjEleK6XmZSjxeNNEoriL+mUxNxL
-   1nUN2sXlz8/V3I687PfoZVikDaRoNS+C3twrFQD6ewvYom5e2nY87DnkX
-   Ngd0yzoq/6Gpk8YU4a4rDhuBFP5sinDFjQMC4zsFjJ2XnjQK3jSy9buY4
-   LLPb5NyPfMhmrvzfvcbqQDgprrYN3pfO897NsD8beocX2S0yLiyn8xNDq
-   Q==;
-X-CSE-ConnectionGUID: zq8gehTmSXy3eTtW5FhDbg==
-X-CSE-MsgGUID: quivGRzURXia7ctL5vUHOQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6670376"
+  bh=XNFIBjFCTCXGnDN09Vi6zHVvUuiywuLmYJl2jyAOAjg=;
+  b=dLXZ6Q79gsnkI92LPsuh7bNubW95FOPBmwLtg/rlHO/7kuBSBrVwbT6m
+   +47X/41w/cmkUBa6Md1K5RM6VypFZ6VFGef/0QMlxUk0ZfBqephfCz2pR
+   Qt74DTWhA+6hyuVeoNthMiMRjbzFVtQd8WU7rytg73Vb0ME/J45VAp5K5
+   xesWPURF9ub76fkYX8IaQXfKGDA3XcABPNTjfajRB81CQf/sg8IqVNLFM
+   xzczcGbZAupstkGp2q4CB0LQfFbOkQfFCS+m39JJTA6wvaYco1aEMaUz0
+   yjlQIGcj4lt2ZtxTpcAONoee8ObbYLbOMvtalDIDSxSlWjLPWZnNPjE2h
+   A==;
+X-CSE-ConnectionGUID: Sdp5xSy7RTmK6eOBmr59MA==
+X-CSE-MsgGUID: wPW0bBUPRgmjGdj8UIhnHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6670394"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6670376"
+   d="scan'208";a="6670394"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:04 -0800
-X-CSE-ConnectionGUID: Yvv7tohTQjm1aWoKgCzKEg==
-X-CSE-MsgGUID: 5AVTe/qOT9SD9gKX/jYa8A==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:05 -0800
+X-CSE-ConnectionGUID: 4MLAPnJXQ8e1eU6+vMtx3g==
+X-CSE-MsgGUID: ZVXdtb2jQbqPJ4Pghn2k1A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18029606"
+   d="scan'208";a="18029612"
 Received: from unknown (HELO DUT4463ARLHx.fm.intel.com) ([10.105.10.112])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:04 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:05 -0800
 From: Stuart Summers <stuart.summers@intel.com>
 To: 
 Cc: intel-xe@lists.freedesktop.org,
@@ -83,9 +83,9 @@ Cc: intel-xe@lists.freedesktop.org,
 	m.szyprowski@samsung.com,
 	robin.murphy@arm.com,
 	Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 2/4] drm/xe: Clear xe_tt->sg when unmapping a dma-buf in xe_bo_move_dmabuf()
-Date: Fri, 18 Dec 2026 21:47:03 +0000
-Message-ID: <20261218214701.316110-8-stuart.summers@intel.com>
+Subject: [PATCH 4/4] PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
+Date: Fri, 18 Dec 2026 21:47:05 +0000
+Message-ID: <20261218214701.316110-10-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218214701.316110-6-stuart.summers@intel.com>
 References: <20261218214701.316110-6-stuart.summers@intel.com>
@@ -100,39 +100,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xe_bo_move_dmabuf() unmaps the old attachment and clears ttm_bo->sg but
-leaves xe_tt->sg pointing at the freed table. If the following map fails,
-xe_bo_sg() returns the stale pointer and xe_bo_dma_unmap_pinned(), seeing
-ttm_bo->sg NULL, unmaps and frees it again.
+PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+with no IOVA allocation or dma_capable() check. A client with a DMA mask
+narrower than the provider's BAR bus address is handed an address it cannot
+reach, and silently truncates it.
 
-Clear both together, as the other dma-buf unmap paths already do.
+Return PCI_P2PDMA_MAP_NOT_SUPPORTED if the client can't support the address width
+requested.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
 Signed-off-by: Stuart Summers <stuart.summers@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 2 ++
- 1 file changed, 2 insertions(+)
+v2:
+ - Move the calculation up to pci_p2pdma_map_type() to prevent clients
+   from attempting to map.
+ - Drop bus_dma_limit check.
+---
+ drivers/pci/p2pdma.c       | 11 ++++++++++-
+ include/linux/pci-p2pdma.h |  2 ++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index c89b39b503fe..6ce04e409298 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -874,6 +874,7 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_object *ttm_bo,
- 				      false, MAX_SCHEDULE_TIMEOUT);
- 		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
- 		ttm_bo->sg = NULL;
-+		xe_tt->sg = NULL;
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 9e6e22542a92..a6558bbaef73 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -286,6 +286,8 @@ int pcim_p2pdma_init(struct pci_dev *pdev)
+ 		p2p->mem[i].owner = &pdev->dev;
+ 		p2p->mem[i].bus_offset =
+ 			pci_bus_address(pdev, i) - pci_resource_start(pdev, i);
++		p2p->mem[i].bus_end =
++			pci_resource_end(pdev, i) + p2p->mem[i].bus_offset;
  	}
  
- 	if (new_res->mem_type == XE_PL_SYSTEM)
-@@ -882,6 +883,7 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_object *ttm_bo,
- 	if (ttm_bo->sg) {
- 		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
- 		ttm_bo->sg = NULL;
-+		xe_tt->sg = NULL;
- 	}
+ 	ret = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_release, pdev);
+@@ -1149,7 +1151,14 @@ enum pci_p2pdma_map_type pci_p2pdma_map_type(struct p2pdma_provider *provider,
+ 	rcu_read_unlock();
  
- 	sg = dma_buf_map_sgt(attach, DMA_BIDIRECTIONAL);
+ 	if (type == PCI_P2PDMA_MAP_UNKNOWN)
+-		return calc_map_type_and_dist(pdev, client, &dist, true);
++		type = calc_map_type_and_dist(pdev, client, &dist, true);
++
++	if (type == PCI_P2PDMA_MAP_BUS_ADDR &&
++	    provider->bus_end > dma_get_mask(dev)) {
++		pci_dbg(client, "cannot reach P2PDMA bus address %#llx of %s within its DMA mask\n",
++			provider->bus_end, pci_name(pdev));
++		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
++	}
+ 
+ 	return type;
+ }
+diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
+index 873de20a2247..58f2d1ce936e 100644
+--- a/include/linux/pci-p2pdma.h
++++ b/include/linux/pci-p2pdma.h
+@@ -22,10 +22,12 @@ struct scatterlist;
+  * A p2pdma provider is a range of MMIO address space available to the CPU.
+  * @owner: Device to which this provider belongs.
+  * @bus_offset: Bus offset for p2p communication.
++ * @bus_end: Last bus address of the BAR backing this provider.
+  */
+ struct p2pdma_provider {
+ 	struct device *owner;
+ 	u64 bus_offset;
++	u64 bus_end;
+ };
+ 
+ enum pci_p2pdma_map_type {
 -- 
 2.43.0
 
