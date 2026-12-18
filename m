@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797578470;
-	b=k9o79zGjv95oKSBSVDGe1BCKlCOPlDb6TVbFjSdMW/1YFAsLviyJaD8IRLCqGe75CrxJ
-	 J8NJP2vhgEqrGGAByrgo0Oi5TPp001Q5L3DwazA4N3LKW2Grkx+5Sz8gcu8zUGCUc8j8d
-	 U/M2w2J1YI8qUc7BqRieFa+BdEiS/j8TysX7s/IaOCj0fxdLHojGmno2289rVOVIm6SO7
-	 NhfrE27aWISEwGyBlSNiadjA5rRmpYQvv18sRUmofzdoQ0TwrkO8a2yG4XayRroms8U6G
-	 Ej0coHyVfl3zI/rH7GcbgCHtpMnE0oDas03v23jTW5Olra/GuIvI4ZlnMgADLcSStAw==
+	b=eYkKd2cz1+QiBXUrrL3KHNkjM6a6kmxGDwdXHmkSAbEim36fOWYQw6vm36OWTVi+8ov6
+	 X+l0j5QvEdPmraDzQoArP6AL+nltxT3q8zRl8PhvtzQYyqh1Pzvcqxpe+0KDGNyRyFFUf
+	 rT58OzGMN7ykGj85SylYC8HmOnOg4EFDDNVXKi5f0qU2CBpOGMPHdIYUTQFjcuNr4V8Zt
+	 ji8ySdLNOSP8hrzRnB8y2E9AuO2rLoz8152k9nzvUADXfP9HSoMM8W50DgfM7y/hPOhRf
+	 KUKkeRvRNI5ZBVYaf0FIidh13QI1dGri1nIP1tiqjVihbgB6uc4v2ytbB3hPlzi4y4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797578470;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Spam-Status:
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=QFxFQyBD6YXnD6MmxyOyVIvCraiDZNuwI1uSmbg2xIc=;
-	b=ESSS0gxUuZ4jFCre/uGJ4znR4NJukCq4Bn91YS2gbqpAuWdsCVtNgOUnVy/6MQgYo6qr
-	 XbIYkaPcGx3ZM06SEnEjHS9RMx9tE25QrDdhVTUJlJgjJewX3kY2Fz5ABesh7LCzXfWtX
-	 28mEct5Jk7zrE757KuARD9t1T3lKG3Txpb+Y70w5FN667XTaWU8oySlqThs1YCsK/mihS
-	 Zkf8MvLw3m5p6WEzJUD32+7r7g1fdANIZ7VPxs5icv0i2gvMllq2LclJqlfylSr4RFWOM
-	 o3c9JAogWmu3Ovbhf997saFFd0ccJrc/EzJY8uCc4+O2E7uN2k/Vn25HKifjMyzO4MQ==
+	bh=m+G8253/Ez5xdMCjN2gdbi4aZ5k7FqnS17JsOdinDm8=;
+	b=I1wWCC2yZJqGfO1J9FtsJmpzYvDqTEQvPUH4P0HQRo1NrjIJ7hQWkUhX8bIH0kY4egVZ
+	 0/4Dw7QzNDq7kpJJKTfAMU9m8STpolOvWk2t+IREupODccEveORrZcyQoeqQsZ0uZIAAo
+	 3qXzqr17GjhCtFAG76M7JPLdTqpvBbGT2MHmPb6lmkFHV30WZzQ/tlZ2eQncWOMmG8ZB9
+	 C3Sx9J7+KhoSkYRLeJdwBa+/39tP88h3G7BjKlnIu/p5a6B24CDU+66CDHjpR9CCT+OwB
+	 N69p/lHIHy3gwTOXxPZoJE3csVb5Lw8u0za99jHGzZUbatRBgLyyYZN+hA2hq30d0sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=X01aOjOB;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=syCwlX+6;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5906606A32E
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 07:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5906606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D4B4606A334
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 07:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4B4606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=X01aOjOB
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=syCwlX+6
 Received: from eahariha-devbox.internal.cloudapp.net (unknown [20.114.54.184])
-	by linux.microsoft.com (Postfix) with ESMTPSA id AAD3E20B716D;
-	Thu, 17 Dec 2026 23:21:08 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AAD3E20B716D
+	by linux.microsoft.com (Postfix) with ESMTPSA id 27A9320B716E;
+	Thu, 17 Dec 2026 23:21:09 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 27A9320B716E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797578468;
-	bh=QFxFQyBD6YXnD6MmxyOyVIvCraiDZNuwI1uSmbg2xIc=;
-	h=From:Subject:Date:To:Cc:From;
-	b=X01aOjOB+XhvaWWAIkKjMNMUpQ5wMK7L/s/hQEgc321IWRae7NPkxTgYPmMqxJ50R
-	 mRm/lTNTvfe4/onWPnVQTSyruQc4Nk6Vdnwce8fWP5RIF+pvgGpeacGcZ8K9tKYD0v
-	 zvuKPQYvSRWIXE0HX/VszxH5SLtbPJ/mfMQXkGmU=
+	s=default; t=1797578469;
+	bh=m+G8253/Ez5xdMCjN2gdbi4aZ5k7FqnS17JsOdinDm8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=syCwlX+6EjA0I3TNrTrX+N5ADQx7fgYoL3+W9uLA3Ffpl8uEUr64t7vmGS2iRhKoy
+	 cOpuC/80aHSnzwDw5AMULyt+97Xe6liP8ffIiTSTvHOjOWeirV/bPdkblKFDHIUWhh
+	 3zbnr2YecyDetnoEirQQUijuWebNd+vvfpm4QCxE=
 From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
-Subject: [PATCH RFC 0/3] Hyper-V: Add SVA support for Linux guests
-Date: Fri, 18 Dec 2026 07:20:37 +0000
-Message-Id: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
+Date: Fri, 18 Dec 2026 07:20:38 +0000
+Subject: [PATCH RFC 1/3] hyperv: Add Pasid hypercall definitions
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -57,11 +56,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NzQ6CMBCEX6XZs2tso6hcSXwAr4ZDqQusCT9uS
- 6MhvLtVOc7km29m8CRMHnI1g1Bkz0Ofgt4ocK3tG0K+pwxmZzJt9Anb90gScYw8dN2EjY8Wa32
- mrKrpYC1BWo5CNb9+1htcLwWU/9JP1YNc+PpWTOg5pc+wspX1hC6JOeQqHrd7FKehXJYPFF8Cq
- 6gAAAA=
-X-Change-ID: 20261218-hyperv-pviommu-gsva-f19e6bfe5aae
+Message-Id: <20261218-hyperv-pviommu-gsva-v1-1-4e3501505ea1@linux.microsoft.com>
+References: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
+In-Reply-To: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
 To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
  Dexuan Cui <decui@microsoft.com>, Thomas Gleixner <tglx@kernel.org>, 
  Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
@@ -76,69 +73,155 @@ Cc: jacob.pan@linux.microsoft.com, tgopinath@linux.microsoft.com,
  Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
 X-Mailer: b4 0.16.0
 
-Linux guests on Hyper-V can use assigned PCI devices for DMA, but the
-guest IOMMU driver cannot bind those devices to a userspace address
-space. As a result, a device cannot use the same virtual addresses as
-the process that submits its work.
+Import data structures and hypercall control values for Pasid support
+from the Microsoft hypervisor. The hypercalls mostly match the expected
+interfaces from the IOMMU subsystem:
 
-This patch series adds Shared Virtual Addressing (SVA) support for
-PASID-capable PCI devices assigned to a Hyper-V guest. Using the guest
-process's CPU page tables for stage-1 I/O translation, the device can
-DMA directly to and from userspace buffers using the process's virtual
-addresses.
+set_dev_pasid(): HVCALL_SET_PASID_ADDRESS_SPACE combined with
+HVCALL_ENABLE_PASID
 
-Patch series structure:
-* Patch 1 defines the Hyper-V PASID hypercall interface.
+flush_iotlb_all(): HVCALL_FLUSH_PASID_ADDRESS_SPACE
 
-* Patch 2 share the x86 Hyper-V guest virtual address list helper with
-the IOMMU driver.
+iotlb_sync(): HVCALL_FLUSH_PASID_ADDRESS_LIST
 
-* Patch 3 is the meat of this series and uses the hypercalls to manage
-PASID bindings and forwards range-selective and PASID-selective
-IOTLB invalidations from the guest's MMU notifiers to Hyper-V, which
-owns the hardware IOMMU.
+blocking domain attach: HVCALL_DISABLE_PASID
 
-Testing:
-* This series has been validated with the following devices:
-  - Intel DSA devices assigned to the child partition
-  - SDXI VF devices assigned to the child partition on AMD platforms. This
-    was based on v2 of the SDXI kernel driver[1] combined with an
-    LLM-assisted implementation of userspace character device access.
+The Pasid space is a hypervisor data structure that approximately
+corresponds to a combination of the IOMMU group and the global
+Pasid array maintained in-kernel.
 
-[1]
-https://lore.kernel.org/all/20260511-sdxi-base-v2-0-889cfed17e3f@amd.com/
+Devices join and leave Pasid spaces and every device in a Pasid space
+sees the same page tables attached to any given Pasid in the Pasid space.
+The HVCALL_CREATE_PASID_SPACE, HVCALL_DELETE_PASID_SPACE,
+HVCALL_ATTACH_PASID_SPACE, and HVCALL_DETACH_PASID_SPACE hypercalls
+enable the interaction described above for devices assigned to the guest.
 
-Future work:
-- Page Request Interface (PRI) is not supported, so workloads must not
-  rely on device page requests to fault in missing mappings. This will
-  be addressed in subsequent updates.
-
-- Only userspace SVA is supported. Both kernel-mode SVA as used by Intel
-  DSA and gIOVA with Pasid is not currently supported. Work on this is
-  in progress.
-
+Signed-off-by: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
 ---
-Easwar Hariharan (3):
-      hyperv: Add Pasid hypercall definitions
-      x86/hyperv: Make fill_gva_list() available outside of mmu
-      iommu/hyperv: Implement SVA support for Hyper-V guests
+ include/hyperv/hvgdk_mini.h | 10 +++++
+ include/hyperv/hvhdk_mini.h | 89 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 99 insertions(+)
 
- arch/x86/hyperv/mmu.c                 |  39 +--
- arch/x86/include/asm/mshyperv.h       |  40 +++
- drivers/iommu/hyperv/Kconfig          |   4 +
- drivers/iommu/hyperv/Makefile         |   2 +-
- drivers/iommu/hyperv/hv-iommu-gsva.c  | 455 ++++++++++++++++++++++++++++++++++
- drivers/iommu/hyperv/hv-iommu-guest.c |  56 +++--
- drivers/iommu/hyperv/iommu.h          |  33 +++
- drivers/iommu/hyperv/sva.h            |  29 +++
- include/hyperv/hvgdk_mini.h           |  10 +
- include/hyperv/hvhdk_mini.h           |  89 +++++++
- 10 files changed, 695 insertions(+), 62 deletions(-)
----
-base-commit: bc71431221f5ba8bb33918399552636e059c2c45
-change-id: 20261218-hyperv-pviommu-gsva-f19e6bfe5aae
+diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
+index 966945f0504f9..5bdd9fcd64479 100644
+--- a/include/hyperv/hvgdk_mini.h
++++ b/include/hyperv/hvgdk_mini.h
+@@ -485,6 +485,16 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_ASSIST_PAGE */
+ #define HVCALL_CONNECT_PORT				0x0096
+ #define HVCALL_START_VP					0x0099
+ #define HVCALL_GET_VP_INDEX_FROM_APIC_ID		0x009a
++/* Pasid hypercalls */
++#define HVCALL_CREATE_PASID_SPACE			0x009d
++#define HVCALL_DELETE_PASID_SPACE			0x009e
++#define HVCALL_SET_PASID_ADDRESS_SPACE			0x009f
++#define HVCALL_FLUSH_PASID_ADDRESS_SPACE		0x00a0
++#define HVCALL_FLUSH_PASID_ADDRESS_LIST			0x00a1
++#define HVCALL_ATTACH_PASID_SPACE			0x00a2
++#define HVCALL_DETACH_PASID_SPACE			0x00a3
++#define HVCALL_ENABLE_PASID				0x00a4
++#define HVCALL_DISABLE_PASID				0x00a5
+ #define HVCALL_FLUSH_GUEST_PHYSICAL_ADDRESS_SPACE	0x00af
+ #define HVCALL_FLUSH_GUEST_PHYSICAL_ADDRESS_LIST	0x00b0
+ #define HVCALL_CREATE_DEVICE_DOMAIN			0x00b1
+diff --git a/include/hyperv/hvhdk_mini.h b/include/hyperv/hvhdk_mini.h
+index 57b70efe60d47..7d3b0e1f05fe4 100644
+--- a/include/hyperv/hvhdk_mini.h
++++ b/include/hyperv/hvhdk_mini.h
+@@ -703,4 +703,93 @@ struct hv_input_flush_device_domain_list {
+ 	union hv_iommu_flush_va iova_list[];
+ } __packed;
+ 
++/* SVM support */
++union hv_full_pasid {
++	struct {
++		u32 pasid;
++		u32 pasid_space_id;
++	} __packed;
++	u64 as_uint64;
++};
++
++#define HV_PASID_INVALID		((u32)-1)
++#define HV_PASID_SPACE_ID_INVALID	((u32)-1)
++#define HV_PASID_SPACE_ID_DEFAULT	0
++
++struct hv_device_address_space_x64 {
++	u64 present : 1;
++	u64 supervisor : 1;
++	u64 reserved : 10;
++	u64 page_table_root_pfn : 52;
++} __packed;
++
++union hv_device_address_space {
++	struct hv_device_address_space_x64 x64;
++	/* ARM64 TBD */
++	u64 as_uint64;
++} __packed;
++
++/* flags for hv_input_create_pasid_space.flags */
++#define HV_PASID_SPACE_LA57	0x1
++
++struct hv_input_create_pasid_space {
++	u64 partition_id;
++	u32 pasid_space_id;
++	u32 pasid_count;
++	u64 reservedpat;
++	u32 flags;
++	u32 reserved;
++} __packed;
++
++struct hv_input_delete_pasid_space {
++	u64 partition_id;
++	u32 pasid_space_id;
++	u32 reserved;
++} __packed;
++
++struct hv_input_set_pasid_address_space {
++	u64 partition_id;
++	union hv_full_pasid full_pasid;
++	union hv_device_address_space address_space;
++} __packed;
++
++struct hv_input_flush_pasid_address_space {
++	union hv_full_pasid full_pasid;
++	u32 flags;
++	u32 reserved;
++} __packed;
++
++struct hv_input_flush_pasid_address_list {
++	union hv_full_pasid full_pasid;
++	u32 flags;
++	u32 reserved;
++	u64 va_list[];
++} __packed;
++
++struct hv_input_attach_pasid_space {
++	u64 partition_id;
++	u64 logical_device_id;
++	u32 pasid_space_id;
++	u32 reserved;
++} __packed;
++
++struct hv_input_detach_pasid_space {
++	u64 partition_id;
++	u64 logical_device_id;
++} __packed;
++
++struct hv_input_enable_pasid {
++	u64 partition_id;
++	u64 logical_device_id;
++	u32 pasid;
++	u32 reserved;
++} __packed;
++
++struct hv_input_disable_pasid {
++	u64 partition_id;
++	u64 logical_device_id;
++	u32 pasid;
++	u32 reserved;
++} __packed;
++
+ #endif /* _HV_HVHDK_MINI_H */
 
-Best regards,
---  
-Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+-- 
+2.53.0
 
