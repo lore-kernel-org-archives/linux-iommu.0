@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605968;
-	b=v20Qcgjf9Skn8dVS79uoNs+wbt3SHiRiObjEiyzqWMu6O41Tzn9qNGNcp4QL9nb98YFR
-	 gIrRpO9XPAqKqZoq7cirALf+In+OYoQ0wTJxobZbHLQt8gQPi9HWT9z++odFz0ggXZYeu
-	 rfFuO4IXsqXRfxPQvJQlek/4OAPVpZ7HdL0LYtcsM4h53TA5dvG2QYNm+2IOl860zHcfl
-	 tIT5hX6HmVxV9cd4yUdV0wt6acJwnOPQAX96SYGzDzRKBSTeigYmAH+6AAxaNIqIeacy3
-	 pahRrAjft8YWkJ59NRgXQn3lZLIL+UGnImJ0ULhLiIc04YbSHC5xRIJpfOpx7N0ixqg==
+	t=1797605986;
+	b=vouWLaWmlNpgHqonJ+wn1VMZsVkHx1I9ZJy2tvtKJ3ADdNyae9irOJ3pU8GWQdYEJ89R
+	 c4jN8fhUhzIYWiy4BIuT+Jlw8DsKUvzixHzo8lHdbAhVTAgRivu+Kju3zQOlxlurI4kDA
+	 ZJcuWocB+nqTHQgzO+ttns4hzM2cTOcPr5pr9ceKEzQU5uNOGsMe2ECJP0OgeV/OhW2e3
+	 fEuFUwQI3Ug+8fo3gzHvIs4/CvxzLzTTXxjVFAm7tvez6xl/0iOQgaoYI7iLe80X+Ty5Z
+	 23dT/cGsRg+TWvc+JvUEjEOibpxyyusmOk/Nd0jtlG5iMwh6tWR+jrvLH4OW1cnS3ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605986;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BXNmetsPXakIM4eEaBmMwqFmYwWt4JTRaZHlwr1RNjM=;
-	b=gwlSK3FJoEI/bWRS5bbLfsn95nbt7Xjtau6n7b0TxkbBqNE9bTf9aJrFtFe/oX9acf8Z
-	 obiBkI69yWG2827T0ddQt87lhsaYKWUHeTaPGMXzvmF/mYSvjr2DqeM4C8EP2H214JHU8
-	 /bllqzg7mT7AQTcAEt6evvwSOACVQbBY48y1bOE43D9f5bdHoqy5YBgWM9MdN5xcL6DWC
-	 jXY3/XuTkrwHTFKsGnDtoEmD+iqwtbm5Sjdl+pdjsrLf+hu7MOqhdvIVX/u6xQeoMjxgU
-	 mNxdX4KnmZ8cJGno02q5EO6rHe96+5iog3MRf/Ue14/le7vkH4o+KCyiatGAZWXg5lw==
+	bh=QiFZPIGVz5FC6jlyFAULfwPvgOGjjypp3pPIsFDXYd4=;
+	b=UMdLo64SYUx948tNriK15CrKFTI7Q8loa27CH6kgwWW2vHg7kRN52dwP3LxB6QwxjVNZ
+	 v/sHtv/JUcZAq4gTyTMwX0+sotlydc926jTt5MF0Yp5qjagZBkSdeJ1h7PikyRBSkgO83
+	 Yd4lKyrt6/3jLvdooPoaclzgc6UXIZveqo35oeTWirtMVRUw3b8tkXJP9vzLHgKb0sDWJ
+	 CMhVP1HVTwfiPs6eOcpg93yMJCf4I/qiiXnDaxyTwLX3GWX5yXHnIY8p15wYJVBzRbCaG
+	 0AExUIrvpZS5oERkZSlod4KfZShJbpg0V4NRqD5Y4WNMV+Cl44Vto7A0i8O+wSRmF3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PRvg8dxm;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hzOyjLU6;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E91606A32D
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 14:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E91606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2755606A32E
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 14:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2755606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PRvg8dxm
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hzOyjLU6
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797605956; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=BXNmetsPXakIM4eEaBmMwqFmYwWt4JTRaZHlwr1RNjM=;
-	b=PRvg8dxmC856JdaQO7WuZVHz0GYnxFuwR8OIfvg+2QVj83dAGf3WRbb5B8+R8AjBZxyPmdOiMHXhysa4EcloX/ylLVGZ8b3XsiyVjGlKWS74J6unvOZXuvmGyOWfpyDWZU3Lyo7CXBV10SXz5PAs4hrxfSak0W2TXl4w6YDjA+c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeoAPO_1797605944;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHeoAPO_1797605944 cluster:ay36)
+	t=1797605976; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=QiFZPIGVz5FC6jlyFAULfwPvgOGjjypp3pPIsFDXYd4=;
+	b=hzOyjLU6OWqBsC1FYxmeiG1sc0AHR+I7/yzp8ji9LcWlK78gfE1svRsjlL5oDHNsvggEgk7+xIVpuNhUezfm+a526Fa9UVSDayt7o23YHsueV908bkRzmrHhwew/+fNx5ZpyP5hkRCZLrYBeBgTZLBQri/yTVOcGvh4SriU+9ss=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R811e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeoARk_1797605956;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHeoARk_1797605956 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 22:59:15 +0800
+          Fri, 18 Dec 2026 22:59:36 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: joro@8bytes.org,
 	vasant.hegde@amd.com,
@@ -51,10 +51,12 @@ To: joro@8bytes.org,
 Cc: iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Subject: [PATCH 0/2] iommu/amd: Fix log IRQ disable and stale GA log status
-Date: Fri, 18 Dec 2026 22:58:32 +0800
-Message-ID: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH 1/2] iommu/amd: Fix spurious IRQ disable from high-rate log MSIs
+Date: Fri, 18 Dec 2026 22:58:33 +0800
+Message-ID: <20261218145834.1269554-2-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+References: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -66,56 +68,350 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AMD IOMMU log interrupt status bits (EvtInt, PPRInt, GAInt) gate
-MSIs on 0->1 edges. Two problems in the current log handling can
-silence a log permanently:
+The log interrupt status bits (EvtInt, PPRInt, GAInt) gate MSIs on
+0->1 edges. amd_iommu_handle_irq() clears the status up front and then
+drains the log in an unbounded loop. Under high-rate logging (e.g.
+AVIC GALog entries for non-running vCPUs), entries arriving mid-drain
+raise intermediate MSIs that count as unhandled while the previous
+thread callback is still running; the spurious detector eventually
+disables the IRQ ("nobody cared"), permanently for a dedicated
+IntCapXT IRQ, and the unbounded loop can keep the thread running
+indefinitely under a sustained storm.
 
-1. amd_iommu_handle_irq() clears the status up front and drains the
-   log in an unbounded loop. Under high-rate logging (e.g. AVIC GALog
-   entries for non-running vCPUs), entries arriving mid-drain raise
-   intermediate MSIs that count as unhandled while the previous
-   thread callback is still running; the spurious detector eventually
-   disables the IRQ ("nobody cared"), permanently for a dedicated
-   IntCapXT IRQ. The unbounded loop can also keep the thread running
-   indefinitely under a sustained storm.
+Rework the handler to drain at most one ring capacity of entries
+from a tail snapshot fixed at entry, leaving the INT status bit set
+for the whole batch so no intermediate MSIs are raised; a zero-budget
+head/tail probe accepts a backlog whose notification an earlier W1C
+already cleared. Overflow bits are cleared only by the restart path,
+which runs in the same pass; if the readback still sees OVERFLOW,
+e.g. the restart returned early with the Run bit set, another pass
+drains and retries the restart. If entries remain, skip the W1C and
+re-run the thread via irq_wake_thread() after cond_resched(),
+bypassing the flow handler and the spurious accounting. Once the
+snapshot has been drained, W1C only the INT status bits sampled at
+entry, let the ERBT1312 readback request another pass for re-set
+bits, new notifications or leftover overflow, and finish with a
+zero-budget probe for entries queued after the snapshot.
 
-2. GAInt and GALOverflow are only cleared by a system reset or an
-   explicit W1C, not by toggling GALogEn. Neither
-   iommu_ga_log_enable() nor the kdump disable path clears them, so a
-   stale GAInt suppresses the first notification edge and a sticky
-   GALOverflow stops log writes without ever raising an MSI, leaving
-   the GA log permanently silent after takeover or kdump.
+Each batch returns IRQ_HANDLED, so threads_handled advances batch by
+batch and the spurious detector no longer trips. The gate opens only
+after the snapshot has been drained, costing at most one edge MSI
+per batch. Per-invocation work is bounded, but no RT latency upper
+bound is guaranteed under a sustained storm.
 
-Patch 1 reworks the handler into bounded batches drained from a tail
-snapshot fixed at entry, keeping the INT bit set for the whole batch
-so no intermediate MSIs are raised, and re-running the thread via
-irq_wake_thread() instead of looping. Overflow bits are cleared only
-by the restart path, which runs in the same pass; if the readback
-still sees overflow, another pass drains and retries the restart.
-The existing ERBT1312 readback is kept.
-
-Patch 2 W1Cs GAInt and GALOverflow in iommu_ga_log_enable() and in
-the kdump disable path, matching the clear-before-enable step of the
-overflow restart flow.
-
-This series is based on Linus' master tree (7.4-rc7); the exact base
-is recorded in the base-commit tag below. Patch 1 leaves overflow
-clearing entirely to the restart path; neither patch depends on any
-other unmerged series.
-
+Fixes: 72fe00f01f9a ("x86/amd-iommu: Use threaded interupt handler")
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-
-Guanghui Feng (2):
-  iommu/amd: Fix spurious IRQ disable from high-rate log MSIs
-  iommu/amd: Clear stale GA log status when enabling the GA log
-
+---
  drivers/iommu/amd/amd_iommu.h |   2 +-
- drivers/iommu/amd/init.c      |  24 +++++
  drivers/iommu/amd/iommu.c     | 166 +++++++++++++++++++++++++++-------
  drivers/iommu/amd/ppr.c       |  18 +++-
- 4 files changed, 173 insertions(+), 37 deletions(-)
+ 3 files changed, 149 insertions(+), 37 deletions(-)
 
+diff --git a/drivers/iommu/amd/amd_iommu.h b/drivers/iommu/amd/amd_iommu.h
+index 29355810db7c..0ad38ddc0260 100644
+--- a/drivers/iommu/amd/amd_iommu.h
++++ b/drivers/iommu/amd/amd_iommu.h
+@@ -81,7 +81,7 @@ int amd_iommu_clear_gcr3(struct iommu_dev_data *dev_data, ioasid_t pasid);
+ int __init amd_iommu_alloc_ppr_log(struct amd_iommu *iommu);
+ void __init amd_iommu_free_ppr_log(struct amd_iommu *iommu);
+ void amd_iommu_enable_ppr_log(struct amd_iommu *iommu);
+-void amd_iommu_poll_ppr_log(struct amd_iommu *iommu);
++bool amd_iommu_poll_ppr_log(struct amd_iommu *iommu, unsigned int budget);
+ int amd_iommu_complete_ppr(struct device *dev, u32 pasid, int status, int tag);
+ 
+ /*
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 0f04013f590d..e793b6f5a100 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1017,21 +1017,34 @@ static void iommu_print_event(struct amd_iommu *iommu, void *__evt)
+ 		memset(__evt, 0, 4 * sizeof(u32));
+ }
+ 
+-static void iommu_poll_events(struct amd_iommu *iommu)
++/*
++ * Drain at most @budget entries and report whether entries remain
++ * relative to the tail snapshot taken at entry (head != tail). The
++ * ring holds at most capacity - 1 entries while @budget is the full
++ * capacity, so this normally returns false; late arrivals are caught
++ * only by the caller's zero-budget re-probe. With @budget == 0 this
++ * is a side-effect-free probe of head != tail.
++ */
++static bool iommu_poll_events(struct amd_iommu *iommu, unsigned int budget)
+ {
+ 	u32 head, tail;
+ 
++	if (!iommu->evt_buf)
++		return false;
++
+ 	head = readl(iommu->mmio_base + MMIO_EVT_HEAD_OFFSET);
+ 	tail = readl(iommu->mmio_base + MMIO_EVT_TAIL_OFFSET);
+ 
+-	while (head != tail) {
++	while (head != tail && budget) {
+ 		iommu_print_event(iommu, iommu->evt_buf + head);
+ 
+ 		/* Update head pointer of hardware ring-buffer */
+ 		head = (head + EVTLOG_ENTRY_SIZE) % amd_iommu_evtlog_size;
+ 		writel(head, iommu->mmio_base + MMIO_EVT_HEAD_OFFSET);
++		budget--;
+ 	}
+ 
++	return head != tail;
+ }
+ 
+ #ifdef CONFIG_IRQ_REMAP
+@@ -1053,14 +1066,25 @@ int amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
+ }
+ EXPORT_SYMBOL(amd_iommu_register_ga_log_notifier);
+ 
+-static void iommu_poll_ga_log(struct amd_iommu *iommu)
++/*
++ * Drain at most @budget entries and report whether entries remain
++ * relative to the tail snapshot taken at entry (head != tail). The
++ * ring holds at most capacity - 1 entries while @budget is the full
++ * capacity, so this normally returns false; late arrivals are caught
++ * only by the caller's zero-budget re-probe. With @budget == 0 this
++ * is a side-effect-free probe of head != tail.
++ */
++static bool iommu_poll_ga_log(struct amd_iommu *iommu, unsigned int budget)
+ {
+ 	u32 head, tail;
+ 
++	if (!iommu->ga_log)
++		return false;
++
+ 	head = readl(iommu->mmio_base + MMIO_GA_HEAD_OFFSET);
+ 	tail = readl(iommu->mmio_base + MMIO_GA_TAIL_OFFSET);
+ 
+-	while (head != tail) {
++	while (head != tail && budget) {
+ 		volatile u64 *raw;
+ 		u64 log_entry;
+ 
+@@ -1089,7 +1113,10 @@ static void iommu_poll_ga_log(struct amd_iommu *iommu)
+ 		default:
+ 			break;
+ 		}
++		budget--;
+ 	}
++
++	return head != tail;
+ }
+ 
+ static void
+@@ -1107,49 +1134,119 @@ static inline void
+ amd_iommu_set_pci_msi_domain(struct device *dev, struct amd_iommu *iommu) { }
+ #endif /* !CONFIG_IRQ_REMAP */
+ 
+-static void amd_iommu_handle_irq(void *data, const char *evt_type,
++/*
++ * The log interrupt status bit is a 0->1 edge gate: while it stays set
++ * the hardware keeps appending entries but does not raise a new MSI.
++ * Keep it set for the whole batch so that entries written during the
++ * drain do not generate intermediate MSIs. Such MSIs arrive before the
++ * previous thread callback returns and are counted as unhandled while
++ * threads_handled makes no progress; a sustained storm can then trip
++ * the spurious detector ("nobody cared").
++ *
++ * Each invocation drains at most @budget entries and returns, so a
++ * sustained storm cannot keep the thread in an endless loop and the
++ * spurious accounting makes progress. The poll helpers report leftovers
++ * relative to the tail snapshot taken at entry, so the entry check also
++ * accepts a backlog with no status bit set. Once the status is cleared,
++ * a readback plus a zero-budget probe of the ring catches late arrivals.
++ * Leftover work is picked up by re-running the thread via
++ * irq_wake_thread(), which sets IRQTF_RUNTHREAD directly without going
++ * through the flow handler and without polluting the spurious
++ * accounting.
++ */
++static void amd_iommu_handle_irq(int irq, void *data, const char *evt_type,
+ 				 u32 int_mask, u32 overflow_mask,
+-				 void (*int_handler)(struct amd_iommu *),
++				 unsigned int budget,
++				 bool (*int_handler)(struct amd_iommu *,
++						     unsigned int),
+ 				 void (*overflow_handler)(struct amd_iommu *))
+ {
+ 	struct amd_iommu *iommu = (struct amd_iommu *) data;
+ 	u32 status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
+ 	u32 mask = int_mask | overflow_mask;
++	bool more = false;
+ 
+-	while (status & mask) {
+-		/* Enable interrupt sources again */
+-		writel(mask, iommu->mmio_base + MMIO_STATUS_OFFSET);
++	/*
++	 * 1. If the initial status has INT or OVERFLOW set, continue without
++	 * probing. Otherwise return unless a zero-budget head/tail probe
++	 * finds entries without consuming them. An earlier W1C can clear
++	 * the notification without draining entries beyond the last snapshot.
++	 */
++	if (!(status & mask) && (!int_handler || !int_handler(iommu, 0)))
++		return;
+ 
+-		if (int_handler) {
+-			pr_devel("Processing IOMMU (ivhd%d) %s Log\n",
+-				 iommu->index, evt_type);
+-			int_handler(iommu);
+-		}
++	/*
++	 * 2. Drain up to budget from the tail snapshot to free ring space.
++	 * Service sampled OVERFLOW even if INT was clear.
++	 */
++	if (int_handler) {
++		pr_devel("Processing IOMMU (ivhd%d) %s Log\n",
++			 iommu->index, evt_type);
++		more = int_handler(iommu, budget);
++	}
+ 
+-		if ((status & overflow_mask) && overflow_handler)
+-			overflow_handler(iommu);
++	if ((status & overflow_mask) && overflow_handler)
++		overflow_handler(iommu);
+ 
+-		/*
+-		 * Hardware bug: ERBT1312
+-		 * When re-enabling interrupt (by writing 1
+-		 * to clear the bit), the hardware might also try to set
+-		 * the interrupt bit in the event status register.
+-		 * In this scenario, the bit will be set, and disable
+-		 * subsequent interrupts.
+-		 *
+-		 * Workaround: The IOMMU driver should read back the
+-		 * status register and check if the interrupt bits are cleared.
+-		 * If not, driver will need to go through the interrupt handler
+-		 * again and re-clear the bits
+-		 */
+-		status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
++	/*
++	 * If the budget leaves snapshot entries, skip the INT W1C.
++	 * Here and below, irq_wake_thread() sets RUNTHREAD on the same IRQ
++	 * action. It runs again after the current threaded handler returns;
++	 * repeated requests can coalesce.
++	 */
++	if (more) {
++		cond_resched();
++		irq_wake_thread(irq, iommu);
++		return;
++	}
++
++	/*
++	 * 3. W1C only INT bits from the initial status. OVERFLOW bits are
++	 * cleared by the restart path invoked above; an OVERFLOW the
++	 * restart did not clear stays asserted for the readback below.
++	 */
++	writel(status & int_mask, iommu->mmio_base + MMIO_STATUS_OFFSET);
++
++	/*
++	 * Hardware bug: ERBT1312
++	 * When re-enabling interrupt (by writing 1
++	 * to clear the bit), the hardware might also try to set
++	 * the interrupt bit in the event status register.
++	 * In this scenario, the bit will be set, and disable
++	 * subsequent interrupts.
++	 *
++	 * Workaround: The IOMMU driver should read back the
++	 * status register and check if the interrupt bits are cleared.
++	 * If not, the handler has to run again to re-clear the bits.
++	 */
++	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
++
++	/*
++	 * 3a. INT set: Request another pass to clear it again. It may be a
++	 *     new notification or a hardware set racing with W1C.
++	 * 3b. OVERFLOW set: The restart has not cleared it yet, e.g. it
++	 *     returned early because the Run bit was still set, or it was
++	 *     set after the initial read. Request another pass, which
++	 *     drains again and retries the restart.
++	 * 3c. Neither set: If int_handler is present, probe with a zero
++	 *     budget without consuming entries. This catches entries queued
++	 *     after the tail snapshot but before W1C whose notification was
++	 *     cleared. Request another pass only if the probe finds entries.
++	 *
++	 * Skip the ring probe if either status bit is set. The readback
++	 * and any ring probe are not an atomic snapshot.
++	 */
++	if ((status & mask) || (int_handler && int_handler(iommu, 0))) {
++		cond_resched();
++		irq_wake_thread(irq, iommu);
+ 	}
+ }
+ 
+ irqreturn_t amd_iommu_int_thread_evtlog(int irq, void *data)
+ {
+-	amd_iommu_handle_irq(data, "Evt", MMIO_STATUS_EVT_INT_MASK,
++	amd_iommu_handle_irq(irq, data, "Evt", MMIO_STATUS_EVT_INT_MASK,
+ 			     MMIO_STATUS_EVT_OVERFLOW_MASK,
++			     amd_iommu_evtlog_size / EVTLOG_ENTRY_SIZE,
+ 			     iommu_poll_events, amd_iommu_restart_event_logging);
+ 
+ 	return IRQ_HANDLED;
+@@ -1157,8 +1254,9 @@ irqreturn_t amd_iommu_int_thread_evtlog(int irq, void *data)
+ 
+ irqreturn_t amd_iommu_int_thread_pprlog(int irq, void *data)
+ {
+-	amd_iommu_handle_irq(data, "PPR", MMIO_STATUS_PPR_INT_MASK,
++	amd_iommu_handle_irq(irq, data, "PPR", MMIO_STATUS_PPR_INT_MASK,
+ 			     MMIO_STATUS_PPR_OVERFLOW_MASK,
++			     amd_iommu_pprlog_size / PPRLOG_ENTRY_SIZE,
+ 			     amd_iommu_poll_ppr_log, amd_iommu_restart_ppr_log);
+ 
+ 	return IRQ_HANDLED;
+@@ -1167,8 +1265,8 @@ irqreturn_t amd_iommu_int_thread_pprlog(int irq, void *data)
+ irqreturn_t amd_iommu_int_thread_galog(int irq, void *data)
+ {
+ #ifdef CONFIG_IRQ_REMAP
+-	amd_iommu_handle_irq(data, "GA", MMIO_STATUS_GALOG_INT_MASK,
+-			     MMIO_STATUS_GALOG_OVERFLOW_MASK,
++	amd_iommu_handle_irq(irq, data, "GA", MMIO_STATUS_GALOG_INT_MASK,
++			     MMIO_STATUS_GALOG_OVERFLOW_MASK, GA_LOG_ENTRIES,
+ 			     iommu_poll_ga_log, amd_iommu_restart_ga_log);
+ #endif
+ 
+diff --git a/drivers/iommu/amd/ppr.c b/drivers/iommu/amd/ppr.c
+index 2039a9dd71ac..968988094aa4 100644
+--- a/drivers/iommu/amd/ppr.c
++++ b/drivers/iommu/amd/ppr.c
+@@ -161,14 +161,25 @@ static void iommu_call_iopf_notifier(struct amd_iommu *iommu, u64 *raw)
+ 	pci_dev_put(pdev);
+ }
+ 
+-void amd_iommu_poll_ppr_log(struct amd_iommu *iommu)
++/*
++ * Drain at most @budget entries and report whether entries remain
++ * relative to the tail snapshot taken at entry (head != tail). The
++ * ring holds at most capacity - 1 entries while @budget is the full
++ * capacity, so this normally returns false; late arrivals are caught
++ * only by the caller's zero-budget re-probe. With @budget == 0 this
++ * is a side-effect-free probe of head != tail.
++ */
++bool amd_iommu_poll_ppr_log(struct amd_iommu *iommu, unsigned int budget)
+ {
+ 	u32 head, tail;
+ 
++	if (!iommu->ppr_log)
++		return false;
++
+ 	head = readl(iommu->mmio_base + MMIO_PPR_HEAD_OFFSET);
+ 	tail = readl(iommu->mmio_base + MMIO_PPR_TAIL_OFFSET);
+ 
+-	while (head != tail) {
++	while (head != tail && budget) {
+ 		volatile u64 *raw;
+ 		u64 entry[2];
+ 		int i;
+@@ -205,7 +216,10 @@ void amd_iommu_poll_ppr_log(struct amd_iommu *iommu)
+ 
+ 		/* Handle PPR entry */
+ 		iommu_call_iopf_notifier(iommu, entry);
++		budget--;
+ 	}
++
++	return head != tail;
+ }
+ 
+ /**************************************************************
 -- 
 2.43.7
 
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
