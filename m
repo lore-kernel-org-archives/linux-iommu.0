@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797599432;
-	b=DLXUnr5Uf2rBRb4dz0hn8ZVX5K9mFO+4iVBUaKZruYiB44v4ISlMkn1LaHpALxmS3/6X
-	 hE53rT3QIY7GvRYoSXJYkpX2w44LtH+EX0zoIe/cHOBVNv4YDNBFqtZ7mGo2nHJOEnrqu
-	 Z9Yuwii369kwC7jEOi3h4eAen/lI9sVkzN6bvQGPlbsQ8tZUF2oXeEV87ZPLnqelWy6WL
-	 dkC04yXwuxOlCCknnJEIVcvtPwdlaRqpi99XxQNY7YErsxFTIhdhe9cHUEtssOIEUfYPM
-	 3T7tYrtTYFwnxBTv/Tps/PpV+DAiRLQnZFUKr9tbrfDz26+Ck/A8db/r40hbQGtiFfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599432;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QzTqstM+ZG1M5aJf0o2MCZUuy5vD2jxDH2vZ55+zts0=;
-	b=pdCtcY0dBszQrWa4rG20Mx6nQsGr8mH9CpjQquwP62wmtSQj1KiBex41SxCysBgXyJl1
-	 3ux8EIdiBjrj8oNrOyHx6zQbZA5wv+u62N+oCrqefDakdthkxRW9f6kqltqBp8FrPczFf
-	 4NvyojXNhe074fxuH+rdSJkQuYHklkzmZR5gWa27R1s/FZ7wzdUNp9253bAp8XIcQvrpm
-	 kqvh75yqVoa794UCGQt26+tPHlx+Kg+SAxAyPNeAAeACFPfbSLhsAHf3rRrEI/jsklAn/
-	 Q+5P9S3avQOBdNdAxSESupuA3c/MiB4AevdwtfZXGFY+3ELdtCgEEUsJ6iZJfFwkaNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Gym7ODRu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.14
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011014.outbound.protection.outlook.com [40.93.194.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34726606A697
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34726606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797599628;
+	b=IfeersFFK3xMm+6wKexXyY+iH2S53HOG1KaXOTVWM9bIl4zDkg3eoVqq3PvkOoOGE2F/
+	 yXd7gEug3WHJduNLxrfPK/gV9d/zX2FQFKW70atZ1SzuYtqcs01OMaYN0pHXubpS4VLmC
+	 TmuiBCKbKqfG0nx1YoH/X2YF5Vj7kRrP3h++9o1wdzTgM+cevT09Pgn2lb/6AePxGbxIz
+	 mXWauXyOCA3Ns7e6HhSSgJyC5jyDIfth6nPbryscyjyg9WzFlst+09HS3YO/vrOEYdCMD
+	 wVBdtHwFjefRhhlqPySo4CsN6Ggw2iSEu53f5zYgLlRYQSKdNASBKjfgzYuZ/76qGzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599628;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4UVVuUmAh/ou0db1BkXHjGDb7cHpLNgfgbbuc2f5JAI=;
+	b=r9hA2yqkEEt+1p6kid7j3OcY17zDwjUTd4PORbO25N3cYfgl0G4ZcyvYV6v+goVgdi3o
+	 AB9kYkhtYUvQtzESpLGcHMuRDFvg7+MqLdj92dfGsqDDtD1vUScmbeCec7K045yi4lvPE
+	 32tHtBmf0yFW1tovhTtFYYgK+oMZ7KpTp9byhVm+SV3LYYeBXqobWH+nNBCx8wnzVl+VQ
+	 Pe8NDJvAg3m0e5xRnM2HuEFBy2vPcPTeZ/WdJLqdIWQR8vCrY/Ja2BCMUxmbmzeMzpgDy
+	 i0VfaY6/RcAQFGfe//UZwpmMlIVuigb2taQHz4z2i0/O8NNYpkAzTyWOikGo0pEzz1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61ADD606A332
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61ADD606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Gym7ODRu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Anjf2QIi2qKVxCr1iAe0uu5q1+bqqGNv0jCBNIEf3m0clnvAemupSqsQ7+YtqxHqajBrXG9kDCUo4XD1i81iIE46WW/a0uuq8zHgy1leDrmqHLhN5Vou8uhZfe2549qfspLMGzrLV1QxoGiDJAwMDP1sz8VJPnjPw2Q+cSAazStSkHuDKRKDPRU9eYvSpEN/9KvmOGiBKFsgROoI+zSG7I8jrvYUxWbqPbi17uTn3lT2fexBn2Zqyb9kvlopRyGP9RmgWTNkTiunXsInlMZeptG6Y6hQIAboDSHf0GTWA01Njj4M3mLhSg9xfPcGxLhIx+1wLTdzvL7qopzGJ7LeZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QzTqstM+ZG1M5aJf0o2MCZUuy5vD2jxDH2vZ55+zts0=;
- b=PX84P+xcIhpnqhGYHGMM1hcY2b6h06W6TfbAuWRw9hi7lMWtvqlIcnDPJ9+Kcf9QnQrRF76oGIpCUfuyAF1M1smlIFHLZWj4xRuMDJNJI3FJ4onvYy6gK1aZCA3VpussUFaUTA+garHQiUfccJNurDaKBtOiAwROB7OBBtsRpqFwAM3LZbIKdw0i86/nPMpN1zv0v4EIdgrvNfq6hVGTFZr5Oz/Xqhud5c6MQOsp42kmPk34TrE5ehV7AgOoNY4RhSQ9q55+aic0eX4joB6j0Rbj6iag1ZltW0iASLVfrQgCFV5rgEEtUC+xOtBqNoYlRQ1n82dAs8DwKPAw2cjnqg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QzTqstM+ZG1M5aJf0o2MCZUuy5vD2jxDH2vZ55+zts0=;
- b=Gym7ODRuIoso3fNR+rxQ1djZKg+SifwbQsfQSxBjtOs7V6GUwtG6dHEVvB4BljaOPvTucOQhhDnJGz/aSSzeUVww99KF27MQx2+8FbyQfNR0wap6RjrrFElP5/WpnvkO3cZhQuyTAQeMHd8dlLw3JHKTuy4tkrsWaO7eQxYpHHU=
-Received: from PH0PR07CA0118.namprd07.prod.outlook.com (2603:10b6:510:4::33)
- by CY3PR12MB9701.namprd12.prod.outlook.com (2603:10b6:930:103::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 13:10:22 +0000
-Received: from PH1PEPF00062F25.namprd02.prod.outlook.com
- (2603:10b6:510:4:cafe::41) by PH0PR07CA0118.outlook.office365.com
- (2603:10b6:510:4::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 13:10:21 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- PH1PEPF00062F25.mail.protection.outlook.com (10.167.243.54) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 13:10:21 +0000
-Received: from BLRANKISONI.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
- 2026 07:10:18 -0600
-From: Ankit Soni <Ankit.Soni@amd.com>
-To: <iommu@lists.linux.dev>
-CC: "Joerg Roedel (AMD)" <joro@8bytes.org>, Vasant Hegde
-	<vasant.hegde@amd.com>, Suravee Suthikulpanit
-	<suravee.suthikulpanit@amd.com>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Joerg Roedel <jroedel@suse.de>, Jason Gunthorpe
-	<jgg@ziepe.ca>, Jerry Snitselaar <jsnitsel@redhat.com>, Ankit Soni
-	<Ankit.Soni@amd.com>
-Subject: [PATCH] iommu/amd: Fill the per-IOMMU EFR from MMIO when it is not set
-Date: Fri, 18 Dec 2026 13:09:35 +0000
-Message-ID: <4c563fded1e069f83c4140d81a8ca561a538bf03.1797598619.git.Ankit.Soni@amd.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB3F41476;
+	Fri, 18 Dec 2026 05:13:44 -0800 (PST)
+Received: from [10.57.34.167] (unknown [10.57.34.167])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B41233F632;
+	Fri, 18 Dec 2026 05:13:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797599627; bh=A2GzcOcvFd0NPwSrldseGFZkFyTgljTelH8dVBohlvY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L3mfSuzJyFNXhPuFgNFSaDQ5SPnCm/owNR7OBGN4AR7WPqEqkDr5EQegYCxOkP7VY
+	 srwJAs6L7/6h4ENEt0jXp2c85WA+7vmetphTxaVE1jhrgo9hLdWRb3v2M5hAMBlgoJ
+	 AjsM2q9MjtSstkD5NyRA8+gT85YVvC9VZ9TwbpAg=
+Message-ID: <1cd58bdd-88f1-4838-b78c-37972f8b5624@arm.com>
+Date: Fri, 18 Dec 2026 13:13:44 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -108,87 +53,162 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1PEPF00062F25:EE_|CY3PR12MB9701:EE_
-X-MS-Office365-Filtering-Correlation-Id: af7d8751-36ee-45e2-64e1-08df5d0845a5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|82310400026|18002099003|10067099003|261026121527099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261026140227099003|261009223027099003|5023799004|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	1GQUMoojv6XQ5TeRiFR5JZnvfye/HtIZ3Wjt0xiS/TjW6HFCTbbVoOu1O7H1Dcneoh4Vw3R/OPjVTFS8A2Lyh3JPtGL1yee+LPcCZMJWV68qET9LF4jbLAXOKffNw7dnojeUPiqtS8XhORsTgav4r2fUdTfPn1lajRsP28is4olWVaw+rFl1PEhY+lB5aEYMeuDudErxsMRX8OY1YZs5rs52NUZ8HncyaaJHu0wdKsGw2v1Wkl1bF0lH+44bexz8fKe0aKFkPOrhwIdHIokeEvLcGuab8Bk1ywfI9RIZvtCFDDsmwZA+0qtY5TbBWkdvGsSMShsivnsEg6cMGfVRKRJi8U+69ZUTY9C9mXpIOm3tiXG/cFj4xMc7MwBAm2DVxMcKQASW3b2J+xRbKYPYtTg8Ey4pWZP8RFBEhZUyUklCjsp1aY+ZxUikltdotWdmQG0iRJPnUSMu65esoNNtLYaLbOkR27l94SCjBfwag2bv2B4pZSmDzEZQlREc/Szb7c6asywPi6NGqy89Wezp5uK+PoXdDDNEuzjOBBX0wUXH6DUfUgV87Y+TJAD4DezCXcrAQPmu6ZBW3y5084+ElmAsoGQsZsRdSQq1P/lfgMvqGP78Ix8xZAsS1D7hYTtRQiNso7BUJ8JkCWAO/NRXzsXcrmb51feE2+SGgAfE0JF+/7NTyLBQLvJ+Nh/EtxKiGK8aIbFU1jobqZR0NmZ3QA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(82310400026)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	/OkIg0ygE+oY0hWzQQakhNExjW7cjpGkV/Wgvih6TcFInWuHi+9PpZQEsI23QIwF5oE+ags8Oix6abxuOgoOtZ68sqG9QintJLNMSR7Lz2qI+VNPSXEUKZr6c5+olY+oPjS5iQnwzyOE+jqO/FIwKy5CkJFwx6K6KUsmf5J0wKV6S9HJDUyyWULyRNcHVHs3k4JvCRk5eaTr5dHU6CsW5CvTOwgoLZ7XyvjN0Ddj1/9/FpHGsCuknf3pP9d4m72K5At9Mdiya/DMZHskeZqRp7RIFm8YbpLJbjnBIpupg10ecUE06BsvIeFuTbXAdcNLH+++6sVn1pkKUxaiiTfj9Dee+MVrn9cp5iBVxf55s/B5mzNZ7hGaXsfXtbmV9HWHjNGRtxpO78BIaVRnq2w+UtPgREq4Est4qN780M+4s3Ho7ThNv0/7TC2VRNWpihaM
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:10:21.8840
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: af7d8751-36ee-45e2-64e1-08df5d0845a5
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH1PEPF00062F25.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9701
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in
+ dma_iova_destroy()
+To: Roman Stingler <roman.stingler@gmail.com>, Joerg Roedel
+ <joro@8bytes.org>, iommu@lists.linux.dev
+Cc: Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-iommu->features and iommu->features2 are filled only by
-early_iommu_features_init(). That runs for IVHD types 0x11 and 0x40,
-only when IVinfo EFRSup is set, and not when the IVHD clears GASup. On
-IVHD type 0x10, or with IVinfo EFRSup or IVHD GASup clear, they stay
-zero for the life of the system.
-late_iommu_features_init() reads the MMIO copy of EFR later, but
-stores it only in the globals.
+On 2026-12-17 9:24 pm, Roman Stingler wrote:
+> The dma_iova_state API always does a synchronous iommu_iotlb_sync() in
+> dma_iova_unlink(), even when the domain is using DMA-FQ (lazy)
+> invalidation.  Unlike __iommu_dma_unmap(), which sets
+> iotlb_gather.queued from cookie->fq_domain and hands the range and its
+> freelist to queue_iova(), the dma_iova_state path never reaches the
+> flush queue.
+> 
+> Every dma_iova_destroy() on a DMA-FQ domain therefore still pays a
+> synchronous TLBI.  On arm-smmu-v3 with a slow CMD_SYNC this is
+> measurable: a 128 KiB NVMe read at QD1 spent ~170 us per I/O in the
+> completion handler, in dma_iova_destroy() -> arm_smmu_iotlb_sync() ->
+> arm_smmu_cmdq_issue_cmdlist(), limiting throughput to ~480 MiB/s while
+> the same device reaches ~4.4 GiB/s once the invalidation is deferred.
+> 
+> Make dma_iova_destroy() use the same path as __iommu_dma_unmap() when
+> the domain is DMA-FQ: set iotlb_gather.queued, skip the synchronous
+> sync, and pass the gather into iommu_dma_free_iova() so queue_iova()
+> defers the invalidation, the IOVA reuse and the freed page-table pages
+> together.  Standalone dma_iova_unlink() stays synchronous because the
+> IOVA remains owned by the caller and cannot be queued there.
+> 
+> Strict-mode behaviour is unchanged.
+> 
+> Tested on a Snapdragon X2 Elite laptop (arm-smmu-v3, PCIe Gen5 NVMe):
+> 128 KiB QD1 read 478 -> 4352 MiB/s, clat median 194 -> 20 us, and a
+> full kernel compile stays AER-clean in DMA-FQ mode.
 
-Two paths read the per-IOMMU copy and so see zero there:
+This is already fixed by a0aa8306adbb ("iommu/dma: restore flush queue 
+use in dma_iova_destroy()") in linux-next.
 
-  - amd_iommu_hd_support() reports no HDSup, so dirty tracking is
-    never offered, even on hardware that has it.
-  - The integrated-GPU PerfOpt quirk in amd_iommu_def_domain_type()
-    never sees FEATURE_PERF_OPT, so PerfOpt is never turned on.
+Thanks,
+Robin.
 
-Store this IOMMU's own MMIO value when no IVHD copy was stored. When
-the IVHD clears GASup, it does carry an EFR, but init_iommu_one()
-never stores it. Take the MMIO value there too, the same as the global
-EFR already does.
-
-Take the value from this IOMMU's register, not from the global. In
-these cases the global is the first EFR-capable IOMMU's value, and
-copying it would claim HDSup on an IOMMU that lacks it, with dirty
-bits that are never set.
-
-Fixes: 7b7563a93437 ("iommu/amd: Consolidate feature detection and reporting logic")
-Co-developed-by: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-Signed-off-by: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-Signed-off-by: Ankit Soni <Ankit.Soni@amd.com>
----
- drivers/iommu/amd/init.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index c59566ff6037..087a0f3ddaa5 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -2250,6 +2250,12 @@ static void __init late_iommu_features_init(struct amd_iommu *iommu)
- 	features = readq(iommu->mmio_base + MMIO_EXT_FEATURES);
- 	features2 = readq(iommu->mmio_base + MMIO_EXT_FEATURES2);
- 
-+	/* Cache the MMIO values if IVHD parsing did not save them */
-+	if (!iommu->features) {
-+		iommu->features = features;
-+		iommu->features2 = features2;
-+	}
-+
- 	if (!amd_iommu_efr) {
- 		amd_iommu_efr = features;
- 		amd_iommu_efr2 = features2;
--- 
-2.43.0
+> Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
+> ---
+>   drivers/iommu/dma-iommu.c | 51 ++++++++++++++++++++++++++++++---------
+>   1 file changed, 39 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..c86d9e7dc79c 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1869,7 +1869,8 @@ EXPORT_SYMBOL_GPL(dma_iova_try_alloc);
+>    * which unlinks all ranges and frees the IOVA space in a single efficient
+>    * operation.
+>    */
+> -void dma_iova_free(struct device *dev, struct dma_iova_state *state)
+> +static void __dma_iova_free(struct device *dev, struct dma_iova_state *state,
+> +		struct iommu_iotlb_gather *gather)
+>   {
+>   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
+>   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+> @@ -1878,7 +1879,12 @@ void dma_iova_free(struct device *dev, struct dma_iova_state *state)
+>   	size_t size = dma_iova_size(state);
+>   
+>   	iommu_dma_free_iova(domain, state->addr - iova_start_pad,
+> -			iova_align(iovad, size + iova_start_pad), NULL);
+> +			iova_align(iovad, size + iova_start_pad), gather);
+> +}
+> +
+> +void dma_iova_free(struct device *dev, struct dma_iova_state *state)
+> +{
+> +	__dma_iova_free(dev, state, NULL);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_iova_free);
+>   
+> @@ -2108,16 +2114,16 @@ static void iommu_dma_iova_unlink_range_slow(struct device *dev,
+>    *
+>    * Unlink a range of IOVA space for the given IOVA state.
+>    */
+> -void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+> +static void __dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+>   		size_t offset, size_t size, enum dma_data_direction dir,
+> -		unsigned long attrs)
+> +		unsigned long attrs, bool defer,
+> +		struct iommu_iotlb_gather *iotlb_gather)
+>   {
+>   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
+>   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+>   	struct iova_domain *iovad = &cookie->iovad;
+>   	dma_addr_t addr = state->addr + offset;
+>   	size_t iova_start_pad = iova_offset(iovad, addr);
+> -	struct iommu_iotlb_gather iotlb_gather;
+>   	size_t unmapped;
+>   
+>   	if ((state->__size & DMA_IOVA_USE_SWIOTLB) ||
+> @@ -2125,14 +2131,27 @@ void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+>   	     !(attrs & (DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_MMIO))))
+>   		iommu_dma_iova_unlink_range_slow(dev, addr, size, dir, attrs);
+>   
+> -	iommu_iotlb_gather_init(&iotlb_gather);
+> +	iommu_iotlb_gather_init(iotlb_gather);
+> +	if (defer)
+> +		iotlb_gather->queued = READ_ONCE(cookie->fq_domain);
+>   
+>   	size = iova_align(iovad, size + iova_start_pad);
+>   	addr -= iova_start_pad;
+> -	unmapped = iommu_unmap_fast(domain, addr, size, &iotlb_gather);
+> +	unmapped = iommu_unmap_fast(domain, addr, size, iotlb_gather);
+>   	WARN_ON(unmapped != size);
+>   
+> -	iommu_iotlb_sync(domain, &iotlb_gather);
+> +	if (!iotlb_gather->queued)
+> +		iommu_iotlb_sync(domain, iotlb_gather);
+> +}
+> +
+> +void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
+> +		size_t offset, size_t size, enum dma_data_direction dir,
+> +		unsigned long attrs)
+> +{
+> +	struct iommu_iotlb_gather iotlb_gather;
+> +
+> +	__dma_iova_unlink(dev, state, offset, size, dir, attrs, false,
+> +			  &iotlb_gather);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_iova_unlink);
+>   
+> @@ -2152,14 +2171,22 @@ void dma_iova_destroy(struct device *dev, struct dma_iova_state *state,
+>   		size_t mapped_len, enum dma_data_direction dir,
+>   		unsigned long attrs)
+>   {
+> +	struct iommu_iotlb_gather iotlb_gather;
+> +
+>   	if (mapped_len)
+> -		dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs);
+> +		__dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs, true,
+> +				  &iotlb_gather);
+> +	else
+> +		iommu_iotlb_gather_init(&iotlb_gather);
+>   
+>   	/*
+> -	 * We can be here if the first call to dma_iova_link() failed and
+> -	 * there is nothing to unlink, so let's be more clear.
+> +	 * With DMA-FQ (lazy) invalidation the unmapped range, the freed page
+> +	 * table pages in @iotlb_gather.freelist and the IOVA range itself are
+> +	 * handed to the flush queue, so none of them can be reused before the
+> +	 * deferred invalidation is flushed.  In strict mode @queued is false
+> +	 * and the IOVA is freed immediately.
+>   	 */
+> -	dma_iova_free(dev, state);
+> +	__dma_iova_free(dev, state, &iotlb_gather);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_iova_destroy);
+>   
 
