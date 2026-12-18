@@ -1,81 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598204;
-	b=tTNnnhLl9e5kRCL/KufvoWtDITTl+/Nii44+pUUo0RgUUDC3mKVKWbgdcWE+4Pi36VRv
-	 tBMC1zI2hg8fbjSLm9+Mo6mCEjOs+mgOpKNo/zQkjMzP4jOWjmn7SxB4B5hQxzM0cGXu1
-	 rMvZjlJVegualbmhlv+t7P4LOFNGx1ciWqyqVnqGyLlchfcrqYSSsfoS8SgE26PmYnBon
-	 jykvyQ/A1cgFDVj+96cZaAkysS4TX6W4DOBcV+G0v516umyT0H6IlRcyQUdIbWFYgq/OG
-	 q/f9FwedSuqL5dWngkFqhtDbheg5FI5gX7egKrS7y3Wmb14fgS4v/B8uvrPdAWegBMQ==
+	t=1797599089;
+	b=T5ZCu2YnbQjF/TAC26UX6Qhk4MR0gNfrDasFarl73LuVhR7wBd0aV2yWfPOnLq4vJxaX
+	 CRBWRPLQii52cwMCpZQonlodyc8n+RyejuM+Mvg0L2r2ZH4U4vAiEH67Ga5f2crL3XO/h
+	 M1vAP1mBGJI2b1fy9a7/A8a5uBjnhXMbsEeKMVXumTMs+pEd112sAP/0aJz7M94a/dBGn
+	 1H1zKI3UzVElpo38o8437CxmQmziylU2cnQvJ6PJ+iHw2inCM4l7ZfTDZOyBWPFA+JPzr
+	 T8qyuVlUmhuTAOmj/QDDIk7PYH+w6h5NIlu2srXY+Ch7jwMGIfFYyriacI2ZsAQUY8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598204;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=R1XRzpbyPrnrZmsv0bhrWN8/2vVjJg4iQ1APCdPaEmc=;
-	b=rfSDkQhLurrfETiwN+70xSgBCzmFfPK5Ww1dz78HliQFL0uPwYoaVXcTmLZZbTTpeiy0
-	 xYXZ8FF8anO2+6IQpwEavVfrmqfV22bLTKT2OQLO1HjjB4TK0QowCdjU9wEI9yYrrsjXu
-	 A6SLOgR965Emw1KBBPhHwCi/3t/oa7EQRA6VeprMFOFuGDk2DKs9RyhLfY9r3iTusQ3Hf
-	 g652Tkt2zW+IZGhskJtWJ/C39x6jU0xjDWRjRHy0DSavWZdkVrmv29hsGND8GDJvybMzQ
-	 n81oaRFyuLMetL+DAwa/vElUSuKzTv/GrGxENKmLYvjYlWGIUPOjKnHuSgAfwyv4MMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599089;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wSYW/5sYRNYlufwuQ3eeF7mnHU1ZUc7N3iwG7rGRU+A=;
+	b=XAqynwhEhMkWQ0VPvVcRn4+9xDUDrjJi/NWJ6cqiN8Q6yAX0VoeSyoiQyR+ilPfODWqN
+	 v51IVbiiPhoi1DhcR1sEIntcVLwbhEB6vKNoV1uItcePaTOKUyW8sgZl6+CDEqRribklt
+	 9OHjP93Stx9bjQZEKMPkMmuHlcu/VslvJeU8ZHMTiZG0A+MUnT0oPNqaovBidg0tCH4Fe
+	 LeMZg1FH2aJgo11SpxpnHt1paIVUY7xfQxWVlAQ+Q9RCxHyBAqPiRToyAxkFtopT4k692
+	 iD74pYlIN9kXp+te9idRQgZvglu9nvGj/y2GAblNI8gkar+cIYzZvvTMKWWN7hQoRgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="kD5Rvqh/";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpPbSzmq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40634606A6AC;
-	Fri, 18 Dec 2026 12:50:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40634606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2D234606A696;
+	Fri, 18 Dec 2026 13:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kD5Rvqh/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797598202; x=1829134202;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=R1XRzpbyPrnrZmsv0bhrWN8/2vVjJg4iQ1APCdPaEmc=;
-  b=kD5Rvqh/WNX/PGYLoO6xioLz6W2I9hyoSJ9W8eWAIIjKapAI+rZsoBPq
-   ywPevul2DWVXsIN1IE++9/+w0hfCFH6BDseRUvVujIszkt9emOSdriS5H
-   /DTF6uOtQk4mMUb0pnNyG73CW11aL0QhOf6Ay1wwEgXS/Rk+pSW4prcJF
-   vi9Q0UD+KWefw5s0plFY6Tao7MwUSe57NHoj2H2Jw0pjG3EZHM15kLb0x
-   6kfVqb0JP2bhcAkX0S2R4PMKxhanglmgU/3oBWreBrBrotCDQ7luSeoeI
-   6sKLXm3CRR66Put9o0cJCiyOyLYwa4NIOIIntY4Eo6sKjSY1LCIqmcwKj
-   g==;
-X-CSE-ConnectionGUID: 23xJRFAlRAy9KuQu+uJ/Wg==
-X-CSE-MsgGUID: ptzoEKXJSP2sWpSmHFIPcw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6661369"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6661369"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:50:02 -0800
-X-CSE-ConnectionGUID: 28NPKv7LRAmPizKDtRDaVQ==
-X-CSE-MsgGUID: 8bt/bf0nQdOtqtWGNApOcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19641309"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 18 Dec 2026 04:50:00 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeXPK-000000004cD-08nA;
-	Fri, 18 Dec 2026 12:49:58 +0000
-Date: Fri, 18 Dec 2026 13:49:54 +0100
-From: kernel test robot <lkp@intel.com>
-To: Roman Stingler <roman.stingler@gmail.com>,
-	Joerg Roedel <joro@8bytes.org>, iommu@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Robin Murphy <robin.murphy@arm.com>,
-	Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org,
-	Roman Stingler <roman.stingler@gmail.com>
-Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in
- dma_iova_destroy()
-Message-ID: <20261218134006.bt6ZQZAL-lkp@intel.com>
-References: <20261217212441.12268-1-roman.stingler@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpPbSzmq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55BF91F000DE;
+	Fri, 18 Dec 2026 13:04:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599088;
+	bh=wSYW/5sYRNYlufwuQ3eeF7mnHU1ZUc7N3iwG7rGRU+A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WpPbSzmqoPZm1FBo+3voKkhH7ObUOJOwC3LHxgEHBFATfoS0dnnUG/1vwYnvI8DMx
+	 EnA91OeuLoM3OUOpSwfs6wIsm5o8NV0MFSi+5v+4jpwHKaYz5KljiMaUNQ0AZHjCIb
+	 T3BXLi1eoOq+Q3f2rUSwER7ACFbMTLpreygxtZTxvZ1eQMJ1O1D8RHNjAhrjlPwC1r
+	 IfeUU5Xrg5ADrUWCz9z9kz/3tXMcNVaXAtVzX+346kOwJ/rkeq+4B3V5Mb7h4X/69U
+	 Z/gW/toEFm32bZQ6XIQUFdSOvdLN7r9B0WHS2yQAwZDxpXhY1QGNaQmzxxBv5r6pzY
+	 /5t5MVEI1pZrg==
+Date: Fri, 18 Dec 2026 14:04:44 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v3 01/23] soc: qcom: socinfo: Add SoC ID for SM7550
+Message-ID: <4xqcpe2i2hdzdo7cjgg6mspvrufc274s2i4hwa47tfd2nvq4l3@tajycms2b2t2>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-1-33971f121835@inferno0230.in>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -87,41 +78,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217212441.12268-1-roman.stingler@gmail.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-1-33971f121835@inferno0230.in>
 
-Hi Roman,
+On Fri, Dec 18, 2026 at 12:24:58PM +0000, Aditya Choudhury wrote:
+> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
+> 
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on linus/master]
-[also build test WARNING on v7.4-rc7]
-[cannot apply to next-20261217]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Roman-Stingler/iommu-dma-honor-lazy-TLB-invalidation-in-dma_iova_destroy/20261217-222441
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261217212441.12268-1-roman.stingler%40gmail.com
-patch subject: [PATCH] iommu/dma: honor lazy TLB invalidation in dma_iova_destroy()
-config: arm64-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218134006.bt6ZQZAL-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 11.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218134006.bt6ZQZAL-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218134006.bt6ZQZAL-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/iommu/dma-iommu.c:1873 function parameter 'gather' not described in '__dma_iova_free'
->> Warning: drivers/iommu/dma-iommu.c:1873 expecting prototype for dma_iova_free(). Prototype was for __dma_iova_free() instead
->> Warning: drivers/iommu/dma-iommu.c:2120 function parameter 'defer' not described in '__dma_iova_unlink'
->> Warning: drivers/iommu/dma-iommu.c:2120 function parameter 'iotlb_gather' not described in '__dma_iova_unlink'
->> Warning: drivers/iommu/dma-iommu.c:2120 expecting prototype for dma_iova_unlink(). Prototype was for __dma_iova_unlink() instead
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
