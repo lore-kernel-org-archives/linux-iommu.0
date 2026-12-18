@@ -1,70 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.201.172.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554598;
-	b=XMMDcrTsP3245DpMDBru8YTAPWnBXlS2g9EESP1QLJTqonUa8cF1Ip/FQlne1CicWlMM
-	 7o2wXjLzqH8xdVftIBGvxUOxWreViszuoiaqnCPTClbXe6y0g7lMWfE+IHQs2J/0Mxzmv
-	 5H/bBj8FVUjYvpeCrLXfO1LsqxuPiiKW4O2UIHcj94UM05RpykhYyz30AB9OvTkJ99Iz+
-	 Ei83RTtFeCjFzebivcxW9tYKRmV8yLAaWGpRzBOOzYYUj5AvvPTC3ky1y2P+VNJ5Y4Q0p
-	 miHvweGVXS9ipl+K8GcYPR8cfNecxjdaND4Sv5AuKcccbe6mKjz+f4yt/hIlSfIZkSQ==
+	t=1797570577;
+	b=v14hBH4BCG7CVse2U9qMzK/3aNA0urcRpjDh8xNit1Pr4B6ZHNsnGZiNUPAkozLL0mXk
+	 3ETez59apOJMYRwOBpH8sK2LXpmi8n5pfrSyCme/THFJ8+OdbGarVYfbKRTUOdTcKS+sw
+	 OhuNBcJZTaCj6JaNPVd8uTrFqK2YWOh1vppxwhjkU5/6krkmP7RRiZYH4Dy5lwXiTeT+M
+	 RbLzxaZaq8UkyXnUiZTnKcOUpYHOM9hj50FPRvd6ycnTdDFIePhCOzU90Uc2QGkFHlO25
+	 89i4jDqe2zEYwQWrDtc8UHSZhqHf2h6ixdqekbsHdVMPwhpOlC3ayrpHoOWP0ltNWLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554598;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-purgate:X-purgate:X-purgate-type:
-	 X-purgate-Ad:X-purgate:X-purgate:X-purgate-size:X-purgate-ID;
-	bh=+Znntm2P4ga47Vp/B40KxHvE+vp01XbeCpph45K71SU=;
-	b=PQNe+XBEvgvkfGR6dftUL1PmGH4xGYz3ds6AAjFu3ilgbNnt0ge9s/GFq8maSHqjqwJG
-	 8V0tNyALjdHR05mQnO5/p45brf+BNUPUQzPj0I1CkUP7WAgxG5JkBKcaiQOEjKQ8gD64x
-	 dnHHwx0z1/9gxVDxaQ4ICXs4KwKHOhtEb3fP5Dvo1Sk8pKETW1tfAT8dizYTDG/30vV+U
-	 BVaVibd22uanqSEqs8A3A3wVVX3h0WCKC4ly1ja5+9CRAHBNJvufp+JMT3yesUpGQPS8d
-	 OkTKN1VLmkT0lDQlaZr+yXAhz2l37Rpf8vMOj6RQj1qRDj1SiF7x+Z0G8akF/sZAEug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570577;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=MZQobM0AslXUnEvK4hh2DgnMDdUK8VvEIO4kZ3zN65k=;
+	b=qGugCXUlmQc8ee7LEuJquRKMeMFzPSq906+6Otxv0dhLUm7iLDJVNRfYzVI7ZqLI1qA+
+	 7UEw7SuyTPvpCU937Obw0xMnvUra2+lDq/EH1EoDNeV3Q3amBJXggEQNCVPcjJDe45c1V
+	 fyrdRt2RLTuWwk2zr27ZxsOJEVhgv3oKW4grn6RxoZhtOPrfgCDoPFea72wtk9J0IcmW1
+	 6atsHGz0xsoW4amiirxqo7dQcM2ESLp9Yvj7DU3pAMn9OLgIlWQyzQMsl0oEitRoa2ABr
+	 6nbEfeGoL/ekuBdDaprfrITbVJ8eUoM3BQm0qdjO611512Lnu3TXoFT3fzag7j7uiqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.de;
-	spf=pass smtp.mailfrom=mail.de;
-	dkim=pass header.d=mail.de header.i=@mail.de header.a=rsa-sha256 header.s=mailde202009 header.b=1fdrj53r;
-	arc=none smtp.remote-ip=62.201.172.57
-Received: from shout11.mail.de (shout11.mail.de [62.201.172.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ABF606A32D;
-	Fri, 18 Dec 2026 00:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ABF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.de
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=pz0hYgNu;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DFC2606A336
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 05:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFC2606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mail.de header.i=@mail.de header.a=rsa-sha256 header.s=mailde202009 header.b=1fdrj53r
-Received: from shout02.mail.de (unknown [10.0.120.222])
-	by shout11.mail.de (Postfix) with ESMTPS id 8483524072F;
-	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
-Received: from postfix02.mail.de (postfix02.bt.mail.de [10.0.121.126])
-	by shout02.mail.de (Postfix) with ESMTP id 6383A2415AC;
-	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mail.de;
-	s=mailde202009; t=1797554590;
-	bh=FKkFjSOhbWlpK43HNjOZQCF2g5vY95r44wxFe1Jv2ag=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:CC:Subject:Reply-To;
-	b=1fdrj53r/pCcSuJ+FwMFAoNE5BpLme5aUpDSkQb02h+lW+Mem3/AUKklbbnWQ3Qvk
-	 Lw4HASAVyGSjECaQz5UxM0c1f2X3lR4op+epN3x+gEJnBjI9vZ/DdECCeMLLuXx/2j
-	 l8yJ3NLkIPsN8VIRf6ax4XFf1BG6KV6fklAbZfHpSGajMGYA+0LrL6tNZC5a/nG7ET
-	 2NQ2bvQHgboQCF3QHLV4Rs1ZgU42tp74aaK0KCPnMmJapQk2+xC9fBOO3sPGUth0Gu
-	 jSXVc+jOGQF2nE7WUZiC589GSVUqSkWiAZifBD7x3YkbwTdd0ij/6OWQY1du1SvxYV
-	 u1JhJ0TkgY66w==
-Received: from smtp01.mail.de (smtp01.bt.mail.de [10.0.121.211])
-	by postfix02.mail.de (Postfix) with ESMTP id 3EC992405B5;
-	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp01.mail.de (Postfix) with ESMTPSA id 718A12406ED;
-	Fri, 18 Dec 2026 01:43:05 +0100 (CET)
-From: Thies Jahn <thiesjhv2@mail.de>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
-Cc: Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH] iommu/apple-dart: Reject stream IDs beyond the DART's stream count
-Date: Fri, 18 Dec 2026 01:42:55 +0100
-Message-ID: <179755457550.600.6748837817657374460@mail.de>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=pz0hYgNu
+Received: from localhost (unknown [4.194.122.136])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3C92520B716A;
+	Thu, 17 Dec 2026 21:09:30 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3C92520B716A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797570575;
+	bh=MZQobM0AslXUnEvK4hh2DgnMDdUK8VvEIO4kZ3zN65k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=pz0hYgNuFKTBM88EokCi2EVIMJivxZj0vHzXK32Ul/HMDejEW1L+OTYlO6gzy5emv
+	 Dwha3cA0dtgGC6HoHJjf44uN5fbQT4RjPZAn0boLl669w4CYrVdeHkiPRURq6aBle6
+	 8bOkNCc4jX1nHeSE6hV0wlGXuECLAKrauQUxOWpg=
+Date: Thu, 17 Dec 2026 21:09:26 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Joerg Roedel <joro@8bytes.org>, Will Deacon
+ <will@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>, jroedel@suse.de,
+ mrathor@linux.microsoft.com, Zhang Yu <zhangyu1@linux.microsoft.com>,
+ jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+Message-ID: <20261217210926.000002aa@linux.microsoft.com>
+In-Reply-To: <f8ae550d-593f-4d9f-bfa5-d291208a399c@arm.com>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+	<f8ae550d-593f-4d9f-bfa5-d291208a399c@arm.com>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -74,69 +67,78 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate: clean
-X-purgate: This mail is considered clean (visit http://www.eleven.de for further information)
-X-purgate-type: clean
-X-purgate-Ad: Categorized by eleven eXpurgate (R) https://www.eleven.de
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-purgate-size: 2214
-X-purgate-ID: 154282::1797554590-86D848A6-238B0F71/0/0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Thies Jahn <thiesjhv1@gmail.com>
+Hi Robin,
 
-apple_dart_of_xlate() takes the stream ID from the first "iommus"
-argument and sets it in the per-DART sidmap without checking it against
-dart->num_streams. sidmap holds DART_MAX_STREAMS (256) bits.
+On Tue, 15 Dec 2026 19:14:59 +0000
+Robin Murphy <robin.murphy@arm.com> wrote:
 
-A stream ID between num_streams and 255 is set in sidmap, but the stream
-is never configured because the loops that program TCR and TTBR stop at
-num_streams, so the error goes unnoticed. A stream ID of 256 or more
-makes set_bit() write past sidmap: into the next stream_maps[] entry,
-where it corrupts the dart pointer that for_each_stream_map() later
-dereferences, or past the end of the kzalloc'ed apple_dart_master_cfg
-for the last entry.
+> On 2026-12-14 9:58 pm, Jacob Pan wrote:
+> > For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
+> > transition to DMA-FQ should be prohibited. Otherwise, it may cause
+> > null pointer dereference when flush queue is used w/o driver
+> > provided flush_iotlb_all(). One example is the hyperv pv iommu
+> > driver that implements hypercall based map/unmap ops without direct
+> > IOTLB flush control.
+> > 
+> > Fixes: a4fdd9762272 ("iommu: Use flush queue capability")  
+> 
+> Hmm, I'm struggling to see how that commit affected this path at all?
+> If anything this assumption might go all the way back to
+> 452e69b58c28...
+> 
+My thinking was that a4fdd9762272 could have addressed both init and
+sysfs path (missed), in that sense it is incomplete, thus "Fixes".
 
-Only a broken device tree can trigger this, but it should fail cleanly.
-Return -EINVAL for stream IDs that the DART does not have.
+452e69b58c28 introduced the special DMA to DMA-FQ shortcut transition
+but does not prevent identity to DMA-FQ transition. But this patch is
+trying to address all sysfs transitions to DMA-FQ.
 
-Tested with a userspace harness that compiles apple_dart_of_xlate()
-unchanged from the tree under AddressSanitizer: stream ID 16 on a
-16-stream DART was accepted and ignored, 256 left stream_maps[1].dart
-set to 0x1, and on the third DART set_bit() overflowed the heap
-allocation. With this change all three return -EINVAL and valid IDs
-are unaffected. Not tested on hardware.
+> > Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> > ---
+> >   drivers/iommu/dma-iommu.c | 11 ++++++++---
+> >   drivers/iommu/dma-iommu.h |  5 +++--
+> >   drivers/iommu/iommu.c     |  4 +++-
+> >   3 files changed, 14 insertions(+), 6 deletions(-)
+> > 
+> > diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> > index 78742aeba932..868f85d120f9 100644
+> > --- a/drivers/iommu/dma-iommu.c
+> > +++ b/drivers/iommu/dma-iommu.c
+> > @@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
+> >   static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
+> >   bool iommu_dma_forcedac __read_mostly;
+> >   
+> > +static bool iommu_domain_supports_fq(struct device *dev,
+> > +				     struct iommu_domain *domain);
+> > +
+> >   static int __init iommu_dma_forcedac_setup(char *str)
+> >   {
+> >   	int ret = kstrtobool(str, &iommu_dma_forcedac);
+> > @@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct
+> > iommu_dma_cookie *cookie) }
+> >   
+> >   /* sysfs updates are serialised by the mutex of the group owning
+> > @domain */ -int iommu_dma_init_fq(struct iommu_domain *domain)
+> > +int iommu_dma_init_fq(struct iommu_domain *domain, struct device
+> > *dev) {
+> >   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+> >   	int rc;
+> >   
+> > +	if (!iommu_domain_supports_fq(dev, domain))  
+> 
+> Just check domain->ops->flush_iotlb_all - that's the thing we
+> actually depend on, and it was always the intent that even if a
+> driver doesn't think flush queues are worthwhile by default, the user
+> would still be able to try them out via sysfs to check any
+> performance difference.
+But some drivers could have ops->flush_iotlb_all but don't want to use
+it for certain devices. The cap check is per device,
+device_iommu_capable() 
 
-The bug was found, and the fix and this message were written, by an AI
-coding agent (Claude) that I run; I reviewed the result and take
-responsibility for it.
-
-Fixes: 46d1fb072e76 ("iommu/dart: Add DART iommu driver")
-Signed-off-by: Thies Jahn <thiesjhv1@gmail.com>
----
- drivers/iommu/apple-dart.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
-index d8302128b465..fa095d8ab399 100644
---- a/drivers/iommu/apple-dart.c
-+++ b/drivers/iommu/apple-dart.c
-@@ -824,6 +824,11 @@ static int apple_dart_of_xlate(struct device *dev,
- 		return -EINVAL;
- 
- 	sid = args->args[0];
-+	if (sid >= dart->num_streams) {
-+		dev_err(dev, "Invalid stream ID %u (DART has %u streams)\n",
-+			args->args[0], dart->num_streams);
-+		return -EINVAL;
-+	}
- 
- 	if (args->args_count == 5) {
- 		dma_addr_t length = ((dma_addr_t)args->args[3] << 32) | args->args[4];
-
-base-commit: 426c963dc35117b206c5e74993efa201c8e8db85
--- 
-2.47.3
+e.g. 53f8e9ad7653 for s390.
+ case IOMMU_CAP_DEFERRED_FLUSH:
+		return zdev->pft != PCI_FUNC_TYPE_ISM;
 
