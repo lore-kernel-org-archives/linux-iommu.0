@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601379;
-	b=kBOjY5OinFurlURcbrYw4j1EhsU+91C1hKemYlPP+IHoLBPAmyYYriBy4FGE2QifMuC8
-	 AxSwz4AM4g5aUKE3dhMIqj8ogCJy9nldaIrGVV41jQ10Yv41n3Ex4t0zQC3viZctz2zoe
-	 +tp8vWfF6zC/yMG65B8+xv4pkS2L4Odu1WQNWt+zBv2GRt9tmwCBvc+Fx2IFS+tFIR3z6
-	 V0qEJB1j+lRu3NvFE9NsahXOQsdscOvvrGaYW/BroLc7G4hWRpj3yfRroJeVOSVLyqACS
-	 /0CctXg4xqXP61x6fn0QlIwWeu0zbrhAT2ymDbCPuQbgjT7I7vC1Bw6qlcxi1WO8BMA==
+	t=1797605968;
+	b=v20Qcgjf9Skn8dVS79uoNs+wbt3SHiRiObjEiyzqWMu6O41Tzn9qNGNcp4QL9nb98YFR
+	 gIrRpO9XPAqKqZoq7cirALf+In+OYoQ0wTJxobZbHLQt8gQPi9HWT9z++odFz0ggXZYeu
+	 rfFuO4IXsqXRfxPQvJQlek/4OAPVpZ7HdL0LYtcsM4h53TA5dvG2QYNm+2IOl860zHcfl
+	 tIT5hX6HmVxV9cd4yUdV0wt6acJwnOPQAX96SYGzDzRKBSTeigYmAH+6AAxaNIqIeacy3
+	 pahRrAjft8YWkJ59NRgXQn3lZLIL+UGnImJ0ULhLiIc04YbSHC5xRIJpfOpx7N0ixqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605968;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8LIsCQXOdhfHSAmqELksC5agNCnauFNHYc43kO+5M2U=;
-	b=V2sREr+A5qkY/PMdFlkfmbRHEX2Hiv3wrpYZHhp8Pokh8Da/pnHIwGrKQNg/b6339HUA
-	 B4qs3CsrhOqMSmZwxRey/WWQlDluWyst5JzqaS24aIwl7J0onaS3fTztrXwjsdM8fR15I
-	 miYriwa2mXxDtYYDMCkNko0oZG4GyeKgAAJW2E9cXNkf6n9lj0RBK6SSmKfPRKzjVLqnf
-	 VVZaJbBe3rjOm8oEMpcpUaP5sbsolGTkBw3geAh6E0IguSDNB/Zx2wpmfuvukklUb+Qe/
-	 dlTia/yZyMsF6hsh/sv9OG3D05Gu5fj6g6ssmisg/vTNrQP6KL8Qy10EXFlJprA0Scg==
+	bh=BXNmetsPXakIM4eEaBmMwqFmYwWt4JTRaZHlwr1RNjM=;
+	b=gwlSK3FJoEI/bWRS5bbLfsn95nbt7Xjtau6n7b0TxkbBqNE9bTf9aJrFtFe/oX9acf8Z
+	 obiBkI69yWG2827T0ddQt87lhsaYKWUHeTaPGMXzvmF/mYSvjr2DqeM4C8EP2H214JHU8
+	 /bllqzg7mT7AQTcAEt6evvwSOACVQbBY48y1bOE43D9f5bdHoqy5YBgWM9MdN5xcL6DWC
+	 jXY3/XuTkrwHTFKsGnDtoEmD+iqwtbm5Sjdl+pdjsrLf+hu7MOqhdvIVX/u6xQeoMjxgU
+	 mNxdX4KnmZ8cJGno02q5EO6rHe96+5iog3MRf/Ue14/le7vkH4o+KCyiatGAZWXg5lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDdfxGc1;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PRvg8dxm;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA1D606A331
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA1D606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E91606A32D
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 14:59:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E91606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDdfxGc1
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so520717f8f.0
-        for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 05:42:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601377; x=1798206177; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8LIsCQXOdhfHSAmqELksC5agNCnauFNHYc43kO+5M2U=;
-        b=uDdfxGc1TZCNIK/vmEUr68QApVkz6UGnDvANkWXMca/m3k8w8TaL14djqh9yISeFYw
-         KFK8aB/p6/yeNhRMjzgGYgreipT4J0qDaFX1HJ758CBq/FaldsGcYEDfzcU8AMhhFdB0
-         bvoKO4Ah7c/rMSYEqejtYvDwLpvx/QNh3OEwc2HkJ0lf+Lmka5BnmgxqTD/zTtYgDxFA
-         xI4zEhWvef3cgTOPxYMttzpJ7eiMdL1mwBMCBxBlMP9H7vEL/LH23SZfHXq0Bl4Prgnj
-         EZ6OGrkIFnt2If9xkJT/RuW66uDbg44oNTVicCsN0V9nZ7lphBZiI/TOqXplQnRXZXI/
-         bl3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601377; x=1798206177;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8LIsCQXOdhfHSAmqELksC5agNCnauFNHYc43kO+5M2U=;
-        b=bRSjbpEZonUMwc9lgzQEwW4RfzG9+sUb2hZylQiTSZaKu01rd2iBGEWQptB+M2AEuM
-         DYphmLz9+uWzPFDFzLxoNMs40H8mnaQX72baKSXyYF0a/BfIbN8Lco++akdD1ONhxKzx
-         EtQcsYMbG047GeGMWzu0+Ymebgm8WeL+PQKIfPENFRlNn/ftkWha7JTGzw/2Yhnq3IAf
-         4iarNVVr+MQ01TgTpidS1AzcBefxxgYSv/CU0kvHFxCEWuIXyyPQZB0Nfz43r7INPok9
-         uGZVrQAPf4mpAC47PPyU1HDT46HxvK+G9EYyPxSGujOn1qQQIjdvwadXX23wpsuP7YYp
-         JsrQ==
-X-Gm-Message-State: AB4q+uFuEgm76uhkSqQKZOpfLfgrrC85Mv7gzK1TFLaim7lDuQEPbe2C
-	e+4UElUrENI5nFWPNQg9wAy7R20eyX9Hk0fOYJy/1pBEQm/3Xw16xkuI
-X-Gm-Gg: AZFdTZejMLBJ9u8+84beqgh/dmPMiR3AKScGDN41ON80jBYY2Q7xlLXtYDypgTyCA+l
-	Q5Qo9wrFsk3V9aqkfSRrpqirHAcZP+edDg26dKMcHqqy/bIGxH8Zwm+BnZiL/9/ae6rstHUMjLn
-	86zYlJZn5vDGlmGq1Yhj4VrWwsqN1LTQE5KMnHPIZS9qnzPAxU0Ast4YWhBlrsjWeSGYNulbFuT
-	G4ab3SbhFDzPXG8tHoIk8Mss5O3lQJzsEa/OrHkV1VNLbAio5bRe7YzrChwkIBGFXSfjWuZHQJP
-	Cqo0U/9bS0w30megoR9nF7/KJejR5arMBSpHL42sTGhM5+UYaEp1+CCGa6sHULvDvsgyoQc2wPJ
-	f1ZylzSwySgyV/06Hhe0oKKC8nowAgP/Gz4dmXYv98KgupocvOMkze0GGeuwAtLpev8vNZ4NQMs
-	hfuFm2u1pfe2eqItd/E0Z7MmZZCqlfY/+S2+O6KoC4h0zhcB5Ae7lwOk9pY42kjwRwDVeggE3cL
-	bvd+/wJIMkAmzb8QSIUWQz+myby/x8GzKm6O/K9eD92AVsd2FftTWxW/LUJYAZlqdLUB+TYD+VP
-	U4jr6IqTPUr19+upeWe5ofaeQlbFQ8evUT/e86u6fGdDm+tNeMf/DLq2Z9FbB0FuMixM2zmaic1
-	yk3KQ
-X-Received: by 2002:a5d:64c3:0:b0:4ea:3377:7c98 with SMTP id ffacd0b85a97d-4ec1de5cb07mr10109009f8f.31.1797601376949;
-        Fri, 18 Dec 2026 05:42:56 -0800 (PST)
-Received: from roman (213-225-8-27.nat.highway.a1.net. [213.225.8.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm10468968f8f.56.2026.12.18.05.42.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:42:56 -0800 (PST)
-From: Roman Stingler <roman.stingler@gmail.com>
-To: Robin Murphy <robin.murphy@arm.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PRvg8dxm
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797605956; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=BXNmetsPXakIM4eEaBmMwqFmYwWt4JTRaZHlwr1RNjM=;
+	b=PRvg8dxmC856JdaQO7WuZVHz0GYnxFuwR8OIfvg+2QVj83dAGf3WRbb5B8+R8AjBZxyPmdOiMHXhysa4EcloX/ylLVGZ8b3XsiyVjGlKWS74J6unvOZXuvmGyOWfpyDWZU3Lyo7CXBV10SXz5PAs4hrxfSak0W2TXl4w6YDjA+c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeoAPO_1797605944;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHeoAPO_1797605944 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 22:59:15 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
 Cc: iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>
-Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in dma_iova_destroy()
-Date: Fri, 18 Dec 2026 14:42:49 +0100
-Message-ID: <20261218134249.11813-1-roman.stingler@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1cd58bdd-88f1-4838-b78c-37972f8b5624@arm.com>
-References: <1cd58bdd-88f1-4838-b78c-37972f8b5624@arm.com>
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Subject: [PATCH 0/2] iommu/amd: Fix log IRQ disable and stale GA log status
+Date: Fri, 18 Dec 2026 22:58:32 +0800
+Message-ID: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -102,22 +66,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Robin,
+The AMD IOMMU log interrupt status bits (EvtInt, PPRInt, GAInt) gate
+MSIs on 0->1 edges. Two problems in the current log handling can
+silence a log permanently:
 
-Thanks, I missed Marek's series, my patch was an independent duplicate of
-the same fix, so no need to take it. a0aa8306adbb it is.
+1. amd_iommu_handle_irq() clears the status up front and drains the
+   log in an unbounded loop. Under high-rate logging (e.g. AVIC GALog
+   entries for non-running vCPUs), entries arriving mid-drain raise
+   intermediate MSIs that count as unhandled while the previous
+   thread callback is still running; the spurious detector eventually
+   disables the IRQ ("nobody cared"), permanently for a dedicated
+   IntCapXT IRQ. The unbounded loop can also keep the thread running
+   indefinitely under a sustained storm.
 
-FWIW I built 7.3.8 with Marek's v2 on the same Snapdragon X2 Elite laptop
-as my numbers: 128 KiB QD1 4172-4331 MiB/s (clat median 20 us),
-128 KiB QD2/QD4 ~5.9 GiB/s, 512 KiB QD1/2/4 4933/7243/6989 MiB/s,
-1M QD2 7788 MiB/s, same as my patch within noise, and latencies match
-too. One extra data point: 512 KiB requests (the MDTS cap) are 25-29%
-faster than the 128 KiB clamp on this drive once invalidation is lazy.
+2. GAInt and GALOverflow are only cleared by a system reset or an
+   explicit W1C, not by toggling GALogEn. Neither
+   iommu_ga_log_enable() nor the kdump disable path clears them, so a
+   stale GAInt suppresses the first notification edge and a sticky
+   GALOverflow stops log writes without ever raising an MSI, leaving
+   the GA log permanently silent after takeover or kdump.
 
-The kernel-doc smatch warnings kernel test robot reported belong to my
-version only (the kerneldoc comments over renamed helpers), not to
-a0aa8306adbb.
+Patch 1 reworks the handler into bounded batches drained from a tail
+snapshot fixed at entry, keeping the INT bit set for the whole batch
+so no intermediate MSIs are raised, and re-running the thread via
+irq_wake_thread() instead of looping. Overflow bits are cleared only
+by the restart path, which runs in the same pass; if the readback
+still sees overflow, another pass drains and retries the restart.
+The existing ERBT1312 readback is kept.
 
-Happy to add a Tested-by if useful.
+Patch 2 W1Cs GAInt and GALOverflow in iommu_ga_log_enable() and in
+the kdump disable path, matching the clear-before-enable step of the
+overflow restart flow.
 
-Roman
+This series is based on Linus' master tree (7.4-rc7); the exact base
+is recorded in the base-commit tag below. Patch 1 leaves overflow
+clearing entirely to the restart path; neither patch depends on any
+other unmerged series.
+
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+
+Guanghui Feng (2):
+  iommu/amd: Fix spurious IRQ disable from high-rate log MSIs
+  iommu/amd: Clear stale GA log status when enabling the GA log
+
+ drivers/iommu/amd/amd_iommu.h |   2 +-
+ drivers/iommu/amd/init.c      |  24 +++++
+ drivers/iommu/amd/iommu.c     | 166 +++++++++++++++++++++++++++-------
+ drivers/iommu/amd/ppr.c       |  18 +++-
+ 4 files changed, 173 insertions(+), 37 deletions(-)
+
+-- 
+2.43.7
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
