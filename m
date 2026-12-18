@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575627;
-	b=Ub5KzO+VRx9r7kUkOGb1ZzxYGZ4KCq3OrnTX6fgSaT0SfpE4X184Xi8uu9C88cXGje4r
-	 9fjIunaqVnP8GWiJc+KkNDZtpig8X3bKz+idUSFegX5VeghzQk12m65LzSExZApjb5p9N
-	 KRXuUEAKPT3YNc/FJeKYFZzXZy/TR3B6ELlMstxf9cznBsr77uuWtHhqPExcd7DYjlpCw
-	 0PjBJnpwMmx1CEtRaz2iSE1JhPGlqnMdl/wJiHGJvx3VthoL+W0Sd+jkmD4t6sKQD8Duj
-	 ELPKXwN+8HQNkwLoHixJsW4vVZMeuMS0Pjj9foP9F2lFJ/N+D2MRkX4VErhoLif2I8Q==
+	t=1797577482;
+	b=AVk2G6fa71lWMjR/UH+V2Ywca8k3OI9q5l2qOIru6hs6FTOG9W+pxfAkyH1tA6a41ASc
+	 U5sVWO0l+00xUHTxAoaBA+2Nas/4wl2yqj4d7awWrq4vg4xbtygIombvC/3eaLVDEyT3N
+	 XxDRLGpa58UX/6sPxnLilihKnDUZuiPo3888LvH3VRDW5M1uuCk02Sy2dHKaibG7+3A+J
+	 9h2lM93Ch8wUPBGoWiIdtSzN5tFlaT97mdmStGnMuJ3qUymA9cBzAcYkSf+P1oRdj7WEe
+	 Oo5wmQesaGnoxT4bYf0N0PQh5clPYoxK/9u7SIAtRqIQt+sBnjAQd65M8O2pzJijl+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577482;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J+Qj451c9MFjg0O0O7HiuznxkqXnhjcI0/ofxmvniZs=;
-	b=XodoaJ9J46fUeE58KavMR/mWXzW/AWlNTwHpEUY3b23Qg4rEZvmr8LTcvfd/yUMVIwaQ
-	 wGMG0uMd8w2H6Gvenlcb6aULyexFJ4m3n19Us3wA6W85xc7iDOSr9iKl45boiIyrOATGD
-	 YFlzQkNBS+6eLoJrUh2h4ajMVELnssmuzsfr7aJF9N086xek+IVOmGSr13wdPNhjBg46C
-	 ipzbPjg9WO8Ju/cDXQNqqC+pMhN9fzqQlYhDoRKfUQl0OGIKlGQ21ADHpg0JmFyWuow58
-	 cEQBDuKMdgKipNXxV1Qs2CDfrdoHn79b3FINMLanu9YD6FhugE+iMCWS0gxWeZi9A4Q==
+	bh=ScUU0f2WK2rW4BP1q/s33qZ2aEqruym23TOjFv222sE=;
+	b=snUIpmbnyRKbwB8m215+kOeFDphVeLD+LPruVgIH8y3YoXMySFtZavk3dzjHKTJXWlQR
+	 +K6VQkxscoa76JIUETDnGNwdkLzrGhquRUI/ZYpLI+2KAZhAyQRG8MksQr3z5ZSv6LUSt
+	 /cZJkXms0aXeF0Dpu8b0/bpBwmAN/ppiE+g65VFRAG9rLifZA8aTZDBd+ac3Cvkh+0rpi
+	 vKvM/25OKe6RVMFhI0jv8DwBdRodga7iQGhHmk27hHrV3pDtW+9fZP2KAembkcuuHqeD1
+	 PAvqHuQeN1Ui7gsQvCi0Jhk9wbwpuNI2yO9YV1b2VgBV3Utc8ixb+laKydrRHxkc3Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8sZr4z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMOZuwng;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C262606A331;
-	Fri, 18 Dec 2026 06:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D54606A338;
+	Fri, 18 Dec 2026 07:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8sZr4z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F8511F000D9;
-	Fri, 18 Dec 2026 06:33:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMOZuwng
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9A91F000D9;
+	Fri, 18 Dec 2026 07:04:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575626;
-	bh=J+Qj451c9MFjg0O0O7HiuznxkqXnhjcI0/ofxmvniZs=;
+	s=k20260515; t=1797577482;
+	bh=ScUU0f2WK2rW4BP1q/s33qZ2aEqruym23TOjFv222sE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jf8sZr4zoOBOj0z8uviVOldjq633X8cJkBytq0kgtvtkuBR+euXyZm2oe6yotfujT
-	 3CR00m4BPxXYlo5fqtmoVoG8Cvymp2Gm44525aEolG0rX8H1nSJCeSx2NPc6dH+kFn
-	 UU8D1rxm9CBv0w0OUL8i9gF7V9e97zbhGapXaZ4p0nAedmE9Z0uB4rmZNjlZfAD/GP
-	 fNh8ew5FeD0m/EUoBCkJWIwx5nr4a8QGn1EJ4aotzT3gIErF8C9FahMriIOYFpgbFz
-	 u7tptQNE+0FtQX+CRQrv5qXNhlYSvrzlGyWc/W5qRDzxWlzwHFZL/I50wD2PjFRLlg
-	 fxjpdQuWy3GxA==
-Date: Fri, 18 Dec 2026 07:33:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Sven Schnelle <svens@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Hendrik Brueckner <brueckner@linux.ibm.com>, 
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] dt-bindings: firmware: ibm,sfa: add yaml
- documentation
-Message-ID: <20261218-sweet-intrepid-millipede-fcc8ad@quoll>
-References: <20261214204250.1165227-1-svens@linux.ibm.com>
- <20261214204250.1165227-3-svens@linux.ibm.com>
+	b=EMOZuwngfyUN+5VVaTc5XiVknnORcoSn3N77rGlg+RxmZ9TUd4+/BWa70a1SH0np6
+	 2q0IXtQPmKsAqMypa4B1QNS9wM/gsSL1UKZHTlfKyMqIsjPh610QLQefKg6qilRmAa
+	 19jkQYId3Zxup7j611JAUJHrYZBETy1bmcW4adv7jkuAoAXL4Ls8tVfdSqYdP9ryLE
+	 ssbRLvOfZ9Qdz61638g/6nZ8uiVPXaTzw0ETMZHZDIMksXXNtmL0lv7jwrf6RwCLYq
+	 TFkvRn2Qg+6W8f2qVwK9bfnssBRAQkw9/fHe/LFFK8tOwFB4wNrcvWaqUYVbiX0eTQ
+	 NGvque94JG6bQ==
+Date: Fri, 18 Dec 2026 09:04:37 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Stuart Summers <stuart.summers@intel.com>
+Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
+	fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
+	matthew.d.roper@intel.com, matthew.brost@intel.com
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261218070437.GF32164@unreal>
+References: <20261216215837.89235-5-stuart.summers@intel.com>
+ <20261216215837.89235-8-stuart.summers@intel.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -65,77 +62,74 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214204250.1165227-3-svens@linux.ibm.com>
+In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
 
-On Mon, Dec 14, 2026 at 09:42:45PM +0100, Sven Schnelle wrote:
-> ARM guests on s390 provide a memory region which can be used to
-> perform cryptographic/compression acceleration. Add the yaml file
-> describing ibm,sfa. Also add the file to MAINTAINERS.
+On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+> with no IOVA allocation or dma_capable() check. A client with a DMA mask
+> narrower than the provider's BAR bus address is handed an address it cannot
+> reach, and silently truncates it.
 > 
-
-A nit, subject: drop second/last, redundant "YAML documentation". The
-"dt-bindings" prefix is already stating that these are
-bindings/YAML/docs.
-See also:
-https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
-
-> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
+> Return DMA_MAPPING_ERROR if the client can't support the address width
+> requested.
+> 
+> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
 > ---
->  .../devicetree/bindings/firmware/ibm,sfa.yaml | 37 +++++++++++++++++++
->  MAINTAINERS                                   |  6 +++
->  2 files changed, 43 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
-> new file mode 100644
-> index 000000000000..9acb334496a8
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
-> @@ -0,0 +1,37 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/firmware/ibm,sfa.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: IBM Platform acceleration for ARM guests
-> +
-> +description:
-> +  A memory region available on s390 in ARM guests used to perform hardware
-> +  acceleration functions.
+>  block/blk-mq-dma.c                | 16 +++++++++++-----
+>  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
+>  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
+>  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
+>  kernel/dma/direct.c               |  6 +++++-
+>  mm/hmm.c                          |  6 +++++-
+>  6 files changed, 58 insertions(+), 14 deletions(-)
 
-Memory region as reserved memory? Then location should be
-reserved-memory dir.
+<...>
+
+> index 873de20a2247..942674d9c058 100644
+> --- a/include/linux/pci-p2pdma.h
+> +++ b/include/linux/pci-p2pdma.h
+> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
+>   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
+>   *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
+>   * @provider:	P2P provider structure
+> + * @dev:	client device performing the DMA
+>   * @paddr:	physical address to map
+> + * @size:	length of the range
+>   *
+>   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> + *
+> + * Such a transfer bypasses IOVA allocation and DMA address translation, so
+> + * nothing else ensures that the provider's bus address fits within the
+> + * client's DMA mask.
+> + *
+> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
+>   */
+>  static inline dma_addr_t
+> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
+> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
+> +			phys_addr_t paddr, size_t size)
+>  {
+> -	return paddr + provider->bus_offset;
+> +	dma_addr_t addr = paddr + provider->bus_offset;
+> +
+> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> +					   dev->bus_dma_limit))
+> +		return DMA_MAPPING_ERROR;
+
+Like everyone else, I agree with the idea. However, I have a feeling that
+this check is in the wrong place. It would be nicer to ensure that the supplied
+paddr is valid/reachable from the start.
+
+This is especially problematic because pci_p2pdma_bus_addr_map() is usually
+called in a loop and may fail on the final iterations, leaving no opportunity
+to fall back to the CPU path.
+
+Thanks
 
 > +
-> +maintainers:
-> +  - Sven Schnelle <svens@linux.ibm.com>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - ibm,sfa-v1.0-cpacf
-> +      - ibm,sfa-v1.0-dfltcc
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    accelerator@0 {
-> +        compatible = "ibm,sfa-v1.0-cpacf";
-> +        reg = <0x0 0x10000>;
+> +	return addr;
+>  }
 
-Odd address at 0.
-
-Best regards,
-Krzysztof
-
+Thanks
