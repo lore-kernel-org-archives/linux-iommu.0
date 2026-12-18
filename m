@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599628;
-	b=IfeersFFK3xMm+6wKexXyY+iH2S53HOG1KaXOTVWM9bIl4zDkg3eoVqq3PvkOoOGE2F/
-	 yXd7gEug3WHJduNLxrfPK/gV9d/zX2FQFKW70atZ1SzuYtqcs01OMaYN0pHXubpS4VLmC
-	 TmuiBCKbKqfG0nx1YoH/X2YF5Vj7kRrP3h++9o1wdzTgM+cevT09Pgn2lb/6AePxGbxIz
-	 mXWauXyOCA3Ns7e6HhSSgJyC5jyDIfth6nPbryscyjyg9WzFlst+09HS3YO/vrOEYdCMD
-	 wVBdtHwFjefRhhlqPySo4CsN6Ggw2iSEu53f5zYgLlRYQSKdNASBKjfgzYuZ/76qGzA==
+	t=1797599824;
+	b=14SiF8lLo17Z3v5RpSZbUoDBzdo/9iqtj/f2mu7Un1DTXaxmsAAxuGuvES6fyFRmA+mi
+	 xobaAvAQiZ49VfgCOukQpxGA05XNzdJaCAISxHIT2fdgi/CF0/uSOgMzuuau2WxNM4k7d
+	 ATEpx8f2/avPTq64+F3NhJN6/cq5sVPWaT20FoQhpkGb2mYNN+uARo3ln40KJKoINzhkK
+	 raGZUwcdaab7t5YhVeT3k7ZMg2DuXjIXdR6Bo9hUbVEBzryatTuhyes0VAXk3mHBTqszS
+	 ZE8QhlvV3iQO2L3+WHkRPkaZCXTX8tx85DEvZjjr32DQUBdmEzQoK8kkv2a1yT1vfqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599628;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4UVVuUmAh/ou0db1BkXHjGDb7cHpLNgfgbbuc2f5JAI=;
-	b=r9hA2yqkEEt+1p6kid7j3OcY17zDwjUTd4PORbO25N3cYfgl0G4ZcyvYV6v+goVgdi3o
-	 AB9kYkhtYUvQtzESpLGcHMuRDFvg7+MqLdj92dfGsqDDtD1vUScmbeCec7K045yi4lvPE
-	 32tHtBmf0yFW1tovhTtFYYgK+oMZ7KpTp9byhVm+SV3LYYeBXqobWH+nNBCx8wnzVl+VQ
-	 Pe8NDJvAg3m0e5xRnM2HuEFBy2vPcPTeZ/WdJLqdIWQR8vCrY/Ja2BCMUxmbmzeMzpgDy
-	 i0VfaY6/RcAQFGfe//UZwpmMlIVuigb2taQHz4z2i0/O8NNYpkAzTyWOikGo0pEzz1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599824;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
+	b=ihRANblhvUCsyc7RJLTzWovdv6l/pI7uGmRF9jhkFUwNZF4unb/YPqM2eed90g8fy7Kh
+	 5FYsVLIjL9gb7Nj1URg7xQeGrRXFeA1VBXwFl5bNanKhRIId/dFZOf9VzM+xwatvL0Q2S
+	 cBV1YsRQY1FX07GvHS91n2pFEGZc5gXdNWvb7r7Wb/wOYdiXl6RTyFhFuZFPB7VWkj3I0
+	 aXa6sPH3WU/cjD5MtP1pHLWGYACx4x98por1v85KtSeivlcMy2ceQv3N/N9XHt7PEDnCN
+	 KVdRoV/3Vt7NP72rslX2J/1+QPtr6Ofv2YMykb92PwwUliRUWp/0prlhodXgU8ETJww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61ADD606A332
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61ADD606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DW2E7Ufj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="a/x4Af/W";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EE2606A332
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EE2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB3F41476;
-	Fri, 18 Dec 2026 05:13:44 -0800 (PST)
-Received: from [10.57.34.167] (unknown [10.57.34.167])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B41233F632;
-	Fri, 18 Dec 2026 05:13:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797599627; bh=A2GzcOcvFd0NPwSrldseGFZkFyTgljTelH8dVBohlvY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=L3mfSuzJyFNXhPuFgNFSaDQ5SPnCm/owNR7OBGN4AR7WPqEqkDr5EQegYCxOkP7VY
-	 srwJAs6L7/6h4ENEt0jXp2c85WA+7vmetphTxaVE1jhrgo9hLdWRb3v2M5hAMBlgoJ
-	 AjsM2q9MjtSstkD5NyRA8+gT85YVvC9VZ9TwbpAg=
-Message-ID: <1cd58bdd-88f1-4838-b78c-37972f8b5624@arm.com>
-Date: Fri, 18 Dec 2026 13:13:44 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DW2E7Ufj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a/x4Af/W
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BICx42B3971973
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:17:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=; b=DW2E7UfjW5Las4I/
+	HTCUkvFr576TXAXD1cQ1bpwwg6uC4inM3wkrScM3fhofJscM9DU1wFFn2rwuv11h
+	rs1v04pQBstgDAzHXU9mEvx6VFGO6sw8zc8FcAdIjnqjkW6/kEnpr84HTnLLTpL6
+	7+V049q8DafDCvXkD4vOLFDMTQNKXGkNjcTPBeDwKPNmhmR6V3FqxihgxjS4bNMo
+	KMWwsTCQkuzDG7R/zwJtJYvVCWW/8qviKUBuSoCKlPWmCykPPBpDoIf1EJZxgCuz
+	ds2KpYAWa2lj5z3DzqP1TWiOBucgKn9glavMDAbBkiLWigU/f3/Dg2D3L3p7jq7v
+	uOqV8Q==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn5ang258-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:17:02 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5c9e0f047a6so133911e0c.3
+        for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 05:17:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797599822; x=1798204622; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
+        b=a/x4Af/W9cwm4cwUL/KC/0mdv3A5DP75WgjXb++uJFutpEZOMWbjaneWdW75N2EEcC
+         4QMO2XO6kulwLd4T0u3QF2sLfcgoFJbw/UHGfaoesS2Lrm5VRis5Xx4pZjwG3vIgrOqs
+         8aAzc8E3aB4GsH92LQLRyJjVkao50XasnXSSnH9/rl7r92UtQJ1doxYcxfb2Nf4mZnbM
+         gNbdFKjJtEj/BgVW6uvVrAzr89GMvluWZHc3odxRNX2XngJPZIsTSDL6jHBK1+Mj4Van
+         U7vzToayrue5vTi+D02HPIyIWiuSDZayI0SnvDR9Sdwoy3GLF9+k/QBcMXGc2fXlPbdD
+         N9kQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797599822; x=1798204622;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
+        b=uR0y4pDexJ588Iq97WuIdDr5EzP2QLZ6TXiCYVZ1gUtnwsou4UHrFJEuhNbc2WhNUU
+         mK8qglwGbk1mdTvLRIqxh5TssI66WBRB9uX7CsfU4LUsJ1c4sBJ8htUIj7nXvgERIJle
+         ec4vYrJqGG+TU3GNU+tSBmrD5hBfaIqSC/IuXdcXwJztaXZTqfGKjTsAokPrWzmXuVtc
+         lPL3KBD6ivmvphPdlCKvVtxe70nrc7C/SZ5scV4uoHJRA9fFGkQcdq6DgjxPzFA7NGQ4
+         lYZTfpSqoJ0V/Rkb8t+b7+p5626BOMD/37Kd7caZXpIcoHEU/y0dNWSDeyzHc0KlSRSL
+         fsuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGPwaOsmRr/J3e5VNq6gxXyBjnYVSqEI1xofj8rkcsogOyDYX2z9mWdCUeeMTizSpV7Yipwug==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFcgz7L6fxjRmYlQZCcS5ou8/1VNHYr+610Na1yHilpg1FqJD24
+	7BIubOQBcx8NgvRcbY96GR+/Pka/YmeCAItOuvkFQp44g++4jGEDLBuEtjNR7Cx1acgk/3KDXDV
+	yIo5faJj7iJvA8st5d3Nl0UtlosIGNgVP2f/aPXmxPDE9vUQ7vcSJL6+N8Q==
+X-Gm-Gg: AZFdTZdiQGGWZ1WAV5KBGb91S5Ooldl6eTbBIcW1KA4jtgS8rCB7cnkyvsU2oKDycjb
+	yIMIvYyQlEAT7UbBhsQgnz7UQkrIDvjjHmVP/VquvrPD+QT95Y2DgDdI2GdaUCeo+XtR7oQWYxB
+	w+scY+bXbi7WzTZi/VQXWE6tpdRrEEH/IkfAg/D7fz2xwAbJy8IJmfWuwgChlzDFy6SngKy9GsD
+	gEVPrWgIN14qbFWRAPUU5eNkMpXjCOeBIqU39wBdM62LLikVXs9sPekHcRz4U+FnsXA7cPmTqOu
+	07MyD8nw8ERYwUvAGtoBf187nLG3d3EYK+yMsrt7xOCfJkPHksznMwoMtx0NoKcExM7oQ3n6iKl
+	TGBAIvIaIVPjEFV9IdkjnSUnf+Ecw2F36LYy5CTxU2s7u2Be88p5yYBfoL1Jgy9vAp6DfXsJu36
+	x5mcP8ZA==
+X-Received: by 2002:a05:6122:e01a:20b0:5f1:cb96:9a1c with SMTP id 71dfb90a1353d-5f1cb969cd2mr633007e0c.2.1797599822077;
+        Fri, 18 Dec 2026 05:17:02 -0800 (PST)
+X-Received: by 2002:a05:6122:e01a:20b0:5f1:cb96:9a1c with SMTP id 71dfb90a1353d-5f1cb969cd2mr632942e0c.2.1797599821507;
+        Fri, 18 Dec 2026 05:17:01 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefe1sm262393666b.54.2026.12.18.05.16.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:17:00 -0800 (PST)
+Message-ID: <abb0f816-c827-4734-92d6-40fe7b28558b@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 14:16:56 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -54,161 +117,111 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in
- dma_iova_destroy()
-To: Roman Stingler <roman.stingler@gmail.com>, Joerg Roedel
- <joro@8bytes.org>, iommu@lists.linux.dev
-Cc: Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v3 22/23] arm64: dts: qcom: Add initial Camano dtsi
+To: Aditya Choudhury <mail@inferno0230.in>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Jassi Brar <jassisinghbrar@gmail.com>,
+        Srinivas Kandagatla
+ <srini@kernel.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Krzysztof Kozlowski
+ <krzk@kernel.org>,
+        Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+        linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+        linux-mmc@vger.kernel.org
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Q4JHcI2a c=1 sm=1 tr=0 ts=6b25324e cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=qMWoSTNsDcoQiBdHuD8A:9 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfXz7SMl9kIAI5C
+ M2X9BF3BkEqZn+df0pLTxba4o5cm0pY0PKVNhLJEexd9AUBtA+IqdxfPuVZ+ZiXTq7iqK7rGUXa
+ QkHUipASIP6ToMSEHj1vr4s3Kk4jMqoEXGpnpcZdtoJYjRAAZ7ghWol8dIShQtEkHxtdssEmQzH
+ DWPLJAdLmIAXoE6CwbkDF5s4wcN6iyqIlZeZYt4gDx6OWBB1eBuLnRbuVfpEeKHSnGR5KfqWQcO
+ WcBuiNN1KuRK0EzRf/Z3QMTHCQP46hINfwvHVEy+VwHEacD0TR0H9suq9j2gFIOEN7SAEQ+vnn+
+ fr0Fq+SUsYqYWPeuIkpQpiuNNfDGvO1smnNcSXa6qy06XM8UuLXuzmdul2JqlrjfZeZ0DjIDCYg
+ AESQV06D9fDo7SnndV1fyoHNwCpYjAB4+3WO5jmAiOlbOKi4IVuSzKnKdmyDzdUBJdYdIkMbbNV
+ aeb4RG0z/v/iCk4vNvQ==
+X-Proofpoint-ORIG-GUID: kEQ87aKN_sL_e0qwDnvEjwUV-PPN-is4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfXx6QZ7CXMHqwP
+ UZrB1dOIMmV23h1OlV/aLl0Ml64/CuUVlS1LbKedFx8AgIahuxssY/o+ua/5w5Tx37H8/GLzpg2
+ 3xWkILq30o7rVu6XlF9XtRQj4E39xIQ=
+X-Proofpoint-GUID: kEQ87aKN_sL_e0qwDnvEjwUV-PPN-is4
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 suspectscore=0
+ priorityscore=1501 malwarescore=0 phishscore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180052
 
-On 2026-12-17 9:24 pm, Roman Stingler wrote:
-> The dma_iova_state API always does a synchronous iommu_iotlb_sync() in
-> dma_iova_unlink(), even when the domain is using DMA-FQ (lazy)
-> invalidation.  Unlike __iommu_dma_unmap(), which sets
-> iotlb_gather.queued from cookie->fq_domain and hands the range and its
-> freelist to queue_iova(), the dma_iova_state path never reaches the
-> flush queue.
+On 12/18/26 1:25 PM, Aditya Choudhury wrote:
+> Add a devicetree description for the Camano SoC.
 > 
-> Every dma_iova_destroy() on a DMA-FQ domain therefore still pays a
-> synchronous TLBI.  On arm-smmu-v3 with a slow CMD_SYNC this is
-> measurable: a 128 KiB NVMe read at QD1 spent ~170 us per I/O in the
-> completion handler, in dma_iova_destroy() -> arm_smmu_iotlb_sync() ->
-> arm_smmu_cmdq_issue_cmdlist(), limiting throughput to ~480 MiB/s while
-> the same device reaches ~4.4 GiB/s once the invalidation is deferred.
-> 
-> Make dma_iova_destroy() use the same path as __iommu_dma_unmap() when
-> the domain is DMA-FQ: set iotlb_gather.queued, skip the synchronous
-> sync, and pass the gather into iommu_dma_free_iova() so queue_iova()
-> defers the invalidation, the IOVA reuse and the freed page-table pages
-> together.  Standalone dma_iova_unlink() stays synchronous because the
-> IOVA remains owned by the caller and cannot be queued there.
-> 
-> Strict-mode behaviour is unchanged.
-> 
-> Tested on a Snapdragon X2 Elite laptop (arm-smmu-v3, PCIe Gen5 NVMe):
-> 128 KiB QD1 read 478 -> 4352 MiB/s, clat median 194 -> 20 us, and a
-> full kernel compile stays AER-clean in DMA-FQ mode.
-
-This is already fixed by a0aa8306adbb ("iommu/dma: restore flush queue 
-use in dma_iova_destroy()") in linux-next.
-
-Thanks,
-Robin.
-
-> Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->   drivers/iommu/dma-iommu.c | 51 ++++++++++++++++++++++++++++++---------
->   1 file changed, 39 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index 78742aeba932..c86d9e7dc79c 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -1869,7 +1869,8 @@ EXPORT_SYMBOL_GPL(dma_iova_try_alloc);
->    * which unlinks all ranges and frees the IOVA space in a single efficient
->    * operation.
->    */
-> -void dma_iova_free(struct device *dev, struct dma_iova_state *state)
-> +static void __dma_iova_free(struct device *dev, struct dma_iova_state *state,
-> +		struct iommu_iotlb_gather *gather)
->   {
->   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
->   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
-> @@ -1878,7 +1879,12 @@ void dma_iova_free(struct device *dev, struct dma_iova_state *state)
->   	size_t size = dma_iova_size(state);
->   
->   	iommu_dma_free_iova(domain, state->addr - iova_start_pad,
-> -			iova_align(iovad, size + iova_start_pad), NULL);
-> +			iova_align(iovad, size + iova_start_pad), gather);
-> +}
-> +
-> +void dma_iova_free(struct device *dev, struct dma_iova_state *state)
-> +{
-> +	__dma_iova_free(dev, state, NULL);
->   }
->   EXPORT_SYMBOL_GPL(dma_iova_free);
->   
-> @@ -2108,16 +2114,16 @@ static void iommu_dma_iova_unlink_range_slow(struct device *dev,
->    *
->    * Unlink a range of IOVA space for the given IOVA state.
->    */
-> -void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
-> +static void __dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
->   		size_t offset, size_t size, enum dma_data_direction dir,
-> -		unsigned long attrs)
-> +		unsigned long attrs, bool defer,
-> +		struct iommu_iotlb_gather *iotlb_gather)
->   {
->   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
->   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
->   	struct iova_domain *iovad = &cookie->iovad;
->   	dma_addr_t addr = state->addr + offset;
->   	size_t iova_start_pad = iova_offset(iovad, addr);
-> -	struct iommu_iotlb_gather iotlb_gather;
->   	size_t unmapped;
->   
->   	if ((state->__size & DMA_IOVA_USE_SWIOTLB) ||
-> @@ -2125,14 +2131,27 @@ void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
->   	     !(attrs & (DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_MMIO))))
->   		iommu_dma_iova_unlink_range_slow(dev, addr, size, dir, attrs);
->   
-> -	iommu_iotlb_gather_init(&iotlb_gather);
-> +	iommu_iotlb_gather_init(iotlb_gather);
-> +	if (defer)
-> +		iotlb_gather->queued = READ_ONCE(cookie->fq_domain);
->   
->   	size = iova_align(iovad, size + iova_start_pad);
->   	addr -= iova_start_pad;
-> -	unmapped = iommu_unmap_fast(domain, addr, size, &iotlb_gather);
-> +	unmapped = iommu_unmap_fast(domain, addr, size, iotlb_gather);
->   	WARN_ON(unmapped != size);
->   
-> -	iommu_iotlb_sync(domain, &iotlb_gather);
-> +	if (!iotlb_gather->queued)
-> +		iommu_iotlb_sync(domain, iotlb_gather);
-> +}
-> +
-> +void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
-> +		size_t offset, size_t size, enum dma_data_direction dir,
-> +		unsigned long attrs)
-> +{
-> +	struct iommu_iotlb_gather iotlb_gather;
-> +
-> +	__dma_iova_unlink(dev, state, offset, size, dir, attrs, false,
-> +			  &iotlb_gather);
->   }
->   EXPORT_SYMBOL_GPL(dma_iova_unlink);
->   
-> @@ -2152,14 +2171,22 @@ void dma_iova_destroy(struct device *dev, struct dma_iova_state *state,
->   		size_t mapped_len, enum dma_data_direction dir,
->   		unsigned long attrs)
->   {
-> +	struct iommu_iotlb_gather iotlb_gather;
-> +
->   	if (mapped_len)
-> -		dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs);
-> +		__dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs, true,
-> +				  &iotlb_gather);
-> +	else
-> +		iommu_iotlb_gather_init(&iotlb_gather);
->   
->   	/*
-> -	 * We can be here if the first call to dma_iova_link() failed and
-> -	 * there is nothing to unlink, so let's be more clear.
-> +	 * With DMA-FQ (lazy) invalidation the unmapped range, the freed page
-> +	 * table pages in @iotlb_gather.freelist and the IOVA range itself are
-> +	 * handed to the flush queue, so none of them can be reused before the
-> +	 * deferred invalidation is flushed.  In strict mode @queued is false
-> +	 * and the IOVA is freed immediately.
->   	 */
-> -	dma_iova_free(dev, state);
-> +	__dma_iova_free(dev, state, &iotlb_gather);
->   }
->   EXPORT_SYMBOL_GPL(dma_iova_destroy);
->   
 
+[...]
+
+> +		tsens0: thermal-sensor@c271000 {
+> +			compatible = "qcom,camano-tsens", "qcom,tsens-v2";
+> +			reg = <0 0x0c271000 0 0x1000>,
+> +			      <0 0x0c222000 0 0x1000>;
+> +			interrupts = <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH 0>,
+> +				     <GIC_SPI 640 IRQ_TYPE_LEVEL_HIGH 0>;
+
+Sashiko suggests we should wire these up to the wakeup-capable
+PDC interrupts: 26 for tsens0 uplow and 27 for tsens1 uplow
+
+> +			interrupt-names = "uplow", "critical";
+> +			#thermal-sensor-cells = <1>;
+> +			#qcom,sensors = <16>;
+> +		};
+> +
+> +		tsens1: thermal-sensor@c272000 {
+> +			compatible = "qcom,camano-tsens", "qcom,tsens-v2";
+> +			reg = <0 0x0c272000 0 0x1000>,
+> +			      <0 0x0c223000 0 0x1000>;
+
+Please use '0x0' instead of '0' for reg
+
+With that:
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
