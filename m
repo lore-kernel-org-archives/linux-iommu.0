@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797599227;
-	b=3jbvQ2eZJcE2SSOtCPEuzpi8V9e/3506/w0rBK6l8ZmHvY99XAI9YjFmBNxAc/V9zx6u
-	 Oi0xo1MThISlF28O8Cu1bruuSL2fTm1Bqm8QmHn1QfS6NZD18cc2sOQ1kq2Gf0YPCUG8N
-	 7YyQwobb8PCZL2g4OQnxNE9W9LCUS2vm+ZKXE4+AugyUtixTwNiW3k6eIxF43zP2XJFtM
-	 UfryaCHUUSsolX3h8e/qRZ46ZTiQX9n3x8Ekv7sIeBn7H+XzYQQVEhnZMTYoQU5p+PRFD
-	 Oa82sgLovZ50VVKOCELbGsCuVrApRBhZsdUXAL1k6b9eQSRv7iqLpgCBUWH/PfrmgFA==
+	b=uWUvAQ+TpxvpQEuBIeI7iJAWTU06OTbXrlQAbVgF8e57aBw1pbV1KTPciGWPVH4gbTWx
+	 1RN+k6QWbu5zCwwqmFAGA8fg6J4FtZ+Ppxzy1+V117pznS4N8mj7MdcXyhJgbWB4WzYxz
+	 Ts9L4cCJH44jjuqP3AJavwsUwi3rqYU+Qep0EGVTd+KvgyliD+UDMEAoP66EqVn0EqwIu
+	 bfuwHc17ynZ1BF/EG0NiCUeMAILjta2Svs9C25pfNRBmAFkq79rfR5vCe9uihP8kBmRhq
+	 lMPf17ptdW7ZrQw2YX2zpVy3AgJA92kbOyRZ+QNeh8yP00st5hFMFd0SGStGfAZVi9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797599227;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pWCMFfKkcbzYaXXcR2F65d4QhfQ0i5GD+VA4Kv+nwZA=;
-	b=aFacgMULFz6lVyyBTL2riUh4ayyqKnW+m9873z4K2pidYnVIztcMYrBazdwKCYD2q5mL
-	 vEWmTnRmPSDs6qv3hH8CLQxI+RfWQ3aZLlPvpVjZbVWkxnnM2958H2VLPI0i993zUqOIT
-	 GJXy3ysvT2n0KAO6QdkAhjzablO5cIzZrgpdundZBD5gOzw1UVJTNyuzX83bN5vHrXHC5
-	 0uAbTDitZ5OEoKwrmHrfLMqISE9OHrlxLAKMvSRGandzYOhjQpNWB3CnXLp+1kl3ZCzV8
-	 pRLL4zE65yQblR8wgGmoSeJI2asHNn+xsqxQHL/zGsNkYAtZfx5rWrKJvinqthks/qQ==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=N1gycd3AqrZbt827wOWr/DuJjILhIX9OzvQ5mYpfgm8=;
+	b=VyJlr30rGVqPpTB3D/qWLd1PW7QNfSjCII1WFU5L3AEQA+x/SQeJm3Cx+T60AdFf7RXS
+	 5Xkqhq6bT7cCrIBiWTWzYEigOtKjNlxAlpUe5G0xWfE8AQmso22+nHznzanJ6JxsF+2MC
+	 G8lrqGakIhu4+ld9ItAtAAKn4cqPzKDed9z8nrerxnMwCgVM4O8xMseyVqlTxpWyiE8pt
+	 BznJLVuCnP0D7BSKxW2E4Y6U0lum1zGSes4vyV4mW3E28CBjDRLllpLOouM1OrfwLgl6c
+	 q96SK0acMaCen6Ry5npmAE5Ck5lmYqu57Ol20quuVK22ro3wCGqNd0bzTpSQsC/YoyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MIncNF2x;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E6AB606A32F
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 13:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6AB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvwSSPuw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CF4DA606A692;
+	Fri, 18 Dec 2026 13:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MIncNF2x
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4FAF22F;
-	Fri, 18 Dec 2026 05:06:54 -0800 (PST)
-Received: from [10.57.34.167] (unknown [10.57.34.167])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9893F3F632;
-	Fri, 18 Dec 2026 05:06:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797599217; bh=tlXUgR23R9Ep+kcxAScoIBlKyB+E1vR/TTSWnM+UDk4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=MIncNF2xzrRF4cKGdq73G/5/NKHyD+SH5On5BuMmJCn0Xn8lQqHxatauHRaVwhGgr
-	 rT9pB9sn+g63tQWBm49126G/4qBvp8Fx/JRBFovoaNOQaulZKQNgW7jZiv8u8T/xco
-	 YirE8hnM5IjXooAt/jTv+bNPqCtqIqGKE8XjKw8w=
-Message-ID: <7ecde5a5-692d-4036-b738-db3ed84db910@arm.com>
-Date: Fri, 18 Dec 2026 13:06:47 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvwSSPuw
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7DE2B1F000DD;
+	Fri, 18 Dec 2026 13:07:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599227;
+	bh=N1gycd3AqrZbt827wOWr/DuJjILhIX9OzvQ5mYpfgm8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IvwSSPuw3bgLP06I+fuxvXhTzlXlI1WGISkSeRBFKmNmh+QtPdQLEOWHOqDQEh56K
+	 /BbgwCqzmxskiVl4KKMWD8uDIoEfG8x+xeWw9C4KMRrG5uU6GC+YREknyqg5iwC3ka
+	 1UebvfV0kx/8smOmLOpkCsQEHwSW88DxeBWEzNKfO4Uz5FK/fS9qjI9nN1WHEaQnrj
+	 de+7+MqpFS2NlB8nQqO078Sj1bD68zHlQoumVPjk/9qOpxeCm6nW+yo5SAY+JSVaqI
+	 XmXEhxeeqRCqiVdwR26zyn/n/7fh3YAtPtEgAWT7A340GplGKd1fvn7qZPuQ/j90/M
+	 MGF4RM20QJXpA==
+Date: Fri, 18 Dec 2026 14:07:03 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 09/23] dt-bindings: thermal: qcom-tsens: document the
+ Camano Temperature Sensor
+Message-ID: <dheg76nhoq732drucbdgirf7zppkywyiwsjy3mgkujmiyx6akd@j5vn2rvpxemq>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-9-33971f121835@inferno0230.in>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,129 +76,15 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
- transition
-To: Jacob Pan <jacob.pan@linux.microsoft.com>
-Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- linux-kernel@vger.kernel.org, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>,
- jroedel@suse.de, mrathor@linux.microsoft.com,
- Zhang Yu <zhangyu1@linux.microsoft.com>
-References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
- <f8ae550d-593f-4d9f-bfa5-d291208a399c@arm.com>
- <20261217210926.000002aa@linux.microsoft.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261217210926.000002aa@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-9-33971f121835@inferno0230.in>
 
-On 2026-12-18 5:09 am, Jacob Pan wrote:
-> Hi Robin,
+On Fri, Dec 18, 2026 at 12:25:06PM +0000, Aditya Choudhury wrote:
+> Document the Temperature Sensor (TSENS) on the Camano SoC.
 > 
-> On Tue, 15 Dec 2026 19:14:59 +0000
-> Robin Murphy <robin.murphy@arm.com> wrote:
-> 
->> On 2026-12-14 9:58 pm, Jacob Pan wrote:
->>> For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
->>> transition to DMA-FQ should be prohibited. Otherwise, it may cause
->>> null pointer dereference when flush queue is used w/o driver
->>> provided flush_iotlb_all(). One example is the hyperv pv iommu
->>> driver that implements hypercall based map/unmap ops without direct
->>> IOTLB flush control.
->>>
->>> Fixes: a4fdd9762272 ("iommu: Use flush queue capability")
->>
->> Hmm, I'm struggling to see how that commit affected this path at all?
->> If anything this assumption might go all the way back to
->> 452e69b58c28...
->>
-> My thinking was that a4fdd9762272 could have addressed both init and
-> sysfs path (missed), in that sense it is incomplete, thus "Fixes".
-> 
-> 452e69b58c28 introduced the special DMA to DMA-FQ shortcut transition
-> but does not prevent identity to DMA-FQ transition. But this patch is
-> trying to address all sysfs transitions to DMA-FQ.
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-Prior to 452e69b58c28, any sysfs transition required reallocating the 
-default domain, so a request for DMA_FQ would just fall back to DMA if 
-the driver didn't understand DMA_FQ. At that point the original check 
-for flush_iotlb_all was long gone since it was implied by being able to 
-allocate a DMA_FQ domain, so AFAICS, in adding that code to call 
-init_fq() and rewrite the domain type *without* going through 
-domain_alloc or otherwise consulting the driver, apparently I created 
-this bug there and then. Oops, sorry!
-
->>> Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
->>> ---
->>>    drivers/iommu/dma-iommu.c | 11 ++++++++---
->>>    drivers/iommu/dma-iommu.h |  5 +++--
->>>    drivers/iommu/iommu.c     |  4 +++-
->>>    3 files changed, 14 insertions(+), 6 deletions(-)
->>>
->>> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
->>> index 78742aeba932..868f85d120f9 100644
->>> --- a/drivers/iommu/dma-iommu.c
->>> +++ b/drivers/iommu/dma-iommu.c
->>> @@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
->>>    static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
->>>    bool iommu_dma_forcedac __read_mostly;
->>>    
->>> +static bool iommu_domain_supports_fq(struct device *dev,
->>> +				     struct iommu_domain *domain);
->>> +
->>>    static int __init iommu_dma_forcedac_setup(char *str)
->>>    {
->>>    	int ret = kstrtobool(str, &iommu_dma_forcedac);
->>> @@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct
->>> iommu_dma_cookie *cookie) }
->>>    
->>>    /* sysfs updates are serialised by the mutex of the group owning
->>> @domain */ -int iommu_dma_init_fq(struct iommu_domain *domain)
->>> +int iommu_dma_init_fq(struct iommu_domain *domain, struct device
->>> *dev) {
->>>    	struct iommu_dma_cookie *cookie = domain->iova_cookie;
->>>    	int rc;
->>>    
->>> +	if (!iommu_domain_supports_fq(dev, domain))
->>
->> Just check domain->ops->flush_iotlb_all - that's the thing we
->> actually depend on, and it was always the intent that even if a
->> driver doesn't think flush queues are worthwhile by default, the user
->> would still be able to try them out via sysfs to check any
->> performance difference.
-> But some drivers could have ops->flush_iotlb_all but don't want to use
-> it for certain devices. The cap check is per device,
-> device_iommu_capable()
-> 
-> e.g. 53f8e9ad7653 for s390.
->   case IOMMU_CAP_DEFERRED_FLUSH:
-> 		return zdev->pft != PCI_FUNC_TYPE_ISM;
-> 
-
-That is entirely the point I was getting at: since DMA_FQ was decoupled 
-from explicit driver support, CAP_DEFERRED_FLUSH only indicates whether 
-the driver knowingly implements optimisations that are likely to make 
-flush queues significantly beneficial to performance, i.e. deferring the 
-actual TLB maintenance work to iotlb_sync rather than issuing it 
-directly from unmap_pages and only using iotlb_sync to wait for 
-completion. Indeed that is free to be per-device if the driver really 
-thinks so. However, if a driver implements domain_ops::flush_iotlb_all, 
-it must work as expected, irrespective of which devices may or may not 
-be attached to that domain, or the driver is just broken. Therefore, as 
-long as the callback is present then the functional dependency for 
-DMA_FQ to work is satisfied, so users should be able to choose it if 
-they wish.
-
-There's a big difference between the user telling us "I want to try 
-this", and us telling them "we think this is good enough that you 
-probably want it by default". The whole point of the sysfs interface is 
-to give the user fine-grained control to change things *away* from 
-whatever our default choice was.
-
-Not to mention that that way it's also a trivial patch with no potential 
-empty-group race concern...
-
-Thanks,
-Robin.
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
