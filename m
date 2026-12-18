@@ -1,112 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588277;
-	b=hJqh33F/gkcoMhETvhS42WYWkSUGeU4JyXPTe2Gcz3JmyFGQQDSY81Fi6CIG/oDGYw5T
-	 SfiIeKQneeYw9D7Uyk9GqzFVyM+xYns+EX/wpYbyBL3yBx01xX87+fJheR1uBiIMeN039
-	 L7wfjStg8SS8Qui8b4eufxPzrL//fTzwcNjg+mZjufh5BtzISMcRfVhvEvgaOsjK1Ykfz
-	 2LnGN3ftR9qXerL3uOITUtNQKoUifdz4Xu+dtLzM6BBvaeChC4n30NOqE8TZKLNA75RPO
-	 8CS7W5Xu29vw+bA1CyQG1HmoluACMejnVQ3qj7nQnj2HshuXV4Zlb9rVw+rPIuXe+/g==
+	t=1797588327;
+	b=afWdPHQxIh3HX0rTlPeIamN02xfPyDp1fYJzosqXY46D0z9ZHV4Odoy3BAgo1D61fDdJ
+	 r7jJGNmoIv1CTl2aPy+50K098TJjqSQF+fUKay86jVvX3jSQsetyqNQ5O/z53Vbj7d/BR
+	 RN5+bI3SnhAtSUMvikLV83RUPNNwaJH03k6Hk8hfM8MjMV2TjwoEJoftG5sqHsQkhUyxW
+	 Xf+KUuEOoC0c9RBfQM9Vy5ZuuNQRnDURA8kXECI1UDEXZcrghngDXVcu6Ek0bB/DkhSYy
+	 QKHz8nszd4AlU8RknkuEyYyfSBFe0FR+R8d2/4uZhavXVaNNu43vLUnEyfUvIsw+new==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588277;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3LF5LcW1J2WM8tuC+XTTGGEu6lKbapLaFzbw0gD8VwA=;
-	b=akuHyCid8yika6Pz/BodJB7jGRJiWv0bJWy1wQA+8hRborD3EXFatD8THTRP2G5SwYyV
-	 dCyeavEkDcj1TebH9jV4G73CkHEyR1VJdrc54YF5uCnry7j7un4wCqWaEt2k+gr/ibNMd
-	 XEnD7cHjueRN/1PTEtM+kU8NkAaj+uMMO0Xc9UCTI+zs1PSfFSPC5DWgkNn+g3vAU15vm
-	 LGgy7nfMmidlvCgB4dnqJHfACt6AE7nVLvHbrkwRvx9X3s/x0b97rGq6GlhThTSK03C4c
-	 uuBVsLb/SB6dM+BltCu7gEhXt3ayOVN6ifmwc+w/eyvgEhLRzLfAay54BA+2CCXVX0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588327;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=r6qL8zlBpuN4QnRWK99oRNmBMbxlMTUVBF3CeF73qjg=;
+	b=uEm2IQCrd16oO0FcEfauGBFQf2c8bIqMiaDwYLbpntzAxzWJU88EvtvWFyVT3vnci4DQ
+	 Uvx0eHBr6o2pNbFKuvnpPU9WvYcnuULrCizul1trBXotuBJab9I5ZYKiraZm81VghpmOE
+	 FjWS+/ZuixEyrnVx5nlr0Ygidr2Oj4dK7dUY4EKG0GLVK5rgEDoqPKbcM4R9XMPlKXQDy
+	 WIQ7lY7ZTeLmTYqIt5zdWcz7aPjMqHCrFri0M3488VgQkKIHykxu9uUegmc141kGygwDr
+	 xjaO9fVJGNSvAH+jEAvCAgKTN9Wrjyw78/fLoi7CzChBUIGVh3Mhgz0jxqBu+JaTk8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kVzlS0d5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="LX0ZHjX/";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U47Z7PIg;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95B9606A32E
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 10:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95B9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A537D606A32D
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 10:05:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A537D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kVzlS0d5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LX0ZHjX/
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q49a923260
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 10:04:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3LF5LcW1J2WM8tuC+XTTGGEu6lKbapLaFzbw0gD8VwA=; b=kVzlS0d5xpkHeZ/R
-	iwTbLTcc+aQtopR8P5RgNVjTUW9edBPpsBHy9ulxq0+0hQ8N7RBZQXsygA49LJHi
-	ePbnqqDOtks1ESOKLzTIcNES9Mz7B7FMwuVfoXa02KbqZVFWeltTjB+h8Hv35x1x
-	DL97JZrF82qwLKUmSSBpsHLSc6EyRxVlOus58m6+gc2onQdo/9M3m/z7Q+IvVv2g
-	CGSgVQ6GNSUj3agrzdJ0yJssPThREKrbphSSVU/LunW/b1R1EBJClcdNXMIEyzhV
-	5gV5KbQo6XCiPft33O4R+XFvOpliru9mk0sty1OPlheYaR6PcTnC3WaIcJoUbBKK
-	h7CJOQ==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5hu2dw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 10:04:36 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-54e4ecd1b4cso4409671cf.0
-        for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 02:04:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U47Z7PIg
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso47375e9.0
+        for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 02:05:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797588274; x=1798193074; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3LF5LcW1J2WM8tuC+XTTGGEu6lKbapLaFzbw0gD8VwA=;
-        b=LX0ZHjX/UlKasozFeidScF440ihjrAZBr1QLi+WtloooYDd6u30wW5U+/lR8NLbrdO
-         5JJp6MwWyelLySXgHH9/5Pb6otKanoJv8GcKqqWp/vu6RQyuV7m6c3XvNifHYSc5irzW
-         NBHnQsxR7eVXNNaaN6auUUEOC3NfaktgCYnGyGATAv4LHIErc8WEa+CZnJKESnyIsg9E
-         I9BplKDVc4w/JhwQyL2pfkeVK1LDrAR/YqI5VIReXDD1RtkpqC2J1rrpFiNk6eIg4jAK
-         M8VL/lpKG6CPQ31mwfChDWCI9csoqe5Vkasi6mT4Hyxd9l7X8qSusU62yUFJSJm1WuzH
-         ro1A==
+        d=google.com; s=20260707; t=1797588325; x=1798193125; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r6qL8zlBpuN4QnRWK99oRNmBMbxlMTUVBF3CeF73qjg=;
+        b=U47Z7PIgUymPfk76cFeumPi07CgYrbSfw74AUsCPjdvR2J9uXYjyX9PdCOldPEuiuS
+         GWWuycp3XJtlogekNBg1I5pTmLIqfE3Mz+vQmUjZlEl4Q3puInhT2jkaD5jj5okVAiGV
+         jhJvrFkNA3GBv1zZpMbEGplWXhishOoN3Bx/QLpYy802z2bZKay6m4HQGQbvlqLeuD9b
+         VbDg3tOQmf7mQ5ZUCSFVqSVwJqyMioO5Rfu+vMhMXtQsST6e8oVlBA+25SFbjlgWFFDw
+         OhoarhRwpVhFF9mRpuaaxkWJBwQYFkVZVEzD+fhKZ2pMkiIQ8dPmmz9iMAen3nufI1Gd
+         Y5VQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588274; x=1798193074;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3LF5LcW1J2WM8tuC+XTTGGEu6lKbapLaFzbw0gD8VwA=;
-        b=OKWpyAhNpV3MabMjLB/tsAVZ2DTtpeWIyLdExIJAusUcgAUwPYLWPKSHMXG/69oq7q
-         BEFyw7ShwQ5sqDHaPmeasTxqWd9gI3kdEel1z3qvFVt2yuc5H3sf3Z09uG7LfApivsmk
-         I9g04kjpskkc5QJq7B0r14gTr2eLr5BdAKAiK9PpNLarsvlOl5imjSTjvxeETxYMM30V
-         Yc0qw1jCkfOqAdp/YnYpyed2izxO4raLEfPDPIY7uZWLSPxmJLOEuIYUnjYGOb0Jhb4O
-         /+bWsTH/dMt3dDnnKPQoctb1IyZ17CWFKOu2a/b2N5TJgKq7tIIiYo5vLsxaC+v5du16
-         5wKw==
-X-Forwarded-Encrypted: i=1; AL+hErGBIux2U+pPMyI+df5djZLNSvlrKDLv7ZSKckkCspfqyLi6z6AWOrHo1dZDIqtmPZDlDiFhPg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG52jjbay3Px8UOOtLmjtNQXlvBG+47WZQtVACTKjUjZkLR1Qzp
-	7GYvXz10Z1mYBVRot6dRyPu4ylHiiwGlM+0hRMZkdFiJdBeyBFjCLUZAdlxeNxWlpX+1pXOGSgG
-	3d6vtDaGi2Y5RzxCXMQHCmXfVOXdvQnNG+KF9PLgmd1M8CWt1kbH/JEQQJA==
-X-Gm-Gg: AZFdTZfDble/vFbqCOwLGTHqZInTqNPg9WtK/Nouz4sGbfqVj/KW2xDvLY/1fY2cPtP
-	ra78ceK5DIrdvKemyl9WHLqMdInhqmXR9TqFapGGuWr4o/BEIrWg1G/zuWQ1bbwEWtS7Gifcur6
-	OnmYlukpKknMbUK9Rfig4QpBHH4nYZ0T/fVXJQwqf0uGP5SJ8WpoNXn2xUvIHeokEaCCo8iENOu
-	OOdxd1gsdnpvuonanbaQxMrIy2jJL7rQGDPFFe7m6+nwfD6e+rImbcNA0kJLWUt/m5mTDJaq1jY
-	STtyh95VUZhknLW7m6DX6gVDKGJGck8xZQm3RAV1IYzpYXXSoTpaQhHg4ToA+GWmM84YjY9A7OS
-	76eva/j42d1se29VHtXStFMW6WJV9/45HCRph5vcOC1s+78P3U9OvrSMrXHrsJW/H3D764heNIY
-	Q6Mdog5g==
-X-Received: by 2002:a05:622a:a8c2:20b0:560:32a4:1c46 with SMTP id d75a77b69052e-5605087e26bmr75476761cf.2.1797588274187;
-        Fri, 18 Dec 2026 02:04:34 -0800 (PST)
-X-Received: by 2002:a05:622a:a8c2:20b0:560:32a4:1c46 with SMTP id d75a77b69052e-5605087e26bmr75476131cf.2.1797588273546;
-        Fri, 18 Dec 2026 02:04:33 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56ff1c7e6dsm28274566b.76.2026.12.18.02.04.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:04:32 -0800 (PST)
-Message-ID: <9371d52b-7c2b-4326-8e49-33241de258c8@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:04:29 +0100
+        d=1e100.net; s=20260707; t=1797588325; x=1798193125;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r6qL8zlBpuN4QnRWK99oRNmBMbxlMTUVBF3CeF73qjg=;
+        b=gBCYJmfboxpLAYe6gmMsWeDlHobBGQDkTZ3iCFGB/QWfx+3X+nD5spt+78OKcEZyAi
+         LOFnROkvXxltLg0T7NppKYaNVJbVuyGg0J7Cy0BPmmIIW4wfgaQItTcgDWXlJHxo7rmL
+         SbiFbsIZjTIHg/J7TpGSs3zRtQFIYzHP5oPNodZwbpRVxT5Ydl7mPqtfn3z5R9In0W74
+         NPyZW78qjSZipBhT/NG9IRP3tanJpoAx5Px5gYENtujPmwA4eB5UyZ7R4DbLmiT5QBCK
+         V+DKj1tSbQIHECPu85zJwOpEU3gNKQ4AE4F9koqt1fRnoQz4sDYzDan9dVP0g1PrNaST
+         /xjw==
+X-Forwarded-Encrypted: i=1; AL+hErEpXBm/sOnyVq83VmcWi4xgzzvVa2YYiYfbyML6pg7yiJtXngMmwVhsqFy9/+YGrXLU8WaKdg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHRpSpRB/x60w/u8OY0qjRuNLaV7imoK69zvaYlEJOymfvLD0Ep
+	9fONzrgNlwjTI4g/jrcmMceZFAJQqq0nq+YinA97e4JqkhYD0j+qaguCImsI4J+hrRIll5CwY7Z
+	IUAdo4A==
+X-Gm-Gg: AZFdTZfHPAfECBmadX20+AsuOWFWujV5ayzeJYcs9lKL3KDTMc0ibHnfacVRUr7AbY7
+	q4eU8xVfR1aS8CGuE8kiDiuT/PgHrNdlevlhzjkDbz6WE2kjnv6PkXV+iUs6zAFxs7fyBLFnkWt
+	iLqLmK9IZ8VbRW4kycJi1fF55cPBh3zf6xuFm5QXBUNV2GnWQu00bNEVUq/Ba8NuqwSRhwT2g4m
+	KbKz5fqY3gR2IVvzI5cDGjZBV6Wv9OdrOn6Eco9ud/NaxqyMi/AI1SmtA/OmnR87Dvy4aPnifqV
+	zURfGKFGdRMEahZBZPVneaYUaNypTsyDIetnk6FU57bAWSm0N+9/wYbeg32XxU1c2DSoqlzdX9f
+	DuyyoX7Gzqp/WP+bIAj7tO0JMt8/V2CYO1oL0TkD4uL3CjGuKoximrs6f30gN2OiNfp6ujvks8P
+	Bj3Z5ls7bFW/ibMOrieFbOjdNtQrV8Psev6MUnEr2zNNMF4gy4oFaI/OM2zp+fR7kMqXiLENEJg
+	6frpWjD6zeLfanYRN+7XgnBkpds+qEIbIrSocvYEla2n1jsXy4If1ysUiKpZfugMNhRKYBDlgPV
+	KEUKmdq0IeDNjSHa6s7f4G0gBfHdQnfB3mGgZbUlJPOUGYf2lGPZ0QJsc/aNA8O+efRxTsDiTfP
+	a6+7goK4vgYUzqwJc
+X-Received: by 2002:a7b:c3d1:0:b0:4bd:9314:c9ce with SMTP id 5b1f17b1804b1-4bda4736efcmr207625e9.21.1797588324266;
+        Fri, 18 Dec 2026 02:05:24 -0800 (PST)
+Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm277918495e9.11.2026.12.18.02.05.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:05:23 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:05:19 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Nicolin Chen <nicolinc@nvidia.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <ayUFX1F4groYVl2k@google.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
+ <ayLb0nMus7Nw6dHx@nvidia.com>
+ <ayLpwmTtdOXym2V_@google.com>
+ <ayMLTHgvf+ujUe3h@nvidia.com>
+ <ayPIwqfWpLVZYClX@google.com>
+ <ayQbBpmBdgxUoymV@nvidia.com>
+ <ayQyZGV5zezIJVAy@google.com>
+ <ayRACzgxSzcBSYUi@nvidia.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,94 +118,98 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/5] arm64: dts: qcom: sc8180x: Add the SLPI
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org
-References: <20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com>
- <20261217-sdm845-slpi-v2-4-f1c3ef227739@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217-sdm845-slpi-v2-4-f1c3ef227739@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b250534 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=rbNGVt9Aom05c9ncFicA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-ORIG-GUID: bABgKWl20AK1_TslXJryf2fKfhum6_ml
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX5cCrlQnz3j3Y
- wldz83mqgFFDJPn8MPfShZDGZMZz5YvcZ9J5c9mb6FQX3ehdOTFbKtbDF0rMJMbqQbfkU8WfRNO
- IxwqjmfJBBDDjqRdjpmDmmrVwpd974cW0EOdBRyEk0rhQ61kwTgo04zYpoRIqSwGDqcfkz2P1+9
- HYAYCBL7xjrlFY3LGeY+TIcbTy4jtkfYWx9bDCrNuHJHTHNPpE3BifFC4GPFhQY1AXf3IK7aXUw
- yddpg1rdP+8m+IyydN8xU8+5HWLa8zr01MK3dbWWYvQ9rTkHkSyGMvIDFGIvUq3c1vtnLiN8NF5
- Yw83Vjo0hHQftnU1C4IpmgYSLy9h3qi5jgBKm/itadp4CM0uD+w0wiayBj0n7wn9xeVKd8ZUQaB
- Ze7wTyBzkfjJ4Wx8rA2BvOUuJieKP89wXBlzh9bLrN3GTLKHqBMVsgCJ/v3DY9Ne5eoSlA43fMT
- KuQ4lL4EAG199ykiK2Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX7QifGP1Yhtgx
- ngV9SNkrxlhVj7n29K3VpWQaN0aS59iE7oPeU3kVBx7dISOJoNtkXXzEzDvrwkjKj31qf8KHEuv
- ljt8UrKrt3lUZ8m/0o2UyJZr1q7dbdM=
-X-Proofpoint-GUID: bABgKWl20AK1_TslXJryf2fKfhum6_ml
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180039
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayRACzgxSzcBSYUi@nvidia.com>
 
-On 12/17/26 8:45 PM, Dmitry Baryshkov wrote:
-> The SC8180X DT describes the ADSP, CDSP and modem, but not the SLPI,
-> which runs the sensors stack. Add its remoteproc node together with the
-> SMP2P, GLINK and fastrpc compute banks on streams 0x5a1-0x5a3.
+On Thu, Dec 17, 2026 at 12:03:23PM -0800, Nicolin Chen wrote:
+> On Thu, Dec 17, 2026 at 07:05:08PM +0000, Mostafa Saleh wrote:
+> > On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
+> > > But one can argue that FW (e.g. DTB) is supposed to describe the
+> > > HW accurately, as it's not a "config" to turn on and off certain
+> > > features. And the realm SMMU on NVIDIA chip does support CMDQV.
+> > > So, such a FW describing CMDQV is accurate.
+> > 
+> > No, this is not about config vs HW, this is virtualization. The
+> > hypervisor provides a virtual platform (with device passthrough in
+> > some cases) and the HW description presented must match it, that
+> > includes IPA, virtual SID, GSIs and interrupt controller, supported
+> > features, CPU topology, etc... and many of those have nothing to do
+> > with the real HW.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
+> Again. The "HW description" is written by VMM. Neither kernel nor
+> RMM could control. Letting it probe in the guest kernel does not
+> sound safe per CC standard. So, kernel must do something about it.
 
-[...]
+We both agree that the VMM is not trusted, my argument is that this is
+not the kernel's problem and the CoCo environment should ensure the
+guest gets a correct view of the virtual topology, for example in pKVM
+the guest bootloader (pvmfw) does that, it santizes the device tree
+before booting the guest, and any kind of attestation is also done
+there and not in Linux drivers.
 
-> +		remoteproc_slpi: remoteproc@5c00000 {
-> +			compatible = "qcom,sc8180x-slpi-pas", "qcom,sm8150-slpi-pas";
-> +			reg = <0x0 0x05c00000 0x0 0x4000>;
+Linux is not written in a way (and it can't be) to defend against a
+malicious device tree/ACPI table, who knows what kind of bizarre
+configuration the VMM can create or lead to probing of other features
+or devices opening up a massive attack surface in the guest.
 
-sz=0x4040
+Also the /chosen node is in the device tree, which controls a lot of
+the kernel policy.
 
-> +
-> +			interrupts-extended = <&intc GIC_SPI 494 IRQ_TYPE_EDGE_RISING>,
-> +					      <&slpi_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
-> +					      <&slpi_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
-> +					      <&slpi_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
-> +					      <&slpi_smp2p_in 3 IRQ_TYPE_EDGE_RISING>;
-> +			interrupt-names = "wdog", "fatal", "ready",
-> +					  "handover", "stop-ack";
+> 
+> > For example, KVM hides many CPU features from the VM, or vfio-pci
+> > will trap and emulate the config space (vfio_pci_config.c) for the
+> > guest and it hides many capabilities (/* not yet */) as PASID, instead
+> > of the guest figuring out it is being virtualized and ignoring it
+> > from the PCI driver code.
+> 
+> Both of the examples hide a feature in the device's own registers,
+> not in a firmware table. On the other hand, CMDQV isn't detectable
+> via any VSMMU register.
+> 
 
-One a line would be best
+This is not about the mechanism, there are not many upstream examples
+for the device tree due to the weak support for VFIO-platform. But the
+same argument holds: The guest sees the virtual topology and not the
+physical one.
 
-[...]
+Checks as is_realm_world() and arm_smccc_hypervisor_has_uuid() shouldn't
+be abused by the guest drivers but this up to Will and Robin decide.
 
-> +				fastrpc {
-> +					compatible = "qcom,fastrpc";
-> +					qcom,glink-channels = "fastrpcglink-apps-dsp";
-> +					label = "sdsp";
-> +					qcom,non-secure-domain;
+Thanks,
+Mostafa
 
-Do we need this? Or could the driver use some adjustments?
-
-Konrad
+> > > "arm,instdata-override" would end up in the STE in the IPA space
+> > > where RMM has the full access so RMM can validate it.
+> > 
+> > But how would the RMM deal with that, would it ignore the guest or
+> > throw an error?
+> 
+> RMM can and should abort the STE in such case.
+> 
+> > Anyway, this was just an example, there is still
+> > dma-coherent or in the future other bindings can be added that alter
+> > driver HW config, and in that case the RMM might not be aware of it.
+> 
+> And we should be careful with those. Otherwise, how can we ensure
+> the CC VM is safe?
+> 
+> > > CMDQV's MMIO range would not be attested by the RMM since we are
+> > > missing the corresponding RSI. And it would be wrong that kernel
+> > > carries on with it staying in the shared space. And RMM wouldn't
+> > > validate either after that.
+> > > 
+> > > > We have to assume the firmware description is trusted, otherwise,
+> > > 
+> > > Robin's remarks on rejecting RMR in realm suggests differently.
+> > > 
+> > 
+> > Robin says that the RMR is a firmware bug and should be rejected
+> > loudly which is different from assuming what features the RMM have
+> > based on is_realm_world().
+> 
+> It's not an assumption. But I think you made a good point: maybe
+> we should put a rejection instead of a silent skip.
+> 
+> Thanks
+> Nicolin
