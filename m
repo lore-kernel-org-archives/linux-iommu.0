@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608884;
-	b=DtaEJ2Zlr2IsQ3LITGICUWf/6DdNblggvk59QfUDSDj1O1QTvlZHlCR8se3zDQ/Rwi9f
-	 B/XBaRrbeTPkwKyXW8YjyUscP8meHyIAal9Xf2WZ5gifcnOmEBSNVphHSNkXVgAL3zQx3
-	 uP5Oes3YcjL0fCT3HU52QcvasVtFregRV+grh+oi6dwfZLP8Zj39WNjbOBSmRpGkw8IQS
-	 ZwOLjCQ7qvIOcg1toElgFrSNufhh/MCW4FzdISQ2osgZ0l3IED29YwqUfrnIkAHPOI+Bn
-	 KOVwfCVAcSezj3aTwi3flNiW22uVNhizVgHAsH9NQBqCoYj7TDf1501Zj4XcymOR6Ng==
+	t=1797609378;
+	b=TVqN/RTrj3zC2mKzFq+dFSD3V3z5fzYI18UaqdGL9ktjFAvewl0urR3JUWMs/SFQmt6T
+	 MH6cxmgDB/advuqKgsyKXd2F7oQ3/TMTawNomI5Fo3PqDfdKIjEdQfD5GpQlbCLUUZc4V
+	 4HtNXqahHHl5VL+k1RXrIwm7gyu5WDOSPyV0PUx6GGBJ1oKVQjgQRw2dXxDB2Ipt39Ytg
+	 oaLHk3JKbAD/zsrxPwbBidyL1YaFX8kDLSks5fTkQR3xVuSKYGwXWyndCqk9eWW0dw/zc
+	 G1bpwLOAlE0HF4XxI6f3nhlju5d4mKuXmNii8z4Wkn45bKkvhIe+ky+N3oj7fQP8qug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608884;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FuchRkzY01apEcGfea1DubKiGJwLxbO86t54WSFAEKg=;
-	b=NYZUo0N5wntf/dL/uAxqNN5LGJDdw5Bu9JxoOHVbOCaSf25ZBqvxe3ZEluiFcloVoiyC
-	 yk6/RAaER+Ez572ormdO2hOygqTpDsuD7MdWiazGQS26FAcZDTGsEOTOGcS9M4IDZA55E
-	 EXdtg3Zl4KYUju/NYVXW/lYmD6iIa73dM9jb004QVEtianNir0whn62x7L5G/h96SyoZW
-	 01p2DB2LjAeDhtEzTHCH8Lx4v8lVVI4FG0JT9KsnyzuRcv0TY1zXJh+YersxtLtQGveY9
-	 Dq4+UJ7g6L8rxsD43llfuDY+8i9Fgcva1bfaJDW51ZnAb5ekgnNixz7vcGFYKilqBbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609378;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=k+/gNTzB3SAbqNxZVVQtNxxDMymPHFwQk60k30uugQU=;
+	b=wprD9FLDJ+/OqXzOw4CCDeS8iUvz9l4aBU2tEBmibEYVbpMZInUBDHqAH5jq0H0GaWTM
+	 hSj+LAH0sd47kiV71QkXNpG9U5O8YiwgFV85tA5dk52WNl/XgNVWQ+2n12kB31tm9hhWI
+	 7LlwxeTNNaSHmpYJ1WjGrCOA2GsY9t8vc+QUulXGiFXWIRGmc9LhbwkFkjtVD/F11jCok
+	 9hk0jto4hzsTiYymKJByq6FaMFuwX1TYXyj42YFfG9p9XoV9wsrzPcjY5W+fiQgCOBH1a
+	 fm8zUiGhBp+66qu4gLr+siMsq7S2i5ZtnP7icix1VWzdsdPZfCmZ5D0KBGhEB7piMeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WnJPDWb7;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780A1606A333
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 15:48:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780A1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 275DB606A32D
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 15:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 275DB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WnJPDWb7
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797608874; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=FuchRkzY01apEcGfea1DubKiGJwLxbO86t54WSFAEKg=;
-	b=WnJPDWb7cRwFdwZeVMUnDoK376L36kpKyDRjFHVFuEfzGPJgoh4YBFMsbHtGE7V9enGcVTeWPgUmQZdmJA/K9QxtjqiWDx453oXBNUzO8e05r5p0ZP5bXYI+v63H6g9FFo5GjkhoRPTyDMyYuDIlIzOpJzUo4MQVG+buB6Zn9Xc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeqyvG_1797608865;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHeqyvG_1797608865 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 23:47:54 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: vasant.hegde@amd.com
-Cc: guanghuifeng@linux.alibaba.com,
-	iommu@lists.linux.dev,
-	joro@8bytes.org,
-	linux-kernel@vger.kernel.org,
-	robin.murphy@arm.com,
-	suravee.suthikulpanit@amd.com,
-	will@kernel.org
-Subject: [PATCH v2] iommu/amd: Wait for the log to halt before restarting it
-Date: Fri, 18 Dec 2026 23:47:28 +0800
-Message-ID: <20261218154728.1309975-1-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <b9244e37-3f0b-4dad-ad65-63fb4911d6e6@amd.com>
-References: <b9244e37-3f0b-4dad-ad65-63fb4911d6e6@amd.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C8071476;
+	Fri, 18 Dec 2026 07:56:13 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABF543F86F;
+	Fri, 18 Dec 2026 07:56:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797609376; bh=T9WnwrGlwTSoqEaRW29Gej4/Jhu4hLEhxj+L3hIF1QI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VCgd8HzFH6g+aTEdg6LKue2onyZSo1pq4YhXR+7Eujpy/037O1ZKNJBJX3iuNjdao
+	 v8QpR2TChPbGNcdZ3zq+buudbZKTunbS+vwb8jykjBP9yDw7N11Z6rVAWpEcXIfThm
+	 SNLTdPH4ernWua3vSYAsn9Nq+dbcy7vrbnfdc4Js=
+Message-ID: <7f45c1b0-d7f4-456c-b177-a29c59f858fc@arm.com>
+Date: Fri, 18 Dec 2026 15:56:13 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -66,91 +53,116 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains
+ without an MSI cookie
+To: Jia He <justin.he@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, iommu@lists.linux.dev
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
+ Nicolin Chen <nicolinc@nvidia.com>, Alex Williamson <alex@shazbot.org>,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261218150624.2231800-1-justin.he@arm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261218150624.2231800-1-justin.he@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-amd_iommu_restart_log() samples the status register once and returns
-early if the Run bit is still set, while the spec's log restart
-procedures prescribe "Wait until ...Run=0b ... as circumstances
-allow" before the log registers are modified.  The Run-bit
-descriptions (MMIO Offset 2020h) explicitly allow Run=1 while
-overflow is set ("even when EventLogRun = 1b", likewise for PPRLogRun
-and GALogRun).  If the single read sees Run=1 while the hardware is
-still completing in-flight entries, the early return skips the whole
-restart sequence: amd_iommu_handle_irq() has already cleared the
-overflow bit, and GALOverflow raises no interrupt of its own, so
-nothing re-enters the handler.  The early return can thus skip the
-restart in that window, silently; for the GA log this loses wakeup
-notifications for non-running vCPUs on that IOMMU.
+On 18/12/2026 3:06 pm, Jia He wrote:
+> When VFIO type1 creates an unmanaged domain for a group with an
+> IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
+> that region bypass the IOMMU. On arm64, virtio-iommu can report the
+> ITS doorbell as IOMMU_RESV_MSI.
+> 
+> Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
+> iommu_dma_prepare_msi() returned success if the domain had no sw_msi
+> callback. It now returns -EOPNOTSUPP for this domain because it has
+> no cookie. This causes its_irq_domain_alloc() to fail. For the first
+> MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
+> which VFIO_DEVICE_SET_IRQS returns to userspace.
+> 
+> Installing a fault handler changes the cookie type from
+> IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
+> an MSI mapping. For either cookie type, allow the device to use the
+> doorbell address directly only if the domain is unmanaged and the
+> address falls within one of the device's IOMMU_RESV_MSI regions.
+> 
+> Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+> I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
+> in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
+> VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
+> 
+> I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
+> with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
+> 
+>   drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
+>   1 file changed, 25 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fc..767e8fbd3c77 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+>   EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+>   
+>   #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
+> +static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
+> +{
+> +	struct iommu_resv_region *region;
+> +	LIST_HEAD(resv_regions);
+> +	bool found = false;
+> +
+> +	iommu_get_resv_regions(dev, &resv_regions);
+> +	list_for_each_entry(region, &resv_regions, list) {
+> +		if (region->type == IOMMU_RESV_MSI &&
+> +		    msi_addr >= region->start &&
+> +		    msi_addr - region->start < region->length) {
+> +			found = true;
+> +			break;
+> +		}
+> +	}
+> +	iommu_put_resv_regions(dev, &resv_regions);
+> +	return found;
+> +}
+> +
+>   /**
+>    * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
+>    * @desc: MSI descriptor, will store the MSI page
+> @@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
+>   		case IOMMU_COOKIE_IOMMUFD:
+>   			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
+>   			break;
+> +		case IOMMU_COOKIE_NONE:
+> +		case IOMMU_COOKIE_FAULT_HANDLER:
+> +			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
+> +			    !iommu_is_hw_msi_addr(dev, msi_addr))
+> +				ret = -EOPNOTSUPP;
+> +			break;
+>   		default:
+>   			ret = -EOPNOTSUPP;
 
-Replace the single read with readl_poll_timeout_atomic() busy-waiting
-for the Run bit to clear (10us poll interval, dedicated 100ms timeout
-MMIO_LOG_RESTART_TIMEOUT), matching the Run-bit polling idiom used
-when enabling the GA log and when disabling it for kdump, and safe
-in atomic contexts.  In the common case Run is already clear and the
-first read returns immediately, so the fast path is unchanged.  On
-timeout, warn once and log a rate-limited error, then return without
-touching the log registers.  The helper is shared by the Event, GA
-and PPR overflow handlers, so this covers all three logs.
+Just remove this line. I'm not sure why it was ever added - if there's 
+no MSI cookie, that just means there's clearly nothing for us to do 
+here. That shouldn't be an error. Sure it might sometimes be the case 
+that someone forgot to set up a cookie that they do need, and now their 
+MSI will go wrong (which they should probably notice fairly quickly...), 
+but it could equally be that for whatever reason they don't need one.
 
-Fixes: 386ae59bd7db ("iommu/amd: Generalize log overflow handling")
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
-v2:
-- Use a dedicated 100ms timeout (MMIO_LOG_RESTART_TIMEOUT) instead of
-  reusing MMIO_STATUS_TIMEOUT (2s), which the existing GA enable and
-  kdump loops use as an iteration count (Vasant).
-- Drop the spec section numbers from the code comment (Vasant).
-- Clarify the commit message: the Run-bit descriptions allow Run=1
-  while overflow is set, the restart procedures prescribe a wait
-  rather than a single sample, and the early return can skip the
-  restart silently in the in-flight window (Vasant).
+On Arm at least we're liable to start seeing more things with GIC stream 
+interfaces where they can just send an EventID payload directly to an 
+ITS without it ever being an actual memory transaction, so they don't 
+need an SMMU mapping or address swizzling but they also don't need a 
+HW_MSI IOVA reservation either since normal memory accesses don't go 
+anywhere near that path (since it's right at the source where the device 
+itself knows when it's signalling an interrupt.)
 
- drivers/iommu/amd/init.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+Thanks,
+Robin.
 
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index 58f63298493b..57a751d0ab4e 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -782,6 +782,9 @@ static int __init alloc_command_buffer(struct amd_iommu *iommu)
- 	return iommu->cmd_buf ? 0 : -ENOMEM;
- }
- 
-+/* Timeout for waiting for the log to halt before restarting it (100ms). */
-+#define MMIO_LOG_RESTART_TIMEOUT (100 * USEC_PER_MSEC)
-+
- /*
-  * Interrupt handler has processed all pending events and adjusted head
-  * and tail pointer. Reset overflow mask and restart logging again.
-@@ -791,10 +794,24 @@ void amd_iommu_restart_log(struct amd_iommu *iommu, const char *evt_type,
- 			   u32 status_run_mask, u32 status_overflow_mask)
- {
- 	u32 status;
-+	int ret;
- 
--	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
--	if (status & status_run_mask)
-+	/*
-+	 * The IOMMU spec's log restart procedures require the Run bit to
-+	 * be clear before the log registers can be modified safely;
-+	 * changing the log base or length while Run is set leaves the
-+	 * IOMMU behaviour undefined.  A single read may still see Run set
-+	 * while the hardware completes in-flight entries, so wait for it
-+	 * to clear instead of sampling once.
-+	 */
-+	ret = readl_poll_timeout_atomic(iommu->mmio_base + MMIO_STATUS_OFFSET, status,
-+					!(status & status_run_mask), 10, MMIO_LOG_RESTART_TIMEOUT);
-+	if (ret) {
-+		WARN_ON_ONCE(1);
-+		pr_err_ratelimited("IOMMU (ivhd%d) %s log failed to halt\n",
-+				   iommu->index, evt_type);
- 		return;
-+	}
- 
- 	pr_info_ratelimited("IOMMU %s log restarting\n", evt_type);
- 
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
--- 
-2.43.7
+>   			break;
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
