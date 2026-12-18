@@ -1,49 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609378;
-	b=TVqN/RTrj3zC2mKzFq+dFSD3V3z5fzYI18UaqdGL9ktjFAvewl0urR3JUWMs/SFQmt6T
-	 MH6cxmgDB/advuqKgsyKXd2F7oQ3/TMTawNomI5Fo3PqDfdKIjEdQfD5GpQlbCLUUZc4V
-	 4HtNXqahHHl5VL+k1RXrIwm7gyu5WDOSPyV0PUx6GGBJ1oKVQjgQRw2dXxDB2Ipt39Ytg
-	 oaLHk3JKbAD/zsrxPwbBidyL1YaFX8kDLSks5fTkQR3xVuSKYGwXWyndCqk9eWW0dw/zc
-	 G1bpwLOAlE0HF4XxI6f3nhlju5d4mKuXmNii8z4Wkn45bKkvhIe+ky+N3oj7fQP8qug==
+	t=1797612449;
+	b=rpb7N578Fy7/KippnzxCskmwl5e6QZim7Ba0lSMmCXuxSGiY3ehzBoxZV5IamTpIx7qb
+	 7f6ltLl3Ap2i6pJc1ih/2aIQemtnrWbPBwBt5PLQN7vyLTe+McdG5ZokUvk6FVSzkJQuh
+	 4dBhUi7asBdyOtXOg56qBxyXFC//xU0KChYOzqaQ+P/jXUQr7FNVhymZ3aDsQKS48PDhx
+	 v/fsqJl+leFCa8Z7e9fB0HjdkhXThl8wgbf4EFJAdshXGQJoZxc0ZGe1+QjRFR6YYvtOK
+	 xZpL4cRB9fLFgD8jMoKpetAuOjpzSXqXegR1t3iPS74bR2gwki4VYkqYug+EMnrZu5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=k+/gNTzB3SAbqNxZVVQtNxxDMymPHFwQk60k30uugQU=;
-	b=wprD9FLDJ+/OqXzOw4CCDeS8iUvz9l4aBU2tEBmibEYVbpMZInUBDHqAH5jq0H0GaWTM
-	 hSj+LAH0sd47kiV71QkXNpG9U5O8YiwgFV85tA5dk52WNl/XgNVWQ+2n12kB31tm9hhWI
-	 7LlwxeTNNaSHmpYJ1WjGrCOA2GsY9t8vc+QUulXGiFXWIRGmc9LhbwkFkjtVD/F11jCok
-	 9hk0jto4hzsTiYymKJByq6FaMFuwX1TYXyj42YFfG9p9XoV9wsrzPcjY5W+fiQgCOBH1a
-	 fm8zUiGhBp+66qu4gLr+siMsq7S2i5ZtnP7icix1VWzdsdPZfCmZ5D0KBGhEB7piMeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=8tc4+7SyEao1zpv4SeJhT2+qsndy5bf6BiOrk6hAfJA=;
+	b=EZGH41GAXKKLn+y3skwTYPEk5oMGuy173QRKiWRDPzPzCl6eOLsRma8iQ03V1vvY12Gn
+	 WLpV5d2OQAbsJTQSgCuIv8I7N/2TX8ndSsdAawldiT3yvI+5NAIA+RbNlXOYx+QXvtoma
+	 CwxXX45QxdgunQb90T9W/0QUrjP9cKzoI/Q3NP4f5YoZSNHouCsopXgfWXmVfpcrinPzH
+	 g7DpLpvohGVOFMxt/kJIFohbAm3euiJKGyN8wX6ucQES0/kERZtjnkxXHdey06a135sru
+	 Ah34GTyffi3YhupXzBDMoSNruCcnuUIewljkPP+tUwFb8vJfhgNZweYDNQ4RmsRQoUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 275DB606A32D
-	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 15:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 275DB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32CD6606A69C;
+	Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CD6606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C8071476;
-	Fri, 18 Dec 2026 07:56:13 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABF543F86F;
-	Fri, 18 Dec 2026 07:56:14 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
+	Fri, 18 Dec 2026 08:47:25 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
+	Fri, 18 Dec 2026 08:47:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797609376; bh=T9WnwrGlwTSoqEaRW29Gej4/Jhu4hLEhxj+L3hIF1QI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VCgd8HzFH6g+aTEdg6LKue2onyZSo1pq4YhXR+7Eujpy/037O1ZKNJBJX3iuNjdao
-	 v8QpR2TChPbGNcdZ3zq+buudbZKTunbS+vwb8jykjBP9yDw7N11Z6rVAWpEcXIfThm
-	 SNLTdPH4ernWua3vSYAsn9Nq+dbcy7vrbnfdc4Js=
-Message-ID: <7f45c1b0-d7f4-456c-b177-a29c59f858fc@arm.com>
-Date: Fri, 18 Dec 2026 15:56:13 +0000
+	t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
+	 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
+	 q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
+Date: Fri, 18 Dec 2026 16:47:20 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -53,116 +96,66 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains
- without an MSI cookie
-To: Jia He <justin.he@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, iommu@lists.linux.dev
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
- Nicolin Chen <nicolinc@nvidia.com>, Alex Williamson <alex@shazbot.org>,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261218150624.2231800-1-justin.he@arm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261218150624.2231800-1-justin.he@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
 
-On 18/12/2026 3:06 pm, Jia He wrote:
-> When VFIO type1 creates an unmanaged domain for a group with an
-> IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
-> that region bypass the IOMMU. On arm64, virtio-iommu can report the
-> ITS doorbell as IOMMU_RESV_MSI.
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> Borislav Petkov <bp@alien8.de> writes:
+> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+> >> I meant the CoCo firmware stack. As you can see from the existing x86
+> >> callers that need zeroed memory, they do memset() after a
+> >> private-to-shared conversion because the conversion can modify the
+> >> contents.
+> >
+> > What CoCo firmware stack and what does that have to do with zeroed memory?
 > 
-> Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
-> iommu_dma_prepare_msi() returned success if the domain had no sw_msi
-> callback. It now returns -EOPNOTSUPP for this domain because it has
-> no cookie. This causes its_irq_domain_alloc() to fail. For the first
-> MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
-> which VFIO_DEVICE_SET_IRQS returns to userspace.
-> 
-> Installing a fault handler changes the cookie type from
-> IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
-> an MSI mapping. For either cookie type, allow the device to use the
-> doorbell address directly only if the domain is unmanaged and the
-> address falls within one of the device's IOMMU_RESV_MSI regions.
-> 
-> Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
-> I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
-> in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
-> VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
-> 
-> I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
-> with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
-> 
->   drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
->   1 file changed, 25 insertions(+)
-> 
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index b486b8bbd1fc..767e8fbd3c77 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
->   EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
->   
->   #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
-> +static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
-> +{
-> +	struct iommu_resv_region *region;
-> +	LIST_HEAD(resv_regions);
-> +	bool found = false;
-> +
-> +	iommu_get_resv_regions(dev, &resv_regions);
-> +	list_for_each_entry(region, &resv_regions, list) {
-> +		if (region->type == IOMMU_RESV_MSI &&
-> +		    msi_addr >= region->start &&
-> +		    msi_addr - region->start < region->length) {
-> +			found = true;
-> +			break;
-> +		}
-> +	}
-> +	iommu_put_resv_regions(dev, &resv_regions);
-> +	return found;
-> +}
-> +
->   /**
->    * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
->    * @desc: MSI descriptor, will store the MSI page
-> @@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
->   		case IOMMU_COOKIE_IOMMUFD:
->   			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
->   			break;
-> +		case IOMMU_COOKIE_NONE:
-> +		case IOMMU_COOKIE_FAULT_HANDLER:
-> +			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
-> +			    !iommu_is_hw_msi_addr(dev, msi_addr))
-> +				ret = -EOPNOTSUPP;
-> +			break;
->   		default:
->   			ret = -EOPNOTSUPP;
+> By “CoCo firmware stack”, I meant the entity that assists with the
+> private-to-shared conversion. The connection to zeroing is that the
+> contents seen through the shared mapping need not match what the guest
+> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+> the allocator needs to return zero-filled memory, we need an explicit
+> memset() after conversion to shared, right? Clearing the private page
+> before conversion doesn't guarantee that the resulting shared mapping
+> contains zeros.
 
-Just remove this line. I'm not sure why it was ever added - if there's 
-no MSI cookie, that just means there's clearly nothing for us to do 
-here. That shouldn't be an error. Sure it might sometimes be the case 
-that someone forgot to set up a cookie that they do need, and now their 
-MSI will go wrong (which they should probably notice fairly quickly...), 
-but it could equally be that for whatever reason they don't need one.
+Correct, we can't guarantee it universally. The approach here was to
+ensure this happens in the arch backend but I agree with the others that
+it overcomplicates the series with a premature optimisation.
 
-On Arm at least we're liable to start seeing more things with GIC stream 
-interfaces where they can just send an EventID payload directly to an 
-ITS without it ever being an actual memory transaction, so they don't 
-need an SMMU mapping or address swizzling but they also don't need a 
-HW_MSI IOVA reservation either since normal memory accesses don't go 
-anywhere near that path (since it's right at the source where the device 
-itself knows when it's signalling an interrupt.)
-
-Thanks,
-Robin.
-
->   			break;
+> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+> and split the series into two parts:
 > 
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> 1. Add the shared-memory allocator and convert its direct users,
+>    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
+> 
+> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+>    pool allocation sizes, and sharing-granule alignment.
+> 
+> Optimizing away multiple clears can be handled in a future series.
 
+Indeed. I think the split goes in the right direction.
+
+As you already mentioned, on pKVM and s390, sharing preserves the
+contents, so the memory must be cleared before the host can access it.
+These should, however, be fixed separately as per your patch 4 for s390
+and Fuad's pKVM (which needs cache maintenance as well):
+
+https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
+
+Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
+masks the flag before sharing, so we already expose stale data to the
+host on pKVM and s390.
+
+With those fixes in place, the allocator does not need to pass
+__GFP_ZERO to alloc_pages() when memory encryption is active. It can
+mask the flag and clear the shared mapping after the conversion as per
+Boris' email.
+
+If we want to optimise the double clearing later, a backend can tell the
+allocator whether sharing preserves the zeros. But that's for another
+series.
+
+-- 
+Catalin
