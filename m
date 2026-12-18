@@ -1,70 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583436;
-	b=fwmGWigG3Qf7O+XcRmEQ5eKKS9ta3+EKLncUqeGFjHhA4kE3twGjPTnl2jIkdNYZ+W/S
-	 HwQInWhVLt0he/sagv0Hcyfi8ugVl8JOLV0LyfOR0zxSutNq+F7XH+9LcpUYEU+zyp/uR
-	 1skwYc8KnEWbUFDy+0VcldLSCEI8dg4363Fm1htpanciRfA61+JnTeiELQM5VGReb/Hif
-	 pgua1cQme4H1FNyaRfp4Oam/V0GJiAqp0WrLVAjVC1aY11QXJrwFqa/rGNazJXbBtrduL
-	 vruSDn6AmetH9k1mSdf7yMtCIIB8shf6i1e+57of/3MOGzkXgrN8/iM3XHHjbMzg2fw==
+	b=pJo5e2znkVPwcQSJEbzd2n11kiCEiF+Fi3MIYRyjwtKjgKpTvMdxHbBmjp5WmQyloMBS
+	 px+eH3BscZR0D2M/Hcfwcb77LlGJqxFhK/j3cGPkHGyceHGnU/qs0Y6PKnA5UY8tfKdQ0
+	 T2tolLa0SbBG+jFZ95RpCe0nE2RHXWIF5YtJxuLyKMxTWFmsFu7d5fUvxQc9Vj06JYqL5
+	 VsOz4VhaMCACvOae4d5rx+Wnz077Mb+fDnAAhMA+gTBlfU5s68/jiaxmgbdgR4h+UqjVP
+	 OgeWT/f6KnC+H1QFtaqfzudVRngbaCqH3+lRilLEPrFioSJOl0XE91YdCFMawqYmL0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SgpgkXriJQjFUVJvFC0E7qH0wMlLfzqPh81mIA+rtnM=;
-	b=XKqh1MJ/gF3ATTjddMmKG/3WnOhukW9BIX4c6FoKX+IjHKUq3lR6LfqN9cpoChwVJceV
-	 dS3X2lsdvfwMUQMKmMC6X3xb0CTyl7mBkj0KjAe9Z3EDr5zhS7UZJM77IS2xaQ+7OweDx
-	 5WHKpA/DK6Ov88ozfyXr8rj2XPfyqjASPLSqpDi2gUGE+hlLO8HO3UAt0SEugOtBbgeSZ
-	 6Arz9jqKtlfWIshFSCT4bhdW/Sit0syYAK3MIEwAMMjAt6LjIIGt6g48ViBkZlSgICU1j
-	 yPPi7P5cgkTHPAZrYKINMZCfJMaYlbClKh4sqpYzx5kq+VOzd7INfq3KNVYKgrTngdw==
+	bh=OprJ69tOWJcy1kSI43hH5MpUH7y5nucT/QVwcSnS4jE=;
+	b=0llDWlQlYi+qwi16ztQdjtSXw68HIpNhIhxxioM6eIcenC87AnGQhR3vMyhdt5G/hVc8
+	 VeeueKKpxyRw90WqVB976vl+YsLGvN/XsLiZiC8gNUjTqy1EVYN5UL+U3VBACPJjGrEB3
+	 OpamPr+lBtqXLvVIOz0ceSD+/NEONT0aZqIC27O8SAFGLs/5XpazXOPQ9Fbjumw3/nLkq
+	 IOoZ5Wp9YPLRLK7fDshj4h2sYJvNskHT/Z+CtuEURI9qpCCvdSZoeiUyH+vIYs+i0IMrS
+	 lCW1qd4UlZuydSMcWxa3vsNif49MeZcRQB7xbWBMiugJk5yIQFaB3/8JzWtapMK60tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BY0wbFZv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqmYHHAj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53387606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5063606A6B1;
 	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BY0wbFZv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BFB61F000DC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqmYHHAj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669C31F000E4;
 	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797583436;
-	bh=SgpgkXriJQjFUVJvFC0E7qH0wMlLfzqPh81mIA+rtnM=;
+	bh=OprJ69tOWJcy1kSI43hH5MpUH7y5nucT/QVwcSnS4jE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BY0wbFZvcKnjyho2nuQEf1PI0wBwkLGKbjFQJcGKF199lGWrYZtBZu8vmn/XtcXcD
-	 5It2ddNxukTG4VFdS4vLtib0brGavI99MerIDQvIfIfw+eY/UqD0Zq6n8sd5FJJbsQ
-	 zd9D78u2DTOFl9dbHZ6o41V96AHWyaHtooW9nbTd83BeYPdvioF6v0NvCIenQa8p5W
-	 dP82YBw5mxCmuDVpcd6dNEPvT/fqSXAvZsyvuSmfbrYzlrzgHTEGZxCJfFrB4BPlI4
-	 wEFBWcX75zDmGULLJLonGDmY3Mdjnn8irnQSzK9E8hw4pNzQA6WKSnoiuzC0vzgoVq
-	 fRrQN8W/ywlCA==
+	b=dqmYHHAjbAgeX3RJwnETsv6Ku9BN4k20YL5JrU4etjSFdt6rxKoCS0NDyBIPxekVe
+	 cYMwLrP2OOhPBaUrT+aTFEFF13uZgye2s7plI7rUYPVb7eUMuSh3KE9I3lId7yKeiF
+	 SZEVSB/P7p0ThZzh6TugcFAuqkuCivBT5HEPpnUWWtQcI41yJjIH7ixqytM0435Rso
+	 B3KIf6T0gFh44e60d9KMFNCtpPE01i+1AGzNTk8vlXD058b0q11FVi72t91zKjnR+A
+	 20ThRoyGcM29JRGTZAGfHtXQUyeuYuWpc64TA1lbAoWou1qWhR79LTlJK5Oh+ZdJRQ
+	 mBL6tb+MDTdCg==
 Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Radu Rendec <radu@rendec.net>, Georgi Djakov <djakov@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Srinivas Kandagatla <srini@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Zhang Rui <rui.zhang@intel.com>, linux-crypto@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Robin Murphy <robin.murphy@arm.com>, 
-	Rob Herring <robh@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Will Deacon <will@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Robert Marko <robimarko@gmail.com>, Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lukasz Luba <lukasz.luba@arm.com>, linux-usb@vger.kernel.org, 
-	Jassi Brar <jassisinghbrar@gmail.com>, linux-arm-kernel@lists.infradead.org, linux-mmc@vger.kernel.org, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amit Kucheria <amitk@kernel.org>, linux-phy@lists.infradead.org, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, Frank Li <Frank.Li@kernel.org>, iommu@lists.linux.dev
-Subject: Re: [PATCH v2 11/22] dt-bindings: soc: qcom,aoss-qmp: document the
- Camano Always-On Subsystem side channel
-Message-ID: <20261218-noisy-invincible-pelican-cedcbb@quoll>
+Cc: Robin Murphy <robin.murphy@arm.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	linux-usb@vger.kernel.org, Frank Li <Frank.Li@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, linux-phy@lists.infradead.org, 
+	Konrad Dybcio <konradybcio@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Abel Vesa <abelvesa@kernel.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Will Deacon <will@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, iommu@lists.linux.dev, Viresh Kumar <viresh.kumar@linaro.org>, 
+	linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org, Amit Kucheria <amitk@kernel.org>, 
+	linux-mmc@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, linux-kernel@vger.kernel.org, 
+	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Zhang Rui <rui.zhang@intel.com>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v2 13/22] dt-bindings: cpufreq: qcom-hw: document Camano
+ CPUFREQ Hardware
+Message-ID: <20261218-purple-finch-of-opportunity-6becf8@quoll>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-11-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -76,16 +77,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-11-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
 
 
-On Mon, 14 Dec 2026 11:06:29 +0000, Aditya Choudhury wrote:
-> Document the Always-On Subsystem side channel on the Camano SoC.
+On Mon, 14 Dec 2026 11:06:31 +0000, Aditya Choudhury wrote:
+> Document the CPUFREQ Hardware on the Camano SoC.
 > 
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  Documentation/devicetree/bindings/soc/qcom/qcom,aoss-qmp.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
