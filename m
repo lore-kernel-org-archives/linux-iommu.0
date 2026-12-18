@@ -1,58 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577482;
-	b=AVk2G6fa71lWMjR/UH+V2Ywca8k3OI9q5l2qOIru6hs6FTOG9W+pxfAkyH1tA6a41ASc
-	 U5sVWO0l+00xUHTxAoaBA+2Nas/4wl2yqj4d7awWrq4vg4xbtygIombvC/3eaLVDEyT3N
-	 XxDRLGpa58UX/6sPxnLilihKnDUZuiPo3888LvH3VRDW5M1uuCk02Sy2dHKaibG7+3A+J
-	 9h2lM93Ch8wUPBGoWiIdtSzN5tFlaT97mdmStGnMuJ3qUymA9cBzAcYkSf+P1oRdj7WEe
-	 Oo5wmQesaGnoxT4bYf0N0PQh5clPYoxK/9u7SIAtRqIQt+sBnjAQd65M8O2pzJijl+Q==
+	t=1797578470;
+	b=k9o79zGjv95oKSBSVDGe1BCKlCOPlDb6TVbFjSdMW/1YFAsLviyJaD8IRLCqGe75CrxJ
+	 J8NJP2vhgEqrGGAByrgo0Oi5TPp001Q5L3DwazA4N3LKW2Grkx+5Sz8gcu8zUGCUc8j8d
+	 U/M2w2J1YI8qUc7BqRieFa+BdEiS/j8TysX7s/IaOCj0fxdLHojGmno2289rVOVIm6SO7
+	 NhfrE27aWISEwGyBlSNiadjA5rRmpYQvv18sRUmofzdoQ0TwrkO8a2yG4XayRroms8U6G
+	 Ej0coHyVfl3zI/rH7GcbgCHtpMnE0oDas03v23jTW5Olra/GuIvI4ZlnMgADLcSStAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577482;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ScUU0f2WK2rW4BP1q/s33qZ2aEqruym23TOjFv222sE=;
-	b=snUIpmbnyRKbwB8m215+kOeFDphVeLD+LPruVgIH8y3YoXMySFtZavk3dzjHKTJXWlQR
-	 +K6VQkxscoa76JIUETDnGNwdkLzrGhquRUI/ZYpLI+2KAZhAyQRG8MksQr3z5ZSv6LUSt
-	 /cZJkXms0aXeF0Dpu8b0/bpBwmAN/ppiE+g65VFRAG9rLifZA8aTZDBd+ac3Cvkh+0rpi
-	 vKvM/25OKe6RVMFhI0jv8DwBdRodga7iQGhHmk27hHrV3pDtW+9fZP2KAembkcuuHqeD1
-	 PAvqHuQeN1Ui7gsQvCi0Jhk9wbwpuNI2yO9YV1b2VgBV3Utc8ixb+laKydrRHxkc3Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578470;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=QFxFQyBD6YXnD6MmxyOyVIvCraiDZNuwI1uSmbg2xIc=;
+	b=ESSS0gxUuZ4jFCre/uGJ4znR4NJukCq4Bn91YS2gbqpAuWdsCVtNgOUnVy/6MQgYo6qr
+	 XbIYkaPcGx3ZM06SEnEjHS9RMx9tE25QrDdhVTUJlJgjJewX3kY2Fz5ABesh7LCzXfWtX
+	 28mEct5Jk7zrE757KuARD9t1T3lKG3Txpb+Y70w5FN667XTaWU8oySlqThs1YCsK/mihS
+	 Zkf8MvLw3m5p6WEzJUD32+7r7g1fdANIZ7VPxs5icv0i2gvMllq2LclJqlfylSr4RFWOM
+	 o3c9JAogWmu3Ovbhf997saFFd0ccJrc/EzJY8uCc4+O2E7uN2k/Vn25HKifjMyzO4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMOZuwng;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D54606A338;
-	Fri, 18 Dec 2026 07:04:42 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=X01aOjOB;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5906606A32E
+	for <iommu@lists.linux.dev>; Fri, 18 Dec 2026 07:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5906606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMOZuwng
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9A91F000D9;
-	Fri, 18 Dec 2026 07:04:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577482;
-	bh=ScUU0f2WK2rW4BP1q/s33qZ2aEqruym23TOjFv222sE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EMOZuwngfyUN+5VVaTc5XiVknnORcoSn3N77rGlg+RxmZ9TUd4+/BWa70a1SH0np6
-	 2q0IXtQPmKsAqMypa4B1QNS9wM/gsSL1UKZHTlfKyMqIsjPh610QLQefKg6qilRmAa
-	 19jkQYId3Zxup7j611JAUJHrYZBETy1bmcW4adv7jkuAoAXL4Ls8tVfdSqYdP9ryLE
-	 ssbRLvOfZ9Qdz61638g/6nZ8uiVPXaTzw0ETMZHZDIMksXXNtmL0lv7jwrf6RwCLYq
-	 TFkvRn2Qg+6W8f2qVwK9bfnssBRAQkw9/fHe/LFFK8tOwFB4wNrcvWaqUYVbiX0eTQ
-	 NGvque94JG6bQ==
-Date: Fri, 18 Dec 2026 09:04:37 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Stuart Summers <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-block@vger.kernel.org,
-	linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
-	rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
-	fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
-	matthew.d.roper@intel.com, matthew.brost@intel.com
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261218070437.GF32164@unreal>
-References: <20261216215837.89235-5-stuart.summers@intel.com>
- <20261216215837.89235-8-stuart.summers@intel.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=X01aOjOB
+Received: from eahariha-devbox.internal.cloudapp.net (unknown [20.114.54.184])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AAD3E20B716D;
+	Thu, 17 Dec 2026 23:21:08 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AAD3E20B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797578468;
+	bh=QFxFQyBD6YXnD6MmxyOyVIvCraiDZNuwI1uSmbg2xIc=;
+	h=From:Subject:Date:To:Cc:From;
+	b=X01aOjOB+XhvaWWAIkKjMNMUpQ5wMK7L/s/hQEgc321IWRae7NPkxTgYPmMqxJ50R
+	 mRm/lTNTvfe4/onWPnVQTSyruQc4Nk6Vdnwce8fWP5RIF+pvgGpeacGcZ8K9tKYD0v
+	 zvuKPQYvSRWIXE0HX/VszxH5SLtbPJ/mfMQXkGmU=
+From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+Subject: [PATCH RFC 0/3] Hyper-V: Add SVA support for Linux guests
+Date: Fri, 18 Dec 2026 07:20:37 +0000
+Message-Id: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -62,74 +55,90 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NzQ6CMBCEX6XZs2tso6hcSXwAr4ZDqQusCT9uS
+ 6MhvLtVOc7km29m8CRMHnI1g1Bkz0Ofgt4ocK3tG0K+pwxmZzJt9Anb90gScYw8dN2EjY8Wa32
+ mrKrpYC1BWo5CNb9+1htcLwWU/9JP1YNc+PpWTOg5pc+wspX1hC6JOeQqHrd7FKehXJYPFF8Cq
+ 6gAAAA=
+X-Change-ID: 20261218-hyperv-pviommu-gsva-f19e6bfe5aae
+To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ zhangyu1@linux.microsoft.com
+Cc: jacob.pan@linux.microsoft.com, tgopinath@linux.microsoft.com, 
+ mhklinux@outlook.com, wei.huang2@amd.com, nathan.lynch@amd.com, 
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ iommu@lists.linux.dev, 
+ Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
-> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
-> with no IOVA allocation or dma_capable() check. A client with a DMA mask
-> narrower than the provider's BAR bus address is handed an address it cannot
-> reach, and silently truncates it.
-> 
-> Return DMA_MAPPING_ERROR if the client can't support the address width
-> requested.
-> 
-> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-> ---
->  block/blk-mq-dma.c                | 16 +++++++++++-----
->  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
->  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
->  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
->  kernel/dma/direct.c               |  6 +++++-
->  mm/hmm.c                          |  6 +++++-
->  6 files changed, 58 insertions(+), 14 deletions(-)
+Linux guests on Hyper-V can use assigned PCI devices for DMA, but the
+guest IOMMU driver cannot bind those devices to a userspace address
+space. As a result, a device cannot use the same virtual addresses as
+the process that submits its work.
 
-<...>
+This patch series adds Shared Virtual Addressing (SVA) support for
+PASID-capable PCI devices assigned to a Hyper-V guest. Using the guest
+process's CPU page tables for stage-1 I/O translation, the device can
+DMA directly to and from userspace buffers using the process's virtual
+addresses.
 
-> index 873de20a2247..942674d9c058 100644
-> --- a/include/linux/pci-p2pdma.h
-> +++ b/include/linux/pci-p2pdma.h
-> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
->   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
->   *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
->   * @provider:	P2P provider structure
-> + * @dev:	client device performing the DMA
->   * @paddr:	physical address to map
-> + * @size:	length of the range
->   *
->   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
-> + *
-> + * Such a transfer bypasses IOVA allocation and DMA address translation, so
-> + * nothing else ensures that the provider's bus address fits within the
-> + * client's DMA mask.
-> + *
-> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
->   */
->  static inline dma_addr_t
-> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
-> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
-> +			phys_addr_t paddr, size_t size)
->  {
-> -	return paddr + provider->bus_offset;
-> +	dma_addr_t addr = paddr + provider->bus_offset;
-> +
-> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
-> +					   dev->bus_dma_limit))
-> +		return DMA_MAPPING_ERROR;
+Patch series structure:
+* Patch 1 defines the Hyper-V PASID hypercall interface.
 
-Like everyone else, I agree with the idea. However, I have a feeling that
-this check is in the wrong place. It would be nicer to ensure that the supplied
-paddr is valid/reachable from the start.
+* Patch 2 share the x86 Hyper-V guest virtual address list helper with
+the IOMMU driver.
 
-This is especially problematic because pci_p2pdma_bus_addr_map() is usually
-called in a loop and may fail on the final iterations, leaving no opportunity
-to fall back to the CPU path.
+* Patch 3 is the meat of this series and uses the hypercalls to manage
+PASID bindings and forwards range-selective and PASID-selective
+IOTLB invalidations from the guest's MMU notifiers to Hyper-V, which
+owns the hardware IOMMU.
 
-Thanks
+Testing:
+* This series has been validated with the following devices:
+  - Intel DSA devices assigned to the child partition
+  - SDXI VF devices assigned to the child partition on AMD platforms. This
+    was based on v2 of the SDXI kernel driver[1] combined with an
+    LLM-assisted implementation of userspace character device access.
 
-> +
-> +	return addr;
->  }
+[1]
+https://lore.kernel.org/all/20260511-sdxi-base-v2-0-889cfed17e3f@amd.com/
 
-Thanks
+Future work:
+- Page Request Interface (PRI) is not supported, so workloads must not
+  rely on device page requests to fault in missing mappings. This will
+  be addressed in subsequent updates.
+
+- Only userspace SVA is supported. Both kernel-mode SVA as used by Intel
+  DSA and gIOVA with Pasid is not currently supported. Work on this is
+  in progress.
+
+---
+Easwar Hariharan (3):
+      hyperv: Add Pasid hypercall definitions
+      x86/hyperv: Make fill_gva_list() available outside of mmu
+      iommu/hyperv: Implement SVA support for Hyper-V guests
+
+ arch/x86/hyperv/mmu.c                 |  39 +--
+ arch/x86/include/asm/mshyperv.h       |  40 +++
+ drivers/iommu/hyperv/Kconfig          |   4 +
+ drivers/iommu/hyperv/Makefile         |   2 +-
+ drivers/iommu/hyperv/hv-iommu-gsva.c  | 455 ++++++++++++++++++++++++++++++++++
+ drivers/iommu/hyperv/hv-iommu-guest.c |  56 +++--
+ drivers/iommu/hyperv/iommu.h          |  33 +++
+ drivers/iommu/hyperv/sva.h            |  29 +++
+ include/hyperv/hvgdk_mini.h           |  10 +
+ include/hyperv/hvhdk_mini.h           |  89 +++++++
+ 10 files changed, 695 insertions(+), 62 deletions(-)
+---
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20261218-hyperv-pviommu-gsva-f19e6bfe5aae
+
+Best regards,
+--  
+Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+
