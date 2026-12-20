@@ -1,112 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680991;
-	b=m4ZYTwYldGpPgWCGHwW52kD5O+iRxaRgxCGB1FzpZYjX6OQhWw511DeAxjTmgqHWVbZB
-	 ssInajBooQIUAnopZkWu7mFE3iPkpP+2/JylUHrDPZ9ax+ElBWD6vyydQzXQ7MryxqGnr
-	 knEu8Z6DhqYzwT8F/seILk24J5CZ1O2fmnqD1ZjC4UjWjOn2I34uvDljbN1EKYZGlbPZ/
-	 MTpKlwtSzPFdUpViG8qL2QhGmmD7rFDbJpENpmJRoEPP39M7JH9+PUtgblCB43PS+1p7w
-	 JfFBEDy74ohgpu33Xv/CE4tzpOcc2lzUe5vdDQTeqH744pVHqa/hjSWCEn+vrVXrZrg==
+	t=1797746963;
+	b=KFTUaK74yigjxlu6q2mCqylaIHmLznYv8AgSYxPlWFZYCGHojv39RkH/D/j24WJu/BYk
+	 dFOHmuMcpWgJ4djzY1HnmAThLKiVXBWTOj4yGo8xEKZf1y6vYx2VkKhUIST8eseetWP6m
+	 AG6HYTRZuWgMCgBChCA9ui8yv1fAYtfJFOl88lqzNUQRPS5THPz/Ya3gPd5I/Ggg/jCl4
+	 rc3NtdQ2bG7kbPFy0eQHAYwQWLpZSoUfMlVTZ9nTbF0aPpTxndo2TQJtlaTBF7uJs3W4h
+	 eT9FkHOWPawxGl0MsXa97qZ21oVwHcX+8MDdl+ERI6mjhFEwp5xIsa6JbfEvvvHQLGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680991;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=lcGcY8x2QUvtY0GpkEk/v5972Lm7yHF3dtCHWwkXC0s=;
-	b=48uB0GwG/pfuHm/Uay/AmWvda9GU5BsfxMaWsgr5OcNlhFobSQRovnfVPz8/siZ7tXAQ
-	 mWNDhtsYDlOqeNVmUbxAMmY/m4FS8DPBIw2Dui/o+00tKcGueO+ECBkWrkocbFWQ2Mwky
-	 VPiC4PwyXF/SzvHs33I7jDMTwL4SME48kaFcJxo/1fvT/GFAWrnJa1i6R6/qffoanVtNZ
-	 WfSDc2LAB6WVT3cUzXBNIkYryr+jQ/2bL4En19rUUuL+nxHbNo+OoxYl4j3zCtD6CL15U
-	 9JUrskx/BhufNuqgH5gg5YNWnZtUgOYsxJP8eFGRa5THWRWS27BubK6rujtp0b93hmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797746963;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=RD2igLNO5ROcVwvUioxiNtWNcJQsn9kY6cl7pKQZ6U4=;
+	b=IrDJ+kPj3xJW2xlrYbWxUOE073oeF3PTJnBponMXh3glPbOuc+Kq0VUr5AEvgjIWELO3
+	 9j36xcXg8YJMSh98JuOB8Eymn5rNqtSUUozSSE40MbycWb0TpfK1i8geTIshwt5GIm1Zj
+	 4Zjk4Vo3IcZxqtC8Bofcoaf6W+52m7Y2Hc6rM2Yq5mU8MNjH+YP/AZa+FjAJH0zh5PX/2
+	 VsuDrxfxjjSroqVqNII7YhtCFnkzOq5YM6kBUZx/TrV2nxadC0DHR/0hOoHBnrCgg7Fcn
+	 gRPcsIDJR/3YeEsRXZtrjcd235iMl4bTOrpVwCVGs46ulBChuUFeo2fhojPAzH+MBrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jRjt0+JB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="WpEc9U/z";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58A36606A339
+	for <iommu@lists.linux.dev>; Sun, 20 Dec 2026 06:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A36606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p200300f6af176eecdb3df89f8bfd5b61.dip0.t-ipconnect.de [IPv6:2003:f6:af17:6eec:db3d:f89f:8bfd:5b61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE21606A334
-	for <iommu@lists.linux.dev>; Sat, 19 Dec 2026 11:49:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE21606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jRjt0+JB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WpEc9U/z
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6u5de954990
-	for <iommu@lists.linux.dev>; Sat, 19 Dec 2026 11:49:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lcGcY8x2QUvtY0GpkEk/v5972Lm7yHF3dtCHWwkXC0s=; b=jRjt0+JBrY1+GSWw
-	UoTZO6cNl4VOKcorOdGDlop5xsIfIpYEhpiglnEZhgNJIUjMmjErG4kHgJK5p8Ns
-	sRsrqyYGIScQtGYhtsssU1/xqC4MJm0NMPopZtOc4RI9x4ydrs3wdxL+NN6+9chv
-	pYn2zx3qz1AfvyUAhTR7H19NX+5ZejRucpD0dmuKdw436ZPLlEtPLs7K1B+70tjk
-	ot1SkVsnnTDZop+GLoSls/+AfRAGCNSR4SY/qBW1tOHwmjWT2Douwjo3A/aQha54
-	bbd9FJjdltQZkMkxtk8MXk7kYAPcVikZLAYiVyAz4tAT30mO/+a6X4XvmIEWigG4
-	+oHm3A==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnh8hry56-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Sat, 19 Dec 2026 11:49:49 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-95041ca2e02so389185585a.0
-        for <iommu@lists.linux.dev>; Sat, 19 Dec 2026 03:49:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797680989; x=1798285789; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lcGcY8x2QUvtY0GpkEk/v5972Lm7yHF3dtCHWwkXC0s=;
-        b=WpEc9U/zrj51HsG5s3MYZpY4eHuMVMlCE5+KZjuVQbjLA1r58AVAUZ6G4556QMlMvg
-         hRKh8nmzGBFI4s65ggZUObaP37tqBGGHSxTTS2sIjh8rTjSK0o7QlNO7TDgygWYB+lNv
-         VK/vyk9QgNg056ByTDccWJR0OlcjNvIzyj6+KSlKXxhJds3qrWpJlsfu+d/wSvQcWhwO
-         w7k4KE2LNQMDkzJHoY9Dsu6rJt1m4s66PJAPgbyKusgNzP+4ZePKLO76YLQ3j8xg1iO3
-         jB7GNook0VOK325N4D2chf12oHLaaAX5HHOjgAiISi57H9jZs1XrqASwvuG4xQSTJPg2
-         Yxcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797680989; x=1798285789;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lcGcY8x2QUvtY0GpkEk/v5972Lm7yHF3dtCHWwkXC0s=;
-        b=QbTV7VEeiwG/tzKuGkdnDDyh77TsBSPZAUtv70xfKEetLxl+ukTHSfBiC1uy04goer
-         Ov9l7R5R7ouc7K8J8CMqKfD1Xf+i5TUta3AoZuXZUr+0bkU2gRqah/+2O9bn3iixIid7
-         EOWLstlM2D4Wkz1xq7f/NiOA38lXn2wn2shBjjZ9pd8Re23pcE8Aimug3yYZmGgtlmMo
-         KMLfKibC2cFqx5R2QjfjcsOaV/EwrK8wsfe4tQVnQ6OcWyMAFVui5HfNrWd7XTUSa6h4
-         EDeuPHNYiQ2dRf7vN1cBOprxZCfXUgGgDnfwLhFrJkDF/Wc/2ADZeqzQZacwUE62beud
-         L2bw==
-X-Gm-Message-State: AB4q+uHCPhTwBgNKsctccb6jdpJ41Wum0+gSTkLgMGKRmvXRMQ/ipaEo
-	zVO4BOHC2JNbanaYi0/Sv54s4aWIO/wpjGDfjzj+hAHqqjsn1ouW5V8hosKEdwLug/lupRUA8WG
-	agiMt0AJxFF7ZUwxd80IzsX/SaUjm6aH0doiT7aVs9BNMDtYXzXw+xIBI4w==
-X-Gm-Gg: AZFdTZedlxIriXXfnEW1k0RjOxN5XBMEWIvZr3wSnwr7+Mb1iPuKuSb5PcWy+ID8nGg
-	yDdb/MehVjqV82lCkhx8ig11yWrvYKtRtD2gihXaw7CpPbQVfGomIHycz/RmfrifMP9eTL1vRWE
-	nf+JRSP46SyDmjvGvYtMwHLi3mIastIV2cEz6ik0mmHl4sLjYsbLRRqPOLjNbqotlZDqDCGOTcd
-	W1vwPmvY09Fwz2n/XYIcCYckqMRIXNYprTAKX1aMzMXJNzynSqp+Vfx3sk8cvhfjWzQOFlthjiy
-	NWsQRFmzmsOmBccoS5SaY5XDn1RaKzmvsRnyjZe1a9/5a515TGbmNhYr0QpitQqm3SuE+IphkH/
-	9sCL8jnrVgDY9PSxVSNPs/VlVkzVKnB8guJdPPKaTXf3XbM20ZWjjOWTGYi6dSc/2eQxdLRZeI7
-	+lOc1X76y2G3XrtpgJWGQUaKUCflwyI+r8WLJ6BVqX9UphtWesWKlMDcrtWI1ty6VLoBcGWnZ/
-X-Received: by 2002:a05:620a:4711:b0:949:7c8c:54dd with SMTP id af79cd13be357-951de86a5c2mr255592185a.59.1797680989351;
-        Sat, 19 Dec 2026 03:49:49 -0800 (PST)
-X-Received: by 2002:a05:620a:4711:b0:949:7c8c:54dd with SMTP id af79cd13be357-951de86a5c2mr255587385a.59.1797680988704;
-        Sat, 19 Dec 2026 03:49:48 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm4242891fa.7.2026.12.19.03.49.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:49:46 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 13:49:04 +0200
-Subject: [PATCH v2 17/18] clk: qcom: mmcc-msm8974: power cycle the Oxili GX
- GDSC at probe
+	by mail.8bytes.org (Postfix) with ESMTPSA id ABAB91C1A4D;
+	Sun, 20 Dec 2026 07:09:14 +0100 (CET)
+Date: Sun, 20 Dec 2026 07:09:13 +0100
+From: Joerg Roedel <joro@8bytes.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org, 
+	iommu@lists.linux.dev
+Subject: [git pull] IOMMU Updates for Linux v7.5
+Message-ID: <aydw5zONqgN8AvbA@8bytes.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,129 +48,421 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-msm8974-iommu-upstream-v2-17-12882002dc07@oss.qualcomm.com>
-References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
-In-Reply-To: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Alex Williamson <alex@shazbot.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Ulf Hansson <ulfh@kernel.org>, Luca Weiss <luca.weiss@fairphone.com>
-Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-        linux-clk@vger.kernel.org,
-        =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2624;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=ophaxfGA3GsA5Ta33tDpWFTpUHAbBt1UnyUdOebCGws=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7Zavv6l20cFW0IF/rra5HI4vPsRUR/wUiBXpuTUtIXRO
- pXvvgV1MhqzMDByMciKKbL4FLRMjdmUHPZhx9R6mEGsTCBTGLg4BWAivA7sv1mq5kVXWR9nl3+/
- 55Jx5cu6g+ft5i4+9LSg2VbvxdkDb0K4i4zOygXOkNdyeeC764TQn6tHWj42BZ2I5dBVfrcpi6F
- vndhnAU//jtSUOsnMLJ3G/YzsFh6RLd8fzwqdyVG6mO2UTk7gyXbbzd0qYrM527QYYpZuveE0m+
- Xa7eKizAlaa2dJ3jZNuCh/n5/1xcY8A8kzWTmGwhMWRVZJnktay/L9/Xkm0UtFORwRDyRlRI7mn
- pJfFP7vyTW2Du9LnJFHpwQ6a1+u/fB71Vsnt20b/ZX45Pjs1jpci6ltillmFf11reormRk10Y5P
- 5vQcMMrzrjmy4oLwHS2j3xU8yv+bA7jluZZblKpGNC4BAA==
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: vqnr0KKiC0O3tVkUxGlmkPipvPij-sEX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NiBTYWx0ZWRfX3VHxghfCpD61
- H5ytgTUSiVjDsZSSVz0duprGTYMZZ0A2kM38BSeyqgRP+DTLzWu91dEKwtmJkNvwgw0QA39Khca
- FkOO645OmpBmTia5n1joLK6rz7ZBhQo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NiBTYWx0ZWRfX2yEuYpAaUIas
- nXZFOqXcpxSKX36lk9P7RfSeYbQFyZMVZg1KFjWoPxVLcy0luy5UOAlf7ztVqDeyYf7yuMOEnrf
- XVEG5YzO3hVXqI+KmOjcbIQnyezkI+ejLzmiNTlJKBBp/YtPL0fmH83O6nypgqH7X1eaV4ygACg
- IDTfsSwA0s64M/x6NBhoWUrZrV8OUQNpLwty5eQ1tZEXQjlns4lH0XT4trHJEPSGDGmMPvboUDF
- w8DoBH1SirrHGr06ux1of6+lS9rPVu3dMYlixlKivN8VNnIGLJHL0Hk50UthJf3van+hOn8yrTz
- HwB1/7fFnzAn4F2i7208gaLbPvZNAw50Yed9B/r3cq6AyBNgmh8YEhNWxQVvMcYCNebj5b2ulvr
- LiTCxJMS42RkxpZIxjvWYpCbmEFCbVRM7ScDFLfJNpzPrrFg5raChgzuFMCmURRy8RPA1gtPQSF
- i2XBMCyGiqomnvu6Bzw==
-X-Authority-Analysis: v=2.4 cv=c7w+0h9l c=1 sm=1 tr=0 ts=6b266f5d cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=5ZyrzoHgGNSj05hBIYsA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: vqnr0KKiC0O3tVkUxGlmkPipvPij-sEX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-19_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 bulkscore=0 spamscore=0 suspectscore=0
- impostorscore=0 phishscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190046
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On msm8974 the GPU never initialises: the first hw_init already times
-out waiting for the ringbuffer to drain ("rptr/wptr = F8/12") and fails
-with -EINVAL, while RBBM_HW_VERSION reads back fine. All later attempts
-fail the same way.
+Hi Linus,
 
-The bootloaders power the Oxili GX GDSC on and leave it on, with OXILICX
-off. The core does not run from that state; it needs GX to have been
-collapsed once. Downstream gets this as a side effect: KGSL drops both
-rails at the end of its one-time init, before the first real start.
-Upstream used to get it from genpd powering off unused domains at late
-init, but since that was deferred to ->sync_state(), genpd keeps GX on,
-and by then the GPU and its IOMMU already hold OXILICX, and thus GX, on.
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-Collapse OXILICX and GX at probe, before the GDSCs are registered, so
-that the first GPU power-up starts from a power-collapsed GX. MSM8226
-has no GX GDSC and is left alone.
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-Fixes: 13a4b7fb6260 ("pmdomain: core: Leave powered-on genpds on until late_initcall_sync")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/clk/qcom/mmcc-msm8974.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+are available in the Git repository at:
 
-diff --git a/drivers/clk/qcom/mmcc-msm8974.c b/drivers/clk/qcom/mmcc-msm8974.c
-index f2e802cf6afc..c6aa7da577d7 100644
---- a/drivers/clk/qcom/mmcc-msm8974.c
-+++ b/drivers/clk/qcom/mmcc-msm8974.c
-@@ -2747,6 +2747,22 @@ static void msm8226_clock_override(void)
- 	cpp_clk_src.freq_tbl = ftbl_camss_vfe_cpp_clk_msm8226;
- }
- 
-+#define GDSC_PWR_ON		BIT(31)
-+#define GDSC_SW_COLLAPSE	BIT(0)
-+
-+static void mmcc_msm8974_collapse_gdsc(struct device *dev, struct regmap *regmap,
-+				       struct gdsc *sc)
-+{
-+	u32 val;
-+	int ret;
-+
-+	regmap_update_bits(regmap, sc->gdscr, GDSC_SW_COLLAPSE, GDSC_SW_COLLAPSE);
-+	ret = regmap_read_poll_timeout(regmap, sc->gdscr, val,
-+				       !(val & GDSC_PWR_ON), 1, 2000);
-+	if (ret)
-+		dev_warn(dev, "%s GDSC failed to power off\n", sc->pd.name);
-+}
-+
- static int mmcc_msm8974_probe(struct platform_device *pdev)
- {
- 	struct regmap *regmap;
-@@ -2763,6 +2779,10 @@ static int mmcc_msm8974_probe(struct platform_device *pdev)
- 	if (desc == &mmcc_msm8974_desc) {
- 		clk_pll_configure_sr_hpm_lp(&mmpll1, regmap, &mmpll1_config, true);
- 		clk_pll_configure_sr_hpm_lp(&mmpll3, regmap, &mmpll3_config, false);
-+
-+		/* The bootloaders leave Oxili GX on; the GPU needs it cycled once */
-+		mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxilicx_gdsc);
-+		mmcc_msm8974_collapse_gdsc(&pdev->dev, regmap, &oxili_gdsc);
- 	} else {
- 		msm8226_clock_override();
- 	}
+  git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git tags/iommu-updates-v7.5
 
--- 
-2.47.3
+for you to fetch changes up to 3fa8ec2639bf27bab26120a2030f4bcd6073fd28:
 
+  Merge branches 'allwinner/sun50i', 'apple/dart', 'arm/smmu/updates', 'arm/smmu/bindings', 'fsl/pamu', 'hyper-v', 'mediatek', 'qualcomm/msm', 'renesas/ipmmu', 'rockchip', 'samsung/exynos', 'riscv', 'virtio', 'intel/vt-d', 'amd/amd-vi' and 'core' into next (2026-12-18 11:52:21 +0100)
+
+----------------------------------------------------------------
+IOMMU updates for v7.5
+
+  - Core:
+    - Hold IOMMU group references across bus probing, fix sysfs
+      registration error cleanup, and pass no old domain when attaching
+      a deferred device for the first time.
+    - Restore queued IOTLB invalidation in dma_iova_destroy() to recover
+      NVMe throughput in non-strict mode. Skip redundant address lookups
+      on unmap for coherent devices without SWIOTLB.
+    - Charge memory allocated while handling SVA I/O page faults to the
+      faulting address space's memory cgroup.
+    - Avoid full IOTLB flushes when generic page-table unmaps remove
+      nothing. Add KUnit coverage and suppress false page-table leak
+      reports on SMP.
+    - Fix attachment handle lifetime during group and PASID detach or
+      replacement, and reject same-domain replacements.
+
+  - AMD IOMMU:
+    - Fix SVA PASID and GCR3 table lifetime, restore SVA PASIDs after a
+      PCI reset, and drain hardware page requests before tearing down
+      PASIDs or devices.
+    - Fix page-request completion and overflow handling, and serialize
+      fault reporting with device detach.
+    - Serialize device-table updates per PCI segment, simplify DMA alias
+      handling, and remove redundant invalidations.
+    - Fix interrupt setup and failure cleanup, disable firmware-enabled
+      GAPPI, and accept firmware-described IOAPIC mappings in guests
+      without a matching PCI class.
+    - Preserve the completion sequence across SEV-SNP kdump, reclaim
+      only firmware-owned IOMMU buffers, and complete CCP shutdown
+      cleanup if reclaim fails.
+    - Honor the firmware-reported physical address limit and skip the
+      forced identity-mapping quirk for discrete GPUs with a ROM BAR
+      and for GPU virtual functions.
+
+  - ARM SMMUv2:
+    - Device-tree bindings update to support Qualcomm MSM8952, SM7250 and
+      Halliday SoCs.
+    - Work around broken TLB invalidation for page sizes > 4K on Qualcomm
+      SMMU-500 implementation.
+    - Fix TLB invalidation loop for Qualcomm IOMMU driver.
+    - Fix TLB invalidation logic in flush_tlb_all() for Qualcomm SMMU used
+      by GPU on DB410C.
+    - Force identity domain for specific Qualcomm IOMMU clients.
+    - Fix Adreno SMMU register access on Qualcomm SM7250.
+    - Add support for interconnect bandwith voting on Qualcomm SoCs using
+      MMU-500 and Adreno.
+    - Minor fixes.
+
+  - ARM SMMUv3:
+    - Device-tree bindings update to support MMU-600 implementation used for
+      PCIe on RK3588.
+    - Add support for kdump() to inherit live SMMU state from the previous
+      kernel.
+    - Rework TLB invalidation in preparation for Generic IOMMUPT support.
+    - Be stricter about memory attributes used by non-coherent SMMU
+      accesses.
+    - Add support for an optional clock.
+    - Minor fixes.
+
+  - Allwinner sun50i:
+    - Propagate TLB invalidation timeouts so the core can roll back
+      failed map operations.
+
+  - Apple DART:
+    - Propagate errors from IOMMU group creation.
+
+  - Freescale PAMU:
+    - Release domain resources and slab caches on initialization or
+      registration failure.
+
+  - Hyper-V:
+    - Add a dedicated maintainer entry under the IOMMU tree.
+
+  - Intel VT-d:
+    - Preserve shared cache tags when removing devices behind Intel VMD
+      and program scalable-mode context entries for DMA aliases.
+    - Share firmware-reserved memory regions among root-bus PCI
+      functions in the same IOMMU group. Disable superpages on Haswell
+      when integrated graphics is enabled.
+    - Fix SVA and PASID teardown, page-request queue setup, fault-drain
+      ordering, and cleanup of ATS device tracking and IRQ allocations.
+
+  - MediaTek IOMMU:
+    - Release a device-tree node reference on probe failure.
+
+  - Qualcomm IOMMU:
+    - Use identity domains by default for GPU and display clients in the
+      secure and legacy MSM drivers.
+    - Fix full and per-context TLB invalidation in the secure driver and
+      unwind clocks if secure configuration restore fails.
+    - Add a device-tree compatible for the MSM8952 IOMMU.
+
+  - Renesas IPMMU-VMSA:
+    - Keep shared micro-TLBs enabled while in use and propagate errors
+      when adding firmware IDs.
+
+  - RISC-V IOMMU:
+    - Use designated initializers in the ACPI match table.
+
+  - Rockchip:
+    - Prevent fault handlers from walking page tables after the MMU is
+      disabled and simplify device-tree translation.
+
+  - Samsung Exynos:
+    - Limit domains to 32-bit IOVAs, unmap level-2 tables before freeing
+      them, and unwind runtime PM on registration failure.
+
+  - Virtio IOMMU:
+    - Unbind endpoint drivers before IOMMU removal, unregister the IOMMU
+      before removing its sysfs entry, and disable manual driver unbind
+      through sysfs.
+
+----------------------------------------------------------------
+Ahmed Abdelfattah (1):
+      iommu/vt-d: Set up scalable mode context entries for DMA aliases
+
+Amita Mishra (1):
+      iommu/arm-smmu-v3: Support IOPF for masters with multiple StreamIDs
+
+Ankit Soni (2):
+      iommu/amd: Move page-table setup into init_pgtable_params()
+      iommu/amd: Adhere to IVINFO[PAsize] for output address limits
+
+Anton Protopopov (1):
+      iommu/apple-dart: Properly check the error
+
+Arun Iyengar (2):
+      dt-bindings: iommu: arm,smmu-v3: Allow a clock and a reset
+      iommu/arm-smmu-v3: Enable an optional clock
+
+Ashish Kalra (3):
+      iommu/amd: Reclaim only the IOMMU logs owned by the SNP firmware
+      iommu/amd: Remove the RMP lookup and PSMASH from IOMMU page reclaim
+      crypto/ccp: Complete SNP shutdown cleanup if IOMMU reclaim fails
+
+Bibek Kumar Patro (2):
+      dt-bindings: iommu: arm,smmu: Document interconnects property
+      iommu/arm-smmu: Add interconnect bandwidth voting support
+
+Cam Miller (3):
+      iommu/virtio: Fix out-of-order teardown in viommu_remove()
+      iommu/virtio: Prevent driver unbind via sysfs
+      iommu/virtio: Add device links for endpoints
+
+Chris Mason (1):
+      iommu/amd: Don't force identity mode for GPU VFs
+
+Daniel Mentz (1):
+      iommu/arm-smmu-v3: Align memory attributes for SMMU-originated accesses
+
+Demeter Barna (1):
+      iommu/arm-smmu-qcom: Add SM8350 MDSS compatible
+
+Dheeraj Kumar Srivastava (1):
+      iommu/amd: Enhance "Command buffer timeout" error message
+
+Dmitry Baryshkov (3):
+      iommu/qcom: Invalidate the TLB in flush_iotlb_all
+      iommu/qcom: Use identity default domains for the MSM GPU and display
+      iommu/arm-smmu-qcom: Use identity default domains for MDP5
+
+Elkin Cruz (3):
+      iommu/sysfs: Clear iommu->dev on error in iommu_device_sysfs_add()
+      iommu/vt-d: Initialize prq_complete before requesting PRQ IRQ
+      iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
+
+Fangyu Yu (1):
+      iommupt/kunit: Skip the page-table leak check on SMP
+
+Gopikrishna Garmidi (2):
+      iommu/qcom: Invalidate the same range on every context bank
+      iommu/arm-smmu: Zero the extended implementation structure
+
+Guanghui Feng (2):
+      iommu/amd: Do not clear unobserved log overflow status bits
+      iommu/amd: Reuse device data for IRTE cache invalidation
+
+Ishu Brar (2):
+      dt-bindings: arm-smmu: Document SM7250 SMMU
+      iommu/arm-smmu-qcom: Skip PRR setup on SM7250 GPU SMMU
+
+Jason Gunthorpe (2):
+      iommu/arm-smmu-v3: Change how the tlbi describes the invalidation
+      iommu/arm-smmu-v3: Support the DS expansion of range invalidation SCALE
+
+Joe Damato (1):
+      iommu/dma: Skip iova_to_phys() on unmap when unneeded
+
+Joerg Roedel (1):
+      Merge branches 'allwinner/sun50i', 'apple/dart', 'arm/smmu/updates', 'arm/smmu/bindings', 'fsl/pamu', 'hyper-v', 'mediatek', 'qualcomm/msm', 'renesas/ipmmu', 'rockchip', 'samsung/exynos', 'riscv', 'virtio', 'intel/vt-d', 'amd/amd-vi' and 'core' into next
+
+Koichiro Den (2):
+      iommu/ipmmu-vmsa: Propagate errors from iommu_fwspec_add_ids()
+      iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled while in use
+
+Laurence Oberman (1):
+      iommu/vt-d: Don't unassign cache tags for real DMA subdevices
+
+Li RongQing (1):
+      iommu/amd: RCU-protect iommu_ga_log_notifier
+
+Lu Baolu (5):
+      iommu/vt-d: Set FPD when tearing down a PASID entry with fault_ignore
+      iommu/vt-d: Serialize SVA unbind teardown with intel_mm_release()
+      iommu/vt-d: Avoid relying on pci_ats_supported() for rbtree removal
+      iommu/vt-d: Block translation before removing IOPF in blocking attach
+      iommu/vt-d: Share RMRRs among functions of a root-bus PCI device
+
+Lucas Tanure (1):
+      iommu/rockchip: do not walk the page tables of a disabled MMU
+
+Marek Szyprowski (2):
+      iommu/dma: restore flush queue use in dma_iova_destroy()
+      iommu/exynos: Limit domain aperture to the 32-bit IOVA space
+
+Mario Limonciello (1):
+      iommu/amd: Don't force identity mode for dGPUs with a ROM BAR
+
+Muzaffer Kadir (1):
+      dt-bindings: iommu: qcom,iommu: Add MSM8952 IOMMU to SMMUv2 compatibles
+
+Naveen N Rao (AMD) (1):
+      iommu/amd: Explicitly disable GAPPI
+
+Nicolin Chen (17):
+      iommu: Unpublish the attach handle before the group detach callback
+      iommu: Unpublish the attach handle before the PASID detach callback
+      iommu: Unpublish the old attach handle before the group replace callback
+      iommu: Unpublish the old attach handle before the PASID replace callback
+      iommu: Reject a same-domain replace in the attach handle APIs
+      iommu: Pass in NULL old_domain when attaching a deferred device
+      iommu/arm-smmu-v3: Init the vmid_map ida before the stream table setup
+      iommu/arm-smmu-v3: Make the ASID space per SMMU instance
+      iommu/arm-smmu-v3: Pack the MSI vectors of the used sources
+      iommu/arm-smmu-v3: Add ARM_SMMU_FEAT_EVTQ for the event queue
+      iommu/arm-smmu-v3: Disable the EVTQ and the PRIQ in a kdump kernel
+      iommu/arm-smmu-v3: Add ARM_SMMU_OPT_KDUMP_ADOPT for kdump kernel
+      iommu/arm-smmu-v3-kexec: Reserve crashed kernel's ASIDs and VMIDs
+      iommu/arm-smmu-v3-kexec: Implement is_attach_deferred()
+      iommu/arm-smmu-v3: Retain CR0_SMMUEN during kdump device reset
+      iommu/arm-smmu-v3: Skip RMR bypass for kdump adoption
+      iommu/arm-smmu-v3: Detect ARM_SMMU_OPT_KDUMP_ADOPT in probe()
+
+Nizat Mikayilli (1):
+      iommu/arm-smmu-qcom: Add SM8550 MDSS compatible
+
+Pawel Zalewski (1):
+      iommu/riscv: Use named initializers for acpi_device_id
+
+Peizhe Liu (1):
+      iommu/sva: Charge IOPF allocations to the faulting mm's memcg
+
+Peter Chen (1):
+      iommu: Hold group references across bus_iommu_probe()
+
+Prakash Gupta (1):
+      iommu/arm-smmu: Work around Qualcomm SMMU-500 TLBIVAL granule issue
+
+Rob Clark (2):
+      iommu/msm: Use identity domain for GPU and display
+      iommu/qcom: Use identity domain for GPU and display
+
+Robin Murphy (1):
+      iommu/rockchip: Clarify of_xlate
+
+Runyu Xiao (1):
+      iommu/vt-d: Release IRQ vector after request failure
+
+Santosh Shukla (1):
+      iommu/amd: Restore an SVA PASID after PCI reset
+
+Stanislav Aleksandrov (1):
+      dt-bindings: arm-smmu: Add Halliday SMMU
+
+Suyuan Wang (1):
+      iommu/qcom: Disable clocks if restoring the secure config fails
+
+Tobias Laas (1):
+      iommu/vt-d: Disable superpages on Haswell when integrated graphics is enabled
+
+Vasant Hegde (29):
+      iommu/amd: Continue the completion sequence in SNP kdump
+      iommu/amd: Destroy protection domain IDs after the domains are freed
+      iommu/amd: Unregister the IOMMUs before disabling them on init failure
+      iommu/amd: Log error message when IOMMU interrupt setup failed
+      iommu/amd: Remove the shared INTCAPXT domain only after its IRQs are freed
+      iommu/amd: Serialize device-table writes with one per-segment lock
+      iommu/amd: Identify a DTE entry by its DeviceID
+      iommu/amd: Drop the iommu_dev_data allocation for alias devices
+      iommu/amd: Clear the event log entry after reporting an I/O page fault
+      iommu/amd: Hold the device mutex across a page-fault report
+      iommu/amd: Log raw event log
+      iommu/amd: Drop redundant flushes when the page table top changes
+      iommu/amd: Fix page-counter drift in multi-level GCR3 table teardown
+      iommu/amd: Do not allocate GCR3 tables when clearing a PASID
+      iommu/amd: Allocate the completion sequence after queueing commands
+      iommu/amd: Free the level-1 tables of a two-level GCR3 table
+      iommu/amd: Update device attach state only after a successful attach
+      iommu/amd: Write the DTE under the domain lock on attach and detach
+      iommu/amd: Disable PRI before ATS and PASID
+      iommu/amd: Derive the PPR completion GN bit from the request
+      iommu/amd: Complete a PPR from a device the IOMMU did not probe
+      iommu/amd: Keep the GCR3 table while PASIDs are attached
+      iommu/amd: Return -ENOMEM when SVA PASID allocation fails
+      iommu/amd: Complete an aborted PPR group only on its last page
+      iommu/amd: Discard partial page requests when the PPR log overflows
+      iommu/amd: Allocate the GCR3 table from the device
+      iommu/amd: Drain the PPR log before detaching an SVA PASID
+      iommu/amd: Drain the PPR log before removing a device from the IOPF queue
+      iommu/amd: Don't detach SVA PASIDs from the mm release notifier
+
+Venkat Yadlapati (1):
+      iommu/arm-smmu-qcom: Add Kaanapali MDSS to the client match table
+
+Wanhui Fu (3):
+      iommu/pamu: Free slab caches in pamu_domain_init()
+      iommu/fsl: Unwind pamu_domain_init if registration fails
+      iommu/pamu: Consolidate pamu_domain_init() error handling
+
+Wei Wang (1):
+      iommu/amd: Skip the southbridge IOAPIC PCI class check in guests
+
+Xuheng Li (1):
+      iommu/arm-smmu-v3: Invalidate a new level-1 stream table descriptor
+
+Young-Jun Hong (1):
+      iommu/exynos: Unmap freed LV2 tables in lv1set_section()
+
+Yu Zhang (1):
+      MAINTAINERS: Add dedicated entry for Hyper-V IOMMU
+
+Yuho Choi (1):
+      iommu/sun50i: Report TLB invalidation timeouts from iotlb_sync_map
+
+Zhiqi Zhang (1):
+      iommu/exynos: Disable runtime PM on registration failure
+
+Ziheng Wei (1):
+      iommu/mediatek: release frst_avail_smicomm_node on error path
+
+yeeli (2):
+      iommupt: fix full IOTLB flush from a zero length unmap
+      iommupt: add a KUnit test for unmapping an empty range
+
+ .../devicetree/bindings/iommu/arm,smmu-v3.yaml     |   8 +
+ .../devicetree/bindings/iommu/arm,smmu.yaml        |  31 +
+ .../devicetree/bindings/iommu/qcom,iommu.yaml      |   1 +
+ MAINTAINERS                                        |  12 +-
+ drivers/crypto/ccp/sev-dev.c                       |   7 +-
+ drivers/iommu/amd/amd_iommu.h                      |   9 +-
+ drivers/iommu/amd/amd_iommu_types.h                |  21 +-
+ drivers/iommu/amd/init.c                           | 293 +++++---
+ drivers/iommu/amd/iommu.c                          | 589 +++++++++-------
+ drivers/iommu/amd/pasid.c                          |  32 +-
+ drivers/iommu/amd/ppr.c                            |  92 ++-
+ drivers/iommu/apple-dart.c                         |   6 +-
+ drivers/iommu/arm/Kconfig                          |   3 +
+ drivers/iommu/arm/arm-smmu-v3/Makefile             |   1 +
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-kexec.c  | 739 +++++++++++++++++++++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c    |  35 +-
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-test.c   |   4 +-
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c        | 578 +++++++++++-----
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h        |  91 ++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c       |   5 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c         |  92 ++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h         |   4 +
+ drivers/iommu/arm/arm-smmu/arm-smmu.c              |  64 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu.h              |   3 +
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c            |  44 +-
+ drivers/iommu/dma-iommu.c                          | 103 ++-
+ drivers/iommu/exynos-iommu.c                       |  10 +-
+ drivers/iommu/fsl_pamu.c                           |   5 +-
+ drivers/iommu/fsl_pamu.h                           |   1 +
+ drivers/iommu/fsl_pamu_domain.c                    |  19 +-
+ drivers/iommu/generic_pt/iommu_pt.h                |   7 +-
+ drivers/iommu/generic_pt/kunit_iommu_pt.h          |  37 +-
+ drivers/iommu/intel/dmar.c                         |   6 +-
+ drivers/iommu/intel/iommu.c                        |  88 ++-
+ drivers/iommu/intel/pasid.c                        |  36 +-
+ drivers/iommu/intel/pasid.h                        |  11 +
+ drivers/iommu/intel/prq.c                          |   4 +-
+ drivers/iommu/iommu-sva.c                          |   6 +
+ drivers/iommu/iommu-sysfs.c                        |   4 +
+ drivers/iommu/iommu.c                              | 143 +++-
+ drivers/iommu/ipmmu-vmsa.c                         |  42 +-
+ drivers/iommu/msm_iommu.c                          |  16 +
+ drivers/iommu/mtk_iommu.c                          |   2 +
+ drivers/iommu/riscv/iommu-platform.c               |   4 +-
+ drivers/iommu/rockchip-iommu.c                     |  36 +-
+ drivers/iommu/sun50i-iommu.c                       |  42 +-
+ drivers/iommu/virtio-iommu.c                       |  13 +-
+ 47 files changed, 2668 insertions(+), 731 deletions(-)
+ create mode 100644 drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-kexec.c
+
+Please pull.
+
+Thanks,
+
+	Joerg
