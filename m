@@ -1,112 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797795738;
-	b=tcOLcDP2E94M9VK9XzL/05UDwG1V3TsbsZWvvZ/tOtVwgSElAzFWOdxnEv+fT0x56thj
-	 aHfJHJ7lvsILp4zb/W9FOZOhiGUFdgV4+/3d7c7oKlYG/RT4JBG9sgpibZt00f1JzmBYr
-	 wFOPbclq5VX+SVt+kTs0MQ8jkMIufgkEYSteU/xUcW+zIIRz1/OfSUXgz2PZa4Ez4ENjI
-	 nh0Rd++QLO10fzaQNzS2NYbO7Pi5sgtsFpUJObuUKwsvijuBxcXDt+DZkS/shyFQQA283
-	 0DQ1KL2tghfDdEjYBDu0kfYCvLAdU9/aGGcAlAfrS6W8M3ZDi/7qc+WwHWs9us73rdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795738;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=j8Q7h+5NL6xGnUErvdiGBZuKAg5eH2hjVdPDt4+A1Lk=;
-	b=zjywmAiJOJsTcdNc4tYIK4sjgAGz3sbC+8UpLuk0+wLg5TJUDKTrJ03shgI1krlIVE+M
-	 yo6HR2aoTuQbdcBW6A9kwwwRYhuhkglHpaCQDFOaprKgp+UU56k3KX5v8KDcgiWw5j26W
-	 usnwHmOaEZKO/rkZlZGPcO9UgapZgl30tyoDjjV2fkPFPCt2AK53Aw6jDyAaICth55m45
-	 jcb+mvsL4ZiULBzS6AvE61GZaIc+G/PKy+300+xG6eyNEXLDGoyjdF1cfHnATJ3CDJxgB
-	 CBvFqJEfihR1iYpLc/etWUSTCLAoWxp+WJC5DZJ8pjm/rxxFVba6wd8hXyV80w1kjOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uUsEzkxA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.36
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011036.outbound.protection.outlook.com [52.101.62.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797808585;
+	b=3EKqYGbWj1mxcbXjzxj/8bIGKWGTGBNVoxo9xCmguqS2J8jjfzDCL2dJBexjFK9I+MMv
+	 2MtetA+fX/fDUSny0cVHmWJbtujUYGsrGxGzMhvAW0E35IhuwKRFi1Vy8MilIpFgvSECz
+	 4By2g7PX+ehuXuOHOAs1K2JwAWCrEDAhlLKYAaNsU4opuXofuX/6p1yLmapGTP+or2bei
+	 RaSEQ+4OXhs9tOQGy7+ZQcIb3MlSqnM5RN8GD0yvM5r4EOJYnP/J0WhbWymw2MAdNSrFB
+	 sINZM1yjyjmrqrjPt+u1tuFAbRiNvIonGBqJMldTQ3oJ4cyMSags42eq43w518a9ysg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808585;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	b=q/6KdWaHKZsxxZLoQnglX+gZPKsjYcEhjr4iqpCTbo4S1KkpF4OkauabmLZ2jUqwQMZp
+	 8w6dfbrUIqi1sPPgR+dgC1Cq6vko4h3iXa+MMyw6T5S4t0rQVyOkF0O/9nZncbtY0Teq2
+	 JOFCYhyi2L1VU7H+0svKGjyT6yE5XdUMaZg46uK8Yn6zzR5tQtz1tdgl6aFqpcj6bwJkZ
+	 YDTp3X3qUyGksaP8r4OPw6OxJk+4/7l9BlHKLAvHS/WI6b0K1yJV26vSivobkW09nhar4
+	 c55pJV3vHycjGOU1NZxj1tpCYaJhpK1XcebxDoc8B8XZGMXEax7rQs6OfgPQLeshQOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CF7606A31A
-	for <iommu@lists.linux.dev>; Sun, 20 Dec 2026 19:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01CF7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D263606A31A;
+	Sun, 20 Dec 2026 23:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uUsEzkxA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=To/8ewWUZpvjDx3+z5GwC0oh7NgNFimieKbSsHN0g3toIvjhxazE9erZOhCWErG9TXSewJ9gNTwGNkARcrlWV7DTeJV6QwVT822KdNNppKSsYrtdOeUKyWAKmHDCNsT4m+XI3ZmbzlNmVsCGW32Wa3GpYaL2ksZCCBF4FAwyQ9ltxGfKhhzfnxQQyVqQt/zWR5B5thQ4kL65YAKIT0m3w8HsW8czTDTF9vlx4NMuGqhSRg8jRFjJ4d/i4Psk/fBVmvNy531v282VF3sLoOal0IreP0rdpQtKEfZNni4sGWNFyrXclooZ1HwyR9PEwUiLEN/waMHsUINzQSf4EoAtQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j8Q7h+5NL6xGnUErvdiGBZuKAg5eH2hjVdPDt4+A1Lk=;
- b=EyMo4FUe1xA5h+n+x7P7r4ZtEX/8bsQmvuedaCJiVWvZAHcdh0vNnTavJJX3H8QMZfYzAOfhmH4YWLRNwsoeRX0JU5Utl6v5KASipD2X20iiF+dFGg1aMHv9nuzvYTO9dAia+430Et7RIsrC7zVR4X/KjVpxt1IsmFh0NvkLiU+y7+pFLhYz05h0FnvEmX6sYcUuy9ixsNsmB8PKqtCXncXdwRRBsSTgkz56tgqNwXX+Hnn7MV1mhNPxEktZIcDeCYG7HnN1KT1AbHhMsVUTC9wkGrQwePCsXhpYlSOcLQN6i13nEHB5F8deLYv0aLn+rThawEODRmsvpqdNkz0+Hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=intel.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j8Q7h+5NL6xGnUErvdiGBZuKAg5eH2hjVdPDt4+A1Lk=;
- b=uUsEzkxAv0Ji515tCJEjJAdGEMta68xzIOck4UKaBDMXASa4UVyU3yWvJuGHdbsN9/wxh4SeR7sHbUkTu1CyDbMf5vEd8RQxS9Sn+aYXmiBMMqITzQEakfDTo7kqHqrsBomz7v+upVhet3RDR3YNRPFAEUzrsywUf0u+9HxY34h+r99K3YrnGfRRhqLI4j5TmrHqttF2hVsr8FP/1ZV5K4wzE9cVNEwWpbvs6jqEb4+cvLQYTI9K41snYelBu0T3oha+WKsIAtW/M4YQfdmKaKrORzL/QJHzW0qHJ8w+hjhioA+fCO4wfMibPghO2+Ip+ihElkqtkQyiIcVnSvWS5Q==
-Received: from BN9PR03CA0140.namprd03.prod.outlook.com (2603:10b6:408:fe::25)
- by CH3PR12MB8259.namprd12.prod.outlook.com (2603:10b6:610:124::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Sun, 20 Dec
- 2026 19:40:15 +0000
-Received: from BN3PEPF00022BCC.namprd03.prod.outlook.com
- (2603:10b6:408:fe:cafe::56) by BN9PR03CA0140.outlook.office365.com
- (2603:10b6:408:fe::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sun,
- 20 Dec 2026 19:40:15 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BN3PEPF00022BCC.mail.protection.outlook.com (10.167.248.164) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 20 Dec 2026 19:40:15 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 11:40:06 -0800
-Received: from localhost (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 11:40:05 -0800
-Date: Sun, 20 Dec 2026 21:40:02 +0200
-From: Leon Romanovsky <leonro@nvidia.com>
-To: Stuart Summers <stuart.summers@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <linux-pci@vger.kernel.org>,
-	<iommu@lists.linux.dev>, <linux-block@vger.kernel.org>, <linux-mm@kvack.org>,
-	<thomas.hellstrom@linux.intel.com>, <rodrigo.vivi@intel.com>,
-	<alan.previn.teres.alexis@intel.com>, <fei.yang@intel.com>,
-	<anoop.c.vijay@intel.com>, <riana.tauro@intel.com>,
-	<matthew.d.roper@intel.com>, <matthew.brost@intel.com>,
-	<logang@deltatee.com>, <jgg@ziepe.ca>, <lukas@wunner.de>,
-	<m.szyprowski@samsung.com>, <robin.murphy@arm.com>
-Subject: Re: [PATCH 4/4] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261220194002.GJ21659@unreal>
-References: <20261218214701.316110-6-stuart.summers@intel.com>
- <20261218214701.316110-10-stuart.summers@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ADB61F000D9;
+	Sun, 20 Dec 2026 23:16:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797808585;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	h=From:To:Cc:Subject:Date;
+	b=dzQD1sE1sofOeJZ6kl2LWTD+y17lnwStXCjc7dytLzlXvLHsIejazeTcqGiXGDz3V
+	 5cDH4qcShJXP4SumI3KhtxIFEBpYyrOHUY6r7VW/VGTlGuQYggny8VR650kkfifXtR
+	 yKfiNAhyy5VcRbn9JPa9x/ofZ6Jlp0at9p0bswLkFcvnFh3RvdfFDcDmlsawl98+uH
+	 kmxZEuYJkwvoJBUJrjuP9nlorADIWXLHaG6qz0AEbXXCkL2mpztFrekUOp1d/sfuAR
+	 NjvPUS0GAko1U4KySZlkVj+mhEjgQu2m74AmhGxZsk30NerSm40a+qsCKHJ73kHIL6
+	 UhYTRRWOEJdBg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	broonie@kernel.org,
+	geert+renesas@glider.be,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org,
+	xiaqinxin@huawei.com,
+	m.szyprowski@samsung.com,
+	robin.murphy@arm.com,
+	u.kleine-koenig@baylibre.com
+Cc: driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Date: Mon, 21 Dec 2026 00:15:44 +0100
+Message-ID: <20261220231616.2142382-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,118 +91,46 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261218214701.316110-10-stuart.summers@intel.com>
-X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCC:EE_|CH3PR12MB8259:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9a1e64eb-d845-415f-7eaa-08df5ed1122a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|7416014|82310400026|36860700016|18002099003|22082099003|10067099003|261009223027099003|261021121427099003|261021123027099003|261021135927099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|56012099006|4143699003|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info:
-	koIoXB2xRAv6eiZp2oLCD/fMIiRgQIMGeLtxzgU9rnbzS2IUSmpAsowhwDuHfPvxsv1dMBJ6Knf4JF1eSsp80ZLVJo2coenLjJVLG3802oerWqlX/kFiglk++Fvi/lwUXTEOuuK9qPhpSDaQ2gExT/ObBc98JIeXBF1JQn+Kgli+8C0bJcf7oIsRxD40r0D2Qt0P8xLuB/WzBvwMmdF4ZSd2pwjE+GeqYrjAio5HSKk4R016OOIU8zEKrlQ8ytTqjilLBPet1BWGrwFLujsuxjDA8aNdGd4Yni2TNhDb424U6OiRRD/pmqzJhH5UQI07r9oNdq94d1t3eA/cINznadOIXJ8NO8YgO0tOEUu4NBcv0nKvS8qpHriZXzkV7r0BFFZ77LKCai/XW3zTknkxe1Ioih5VV0Z377ZrJG9OUSv80nigv88GRJ+/lR5Im4jJKQ7ipOrrGAN+P9HR3PqBxGJ0IlUavcrili41cyfrk2bIB9c8nH92vf7hbFSaVKf0mqXiG4DEv+2CwiSLMPtqV8Oig+0yCtpXFnrYk6hCgUzzNOz7PYvIYF9sS0wO1UEOrlXxv+gOV88gnatJO0t1+rBt9SvC56+jb7Jut4BWey9NVY88+lQtx/FY58KDd6tc1XuU3klR96cc/rdi63XkW65ELqoToX9Bs/rvkxWmxm/NbysKHS+RB3VHsNEVP1e1kG7ZtRO2Fy9w/pFdmsvLJw==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(7416014)(82310400026)(36860700016)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	vj2qs3TMz3Tupfl3HXZSbp8lu38YCzYH9s6DGhNoy1V4EVgbOJ0bjMWwDu9PdQgjwB7O6XTtEfxfWwtM5FgHzA9h9jfPKyyUjGWusiPwcIYp82rf/QMTQYeI3Q0Zu9Cdp6wppW4zKN1a7JPSt+vN7ChzIOUVBCKx2tDkBufk4ZqcPjvJmx4AdG2lOjLGHJPtGl2ljtTozmAAfBUGs6WbuJeZbKZ17N7dJbTgPFfOGCpWal2iz5RAdW9LHlCN9G7Ic3TsniWE2f6lPGrqPGDtqnTciF32IEovTt4EjUu56b4gWcUnGze1V+pZHKUyNX9CxflBzDjpMVgNDUdD4t2BCjgl31C9gyvjf67TRjfJmKfF8ARhfws1qenCwbDuHN2WqLIanHKSTi/3r2JYX2Ot8HL0hZmWS4WBh8ABiqt3S4AFiDRUusSxtVZm7RIyLsYw
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 19:40:15.4097
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9a1e64eb-d845-415f-7eaa-08df5ed1122a
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BCC.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8259
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 09:47:05PM +0000, Stuart Summers wrote:
-> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
-> with no IOVA allocation or dma_capable() check. A client with a DMA mask
-> narrower than the provider's BAR bus address is handed an address it cannot
-> reach, and silently truncates it.
-> 
-> Return PCI_P2PDMA_MAP_NOT_SUPPORTED if the client can't support the address width
-> requested.
-> 
-> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-> ---
-> v2:
->  - Move the calculation up to pci_p2pdma_map_type() to prevent clients
->    from attempting to map.
->  - Drop bus_dma_limit check.
-> ---
->  drivers/pci/p2pdma.c       | 11 ++++++++++-
->  include/linux/pci-p2pdma.h |  2 ++
->  2 files changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-> index 9e6e22542a92..a6558bbaef73 100644
-> --- a/drivers/pci/p2pdma.c
-> +++ b/drivers/pci/p2pdma.c
-> @@ -286,6 +286,8 @@ int pcim_p2pdma_init(struct pci_dev *pdev)
->  		p2p->mem[i].owner = &pdev->dev;
->  		p2p->mem[i].bus_offset =
->  			pci_bus_address(pdev, i) - pci_resource_start(pdev, i);
-> +		p2p->mem[i].bus_end =
-> +			pci_resource_end(pdev, i) + p2p->mem[i].bus_offset;
+This series follows up on commit 9472d33e3998 ("driver core: Disable driver
+overriding by default") by opting in a few more drivers for which binding via
+driver_override is an expected use case.
 
-Doesn't pci_resource_end() return the end of the bus address range?
+It also addresses a regression in SPI's new_device interface, which sets
+driver_override even when the named driver already matches the device.
 
->  	}
->  
->  	ret = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_release, pdev);
-> @@ -1149,7 +1151,14 @@ enum pci_p2pdma_map_type pci_p2pdma_map_type(struct p2pdma_provider *provider,
->  	rcu_read_unlock();
->  
->  	if (type == PCI_P2PDMA_MAP_UNKNOWN)
-> -		return calc_map_type_and_dist(pdev, client, &dist, true);
-> +		type = calc_map_type_and_dist(pdev, client, &dist, true);
-> +
-> +	if (type == PCI_P2PDMA_MAP_BUS_ADDR &&
-> +	    provider->bus_end > dma_get_mask(dev)) {
-> +		pci_dbg(client, "cannot reach P2PDMA bus address %#llx of %s within its DMA mask\n",
-> +			provider->bus_end, pci_name(pdev));
-> +		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
+The intent here is solely to avoid regressions. Whether driver_override is the
+right mechanism for each of these use cases is a separate question.
 
-Why don't we return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE here?
+Danilo Krummrich (10):
+  driver core: fix allow_driver_override in the workaround comment
+  docs: driver-model: document driver_override restrictions
+  nvdimm: ramdax: Allow untainted use of driver_override
+  gpio: aggregator: Allow untainted use of driver_override
+  bus: simple-pm-bus: Allow untainted use of driver_override
+  vdpa: Allow untainted use of driver_override
+  xen/pciback: Allow untainted use of driver_override
+  dma-mapping: benchmark: Allow untainted use of driver_override
+  driver core: Add device_driver_override_excludes()
+  spi: Fix driver matching for devices created via new_device
 
-Additionally, this rejects the entire connection regardless of the actual
-addresses in use. This applies even to the simplest case, where both peers
-want to connect to the visible physical address, which is reachable from both
-devices.
+ .../driver-api/driver-model/binding.rst       | 10 ++-
+ Documentation/spi/instantiating-devices.rst   |  5 +-
+ drivers/base/bus.c                            | 72 +++++++++++++------
+ drivers/bus/simple-pm-bus.c                   |  1 +
+ drivers/gpio/gpio-aggregator.c                |  1 +
+ drivers/nvdimm/ramdax.c                       |  1 +
+ drivers/spi/spi.c                             | 18 +++--
+ drivers/vhost/vdpa.c                          |  1 +
+ drivers/virtio/virtio_vdpa.c                  |  1 +
+ drivers/xen/xen-pciback/pci_stub.c            |  1 +
+ include/linux/device.h                        |  2 +
+ kernel/dma/map_benchmark.c                    |  2 +
+ 12 files changed, 82 insertions(+), 33 deletions(-)
 
-Thanks
 
-> +	}
->  
->  	return type;
->  }
-> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
-> index 873de20a2247..58f2d1ce936e 100644
-> --- a/include/linux/pci-p2pdma.h
-> +++ b/include/linux/pci-p2pdma.h
-> @@ -22,10 +22,12 @@ struct scatterlist;
->   * A p2pdma provider is a range of MMIO address space available to the CPU.
->   * @owner: Device to which this provider belongs.
->   * @bus_offset: Bus offset for p2p communication.
-> + * @bus_end: Last bus address of the BAR backing this provider.
->   */
->  struct p2pdma_provider {
->  	struct device *owner;
->  	u64 bus_offset;
-> +	u64 bus_end;
->  };
->  
->  enum pci_p2pdma_map_type {
-> -- 
-> 2.43.0
-> 
-> 
+base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
+-- 
+2.56.1
+
