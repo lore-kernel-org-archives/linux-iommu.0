@@ -1,128 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829086;
-	b=4cI32B+uB3Pn1pDOODUFJiQqyjppFRjZcmykBJbxWo+Wm3vFGmXehmkNVidC0ORBlVk6
-	 j/gFB/ifv+zHeYri8DymJR+xuqqjaDxzaZnzZYTMTUsPWKE+QVo5CRAlNt7w0M713EHOO
-	 HAuI0oVru57ZsDBEblDBjW+a6ze+eIWQMz9IY7XBzIqzi5VeCjE8m4imKPawmMrikiJ3J
-	 je0OcOKpnwZEGCthboQ47SG97oEZ3w/E4IPWIm7rUazj6RgsJPCK57hz0BZcm1b/CDAUl
-	 7Q3sQrxW46zYCCpbgG91k8mHn1i+M1Msqfc9lm6vQcha6zvJl84vFyTgGH08gib1UJw==
+	t=1797829492;
+	b=A9gJmdU32hQnSshDMnpUHdroqn4g1zjvrfGFdpXbo2EPMdx8v42u56uaxwQW96/ujMbM
+	 FIFSj5oY9k9TtgeRuzS7w7w1oYbNkeR/5S3Ghiyl8hrvFXyBTrW8QAlXgxr/BwSZ+3Vmu
+	 Y3JonRTTp74FncB37mJ8pv+1Wfa2gwsZnjnpBlme68puTpJvtkIYorAmrxpgfu7/JpZ2n
+	 AfS0+mg/Pz+zHWhqEa+RpF4lnuichBdC+UJQP0W0ngV5bW9F6WLMTtlxdJYRRSI0AbmFT
+	 c2g4mcHi65IePaLeMrPfS14d9gFO3F7/Kuz9TSd+F/rqcULZ8p5sxlxjMqJOnUzrGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
-	b=rvJA/+5e7TpCdXzuXKlrCCjwQCaXgZhWhbmY0kULmxHo0xySkTpc0poj/4lTkQyIx1qP
-	 wqvR3384egl6pUydQxhRQthMz/a+yT6Grj+Ufquk3RfWgZinvD/QjH2CItaHTaW0QNqCM
-	 bPr17IRMYJKSha+xwvpLUct1Pes7TyeuVxWZvuyITZUCwP/b7e+uu57BAuAlR39gA1H8s
-	 M9OupTWIhxLND4Lf2qCpUr/JdhhzDw+1+KrInyFcX8pvqfy06cAx8Q1/ORbCZmWLqRv3q
-	 Mq/ksYRPxatqgvTyZZDp+Ef7Bg6KwGqdqUjx7cC70P6pKtTzo/Ow+r5tn+GMwG5D/Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829492;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HyBIJV9sMmD7GLAxBvIJpi12H2zoE4H97q/ukAguTlI=;
+	b=v/B2/RLrtwnJPEcMpoKCaSi2CId6RWVVmuIz+P0BN3NDNlsgmtOigxti0H/YvR00LyuQ
+	 2+ts1wHRtQOXXT05CmRwE0WrAHzIOJZggnJ3jsxf2lx/xhSpuNmfAC8mdrEh+0ilM76CP
+	 NxAMcGxzQCwL9CAbQM1Yp5Lb3ZQkOkVtK9W7xfkVs88FIJo1YB3A+i3dIBVLosW67N0ue
+	 rrdIexdLEgCqYBfMZKcUMcKGRyIAbeOsD6WXY6fjyGjbJJss1/+egnQPXMe/nr8NFnaN0
+	 0RA4rMSCcQte8pSZheEK0/wAjWiOdxCUu7QjX1/TefzozPutYia2fuCJietMj+UXEdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YzM8zRho;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loIW0kQr;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E8B606A339
-	for <iommu@lists.linux.dev>; Mon, 21 Dec 2026 04:58:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E8B606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A26606A336;
+	Mon, 21 Dec 2026 05:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A26606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YzM8zRho
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa42d64daso2286194eec.0
-        for <iommu@lists.linux.dev>; Sun, 20 Dec 2026 20:58:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=loIW0kQr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797829085; x=1798433885; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
-        b=YzM8zRhoQpn2Cz8+gXqmi/agXwzYawf6hMu+IY3TcFoLKoHO1UmJGj8W8PAhcQoptx
-         i7GYplGZwqlWLyEenpSSBPTOadBosIA/Wn+M1BNqJVaGu+tKqQTQ+dbcCEpuM4YAAUw6
-         fokqPyu+CpJAFdPlWNoO8bWyLofCgbSWZoF6vlPFqdk19h2wZsAvDHhrq2OcKg1mhn4U
-         Z90MrCV6zKCyLwSPOW83Tc9Y9Mp+DH68qZ6h1Tuwup+7TXAFEVc5/+rG52u//k5HWxyf
-         TR6JK6rfkqqTtTnXIGLkAU2tr5wh1hPOYiSrUTEspIykkFunMUzRE1nSucR/lMLpEVN0
-         4iLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797829085; x=1798433885;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
-        b=Zhr6OlmbJpV4g8h8v2xs5rI5CytFf1yxFHT+2ZpdArUm8A7FZ+DIV8hXtp6MlxCsVR
-         bk//MnnAW/GqiksjIUFeWfykuD6npjGMcOAuppWIhTBpHGExAhgZv87trPXFWghilvTc
-         fswnmQ3QH4IuVacFQNGXBnGn78nwQNBKq22xz7wUX81a6mHCCXCmktklZ5xKRH3+IG9g
-         bSaoEqpSCNQ40wl3ltQelQ/YhZojCeQdn1CZuqDJZJWMXxmOPXiwbJqB2W46HgFH5oAN
-         liuPaR45LqS1KahS+XtXyf95NCPOhngYz6Vh5VWIdaeBjj7Huv9fYB/HzLL64RqD4A8U
-         ZwVw==
-X-Forwarded-Encrypted: i=1; AL+hErHu09MECeIYa3N5XJpUrKSHxhXsptx26qC8sonoQomZwVpZMoQQtmDEX6GHM11WC36X8kxyYQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGX68/DPwvPmIx2xKKEXznOLgp5ZhvEkmHG+n3YZD3lpJa3jQyD
-	7cYYq5Ccwx0qiunoS/qHRTGWQRdS/A4bAuOkTFkn0ObKCJ2jT0xZDVknIy62ZJPzr9Q=
-X-Gm-Gg: AZFdTZetT4jjIb7msV8j+Ph44HmzB9dWluDxgcQIxF45GMNeBOsaT65H8rqRYFnGycV
-	XvKvMERu7O6/ns/yCSPd47AWHYqsR6AG9GxYOw4O2whCkbm5/fbV2DXvJfnP3Cv50YJjir3Uoz1
-	+Lc4ZsOvF3fvsW8TOg8PLFYzqFefbI/0vJK/wbtsuO+UFbYRnz4XlWI1qxQI3CmG6UJD9BL7NsU
-	QS7q54tCrfOqDyWI34koG3CaCEjcqjinNDDQ5dxBCfxkktr2rhQLAwGe5kG996QvgH7O758XQae
-	IW3mHXwZSDRb+uFZORd0GS+Cin3G4ligKHky5xigjzbvjEmQzWgPxTt+XgWfsSA6nIxftQ31if9
-	NdMzDHNrxeyZcdUOUU7vHP3+7cDi82SMfkBynUcHwh9biX0pkM2xDrqx8TFJen5EU3zMkS743bY
-	fRh8IUdDcZqFY1W0kINyDiY/odCOub1F8T3uF+xqk0t6TErWTPZKo2LtnbXl57xilZFuyqT95Fu
-	kV2Yzk6m10Bjeiig7kr8spO9J9VfaU0///dKaB0j/VcJ2yfByjj7b7ZI09fVFxsGkZ7dozFK17e
-	b3t8dIKjOVvC91njP9kbqSwcB6r2qgNAK02jNRt/S+hSeK0FroOB
-X-Received: by 2002:a05:7300:4354:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a9cfe6483mr8925559eec.5.1797829084620;
-        Sun, 20 Dec 2026 20:58:04 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea2bcsm20812073eec.3.2026.12.20.20.58.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:58:03 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:28:01 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 14/23] dt-bindings: cpufreq: qcom-hw: document Camano
- CPUFREQ Hardware
-Message-ID: <ayix2UJqNtlvZtYL@vireshk-B250M-D3H>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
- <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797829492; x=1829365492;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=HyBIJV9sMmD7GLAxBvIJpi12H2zoE4H97q/ukAguTlI=;
+  b=loIW0kQrVeRRMlKe/GB/Ptn2WS5Ahd5LPp+LkVmuXDWucxriKtXJmsQX
+   E2k+AQoPtD2hlb0FqC3E9bZPzOTg0jC6hesGP7MZpxvxY3rViH8Tm0I7S
+   1GroZrbVd5BHetK0UecBOn5I71qSiT+Uei86fyxsImAeOWypjeGmSdMqq
+   CpqNqyUFBwCyONRqyOMJ/Z5Aukif15ncli+ZsXp0BbrWpmHZLockfHPQ3
+   CNiWDxreHeaGE2EXF4W9kce3+OS6V9FTjPGVioJAZXBhFGHiE37M+2WW9
+   Isywe9V+reeTQkqWpkowQMvM+XHwosn+vyYT/MSiljgy9MYxplopUiyif
+   g==;
+X-CSE-ConnectionGUID: v5FWR3RFSf+AtDRexODpWw==
+X-CSE-MsgGUID: 3cDtliduSdO5Oy8uD/EpgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6767309"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6767309"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:04:51 -0800
+X-CSE-ConnectionGUID: w0+xvB8VTgq8YbNJ4qxkOw==
+X-CSE-MsgGUID: t1K/yuvRQ7evtsQ8ffjamw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="20276917"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:04:46 -0800
+Message-ID: <c4f98710-c9be-4837-b187-80ceccb69688@linux.intel.com>
+Date: Mon, 21 Dec 2026 13:04:44 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -132,23 +72,124 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
+ "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+ acquired for TDX mode
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-3-baolu.lu@linux.intel.com>
+ <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <SA2PR11MB48440989E5BC99CC756177D08C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 21-12-26, 09:53, Viresh Kumar wrote:
-> On 18-12-26, 12:25, Aditya Choudhury wrote:
-> > Document the CPUFREQ Hardware on the Camano SoC.
-> > 
-> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> > ---
-> >  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
-> >  1 file changed, 2 insertions(+)
+On 12/18/2026 3:42 PM, Tian, Kevin wrote:
+>> From: Lu Baolu <baolu.lu@linux.intel.com>
+>> Sent: Saturday, December 12, 2026 12:00 PM
+>> Subject: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while
+>> acquired for TDX mode
 > 
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> "Block certain host-side operations in TDX mode"
 
-Ignore that.. Applied now. Thanks.
+Taken as is.
 
--- 
-viresh
+> 
+>>
+>> Once an IOMMU is in TDX mode, hardware ignores host writes to GCMD and
+>> ECMD, so waiting for command completion would hang. Block GCMD and
+>> ECMD
+>> writes while an IOMMU is acquired for TDX mode.
+> 
+> let's list all locked registers then explain why some need special treatment
+> while others don't.
+
+Sure. I will explain it in this way:
+
+TDH.IOMMU.SETUP requires the following IOMMU register configuration and
+locks it while the IOMMU is in TDX mode:
+
+- GCMD: Translation and queued invalidation must be enabled, and can't
+   be disabled.
+- RTADDR: The root table must be in scalable mode with no TDX KeyID in
+   its address, and can't be changed.
+- PMEN, PLMBASE/PLMLIMIT, PHMBASE/PHMLIMIT: Protected memory regions
+   must be disabled, and can't be enabled.
+- ECMD: No command may be in progress. All ECMD writes, including
+   performance monitoring commands, are ignored afterwards.
+
+intel_iommu_tdx_acquire() already checks that translation, queued
+invalidation and scalable mode are enabled. The root table is only set
+up during boot and never changes afterwards. Protected memory regions
+are disabled when the intel-iommu driver takes over the IOMMU and are
+never used afterwards, so they always stay disabled in TDX mode. So
+RTADDR, PMEN and the PMR base/limit registers need no handling.
+
+GCMD and ECMD need special handling. The driver waits for hardware to
+complete each GCMD and ECMD write, which never happens when the write is
+ignored.
+
+...
+
+> 
+>>
+>> Use register_lock to serialize GCMD/ECMD writes with tdx_acquired state
+>> changes, blocking GCMD writes whenever tdx_acquired is set:
+>>
+>> - Write-buffer flushing is the only GCMD write on the runtime DMA map
+>>    path, and only old hardware needs it. Reject acquisition in
+>>    dmar_tdx_acquire() when write-buffer flushing is needed instead of
+>>    checking on the runtime map path.
+>>
+>> - intel_iommu_shutdown() is an exception: normal shutdown and kexec exit
+>>    TDX mode earlier via syscore_shutdown() and TDX shutdown, so clear
+>>    tdx_acquired there to let translation shut down.
+>>
+>> - TDX disables S3 after syscore suspend runs, so iommu_suspend() can
+>>    still be reached; return -EBUSY early if any IOMMU is acquired so
+>>    syscore_suspend() aborts before touching hardware.
+>>
+>> - Other GCMD writes only occur during init or hotplug, neither of which
+>>    can run while an IOMMU is acquired. Guard those paths with
+>>    WARN_ON_ONCE().
+>>
+>> The IOMMU PMU is the only ECMD user and issues enhanced commands
+>> from
+>> perf callbacks that cannot fail. Simply rejecting ECMD calls once TDX
+>> mode is active could leave active events stuck or unstoppable. Instead,
+>> dmar_tdx_acquire() unregisters and frees the PMU before
+>> TDH.IOMMU.SETUP (detaching any live events), and ecmd_submit_sync()
+>> guards against unexpected calls with WARN_ON_ONCE() and -EBUSY.
+> 
+> this should really be split into multiple patches with each fixing a
+> single path, with a clear explanation for each.
+> 
+> after all violating paths are fixed then come with the rest of this patch
+> to warn on undesired operations.
+
+Sure. I will split it into the following patches:
+
+- Reject TDX mode if write-buffer flushing is required
+- Remove the IOMMU PMU while in TDX mode
+- Fail suspend while an IOMMU is in TDX mode
+- Clear TDX acquired state on shutdown
+- Block certain register writes in TDX mode
+
+Thanks,
+baolu
