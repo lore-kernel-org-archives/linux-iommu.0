@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846482;
-	b=z49+yNXwwnlhnaeaasHuz5O3ie6DtSBcEUzjzg6KWogSQ5v38Z9wdLJgO/sDoVB9ZxhV
-	 8BNtHm/i3nsa1glDiBKq/vTods6q5JcbRcg88aQlRt/4JbEqsqiNajZZfyjt/hICo5Eef
-	 S+5MpTAQX7tx/C1gg9WVESHTFa20+MsiV0TMciXvXul2xh9wbCUb0r55EDZdApG+yPZgY
-	 L2z0Z0Y+n1hb1J62b6n+iZYUCqlpZwgwdtOm2MEQXLy59gaHwCf0IHb9LavMWHUuAqSB/
-	 m9jTFhPRpSCK+GQ+I3pPxxMLOocXXOYwSK6HFN6Zsq4fa/n94qtQYS65pPMspRH4lVg==
+	t=1797846821;
+	b=azJrk1bJTlQCTVcDw/OhAkv5UOuRYS61qH32YsX6wF1KGqJGfME8Mu1/RittSHUCV/Qo
+	 2DaO4PDUnWmpkautoEch+iUjng+SVA48G1NvdMg8N5zcWvqvadEx5Ofjl99OlIqeywG1D
+	 KToDU0+d6yweEYljjaP2EBDJG+Iz9HxM5XIXsBWnhbvO4r4utlyT8yZVN84Z37COazRuy
+	 kkh3LZcW4EXOkiN4z0RDK7pwh36bGqMQJQf03+LrvTPG27sZ8iT45GeTaRNnmi1nj7WK2
+	 D6E8IL+kOKEbr0TjkJS5Orl313fvzb4t8qQNQPzkcFKCx/xaUkzkg6cjWip9wVxqZxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846482;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qnyCZ7LAqRgI5h+rINwlUwWbVoCjKTtSGXS/i86Cg9A=;
-	b=bXP8fA9XIov8nurqac0/viK2gjmjk9U/aXzFu1Tqsa9CQrunUg3BWBPlx0gZaQ+Jp0Rc
-	 3d+TA3+gHjbmCorxXY5kdkkOKbE2WX0hNf7Racd7Cm1IjUCQMRfTmNtAVtai1suMS7O/m
-	 xP/u6EY7iTrPi9yljgClzWlrJUimrbFktXX71Q0bpsn+ldeH/Kb3ez8JutDbqmhOUtCRu
-	 IXBF5xXX3bLsYZN31Ex8s0Ow9xu/4mOacvJ+285+18/P7T42TR07iaPIMO5XJGClcx+O9
-	 TLPdyRH03I5IFCHldn18qWWT0esp86upM8HIFDgBMyBLhNQ/kSC7cWUsh3XsMaugetw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=AV7TjrIoIkysWIr4nbDop143l7hzqQpjbiABsNHdDzw=;
+	b=5Qw3vKCR2liZp90rUQ1+3cNvPpF8DCxkj6ajkYh9O23g4u/J7GlgHFSShbdKTSeBXNSX
+	 DmAIrR0Fcp3C2T9dh2QSduc7JCSKDgqxsG+IWvGXcX8VbV847zsgStJJgwFrc3FmgJSm/
+	 31nDlM84M/SCtRFWrqThmgV0LyWpgba2auWZDuOYMfQZOtf2q0qg9T1mAZaAdl8nC0bxa
+	 Pv+ADHFwKZYlfe5e/Q78TROvmgvalHh8D39jaRg3pvtQJIGyqpKOvyQ4bVRmV4d4bUStb
+	 Kt2g7i3XO6kAE6+hf3cTqYN9HPHol4rVFkg0iMz6VZH+tBgo9UYLUl4i4SPCwLz7+GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NKNaFEvl;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 824D8606A31A
-	for <iommu@lists.linux.dev>; Mon, 21 Dec 2026 09:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 824D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IasceRvX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB1E606A332;
+	Mon, 21 Dec 2026 09:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NKNaFEvl
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F34C51576;
-	Mon, 21 Dec 2026 01:47:58 -0800 (PST)
-Received: from e145574.arm.com (unknown [10.57.1.188])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2C21F3F85F;
-	Mon, 21 Dec 2026 01:47:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797846481; bh=BCfsZqOOt8u58c0l0wFz6bHoka4c3r1PWUQvxcxv0ZM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=NKNaFEvl7xUE9ZcazjYDB82KLjnScmeVcogweheFwVLkMOfxJW48kViFI4iJKMpvx
-	 os1+tIwx0WuKPvMhcBoTYn3zBKLiULN/bYPVUqGUJCqVnrJr7kK0+l+gZTSyVDoM1Y
-	 ON9fT6RvjX9XK9GYDQNOAWb5xTvFbwBVyJXTZRWo=
-From: John Garry <john.garry@arm.com>
-To: john.garry@arm.com,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com
-Cc: jgg@ziepe.ca,
-	iommu@lists.linux.dev,
-	jacob.pan@linux.microsoft.com,
-	baolu.lu@linux.intel.com
-Subject: [PATCH] iommu: check group->default_domain under group lock in iommu_group_store_type()
-Date: Mon, 21 Dec 2026 09:47:36 +0000
-Message-ID: <20261221094736.200413-1-john.garry@arm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IasceRvX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDC21F000DA;
+	Mon, 21 Dec 2026 09:53:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797846820;
+	bh=AV7TjrIoIkysWIr4nbDop143l7hzqQpjbiABsNHdDzw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IasceRvXtpYk9O8tlZ75cr/27pmaDtlEwirlD6UYam8k/uf+uIAN9tD2AvcLTMysv
+	 EUfFjFspTpd9qCk6DDZ71t9zSwhGSwBoc9ZPGqL6yQOwkJdvCfmWPDcYxnN8jzUn/Z
+	 l8NxVslxFyILBPA53qIGJfEP2q62zHDT2AgsEv3W8WaGK3ouL0U0kmdhLZbta1mFON
+	 dL2eDajZjDbWqYbYzzdxzmq6UXWVkptr3kr6KrEhXEB47m5hE6xSPIbPw6Xc3hOg9p
+	 haNFdm6qp/erJ5ybf4To5tDOaGahTgAMdPd6QFjqYxZygdndEREwUfZbotzTxqPKB+
+	 Jqp90YYTLd8sw==
+Date: Mon, 21 Dec 2026 10:53:38 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Alex Williamson <alex@shazbot.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Luca Weiss <luca.weiss@fairphone.com>, iommu@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, 
+	=?utf-8?Q?Micha=C5=82?= Szczepaniak <m.szczepaniak.000@gmail.com>
+Subject: Re: [PATCH v2 01/18] dt-bindings: iommu: qcom,iommu: document the
+ MSM8974 IOMMUs
+Message-ID: <20261221-fluffy-pretty-bear-dcdd2f@quoll>
+References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
+ <20261219-msm8974-iommu-upstream-v2-1-12882002dc07@oss.qualcomm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -63,49 +68,39 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261219-msm8974-iommu-upstream-v2-1-12882002dc07@oss.qualcomm.com>
 
-The group->default_domain != NULL is not checked under the group mutex
-in iommu_group_store_type(). Then we later dereference the
-group->default_domain under the lock.
+On Sat, Dec 19, 2026 at 01:48:48PM +0200, Dmitry Baryshkov wrote:
+> MSM8974 has several IOMMU instances, based on ARM SMMU v1 spec.
+> Nevertheless, the combination of implementation-specific registers and
+> the way TZ and hypervisor protect those instances make them not
+> compatible with the normal ARM SMMU programming sequences (nor with the
+> MSM8916 and later programming interfaces).
+>=20
+> Add per-instance compatibles for the display and Venus MSM8974 IOMMU
+> instances. The per-instance (rather than per-SoC) compatibles let the
+> driver carry the per-instance prefetch tuning tables, which are not
+> derivable from the hardware. Document the meaning of reg on these
+> instances.
+>=20
+> The GPU IOMMU is not secured by TZ and is driven by arm-smmu instead.
+>=20
+> Tested-by: Micha=C5=82 Szczepaniak <m.szczepaniak.000@gmail.com> # Motoro=
+la Moto X 2014 (MSM8974PRO-AC)
 
-If all the devices are removed after checking the default_domain
-initially, then this pointer becomes NULL and we may try to dereference.
+Please drop the tag here.
 
-Move the check under the group lock.
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/iommu/qcom,iommu.yaml       | 21 +++++++++++++++=
+++++++
+>  1 file changed, 21 insertions(+)
 
-Fixes: aa0958570f24 ("iommu: Add iommu_init/deinit_device() paired functions")
-Signed-off-by: John Garry <john.garry@arm.com>
----
-aa0958570f24 is the first commit for which I can recreate this issue.
-Maybe 49a22aae7d9c is more appropiate (for the fixes tag), as this is when
-we stop guarding the deref of group->default_domain by a device_is_bound()
-check.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..574bb324760f 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -3259,7 +3259,7 @@ static ssize_t iommu_group_store_type(struct iommu_group *group,
- 	if (!capable(CAP_SYS_ADMIN) || !capable(CAP_SYS_RAWIO))
- 		return -EACCES;
- 
--	if (WARN_ON(!group) || !group->default_domain)
-+	if (WARN_ON(!group))
- 		return -EINVAL;
- 
- 	if (sysfs_streq(buf, "identity"))
-@@ -3274,6 +3274,10 @@ static ssize_t iommu_group_store_type(struct iommu_group *group,
- 		return -EINVAL;
- 
- 	mutex_lock(&group->mutex);
-+	if (!group->default_domain) {
-+		ret = -EINVAL;
-+		goto out_unlock;
-+	}
- 	/* We can bring up a flush queue without tearing down the domain. */
- 	if (req_type == IOMMU_DOMAIN_DMA_FQ &&
- 	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
--- 
-2.43.0
+Best regards,
+Krzysztof
 
