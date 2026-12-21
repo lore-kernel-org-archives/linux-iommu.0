@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874179;
-	b=2uVqq4QQm2xm4gZTQiV1xBw5sZa7l8U/l1hzXf20vFeKfqEs4LBYShVn9FSoWLkoKiRq
-	 ixAqLHeP+AI/z04xmCVewbbB+2FpCLLSEFDgUQpb+iDIXiAP4c1n1Y5MLs40QbgWr7Vci
-	 ZTB5iTGRBFGdAW+GEeg2POF2LsUmdgyjUfCr9Lt32dqZza/zAdapYwl6UqZ3pJYRZy0wH
-	 QPipXR/TIuFi+DNESw8HDRXIzg0suPITMRt1SHFWn7ObMEnHPyiSkMzsHQrglPbZbb51r
-	 e+7Gl3iIRReWUfPJIiCvShMMFW0rxgSjoxAwQMLsikOZpFVUY8B/KzugognnmEI8QQw==
+	t=1797874321;
+	b=cWdRu42poykC0L9DHYFPIKk8QvKmlGcy8mx2ntPqu9ECP3AoR5tPa85C7WM36XFQzBLx
+	 pfNCssSf8EK0HRGtykpo1DCWMkYrn0bxGuYFkJHin+54pYvSXDElPkpgqMyI7wiC6Nz6Z
+	 JF8j3k/15WVPtWB7zA+RuHEjLHaNC89ogn4htLoPwwM/t4g0cw/g0OwQD6tCHLUevNcw4
+	 hYsf88Y1WS38oBz3SdMLLzhqCuM05WZILdMjlAtDXHxaD9O2PEOmtbuj91ITdfZ1Knhrn
+	 Hjlcpu+btUeqUdAiADOqCDYb6pCBPcXvnkiSfKUHYPH6rOTrhkdDM4PwIHu7fd2YHFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1L9tINsRON0mgWksWGfXALYONGTW/thiuK4DMIO6VNw=;
-	b=ePfhsXOFDW06bcGksYTtPkAowGuWbCTrk6UKYKHUFXK+y8g3wgzn8VNiBkmsvnBZantr
-	 GMQeVtFrRQ61U3lYJDtpKmftzZiJyp9PwLdRRZSXglA1mZxfY8how4mB9q6WVDAcvYinH
-	 aLMGpEk5bNXEolK32F2GEwb2eTnEQw7VAkRCbZniBZkbkxAEcrktV8sP54c0lmknflR6D
-	 abme6RA1zfqB4LLyLXHqnHEnExvBK7jnSREtWw13zXvVbLSRC6xBoUXx8nDc2Q55rD2bU
-	 93VSpNlBWGCtt8bPt8MUWolr9VlpTmhZ2P2SBQ+MuZTenNY8H26ekQ+ewakUYuSwXgA==
+	bh=pAEB3kN+1Ai9+aWaC29mDRrmLhBfjqVV/9zCHfrbLtw=;
+	b=PN/Gw+tVerm5/C6aJhHYcb1DMu+2SGTP34b7Egt0mw6evXSlay86pvR88ZB0PdmAgwV4
+	 0zYl0e1e0R0rQS0mmf0pSVA2e6FfUl02L4hQxdqeefloIAseoKK2xCk+PeQv9t4CIQic6
+	 x5USXERrAVEA1wq0haxJA9lk4rUmdpvjyLXrVXxSn/2VXKwQxBtbCsgeqEhDB9XNSMoko
+	 AcXzyhdbZTnVrL4YEWEGDI/TdHlafbZBvMhUC7T5qdUNGXuNq3VHtm9cIdxue+nz3XHwq
+	 WW5wlCUHKwGW9iBCmuwXmunVjgV8cRNQ0Dwz6VxhIDIdJFfcWm3jJykikk/8EWS20og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJYrX3f3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWZ8Tn2w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE92606DA5A;
-	Mon, 21 Dec 2026 17:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7956107F09;
+	Mon, 21 Dec 2026 17:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJYrX3f3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECCA51F000DA;
-	Mon, 21 Dec 2026 17:29:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWZ8Tn2w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA4E1F000DA;
+	Mon, 21 Dec 2026 17:31:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874179;
-	bh=1L9tINsRON0mgWksWGfXALYONGTW/thiuK4DMIO6VNw=;
+	s=k20260515; t=1797874321;
+	bh=pAEB3kN+1Ai9+aWaC29mDRrmLhBfjqVV/9zCHfrbLtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EJYrX3f3RedW4aaZMleX3XEqUivDU7JH/5iG0lGAAIHGisGtPo4PyCG64YLH7DEnF
-	 lhfcvGYsQSTBchYMBC5cpXnIDgyj/yQqT+6GLO2gtEpYLSEkF9EkasKCmd/DtiTzxa
-	 CyKodPfYWHoUk712Tj3gzzaDgMP3mA+PL3vYIVCD3vsR+WZhBBQXOtussG9EkCAlvc
-	 gF9zcBwtgsOIwDdJDNuyc2BoARgIRyAs5h6J1Hk6w5EtxpYqK8SZXQiwwqIe/xM3/y
-	 jrs7QwY6OuV6SlQTy2868GLcRXidml9TMr7xQpH1FAWWfwU6cOG3jdE6KEilBDaXRp
-	 WSuipbaBZqeuw==
+	b=HWZ8Tn2wIRmZuwZiH+1RA0cic9SA3m6oNe4VLYOZSd6wh5a1PuZQWQhhE/u6dHmEA
+	 17vSPDEBNG3Stf5O81BwR046ZXHYZFNol0oHC5OOTt8z+ugPc8OjBrP7wbt+NhYSpS
+	 jhKbQJw+j622hAfxpdPq9o459kmo0ZHmy2jx0P1O+b91A02c5MbWb0wsFKfKg5Qu3E
+	 V+KiTU6kZglhY/F6nVsoVE/B2bWGniLPqa2S+S8DysnLG3J6rZuz5dCb57+xX8GF7L
+	 xl0dR29WYIJZ/kz7QK8om5iaPM2/x6F6EeCQ2+vsQBeVYU+5gNy93qJZyAg4NhWG4W
+	 f+OPDgBWbvKDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
+Cc: Andrew Jones <andrew.jones@oss.qualcomm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
+	joro@8bytes.org,
+	will@kernel.org,
+	paul.walmsley@sifive.com,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
 	iommu@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dma: swiotlb: Track whether the pool size was explicitly set
-Date: Mon, 21 Dec 2026 11:57:17 -0500
-Message-ID: <20261221171316.1184659-522-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] iommu/riscv: Report cache coherency capability
+Date: Mon, 21 Dec 2026 11:58:34 -0500
+Message-ID: <20261221171316.1184659-599-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,353 +76,345 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+From: Andrew Jones <andrew.jones@oss.qualcomm.com>
 
-[ Upstream commit af3857eac74e8a957740c083ca7e381e5bf82265 ]
+[ Upstream commit 3069e8f3e1e9bdf007316eadae4d1777065e7b78 ]
 
-swiotlb_adjust_size() must not override a pool size supplied through the
-swiotlb= command-line parameter.
+VFIO and iommufd require IOMMU_CAP_CACHE_COHERENCY because they use
+IOMMU_CACHE mappings and have no userspace cache-maintenance path.
 
-Currently, it determines whether a size was supplied by comparing
-default_nslabs with IO_TLB_DEFAULT_SIZE. This fails when the user
-explicitly requests the compiled-in default size, allowing the request
-to be overwritten by automatic pool sizing.
+RISC-V page tables preserve physical memory attributes for IOMMU_CACHE
+mappings. Svpbmt marks mappings without IOMMU_CACHE as non-cacheable,
+but preserving physical attributes cannot make a noncoherent device
+path coherent.
 
-Record whether swiotlb= supplied a numeric size in swiotlb_cmdline_size_set
-and check that flag directly before adjusting the pool size.
+Report the capability only for devices marked DMA coherent. This limits
+userspace assignment to paths that can honor cacheable mappings.
 
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
-Reviewed-by: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-Link: https://lore.kernel.org/r/20260924060756.1325156-4-aneesh.kumar@kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `af3857eac74e8` to the checked-out **Linux v7.3.6** tree. Its
-SWIOTLB code can override an explicit boot-time pool size when that size
-equals the compiled default. With this checkout’s 64 MiB default, I
-reproduced `swiotlb=32768` yielding either 4 MiB or 1 GiB when the
-architecture proposed those sizes. The adapted fix preserved 64 MiB in
-both cases. It requires a small patch-context adjustment and neither of
-the preceding series commits.
+On the checked-out **Linux v7.3.6** tree, commit `3069e8f3e1e9` corrects
+a user-visible failure. The RISC-V IOMMU driver omits its capability
+callback, so VFIO rejects even a DMA-coherent device with `-EINVAL`
+before registering it. iommufd independently rejects the same capability
+result during bind. The patch applies unchanged. I cross-built the
+patched driver for RISC-V and ran four checks against its compiled
+callback under QEMU. Physical device assignment was not tested.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem:** DMA / SWIOTLB. **Action:** “Track.” The stated
-intent is to remember whether the administrator supplied a numeric pool
-size. |
-| 1.2 | `Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>` and
-`Reviewed-by: Robin Murphy <robin.murphy@arm.com>`. `Signed-off-by:
-Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>` and `Signed-off-by:
-Marek Szyprowski <m.szyprowski@samsung.com>`. The `Link` trailer points
-to the [original submission](https://lore.kernel.org/r/20260924060756.13
-25156-4-aneesh.kumar@kernel.org). These are all five trailers. |
-| 1.3 | The author describes a boot-parameter precedence bug. The code
-infers whether a size was supplied from its numeric value. An explicit
-request equal to the default therefore permits an architecture override.
-The message identifies no affected release, crash trace, or field
-incident. |
-| 1.4 | This is a correctness fix despite the subject’s use of “Track.”
-The body identifies a specific input for which the kernel disregards an
-existing administrative setting. |
+- **1.1 Record:** Subsystem `iommu/riscv`, action `Report`. The stated
+  intent is to report cache coherency for devices whose DMA path
+  supports it.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Andrew Jones
+  <andrew.jones@oss.qualcomm.com>`, `Reviewed-by: Jason Gunthorpe
+  <jgg@nvidia.com>`, and `Signed-off-by: Joerg Roedel
+  <joerg.roedel@amd.com>`. There is no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The author explains that VFIO and iommufd use
+  cacheable mappings and provide no userspace cache-maintenance
+  mechanism. An ordinary RISC-V cacheable mapping preserves the physical
+  memory attributes, so the answer depends on the endpoint’s DMA
+  coherency. The message gives no affected version, crash trace, or
+  reproducer. [Original submission](https://lore.kernel.org/r/2026082111
+  2100.572037-1-andrew.jones@oss.qualcomm.com/)
+- **1.4 Record:** “Report” describes a correctness fix. The missing
+  callback gives a false negative that consumers turn into a
+  registration or bind failure.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `kernel/dma/swiotlb.c`, with **3 insertions and 1
-deletion**. The changes are one file-scope declaration and edits to
-`setup_io_tlb_npages()` and `swiotlb_adjust_size()`. |
-| 2.2 | **Hunk 1** adds a zero-initialized `__initdata` boolean. **Hunk
-2** sets it when the parser consumes a numeric first field, immediately
-after aligning the requested slab count. **Hunk 3** makes architecture
-sizing return early when that flag is set. All three changes concern
-initialization. |
-| 2.3 | This is a logic error. The old comparison loses the distinction
-between an omitted size and any numeric request that aligns to the
-compiled default. With this configuration, both `32768` and `32767`
-produce 32,768 slabs before architecture sizing. |
-| 2.4 | The flag records exactly what the guard needs to know. One
-secondary behavior deserves attention: an area-count-only argument can
-raise the slab count through rounding. The old guard could then suppress
-architecture sizing even though the user supplied no size. The new guard
-permits sizing in that case, and the local rounding code still enforces
-the area minimum. I tested this separately. |
+- **2.1 Record:** One file, `drivers/iommu/riscv/iommu.c`, with **12
+  additions and zero deletions**. The patch adds one function,
+  `riscv_iommu_capable()`, and wires it into `riscv_iommu_ops`.
+- **2.2 Record:** Hunk one includes `<linux/dma-map-ops.h>`. Hunk two
+  answers `IOMMU_CAP_CACHE_COHERENCY` with `dev_is_dma_coherent(dev)`
+  and returns false for other requests. Hunk three installs `.capable`,
+  allowing normal capability queries to reach the function.
+- **2.3 Record:** The bug is an incorrect capability result.
+  `device_iommu_capable()` returns false when `.capable` is absent. For
+  ordinary RAM, the RISC-V PTE encoder leaves the memory type at its
+  physical default for `IOMMU_CACHE`. With Svpbmt, it explicitly selects
+  non-cacheable memory when that flag is absent. [IOMMU
+  core](/home/sasha/linux-cve/drivers/iommu/iommu.c:2007) · [RISC-V PTE
+  encoder](/home/sasha/linux-
+  cve/drivers/iommu/generic_pt/fmt/riscv.h:229)
+- **2.4 Record:** The change is narrow and uses the DMA subsystem’s
+  existing definition of coherency. Builds with noncoherent DMA support
+  read the device flag. Coherent-only builds use the helper’s constant-
+  true result. This makes the accuracy of the platform’s DMA description
+  the relevant risk. The callback adds no locking, allocation, or PTE
+  changes. [DMA helper](/home/sasha/linux-cve/include/linux/dma-map-
+  ops.h:223) · [RISC-V DMA setup](/home/sasha/linux-
+  cve/arch/riscv/mm/dma-noncoherent.c:143)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | `git blame` attributes the compiled-default initializer to
-`2d29960af0bee` and the current comparison to `dfc06b389a4f5`. The
-former removed the earlier unset check. The latter restored precedence
-for nondefault sizes but left the equality case. Release-source and
-ancestry checks place the regression in the **v5.13 development cycle**.
-|
-| 3.2 | The candidate has no `Fixes` trailer. I followed the blamed
-commits directly. The earlier precedence fix, `dfc06b389a4f5`, was
-reported and tested by Tom Lendacky. That evidence applies to the
-earlier regression. |
-| 3.3 | Recent local file history includes `911655ab1dfb9`, concerning
-non-growable pool limits, and `b7d7914a9ae30`, concerning highmem
-lookup. Upstream, the candidate follows `5b944c36746be`, an accessor
-rename, and `d5093dbca7911`, a rounding consolidation. |
-| 3.4 | Aneesh Kumar K.V is a recurring DMA contributor. Local history
-includes his changes to SWIOTLB decryption error handling
-(`ad8d2326d2640`) and dynamic-pool freeing (`e13d4d9a4915d`). The local
-`MAINTAINERS` entry lists Marek Szyprowski as DMA mapping maintainer and
-Robin Murphy as reviewer. |
-| 3.5 | Neither preceding series commit is an ancestor of local `HEAD`.
-The flag needs neither the renamed accessor nor the consolidated
-rounding helper. I applied the candidate’s edits to a copy of the local
-source and compiled it with the existing rounding implementation. |
+- **3.1 Record:** Blame and inspection of `822e8bc68505` show that the
+  original RISC-V ops table omitted `.capable`. Commit `488ffbf18171`
+  added paging domains. Both first appeared in the v6.13 development
+  cycle and are ancestors of this checkout.
+- **3.2 Record:** No `Fixes` trailer was supplied. The introduction was
+  established directly from the original ops table and release-tag
+  ancestry.
+- **3.3 Record:** Recent local driver history includes command-queue
+  fixes, NAPOT invalidation, and Svpbmt support. The queue changes are
+  already reflected in the exact preimage. The local PTE encoding and
+  feature advertisement are present in `6c21eb174c6c` and
+  `f196a8668797`.
+- **3.4 Record:** Andrew Jones previously contributed RISC-V IOMMU
+  platform MSI support (`d5f88acdd6ff`) and an IOMMU DMA locking fix
+  (`5a9e89ea34e0`). The local `MAINTAINERS` file lists Tomasz Jeznach
+  for RISC-V IOMMU, Jason Gunthorpe for iommufd, and Joerg Roedel for
+  the IOMMU subsystem. [RISC-V IOMMU](/home/sasha/linux-
+  cve/MAINTAINERS:23510) · [iommufd](/home/sasha/linux-
+  cve/MAINTAINERS:13713) · [IOMMU subsystem](/home/sasha/linux-
+  cve/MAINTAINERS:13699)
+- **3.5 Record:** The callback, capability enum, and DMA helper
+  interfaces it needs exist locally. It calls no MSI-remapping or
+  series-specific function. Its standalone application and cross-build
+  both succeeded.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed diff by patch ID to **v6, patch
-3/8**. `b4 dig -a` found series revisions v3–v6, and the cover letter
-links v1 and v2. This particular fix first appeared in v5. Robin Murphy
-requested a clearer flag name and questioned the wrapper. The author
-renamed the flag and removed the wrapper in v6. The exact-subject search
-found v6 as the latest matching submission. [v6 cover letter](https://lo
-re.kernel.org/r/20260924060756.1325156-1-aneesh.kumar@kernel.org) ·
-[Robin’s review](https://lore.kernel.org/r/94630348-d295-4424-9f6c-
-0dc3b8704077@arm.com) |
-| 4.2 | `b4 dig -w` confirmed that the recipients included Marek
-Szyprowski, Robin Murphy, Catalin Marinas, the IOMMU list, LKML, and the
-affected architecture lists. Catalin and Robin reviewed the change.
-[Catalin’s review](https://lore.kernel.org/r/arEoAq9mhsx2mt1P@arm.com) |
-| 4.3 | The commit’s link leads to the patch submission. I found no
-separate incident report, affected-user count, or hardware test result
-for the exact-default case. Its effect is independently reproducible in
-the local sizing code. |
-| 4.4 | The series also proposed centralizing pool policy and memory-
-encryption sizing. The objections I found concerned the restricted-DMA-
-pool heuristic in patch 6. The submitted diff and local build establish
-that patch 3 works independently. [Series
-discussion](https://lore.kernel.org/r/asVs3doaJ4WrT3M2@willie-the-truck)
-|
-| 4.5 | I found no reviewer request for stable and no objection to
-backporting this individual fix. Stable-archive searches for the exact
-subject and sizing function returned no matches. This establishes only
-what those searches returned. |
+- **4.1 Record:** `b4 dig` matched the August 21 standalone submission
+  by patch ID. The earlier v3 patch answered true unconditionally. V4
+  restricted the answer to DMA-coherent devices. Gunthorpe reviewed that
+  version and explicitly requested a separate submission. V4, the
+  standalone posting, the later v5 posting, and the committed diff share
+  the same patch ID. I found no outstanding objection to that predicate.
+  [V3 patch](https://lore.kernel.org/r/20260807181713.228535-16-
+  andrew.jones@oss.qualcomm.com/) · [Reviewer’s request](https://lore.ke
+  rnel.org/r/20260820214730.GC244917@nvidia.com/) · [V5 posting](https:/
+  /lore.kernel.org/r/20260831145943.313726-10-
+  andrew.jones@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that the IOMMU, Linux RISC-V,
+  and LKML lists received the patch. Recipients included Jeznach,
+  Gunthorpe, Roedel, Will Deacon, and Robin Murphy. Gunthorpe supplied
+  the review, and Roedel acknowledged application upstream. [Standalone
+  thread](https://lore.kernel.org/r/20260821112100.572037-1-
+  andrew.jones@oss.qualcomm.com/)
+- **4.3 Record:** There is no linked bug report. I found no field
+  reproducer, affected-user count, or callback-specific hardware test in
+  the reviewed messages. The failure is independently verifiable from
+  the local error paths.
+- **4.4 Record:** This was patch 17/21 in the v4 MSI-remapping and VFIO
+  series and 09/17 in v5. The series also addressed legacy VFIO type1,
+  KVM, and interrupt handling. Those changes matter to broader
+  passthrough support. They are unnecessary for this callback to return
+  the correct result during registration. [Series cover letter](https://
+  lore.kernel.org/r/20260820214150.545737-1-
+  andrew.jones@oss.qualcomm.com/)
+- **4.5 Record:** Stable-list searches for the subject and upstream hash
+  returned no matches. A broader RISC-V/coherency query returned older
+  release mail. I found no stable-specific nomination or objection for
+  this change.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | The two modified functions are the early `swiotlb=` parser and
-the architecture size-adjustment helper. [Local parser and
-guard](/home/sasha/linux-cve/kernel/dma/swiotlb.c:252) |
-| 5.2 | `early_param()` registers the parser. The local tree has four
-architecture call sites for `swiotlb_adjust_size()`: x86
-`mem_encrypt_setup_arch()`, arm64 and RISC-V `arch_mm_preinit()`, and
-MIPS Octeon `plat_swiotlb_setup()`. |
-| 5.3 | The parser uses `simple_strtoul()`, aligns the first field to
-`IO_TLB_SEGSIZE`, and can call `swiotlb_adjust_nareas()` for the second
-field. The local adjustment helper aligns the proposed size and calls
-`round_up_default_nslabs()`. Pool initialization consumes that slab
-count and attempts a memblock allocation. [Local
-allocator](/home/sasha/linux-cve/kernel/dma/swiotlb.c:471) |
-| 5.4 | On x86, `setup_arch()` parses early parameters before calling
-`mem_encrypt_setup_arch()`. An encrypted guest can then propose 6% of
-RAM, clamped between the compiled default and 1 GiB. On arm64, when RAM
-lies within the DMA limit, the architecture can instead reduce the
-proposal to approximately 1 MiB per GiB of RAM. These give concrete
-paths to both observed outcomes. The administrator controls the input at
-boot. [x86 boot order](/home/sasha/linux-
-cve/arch/x86/kernel/setup.c:989) · [x86 sizing](/home/sasha/linux-
-cve/arch/x86/mm/mem_encrypt.c:103) · [arm64 sizing](/home/sasha/linux-
-cve/arch/arm64/mm/init.c:339) |
-| 5.5 | A scoped search found one comparison that uses the compiled
-default to infer an explicit request. Arm64 and RISC-V both use
-`swiotlb_size_or_default()` when formulating their proposal, then pass
-it through this common guard. [RISC-V sizing](/home/sasha/linux-
-cve/arch/riscv/mm/init.c:167) |
+- **5.1 Record:** `riscv_iommu_capable()` is the only new function. The
+  existing functions named in the diff hunk headers supply surrounding
+  context.
+- **5.2 Record:** The direct caller is `device_iommu_capable()` through
+  `ops->capable`. For VFIO PCI registration, the path is
+  `vfio_pci_probe()` → `vfio_pci_core_register_device()` →
+  `vfio_register_group_dev()` → `__vfio_register_dev()`. The final
+  function returns `-EINVAL` for an IOMMU-backed device that fails the
+  check, before `vfio_device_add()`. [PCI
+  registration](/home/sasha/linux-
+  cve/drivers/vfio/pci/vfio_pci_core.c:2281) · [VFIO
+  rejection](/home/sasha/linux-cve/drivers/vfio/vfio_main.c:375)
+- **5.3 Record:** The callback’s only callee is
+  `dev_is_dma_coherent(dev)`. It queries the endpoint passed by the
+  consumer. It does not advertise `IOMMU_CAP_ENFORCE_CACHE_COHERENCY`,
+  which iommufd queries separately. [iommufd bind
+  checks](/home/sasha/linux-cve/drivers/iommu/iommufd/device.c:229)
+- **5.4 Record:** The userspace `VFIO_DEVICE_BIND_IOMMUFD` ioctl reaches
+  the physical-device bind operation through VFIO’s first-open path.
+  `vfio_iommufd_physical_bind()` calls `iommufd_device_bind()`, whose
+  IOMMU-backed path also returns `-EINVAL` on the missing capability.
+  For vfio-pci, the earlier registration failure already prevents
+  opening the device. [Ioctl dispatch](/home/sasha/linux-
+  cve/drivers/vfio/vfio_main.c:1370) · [Physical
+  bind](/home/sasha/linux-cve/drivers/vfio/iommufd.c:121) · [iommufd
+  rejection](/home/sasha/linux-cve/drivers/iommu/iommufd/device.c:236)
+- **5.5 Record:** Arm SMMU also implements a hardware-dependent answer
+  to this capability. Another consumer, vhost-vDPA, rejects its generic
+  IOMMU-domain allocation with `-ENOTSUPP` on a false result. I did not
+  establish an affected physical vDPA configuration. [Arm SMMU
+  predicate](/home/sasha/linux-cve/drivers/iommu/arm/arm-smmu/arm-
+  smmu.c:1405) · [vhost-vDPA check](/home/sasha/linux-
+  cve/drivers/vhost/vdpa.c:1384)
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
-The Makefile reports `7.3.6`. The checked-out source contains the faulty
-comparison at line 300. [Local guard](/home/sasha/linux-
-cve/kernel/dma/swiotlb.c:300) |
-| 6.2 | Ordinary `git apply --check` failed at the guard because the
-following sizing arithmetic differs. `git apply --check -C1` passed on
-the original patch. A reduced-context diff also applied with zero fuzz
-to a copy of `HEAD`. Both the original and adapted translation units
-compiled with the checkout’s x86 compiler flags. |
-| 6.3 | The earlier partial fix is present. The local parser still has
-no explicit-size flag, and a before-and-after test reproduced the
-override in `HEAD`. This rules out an equivalent local fix for the
-tested path. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The checked-out ops table lacks `.capable`, and its
+  driver blob exactly matches the candidate’s preimage, `fe8e6d0f8a23b`.
+  [Local ops table](/home/sasha/linux-
+  cve/drivers/iommu/riscv/iommu.c:1506)
+- **6.2 Record:** `git apply --check --verbose` succeeded unchanged. An
+  isolated RISC-V build of the patched driver object also succeeded with
+  `CONFIG_RISCV_IOMMU`, `CONFIG_RISCV_DMA_NONCOHERENT`,
+  `CONFIG_VFIO_PCI`, `CONFIG_VFIO_DEVICE_CDEV`, and `CONFIG_IOMMUFD`
+  enabled.
+- **6.3 Record:** The candidate is not an ancestor of `HEAD`. Path-
+  limited history and direct inspection found no equivalent callback or
+  alternate handling of the missing capability.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT.** SWIOTLB supplies DMA bounce buffers. The changed
-code determines the size of the initial pool on configurations that use
-it. [Local SWIOTLB documentation](/home/sasha/linux-
-cve/Documentation/core-api/swiotlb.rst:141) |
-| 7.2 | The last 20 local `kernel/dma/` commits show active maintenance,
-including pool limits, encryption, and allocation error handling. Blame
-and release history independently establish that this specific guard is
-longstanding. |
+- **7.1 Record:** **IMPORTANT**, with platform-specific reach. The
+  change is confined to the RISC-V IOMMU driver. Its observable effect
+  is at existing consumers of that driver’s capability results.
+- **7.2 Record:** The last 20 local RISC-V IOMMU changes show active
+  maintenance, including queue error handling, invalidation, and page-
+  table work. Blame independently dates this omission to the original
+  ops table.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The primary affected population is administrators of
-`CONFIG_SWIOTLB` systems whose architecture proposes a different size
-after parsing an explicit request that aligns to the compiled default.
-Both expansion and reduction are possible. |
-| 8.2 | The trigger is deterministic at boot. This checkout enables
-SWIOTLB with a 64 MiB default and 2 KiB slabs, making `swiotlb=32768`
-the exact-default input. The traced entry point is a kernel boot
-parameter. I found no unprivileged runtime path to either modified
-function. [Parameter documentation](/home/sasha/linux-
-cve/Documentation/admin-guide/kernel-parameters.txt:7517) |
-| 8.3 | **MEDIUM severity.** The verified failure is loss of control
-over a real boot-time memory reservation. In the tested expansion case,
-the sizing decision grew by **960 MiB**. In the reduction case, it fell
-from 64 MiB to 4 MiB. These are measured sizing decisions. A subsequent
-allocation failure, device I/O failure, or crash attributable to this
-bug was not established. |
-| 8.4 | **Benefit outweighs low risk.** The fix restores an existing
-control over a potentially substantial allocation. The new state
-occupies one byte of `.init.data`. Tests covered explicit and omitted
-sizes, flags, alignment, and area-count rounding. The main qualification
-is that the behavioral tests exercised the sizing functions in
-isolation. |
+- **8.1 Record:** The affected population is users of DMA-coherent
+  endpoints behind this IOMMU who need an interface that checks cache
+  coherency. The local Kconfig permits the tested VFIO cdev/iommufd
+  configuration. Its legacy VFIO container does not select type1 on
+  RISC-V. [VFIO Kconfig](/home/sasha/linux-cve/drivers/vfio/Kconfig:19)
+  · [Legacy type1 selection](/home/sasha/linux-
+  cve/drivers/vfio/Kconfig:41)
+- **8.2 Record:** The failure is deterministic whenever an otherwise
+  eligible device reaches the check. VFIO registration happens during
+  driver probe. The bind ioctl is available to users granted access to
+  the device node. Deployment frequency is unknown. [VFIO device-access
+  documentation](/home/sasha/linux-cve/Documentation/driver-
+  api/vfio.rst:317)
+- **8.3 Record:** **HIGH functional impact for the affected
+  configuration.** VFIO refuses to register the device, making it
+  unavailable through that interface. I found no evidence of a crash,
+  corruption, or security incident.
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The fix removes a deterministic false rejection, follows the
+  established DMA attribute, and leaves iommufd’s independent interrupt-
+  isolation check in force. Passing the coherency check alone does not
+  establish end-to-end passthrough on a particular board. [Independent
+  MSI check](/home/sasha/linux-cve/drivers/iommu/iommufd/device.c:245)
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for backporting includes the reproduced
-override in this tree, the magnitude of the possible sizing error, two
-subsystem-relevant reviews, successful object compilation, and the
-standalone four-line diff. The qualifications are the narrow trigger, an
-area-only behavior change, and the context mismatch. Hardware-boot
-behavior and field incidence remain unverified.
+- **9.1 Record:** Evidence for backporting includes the two concrete
+  `-EINVAL` paths, the local PTE semantics, the reviewer-requested
+  standalone submission, an exact preimage, a successful cross-build,
+  and four passing callback checks. The limiting evidence is the absence
+  of a field report or physical assignment test and the separate
+  interrupt requirements for full passthrough.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | The flag records a directly
-observed parser event. Ten before-and-after cases passed, and the
-adapted object compiled. |
-| Fixes a real user-visible bug | **PASS** | An explicit 64 MiB request
-was overridden in the original code and respected after the change. |
-| Important issue | **PASS** | The administrator can lose control of
-hundreds of MiB of boot-time memory. This meets the local rules’ broader
-user-impact criterion at medium severity. |
-| Small and contained | **PASS** | One file, three insertions, one
-deletion, boot-time code only. |
-| No new feature or API | **PASS** | The existing boot parameter, units,
-and function interfaces are retained. |
-| Applicable to the local tree | **PASS** | Context-adjusted application
-and compilation succeeded with the local sizing arithmetic. |
+| Obviously correct and tested | PASS | The predicate matches the DMA
+and PTE semantics. The compiled callback passed coherent, noncoherent,
+enforce-coherency, and no-execute checks. |
+| Fixes a real user-visible bug | PASS | Existing VFIO registration and
+iommufd bind paths reject coherent devices. |
+| Important issue | PASS | An affected device is entirely unavailable
+through VFIO. |
+| Small and contained | PASS | One driver file, 12 additions, one
+callback. |
+| No new feature or API | PASS | Corrects the result of an existing
+kernel query used by existing interfaces. |
+| Applies to the local tree | PASS | Exact preimage, clean application
+check, successful RISC-V object build. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-functional bug fix under the ordinary stable rules. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-**9.4 Record:** Backport the explicit-size flag and guard to v7.3.6. The
-earlier rename and rounding consolidation can be left out.
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** Backport the standalone commit to the checked-out
+  v7.3.6 tree.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, detached `HEAD`, tag, and Makefile
-version. The matching project directory had no `memory/` index. A path-
-limited, non-merge subject search located `af3857eac74e8` on
-`origin/master`. `git show` confirmed the body and all five trailers. |
-| 2 | Compared the supplied before/after blob IDs with the candidate’s
-Git objects. The blobs matched. The diff and `--numstat` confirmed all
-three hunks and the `+3/−1` count. |
-| 3 | Blamed the initializer, parser, and guard. Read `e998879d4fb79`,
-`2d29960af0bee`, `2cbc2776efe4`, and `dfc06b389a4f5`. Checked release
-source and used `git merge-base --is-ancestor` for the historical
-commits and series predecessors. Reviewed path-limited file, author, and
-function history plus `MAINTAINERS`. |
-| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the v5
-reviews, v6 submission, cover letter, and series replies. Direct web
-access failed and raw HTTP returned 403. The configured b4 client
-retrieved the thread. Separate mode invocations and initialized archive
-queries recovered from initial b4 invocation errors. Stable-list and
-recipient-filtered searches returned archive 404/no-match responses. |
-| 5 | With no semcode tool available, searched the local source for
-definitions, callers, constants, and duplicate comparisons. Read early-
-parameter dispatch, boot ordering, all four architecture callers, the
-area-rounding functions, and the memblock allocation path. |
-| 6 | Checked ordinary and reduced-context application against the local
-source. Compiled original and adapted objects using this checkout’s
-saved kernel compiler flags. Initial sandbox startup and one temporary-
-file attempt hit `/tmp` inode exhaustion. A preliminary compile with
-incomplete flags also failed. Using workspace temporary storage and the
-saved build flags completed both object checks. `objdump` confirmed both
-functions in `.init.text` and the new one-byte flag in `.init.data`. The
-tracked source matched `HEAD` afterward. |
-| 7 | Read the local DMA maintainer entry, SWIOTLB Kconfig, parameter
-and subsystem documentation, and the 20 most recent path-limited DMA
-history entries. |
-| 8 | Compiled a host harness from the original and adapted parser,
-adjustment, and rounding function bodies, with userspace substitutes for
-kernel primitives. All ten paired cases matched expectations: omitted
-size, explicit default with smaller and larger proposals, aligned-to-
-default input, explicit nondefault, `force`, `noforce`, two area-only
-inputs, and explicit size with an area minimum. No full kernel boot or
-DMA workload was run. |
-| 9 | Compared the findings with the checked-out stable rules and
-verified upstream ancestry. The decision rests on the local sizing
-failure and the tested adaptation. |
+- **Phase 1:** Read the supplied message and matched it to the upstream
+  Git object by subject, author, full message, and trailers.
+- **Phase 2:** Compared the preimage and postimage blobs, checked `git
+  show --numstat`, and read all three hunks, the core fallback, DMA
+  helper, and RISC-V PTE encoder.
+- **Phase 3:** Ran line-limited `git blame`, inspected the introducing
+  commits, checked ancestry against release tags and `HEAD`, and
+  searched path-limited driver and author history. Checked the reviewer
+  and maintainer roles in `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Direct archive GETs
+  and an initial search-helper lookup failed. The b4 mbox and archive
+  POST searches succeeded. Read the v3 predicate, v4 review, standalone
+  replies, and v5 posting. Compared `git patch-id --stable` results and
+  searched the stable archive by subject, SHA, and capability.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  source reads to trace the ops dispatch, VFIO probe, ioctl and bind
+  paths, mapping flags, and neighboring driver patterns.
+- **Phase 6:** Verified the version by tag and Makefile, compared blob
+  IDs, checked ancestry and alternate-fix history, ran `git apply
+  --check`, and cross-built the patched object. Initial sandbox commands
+  failed because `/tmp` had exhausted its inodes. The checks succeeded
+  with an isolated temporary build directory, which was removed.
+- **Phase 7:** Read the driver Kconfig and maintainer entries and
+  inspected the last 20 commits under `drivers/iommu/riscv`.
+- **Phase 8:** Checked the exact error returns, VFIO access
+  documentation, and independent MSI gate. Under RISC-V user-mode QEMU,
+  the compiled callback returned false for a noncoherent endpoint, true
+  for a coherent endpoint, and false for both
+  `IOMMU_CAP_ENFORCE_CACHE_COHERENCY` and `IOMMU_CAP_NOEXEC`.
+- **Phase 9:** Compared the findings with the checked-out stable rules.
+  **Unverified:** physical VFIO assignment, affected deployment count,
+  and platform firmware accuracy. The verdict rests on the verified
+  capability result and its registration consequence.
 
 **YES**
 
- kernel/dma/swiotlb.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/iommu/riscv/iommu.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index b973f666bb508..9923d0b3ee2bb 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -101,6 +101,7 @@ static struct io_tlb_mem io_tlb_default_mem;
+diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
+index fe8e6d0f8a23b..fbdca69c436e1 100644
+--- a/drivers/iommu/riscv/iommu.c
++++ b/drivers/iommu/riscv/iommu.c
+@@ -16,6 +16,7 @@
+ #include <linux/acpi_rimt.h>
+ #include <linux/compiler.h>
+ #include <linux/crash_dump.h>
++#include <linux/dma-map-ops.h>
+ #include <linux/init.h>
+ #include <linux/iommu.h>
+ #include <linux/iopoll.h>
+@@ -1444,6 +1445,16 @@ static struct iommu_group *riscv_iommu_device_group(struct device *dev)
+ 	return generic_device_group(dev);
+ }
  
- static unsigned long default_nslabs = IO_TLB_DEFAULT_SIZE >> IO_TLB_SHIFT;
- static unsigned long default_nareas;
-+static bool swiotlb_cmdline_size_set __initdata;
++static bool riscv_iommu_capable(struct device *dev, enum iommu_cap cap)
++{
++	switch (cap) {
++	case IOMMU_CAP_CACHE_COHERENCY:
++		return dev_is_dma_coherent(dev);
++	default:
++		return false;
++	}
++}
++
+ static int riscv_iommu_of_xlate(struct device *dev, const struct of_phandle_args *args)
+ {
+ 	return iommu_fwspec_add_ids(dev, args->args, 1);
+@@ -1505,6 +1516,7 @@ static void riscv_iommu_release_device(struct device *dev)
  
- /**
-  * struct io_tlb_area - IO TLB memory area descriptor
-@@ -256,6 +257,7 @@ setup_io_tlb_npages(char *str)
- 		/* avoid tail segment of size < IO_TLB_SEGSIZE */
- 		default_nslabs =
- 			ALIGN(simple_strtoul(str, &str, 0), IO_TLB_SEGSIZE);
-+		swiotlb_cmdline_size_set = true;
- 	}
- 	if (*str == ',')
- 		++str;
-@@ -298,7 +300,7 @@ void __init swiotlb_adjust_size(unsigned long size)
- 	 * architectures such as those supporting memory encryption to
- 	 * adjust/expand SWIOTLB size for their use.
- 	 */
--	if (default_nslabs != IO_TLB_DEFAULT_SIZE >> IO_TLB_SHIFT)
-+	if (swiotlb_cmdline_size_set)
- 		return;
- 
- 	size = ALIGN(size, IO_TLB_SIZE);
+ static const struct iommu_ops riscv_iommu_ops = {
+ 	.of_xlate = riscv_iommu_of_xlate,
++	.capable = riscv_iommu_capable,
+ 	.identity_domain = &riscv_iommu_identity_domain,
+ 	.blocked_domain = &riscv_iommu_blocking_domain,
+ 	.release_domain = &riscv_iommu_blocking_domain,
 -- 
 2.53.0
 
