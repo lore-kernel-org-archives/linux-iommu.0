@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873910;
-	b=K0cRmGAPseIEix3ggJDE7thGJ6+T80IeoLAJh/1H9W0ZO8bfdC9QxVOkGRPP2WG92+1/
-	 qCWehVRDeKHONqMWvO7oC2Bqil3jwiPf9dvYLvo/jCxiDvc6r+FR7uucHRu7xYG8Y5VyS
-	 PYOO49OL580zFLqMcKDHBGWav06C7V9q0RyDojuAqlWX1wqNjZioXPFuvpT6HWNeFva5e
-	 t0joWNxoxJL98heeaYFmg9etiG6f3H4gHc43JF6qFF/PEBpiyHV58hl0Aq1/BfpmSBxB4
-	 agvWeptPtuLEdO9oiNzHw1ozQA8k/MaPmIuj0ko6gwlTHAm0YCjwBFPTh1cWWaRKVZQ==
+	t=1797874179;
+	b=2uVqq4QQm2xm4gZTQiV1xBw5sZa7l8U/l1hzXf20vFeKfqEs4LBYShVn9FSoWLkoKiRq
+	 ixAqLHeP+AI/z04xmCVewbbB+2FpCLLSEFDgUQpb+iDIXiAP4c1n1Y5MLs40QbgWr7Vci
+	 ZTB5iTGRBFGdAW+GEeg2POF2LsUmdgyjUfCr9Lt32dqZza/zAdapYwl6UqZ3pJYRZy0wH
+	 QPipXR/TIuFi+DNESw8HDRXIzg0suPITMRt1SHFWn7ObMEnHPyiSkMzsHQrglPbZbb51r
+	 e+7Gl3iIRReWUfPJIiCvShMMFW0rxgSjoxAwQMLsikOZpFVUY8B/KzugognnmEI8QQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874179;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=69l38VD6VcK65JIyp3Dpre4vk865dRUt7EsGAluMlK8=;
-	b=HR/++KAq1uwMBlbQ0Q63UVzaV6QMPG9lUT6G1r9dbRtuMPTIHpxQeZ8Q3atXs/fLwReV
-	 bqpj6BqHG1qPnL+XLV9BWmO2nk0EQnej+bsD1U8YoIuWylIXlA6Xs/Z2lFO4zPeB3q7sj
-	 /42eBaQUvJpqDvBK/TW16y7mk2lJuJ8YnLhHRGXm/0eBOxY+W2ABQHzOZUJpP9zQ+vg7n
-	 xb1L6ocvO6LIT12dFqeA8usvE4qH1lM+mlc1zAIknLLjdTGsJbDXh13ONeN9j/IR6DOxa
-	 nFF9WJy690Cp6QZvsHAtqLkPKbJrzUFSsV8wEIzIwE3Ts+RHIpYGjArd+YkQ+qxupUA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=1L9tINsRON0mgWksWGfXALYONGTW/thiuK4DMIO6VNw=;
+	b=ePfhsXOFDW06bcGksYTtPkAowGuWbCTrk6UKYKHUFXK+y8g3wgzn8VNiBkmsvnBZantr
+	 GMQeVtFrRQ61U3lYJDtpKmftzZiJyp9PwLdRRZSXglA1mZxfY8how4mB9q6WVDAcvYinH
+	 aLMGpEk5bNXEolK32F2GEwb2eTnEQw7VAkRCbZniBZkbkxAEcrktV8sP54c0lmknflR6D
+	 abme6RA1zfqB4LLyLXHqnHEnExvBK7jnSREtWw13zXvVbLSRC6xBoUXx8nDc2Q55rD2bU
+	 93VSpNlBWGCtt8bPt8MUWolr9VlpTmhZ2P2SBQ+MuZTenNY8H26ekQ+ewakUYuSwXgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2GlW4mP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJYrX3f3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18576073526;
-	Mon, 21 Dec 2026 17:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE92606DA5A;
+	Mon, 21 Dec 2026 17:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2GlW4mP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D15A1F000E8;
-	Mon, 21 Dec 2026 17:25:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJYrX3f3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECCA51F000DA;
+	Mon, 21 Dec 2026 17:29:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873910;
-	bh=69l38VD6VcK65JIyp3Dpre4vk865dRUt7EsGAluMlK8=;
+	s=k20260515; t=1797874179;
+	bh=1L9tINsRON0mgWksWGfXALYONGTW/thiuK4DMIO6VNw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m2GlW4mPZft3+KdAlZ6kgkhPKzE8kuU3bacIttRSif/C6TLCs7WOGG2HeRVXEEBJN
-	 f4yvQfQ/mn9RyMBp6e/j9f73QCZU1EkHdwTWgonwQGOBq9UKUiW5+DOwAstXPxx1WL
-	 Kg2tvE12IeGeQVu14/9gNHCfJNIjJCguIis1BLEHaD0Zr2yiY18WQ0fxHDqR9WPI0N
-	 uy5HoJCTompyz/E4/V2TlXmeVPWgGQt4WaKpatnzEILLqhMp19GW0k2uwKUgrWa4H0
-	 DRje1qogVJj/N5rVGUf6hOLoQNEB2U3AdK7++ilqrECRXXLuW4kAFlj+2oE9x9FKDY
-	 7Pl/NCr9iXDiQ==
+	b=EJYrX3f3RedW4aaZMleX3XEqUivDU7JH/5iG0lGAAIHGisGtPo4PyCG64YLH7DEnF
+	 lhfcvGYsQSTBchYMBC5cpXnIDgyj/yQqT+6GLO2gtEpYLSEkF9EkasKCmd/DtiTzxa
+	 CyKodPfYWHoUk712Tj3gzzaDgMP3mA+PL3vYIVCD3vsR+WZhBBQXOtussG9EkCAlvc
+	 gF9zcBwtgsOIwDdJDNuyc2BoARgIRyAs5h6J1Hk6w5EtxpYqK8SZXQiwwqIe/xM3/y
+	 jrs7QwY6OuV6SlQTy2868GLcRXidml9TMr7xQpH1FAWWfwU6cOG3jdE6KEilBDaXRp
+	 WSuipbaBZqeuw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lu Baolu <baolu.lu@linux.intel.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joerg.roedel@amd.com>,
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Sasha Levin <sashal@kernel.org>,
-	dwmw2@infradead.org,
-	joro@8bytes.org,
-	will@kernel.org,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] iommu/vt-d: Use old domain parameter when attaching the blocking domain
-Date: Mon, 21 Dec 2026 11:55:00 -0500
-Message-ID: <20261221171316.1184659-385-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dma: swiotlb: Track whether the pool size was explicitly set
+Date: Mon, 21 Dec 2026 11:57:17 -0500
+Message-ID: <20261221171316.1184659-522-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,250 +65,359 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lu Baolu <baolu.lu@linux.intel.com>
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 
-[ Upstream commit 91b55eb171cb72c9d0bb8c5bb1dfb32606a2cca7 ]
+[ Upstream commit af3857eac74e8a957740c083ca7e381e5bf82265 ]
 
-blocking_domain_attach_dev() drops the old domain’s iopf reference using
-info->domain, but that value may already be cleared by
-device_block_translation().
+swiotlb_adjust_size() must not override a pool size supplied through the
+swiotlb= command-line parameter.
 
-On attach failure fallback paths, this can cause the function to drop a
-NULL-domain ref instead of @old, leaking the real old-domain reference.
-Repeated leaks grow info->iopf_refcount, keep the device stuck on the
-iopf queue, and can trigger WARN_ON(info->iopf_refcount) when PRI is
-disabled.
+Currently, it determines whether a size was supplied by comparing
+default_nslabs with IO_TLB_DEFAULT_SIZE. This fails when the user
+explicitly requests the compiled-in default size, allowing the request
+to be overwritten by automatic pool sizing.
 
-Use the core-provided @old parameter directly. It always identifies the
-correct domain to release and matches other attach paths.
+Record whether swiotlb= supplied a numeric size in swiotlb_cmdline_size_set
+and check that flag directly before adjusting the pool size.
 
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
-Reviewed-by: Kevin Tian <kevin.tian@intel.com>
-Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Reviewed-by: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+Link: https://lore.kernel.org/r/20260924060756.1325156-4-aneesh.kumar@kernel.org
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport. It's a one-line fix, it applies cleanly to
-this tree (v7.3.6), and 7.3.y has every other patch of the same 9-patch
-pull request except this one. Two of those (patches 7 and 8) left the
-tree with a reference leak that this patch fixes.
+Backport `af3857eac74e8` to the checked-out **Linux v7.3.6** tree. Its
+SWIOTLB code can override an explicit boot-time pool size when that size
+equals the compiled default. With this checkout’s 64 MiB default, I
+reproduced `swiotlb=32768` yielding either 4 MiB or 1 GiB when the
+architecture proposed those sizes. The adapted fix preserved 64 MiB in
+both cases. It requires a small patch-context adjustment and neither of
+the preceding series commits.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `iommu/vt-d`, verb "Use". It changes
-  `blocking_domain_attach_dev()` to drop the IOPF reference through the
-  `@old` argument instead of `info->domain`.
-- **1.2 Tags:** Author is Lu Baolu (VT-d maintainer). Reviewed-by Kevin
-  Tian, committed by Joerg Roedel. There is no Fixes:, Cc: stable,
-  Reported-by or Link:, which is expected for this pipeline.
-- **1.3 Body:** `info->domain` may already be NULL because
-  `device_block_translation()` cleared it. On the attach-failure
-  fallback paths the function then drops nothing (a NULL domain) and
-  leaks the real old domain's IOPF reference. Each leak raises
-  `info->iopf_refcount`, which keeps the device on the IOPF queue and
-  triggers `WARN_ON(info->iopf_refcount)` when PRI is disabled.
-- **1.4 Hidden fix?** No. It openly describes a reference-count leak.
-
-## Phase 2: Diff
-
-- **2.1:** One file, `drivers/iommu/intel/iommu.c`, +1/−3 lines, one
-  function (`blocking_domain_attach_dev`).
-- **2.2:**
-  - Before: `iopf_for_domain_remove(info->domain ? &info->domain->domain
-    : NULL, dev)`.
-  - After: `iopf_for_domain_remove(old, dev)`.
-- **2.3:** Reference-count leak (a missing put).
-- **2.4:** The change is obviously correct.
-  - In the normal case `old` and `info->domain` name the same domain, so
-    nothing changes.
-  - When the old domain is the identity domain, `info->domain` is NULL
-    and `old` has no `iopf_handler`. Both versions do nothing.
-  - On first probe `old` is NULL, and `iopf_for_domain_remove()` returns
-    early for NULL.
-  - It differs only when `info->domain` was NULLed but the old domain's
-    reference is still held, which is exactly the leak case.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** The `info->domain` lookup came from 17fce9d2336d ("Put
-  iopf enablement in domain attach path", v6.16 cycle). The `old`
-  parameter came from fd714986e4e46e (2025). Both are in v7.3.
-- **3.2 No Fixes: tag.** The leak path became real through 236dd58fabd2e
-  ("Fix iopf_refcount leak on RID domain replacement", in v7.3). After
-  it, `intel_iommu_attach_device()` puts the old domain's reference back
-  on failure, after `device_block_translation()` has already cleared
-  `info->domain`.
-- **3.3 Series:** Mainline 91b55eb171cb7 is patch 6/9 of Lu Baolu's v7.4
-  VT-d pull request. The original posting was patch 5/7 of "iommu/vt-d:
-  Fix issues reported by Sashiko". `git log v7.3..HEAD --
-  drivers/iommu/intel/` shows the other patches already in 7.3.6:
-  - 1/9: 3ec31b7d4836f
-  - 2/9: 675c262914630
-  - 3/9: c4ea4386c808c
-  - 4/9: 84a99c4bf8cda
-  - 5/9: d9ea309f76d4a
-  - 7/9 "Fix iopf refcount leak in nested attach": 689d18e8e2510
-  - 8/9 "Drop old iopf ref only after attach succeeds": 23a6748ee12e6
-  - 9/9: b7fafd14c6f5e
-
-  Patch 6/9 is the only one missing.
-- **3.4 Author:** VT-d maintainer.
-- **3.5 Dependencies:** None. The `old` parameter already exists here.
-
-## Phase 4: Mailing list
-
-- **4.1:** `b4 dig` found the pull-request copy,
-  `20260928032722.2868623-7-baolu.lu@linux.intel.com`. `lei` found the
-  original, `20260909075106.738691-6-baolu.lu@linux.intel.com`, which
-  matches the committed diff.
-- **4.2:** Sent to Joerg Roedel, Will Deacon, Robin Murphy, Jason
-  Gunthorpe and Kevin Tian, Cc iommu@ and LKML. Kevin Tian gave
-  "Reviewed-by for entire series". Baolu replied "Queued for
-  iommu/next."
-- **4.3:** The cover letter says the bugs were found by Sashiko review.
-  There is no user report.
-- **4.4:** Patches 6 and 7 of the original posting (7/9 and 8/9 in the
-  pull request) are the ones that make nested and identity attach keep
-  the old reference until success. That design relies on this patch to
-  release the reference on the blocking fallback.
-- **4.5:** No NAKs. Patch 1/7 had Cc: stable; this one didn't.
-
-## Phase 5: Code semantics
-
-- **Callers:** The core's `__iommu_device_set_domain()` falls back on
-  failure with `IOMMU_SET_DOMAIN_MUST_SUCCEED` and calls
-  `__iommu_attach_device(group->blocking_domain, dev, old_domain)`.
-  Release also calls it:
-  `release_domain->ops->attach_dev(release_domain, dev, group->domain)`,
-  since `intel_iommu_ops.release_domain = &blocking_domain`.
-- **Leak scenarios in this tree:**
-  - **Paging attach fails:** `intel_iommu_attach_device()` clears
-    `info->domain`, `dmar_domain_attach_device()` fails, and
-    `iopf_for_domain_replace(old, domain)` restores the old reference.
-    The blocking fallback then removes NULL, so the reference leaks.
-  - **Identity attach fails (made reachable by 23a6748 in 7.3.6):**
-    pass-through setup fails and the old reference is now kept. The
-    blocking fallback leaks it. Before 23a6748 the identity path dropped
-    the reference early, so this case did not leak.
-  - **Nested attach fails:** same pattern after 689d18e8e2510.
-- **Consequence:** At device release, `intel_iommu_disable_iopf` / PRI
-  disable hits `WARN_ON(info->iopf_refcount)` at
-  `drivers/iommu/intel/iommu.c:923`, and the device stays on the IOPF
-  queue.
-
-## Phase 6: This tree
-
-- `git describe HEAD` = v7.3.6. The buggy line is at
-  `drivers/iommu/intel/iommu.c:2904`, unchanged from mainline.
-- `git apply --check` of the mainline patch succeeds.
-- No other fix for this is present.
-
-## Phases 7–8: Impact
-
-- **Who:** Intel VT-d systems using IOPF-capable domains (iommufd fault
-  hwpt, nested). Peripheral but real.
-- **Trigger:** A domain attach has to fail (ENOMEM, or pass-
-  through/PASID setup failure) while the old domain holds an IOPF
-  reference. That is rare.
-- **Severity:** MEDIUM. A refcount leak, a stuck IOPF queue membership
-  and a WARN_ON on release. With `panic_on_warn` the WARN becomes a
-  crash.
-- **Risk:** Very low. It's one line, and it is a no-op wherever the old
-  and new lookups agree.
-
-## Phase 9: Synthesis
-
-**For:**
-- It's a real refcount bug in the error-recovery path.
-- The fix is trivial, obviously correct, and reviewed by Kevin Tian.
-- The tree already has patches 7/9 and 8/9, which depend on the blocking
-  path using `old`. With 23a6748 present, the identity-failure fallback
-  now leaks where it didn't before, so leaving this out keeps the series
-  inconsistent.
-- It applies cleanly.
-
-**Against:**
-- The trigger is rare, it was found by code review (no user report), and
-  the visible symptom is a WARN rather than a crash.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct | PASS |
-| 2. Real bug | PASS |
-| 3. Important issue | PASS (moderate: refcount leak plus WARN, and it
-completes a backported series) |
-| 4. Small and contained | PASS (1 line) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 | **Subsystem:** DMA / SWIOTLB. **Action:** “Track.” The stated
+intent is to remember whether the administrator supplied a numeric pool
+size. |
+| 1.2 | `Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>` and
+`Reviewed-by: Robin Murphy <robin.murphy@arm.com>`. `Signed-off-by:
+Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>` and `Signed-off-by:
+Marek Szyprowski <m.szyprowski@samsung.com>`. The `Link` trailer points
+to the [original submission](https://lore.kernel.org/r/20260924060756.13
+25156-4-aneesh.kumar@kernel.org). These are all five trailers. |
+| 1.3 | The author describes a boot-parameter precedence bug. The code
+infers whether a size was supplied from its numeric value. An explicit
+request equal to the default therefore permits an architecture override.
+The message identifies no affected release, crash trace, or field
+incident. |
+| 1.4 | This is a correctness fix despite the subject’s use of “Track.”
+The body identifies a specific input for which the kernel disregards an
+existing administrative setting. |
 
-No exception category applies.
+### Phase 2 — Diff analysis
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `kernel/dma/swiotlb.c`, with **3 insertions and 1
+deletion**. The changes are one file-scope declaration and edits to
+`setup_io_tlb_npages()` and `swiotlb_adjust_size()`. |
+| 2.2 | **Hunk 1** adds a zero-initialized `__initdata` boolean. **Hunk
+2** sets it when the parser consumes a numeric first field, immediately
+after aligning the requested slab count. **Hunk 3** makes architecture
+sizing return early when that flag is set. All three changes concern
+initialization. |
+| 2.3 | This is a logic error. The old comparison loses the distinction
+between an omitted size and any numeric request that aligns to the
+compiled default. With this configuration, both `32768` and `32767`
+produce 32,768 slabs before architecture sizing. |
+| 2.4 | The flag records exactly what the guard needs to know. One
+secondary behavior deserves attention: an area-count-only argument can
+raise the slab count through rounding. The old guard could then suppress
+architecture sizing even though the user supplied no size. The new guard
+permits sizing in that case, and the local rounding code still enforces
+the area minimum. I tested this separately. |
 
-- [Phase 1] Read the commit message of mainline 91b55eb171cb7. Tags are
-  Reviewed-by Kevin Tian and SoBs from Baolu and Joerg; no Fixes:, Cc:
-  stable or Reported-by.
-- [Phase 2] The diff removes the `info->domain` lookup and passes `old`.
-  I read `iopf_for_domain_remove()` in `iommu.h:1279`; it returns early
-  for NULL or a domain with no `iopf_handler`.
-- [Phase 3] `git blame` on lines 2898–2907 shows 35a99c54dd60,
-  fd714986e4e4 and 17fce9d2336d. `git merge-base --is-ancestor`
-  confirmed 17fce9d and 236dd58 are in v7.3.
-- [Phase 3] `git log v7.3..HEAD -- drivers/iommu/intel/` shows the other
-  series patches backported. `git show 23a6748ee12e6` and
-  `689d18e8e2510` confirmed the upstream SHAs 5fbb0fa7327667 and
-  83871c3ae10e3.
-- [Phase 3] `git log stable/master -- drivers/iommu/intel/iommu.c` shows
-  mainline order 91b55eb → 83871c3 → 5fbb0fa.
-- [Phase 4] `b4 dig -c` found the pull-request message. `lei q` for
-  `m:20260909075106.738691-6` fetched the original thread (10 messages):
-  the cover letter, Kevin's Reviewed-by for the whole series, and
-  Baolu's "Queued for iommu/next". No objections.
-- [Phase 5] Read `__iommu_device_set_domain()`
-  (`drivers/iommu/iommu.c:2396`), which falls back to the blocking
-  domain with `old_domain`. Read the release path (`iommu.c:587`), and
-  `intel_iommu_attach_device()`, `identity_domain_attach_dev()` and
-  `intel_nested_attach_dev()` in this tree. All call
-  `device_block_translation()` first, which clears `info->domain`, and
-  keep the old reference on failure.
-- [Phase 5] Confirmed `WARN_ON(info->iopf_refcount)` at
-  `drivers/iommu/intel/iommu.c:923` and `.release_domain =
-  &blocking_domain` at line 4067.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  mainline patch says APPLIES.
-- UNVERIFIED: how often attach failures happen in the field (the bug
-  came from code review, not a reported crash).
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | `git blame` attributes the compiled-default initializer to
+`2d29960af0bee` and the current comparison to `dfc06b389a4f5`. The
+former removed the earlier unset check. The latter restored precedence
+for nondefault sizes but left the equality case. Release-source and
+ancestry checks place the regression in the **v5.13 development cycle**.
+|
+| 3.2 | The candidate has no `Fixes` trailer. I followed the blamed
+commits directly. The earlier precedence fix, `dfc06b389a4f5`, was
+reported and tested by Tom Lendacky. That evidence applies to the
+earlier regression. |
+| 3.3 | Recent local file history includes `911655ab1dfb9`, concerning
+non-growable pool limits, and `b7d7914a9ae30`, concerning highmem
+lookup. Upstream, the candidate follows `5b944c36746be`, an accessor
+rename, and `d5093dbca7911`, a rounding consolidation. |
+| 3.4 | Aneesh Kumar K.V is a recurring DMA contributor. Local history
+includes his changes to SWIOTLB decryption error handling
+(`ad8d2326d2640`) and dynamic-pool freeing (`e13d4d9a4915d`). The local
+`MAINTAINERS` entry lists Marek Szyprowski as DMA mapping maintainer and
+Robin Murphy as reviewer. |
+| 3.5 | Neither preceding series commit is an ancestor of local `HEAD`.
+The flag needs neither the renamed accessor nor the consolidated
+rounding helper. I applied the candidate’s edits to a copy of the local
+source and compiled it with the existing rounding implementation. |
+
+### Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed diff by patch ID to **v6, patch
+3/8**. `b4 dig -a` found series revisions v3–v6, and the cover letter
+links v1 and v2. This particular fix first appeared in v5. Robin Murphy
+requested a clearer flag name and questioned the wrapper. The author
+renamed the flag and removed the wrapper in v6. The exact-subject search
+found v6 as the latest matching submission. [v6 cover letter](https://lo
+re.kernel.org/r/20260924060756.1325156-1-aneesh.kumar@kernel.org) ·
+[Robin’s review](https://lore.kernel.org/r/94630348-d295-4424-9f6c-
+0dc3b8704077@arm.com) |
+| 4.2 | `b4 dig -w` confirmed that the recipients included Marek
+Szyprowski, Robin Murphy, Catalin Marinas, the IOMMU list, LKML, and the
+affected architecture lists. Catalin and Robin reviewed the change.
+[Catalin’s review](https://lore.kernel.org/r/arEoAq9mhsx2mt1P@arm.com) |
+| 4.3 | The commit’s link leads to the patch submission. I found no
+separate incident report, affected-user count, or hardware test result
+for the exact-default case. Its effect is independently reproducible in
+the local sizing code. |
+| 4.4 | The series also proposed centralizing pool policy and memory-
+encryption sizing. The objections I found concerned the restricted-DMA-
+pool heuristic in patch 6. The submitted diff and local build establish
+that patch 3 works independently. [Series
+discussion](https://lore.kernel.org/r/asVs3doaJ4WrT3M2@willie-the-truck)
+|
+| 4.5 | I found no reviewer request for stable and no objection to
+backporting this individual fix. Stable-archive searches for the exact
+subject and sizing function returned no matches. This establishes only
+what those searches returned. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are the early `swiotlb=` parser and
+the architecture size-adjustment helper. [Local parser and
+guard](/home/sasha/linux-cve/kernel/dma/swiotlb.c:252) |
+| 5.2 | `early_param()` registers the parser. The local tree has four
+architecture call sites for `swiotlb_adjust_size()`: x86
+`mem_encrypt_setup_arch()`, arm64 and RISC-V `arch_mm_preinit()`, and
+MIPS Octeon `plat_swiotlb_setup()`. |
+| 5.3 | The parser uses `simple_strtoul()`, aligns the first field to
+`IO_TLB_SEGSIZE`, and can call `swiotlb_adjust_nareas()` for the second
+field. The local adjustment helper aligns the proposed size and calls
+`round_up_default_nslabs()`. Pool initialization consumes that slab
+count and attempts a memblock allocation. [Local
+allocator](/home/sasha/linux-cve/kernel/dma/swiotlb.c:471) |
+| 5.4 | On x86, `setup_arch()` parses early parameters before calling
+`mem_encrypt_setup_arch()`. An encrypted guest can then propose 6% of
+RAM, clamped between the compiled default and 1 GiB. On arm64, when RAM
+lies within the DMA limit, the architecture can instead reduce the
+proposal to approximately 1 MiB per GiB of RAM. These give concrete
+paths to both observed outcomes. The administrator controls the input at
+boot. [x86 boot order](/home/sasha/linux-
+cve/arch/x86/kernel/setup.c:989) · [x86 sizing](/home/sasha/linux-
+cve/arch/x86/mm/mem_encrypt.c:103) · [arm64 sizing](/home/sasha/linux-
+cve/arch/arm64/mm/init.c:339) |
+| 5.5 | A scoped search found one comparison that uses the compiled
+default to infer an explicit request. Arm64 and RISC-V both use
+`swiotlb_size_or_default()` when formulating their proposal, then pass
+it through this common guard. [RISC-V sizing](/home/sasha/linux-
+cve/arch/riscv/mm/init.c:167) |
+
+### Phase 6 — Applicability to the local tree
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
+The Makefile reports `7.3.6`. The checked-out source contains the faulty
+comparison at line 300. [Local guard](/home/sasha/linux-
+cve/kernel/dma/swiotlb.c:300) |
+| 6.2 | Ordinary `git apply --check` failed at the guard because the
+following sizing arithmetic differs. `git apply --check -C1` passed on
+the original patch. A reduced-context diff also applied with zero fuzz
+to a copy of `HEAD`. Both the original and adapted translation units
+compiled with the checkout’s x86 compiler flags. |
+| 6.3 | The earlier partial fix is present. The local parser still has
+no explicit-size flag, and a before-and-after test reproduced the
+override in `HEAD`. This rules out an equivalent local fix for the
+tested path. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT.** SWIOTLB supplies DMA bounce buffers. The changed
+code determines the size of the initial pool on configurations that use
+it. [Local SWIOTLB documentation](/home/sasha/linux-
+cve/Documentation/core-api/swiotlb.rst:141) |
+| 7.2 | The last 20 local `kernel/dma/` commits show active maintenance,
+including pool limits, encryption, and allocation error handling. Blame
+and release history independently establish that this specific guard is
+longstanding. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The primary affected population is administrators of
+`CONFIG_SWIOTLB` systems whose architecture proposes a different size
+after parsing an explicit request that aligns to the compiled default.
+Both expansion and reduction are possible. |
+| 8.2 | The trigger is deterministic at boot. This checkout enables
+SWIOTLB with a 64 MiB default and 2 KiB slabs, making `swiotlb=32768`
+the exact-default input. The traced entry point is a kernel boot
+parameter. I found no unprivileged runtime path to either modified
+function. [Parameter documentation](/home/sasha/linux-
+cve/Documentation/admin-guide/kernel-parameters.txt:7517) |
+| 8.3 | **MEDIUM severity.** The verified failure is loss of control
+over a real boot-time memory reservation. In the tested expansion case,
+the sizing decision grew by **960 MiB**. In the reduction case, it fell
+from 64 MiB to 4 MiB. These are measured sizing decisions. A subsequent
+allocation failure, device I/O failure, or crash attributable to this
+bug was not established. |
+| 8.4 | **Benefit outweighs low risk.** The fix restores an existing
+control over a potentially substantial allocation. The new state
+occupies one byte of `.init.data`. Tests covered explicit and omitted
+sizes, flags, alignment, and area-count rounding. The main qualification
+is that the behavioral tests exercised the sizing functions in
+isolation. |
+
+### Phase 9 — Stable rules and decision
+
+**9.1 Record:** Evidence for backporting includes the reproduced
+override in this tree, the magnitude of the possible sizing error, two
+subsystem-relevant reviews, successful object compilation, and the
+standalone four-line diff. The qualifications are the narrow trigger, an
+area-only behavior change, and the context mismatch. Hardware-boot
+behavior and field incidence remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The flag records a directly
+observed parser event. Ten before-and-after cases passed, and the
+adapted object compiled. |
+| Fixes a real user-visible bug | **PASS** | An explicit 64 MiB request
+was overridden in the original code and respected after the change. |
+| Important issue | **PASS** | The administrator can lose control of
+hundreds of MiB of boot-time memory. This meets the local rules’ broader
+user-impact criterion at medium severity. |
+| Small and contained | **PASS** | One file, three insertions, one
+deletion, boot-time code only. |
+| No new feature or API | **PASS** | The existing boot parameter, units,
+and function interfaces are retained. |
+| Applicable to the local tree | **PASS** | Context-adjusted application
+and compilation succeeded with the local sizing arithmetic. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+functional bug fix under the ordinary stable rules. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
+
+**9.4 Record:** Backport the explicit-size flag and guard to v7.3.6. The
+earlier rename and rounding consolidation can be left out.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, detached `HEAD`, tag, and Makefile
+version. The matching project directory had no `memory/` index. A path-
+limited, non-merge subject search located `af3857eac74e8` on
+`origin/master`. `git show` confirmed the body and all five trailers. |
+| 2 | Compared the supplied before/after blob IDs with the candidate’s
+Git objects. The blobs matched. The diff and `--numstat` confirmed all
+three hunks and the `+3/−1` count. |
+| 3 | Blamed the initializer, parser, and guard. Read `e998879d4fb79`,
+`2d29960af0bee`, `2cbc2776efe4`, and `dfc06b389a4f5`. Checked release
+source and used `git merge-base --is-ancestor` for the historical
+commits and series predecessors. Reviewed path-limited file, author, and
+function history plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the v5
+reviews, v6 submission, cover letter, and series replies. Direct web
+access failed and raw HTTP returned 403. The configured b4 client
+retrieved the thread. Separate mode invocations and initialized archive
+queries recovered from initial b4 invocation errors. Stable-list and
+recipient-filtered searches returned archive 404/no-match responses. |
+| 5 | With no semcode tool available, searched the local source for
+definitions, callers, constants, and duplicate comparisons. Read early-
+parameter dispatch, boot ordering, all four architecture callers, the
+area-rounding functions, and the memblock allocation path. |
+| 6 | Checked ordinary and reduced-context application against the local
+source. Compiled original and adapted objects using this checkout’s
+saved kernel compiler flags. Initial sandbox startup and one temporary-
+file attempt hit `/tmp` inode exhaustion. A preliminary compile with
+incomplete flags also failed. Using workspace temporary storage and the
+saved build flags completed both object checks. `objdump` confirmed both
+functions in `.init.text` and the new one-byte flag in `.init.data`. The
+tracked source matched `HEAD` afterward. |
+| 7 | Read the local DMA maintainer entry, SWIOTLB Kconfig, parameter
+and subsystem documentation, and the 20 most recent path-limited DMA
+history entries. |
+| 8 | Compiled a host harness from the original and adapted parser,
+adjustment, and rounding function bodies, with userspace substitutes for
+kernel primitives. All ten paired cases matched expectations: omitted
+size, explicit default with smaller and larger proposals, aligned-to-
+default input, explicit nondefault, `force`, `noforce`, two area-only
+inputs, and explicit size with an area minimum. No full kernel boot or
+DMA workload was run. |
+| 9 | Compared the findings with the checked-out stable rules and
+verified upstream ancestry. The decision rests on the local sizing
+failure and the tested adaptation. |
 
 **YES**
 
- drivers/iommu/intel/iommu.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ kernel/dma/swiotlb.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index fddb624af7c17..e3ec7f3b78261 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -2899,9 +2899,7 @@ static int blocking_domain_attach_dev(struct iommu_domain *domain,
- 				      struct device *dev,
- 				      struct iommu_domain *old)
- {
--	struct device_domain_info *info = dev_iommu_priv_get(dev);
--
--	iopf_for_domain_remove(info->domain ? &info->domain->domain : NULL, dev);
-+	iopf_for_domain_remove(old, dev);
- 	device_block_translation(dev);
- 	return 0;
- }
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index b973f666bb508..9923d0b3ee2bb 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -101,6 +101,7 @@ static struct io_tlb_mem io_tlb_default_mem;
+ 
+ static unsigned long default_nslabs = IO_TLB_DEFAULT_SIZE >> IO_TLB_SHIFT;
+ static unsigned long default_nareas;
++static bool swiotlb_cmdline_size_set __initdata;
+ 
+ /**
+  * struct io_tlb_area - IO TLB memory area descriptor
+@@ -256,6 +257,7 @@ setup_io_tlb_npages(char *str)
+ 		/* avoid tail segment of size < IO_TLB_SEGSIZE */
+ 		default_nslabs =
+ 			ALIGN(simple_strtoul(str, &str, 0), IO_TLB_SEGSIZE);
++		swiotlb_cmdline_size_set = true;
+ 	}
+ 	if (*str == ',')
+ 		++str;
+@@ -298,7 +300,7 @@ void __init swiotlb_adjust_size(unsigned long size)
+ 	 * architectures such as those supporting memory encryption to
+ 	 * adjust/expand SWIOTLB size for their use.
+ 	 */
+-	if (default_nslabs != IO_TLB_DEFAULT_SIZE >> IO_TLB_SHIFT)
++	if (swiotlb_cmdline_size_set)
+ 		return;
+ 
+ 	size = ALIGN(size, IO_TLB_SIZE);
 -- 
 2.53.0
 
