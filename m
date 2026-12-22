@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930458;
-	b=POzPsUp1do6clHsHRTkMZnumf1rCXiO03Syuhvn1FQbhUst3vy3zenPOSd4GkjlN+qwT
-	 GpkeCV5M0DeaR1iZ249D4eeWQa0o6z5K20BI5Te4Lx6XcYfUnP7XADkX9pUioPoOsgDur
-	 3PrgyGs1qGk35pX7gMcj4/yB4FRZrFISuRqlF1i9XE3xF5m6jRsMZ4rjfa2+yxDH/mkfU
-	 Urn7HMryCRdo1/Gn1xL4AKjPsCBsS+gmPhtSOEi3lM1HA+dsSiOOKy8V31BOcW53aBprq
-	 mn2gK//HG2ybKvIdrFESxwVIv2Q4UFX2gLI9Ryc/zlEhxw90XLgG6gr2AqXWLdYLgUQ==
+	t=1797931160;
+	b=TKtHsgyUQIHyiW+OVsFcnOrT7N1/96ingZzO84BSHMrTFejmCNVmNCXrWjSLe/OjZ85Z
+	 V1PtTfryKYD5VZpJ4RRy8KFQTwGiTFX4MdIjf87kH9SQb46SaQ1ed0yLOtEgkjNSRDiEP
+	 i1tr2sg2LhtaJ1CvT+M7IuRfmE/4QBSXTRK/+YdywAJkSBrT01ADguk6ZEQObGx2CaVGs
+	 ZwtCAR7ZqGvcq/49+SXzu0qGR6V3PiBR1c+KkokyBj210QgShcmemt4GybpEg+dqAi4q1
+	 w0H+u2xvQfF9FrH9sRPwC66eNPUZMqPGlL+R8WfpVwqEyIfv1H7T3QmuaMZU4M33TVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930458;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0cF7nBXRPh6/fJfpFq605zCjRe7wwye9dhMEFWwtZX0=;
-	b=DEAQefMUyKA/BP1p9kp2Vi+hJduOy5AU6+EkBGrAXI0V6P9gzF4d7gTnjLzBrT5sM/J4
-	 q9tSDXnKPy9H2wY+4JxMGGhPp+D8pJNz2xXjv+UqhYxaxHswusS1pJeXRbXOncs+85TS5
-	 copIGmEoaARroASOdIg4bRJsV0gDsGbVqnGdFrFF/27zy+zwVo2yQ9r19aYXaCIZGC1dq
-	 eRLJ4nxbS2ZO/ZqTPcbJ1C1+T0tfvqF0yFicYu+Sa1JdBElvk2ysmVBL1sk8K5R9+eJD/
-	 EHYAPnxnp8BXceAm1dHmcVocPRmS+MMvYK6pofAA+Rqjjgf7/jcb5x0+Tf1bMxPFUNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931160;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=joQShbV+442s0IY+D58OqPY1hQctEbJ8GIg1uNDBYfs=;
+	b=14yMA9vO4ngX6XZTISSW5wRlJRYBu2vHUvwG6dloS1Ed/fHQg+wkFdItajBg1uQGcKGK
+	 UdTo/g2OfZAMYy0yRsM5KCv94kgNrhiBF7KrImm/ZDZdVBDAHVSmtpRi39klZWM/c1XbD
+	 K0UQNP9wMddQR9DzrfnUFxTAuENT+XQgaJGdF/Fof3azZja/h+qK29ogCTBI1y3D3yxSS
+	 13S4mYZLH5V+s8p8ykSyHVwqYaUR3fY5esrevLt13Q6r2xKKb/72C1BZ5EaDr4vu5yPPF
+	 KRv5qr2R7Ky/YWbL5RyEZFSvAAcecD6ADDfCFTsr5Pdv0oDrFBM6PF+p2LmT8es2Ohg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JrDoZWf4;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsPRiV8t;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD7D606A31A;
-	Tue, 22 Dec 2026 09:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD7D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99CF606A333;
+	Tue, 22 Dec 2026 09:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C99CF606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JrDoZWf4
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5USpb2455837;
-	Tue, 22 Dec 2026 09:06:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=0cF7nBXRPh6/fJfpFq605zCjRe7wwy
-	e9dhMEFWwtZX0=; b=JrDoZWf4SCTwjB49wVjUcF8suQ9Z+DEO0cSsb4fdNKKAO7
-	AZJETEzVK6afScI3aworupu0GCYDZ7/m/eufw88+otHwgryhX1dyIpcpSqaMrQ6F
-	5UeSOHQHpcsIfIVdCoA5pExaEISqo9wxV/lnfZDNUYjESsI6kfa2PEZdEmQtA2eZ
-	RswrCBsctALpo8Gua4Jc1HoLOzMJNFRGuCFlUpDbjs61j55CqiftUT6LjInmeC6N
-	6jkQpTAYBNHxkR9hAy4x2ncOJuVlPzCXq+cPuoZhwCVadIqr4l741PiZjZ7IQIcR
-	CQOmv/eEBM7rWoL0gxd2ieK8w1GCWSQx+uSrMyVg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sftauh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 09:06:55 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5YbkE3387176;
-	Tue, 22 Dec 2026 09:06:54 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffyx81-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 09:06:54 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BM96qZo13894386
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 22 Dec 2026 09:06:53 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B01D258056;
-	Tue, 22 Dec 2026 09:06:52 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CC0A358052;
-	Tue, 22 Dec 2026 09:06:43 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.111.76.98])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue, 22 Dec 2026 09:06:43 +0000 (GMT)
-Date: Tue, 22 Dec 2026 10:06:41 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Christian Borntraeger <borntraeger@linux.ibm.com>,
-        "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Vasily Gorbik <gor@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-        Marc Zyngier <maz@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Steven Price <steven.price@arm.com>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Will Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        Kiryl Shutsemau <kas@kernel.org>,
-        Rick Edgecombe <rick.p.edgecombe@intel.com>,
-        Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-        Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, x86@kernel.org,
-        dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-        linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-media@vger.kernel.org, linux-mm@kvack.org,
-        kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-Message-ID: <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-5-aneesh.kumar@kernel.org>
- <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsPRiV8t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797931160; x=1829467160;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=joQShbV+442s0IY+D58OqPY1hQctEbJ8GIg1uNDBYfs=;
+  b=bsPRiV8t0FmFrVXdDlfimyIm2+6VQptzkkpQFjuQjDW67soRvrgTxvhb
+   UgdlKhcAs+tohMqAahKStbgpbwrXbnqwqlpTPO/0JZT7roxQGoGAn9gh/
+   R5XTr3eNNcfVxGR/R/AgYoCDPST3xvF46LjLL0Q/axSGBOa4ISb/WntUy
+   lAqjqClXXK0OACDrHWF81TbX+U0PIScjj1I/L/tYszTGQ4sc+7QtbDkqK
+   hZ6Yhbxk/l9ayPk5hZ6Op58/3A3gl5xnDhYLT6IKWLj4WA0zRC4vrS7et
+   NhGLtzPXYdjLxUsRVJKA3QkI2K6jlOsqgoSdOk6BE03TdDtmV3ARSjRNw
+   g==;
+X-CSE-ConnectionGUID: KU2viglwQDWeKn0uVl0Qtg==
+X-CSE-MsgGUID: bAh8eQBLR/KYxUdGCQ+s3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6919423"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="6919423"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:19:19 -0800
+X-CSE-ConnectionGUID: gqYSYba5TpKSw45c+guhmg==
+X-CSE-MsgGUID: NS0HvfAdSs6oW509oavubQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19282384"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa009.fm.intel.com with ESMTP; 22 Dec 2026 01:19:15 -0800
+Date: Tue, 22 Dec 2026 17:05:31 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"robin.murphy@arm.com" <robin.murphy@arm.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>,
+	"will@kernel.org" <will@kernel.org>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+Message-ID: <ayo9W7w2W2Yq9s0M@yilunxu-OptiPlex-7050>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+ <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+ <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
+ <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
+ <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+ <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
+ <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -119,86 +104,149 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: wkny5N8tOdsEeIHxKLFgF2dBjGOGfFLm
-X-Proofpoint-GUID: FrUMNmnZXKMRvzAKCRnXsdNe-hNWYpIq
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2a3db0 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=iq7nLckLTIyT54csU8wA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX9xx7rfDBvP/i
- iBff6gNlSUyyyRdC9RMAx1R819sundMevLbWUAP3+5zuYbdUHDlaRjZ31eTFIY8FZYbKrootAM+
- yLNM97dC5xjdE5Fk/riZlLG9OiB9vXI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxOCBTYWx0ZWRfX5YUQ7iwW0lRm
- tIS1TbccIDx4EDGMjPQI2KUcY1aKIgJHsBUVPk/WT6a2Zt7LszFcxl1u0a0vDfQomt+9/TjMcnU
- ScFKF388hYdisDFznN+AEfUHg8wNxOjjKvYLyTmjQR8vBVwJc78PvpHHl88+D7hk1HioKxdh6er
- SHAu7sRClxwLWJtLscfffBLwXMqaACbielMB9Qg1eLTKKSBwjfoarJlD9+tyVgrrKAcM3bMQEx1
- deNggYY9Kb86pItiuFLYjI7gyI6pPnv3zi68fFNkFevUtmJNt8yikwg4LF9uMuuUHmxpjGnAfve
- oIsigpBKHZB50of/WGSGczevJx9bZYa7bO2i70KoKSuWxwpAH5B2wKtTmP8P6P/8utIqqr/xEbp
- 8+KbmFpcZD89WA13rba5fD6An8RmGpdVr90wzF0Ss1DYKrLwzSnT0a9ZZLKchyptdJQ2QNeX+LP
- veuf6DtXN5gj5WpmTiQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1011
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220018
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
 
-On Mon, Dec 21, 2026 at 08:17:40AM +0100, Christian Borntraeger wrote:
-> Alexander, Heiko, Vasily,
-> 
-> can you take this via the s390 tree standalone?
-> Catalin is right that we should memset before sharing.
-> Can you add
-> 
-> Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
-> Cc: stable@vger.kernel.org
-
-Added the tags and applied.
-
-> Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
-> > The comment in share() warns that sharing operates on whole pages and
-> > can expose unintended data to the hypervisor. Memory whose previous
-> > contents must remain private therefore needs to be cleared before
-> > uv_set_shared() makes it accessible to the host.
+On Tue, Dec 22, 2026 at 10:07:10AM +0800, Baolu Lu wrote:
+> On 12/19/2026 1:57 AM, Xu Yilun wrote:
+> > On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
+> > > On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
+> > > > > 
+> > > > > So struct tdx_iommu_mt_param can be broken up into two registers that point
+> > > > > at
+> > > > > different page array lists.
+> > > > 
+> > > > Compared to "x pages of 4K", does "x pages of order y" have much use
+> > > > cases?
+> > > 
+> > > It was intended to address this tdx_iommu_mt_param, where the length is encoded
+> > > the page list elements. Basically it can cover the case of passing larger
+> > > physically contiguous chunks of variable length.
+> > > 
+> > > >   At least the kernel doesn't have helpers of this kind. So I doubt
+> > > > if we really need to define an ABI like that.
+> > > > 
+> > > > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
+> > > > the starter, can we just use 2 registers, instead of one register pointing
+> > > > to one container page?  something like:
+> > > > 
+> > > > 	rdx:	invalidation queue,		a page of order y
+> > > > 	r8:	invalidation queue metadata,	a page of order y
+> > > > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
+> > > 
+> > > Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
+> > > might be worth making it flexible. Or at least mark some bits reserved so we
+> > > could make it flexible in the future.
 > > 
-> > The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-> > transition may modify memory contents, and currently clears the
-> > allocation after sharing. On s390, that ordering could expose previous
-> > contents before the clear.
+> > OK. I think we can extend the HPA_LIST_ENTRY. Define some
+> > now-reserved0-bits to indicate the page order, so that it is a superset
+> > of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
 > > 
-> > Clear the range in set_memory_decrypted() before calling
-> > uv_set_shared(). This also establishes the zeroing guarantee that
-> > subsequent patches will use to remove redundant caller-side clears.
+> > The IOMMU_MT is already heading this way, but it defines the bits as
+> > "number pages", not page-order:
+> > 
+> > 	HPA and size of the 1st contiguous buffer page:
+> > 	Bits 0-11: NUM_PAGES
+> > 	Bits 12-N: HPA
+> > 
+> > Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
+> > make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
+> > could use HPA_LIST_INFO as the argument too.
+> 
+> Agreed. That requires some small tweaks to the current HPA_LIST support:
+> moving struct tdx_hpa_list into asm/tdx.h so that users outside the TDX
+> core can build such lists, and adding tdx_hpa_list_entry() to encode an
+> entry with its page order.
+> 
+> What do you think of the following change?
 
-The commit message does not entirely pass for a stand-along fix tough.
-Whether e.g. this wording holds?
+Oh, there are some more unreleased patches to make the HPA_LIST_INFO
+public and use it for more SEAMCALL leafs, mainly for SPDM/IDE. If the
+IOMMU part requires the same structure, maybe we need some adjustment?
 
-uv_set_shared() makes a page accessible to the hypervisor with its
-current contents. dma_direct_alloc() and the dynamic SWIOTLB pools
-clear the pages only after set_memory_decrypted(), and the atomic DMA 
-pools do not clear them at all, so the host can read stale guest data.
-Clear the range in set_memory_decrypted() before sharing it. 
-
-@Aneesh?
-
-> > Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-> > Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> > Cc: Heiko Carstens <hca@linux.ibm.com>
-> > Cc: Vasily Gorbik <gor@linux.ibm.com>
-> > Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-> > Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> > ---
-> >   arch/s390/mm/init.c | 7 +++++++
-> >   1 file changed, 7 insertions(+)
-...
-
-Thanks!
+> 
+> diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
+> index 69ad796d13b3..c0b80bedd63b 100644
+> --- a/arch/x86/include/asm/tdx.h
+> +++ b/arch/x86/include/asm/tdx.h
+> @@ -163,6 +163,25 @@ struct tdx_td {
+>  	int tdcx_nr_pages;
+>  };
+> 
+> +#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
+> +#define TDX_HPA_LIST_ENTRY_ORDER	GENMASK_U64(4, 0)
+> +
+> +/*
+> + * TDX module in-memory ABI to specify the memory being added to the TDX
+> + * module. An array of HPAs, each element points to a naturally aligned
+> + * chunk of 2^order 4K pages, with the order in the low bits.
+> + */
+> +struct tdx_hpa_list {
+> +	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
+> +};
+> +
+> +static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
+> +
+> +static inline u64 tdx_hpa_list_entry(phys_addr_t pa, unsigned int order)
+> +{
+> +	return pa | (order & TDX_HPA_LIST_ENTRY_ORDER);
+> +}
+> +
+>  #define TDX_IOMMU_MT_IQ_NR	2
+>  #define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) -
+> TDX_IOMMU_MT_IQ_NR)
+> 
+> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+> index 293a37041373..a55709015921 100644
+> --- a/arch/x86/virt/vmx/tdx/tdx.c
+> +++ b/arch/x86/virt/vmx/tdx/tdx.c
+> @@ -1218,28 +1218,16 @@ static __init int init_tdmrs(struct tdmr_info_list
+> *tdmr_list)
+>  	return 0;
+>  }
+> 
+> -#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
+> -
+> -/*
+> - * TDX module in-memory ABI to specify the memory being added to the TDX
+> - * module. An array of HPAs, each element points to a 4K page.
+> - */
+> -struct tdx_hpa_list {
+> -	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
+> -};
+> -
+> -static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
+> -
+>  #define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
+>  #define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
+>  #define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
+> 
+> -static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
+> -				   unsigned int nr_pages)
+> +static u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
+> +			    unsigned int nr_entries)
+>  {
+>  	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
+>  	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
+> -	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
+> +	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_entries - 1);
+>  }
+> 
+>  static __init int tdx_ext_mem_add(struct tdx_hpa_list *hpa_list,
+> @@ -1327,7 +1315,8 @@ static __init int tdx_ext_mem_setup(void)
+>  		unsigned int i;
+> 
+>  		for (i = 0; i < chunk_pages; i++)
+> -			hpa_list->phys[i] = page_to_phys(chunk + i);
+> +			hpa_list->phys[i] =
+> +				tdx_hpa_list_entry(page_to_phys(chunk + i), 0);
+> 
+>  		ret = tdx_ext_mem_add(hpa_list, chunk_pages);
+>  		if (ret) {
+> -- 
+> 2.53.0
+> 
+> Thanks,
+> baolu
