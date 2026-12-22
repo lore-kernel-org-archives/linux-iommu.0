@@ -1,68 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919027;
-	b=T9lzU1AirXKYCo02d395tuNvcUUrduga41PEQ/Ic5aGJWLsPXgXOqJ4fjvUtckJC6krb
-	 1iFlb8Ilf6JXkBCEn3Bc8aK7YzfBgIuOyTfr308ppKL+Rrz5ukBmf2fdOIA5QF7f0kCG4
-	 GS75EvZNw0rYUpKYno6XN0eoKHn/WKfOJqdgJL/RCPQYOoA+g6OhTHxTpp5I8SQvnGbnP
-	 sSSz1chTZLNZkUA5sUiO6F5E6oPk5kJhM8ejVta09GaR1YViMU5fqy5UXWu77RGb1yYnk
-	 wX4NNzFxmBsqjNZx0Xx68SKR5I5mzM67VY3QQkzcM/PEG6eeY7NucoRV+Q7pNnmy3LQ==
+	t=1797919492;
+	b=sEC6GuWljycIiv/baIBYI3bhRmvHA7rneiuShG2BR3LujZkmZuCfzEyQgwLG8qC/4uIa
+	 PHSDYtSkcQ7f8swmPtnVtnAWdiA+UV0JeEQdgFp15m3pOzQ1WsX8RJJlZc47CVTAVRu26
+	 UgMrh83EknaHf5OQIcUvbzNZ6GCwBOJFM8QlGN15Eg67Z/0tgMDhn75nbm3iTSD4BTmO5
+	 yb5Q6Acb/B2iO0T22I/ud5ugRPNF7sXg3UQGOtKtaAMrInotHyVfjLF6Eu6N0HP+B8puU
+	 R9X/hC/99YbR/h3O7DqJ9kGrvWcVfH+XKyazV1/1DZWov8gxYzvocaj602+WkyrTv0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919027;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4G5ePvb5g5/UMm/8mq445XE6yoidNFLQsXxEtPtkydE=;
-	b=JYJqS/bBlOQISjqeCQ0FzRuN4S1KR25TKGp7WeEFdNhPU6V5TRJcaxcn/aMB+NXnx8pw
-	 1YEmxZXoGWvQNuiFwiVKJsogdLLdV91AXFFpNt0wWbtKtgmPPXujcUIE5JMbrMH2Z+/Gz
-	 XR5vQPws1/clL1RFoiFPM4e8IR7kMiPc77JcFZQfDrjglpsq9kfjjBDDdFBZhE6EAYvBH
-	 esYbrEd80c0cfma2TQBqIO0b/FmJa8lnNdeSXjjZJ24al1t9sll8+tW8v08tGdQVN3inU
-	 vJh7fG4CJHWdZa/bxEii8cdYjTnyHyLifDDuVtJEpHdZ8vU++Yqm1ZN19OjghllKgMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919492;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
+	b=pI3OE4fy6QFwuETLwZbN3iJHNrs1ZxEOayAb2vK1h26DYtxELRNG5ogRG5Yg6YKJegcr
+	 R1zKbseiLI6o4qfAkr06Y9d4YGaJBFWLtMGXdcnLEB/EQ8RhKgd01HgvNL9Cx8ZgAI0ve
+	 R6NTpFVUJ+6UfHLg+QbkjxEc7lCt2/Dgh2hfEFCuIFB6vwMdJhne34Jmnu20ju5R42Ezh
+	 XDyrRah5NO6lTc3yu6bWJUwwDpkh0ThBXRAaMw01G1A2qJftvbJwDuhIDvGKtgSZSkiJ3
+	 +SOe8jN6wGU0ZK5tSrKSlfBSNFLqEC9NG8w5A939vBuChn+1dUnBkMurIweEzS3YPLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UhXSyqNO;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk;
+	arc=none smtp.remote-ip=106.10.241.166
+Received: from sonic306-46.consmr.mail.sg3.yahoo.com (sonic306-46.consmr.mail.sg3.yahoo.com [106.10.241.166])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4C8606A31A;
-	Tue, 22 Dec 2026 05:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D94C606A333
+	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 06:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D94C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UhXSyqNO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797919027; x=1829455027;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4G5ePvb5g5/UMm/8mq445XE6yoidNFLQsXxEtPtkydE=;
-  b=UhXSyqNOQ84Vhal8/YGJUOciZfiLTEGL1gHWjsN5G3AhWpmpSCaDzLTN
-   xI7R+wlooaTjlgKeGlF41HW61d6ylhMMNUytg0smxPApVdxmibM1mEvEz
-   MNeUGmgeKoPj6LNU3HI2n9qPRaaEspvdRy638fvEUtK7E8/RjVwlw+3m0
-   8bQ/chiBDd2uNtXCoc8NBXCZETubTxCJEvb51UKR1KLy9d0xefMXFMs6v
-   bqEFfQc1g0Qcsjg+hBgkctCDXsb1C0p9zeoiJWvpkm1zPVKDUAfIO5nST
-   DGXz408Ft+nPlOBOQnjUNXkdayq2zV29gvR26OleA1YORvkra5eSfd0Ho
-   w==;
-X-CSE-ConnectionGUID: 6+Yb0438SKKYR46v5s/f+Q==
-X-CSE-MsgGUID: M5KTZC7AQVST+rja/DV1AQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6918482"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6918482"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:56:57 -0800
-X-CSE-ConnectionGUID: 7sgl7Ye3TkmtDI+jN7yVdg==
-X-CSE-MsgGUID: BbmPSqlfQEKxjxSaphPiDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="18849461"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:56:53 -0800
-Message-ID: <bd457d58-8d65-4e2d-b6a5-0af5cb03dba7@linux.intel.com>
-Date: Tue, 22 Dec 2026 13:56:50 +0800
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797919489; bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=W52oa5zkTy0Wa3b1lkB4VgzCUnil65atUX+at5s3dbrxPUCeqF3cHLHxDUmpIe5KlAPBwvpyxCP
+ OuCfcpcFhgGgOGPCUh18ePBfBakfQV/Mam2pCCFWzfYd2SV7FKHIzclGnPSx08JoOzCJXVAtEQw8l
+ E1yFXGwkntHZPRhHtqlNFI5B4f8tOXMqVUYc6C3hpvF6uPob5Kk0Tq5n5YC/aRZ/p22axSvKSSnnX
+ FpiYILrqEtc/GBtpjvEGqJVAn9cGS53GNUvCDJRmOrwYQthJ48iPBtOorFRoxwDgEMbaXVRISE/Hg
+ GvAJzzIVA5E+rKFHlJ/U5YBEgK3vrbLWMlyA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797919489; bh=/VZ8iJf7cwBXPkyBbTomqdydzvT4US5ZgnxRFpsoYzR=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=tUdLmOPqnPt/n5DQuJkgUvAHlxR
+ cajywiHFZUz+90Vfox1iHHonVzjkulkTdiI3eI1jbJ8RxWbqVwyffbt9Yn0hKiQ3hq+3jSY9TGweX
+ f4286zw4ZClVv2y5Wshn43fPgSomg/dIpr3pqIeSs4SFoyqpV2x5XlQlksBP42tH/NgXlZ3PnJJgP
+ STbqxmE6iMKaiPpcMnwIHVDYCbL2iECBRlm38Gr+mFbBM7ORumgaqvlqlTxs46d8ojFO1RzL0Z/Zw
+ I1JhvAXUmveplmz65EPn8ZDTNy2vWrF8Ff4vjtP3PckmUDfN18dcqR2N2L6AprrVbD50wo2oNhIth
+ ipRZSWQ==
+X-YMail-OSG: EgKH2rEVM1lKzpjrNC6rYyNXXq0s8JBzKTM6hRfNo8wx6lEEWZYogXyJ5BFz5E_
+ 0Tm88OnZ0XoRnOzu.ZAfHnja1AwfLflYHMKgw7fkFECM7tBrSnw30Q4lCNGOt1JmJGGfoQ1wBp01
+ LCS7iY9BDyfm2H4ZHILvdjzlAfneiJqPOFiFglZU3OJ3OE5fQ4Q636YGnaWDyb0vZ5PCHkBqNk1H
+ OMTDN3AVfkbUGX2l67AOxyPfXBj4iBQ4mUiUUeImHkFCube5hz97NKXQSf.FBMIb7VjSmWN0f7W8
+ J6Ef51T97xXWUCR8EJ8YpFld2X7AmLoAzINCmwA.Hn89830RTFvH8dL8as_8tr5.NvMCDEmXN67I
+ vmfWRW3VRWQZC3hTG4QoC2Hk7hc0wndrBZzMl_6S0Rm__NZrQzxyCPo3gEp99EjNurpzAuzkg9cb
+ 6_lDAyOS.azOmUo8XqL6UERN2XEvvaTBz47CnE1fq31BmhjbAQQiCk_Pp3BxL9OzPfTHf0IullNb
+ HoC1nriWTh9TbZZLpG8dWPaV6x8cKQtSNoaof5ERkMaNUmNf6WvY2rMo_kd9OyCXqQyTiA9JX9Fk
+ ZXkd8G0_yCRQ8njZCGfaJTJWbf1Pko2zzh7.7MAtn72tnrYdEHUzk4LcGYiF1_wrqQjqcbfEiCee
+ I3MSi2MlhdNM5KwzNceovkM.F_yjPb.BaCkwl114ndpxxL9b5PFGnrNpEg13InY9PCkuOAlTM3eM
+ IEiTsMBy8QB7Zf0n_E8lJ5XsH.YOsUHzCxYxL0kYpiDI0rT2EtV6Vx_GkXLscUeMmzyiHiUDBnNa
+ a10u_KUH6swLxu9RYf6VktAgmp48WOf1etNWjIwTWI96Iife2P9S3o6heXd7ZX9pWNBXFUXlKUFB
+ WenVsJdc7X_dGCF65bH6kU3ZfH3Mvqvc2QA_WkAV7iMH9QzqLzJTDEm9FFK_55xf1uqvCPSIhqNa
+ l0E6bMK9U9fQFuTPIU.cpD3aVDez_183Vupl1IuHaESFw0ISeyeoEOboxfFaQwhC1umIkYgyLu_f
+ C81Wxo5O6Dsl7oMfCAzv_qlzMCx08rUIXnTZnDht65w8zT0yh3ucJ8PQwL8miLUtfMv2nX3M9lPu
+ hXZQhs4ZkNvYISyvPG2u738hMqIOYqLLk01YUMMFRAMpsIxW9jrFJ9hq946z.EbVEduj13XYGhk6
+ vV02K7VQSaEP31IAXGNeje8jFrjObQ8XJsFd4KyhoJOYiUZ8oB9ngZti_QzskX_6MDdrusdaARhA
+ 8GUnWT.o7w0ZI3fUGlzcrl6nIuUZsAUBbm336CWKko98gju9Ljb_hUfpx6dRo69d8vu.2H9JajAx
+ Xs.ae3mPKsAvhtVJk87NG0mz_TnKM2zrJDMzjvkw_fgN2b4Z0sa0WrP0Prhtu.MJpRLRDcewfX1i
+ u1FlqBpBSLgeVlCEfGZPzK.PMOYomr.LToZbT9tsOWsxAK9qrCFp1aEEKyAwIb3Eon0fkbzrMMiQ
+ BenG8rMxV1_7E5QUGEvotrOSfKI.czGWqoLf0t5OVdK.oiyeNiyfCPHDYJ88UlxLnoroH.2YmxRB
+ qGKq9tgGSbomod4mnZnpIh0wbzXk2eNfOURszJEnGbWPTWqVGbaHTtAjpeOTFV8eMIdyVdNZyDy3
+ _XsYMc8pgWWCkNvwbnDnDc.qq0jskgGpAvps7JPZ2N2PKqfafDCf8_hE1UGhKE_Y1LfYPOvSNCHL
+ HOGai1cZwJG5hOaWrOpZI18EPKPGhDyb2V_JMhhghI9d818bBbeJt736p.LRrk2ytD09qKTRYvUd
+ QPvo4FWCOPlJEUsoiE6lhFC.S36Vwg4F6h_s9pdhikPXhgy0MZ0gs2HeIvpreww22Dx0siwZpqiK
+ 1H1qalgbqD_wwwPg677Gt2fwHYzBY_TWujdRo_yN3BGOQadbXF4ejGosnmyiYO3aFIdRS36PucGf
+ b2l656Yi2xcTRQZup7zrXxWygWsE5TSi6tz96weZfBg1WxzXNCaqGLwxWHCte8fxiTDNCI8hL.Uw
+ 8qEn4urXjGZOJJEspBghyr2iP9hQYWwBzToHXVz1NxTCuFt7xyW1gp2jAhI_NvTsoIp1mjNIV1yS
+ _gI6yVMIYx8tmjl0N6mUdEZk.UQY4Y1ongeYPFxheSavawmwLtmHF4b1kyCaBTQZR1qfsxzBUAyP
+ f1J2ga42REj7vlwPrBJob5Ti.I9Oey2nIpmsnzIbP_J_YpNVXJ0ikekPERd8ByBCiPohN__Pe9fS
+ 5QOO_3yqaWCvxyJJhR0Xo2DLVWvQimTLh5XS06dan8Cw5ZV4CUIQaGIVykvK9gJv1D9WivPrV21W
+ 8W3yM2OGMqXcY96LDaDQcYJQCXIeQ7cHc0CR_ZUXF
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: e1d0fcd5-045a-4e77-bdfd-c6b6751ff35e
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 06:04:49 +0000
+Received: by hermes--production-sg3-5ff9d6888d-6r2wm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae496711518836824d7d5794d5230bd;
+          Tue, 22 Dec 2026 06:02:48 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yong Wu <yong.wu@mediatek.com>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
+Date: Tue, 22 Dec 2026 11:32:36 +0530
+Message-ID: <20261222060238.34499-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com> <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,123 +119,12 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/22/2026 10:49 AM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->>
-> [...]
->> TDX mode also prepares the IOMMU for trusted DMA. As described in the
->> TDX Connect architecture specification [2], VT-d provides:
->>
->>    1) A trusted DMA translation root table
->>       - A second root-table address register restricted to SEAM SAI.
->>       - The TDX module programs it with the root of the trusted DMA
->>         translation tables.
->>
->>    2) A trusted invalidation queue
->>       - A second invalidation-queue address register and dedicated
->>         head/tail registers, restricted to SEAM SAI.
->>
->>    3) IOTLB / DID isolation
->>       - The TDX module owns the half of the domain ID space with the
->>         MSB set. The host is confined to the lower half.
-> 
-> No need to talk about 1) and 2) as they are not touched by any code
-> in this series. and nobody knows what SEAM SAI is.
-> 
-> let's just focus on the content necessary to help explain this series.
+On Mon, Dec 14, 2026 at 09:09:44AM +0100, Krzysztof Kozlowski wrote:
+> Any reason why two subsystems are clamped together into one patchset?
 
-Sure. Done.
+No, only that the IOMMUs use the SMI at runtime. I'll split them in v2.
 
-> 
->>
->> The intended TSM connect path initializes the I/O stack on the first
->> device connect behind an IOMMU. It then stays in TDX mode until TSM
->> teardown, avoiding repeated setup and clear operations on reconnect.
->>
->> While an IOMMU is acquired for TDX, the VT-d driver confines host domain
->> IDs to the lower half and blocks writes to its global command (GCMD)
->> and enhanced command (ECMD) interfaces. TDX guest and device flows will
->> be addressed in later series.
-> 
-> details like this can be left to the individual patches. otherwise there are
-> too many knowledge points to be digested in the cover letter. this can
-> just stay as a high level description about restricting the host accessing
-> to certain registers when the IOMMU is put in the TDX mode.
-
-Sure. Will do.
-
-> 
->>
->> Known limitations
->> =================
-> 
-> it'd be good to split below into real limitations (due to architecture)
-> and TODO items. Now they are mixed together.
-
-Fair point. Will do.
-
-> 
->>
->> - TDISP connect operations are not fully implemented yet. TSM registration
->> is
->>    currently disabled.
->>
->> - TDX TDISP is not supported when Dynamic PAMT is enabled.
->>
->> - DMAR hotplug of TDXCS-capable IOMMUs is not supported.
->>
->> - tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU.
->> Disabling either
->>    also disables its existing version reporting and runtime update services.
->>
->> - The VT-d syscore suspend guard does not cover hibernation-only
->>    configurations (e.g., CONFIG_SUSPEND=n, CONFIG_HIBERNATION=y).
->> Addressing
->>    this in a separate thread is planned.
->>
->> - A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a
->> kernel
->>    panic during shutdown. Refining the IOMMU shutdown path in a separate
->>    thread is planned.
->>
->> - Dropping VT-d PMU counters with inconsistent capabilities leaks their
->>    capability arrays. A separate fix patch is planned.
->>
->> - VT-d PMU overflow status may remain pending after unregistration. A
->>    separate patch clears this before the PMU is re-registered.
->>
->> - According to section 2.5 of the Intel TDX Connect Architecture Specification,
->>    certain PCIe Root Port and Root Complex registers are also locked by
->>    TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
->>
-
-Thanks,
-baolu
+Best regards,
+Venkat
