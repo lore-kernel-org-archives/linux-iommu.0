@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904193;
-	b=N0ECYNrbgKCl33rKlEoeNOyhurdv9WY2AwH5Yk+yWMqwX6Fjf1W4TIqxgKenSl8+wExv
-	 whVuv19XSqv4jVisUUPfCMhVO01fYAXBxHjSuh/n/3CbdfMVhGi85O3zBd365/EnRjGXC
-	 WW4ogZf2V+UgmoXnTopWLHuxPcuOseCYCeOGCtqe688TY2arjf4ifyQGFAPXwNaTMVNy+
-	 K6RIb+7dTjbZrUoQbnWdhu3/U7YZDuw4o3GKNM/iPSKcNNXgyVQ5IqZGMBK7k0QWVh+nI
-	 AYhODi/ra8MXv2VuyUUSzdratBGiCACUm6LpSbNbbBNw3kBnI7lpIKzTpqSSBzgyg0w==
+	t=1797904440;
+	b=boSnQmiUiCpqnSCdzzHwaGRqAHq6HDgOie3uZZYu4lwHpkCLGRAEaiGNcwuP+NFll7xS
+	 6UVREGGQhzHlUWT5UdYi0xn5U9+DvNpH5vVROrj9QrR/uEePdOrSc8LYh3Yzp4/K5Y8BK
+	 WEDuF1fnraVKZtcTIySUOFW66LVxk5SLqsYj7jD8KSu4I03AK9nc7VfOMIVMCorRlAGf+
+	 nzSr7cHojoNusrl2/+SxR2m2xT8HEqUUn0vPV/w5JcmK3+WOX7n6hVbadX/HATpAnfC8A
+	 lEfjRXrci1ok+lC1vREKcLJLUlt052TPZ86tYyv4Wx1cLAgI13EPRBh5U7A09/TXQuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904193;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=R0nygtMAm/LT5jrOJMuSjaKuLAfCWzxXABbbkfA/xu4=;
-	b=oN1tpIsAtT/96CEgqj+d0B/ttK/BsGyuCf9jeYuW75s9KrpNE6qDZ/PelVxZArSPK8+6
-	 1iKPzZAM8LS49m/q4fyqIuZYtSqZZu8MdOot41zm261uSA4eIENtMLVbHsAmAfCyYHmbg
-	 lTh38rZKufpXP6WpuEIuErzHMO4J5Kzy7ve/GlqG28YDiv5vjiBKAdJEgWUe+TZq6st4O
-	 nl81CsBr3qnoG9cKWZpQqHetmPGmYam7Qjis0C//IBe1RlahMzp+5+hS446Q7gXWzgBLJ
-	 8USdoFKxDV0XLZCWIDyundf7rAi0nva7BRIXehOB5sijR2LEYpBK1P0zaaBUkL04kNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904440;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=4M/9GQTqA171usx+zegw+660YLTWv2yhIgX+wM2iR34=;
+	b=hJP7WJcExQHLi1AMYdOS0eZGgjhD4KHX9N5voadbzbikrJmIWsVQMndZQXKChLcxiMwj
+	 SvlqBsducHf6G2XJnnNbG72IxSKfqQGlgSfLx7ZQwB/hipcDe/vZwiHlyQfrUpH8d16YP
+	 cjDIG6t26d0OSiUFBMRLE14JugWdIeVHDZnLHHsZDB+e7JuOTRCewBYsY1z9kwxEvmdgj
+	 3eafoJTEvRmoBfx9Zfaw4dEhEMH/MqtF4QMpApD1JfYvQkXHAMJ8heDqP40n7drITsckQ
+	 51L45myG/hHmrnLFV6R9W1/3PnPkffb7jhcn5XPNnVKthWRdsiQX5b6qc8VCL7BeKBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FurP7Bwz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUa9lL1m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F1C606A681;
-	Tue, 22 Dec 2026 01:49:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8827F606A336;
+	Tue, 22 Dec 2026 01:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FurP7Bwz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF71F1F000D9;
-	Tue, 22 Dec 2026 01:49:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUa9lL1m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F1D1F000DC;
+	Tue, 22 Dec 2026 01:54:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904193;
-	bh=R0nygtMAm/LT5jrOJMuSjaKuLAfCWzxXABbbkfA/xu4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=FurP7Bwz96bssb2Rk8kiXPxnrCgtjQ452qqM8gP6dRCMI4moVzDYZ2n6J9Tvdhgvm
-	 fU+DV4Pzv853HM11qcYMCCZNmkmCmPYpcYQnysI7whGg+92wFvkTLLh7/GuEofYQ1y
-	 cvK4wRRMkK0+e3en/wZcaCbk/73FbU7X+u7PeR/ANWOn0OlW1ty+Gji89U2hSRIsrM
-	 oXM+kB7XTE+N0K1v+lxma+MYQ8w+JfU6cW7yd7xnvUSKZViHmp2voIgtkFqjDTVJ1p
-	 cEu0ty387MNTqYpEZLCpQBQzXtJMQKmcRMNGsax65oyhAQ4eN+zBSqao8zIKPys2TR
-	 vpTR/7jJhWvUg==
+	s=k20260515; t=1797904440;
+	bh=4M/9GQTqA171usx+zegw+660YLTWv2yhIgX+wM2iR34=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=fUa9lL1mYDTxB/9ULz6jzWsw53yRGT9r8P3YNoZuC+1PFDjzQhaGQuXBA05tYP/Uy
+	 L1ndw1Epq2ysJQPQ8dA1pDDqDYoEMhnz3I5SheZI9NihazVis56ouV5uoP7mVt3vsA
+	 ngFWPuW29qetJM7IorF1egYtyh8DN0INf6KQC0vqK82OERa5Zzaj6ACyHMG4IHP/up
+	 s/UqE8xqQE0oUSGoABijvOtGOv3AzjglUPalkIYxq/l6yBUz5mJUFqHBzv42Umltbx
+	 LF93Z1EFKfCtuh2z0nYIBDkLNp5JMUlLfC3wIV4/vnCcYY4nUxDiRSOAb5TmbeE13I
+	 3notckD4GwUhw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 54AD23809A0D;
+	Tue, 22 Dec 2026 01:54:00 +0000 (UTC)
+Subject: Re: [GIT PULL] Please pull IOMMUFD subsystem changes
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261221232925.GA401290@nvidia.com>
+References: <20261221232925.GA401290@nvidia.com>
+X-PR-Tracked-List-Id: <kvm.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261221232925.GA401290@nvidia.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git tags/for-linus-iommufd
+X-PR-Tracked-Commit-Id: d12d3eb3f966ae074e5bf9acc104650920ba6811
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 9fc5f7c9f134ac982b8c2257167e808c90afbc49
+Message-Id: <179790443899.532978.10849156342797365363.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 01:53:58 +0000
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, iommu@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Kevin Tian <kevin.tian@intel.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -48,62 +67,16 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 17/18] iommufd: Add APIs to preserve/unpreserve a
- vfio cdev
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- David Woodhouse <dwmw2@infradead.org>, 
- Pranjal Shrivastava <praan@google.com>, Robin Murphy <robin.murphy@arm.com>, 
- Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
- Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- David Matlack <dmatlack@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
- Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261214011648.1324877-18-skhawaja@google.com>
-References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-18-skhawaja@google.com>
-Date: Mon, 21 Dec 2026 20:49:44 -0500
-Message-Id: <179790418428.2593083.1167255007949398970.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=463; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=ViT0LkyFb6owdg++iHSwLfV2xT+NKK8Kje4n6zMF2tg=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKdc7JYf3TT449qDzQ0ueCQf7mBmLzLz46/cg1
- /i07go2D46JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynXOwAKCRC7dyhM23N6
- 3ulBEADD6i2olMJRX0zAhDmgJq1ZXeGxInnL86sXagyZHtZNIAL1jCm/UdpZs/8zr3gGU2kTHW8
- 0eA6tpXeQI3ft+euOwoN2RgJ7YnrfqaPkG5xwwAqaD71UVcb4zjeDU5Nw4TMwc7RDObBmxZH81R
- N9ivPzHJYvCfWeD3WGHSCBb++DOJaurWptuy6jJFyCnyFOQGPcfmUXmrkkvhKmEFs96g657r497
- ATpvdNlq3MorSeL8Jg+EGCQ+FM1DcpEHQ0+E1+ZR6tRm6STrF5YU5S0DQv9dkUttJ+lppLhAA/3
- D0jotePpE9r+x01a0OAQQHSVyl1e3C9KVuItWCqrbswMhSyslRF1CFbJHEEO3qxQf/xQ870yvYw
- tLqG/Sxttrv4ob0HpYkF7W4UmQBRPq4ObqXPx4js4fwOh4ZD8S6k8B8AUo90dNrWZKbp6BTN7u8
- AESORSb01HSMvD8Yjm9UelPKCVws59q27pCv4HeY1Pv35ZPorinPEJxkmtEeP9DZg2LnFpdPIuE
- PTkdszo/3mvsYLl6i7mVS+sOfhoWYKtTJ+dOo35s/S5VP5vcQiKkpm5JCfw53JgeHQCVU1KBFmY
- M3c9GJYWwqHNGeKmASPr2t+feiLapmCJAO+sVKV5fKawPZ6wtuw6tV6kFMAOYoEO+hFlR9+AJae
- 2gCOuEoqADGHMhw==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 14 Dec 2026 01:16:47 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
-> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
-> the APIs exported by the IOMMU core to preserve/unpreserve device.
-> 
-> The LUO token of the preserved iommufd is fetched and returned back to
-> the caller as that can be used during restore to get the restored
-> iommufd.
-> 
-> [...]
+The pull request you sent on Mon, 21 Dec 2026 19:29:25 -0400:
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+> git://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git tags/for-linus-iommufd
+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/9fc5f7c9f134ac982b8c2257167e808c90afbc49
+
+Thank you!
 
 -- 
-Pasha
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
