@@ -1,65 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935450;
-	b=Iayd9L/u/ToXwkEyh4jzhSJ4ZI7iNI4PUw+IZVM6i6OycBuI7k+U/yaupJ3u81a5RYTg
-	 8IuVw0hl2ZxCKhyXTtKZKVetJUMmXgdDFra9ZazrUGK3jKnXXu/xrPhbo6NRu4VzfBaBo
-	 7BjYqgux7U07XQJrz7in9KwvSmWdjfgXgpIZe+GtKIuHOztHZS9ayzxHVSOQRoP7c1so8
-	 TM/DWCikD/JcI858tnfiHdyYGZN1fSKbzmga/Lc4sV0uIMkdwvEom8IrhWeECfOCMEbWY
-	 jRYIzlg9vhZZfcSlcJT/hfmwJHPkh5Zm6qlBM4mDvi9KNWrBs1n7gLsmJRRSYSwlBDA==
+	t=1797935714;
+	b=J0vtCfdkEqiZp0VxI208mCQ5VOZ2c4l+88hocKedHLibfvneyEd+eVFuBKGgSb0Jon1A
+	 8CgteMGramiLBku0kQytumH5ss+p5679E/rg0qfk9y4DpaFE8E7E9aRxvwtpo10b0zbm/
+	 syTzkQ7EvKK80DT8Z0veiVK+mXnvzr1mBNtwoxZ83271Ihy+ne0f0Hxs/38jGfw1CL7VT
+	 49bmWET44S91Whcnh3m8JFoUPQ9Z/h5en3UFwZ8HGAkwWnOC+30C64fRBKfc51OT+ZzIQ
+	 cd08WJ8WYNuWLMih+CitDaJirQT42imxCn6ynnoK84GbHGWDnY7+LCARUw5gK4dcB7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935450;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
-	b=3dM7t2Zwj2JT842NGoe3mPXTWmrr2F7OoTTTVltEAUpQwdMJ7KrFSvnZyxclnvxi+vFd
-	 xQlYwMuY3a5q/rsgNl+igGyvJ6sy9nQOyau3G8vmsS4uVoyzJp+pYZAlfhCbKLdEv+KeG
-	 9SV4sgCvO0Y8j9pxOnhhbQzk8Arj6CKhjafvNrjQBpTnOYeL5uKuT12VTTvlCzMyWWDFS
-	 y375twT7uu0mn9Gk7LM7BvtWgDEg2IvUb2hoUivk6MUOuGsORzvo/PBicL139MZLVyJjV
-	 jIqzCCJ3902WYubtQXkG+pug6lYUxaba5p+2lPBOddN/Xn04SVhdYDmX3M/Z0iDuBuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935714;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=FPlw34GDprIZlhinkWX6HaVzFshExORfiV69msB8psk=;
+	b=q59fDHw8KYiK53uBtlkeCKclKUTIFrvo4kyDyhEytdWDeO91BY9oyAccUTdhBFV5fOD+
+	 Jnn0TKTNCT9pfwMAutQ/XTJ7M75IJF4SroeA9LmTgaKdVtuq+9AWcuM0grnrvCT3s1t1d
+	 0LKIc2cqSLXjbR/IeKEAu8NTgUFQDUAX2R7YuoaUDyfcHw4cC8ECjaq6aWhOfCTMf9WWo
+	 k8wG0TWz9OGTdUtAwtBJeX5W2/SeD1HXCvscYa9AmJOEAohQSgIcok+JO6/qQCe541KyJ
+	 gn7vfcQeB99U6ZZ176FQsMJzmKfmMys0OKQatONRgCp4o+ABkDaFeTpY84vdXeSNvVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUc5LAQV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2811B606A339;
-	Tue, 22 Dec 2026 10:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A804A606A31A;
+	Tue, 22 Dec 2026 10:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8951F000DD;
-	Tue, 22 Dec 2026 10:30:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUc5LAQV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C701F000D9;
+	Tue, 22 Dec 2026 10:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797935449;
-	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XdhJWmV0rXb43r3E+QNE76+u2W8DJTy3CvDDfzCAEmhV5p7N07TR7ct9vbesxu986
-	 innkLerRrmtQwYxy+RTkdfNUX4H7o0LONvEmR3zmVaTeVry2CCUO7+0nCvqts69wdI
-	 Rq9kSLYGsoevtkD2E1ThHN3+8T/U0X9EFDnDJlJ+RMJpe0Ar9tjG+moHBkFFdSvrvL
-	 Lro6aqJXX2bIFXs13D+cTJq3smf4WWJW2K7d0Gg9P3JpPw50FRg+e4zH+4n9AUO0AJ
-	 Mi6UnGKZDB4xGrPruK5iuDjvgGhSXvIjrMs4FGiTtqp08Ikf+DXdVMszqYtVjv2E5x
-	 HjJSVd4TFZlgg==
-Date: Tue, 22 Dec 2026 10:30:42 +0000
-From: Will Deacon <will@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+	s=k20260515; t=1797935714;
+	bh=FPlw34GDprIZlhinkWX6HaVzFshExORfiV69msB8psk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=oUc5LAQVvSZUh4SuCYV32Zs0CSbYB2XCKojgA8U3H4OdBZ4AumlgHsX6yMuaUGKic
+	 e6hc0sIwgR/PhriIILMQl53D11BfVNNc0RdF9bqTdunLCdlAapMapd2DbWverV3zm8
+	 MZ/7NYULJMeGhjC39blp2qVJ/3DOlZHU8JTQdHlFZauBZI+yKnh/IyZgi5W7vg2W6y
+	 lZ8rgfOBwOMIijWB6pryXi34rgepWR0Ubkq3iqChdwtYljAi4jblD/RLqDDzQ+4Wr4
+	 g6fxvRLFG38iS0FnO+JRLqkRtObXBif/eoxh8YRb4I8pfRtEFQu5drAY45W8wD1gY5
+	 6niODsAE21dZQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: linux-coco@lists.linux.dev, Vasily Gorbik <gor@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Val Packett <val@packett.cool>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth
- voting support
-Message-ID: <aypRUlGOmcN63u9-@willie-the-truck>
-References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
- <20261222015853.1089366-1-fabricioakio@gmail.com>
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	x86@kernel.org, dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
+In-Reply-To: <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-5-aneesh.kumar@kernel.org>
+ <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
+ <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
+Date: Tue, 22 Dec 2026 16:04:58 +0530
+Message-ID: <yq5azetxk3hp.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -69,36 +95,52 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222015853.1089366-1-fabricioakio@gmail.com>
+Content-Type: text/plain
 
-On Mon, Dec 21, 2026 at 10:58:42PM -0300, Fabricio Akio wrote:
-> On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
-> > @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
-> >  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
-> >  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
-> >  	.tlb_sync = qcom_smmu_tlb_sync,
-> > +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
-> > +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
-> >  	.context_fault_needs_threaded_irq = true,
-> >  };
-> 
-> In fc543b428340 as applied, and in next-20261221, these two lines are in
-> qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
-> context is the same in both structs, and git apply of this mail on
-> fc543b428340^ puts it in the first one (offset 27, the other hunks 33
-> and 37).
-> 
-> So qcom_smmu_500_impl0_data gets the path in icc_init and
-> qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
-> to test.
+Alexander Gordeev <agordeev@linux.ibm.com> writes:
 
-Thanks, this is probably due to a conflict with the identity domain stuff
-which initially broke the build :(
+> On Mon, Dec 21, 2026 at 08:17:40AM +0100, Christian Borntraeger wrote:
+>> Alexander, Heiko, Vasily,
+>> 
+>> can you take this via the s390 tree standalone?
+>> Catalin is right that we should memset before sharing.
+>> Can you add
+>> 
+>> Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
+>> Cc: stable@vger.kernel.org
+>
+> Added the tags and applied.
+>
+>> Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
+>> > The comment in share() warns that sharing operates on whole pages and
+>> > can expose unintended data to the hypervisor. Memory whose previous
+>> > contents must remain private therefore needs to be cleared before
+>> > uv_set_shared() makes it accessible to the host.
+>> > 
+>> > The common CoCo allocator masks __GFP_ZERO because a private-to-shared
+>> > transition may modify memory contents, and currently clears the
+>> > allocation after sharing. On s390, that ordering could expose previous
+>> > contents before the clear.
+>> > 
+>> > Clear the range in set_memory_decrypted() before calling
+>> > uv_set_shared(). This also establishes the zeroing guarantee that
+>> > subsequent patches will use to remove redundant caller-side clears.
+>
+> The commit message does not entirely pass for a stand-along fix tough.
+> Whether e.g. this wording holds?
+>
+> uv_set_shared() makes a page accessible to the hypervisor with its
+> current contents. dma_direct_alloc() and the dynamic SWIOTLB pools
+> clear the pages only after set_memory_decrypted(), and the atomic DMA 
+> pools do not clear them at all, so the host can read stale guest data.
+> Clear the range in set_memory_decrypted() before sharing it. 
+>
+> @Aneesh?
+>
 
-I also can't test any of this stuff, so I'll have to rely on the Qualcomm
-folks to send a fix for this if it's broken, as it's now in Linus' tree.
-I'm also going to be away until the 4th.
+Looks good. One small nit: allocations from atomic DMA pools are cleared in
+__dma_alloc_from_pool(). This may not be directly relevant to this change, but
+the proposed commit message suggests that atomic DMA pool allocations are not
+cleared at all.
 
-Will
+-aneesh
