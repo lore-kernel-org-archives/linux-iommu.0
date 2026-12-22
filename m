@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903681;
-	b=Ncer9P7/d/keQdgTCP8vDeEgBVbYQeS8unZFYHxKVu4hzGetovPaBqaiUZ5MFEe699YU
-	 kgmi1KPn53YGyv3+sqS6sfI/7YrdAZp3Jlc1EhytCHjDQibv+vNmpdP7zUpxiHd/Z1Cah
-	 vg95+60mYVCwCSSJvcXX5ZbRJDVDQ6QEDW+Kg8SrXK6fnmQ86isTZVda84UXoTPNGijoM
-	 0Mq0VzYmdspXRXuqSBbiiNSOP91cqGgxp/P5sKbOT15vWYja+/hII+a3XFr1LRF9zuh5a
-	 55B4Ee5/n2wEhzIWxe7ZsxglgLVBr5ldk9DrxjPIe8ikk+rQOU5B7HuVbTvLSsnVA0Q==
+	t=1797903683;
+	b=y17YmABLD1IbQBn1jq2Y422HdWlGfpbsTr7BtPLpQsILZSZC4MdjxLfT0hjgWJj+nzj5
+	 pYc0xvNtlldFEtvqtL8isa0crdnahddnsbWwu5FW267yxwLHfxmtvIB/iz4AkC0bUAlsp
+	 ovnnB0NrgnISwgd/jPK9AatT8ERZg2kKAR/OnKN602MKfxY4QrHcN3hs4zusaCWBtGyj4
+	 PF2TyrTyKcsefYSvNw9mKmtNCLNbHyCx+hunNPD1txx/UDFW7jsl3RZu28Izf24zclIE4
+	 VaCb40O5O0u5hSEzBYxMMOxW9tHjGAYaH0PNu8snaoF5hL4LnW8MVzxP23rzTZkj6+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903683;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3Rpo60GPFswZx0dBav0QD6Pn981NVfepdoPts4fqFrw=;
-	b=gV3cQUvPCR+6cWtjkeUdifRT3E3cQRlosLbLLIuWITz4xE8Iju7kcMltb5aBDg6f+J1c
-	 KXOWGcjKcaLnnuijOjtPXQotK69muliFW9uG2+Nxpvyngo+7KlXK9lE4B07BSPFXvAKiP
-	 xx1S6JHdVAOD9zKsRm6L23PkLEwXvF65pR8tsEGsquLCCtBGcPhS+iVeiaRhQOcExMJUm
-	 Z9lOIeLmT6RHT8POZq5iHik3Lja3mVSSenYfY8l6HgijpBypEti890AR/6AOYkdJaFsno
-	 O5Wz+S9E/fj2Ff/Nb6cTDD8Q3M6P4nqxQcwal5a0Olh2GNXECFkAWbActmUy0slQl3Q==
+	bh=Fwt0QmN9Zt+XzjwDWbuSounZxUV8THaJ3XsfDNryADU=;
+	b=clYVXhpc+a6qXFyXl/XIdLQLW76Z6kmm9xmUgRCXlLv/KKMJUTlVN6IU0lhry0TCvjl6
+	 NwImEqupOkFOzkYimBpfPanIw1xjTFPpGptrvl4XKT1i4O/vCXnTY63iXFY+5Kng1SrgO
+	 6MX08juRV7W/BU3yvnTMVi9u8uJ5Re8yG1/LUEk1NVgSCvSmmg0QHsWVVWlNzKd4vYQkG
+	 53fhHdPiubfyJ3/1i3jUA2/3tgfmjOT+ZMSTYYKOmfQQXmcfxNVruHRqw5KruA6PAivL9
+	 tNulviGWtfH9cod/afCkL1avf0PO+n4M026xexBcOHC0+BvG6hUC8Bk7vx97hCZil0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ds/gBsgj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i97bEnXg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3996E606A680;
-	Tue, 22 Dec 2026 01:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EBF606A68A;
+	Tue, 22 Dec 2026 01:41:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds/gBsgj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EF2D1F000D9;
-	Tue, 22 Dec 2026 01:41:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i97bEnXg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB4A1F00AE8;
+	Tue, 22 Dec 2026 01:41:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797903681;
-	bh=3Rpo60GPFswZx0dBav0QD6Pn981NVfepdoPts4fqFrw=;
+	s=k20260515; t=1797903682;
+	bh=Fwt0QmN9Zt+XzjwDWbuSounZxUV8THaJ3XsfDNryADU=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Ds/gBsgjq0M/3Hs73VVXetJAzqAJWPymVJEUPR4l8ACzEsB7AyhJcK4raRXmssvVZ
-	 bJjZIkvWOUg1k7hpTbbokL6du7oPDtJTjBr+J40TFirDXHqkqRHpVTvKzha87q0sbD
-	 W9+oSs9q/O2DYrG7+iFnu2VCGnYl0nEQL5ejId0laswn5mRb/D3ES367Qn11wtMEVV
-	 xisFVZHUIUPlYGNukf551EX6NMmi+Nj7+VbOVBA2yREdvLR5aqXNPpvBDkB7zPnTcW
-	 tIgs74VNHBSAQGUv5+CHlXNS0kOfVZvsWpQ99fbGNnFbe2lBKGWtWG5KRFbP+kgsNX
-	 EIQuNCbVyRXTw==
+	b=i97bEnXglKPguYRD1VmPk4xD6ut2EsEXCiAu7bZLosYsu+tycQVpjtUfUZZflGYqt
+	 5xNz3wVwZ+Me7kv2LyrNkXj8P3jmLLcGc0/BhIWA6Y0r3w8doFglyvLXQHhZzJZfdB
+	 CH8x812vHpgQpxhyxsfSo5ET9vhmmTslpG6hMZUgSAeD2blfkRaGhp7zRwley4OX8b
+	 Zh64qqVX9bVlk9yRTQsSi0MR1P8zO0ZnorkG0Z4BvzBZrB4t38lpl+XRNi3ZkIEccU
+	 VTue3PxJy/ThhutrWAZTQo5VqDWzh1lPqakp2imuW+iQqALPVYCBvRkiffc3ZxgGcC
+	 PjmivSz7n7m/g==
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -51,14 +51,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v9 09/18] iommu: Add APIs to get iommu and device
- restored state
+Subject: Re: [PATCH v9 10/18] iommu/vt-d: Combine disable_dmar_iommu() and
+ free_dmar_iommu()
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Samiullah Khawaja <skhawaja@google.com>
 Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
  Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- David Woodhouse <dwmw2@infradead.org>, 
- Pranjal Shrivastava <praan@google.com>, Robin Murphy <robin.murphy@arm.com>, 
+ David Woodhouse <dwmw2@infradead.org>, Robin Murphy <robin.murphy@arm.com>, 
  Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
  Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
@@ -66,36 +65,43 @@ Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
  Pasha Tatashin <pasha.tatashin@soleen.com>, 
  David Matlack <dmatlack@google.com>, 
  Andrew Morton <akpm@linux-foundation.org>, 
- Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
- Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261214011648.1324877-10-skhawaja@google.com>
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, 
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>, 
+ John Starks <dev@jstarks.net>, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261214011648.1324877-11-skhawaja@google.com>
 References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-10-skhawaja@google.com>
+ <20261214011648.1324877-11-skhawaja@google.com>
 Date: Mon, 21 Dec 2026 20:41:08 -0500
-Message-Id: <179790366836.2593083.4747045775792937761.b4-review@b4>
+Message-Id: <179790366837.2593083.1133627130132140608.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=345; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=ZMQtjwcqbhkuLtgnEDIUbvaiZOWnBcppMXpwidT8VpM=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKdU45FVEgonhLmjSepdw5VK4ybUBUEz93T25/
- nZjo9DG+9WJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynVOAAKCRC7dyhM23N6
- 3iuGEAC4dsAKQggR+QxZVWuj40JMSNGIIHX93HfX53WkIbazzzNRX+XgrUZXrhlIw1ekAE1H9yl
- xD1a73mVv5OLpDgDqaVdnnLi9Um2GDXcV53wG8Kp5kI/S2saoA2iPIfg16vaXDfhBWm6JaizxSN
- +B/7AWB72FhxJwVmxaHITarvHNfDKK5DWJWJqiqIvwXXdGaFZEOu+HvEJ9dBUlTmJa3Q4EdMYhs
- gwg4nx3HRIx7EzklMNMuKZrk23sVxKDG6/boePgfFwPjjNmSNw5kKd73f93WnlJtNGs9OpSI6vd
- 7VwvwyQ7i4wYbwGq8/Do0pSpN63yg0GiNfadLvEbF7IUXRj2AgUbbr7wOJcDG1K8Y5WqShDpP00
- FZLeDDJJAvpTS8+7sSDBP923sMACOqq67Jc014INgy9e5bMB9bn/4awJBd2oB4Xjd7moEqGQ6gO
- hSmxHT5jr22eOmaQqfoLKKR54O0ce920ucc38yAZPrfy1/cWMz2K699TmbSiHeXMH1NF5HO42u0
- bpmVhiErWV8S+p53O7yuwYm3PigcKqqGaSzez4VqGFo3mM5Gqq4GWVo4ZNt/Kyb1Ge/yq2XXPzn
- SwLXnJGc90gvrphB8eFOPBi8euxrE5msr6V6bh0357/0fUOlk09vT7Sgouh9RM3ru5O/Kh7RART
- s/Rp6XCWo1AmlmA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=587; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=D9JFAgsJo6j4wVuBPEweQ8I3dJ1QicDcQxG5h2R0Lqg=;
+ b=kA0DAAoBu3coTNtzet4ByyZiAGsp1Tmih+RX4RXP3XSV9HiRg8emED7/Lk/+0li0ltZxJ0XCd
+ 4kCMwQAAQoAHRYhBEExqpPstG8a8H82Yrt3KEzbc3reBQJrKdU5AAoJELt3KEzbc3reOVMQAKu+
+ L7RZGy3URmR/QR4DXwlX3Xj4nitmtoET/tywRYYHULQHD1EemzsxNMKFeRmesTEjvjIbDqEZOsh
+ oR1Uupp2q9g7Gm1lOGzPDDrEKkm1OI1d4W8FkFpPkOuCEc5YPSjKvMyyWmjF+pd79jxs2uxqF/d
+ OzWvnxHzVyVUCQUO6BC/eD50zBt8DPIFBhND7HLI56K5VRxwh/mCBrG1aAlhoOvg7t4iLVWZkhW
+ LFX8qTnwDbHIJ5wtAQXDvocl+ToddI0hNqBC+r2mLYNpT6yzPiRVMXmixiBrFWmHGMrMVqyrSkj
+ KGKpxapMLRGtUHrs+vn6SN8raUneslxk42/tzbGHE4PO/0/Wa3RguCFt7RD56A87ZmrO06/ksNf
+ D6I6/PgGx1kSOP2G9+eax3Udo3dxKfBUIsKyIK3NVVrsiPPCJ2M5grrqoYUVt4/V4JMIgKaZjsf
+ Vj/Gi1qXAfevctW+5AfnaBMHWGNKaGsGJscwi0W1xjk9SUYOcMrm4L9tFH7EbDyBFS5hSq/FA33
+ 7GAauT84Sy2FV2no5weW6SATYTE/DXJgAMozRXfe8UfN5yOm30FcdakzKNSyB8Ur41WY/bectSA
+ uQRr0Km6f2iRHvZlAout3tSUF1QWXCn5Tj0Se7omKtMmvSZHlvoXKHGSXdVAcwGLSx2yqNqb6O4
+ WK5zV
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 14 Dec 2026 01:16:39 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
-> The restored state of the device, domain and IOMMU needs to be fetched
-> during boot in the next kernel. Add APIs that can be used to fetch the
-> restored state of a device, domain and IOMMU.
+On Mon, 14 Dec 2026 01:16:40 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
+> Every caller of disable_dmar_iommu() immediately follows it with a call
+> to free_dmar_iommu(). Combine the two helpers into release_dmar_iommu()
+> and simplify the teardown and error paths in init_dmars(),
+> intel_iommu_add(), and dmar_iommu_hotplug().
+> 
+> Also drop the early return when
+> WARN_ON(!ida_is_empty(&iommu->domain_ida)) triggers so translation is
+> still disabled before freeing the IOMMU resources.
+> 
+> [...]
 
 Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
