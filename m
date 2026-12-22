@@ -1,126 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913085;
-	b=tEHrZwoegFWTUMTTV2YcT+TUJmfQxgXfI2m6yiayAEucJ2p82kRdwmnOyPXfi80Wpq0/
-	 v3SgQvagM5e54f5Icxz+DUl8rxOwr76qIqi2sCUoKMN+yAKN3Tu2QbtYMTiyM5BO5vPmm
-	 g3OackKqdf7qWgMj9qfp/VZ8e5li4/7EVj5skUdLf2xst6KoXDfbfiX9/JmitUkY7VhQ/
-	 NEpr4I9/AIVrzK2LxgyZs0l6Cb69KZeT74wM4gam02C6OUC+HNDP/SFSuZvSy+BTcCqsO
-	 gBrjs8u8r0iOS/3RVNdsmFKucpzX5vdMCFh0wh9TJsUWTPR4gadWCthFG3PdjDLHtQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913085;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=;
-	b=B5JheY7OmFl9NKVn0NpCDwnVDuYTZGCYNiT4sUQqoyG1A9ah30ZzRC81qtSo9E70AoKm
-	 v8MUE/8i5osycoT7eDdVQkYBmj8wiYVsNuvJTbiYUGhvrzbKmOJNDh+c1noai+QQN7h47
-	 fv3TZJW9FyqJWI6AnBDtURqrqWv95XqKS/SmnlV6Mjd1W0sXx2tS2tOqu1LsZJ1KFvLtK
-	 cbwEoxQvuqy1CX6fs3A0BC5y2Hl1IR2K+YbDqWzpt4su+50QDsbIxi9MZGnYciRmv5owD
-	 7XJXiDekCEIRQnZ9xHTRR5VfBMi6KjetW9nTlZSimTu2h7w3pxqJqpBpUnusLTGioog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797915618;
+	b=u3Yp1J8NS2rTPkQ9ThWoKIVDh2HiRRjfwOayGRY8BufSgLGZq1BtVYcCFv2WF1Lxh/hG
+	 0AvpunWgf3GAFMllsK9JxcLI3KjSs2BViBP1QcG1Yox3826uKVa2DOnyQ5LJLRiApZ7FY
+	 BnEtoxM/HUFOu2M+FE88tCs/oLKavIBPivdfAMWG+pTdD4eoPsylM75JHTvwd9nbTxh+W
+	 sohuZdNVKQlQWcWacx4lXwjCP/BWafr6A1UvEABt17G6moWV2bsposaVSBUGA5jOVqq/y
+	 vSvL8uHgUhvs5OKWcUUH61dMYyzsK+7wR9Bow7NxC3CHQR186hgTUi3UhZDcdcZJIMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915618;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=A2aMdeC4x1W7pqkfEQtJdl+f0LkhQWmihDRl5apg3Pw=;
+	b=siYEZ0CJBIDGAV8cVQyA10ydHxEC7y/jM5218KB9lbY1JnOFH9gphhyHoj04brF/fIiJ
+	 QYE4nK4gMQtT4d4n9KRkcU+YYYUbTHAFafcUy+kGnfIg/yL5v9P2VAKBHDJ8oqfzjbssd
+	 /frjVOt5S9ZPpxe7T0u4e7uNQ/jN7+FoGfhflwcQkxKNm7XVG9EGpS3Vsj6sZshi4+nwx
+	 q+Z2XDNr4J5tTBHcpJLilNbNozk3cvmbI4Kw+SXTaLekDK1lTVmKw2KwAu+auw2NyPa8O
+	 8RWFREdwXPUNjoWRTGJhdc1fAfdMSdFHg6BQBbd3zH7q3TJWIApvmbbafWbW6mh4qqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OlXU4U1R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.51
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010051.outbound.protection.outlook.com [52.101.85.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED51A606A69B
-	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 04:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED51A606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FFC606A333
+	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 05:00:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4FFC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 21F16EC039A
-	for <iommu@lists.linux.dev>; Mon, 21 Dec 2026 23:18:04 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 23:18:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm3; t=1797913084; x=1797999484; bh=mRL85mc4ov
-	piAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=; b=Q9BlCe9npOpHfdVrOkppQxJi6F
-	YnyrabtplzSfTGEakj9QMvoSafsrXOmfhgxOCQtYJLcAqITaorKfXg/QOwcglgjU
-	Y50mA9Whqw7p3qizra9mDn5prhjB61KpfUZIsmk02qSc8j8skJFB+WYD8A485pIs
-	wLcX0hPbrW+ZieVmAIgSZm1VndfKQFQY4uybAH/zpgD2XAlOJKWmACZYmNYaxY0K
-	bnVVuBd0z0LayY+0prwXQIVm/cQqTgGQvfVYOEAbZE0S3EuBw1z+NOhHoZMNZeGZ
-	sZOH/47cRk9fRbalhnmoDRDOdRYZUuX38QTzc/5MCL9OKccDkOuiYdVjM4Dg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797913084; x=1797999484; bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVU
-	nwuIcCJw=; b=Qeof859sXsF7lZ45NASgDBK2Aw3roY/9jLgyHFaG4QMk0Uaoop2
-	hXDE+WneXFXm1JnIGmCbBHU8KE2hEJmwjzj0QFvzkpmC2SUjr7UBApEzbgYLHPuG
-	fF63get49VTUYR6CD+4u42H0fYURUPyaM4+fsVgw5KhFBVtRzqbVglWgbzKg+lK5
-	PSRnOx4ztFsrWUsy/UdFv1l41/MfK6s9yqtrTreeLj25Lw6CYnewOFer+qSXz5Ho
-	7oDFeVfhcN7OkzcGHDjEJexJ03VKhoYWghrQkHoxC/hTKqDaacr0JvzL684Etq73
-	wsXUpsVIU/veHCsc3B16Wa/8PzpzhEqu9Pg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797913084; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:lX7futR5Oww/PiLeFAjbrdPuHjCJ9LxT8SuiOt6kWIL975m
-	JuTpHvK1BuAzXwcQKRwQzgSsRHeIggD2+HbDnkqekb0QCi1xxOmzE7LcH9MYeFP2
-	e3fGptE/QVNYFs3X5AQemyGdO+i2/k0PYyL1FB2aQpvcN6vmm3I3CViNmjpta23V
-	5/b7aKPOufgJyhxemdQ/svQOkn6dIgFP4TEzawGXns32EMvumeo5drSUe2bEqZPz
-	p0kcoTgywIl+0f1yXPANDen4m0tx8RKDQdSqBo2BJ7wMX7gfb8ZuPkWfVfRcN6R8
-	9u5Lhup/AihWwNaT/A0/XXl2dkJPbpHmuoVO+Jw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:nhm3b5wbItr9y/aALWpIEwxfsKWJZtl2y4yjJXaTPUU=:2db+Ma2jtiUrFA34GkYnWg0xKsmqgrtm97V4kn7KG9E=;
-X-ME-Sender: <xms:-_kpa4KyZOXhQ5mguwH-NX8uR1lg14Q1vZw0Hi6KtGSIBGnRJmfLig>
-    <xme:-_kpa9UUmaDMb71TK4nj0rDH9PhKFMIMJOO1rCkpWEQvJSplgIw_RziAyEz6RGEAq
-    chBXvnjet-c7zd4Zo7pzsi8e7cXWmJ8-wvHdCj86unHFxAnOY4J5o1E>
-X-ME-Received: <xmr:-_kpa8HEq_PV8e7JPpID58IcM4aodguaLligv0FMGEoR4pE_NTyXvXfeNqOyxWLuJo3b7QakYuZCPzX8Pp1UwqH85fdM1hR7udymy41L7A>
-X-ME-Proxy-Cause: dmFkZTGLYLrQBEcRnL97q0J8DNyaDEsRX0EFgMWcCs7yCcjgTNzRBFjPQ5923wrk4hrhux
-    LQ/trBoaJSr1i0LYzP9r8VlQfKswax0WynQvGJKNB3aKfv3lfLITXxA3/B6LT5H5Zq5zgH
-    Oef/+ZVEhkF+vQWDL4q33DvMbq+z7SSA2rwY6xWLz3CGXsoaq0yMuiDqdU1RmmDlKGiWzr
-    2fl/LmC8tLyMtmV+/flvkBJ9naGTCpA3EedOXrRh8iYpswg2LXPngbHjuL8MfkB/QLoayv
-    i8xgSclIXAGkNU5/ETnPylRXMCmbEYnqEYLmXcYmqMaCyxiv5sZAoZ8fo+MmOHNePw4+j2
-    vKD4Ur+hLf+liVF+p7enhZ7YvFiNbvOOtpDVLX91+PpADUHxTAKRtQiW8Wt2nmE1muBr0F
-    5u6OjwB5v2bt9ULA7Yoyy/U9GNZwsGwx6oI+vx1pt3W1rUwOZnjkdEw/fPyFolPyDOseTM
-    1vIHq4xtE2ozq2LbJosQ2lCZyq20CoExm55D7zEpvRf6NaRKx5xuKeWBcOrj8R/hrN9+6C
-    1MEp/hp8s+3X7pPqgzTN5+z81GZrNm3OYjE4g3k7ll35B4lSDDAvY5O/FHMfHwrybmJk9D
-    w/snJuLR5t+uCwTxKxO/dhfb+dLztTuOGdpWFtTepFJCABRpQ5ONIU+297BQ
-X-ME-Proxy: <xmx:-_kpa05r8nCxW8mopYzFfW4j3YXozPH_ljTbdZuGff6Z51sAoESS0Q>
-    <xmx:-_kpa6dXA1bzjyXr-v9SR_589ZRoebl0vsDovPvYnuEgmHyH9FzadQ>
-    <xmx:-_kpawncAIG4rfOQNQZlYnRjY1kmlJ8lbQBN6AYzHdieIO4sTKBKAA>
-    <xmx:-_kpa_9WFZy7UOPNh2x2vKaZuMt1ttBsHhTEmNQWnPfoCAAGYiGpvQ>
-    <xmx:_Pkpa9gezGx7CMQDP2SUIqQtuBvTcBPWJjnQk2Hf3Le_0gI9lFzyd3m7>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 23:17:59 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: joro@8bytes.org,
-	will@kernel.org,
-	heiko@sntech.de
-Cc: robin.murphy@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
-Date: Tue, 22 Dec 2026 17:17:31 +1300
-Message-ID: <20261222041731.2543354-1-gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OlXU4U1R
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=genFj1NbyHNURVq1ESFinFs17oedRQT21b8ZfLJsmLGBPCyC+9Jv4p2uiUVSFgK44N3joijqJjdYwacCSGV4t48F68YpqbTdfWlrc0QXeoBurMArV50wJPSmVE8ZpVNrb3+UhNuccp7bdUUQbJR+uRhomSS7KbS5R3hRVhHHNIQTSglsD1TGzsQpH8cxLwm9lJwlVM5acLOPjNTqA8DYviDfu6K2dxoD+THOuj58RLNV+wGMn1whEM1E4tZucuAFs6PcqGJFd7zhwppIKKkc+CiALrWa4iWTQLkV2asBGzN3MZOr87WzWyZjHSM0w5dGLQS24QAjMCIDKOg+AWa00g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=A2aMdeC4x1W7pqkfEQtJdl+f0LkhQWmihDRl5apg3Pw=;
+ b=vU9D7p/nFzO9n0P22uRX+GvdPZhqH7L2kBWkCtaQku8VAkNcbo6gC9UDEqKaAjRp2GXyXfJa/lq0zmYkdWol/HjuJhznxe8L8VYtAVEgFRSdPuwTcWgEsHDZEwV2c68Pop7jYza8c6p/qgNAldJH9/2aFj8slT/HftDfZxFUSCnvAqJbUDcS7OqE7NvV6PFnnR9pEZo6lJBSqMATpjnZ9A5OxlNaaruxBKNsmwlGrWR4YIJCd13OBAPMm7pzZNbit5bIfRw1dWHpnEfT1xdxkrEhc5nLCVHlInG7FVWZb/zud6HPF5koUqgEgid0pxwsaGGZjMAHhI8kc60BkyV2CQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=A2aMdeC4x1W7pqkfEQtJdl+f0LkhQWmihDRl5apg3Pw=;
+ b=OlXU4U1RskIWI7BEW6Ta0VE/WIURoobRvfRY9zOzTsaM2q0cKjJZALJQl+IRtaG8alSXkX9Y+9V586UVVfOs2C8/lrmbfBBGQ6c1YxJRbGadqZuw8xZLaaMvplkvsJVXI2S+FX0hheF1I1nMnGucL/NRr1Q+K3il24hHm5xU11Q=
+Received: from SJ0PR03CA0174.namprd03.prod.outlook.com (2603:10b6:a03:338::29)
+ by SJ2PR12MB8183.namprd12.prod.outlook.com (2603:10b6:a03:4f4::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Tue, 22 Dec
+ 2026 05:00:12 +0000
+Received: from SJ1PEPF000037AB.namprd03.prod.outlook.com
+ (2603:10b6:a03:338:cafe::49) by SJ0PR03CA0174.outlook.office365.com
+ (2603:10b6:a03:338::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 22 Dec 2026 05:00:12 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ SJ1PEPF000037AB.mail.protection.outlook.com (10.167.244.185) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 05:00:12 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 23:00:09 -0600
+Received: from amd.com (10.180.168.240) by Satlexmb09.amd.com (10.181.42.218)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 23:00:07 -0600
+Date: Tue, 22 Dec 2026 05:00:04 +0000
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+CC: <vasant.hegde@amd.com>, <iommu@lists.linux.dev>, <joro@8bytes.org>,
+	<linux-kernel@vger.kernel.org>, <robin.murphy@arm.com>,
+	<suravee.suthikulpanit@amd.com>, <will@kernel.org>
+Subject: Re: [PATCH v2] iommu/amd: Wait for the log to halt before restarting
+ it
+Message-ID: <qlha626soutja3sivvtpvdtxxypysdkuydfyitwnmozjrven4r@r3jltgtx56lq>
+References: <b9244e37-3f0b-4dad-ad65-63fb4911d6e6@amd.com>
+ <20261218154728.1309975-1-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -130,83 +110,146 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261218154728.1309975-1-guanghuifeng@linux.alibaba.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AB:EE_|SJ2PR12MB8183:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8759a39d-966d-4700-6676-08df5fe875bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|56012099006|11063799006|4143699003|5023799004|6133799003|18002099003|22082099003|261021121427099003|261021123027099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	yg4aNRgNeKSIZUQZarWo8iXX/MwLnFtUNqffe1Q2KU4GzZ+RQ8hunYjV+DDQIGc/LxG6cZ/mdRk+dR5SgGOY6tovqYrVF9q/dlwjD4tP5lyQrFWAkyy6L+wFGvSPa7ujYveTQvIMLbpb9SWlYL8dkCc7KNDKvsEH0+3wqaa1jMBPJY4Fam4/ZG0ijsLrkhFH7SxTh46I53rPlyjMFuNZRKKw8SWLC//KLZYDQdSH7VK+ohRXbtT71Vm4utmi4XD2OlAL9LIargmbH/c27pW0nT5rYa2N7M+TohornXuHGOZtHe5zcNWUMLRMnmF2IzQxELjORbDfMAsqkONBocD3T8euBZqInXmRFFAybAVe1lnORUDbdWDGCG0OYYCpkEr0l2CypbKNDAfv+pnCPYxLqqa6BCVpxnjgd2J1ki8wb3IlPi9Bc3JX44QyHOFAvwqYNH3ZE9VzfLOhbgIEnmP4qWqzAsie7DdU2+IdNdDEQ2ikIMnDHdDSjnkcHefLQhF0Px66r0ZtwiT/0lBNeOVBLcBniXUxz2qDs63Frv1n4aRwpB6zSv5CgVXWbiLYFfiVbypTp3F7AqeSwH7lTYiazJ/7LV4VxFNRY39A0vAlVEw7QrRIdQ9yKMfBCE/OAxOryeLJ3OcuTmd/6LbtPTziTeksiIHKqzOT1DZJid/GZrdUqciC8r6ZOD5/MjjmyygtbkLco/+wSE4JdtHY8aP+CA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(4143699003)(5023799004)(6133799003)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	HKahqQSkj8b3Rly7f7M7lUA3g1JQ7ciT/bMMWkwwjxNkYxZCpgV1hUAwahvs2T3uJtv2qD7ApCzuWKjUl2Ak2NlGcVKIdS307hMc6HtlvX/ZBeIJQPVvuw+PVAT0WdajCCQ/fzOEgazUXDFN0qnAmMN1LusUsrOmjXk0ftfJIX9lbK+Z8a0SqhFiDtWXEup/BB95a+H4LftoAVLjD0CPWfyH35JJ+ElzVR9ys+CL8YRseV9UFdMVBd8sK5BCcbT9dlNfWXrJXwMZ/4l9GJ7rRT3wqHRwPk2CgAOwKFHGD41+dUJTnP0OKlcaMLpGRsvsQpEF15oWjKxVUygB3S9xN6dcQ54+kUZGOxkiDxgC0qIvLf3um8mruTqGGadbrNMp6tZW6LcgFJMzoEEfL+TUnWr5FWW8VsRmEHMnq6STElsgWkbQ9xn+gxTh5iEeLabQ
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 05:00:12.1590
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8759a39d-966d-4700-6676-08df5fe875bd
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037AB.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8183
 
-The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
-clocks: aclk, iface and the two CBUF clocks. Without any one of them the
-IOMMU reset fails and the NPU does not probe.
+On Fri, Dec 18, 2026 at 11:47:28PM +0800, Guanghui Feng wrote:
+> amd_iommu_restart_log() samples the status register once and returns
+> early if the Run bit is still set, while the spec's log restart
+> procedures prescribe "Wait until ...Run=0b ... as circumstances
+> allow" before the log registers are modified.  The Run-bit
+> descriptions (MMIO Offset 2020h) explicitly allow Run=1 while
+> overflow is set ("even when EventLogRun = 1b", likewise for PPRLogRun
+> and GALogRun).  If the single read sees Run=1 while the hardware is
+> still completing in-flight entries, the early return skips the whole
+> restart sequence: amd_iommu_handle_irq() has already cleared the
+> overflow bit, and GALOverflow raises no interrupt of its own, so
+> nothing re-enters the handler.  The early return can thus skip the
+> restart in that window, silently; for the GA log this loses wakeup
+> notifications for non-running vCPUs on that IOMMU.
+> 
+> Replace the single read with readl_poll_timeout_atomic() busy-waiting
+> for the Run bit to clear (10us poll interval, dedicated 100ms timeout
+> MMIO_LOG_RESTART_TIMEOUT), matching the Run-bit polling idiom used
+> when enabling the GA log and when disabling it for kdump, and safe
+> in atomic contexts.  In the common case Run is already clear and the
+> first read returns immediately, so the fast path is unchanged.  On
+> timeout, warn once and log a rate-limited error, then return without
+> touching the log registers.  The helper is shared by the Event, GA
+> and PPR overflow handlers, so this covers all three logs.
 
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
----
-This was patch 3/8 of v18 of the RK3576 NPU series. Heiko suggested
-sending it on its own. It is unchanged since v18:
-https://lore.kernel.org/all/f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com/
+This patch does not cover PPR, please check
 
- .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+fcb19734fd3c ("iommu/amd: Discard partial page requests when the PPR
+log overflows")
 
-diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-index 6ce41d11ff5e..e40c9ac2b463 100644
---- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-+++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-@@ -26,6 +26,7 @@ properties:
-       - items:
-           - enum:
-               - rockchip,rk3576-iommu
-+              - rockchip,rk3576-npu-iommu
-               - rockchip,rk3588-iommu
-           - const: rockchip,rk3568-iommu
- 
-@@ -42,14 +43,20 @@ properties:
-     minItems: 1
- 
-   clocks:
-+    minItems: 2
-     items:
-       - description: Core clock
-       - description: Interface clock
-+      - description: Convolution buffer core clock
-+      - description: Convolution buffer interface clock
- 
-   clock-names:
-+    minItems: 2
-     items:
-       - const: aclk
-       - const: iface
-+      - const: aclk_cbuf
-+      - const: hclk_cbuf
- 
-   "#iommu-cells":
-     const: 0
-@@ -72,6 +79,25 @@ required:
-   - clock-names
-   - "#iommu-cells"
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: rockchip,rk3576-npu-iommu
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+        clock-names:
-+          minItems: 4
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+
- additionalProperties: false
- 
- examples:
+> 
+> Fixes: 386ae59bd7db ("iommu/amd: Generalize log overflow handling")
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
--- 
-2.43.0
+Fixes should be
 
+Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
+
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> ---
+> v2:
+> - Use a dedicated 100ms timeout (MMIO_LOG_RESTART_TIMEOUT) instead of
+>   reusing MMIO_STATUS_TIMEOUT (2s), which the existing GA enable and
+>   kdump loops use as an iteration count (Vasant).
+> - Drop the spec section numbers from the code comment (Vasant).
+> - Clarify the commit message: the Run-bit descriptions allow Run=1
+>   while overflow is set, the restart procedures prescribe a wait
+>   rather than a single sample, and the early return can skip the
+>   restart silently in the in-flight window (Vasant).
+> 
+>  drivers/iommu/amd/init.c | 21 +++++++++++++++++++--
+>  1 file changed, 19 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+> index 58f63298493b..57a751d0ab4e 100644
+> --- a/drivers/iommu/amd/init.c
+> +++ b/drivers/iommu/amd/init.c
+> @@ -782,6 +782,9 @@ static int __init alloc_command_buffer(struct amd_iommu *iommu)
+>  	return iommu->cmd_buf ? 0 : -ENOMEM;
+>  }
+>  
+> +/* Timeout for waiting for the log to halt before restarting it (100ms). */
+> +#define MMIO_LOG_RESTART_TIMEOUT (100 * USEC_PER_MSEC)
+> +
+>  /*
+>   * Interrupt handler has processed all pending events and adjusted head
+>   * and tail pointer. Reset overflow mask and restart logging again.
+> @@ -791,10 +794,24 @@ void amd_iommu_restart_log(struct amd_iommu *iommu, const char *evt_type,
+>  			   u32 status_run_mask, u32 status_overflow_mask)
+>  {
+>  	u32 status;
+> +	int ret;
+>  
+> -	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
+> -	if (status & status_run_mask)
+> +	/*
+> +	 * The IOMMU spec's log restart procedures require the Run bit to
+> +	 * be clear before the log registers can be modified safely;
+> +	 * changing the log base or length while Run is set leaves the
+> +	 * IOMMU behaviour undefined.  A single read may still see Run set
+> +	 * while the hardware completes in-flight entries, so wait for it
+> +	 * to clear instead of sampling once.
+> +	 */
+> +	ret = readl_poll_timeout_atomic(iommu->mmio_base + MMIO_STATUS_OFFSET, status,
+> +					!(status & status_run_mask), 10, MMIO_LOG_RESTART_TIMEOUT);
+
+The callers run in threaded IRQ context, so this path can sleep.
+Please use the non-atomic.
+
+> +	if (ret) {
+> +		WARN_ON_ONCE(1);
+> +		pr_err_ratelimited("IOMMU (ivhd%d) %s log failed to halt\n",
+> +				   iommu->index, evt_type);
+>  		return;
+
+Here why WARN_ON + pr_err? IMO pr_err is enough for hardware errors.
+
+and
+
+The overflow bit is already cleared at this point, so on timeout the
+log still stays halted, same as today. So the patch does not change
+the outcome.
+
+-Ankit
+
+> +	}
+>  
+>  	pr_info_ratelimited("IOMMU %s log restarting\n", evt_type);
+>  
+> 
+> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+> -- 
+> 2.43.7
+> 
