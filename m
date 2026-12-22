@@ -1,68 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905239;
-	b=ZokwvgYoMtZl+Di+zS7XhEcwDZ5eyvKWya1WspImAxjKY4j7D8lwVePog3yrLHyR8PMq
-	 usBR7ZMnYUTVuOrihXF380ekCRc7w4K24AVpLrJB8osqnmxzkITGNvcEdfG/4Eg9DXx29
-	 QsPk/x8KZsqO7aLqVgwqFovOrxbBGzmxuHkLMADEOmNhmVhy55JNU7qe+lMg7LKlmqSWY
-	 wAmKBZ1Jrz0Se/b1x3EmNZKtTkUTmzqvHiABkTc6nc4ZTqus/73Odfp0Pst4Q2hhGTXCK
-	 RzqEHZZKa4G0eVqkhnzYy/hP/y/BtBfFmmHdX6NyfBHQtUyhaAfz0Sd/eYei+ztMAag==
+	t=1797906348;
+	b=zjVVr7QR867zTPhEUJkQFBC7AVF4YD1xnZXeQpOZN5Gv8ork8Zqpp33NVN3iCG00fJLh
+	 ZsYxft/WTzg24w5FW8p5Y24QKIOFVWPapOmQ+gstAL2+7sqnMgURcLH6CrB8Tm9rF+P0i
+	 FlggOLzEVPmQo1QwvhfsqUeex4AnXf3JDWilRv7j9Zl3EOj7KPm3U63xtrqSGG/tGrGUg
+	 yBN7QJd4EWBafI1GTP4w6S5jwubzHorXRFAG4gg9qUh3wTsmaKAL7XxliMK9NpjMMoJjz
+	 bspvi/LmkvvNKWncvyqtgAHlqQZy4ERbuV2rDxdIMS4D97pF/ejSRDqBkvV+Y+DWNOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905239;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vhU43FLe5Zu/sQFintYEFwey3qgJt7szTFsCG74T8yc=;
-	b=q7+uWNChbXQk9nclQHWMoe7buBxpttXYxYQVgSWJ2zSPsuSP2WGLX2mEj2J2/bOkiPug
-	 aOcR2YugIxjUfV1ndb6IgSUD+1m85FizKAeKjFMH2rpuoWmTkOY7PUJ9praagNrqkP0fW
-	 sH8pP3fkg1m/krBIjHtC+H0YN0kRAQVpSq+0oBaj6+H/FU3ky6upIKT4lUkZNpRr0/wGi
-	 k9veAqHHjSGowV59GVOLguL49FTm9IGjKjKgZwqxSuVze/wXP1Fh9Mhb1dp2s63QzPsxF
-	 3Jo42F6+lxSig93IRa2xNQWnj1BAsi2chAtr0morHYMBDOJyZIeYKlM/0XVM59J2BCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906348;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eQuZjwpICc9L3m9k9ni+jKqHp978+Mq01ERKmUdoA0o=;
+	b=lunyCLoznV/05+0I6G83Y6c/onNdQKx2Kb+XCb4Ruyac/FhN/PdVdvAxfz/Xa7xvQtO9
+	 /AqhQjlfaXUg3HftBLD/9M+nLuf6VMtY64H+vkRF1/YeiziMz7t5xb3F7Ctr77q25z6fB
+	 AVnb0ZoSEB5hThaE06XtXNjhSKUF2ShJHOWGMInNVU0qRc/DfKwSl6lur5MmAKLonvv4p
+	 ChAtAhNUB3mWZie23LPNwsc9Rr8GbG/TFkhs9qJWT2Cz8J7cxVBrwTnauSyreDOJ5o64O
+	 dMrxew+672Dh+VKkuXJGXKu+k2jmGTL/xRuUcNuiYar0XyeI9aZCcrZNb7MX9w4eFcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfcPKPNJ;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tbSFVvMd;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C10A606A31A;
-	Tue, 22 Dec 2026 02:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C10A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D87606A68B;
+	Tue, 22 Dec 2026 02:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0D87606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfcPKPNJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797905239; x=1829441239;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=vhU43FLe5Zu/sQFintYEFwey3qgJt7szTFsCG74T8yc=;
-  b=EfcPKPNJJR7u/uJnP6jmXrALQMoFppIDrh/k6u4OGNpAhztjx+LE/3iW
-   JgteKWigQ/aMdr1zpGhF6enpDXpmYMcXBqFSqaVIsLnfREfbg2QpkY+y/
-   jNLmW0Mo7sFy5kawgKAm/8ehfXNjr0wq92JtiHX7JJGHRjPjSYu2OP4Bs
-   5UQc4GoTBwGWpIcNEWF5t7seVeriIPnj95MOyc9ofAmr0Ip6aDvx3YspG
-   2nK7nCcGcNXxt7DoIVaIhRjBAFP/iLvrQ4Jtid70IuJSHAMklgrp7R/Af
-   btculI5RyvAApL7xzM896QvntpiGOeN/Hv5YH/E2bcKLxyPa407haqIf3
-   A==;
-X-CSE-ConnectionGUID: K7JSyrnOTx2/SGVco9t6eQ==
-X-CSE-MsgGUID: /JOPmZgfRjCgwHZsWscWaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7006319"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7006319"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:07:18 -0800
-X-CSE-ConnectionGUID: RDmoKP3eQdWYb7146z7A6g==
-X-CSE-MsgGUID: 8ic+5oM5SSK74/aPUmCudw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18959791"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:07:12 -0800
-Message-ID: <fbc2dc00-ff1d-4a8e-86c4-a4be987bd1e4@linux.intel.com>
-Date: Tue, 22 Dec 2026 10:07:10 +0800
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tbSFVvMd
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797906344; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=eQuZjwpICc9L3m9k9ni+jKqHp978+Mq01ERKmUdoA0o=;
+	b=tbSFVvMdFtz8+Qy5yvW/S1Eeby9wAvwqY9aL4Ax2zhtqG0w4K74z+oskJVbv0AU37a9QUJxiUqvwLzzTtHXBkw6wJYErHXcQiN8Wss1MS0IyNXod6NfgNlgBatQr9atd4QL+7FdK6LAmZB8QbdyfAGFZvR+sOlMaY9NthdovHZ8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R381e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=19;SR=0;TI=SMTPD_---0XI0dMgT_1797906338;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XI0dMgT_1797906338 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 10:25:43 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Cc: bhelgaas@google.com,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	nicolinc@nvidia.com,
+	kevin.tian@intel.com,
+	jgg@ziepe.ca,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	boqun@kernel.org,
+	longman@redhat.com,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v2 1/2] PCI: Block IOMMU activity during slot and bus resets
+Date: Tue, 22 Dec 2026 10:25:23 +0800
+Message-ID: <c3e6c556cc881fed77b4867a05298f80d18ed911.1797906038.git.jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797906038.git.jiangtianfeng@linux.alibaba.com>
+References: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com> <cover.1797906038.git.jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,172 +77,390 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Hansen, Dave"
- <dave.hansen@intel.com>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "robin.murphy@arm.com" <robin.murphy@arm.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
- "mingo@redhat.com" <mingo@redhat.com>, "kas@kernel.org" <kas@kernel.org>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
- "will@kernel.org" <will@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "Gao, Chao" <chao.gao@intel.com>,
- "bp@alien8.de" <bp@alien8.de>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
- "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Xu Yilun <yilun.xu@linux.intel.com>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
- <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/19/2026 1:57 AM, Xu Yilun wrote:
-> On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
->> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
->>>>
->>>> So struct tdx_iommu_mt_param can be broken up into two registers that point
->>>> at
->>>> different page array lists.
->>>
->>> Compared to "x pages of 4K", does "x pages of order y" have much use
->>> cases?
->>
->> It was intended to address this tdx_iommu_mt_param, where the length is encoded
->> the page list elements. Basically it can cover the case of passing larger
->> physically contiguous chunks of variable length.
->>
->>>   At least the kernel doesn't have helpers of this kind. So I doubt
->>> if we really need to define an ABI like that.
->>>
->>> TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
->>> the starter, can we just use 2 registers, instead of one register pointing
->>> to one container page?  something like:
->>>
->>> 	rdx:	invalidation queue,		a page of order y
->>> 	r8:	invalidation queue metadata,	a page of order y
->>> 	r9:	other IOMMU metadata,		HPA_LIST_INFO
->>
->> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
->> might be worth making it flexible. Or at least mark some bits reserved so we
->> could make it flexible in the future.
-> 
-> OK. I think we can extend the HPA_LIST_ENTRY. Define some
-> now-reserved0-bits to indicate the page order, so that it is a superset
-> of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
-> 
-> The IOMMU_MT is already heading this way, but it defines the bits as
-> "number pages", not page-order:
-> 
-> 	HPA and size of the 1st contiguous buffer page:
-> 	Bits 0-11: NUM_PAGES
-> 	Bits 12-N: HPA
-> 
-> Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-> make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-> could use HPA_LIST_INFO as the argument too.
+Slot and bus resets can reset several functions and subordinate buses.
+Each function can have IOMMU state, but the reset core saved and restored
+configuration without blocking IOMMU activity across the physical reset.
+That leaves a window in which DMA, ATS or PASID activity can use state
+that is being reset.
 
-Agreed. That requires some small tweaks to the current HPA_LIST support:
-moving struct tdx_hpa_list into asm/tdx.h so that users outside the TDX
-core can build such lists, and adding tdx_hpa_list_entry() to encode an
-entry with its page order.
+Prepare each affected device after saving its configuration and before
+the physical reset. Restore configuration first, then unblock IOMMU
+activity, and only then call the driver reset_done callback. Walk parent
+devices before children so that bridge state is usable before
+subordinate-device recovery. If preparation fails, restore every saved
+device but unblock only those devices whose preparation succeeded.
 
-What do you think of the following change?
+Hold the rescan/remove lock across topology inspection, preparation,
+reset and restoration so that device removal cannot change the reset
+scope. Recognize callers that already hold the lock to avoid recursive
+acquisition, and establish rescan/remove locking before pciehp reset_lock
+waiting. For multi-slot bridges, precheck every slot before resetting any
+of them.
 
-diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-index 69ad796d13b3..c0b80bedd63b 100644
---- a/arch/x86/include/asm/tdx.h
-+++ b/arch/x86/include/asm/tdx.h
-@@ -163,6 +163,25 @@ struct tdx_td {
-  	int tdcx_nr_pages;
-  };
+Check virtual buses so they cannot be missed. This series does not
+recover enabled SR-IOV configurations: VFs and PFs with enabled VFs are
+rejected with -EOPNOTSUPP before any physical reset. The AER
+pci_bus_error_reset() path uses PCI_RESET_NO_RESTORE and is unchanged.
 
-+#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
-+#define TDX_HPA_LIST_ENTRY_ORDER	GENMASK_U64(4, 0)
-+
-+/*
-+ * TDX module in-memory ABI to specify the memory being added to the TDX
-+ * module. An array of HPAs, each element points to a naturally aligned
-+ * chunk of 2^order 4K pages, with the order in the low bits.
-+ */
-+struct tdx_hpa_list {
-+	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
-+};
-+
-+static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
-+
-+static inline u64 tdx_hpa_list_entry(phys_addr_t pa, unsigned int order)
+Qoder assisted with source analysis, implementation and validation.
+The human submitter is responsible for reviewing and signing the change.
+
+Fixes: f5b16b802174 ("PCI: Suspend iommu function prior to resetting a device")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/pci/hotplug/pciehp_pci.c |  12 ++-
+ drivers/pci/pci.c                | 156 +++++++++++++++++++++++++++----
+ kernel/locking/rtmutex_api.c     |   8 ++
+ 3 files changed, 155 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
+index 65e50bee1a8c..9f42cb219150 100644
+--- a/drivers/pci/hotplug/pciehp_pci.c
++++ b/drivers/pci/hotplug/pciehp_pci.c
+@@ -21,6 +21,14 @@
+ #include "../pci.h"
+ #include "pciehp.h"
+ 
++static void pciehp_lock_rescan_remove(struct controller *ctrl)
 +{
-+	return pa | (order & TDX_HPA_LIST_ENTRY_ORDER);
++	/* Establish rescan_remove -> reset_lock ordering before waiting. */
++	up_read(&ctrl->reset_lock);
++	pci_lock_rescan_remove();
++	down_read_nested(&ctrl->reset_lock, ctrl->depth);
 +}
 +
-  #define TDX_IOMMU_MT_IQ_NR	2
-  #define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - 
-TDX_IOMMU_MT_IQ_NR)
-
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 293a37041373..a55709015921 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -1218,28 +1218,16 @@ static __init int init_tdmrs(struct 
-tdmr_info_list *tdmr_list)
-  	return 0;
-  }
-
--#define TDX_HPA_LIST_MAX_NR_PAGES	(PAGE_SIZE / sizeof(u64))
+ /**
+  * pciehp_configure_device() - enumerate PCI devices below a hotplug bridge
+  * @ctrl: PCIe hotplug controller
+@@ -36,7 +44,7 @@ int pciehp_configure_device(struct controller *ctrl)
+ 	struct pci_bus *parent = bridge->subordinate;
+ 	int num, ret = 0;
+ 
+-	pci_lock_rescan_remove();
++	pciehp_lock_rescan_remove(ctrl);
+ 
+ 	dev = pci_get_slot(parent, PCI_DEVFN(0, 0));
+ 	if (dev) {
+@@ -104,7 +112,7 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
+ 	if (!presence)
+ 		pci_walk_bus(parent, pci_dev_set_disconnected, NULL);
+ 
+-	pci_lock_rescan_remove();
++	pciehp_lock_rescan_remove(ctrl);
+ 
+ 	/*
+ 	 * Stopping an SR-IOV PF device removes all the associated VFs,
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8144..f376e4eab66e 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -5168,12 +5168,14 @@ static void pci_dev_save_and_disable(struct pci_dev *dev)
+ 	pci_write_config_word(dev, PCI_COMMAND, PCI_COMMAND_INTX_DISABLE);
+ }
+ 
+-static void pci_dev_restore(struct pci_dev *dev)
++static void pci_dev_restore(struct pci_dev *dev, bool do_iommu)
+ {
+ 	const struct pci_error_handlers *err_handler =
+ 			dev->driver ? dev->driver->err_handler : NULL;
+ 
+ 	pci_restore_state(dev);
++	if (do_iommu)
++		pci_dev_reset_iommu_done(dev);
+ 
+ 	/*
+ 	 * dev->driver->err_handler->reset_done() is protected against
+@@ -5325,7 +5327,7 @@ int pci_reset_function(struct pci_dev *dev)
+ 
+ 	rc = __pci_reset_function_locked(dev);
+ 
+-	pci_dev_restore(dev);
++	pci_dev_restore(dev, false);
+ 	pci_dev_unlock(dev);
+ 
+ 	if (bridge)
+@@ -5367,7 +5369,7 @@ int pci_reset_function_locked(struct pci_dev *dev)
+ 
+ 	rc = __pci_reset_function_locked(dev);
+ 
+-	pci_dev_restore(dev);
++	pci_dev_restore(dev, false);
+ 
+ 	return rc;
+ }
+@@ -5391,7 +5393,7 @@ int pci_try_reset_function(struct pci_dev *dev)
+ 
+ 	pci_dev_save_and_disable(dev);
+ 	rc = __pci_reset_function_locked(dev);
+-	pci_dev_restore(dev);
++	pci_dev_restore(dev, false);
+ 	pci_dev_unlock(dev);
+ 
+ 	return rc;
+@@ -5565,15 +5567,18 @@ static void pci_bus_save_and_disable_locked(struct pci_bus *bus)
+  * for the entire tree.  Parent bridges need to be restored before we can
+  * get to subordinate devices.
+  */
+-static void pci_bus_restore_locked(struct pci_bus *bus)
++static void pci_bus_restore_locked(struct pci_bus *bus, struct pci_dev *last,
++				   bool *do_iommu)
+ {
+ 	struct pci_dev *dev;
+ 
+ 	list_for_each_entry(dev, &bus->devices, bus_list) {
+-		pci_dev_restore(dev);
++		pci_dev_restore(dev, *do_iommu);
++		if (dev == last)
++			*do_iommu = false;
+ 		if (dev->subordinate) {
+ 			pci_bridge_wait_for_secondary_bus(dev, "bus reset");
+-			pci_bus_restore_locked(dev->subordinate);
++			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
+ 		}
+ 	}
+ }
+@@ -5600,21 +5605,78 @@ static void pci_slot_save_and_disable_locked(struct pci_slot *slot)
+  * for the entire tree.  Parent bridges need to be restored before we can
+  * get to subordinate devices.
+  */
+-static void pci_slot_restore_locked(struct pci_slot *slot)
++static void pci_slot_restore_locked(struct pci_slot *slot,
++				    struct pci_dev *last, bool *do_iommu)
+ {
+ 	struct pci_dev *dev;
+ 
+ 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
+ 		if (!dev->slot || dev->slot != slot)
+ 			continue;
+-		pci_dev_restore(dev);
++		pci_dev_restore(dev, *do_iommu);
++		if (dev == last)
++			*do_iommu = false;
+ 		if (dev->subordinate) {
+ 			pci_bridge_wait_for_secondary_bus(dev, "slot reset");
+-			pci_bus_restore_locked(dev->subordinate);
++			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
+ 		}
+ 	}
+ }
+ 
++static bool pci_bus_reset_iommu_supported(struct pci_bus *bus,
++					  struct pci_slot *slot)
++{
++	struct pci_bus *child;
++	struct pci_dev *dev;
++
++	lockdep_assert_held(&pci_rescan_remove_lock);
++	list_for_each_entry(child, &bus->children, node) {
++		if (child->self)
++			continue;
++		if (!slot)
++			return false;
++		list_for_each_entry(dev, &child->devices, bus_list) {
++			if (pci_physfn(dev)->slot == slot)
++				return false;
++		}
++	}
++	list_for_each_entry(dev, &bus->devices, bus_list) {
++		if (slot && dev->slot != slot)
++			continue;
++		if (dev->is_virtfn || pci_num_vf(dev))
++			return false;
++		if (dev->subordinate &&
++		    !pci_bus_reset_iommu_supported(dev->subordinate, NULL))
++			return false;
++	}
++	return true;
++}
++
++static int pci_bus_reset_iommu_prepare(struct pci_bus *bus,
++				       struct pci_slot *slot,
++				       struct pci_dev **last)
++{
++	struct pci_dev *dev;
++	int rc;
++
++	lockdep_assert_held(&pci_rescan_remove_lock);
++	list_for_each_entry(dev, &bus->devices, bus_list) {
++		if (slot && dev->slot != slot)
++			continue;
++		rc = pci_dev_reset_iommu_prepare(dev);
++		if (rc)
++			return rc;
++		*last = dev;
++		if (dev->subordinate) {
++			rc = pci_bus_reset_iommu_prepare(dev->subordinate,
++							 NULL, last);
++			if (rc)
++				return rc;
++		}
++	}
++	return 0;
++}
++
+ static int pci_slot_reset(struct pci_slot *slot, bool probe)
+ {
+ 	int rc;
+@@ -5664,17 +5726,27 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
+  */
+ static int pci_try_reset_slot(struct pci_slot *slot)
+ {
++	struct pci_dev *last = NULL;
++	bool do_iommu;
+ 	int rc;
+ 
++	lockdep_assert_held(&pci_rescan_remove_lock);
++	if (!pci_bus_reset_iommu_supported(slot->bus, slot))
++		return -EOPNOTSUPP;
+ 	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
+ 	if (rc)
+ 		return rc;
+ 
+ 	if (pci_slot_trylock(slot)) {
+ 		pci_slot_save_and_disable_locked(slot);
+-		might_sleep();
+-		rc = pci_reset_hotplug_slot(slot->hotplug, PCI_RESET_DO_RESET);
+-		pci_slot_restore_locked(slot);
++		rc = pci_bus_reset_iommu_prepare(slot->bus, slot, &last);
++		do_iommu = last;
++		if (!rc) {
++			might_sleep();
++			rc = pci_reset_hotplug_slot(slot->hotplug,
++						    PCI_RESET_DO_RESET);
++		}
++		pci_slot_restore_locked(slot, last, &do_iommu);
+ 		pci_slot_unlock(slot);
+ 	} else
+ 		rc = -EAGAIN;
+@@ -5711,17 +5783,26 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
+  */
+ static int pci_try_reset_bus(struct pci_bus *bus)
+ {
++	struct pci_dev *last = NULL;
++	bool do_iommu;
+ 	int rc;
+ 
++	lockdep_assert_held(&pci_rescan_remove_lock);
++	if (!pci_bus_reset_iommu_supported(bus, NULL))
++		return -EOPNOTSUPP;
+ 	rc = pci_bus_reset(bus, PCI_RESET_PROBE);
+ 	if (rc)
+ 		return rc;
+ 
+ 	if (pci_bus_trylock(bus)) {
+ 		pci_bus_save_and_disable_locked(bus);
+-		might_sleep();
+-		rc = pci_bridge_secondary_bus_reset(bus->self);
+-		pci_bus_restore_locked(bus);
++		rc = pci_bus_reset_iommu_prepare(bus, NULL, &last);
++		do_iommu = last;
++		if (!rc) {
++			might_sleep();
++			rc = pci_bridge_secondary_bus_reset(bus->self);
++		}
++		pci_bus_restore_locked(bus, last, &do_iommu);
+ 		pci_bus_unlock(bus);
+ 	} else
+ 		rc = -EAGAIN;
+@@ -5731,6 +5812,17 @@ static int pci_try_reset_bus(struct pci_bus *bus)
+ 
+ #define PCI_RESET_RESTORE true
+ #define PCI_RESET_NO_RESTORE false
++static bool pci_bridge_reset_iommu_supported(struct pci_bus *bus)
++{
++	struct pci_slot *slot;
++
++	list_for_each_entry(slot, &bus->slots, list) {
++		if (!pci_bus_reset_iommu_supported(bus, slot))
++			return false;
++	}
++	return true;
++}
++
+ /**
+  * pci_reset_bridge - reset a bridge's subordinate bus
+  * @bridge: bridge that connects to the bus to reset
+@@ -5754,6 +5846,11 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+ 	if (list_empty(&bus->slots))
+ 		goto bus_reset;
+ 
++	if (restore && !pci_bridge_reset_iommu_supported(bus)) {
++		ret = -EOPNOTSUPP;
++		goto unlock;
++	}
++
+ 	list_for_each_entry(slot, &bus->slots, list)
+ 		if (pci_probe_reset_slot(slot))
+ 			goto bus_reset;
+@@ -5767,7 +5864,7 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+ 		if (ret)
+ 			break;
+ 	}
 -
--/*
-- * TDX module in-memory ABI to specify the memory being added to the TDX
-- * module. An array of HPAs, each element points to a 4K page.
-- */
--struct tdx_hpa_list {
--	u64 phys[TDX_HPA_LIST_MAX_NR_PAGES];
--};
--
--static_assert(sizeof(struct tdx_hpa_list) == PAGE_SIZE);
--
-  #define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
-  #define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
-  #define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
-
--static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
--				   unsigned int nr_pages)
-+static u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
-+			    unsigned int nr_entries)
-  {
-  	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
-  	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
--	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
-+	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_entries - 1);
-  }
-
-  static __init int tdx_ext_mem_add(struct tdx_hpa_list *hpa_list,
-@@ -1327,7 +1315,8 @@ static __init int tdx_ext_mem_setup(void)
-  		unsigned int i;
-
-  		for (i = 0; i < chunk_pages; i++)
--			hpa_list->phys[i] = page_to_phys(chunk + i);
-+			hpa_list->phys[i] =
-+				tdx_hpa_list_entry(page_to_phys(chunk + i), 0);
-
-  		ret = tdx_ext_mem_add(hpa_list, chunk_pages);
-  		if (ret) {
--- 
-2.53.0
-
-Thanks,
-baolu
++unlock:
+ 	mutex_unlock(&pci_slot_mutex);
+ 	return ret;
+ bus_reset:
+@@ -5788,9 +5885,22 @@ int pci_bus_error_reset(struct pci_dev *bridge)
+ }
+ EXPORT_SYMBOL_GPL(pci_bus_error_reset);
+ 
++static bool pci_rescan_remove_held_by_current(void)
++{
++	return mutex_get_owner(&pci_rescan_remove_lock) == (unsigned long)current;
++}
++
+ int pci_try_reset_bridge(struct pci_dev *bridge)
+ {
+-	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
++	int rc;
++
++	/* FINAL quirks can call back here while their caller holds this mutex. */
++	if (pci_rescan_remove_held_by_current())
++		return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
++	pci_lock_rescan_remove();
++	rc = pci_reset_bridge(bridge, PCI_RESET_RESTORE);
++	pci_unlock_rescan_remove();
++	return rc;
+ }
+ 
+ /**
+@@ -5813,8 +5923,16 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
+  */
+ int pci_reset_bus(struct pci_dev *pdev)
+ {
+-	return (!pci_probe_reset_slot(pdev->slot)) ?
++	bool need_unlock = !pci_rescan_remove_held_by_current();
++	int rc;
++
++	if (need_unlock)
++		pci_lock_rescan_remove();
++	rc = (!pci_probe_reset_slot(pdev->slot)) ?
+ 	    pci_try_reset_slot(pdev->slot) : pci_try_reset_bus(pdev->bus);
++	if (need_unlock)
++		pci_unlock_rescan_remove();
++	return rc;
+ }
+ EXPORT_SYMBOL_GPL(pci_reset_bus);
+ 
+diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+index eb18b094473c..111e524ece3e 100644
+--- a/kernel/locking/rtmutex_api.c
++++ b/kernel/locking/rtmutex_api.c
+@@ -4,6 +4,14 @@
+  */
+ #include <linux/spinlock.h>
+ #include <linux/export.h>
++#include <linux/mutex.h>
++
++#ifdef CONFIG_PREEMPT_RT
++unsigned long mutex_get_owner(struct mutex *lock)
++{
++	return (unsigned long)rt_mutex_owner(&lock->rtmutex);
++}
++#endif
+ 
+ #define RT_MUTEX_BUILD_MUTEX
+ #include "rtmutex.c"
