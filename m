@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945043;
-	b=ifyhIvccvkXhoxtmp4bGRS+OM9dkn/56HT90v/6/F6OMjOzB0cn9t+/TLFA4R+Uo7HWO
-	 BrqtYwAFioj5GGNIfgsBHFWkpLrygwfsfvBC9fxi0me24g9ohDhH0lmchcF1nfqTEZ4vM
-	 L/I4H/j4bCmDu2MqONqEecAuaSdr+8Vs6Lyy62hj6VMe7RvaJo4+PXrQAnAc0cw0L6Dbe
-	 +piAdWHT7WmqbIoeDmSX5thkqIIzZ7WM9+c2TlDfQ+BFM4xpsJssY8XEiQ9fr+pUdw9BC
-	 gwutgAbutljqIWcyNX88bABFHD3BgqownD7kJ74FayUHunw7Pil5rb6K5o9vlJFxIxA==
+	t=1797948576;
+	b=sy3WjJo/wTiCju8yrwTesaPnNyjMD15ahXUNZkY+1iAnHyE6EwOlpHh3Z5uKeTRVr9Tk
+	 N95PZxi4K5XYm2q5qGANuj3PdnH2a+ltPAw3UcrFR1vlvUiirCkZbDaS2OTon4H1MLejA
+	 fY2R9Nv+yeyiGSMUaJ5g1nSR+1KnEwTpiGF/StTwE6A0Imz6UM5JCD+uhfoXbAMt46ilx
+	 /kgmap5O0sVssVL/GP/U1f1mkMdOhlMfP8Z0sSvmyvVKuFQahNofdT8dkltoxNUGA79iC
+	 Y8c7FgphMBImw8QZQvSo2NuhXS5PDFHMhvaI35PVMFWOMlQhtFWxgYqsY5HwtneaUUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948576;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pRiiLkIwkJS9dZeZ0JnAWX3rbYame06Gei3mcksZTGs=;
-	b=brxdk/B0MnVZxBEcBRt9KZ2s/0qarg653+BwXhb4n0PRtZQsHH6+XDnutkJEzXLHtz7H
-	 zfvnWs0xpsYq7xh0sC/e+i+rGAvYS2jncRDz8L3mQe87nR6AxmHjbvcL4GQYO6vOwK85i
-	 fS8646njCG4VedbO8RY4WnBXsOSGOcSc1S3TUSXgmC6BQoveaDA7qU9GWQa0+I7g8CHf0
-	 vXe93tFWwSetwg9rjrTO3vPUbiKhboedlFLlYDsd09DFeRydy3ZDDf78oD0CJoRrgEzoO
-	 by7uunYG55DWjoP6dDdVIaH2V8RDDC7YFewfCo3bdm9DtIs8mGOzHcxB4nf7ENxDT6A==
+	bh=gl2XhyMgSVmfkB5AxFHYr5vzd3efd/LpYkDGERFtOXk=;
+	b=PyJ33h9MYmQxxa2FURc1jNHOVxii7O31VtnqL0QOUrhU7stQvMzuAHSOwUnILMlhLxNF
+	 o+pVZtSfL6vvMVmCHdYS+Gs0uTdRTYYBXCyUl6nD5KWxKyE/NWS8vC7H5hycggQ8EvCdn
+	 gANiPEQFFtk1xIglBj2KfNSN+imuFGn9P+AmiIB6IqsTANwTf6lPVxuw7P6+Qm6n3Va7v
+	 f8KtJ7EA5i30aqfMZzFVL6qCzkKI9ZQP5a4whVdPOcLpx5yxew0j//sgiCiSbTRVBQtv4
+	 PtTXlcU/+qT20Z0OO+pFD31tlXQzk4s5ZIWKMWzMPMdvYzoWkNEJ/8NpEfmU4RtP2Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kdtgWQqz;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="h/SMuygZ";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77967606A338
-	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 13:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77967606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E52606A333
+	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 14:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E52606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kdtgWQqz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h/SMuygZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797945042; x=1829481042;
+  t=1797948576; x=1829484576;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=KgViomw9RnDHyZnnPwZ/eFfOLaAyguv2ElpuS8WVLwY=;
-  b=kdtgWQqzVtQccOD/j2PBMONL6dZz60nSrxlxMsmtCl42LDDE7vopoa6M
-   mPW/BLBkQ/QE+rMDdBHKXtQgISnYQN5wpQ6JF+WRQNC6Q5CDbtPSrH7JZ
-   r5TN4Z3AYFOVhV985k+Ie9XKz9KZ7AjbSFi960Djh3B5T7h8g99/EE6v7
-   QejVy7iHS1NUFT0yrpM98fiaSTAMhID/i8emqnSHSwTIKD7uQSXW2CjmP
-   /WZbkZNUfcruZL8vvLoFSAQkH/nnBWIewlMxiXyvJIv1k9P2tCNRRFKbf
-   LsO/SxQ36RrHHOwM+qxcAsfJIvzHaQ5n3Efviy8FiOqXlQ5uzD2MUiwtu
-   Q==;
-X-CSE-ConnectionGUID: kj2M9rk5TR+Is1N6gEew4A==
-X-CSE-MsgGUID: 1X0nzckrSf6/sQBX9gqUkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="1806995"
+  bh=gl2XhyMgSVmfkB5AxFHYr5vzd3efd/LpYkDGERFtOXk=;
+  b=h/SMuygZjOVNEDkJeokslSw9dLa5TiBJ3Oqkpz+xqX9XrcFVC17wKO6/
+   mANZ0OcWcPS+ithWsDTLbXdDhd72fNfmzzq/48N8pFG8jPjZqnlUv6WCA
+   IP3jmAUnNbw0b8Oz3mPqY/0nskDAkVvaa4f6POKEynAwx1mMT4FYE4DaD
+   tDndWWb4NJcb6/Kv4IDD589ycbTEtyhmlLPuZ3MSL1N9eZR+NrpqV1M6s
+   vGervlHx0X7bmHmoIvRZRkq8+X9P3c9D1b9sTWlPBF5Rs+Zfifo8oyumf
+   h3HWPQxhU6Ux+7u/BwcjjoxQYEixEmlEHMUAMGqD+smj910qlEhfbt4Pm
+   g==;
+X-CSE-ConnectionGUID: hHH3sopTRhyh7ih/Dqfd1A==
+X-CSE-MsgGUID: R64PDFKuRQSFf7NwMWfLuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6940329"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="1806995"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:10:41 -0800
-X-CSE-ConnectionGUID: VceDoVCtRLa0x7XE8KqyWQ==
-X-CSE-MsgGUID: VobMhdYDR2CLC6ecMkuVwA==
+   d="scan'208";a="6940329"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 06:09:35 -0800
+X-CSE-ConnectionGUID: qeK7H/dRS/WjW1Gn9pLDyQ==
+X-CSE-MsgGUID: qKyBVu1jSUW+65ZECPb7nQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="16179428"
+   d="scan'208";a="19374975"
 Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
-  by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 05:10:38 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 22 Dec 2026 06:09:32 -0800
 From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
-To: Ning Sun <ning.sun@intel.com>,
+To: Baolu Lu <baolu.lu@linux.intel.com>,
+	Ning Sun <ning.sun@intel.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Borislav Petkov <bp@alien8.de>
-Cc: Baolu Lu <baolu.lu@linux.intel.com>,
-	Michal Camacho Romero <michal.camacho.romero@intel.com>,
+Cc: Michal Camacho Romero <michal.camacho.romero@intel.com>,
 	x86@kernel.org,
 	iommu@lists.linux.dev,
 	tboot-devel@lists.sourceforge.net,
@@ -75,12 +75,12 @@ Cc: Baolu Lu <baolu.lu@linux.intel.com>,
 	Adam Pawlicki <adamx.pawlicki@intel.com>,
 	Pawel Randzio <pawel.randzio@intel.com>,
 	Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>
-Subject: [PATCH v11 1/2] x86/tboot: Add support for parsing DTPR table and disabling TPRs
-Date: Tue, 22 Dec 2026 14:06:40 +0100
-Message-ID: <20261222130640.1240334-1-michal.camacho.romero@linux.intel.com>
+Subject: [PATCH v11 2/2] iommu/vt-d: Disable TXT TPRs before enabling queued invalidation
+Date: Tue, 22 Dec 2026 15:05:33 +0100
+Message-ID: <20261222140533.1443424-1-michal.camacho.romero@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <PH8PR11MB68789AB7B3EE9FF31D5D2A52875E2@PH8PR11MB6878.namprd11.prod.outlook.com>
-References: <PH8PR11MB68789AB7B3EE9FF31D5D2A52875E2@PH8PR11MB6878.namprd11.prod.outlook.com>
+In-Reply-To: <20261217140430.700075-1-michal.camacho.romero@linux.intel.com>
+References: <20261217140430.700075-1-michal.camacho.romero@linux.intel.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -92,764 +92,303 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add functions to locate and parse the DMA TXT Protection Ranges (DTPR)
-table from the TXT heap's SinitMleData extended data elements (requires
-SINIT MLE version >= 9).
+When the SINIT ACM sets up TXT Protection Regions (TPRs), they block all
+inbound DMA to their protected range, including the IOMMU's own queued
+invalidation (QI) ring. If the TPRs are still active when QI is first
+enabled, the first invalidation faults with an Invalidation Queue Error
+and the boot hangs. With interrupt remapping enabled, this happens in
+intel_setup_irq_remapping() -> dmar_enable_qi(), well before
+init_dmars().
 
-* tboot_get_dtpr_table()                - function walks through the
-                                          TXT heap to find the DTPR
-                                          extended data element (type
-                                          HEAP_EXTDATA_TYPE_DTPR) and
-                                          returns pointer to the DTPR
-                                          table.
+When the MLE requests TPR-based protection, SINIT ignores the VT-d
+Protected Memory Region (PMR) settings, so the TPRs are the only DMA
+protection. Unlike the PMRs, which do not apply to the remapping
+hardware's own accesses to its structures and invalidation queue, the
+TPRs also block the IOMMU itself. So they cannot be kept until
+intel_iommu_init() enables DMA translation, as is done with the PMRs,
+but disabling them before QI is enabled would leave the memory
+unprotected until then.
 
-* tboot_check_txt_heap_section_bounds() - function checks if a given
-                                          TXT heap section is within
-                                          the bounds of the heap.
+Close this gap by handing the protection over to the remapping hardware,
+as the VT-d specification recommends in place of the PMRs. After a
+successful parse_dmar_table(), every DMAR unit is put into abort-dma
+mode (RTADDR_REG.TTM = 11b) with DMA remapping enabled, and only then
+are the TPRs disabled. In this mode, the hardware aborts all DMA without
+referencing any structure in memory. This requires:
+- abort-dma mode support (ECAP.ADMS),
+- enhanced SRTP support (CAP.ESRTPS), since only then RTADDR_REG.TTM
+  may be changed while DMA remapping is enabled,
+- scalable mode support (ECAP.SMTS), since only then the driver uses
+  the 256-bit invalidation descriptors that abort-dma mode requires.
 
-* tboot_check_tprs()                    - function locates and caches
-                                          the DTPR table and counts the
-                                          number of the enabled TPRs.
+The init_dmars() function neither treats the enabled translation as
+leftover from a previous kernel nor installs the root table of these
+units. Once DMA translation is enabled, intel_iommu_init() installs the
+real root table, which takes the units out of abort-dma mode. If DMA
+remapping ends up not being used, it disables translation again, so DMA
+is not blocked forever.
 
-* tboot_clear_tprs()                    - function iterates over TPR
-                                          instances and disables each
-                                          active TPR region by setting
-                                          TPR_BASE_DISABLE_BIT (bit 4) in
-                                          the TPRn_BASE register via MMIO.
-
-* tboot_is_tpr_protection_enabled()     - function reports whether any
-                                          TPR region is currently
-                                          enabled.
-
-* tboot_tpr_active()                    - function reports whether any
-                                          TPR left enabled by SINIT is
-                                          still active. The DTPR table
-                                          is located on the first call.
-
-* tboot_disable_tprs()                  - locates the DTPR
-                                          table and disables any TPRs
-                                          left enabled by SINIT.
-
-Using these functions will allow the kernel to deactivate SINIT
-ACM-established TPRs prior to the Linux OS launch.
-
-The TPRn_BASE/TPRn_LIMIT registers are 64-bit wide and are accessed via
-readq()/writeq(). Those accessors are not provided by the 32-bit x86
-asm/io.h, so build this code with <linux/io-64-nonatomic-lo-hi.h>, which
-resolves readq()/writeq() to the native 64-bit MMIO accessors on 64-bit
-builds and to a low/high pair of 32-bit accesses on 32-bit builds. The
-TPR registers are programmed by the SINIT ACM and are static at the time
-they are read/modified here, so the non-atomic low/high access is safe.
+Abort-dma mode would also block devices using RMRRs, so the handoff is
+not done when the DMAR table reports any. In that case, or when a unit
+lacks a required capability, parse_dmar_table() returns -EOPNOTSUPP.
+A TPR teardown failure is returned as well. dmar_table_init() then fails
+before QI is enabled and a forced TBOOT launch panics in
+intel_iommu_init() instead of hanging. With intel_iommu=tboot_noforce,
+the TPRs are disabled without the handoff.
 
 Link: https://uefi.org/sites/default/files/resources/633933_Intel_TXT_DMA_Protection_Ranges_rev_0p73.pdf
 Link: https://cdrdv2-public.intel.com/315168/315168_TXT_MLE_DG_rev_017_7.pdf
-
 Signed-off-by: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
 ---
 Changes since v10:
-- Track the TPR state, using tpr_activity_state enum(TPR_STATE_NONE,
-  TPR_STATE_UNKNOWN, TPR_STATE_ACTIVE, TPR_STATE_INACTIVE).
-- Count TPRs whose registers cannot be mapped separately as unknown,
-  instead of treating them as enabled.
-- Set the state to unknown when the TXT heap or the DTPR table cannot be
-  mapped or validated and to none when SinitMleData is older than
-  version 9 or carries no DTPR element.
-- Report an unknown state as possibly active in tboot_tpr_active(), so a
-  failed DTPR discovery is no longer treated as no active TPRs.
-- Pass tboot_noforce to tboot_disable_tprs(): TPRs of unknown status are
-  reported with a warning under tboot_noforce and with an error
-  otherwise.
-- tboot_clear_tprs() returns the resulting TPR state and
-  tboot_disable_tprs() converts it to 0 or a negative errno.
+- Pass intel_iommu_tboot_noforce to tboot_disable_tprs(), following the
+  interface change in patch 1.
+- Document that, with intel_iommu=tboot_noforce, TPRs of unknown status
+  do not fail dmar_take_over_tpr_protection().
 
- arch/x86/kernel/tboot.c | 567 +++++++++++++++++++++++++++++++++++++++-
- include/linux/tboot.h   |  22 +-
- 2 files changed, 582 insertions(+), 7 deletions(-)
+ drivers/iommu/intel/dmar.c  | 113 ++++++++++++++++++++++++++++++++++++
+ drivers/iommu/intel/iommu.c |  32 +++++++++-
+ drivers/iommu/intel/iommu.h |   4 ++
+ 3 files changed, 148 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
-index 46b8f1f16676e..1198298da9d93 100644
---- a/arch/x86/kernel/tboot.c
-+++ b/arch/x86/kernel/tboot.c
-@@ -18,6 +18,8 @@
- #include <linux/mm.h>
- #include <linux/tboot.h>
- #include <linux/debugfs.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <acpi/actbl1.h>
- 
- #include <asm/realmode.h>
- #include <asm/processor.h>
-@@ -42,6 +44,25 @@ static struct tboot *tboot __read_mostly;
- 
- static u8 tboot_uuid[16] __initdata = TBOOT_UUID;
- 
-+/* Global pointer to TXT HEAP base */
-+static void __iomem *txt_heap;
-+
-+/* Global pointer to the DTPR table */
-+static struct acpi_table_dtpr *dtpr;
-+
-+/* Number of active TPRs */
-+static s64 num_of_enabled_tprs;
-+
-+/* TPR states */
-+enum {
-+	TPR_STATE_NONE,
-+	TPR_STATE_UNKNOWN,
-+	TPR_STATE_ACTIVE,
-+	TPR_STATE_INACTIVE,
-+};
-+
-+static u32 tpr_activity_state = TPR_STATE_NONE;
-+
- bool tboot_enabled(void)
- {
- 	return tboot != NULL;
-@@ -223,6 +244,140 @@ static int tboot_setup_sleep(void)
- 
- #endif
- 
-+static bool tboot_check_txt_heap_section_bounds(const u64 heap_end,
-+						void *heap_section,
-+						u64 *heap_section_size,
-+						const char *section_name)
-+{
-+	if (!heap_section) {
-+		pr_err("%s section is NULL\n", section_name);
-+		return false;
-+	}
-+
-+	if (!heap_section_size) {
-+		pr_err("%s section size pointer is NULL\n", section_name);
-+		return false;
-+	}
-+
-+	*heap_section_size = 0;
-+
-+	if ((unsigned long)heap_section > heap_end || heap_end - (unsigned long)heap_section < 8) {
-+		pr_err("%s size field exceeds heap boundary\n", section_name);
-+		return false;
-+	}
-+
-+	/* Read the size of the current TXT Heap section */
-+	*heap_section_size = *(u64 __force *)heap_section;
-+
-+	if (*heap_section_size < 8) {
-+		pr_err("%s size is too small\n", section_name);
-+		return false;
-+	}
-+
-+	if (*heap_section_size > heap_end - (unsigned long)heap_section) {
-+		pr_err("%s exceeds heap boundary\n", section_name);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static bool tboot_check_dtpr_size(const struct heap_ext_data_elt *elt)
-+{
-+	struct acpi_tpr_aux_sr *tpr_aux_srl = NULL;
-+	struct acpi_tpr_instance *tpr_inst = NULL;
-+	struct acpi_table_dtpr *tmp_dtpr = NULL;
-+	u64 dtpr_payload_size, dtpr_offset;
-+	u32 i, ref_tpr_cnt;
-+
-+	if (!elt) {
-+		pr_err("DTPR element heap extension data is NULL\n");
-+		return false;
-+	}
-+
-+	tmp_dtpr          = (struct acpi_table_dtpr *)elt->data;
-+	dtpr_payload_size = elt->size - sizeof(*elt);
-+
-+	if (dtpr_payload_size < sizeof(struct acpi_table_dtpr)) {
-+		pr_err("DTPR element payload too small for a DTPR header\n");
-+		return false;
-+	}
-+
-+	if (tmp_dtpr->header.length != dtpr_payload_size) {
-+		pr_err("Mismatch between DTPR table length and payload size\n");
-+		return false;
-+	}
-+
-+	dtpr_offset = sizeof(struct acpi_table_dtpr);
-+
-+	if (dtpr_offset > dtpr_payload_size) {
-+		pr_err("TPR header exceeds table's declared size\n");
-+		return false;
-+	}
-+
-+	if (tmp_dtpr->ins_cnt < 1) {
-+		pr_err("DTPR table declares no TPR instances\n");
-+		return false;
-+	}
-+
-+	for (i = 0; i < tmp_dtpr->ins_cnt; i++) {
-+		/* prove this instance's header is in bounds before reading it */
-+		if (dtpr_offset + sizeof(struct acpi_tpr_instance) > dtpr_payload_size) {
-+			pr_err("TPR instance No.%u header exceeds DTPR table size\n", i);
-+			return false;
-+		}
-+
-+		/* point at the current TPR instance */
-+		tpr_inst = (struct acpi_tpr_instance *)((u8 *)tmp_dtpr + dtpr_offset);
-+
-+		if (tpr_inst->tpr_cnt < 2) {
-+			pr_err("TPR instance %u has fewer than 2 TPRs\n", i);
-+			return false;
-+		}
-+
-+		/* all instances must carry the same TPR count as the first */
-+		if (!i) {
-+			ref_tpr_cnt = tpr_inst->tpr_cnt;
-+		} else if (tpr_inst->tpr_cnt != ref_tpr_cnt) {
-+			pr_err("TPR instance %u count mismatch: expected %u, found %u\n",
-+			       i, ref_tpr_cnt, tpr_inst->tpr_cnt);
-+			return false;
-+		}
-+
-+		/* advance past this instance's TPR array */
-+		dtpr_offset += sizeof(struct acpi_tpr_instance) +
-+			       (u64)tpr_inst->tpr_cnt * sizeof(struct acpi_tpr_array);
-+
-+		/* verify TPR array size for this instance */
-+		if (dtpr_offset > dtpr_payload_size) {
-+			pr_err("TPR instance No.%u TPR entries exceed DTPR table size\n", i);
-+			return false;
-+		}
-+	}
-+
-+	tpr_aux_srl = (struct acpi_tpr_aux_sr *)((u8 *)tmp_dtpr + dtpr_offset);
-+	dtpr_offset += sizeof(u32);
-+
-+	if (dtpr_offset > dtpr_payload_size) {
-+		pr_err("TPR SRL count field exceeds DTPR table size\n");
-+		return false;
-+	}
-+
-+	dtpr_offset += (u64)tpr_aux_srl->srl_cnt *
-+		       sizeof(struct acpi_tpr_serialize_request);
-+	if (dtpr_offset > dtpr_payload_size) {
-+		pr_err("TPR SRL entries exceed DTPR table size\n");
-+		return false;
-+	}
-+
-+	if (dtpr_offset < dtpr_payload_size) {
-+		pr_err("DTPR table is smaller than expected\n");
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- void tboot_shutdown(u32 shutdown_type)
- {
- 	void (*shutdown)(void);
-@@ -454,7 +609,7 @@ struct sha1_hash {
- };
- 
- struct sinit_mle_data {
--	u32               version;             /* currently 6 */
-+	u32               version;             /* currently 9 */
- 	struct sha1_hash  bios_acm_id;
- 	u32               edx_senter_flags;
- 	u64               mseg_valid;
-@@ -469,11 +624,14 @@ struct sinit_mle_data {
- 	u32               mdrs_off;
- 	u32               num_vtd_dmars;
- 	u32               vtd_dmars_off;
-+	u32               proc_scrtm_status;   /* version 8 or later only */
-+	u8                ext_data_elts[];
- } __packed;
- 
- struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header *dmar_tbl)
- {
--	void *heap_base, *heap_ptr, *config;
-+	void __iomem *config;
-+	void *heap_ptr;
- 
- 	if (!tboot_enabled())
- 		return dmar_tbl;
-@@ -490,15 +648,15 @@ struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header *dmar_tb
- 		return NULL;
- 
- 	/* now map TXT heap */
--	heap_base = ioremap(*(u64 *)(config + TXTCR_HEAP_BASE),
--			    *(u64 *)(config + TXTCR_HEAP_SIZE));
-+	txt_heap = ioremap(*(u64 __force *)(config + TXTCR_HEAP_BASE),
-+			   *(u64 __force *)(config + TXTCR_HEAP_SIZE));
- 	iounmap(config);
--	if (!heap_base)
-+	if (!txt_heap)
- 		return NULL;
- 
- 	/* walk heap to SinitMleData */
- 	/* skip BiosData */
--	heap_ptr = heap_base + *(u64 *)heap_base;
-+	heap_ptr = (void __force *)txt_heap + *(u64 __force *)txt_heap;
- 	/* skip OsMleData */
- 	heap_ptr += *(u64 *)heap_ptr;
- 	/* skip OsSinitData */
-@@ -514,3 +672,400 @@ struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header *dmar_tb
- 
- 	return dmar_tbl;
+diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
+index 6377ba97a9ea6..bf559942e91d9 100644
+--- a/drivers/iommu/intel/dmar.c
++++ b/drivers/iommu/intel/dmar.c
+@@ -628,6 +628,99 @@ static inline int dmar_walk_dmar_table(struct acpi_table_dmar *dmar,
+ 			dmar->header.length - sizeof(*dmar), cb);
  }
-+
-+static struct acpi_table_dtpr *tboot_get_dtpr_table(void)
-+{
-+	u64 heap_end, heap_size, sinit_mle_size, heap_section_size;
-+	void *heap_ptr, *sinit_mle_end;
-+	void __iomem *config;
-+	struct sinit_mle_data *sinit_mle;
-+	struct heap_ext_data_elt *elt;
-+
-+	if (!tboot_enabled()) {
-+		tpr_activity_state = TPR_STATE_NONE;
-+		return NULL;
-+	}
-+
-+	/*
-+	 * ACPI tables may not be DMA protected by tboot, so use DMAR copy
-+	 * SINIT saved in SinitMleData in TXT heap (which is DMA protected)
-+	 */
-+
-+	/* map config space in order to get heap addr */
-+	config = ioremap(TXT_PUB_CONFIG_REGS_BASE, NR_TXT_CONFIG_PAGES *
-+			 PAGE_SIZE);
-+	if (!config) {
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	/* now map TXT heap */
-+	heap_size  = *(u64 __force *)(config + TXTCR_HEAP_SIZE);
-+
-+	/* heap size must be representable as unsigned long (i386) */
-+	if (!heap_size || heap_size > ULONG_MAX) {
-+		pr_err("TXT heap size invalid: 0x%llx\n", heap_size);
-+		iounmap(config);
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	if (!txt_heap)
-+		txt_heap = ioremap(*(u64 __force *)(config + TXTCR_HEAP_BASE), heap_size);
-+
-+	iounmap(config);
-+
-+	if (!txt_heap) {
-+		pr_err("Failed to map TXT heap\n");
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	/* the mapped virtual range must fit in the address space */
-+	if ((unsigned long)txt_heap > ULONG_MAX - (unsigned long)heap_size) {
-+		pr_err("TXT heap mapping overflows address space\n");
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	heap_end   = (unsigned long)txt_heap + (unsigned long)heap_size;
-+
-+	/* walk heap to SinitMleData */
-+	/* skip BiosData */
-+	/* get BiosData section size */
-+	if (!tboot_check_txt_heap_section_bounds(heap_end, (void __force *)txt_heap,
-+						 &heap_section_size, "BiosData")) {
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	/* skip OsMleData */
-+	heap_ptr = (void __force *)txt_heap + heap_section_size;
-+	/* get OsMleData section size */
-+	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr,
-+						 &heap_section_size, "OsMleData")) {
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	/* skip OsSinitData */
-+	heap_ptr += heap_section_size;
-+	/* get OsSinitData section size */
-+	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr,
-+						 &heap_section_size, "OsSinitData")) {
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	/* jump to the SinitMleData */
-+	heap_ptr += heap_section_size;
-+	sinit_mle_size = 0;
-+	/* now points to SinitMleDataSize; set to SinitMleData */
-+	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr,
-+						 &sinit_mle_size, "SinitMleData")) {
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	if (sinit_mle_size - sizeof(u64) < sizeof(struct sinit_mle_data)) {
-+		pr_err("SinitMleData size is smaller than expected.\n");
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	sinit_mle_end = heap_ptr + sinit_mle_size;
-+
-+	/* jump to the SinitMleData header */
-+	heap_ptr += sizeof(u64);
-+	sinit_mle = (struct sinit_mle_data *)heap_ptr;
-+
-+	if (sinit_mle->version < 9) {
-+		pr_err("Unsupported SinitMleData version: %u\n", sinit_mle->version);
-+		tpr_activity_state = TPR_STATE_NONE;
-+		return NULL;
-+	}
-+
-+	/*
-+	 * The SinitMleData extended-data area is a self-describing list of
-+	 * variable-length elements with no stored element count; it is
-+	 * terminated only by a HEAP_EXTDATA_TYPE_END element. Traversal must
-+	 * therefore be driven by each element's own size field. Forward
-+	 * progress and termination are guaranteed on every iteration:
-+	 *   - the 8-byte header is bounds-checked before type/size are read,
-+	 *   - elt->size >= sizeof(*elt) enforces a strictly-positive advance
-+	 */
-+	elt = (struct heap_ext_data_elt *)sinit_mle->ext_data_elts;
-+	do {
-+		if (sizeof(*elt) > (u8 *)sinit_mle_end - (u8 *)elt) {
-+			pr_err("SinitMleData element header out of SinitMleData bounds.\n");
-+			tpr_activity_state = TPR_STATE_UNKNOWN;
-+			return NULL;
-+		}
-+
-+		if (elt->size < sizeof(*elt)) {
-+			pr_err("Invalid SinitMleData element size: %u\n", elt->size);
-+			tpr_activity_state = TPR_STATE_UNKNOWN;
-+			return NULL;
-+		}
-+
-+		if (elt->type == HEAP_EXTDATA_TYPE_END ||
-+		    elt->type == HEAP_EXTDATA_TYPE_DTPR) {
-+			break;
-+		}
-+
-+		if (elt->size > (u8 *)sinit_mle_end - (u8 *)elt) {
-+			pr_err("SinitMleData element out of SinitMleData bounds.\n");
-+			tpr_activity_state = TPR_STATE_UNKNOWN;
-+			return NULL;
-+		}
-+
-+		elt = (void *)elt + elt->size;
-+	} while ((void *)elt < sinit_mle_end);
-+
-+	if ((void *)elt >= sinit_mle_end) {
-+		pr_err("Reached the end of SinitMleData without finding DTPR nor END element.\n");
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	if (elt->type == HEAP_EXTDATA_TYPE_END) {
-+		pr_err("DTPR element not found in SinitMleData\n");
-+		tpr_activity_state = TPR_STATE_NONE;
-+		return NULL;
-+	}
-+
-+	if (elt->size > (u8 *)sinit_mle_end - (u8 *)elt) {
-+		pr_err("DTPR Table exceeds SinitMleData bounds.\n");
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	if (!tboot_check_dtpr_size(elt)) {
-+		pr_err("Invalid DTPR Table size.\n");
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+		return NULL;
-+	}
-+
-+	return (struct acpi_table_dtpr *)elt->data;
-+}
-+
-+static void tboot_check_tprs(void)
-+{
-+	struct acpi_tpr_instance *tpr_inst;
-+	struct acpi_tpr_array    *tpr_arr;
-+	u32 *instance_cnt;
-+	void __iomem *base;
-+	u32 i, j, unknown = 0;
-+	u64 tpr_base_val;
-+
-+	dtpr = tboot_get_dtpr_table();
-+
-+	if (!txt_heap) {
-+		pr_warn("Heap base is NULL.\n");
-+		return;
-+	}
-+
-+	if (!dtpr) {
-+		pr_warn("DTPR Table is NULL.\n");
-+		return;
-+	}
-+
-+	if (!tboot_enabled()) {
-+		pr_warn("TBOOT is not enabled. TPRs weren't set by TBOOT nor SINIT ACM.\n");
-+		return;
-+	}
-+
-+	instance_cnt = (u32 *)(&dtpr->ins_cnt);
-+	tpr_inst = (struct acpi_tpr_instance *)(instance_cnt + 1);
-+
-+	for (i = 0; i < *instance_cnt; ++i) {
-+		for (j = 0; j < tpr_inst->tpr_cnt; ++j) {
-+			tpr_arr =  (struct acpi_tpr_array *)((u8 *)tpr_inst +
-+				    sizeof(struct acpi_tpr_instance) +
-+				    j * sizeof(struct acpi_tpr_array));
-+
-+			/*
-+			 * Each TPR base address has already been verified by the SINIT ACM,
-+			 * so it can be treated as trustworthy and used safely for I/O
-+			 * mapping.
-+			 */
-+			base = ioremap(tpr_arr->base, 16);
-+			if (!base) {
-+				pr_warn("TPR Instance %u, TPR No.%u verification failure. Unknown status.\n",
-+					i, j);
-+				unknown++;
-+				continue;
-+			}
-+
-+			tpr_base_val = readq(base);
-+			pr_info("TPR instance %u, TPR %u:base 0x%llx, limit 0x%llx\n", i, j,
-+				tpr_base_val, readq((u8 __iomem *)base + 8));
-+
-+			/* Verify if the TPR base is enabled */
-+			if ((tpr_base_val & (u64)TPR_BASE_DISABLE_BIT) == 0)
-+				num_of_enabled_tprs++;
-+
-+			iounmap(base);
-+		}
-+
-+		tpr_inst = (struct acpi_tpr_instance *)((u8 *)tpr_inst +
-+			    sizeof(*tpr_inst) + j * sizeof(struct acpi_tpr_array));
-+	}
-+
-+	pr_info("Number of enabled TPRs: %lld\n", num_of_enabled_tprs);
-+	if (unknown) {
-+		pr_warn("%u TPRs could not be mapped by Kernel and may still be active\n",
-+			unknown);
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+	}
-+
-+	if (num_of_enabled_tprs > 0) {
-+		pr_info("TPR protection is active. PMR will be disabled\n");
-+		if (unknown == 0)
-+			tpr_activity_state = TPR_STATE_ACTIVE;
-+	}
-+}
-+
-+static s64 tboot_clear_tprs(bool tboot_noforce)
-+{
-+	struct acpi_tpr_instance *tpr_inst;
-+	struct acpi_tpr_array    *tpr_arr;
-+	u32 *instance_cnt;
-+	void __iomem *base;
-+	u32 i, j, unknown = 0;
-+	u64 tpr_base_val;
-+
-+	if (!txt_heap) {
-+		pr_warn("TXT Heap base is NULL.\n");
-+		return tpr_activity_state;
-+	}
-+
-+	if (!dtpr) {
-+		pr_warn("DTPR Table is NULL.\n");
-+		return tpr_activity_state;
-+	}
-+
-+	if (!tboot_enabled()) {
-+		pr_warn("TBOOT is not enabled. TPR weren't set by SINIT ACM and BIOS.\n");
-+		tpr_activity_state = TPR_STATE_NONE;
-+		return tpr_activity_state;
-+	}
-+
-+	instance_cnt = (u32 *)(&dtpr->ins_cnt);
-+	tpr_inst = (struct acpi_tpr_instance *)(instance_cnt + 1);
-+
-+	for (i = 0; i < *instance_cnt; ++i) {
-+		for (j = 0; j < tpr_inst->tpr_cnt; ++j) {
-+			tpr_arr = (struct acpi_tpr_array *)((u8 *)tpr_inst +
-+				   sizeof(struct acpi_tpr_instance) +
-+				   j * sizeof(struct acpi_tpr_array));
-+
-+			/*
-+			 * Each TPR base address has already been verified by the SINIT ACM,
-+			 * so it can be treated as trustworthy and used safely for I/O
-+			 * mapping.
-+			 */
-+			base = ioremap(tpr_arr->base, 16);
-+			if (!base) {
-+				pr_warn("TPR Instance %u, TPR No.%u disabling failure. Unknown TPR status.\n",
-+					i, j);
-+				unknown++;
-+				continue;
-+			}
-+
-+			tpr_base_val = readq(base);
-+			pr_info("TPR instance %u, TPR %u:base 0x%llx, limit 0x%llx\n", i, j,
-+				tpr_base_val, readq((u8 __iomem *)base + 8));
-+
-+			/* If the given TPR is active, disable it */
-+			if ((tpr_base_val & (u64)TPR_BASE_DISABLE_BIT) == 0) {
-+				writeq(tpr_base_val | TPR_BASE_DISABLE_BIT, base);
-+				/* A locked TPR may ignore the write. */
-+				if (readq(base) & (u64)TPR_BASE_DISABLE_BIT)
-+					num_of_enabled_tprs--;
-+			}
-+			iounmap(base);
-+		}
-+
-+		tpr_inst = (struct acpi_tpr_instance *)((u8 *)tpr_inst +
-+			    sizeof(*tpr_inst) + j * sizeof(struct acpi_tpr_array));
-+	}
-+
-+	if (unknown > 0) {
-+		if (tboot_noforce) {
-+			pr_warn("Some TPRs have unknown status. They may be still active.\n");
-+		} else {
-+			pr_err("%u TPRs have unknown status, while force TBOOT policy is enabled.\n"
-+			       "TPR disabling has failed for them.\n", unknown);
-+		}
-+
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+	}
-+
-+	if (num_of_enabled_tprs > 0) {
-+		pr_err("TPR disabling failed for some instances.\n");
-+		pr_err("Number of still enabled TPRs: %lld\n", num_of_enabled_tprs);
-+		tpr_activity_state = TPR_STATE_ACTIVE;
-+	} else if (num_of_enabled_tprs < 0) {
-+		pr_err("Number of enabled TPRs is negative, which indicates an error.\n");
-+		pr_err("TPR disabling resulted in a negative count: %lld\n",
-+		       num_of_enabled_tprs);
-+		tpr_activity_state = TPR_STATE_UNKNOWN;
-+	} else {
-+		if (!unknown) {
-+			pr_info("All of TPRs have been successfully disabled.\n");
-+			tpr_activity_state = TPR_STATE_INACTIVE;
-+		} else {
-+			tpr_activity_state = TPR_STATE_UNKNOWN;
-+		}
-+	}
-+
-+	return tpr_activity_state;
-+}
-+
-+static bool tboot_is_tpr_protection_enabled(void)
-+{
-+	return num_of_enabled_tprs > 0 || tpr_activity_state == TPR_STATE_UNKNOWN;
-+}
-+
-+/* Report whether any TPR set up by the SINIT ACM is or may be still enabled. */
-+bool tboot_tpr_active(void)
-+{
-+	static bool tprs_checked;
-+
-+	if (!tboot_enabled())
-+		return false;
-+
-+	/* Later changes are tracked by tboot_clear_tprs(). */
-+	if (!tprs_checked) {
-+		tboot_check_tprs();
-+		tprs_checked = true;
-+	}
-+
-+	return tboot_is_tpr_protection_enabled();
-+}
-+
+ 
 +/*
-+ * Locate the DTPR table and disable any TPRs SINIT left enabled.
-+ *
-+ * The TXT heap mapping is intentionally kept: the DMAR table handed out by
-+ * tboot_get_dmar_table() lives in it and the IOMMU driver keeps referencing
-+ * it (e.g. RMRR headers), so it must not be unmapped here.
-+ *
-+ * Returns 0 if no TPRs are active or all were disabled, negative errno
-+ * otherwise. With tboot_noforce, TPRs of unknown state only cause a warning.
++ * Program the remapping hardware into abort-dma mode and enable DMA
++ * remapping. The hardware then blocks all DMA without referencing any
++ * structure in memory, so this needs register writes only.
 + */
-+s64 tboot_disable_tprs(bool tboot_noforce)
++static void __init iommu_enable_abort_dma(struct intel_iommu *iommu)
 +{
++	unsigned long flags;
++	u32 sts;
++
++	raw_spin_lock_irqsave(&iommu->register_lock, flags);
++
++	writeq(DMA_RTADDR_ABORT_DMA, iommu->reg + DMAR_RTADDR_REG);
++	writel(iommu->gcmd | DMA_GCMD_SRTP, iommu->reg + DMAR_GCMD_REG);
++	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_RTPS), sts);
++
++	iommu->gcmd |= DMA_GCMD_TE;
++	writel(iommu->gcmd, iommu->reg + DMAR_GCMD_REG);
++	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_TES), sts);
++
++	iommu->flags |= VTD_FLAG_ABORT_DMA;
++
++	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
++}
++
++/**
++ * dmar_take_over_tpr_protection - Take over DMA protection from the TXT TPRs
++ *
++ * The TXT Protection Regions (TPRs) set up by the SINIT ACM block all DMA
++ * to the protected memory, including the accesses of the remapping hardware
++ * to its invalidation queue. They have to be disabled before queued
++ * invalidation is used, which is long before the translation structures are
++ * set up.
++ *
++ * To not leave the memory unprotected in between, put all remapping hardware
++ * units into abort-dma mode with DMA remapping enabled first and disable the
++ * TPRs after that. The units leave abort-dma mode at the end of
++ * intel_iommu_init(), after DMA translation is enabled, when the real root
++ * table is installed. If DMA remapping ends up not being used,
++ * intel_iommu_init() disables it again.
++ *
++ * Return: 0 if no TPR is enabled anymore, negative errno otherwise. With
++ * intel_iommu=tboot_noforce, TPRs of unknown status only cause a warning.
++ */
++static int __init dmar_take_over_tpr_protection(void)
++{
++	struct dmar_drhd_unit *drhd;
++	struct intel_iommu *iommu;
++
 +	if (!tboot_tpr_active())
 +		return 0;
 +
-+	switch (tboot_clear_tprs(tboot_noforce)) {
-+	case TPR_STATE_ACTIVE:
-+		return -EIO;
-+	case TPR_STATE_UNKNOWN:
-+		return tboot_noforce ? 0 : -EIO;
-+	default:
-+		return 0;
++	/* Abort-dma mode would block devices using the RMRRs (VT-d spec 3.4.4). */
++	if (dmar_has_rmrr()) {
++		if (intel_iommu_tboot_noforce) {
++			pr_warn("RMRRs present, disabling TXT TPRs without DMA protection\n");
++			return tboot_disable_tprs(intel_iommu_tboot_noforce);
++		}
++
++		pr_err("RMRRs present, cannot use abort-dma mode to take over DMA protection from TXT TPRs\n");
++		return -EOPNOTSUPP;
 +	}
++
++	/*
++	 * The translation table mode can be changed with DMA remapping
++	 * enabled only if the hardware supports enhanced SRTP. Abort-dma mode
++	 * needs 256-bit invalidation descriptors, which are only set up for
++	 * scalable mode capable hardware.
++	 */
++	for_each_iommu(iommu, drhd) {
++		if (ecap_adms(iommu->ecap) && cap_esrtps(iommu->cap) &&
++		    ecap_smts(iommu->ecap))
++			continue;
++
++		if (intel_iommu_tboot_noforce) {
++			pr_warn("%s: No abort-dma mode, disabling TXT TPRs without DMA protection\n",
++				iommu->name);
++			return tboot_disable_tprs(intel_iommu_tboot_noforce);
++		}
++
++		pr_err("%s: No abort-dma mode to take over DMA protection from TXT TPRs\n",
++		       iommu->name);
++		return -EOPNOTSUPP;
++	}
++
++	for_each_iommu(iommu, drhd)
++		iommu_enable_abort_dma(iommu);
++
++	pr_info("DMA protection taken over from TXT TPRs, all units in abort-dma mode\n");
++
++	return tboot_disable_tprs(intel_iommu_tboot_noforce);
 +}
-diff --git a/include/linux/tboot.h b/include/linux/tboot.h
-index d2279160ef39d..fb06c6711a5fa 100644
---- a/include/linux/tboot.h
-+++ b/include/linux/tboot.h
-@@ -24,10 +24,17 @@ enum {
- #include <linux/acpi.h>
- /* used to communicate between tboot and the launched kernel */
- 
-+/* TXT Extended Data Element Types */
-+#define HEAP_EXTDATA_TYPE_END   0
-+#define HEAP_EXTDATA_TYPE_DTPR 14
 +
- #define TB_KEY_SIZE             64   /* 512 bits */
- 
- #define MAX_TB_MAC_REGIONS      32
- 
-+/* TPR Base Disable BIT */
-+#define TPR_BASE_DISABLE_BIT  BIT(4)
-+
- struct tboot_mac_region {
- 	u64  start;         /* must be 64 byte -aligned */
- 	u32  size;          /* must be 64 byte -granular */
-@@ -58,6 +65,15 @@ struct tboot_acpi_sleep_info {
- 	u64 kernel_s3_resume_vector;
- } __packed;
- 
-+/*
-+ * structure for tboot extended data elements
-+ */
-+struct heap_ext_data_elt {
-+	u32 type;
-+	u32 size;
-+	u8  data[];
-+} __packed;
-+
- /*
-  * shared memory page used for communication between tboot and kernel
+ /**
+  * parse_dmar_table - parses the DMA reporting table
   */
-@@ -122,6 +138,8 @@ struct tboot {
- 			 0xaa, 0x19, 0xea, 0x4d, 0x5, 0x7a, 0x8}
+@@ -675,6 +768,26 @@ parse_dmar_table(void)
+ 	if (ret == 0 && drhd_count == 0)
+ 		pr_warn(FW_BUG "No DRHD structure found in DMAR table\n");
  
- bool tboot_enabled(void);
-+bool tboot_tpr_active(void);
-+s64 tboot_disable_tprs(bool tboot_noforce);
- extern void tboot_probe(void);
- extern void tboot_shutdown(u32 shutdown_type);
- extern struct acpi_table_header *tboot_get_dmar_table(
-@@ -129,7 +147,9 @@ extern struct acpi_table_header *tboot_get_dmar_table(
++	/*
++	 * Only on a successful DMAR parse: if SINIT programmed TXT TPRs for DMA
++	 * protection, take the protection over and disable them here, before
++	 * any queued invalidation (QI) is used. TPRs block all inbound DMA to
++	 * their protected range, including the IOMMU's own QI ring, so leaving
++	 * them active makes the first queued invalidation fault (Invalidation
++	 * Queue Error) and hangs the boot on any system with interrupt
++	 * remapping enabled.
++	 *
++	 * If parsing or the handoff fails, dmar_table_init() propagates the
++	 * error and both the IOMMU and IRQ remapping preparation are aborted
++	 * before QI is enabled. A forced tboot launch then panics in
++	 * intel_iommu_init().
++	 */
++	if (ret == 0) {
++		ret = dmar_take_over_tpr_protection();
++		if (ret)
++			pr_err("tboot: Failed to take over DMA protection from TPRs\n");
++	}
++
+ 	return ret;
+ }
  
- #else
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 5a2e705a2f2e0..a24841eaca6ef 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -193,6 +193,11 @@ static LIST_HEAD(dmar_satc_units);
+ #define for_each_rmrr_units(rmrr) \
+ 	list_for_each_entry(rmrr, &dmar_rmrr_units, list)
  
--#define tboot_enabled()			0
-+#define tboot_enabled()		0
-+#define tboot_tpr_active()	false
-+#define tboot_disable_tprs(tboot_noforce)	0
- #define tboot_probe()			do { } while (0)
- #define tboot_shutdown(shutdown_type)	do { } while (0)
- #define tboot_sleep(sleep_state, pm1a_control, pm1b_control)	\
++bool __init dmar_has_rmrr(void)
++{
++	return !list_empty(&dmar_rmrr_units);
++}
++
+ static void intel_iommu_domain_free(struct iommu_domain *domain);
+ 
+ #ifdef CONFIG_INTEL_IOMMU_DEFAULT_ON
+@@ -229,7 +234,13 @@ static void init_translation_status(struct intel_iommu *iommu)
+ 	u32 gsts;
+ 
+ 	gsts = readl(iommu->reg + DMAR_GSTS_REG);
+-	if (gsts & DMA_GSTS_TES)
++
++	/*
++	 * Translation enabled in abort-dma mode by the TXT TPR handoff is not
++	 * a leftover of a previous kernel. There are no tables to copy and it
++	 * has to stay enabled until the real root table is installed.
++	 */
++	if ((gsts & DMA_GSTS_TES) && !(iommu->flags & VTD_FLAG_ABORT_DMA))
+ 		iommu->flags |= VTD_FLAG_TRANS_PRE_ENABLED;
+ }
+ 
+@@ -1822,6 +1833,10 @@ static int __init init_dmars(void)
+ 	 * flush_context function will loop forever and the boot hangs.
+ 	 */
+ 	for_each_active_iommu(iommu, drhd) {
++		/* Kept in abort DMA mode, until translation is enabled. */
++		if (iommu->flags & VTD_FLAG_ABORT_DMA)
++			continue;
++
+ 		iommu_flush_write_buffer(iommu);
+ 		iommu_set_root_entry(iommu);
+ 	}
+@@ -2811,6 +2826,11 @@ int __init intel_iommu_init(void)
+ 		if (!drhd->ignored && !translation_pre_enabled(iommu))
+ 			iommu_enable_translation(iommu);
+ 
++		if (!drhd->ignored && (iommu->flags & VTD_FLAG_ABORT_DMA)) {
++			iommu_set_root_entry(iommu);
++			iommu->flags &= ~VTD_FLAG_ABORT_DMA;
++		}
++
+ 		iommu_disable_protect_mem_regions(iommu);
+ 	}
+ 	up_read(&dmar_global_lock);
+@@ -2822,6 +2842,16 @@ int __init intel_iommu_init(void)
+ 	return 0;
+ 
+ out_free_dmar:
++	/*
++	 * DMA remapping is not going to be used. Do not leave the units in
++	 * the abort-dma mode of the TXT TPR handoff, which blocks all DMA.
++	 */
++	for_each_iommu(iommu, drhd) {
++		if ((iommu->flags & VTD_FLAG_ABORT_DMA) &&
++		    (iommu->gcmd & DMA_GCMD_TE))
++			iommu_disable_translation(iommu);
++	}
++
+ 	intel_iommu_free_dmars();
+ 	up_write(&dmar_global_lock);
+ 	return ret;
+diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+index 5b3d234ae2659..4754c0546f1b3 100644
+--- a/drivers/iommu/intel/iommu.h
++++ b/drivers/iommu/intel/iommu.h
+@@ -186,6 +186,7 @@
+  * Extended Capability Register
+  */
+ 
++#define ecap_adms(e)		(((e) >> 52) & 0x1)
+ #define ecap_pms(e)		(((e) >> 51) & 0x1)
+ #define ecap_rps(e)		(((e) >> 49) & 0x1)
+ #define ecap_smpwc(e)		(((e) >> 48) & 0x1)
+@@ -290,6 +291,7 @@
+ 
+ /* DMA_RTADDR_REG */
+ #define DMA_RTADDR_SMT (((u64)1) << 10)
++#define DMA_RTADDR_ABORT_DMA (((u64)3) << 10)
+ 
+ /* CCMD_REG */
+ #define DMA_CCMD_ICC (((u64)1) << 63)
+@@ -527,6 +529,7 @@ enum {
+ #define VTD_FLAG_TRANS_PRE_ENABLED	(1 << 0)
+ #define VTD_FLAG_IRQ_REMAP_PRE_ENABLED	(1 << 1)
+ #define VTD_FLAG_SVM_CAPABLE		(1 << 2)
++#define VTD_FLAG_ABORT_DMA		(1 << 3)
+ 
+ #define sm_supported(iommu)	(intel_iommu_sm && ecap_smts((iommu)->ecap))
+ #define pasid_supported(iommu)	(sm_supported(iommu) &&			\
+@@ -1414,6 +1417,7 @@ static inline bool dmar_policy_force_on(void)
+ }
+ 
+ bool dmar_can_force_on(enum dmar_force_on force_on);
++bool dmar_has_rmrr(void);
+ 
+ extern int intel_iommu_enabled;
+ extern int intel_iommu_tboot_noforce;
 -- 
 2.43.0
 
