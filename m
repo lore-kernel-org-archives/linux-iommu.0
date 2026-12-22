@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932480;
-	b=0rEDyI3mBAPqLlOsSFekulDv91EbUw0s7OEg6+IpA8YyaLXyPeSavGCk07kHQEqJcoRC
-	 kA26VJrP7NZjkGPIzIcfU1MTUhPMCemYKPFaNCnv303zCNZ6H981nYPczZ8uKUprcUWEc
-	 BJH60zBokm2KyxIgtwnJJAovdxWNLUTjIAqolNLuTDPKiFR3VUCMP/5nsfWN9B2L6rRXT
-	 8LX+Z95Yf2kFjQdec1OZrJNL83FHoApI8PY9L90Usm0Vs2r6M1vNWASFFqYkGuZTr3myg
-	 g7DUtrhceLH+0ufSzmSI0ZBI+XFddXrZqlBJu5OpX4mOGLGWQavfHPt99occE4WIGQQ==
+	t=1797935450;
+	b=Iayd9L/u/ToXwkEyh4jzhSJ4ZI7iNI4PUw+IZVM6i6OycBuI7k+U/yaupJ3u81a5RYTg
+	 8IuVw0hl2ZxCKhyXTtKZKVetJUMmXgdDFra9ZazrUGK3jKnXXu/xrPhbo6NRu4VzfBaBo
+	 7BjYqgux7U07XQJrz7in9KwvSmWdjfgXgpIZe+GtKIuHOztHZS9ayzxHVSOQRoP7c1so8
+	 TM/DWCikD/JcI858tnfiHdyYGZN1fSKbzmga/Lc4sV0uIMkdwvEom8IrhWeECfOCMEbWY
+	 jRYIzlg9vhZZfcSlcJT/hfmwJHPkh5Zm6qlBM4mDvi9KNWrBs1n7gLsmJRRSYSwlBDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932480;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=MQWCqAvsmR+xLJRKiit+WcIqbs9laVD3KZJgrP5zaHg=;
-	b=fpNqyeju5IsnzkOpwGNC06QFFBOTgk1hTj0Y3vSZzNmXMXop9FDq/tm67CjIT7Ozg9eI
-	 KgwTMo15j2SdaqwlCQ1eX7lLw4QllM8uGQYFtF51nif9xD24yFSgMyuCmxh17RlzBBv/2
-	 3i+ixW67qPzNVDZ3Uj0FXnWd62diB+XyPFB0Y9deSZCu8b0sawnHpHBq/s3P3ZGyWlDMl
-	 GA+vrpawnAmfRMCujUDzSo4VjRpdC72VwjkD09Nd9yrBL7u4WnB5m8A5OERCIeSAaDhBF
-	 5E4zSRSlWAzj1X+VYDFGrqfHJecZ88ovQVucZq88FOYA4xtopBb5mMTv2RfyaNd2Jvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935450;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
+	b=3dM7t2Zwj2JT842NGoe3mPXTWmrr2F7OoTTTVltEAUpQwdMJ7KrFSvnZyxclnvxi+vFd
+	 xQlYwMuY3a5q/rsgNl+igGyvJ6sy9nQOyau3G8vmsS4uVoyzJp+pYZAlfhCbKLdEv+KeG
+	 9SV4sgCvO0Y8j9pxOnhhbQzk8Arj6CKhjafvNrjQBpTnOYeL5uKuT12VTTvlCzMyWWDFS
+	 y375twT7uu0mn9Gk7LM7BvtWgDEg2IvUb2hoUivk6MUOuGsORzvo/PBicL139MZLVyJjV
+	 jIqzCCJ3902WYubtQXkG+pug6lYUxaba5p+2lPBOddN/Xn04SVhdYDmX3M/Z0iDuBuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DOnfDtE3;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C528606A31A;
-	Tue, 22 Dec 2026 09:41:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C528606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2811B606A339;
+	Tue, 22 Dec 2026 10:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DOnfDtE3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797932479; x=1829468479;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=MQWCqAvsmR+xLJRKiit+WcIqbs9laVD3KZJgrP5zaHg=;
-  b=DOnfDtE3+AqjlQP/nl3qFuwFqMZaTALmAz8IlWUlx2qsscSMWzdjIlXZ
-   /N0RhoQl6++p5miNRNShWp4xKBcwitzNXTx1YG6JTsn7Do9dRlG5bkIjE
-   eMn15FocikImprms6Kc3dCGL1Qjy2j0tqmw0dp3S+w3NrAZFY+kcDdiKb
-   oHdb4M7cVLmzAQOst0ESVgFcbi7zCsSqifhj3OYF2jPKK0tPVKI/tlSjL
-   sAYR7L+BQzR1ofrQaPjcukkKGlfrKOhsHWIH2BMNJ0d5NWLf0kP8XBWTw
-   /oHrhImOEEqP2AtJB+BvL6L41oTUKtm7vhc3zsO3mAxDs7Z+HFVxgt+co
-   w==;
-X-CSE-ConnectionGUID: E+U+lvZ4SAGyaR4cpNAvDg==
-X-CSE-MsgGUID: HfjA+KeeTVqweVDxcfJjXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7037650"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7037650"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 01:41:19 -0800
-X-CSE-ConnectionGUID: CYfMGe7gT8OBkezCXXaocQ==
-X-CSE-MsgGUID: yii0re5/TpS6e/gCaVIYBg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="20956238"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa013.fm.intel.com with ESMTP; 22 Dec 2026 01:41:13 -0800
-Date: Tue, 22 Dec 2026 17:27:29 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>
-Cc: "Tian, Kevin" <kevin.tian@intel.com>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8951F000DD;
+	Tue, 22 Dec 2026 10:30:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797935449;
+	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XdhJWmV0rXb43r3E+QNE76+u2W8DJTy3CvDDfzCAEmhV5p7N07TR7ct9vbesxu986
+	 innkLerRrmtQwYxy+RTkdfNUX4H7o0LONvEmR3zmVaTeVry2CCUO7+0nCvqts69wdI
+	 Rq9kSLYGsoevtkD2E1ThHN3+8T/U0X9EFDnDJlJ+RMJpe0Ar9tjG+moHBkFFdSvrvL
+	 Lro6aqJXX2bIFXs13D+cTJq3smf4WWJW2K7d0Gg9P3JpPw50FRg+e4zH+4n9AUO0AJ
+	 Mi6UnGKZDB4xGrPruK5iuDjvgGhSXvIjrMs4FGiTtqp08Ikf+DXdVMszqYtVjv2E5x
+	 HjJSVd4TFZlgg==
+Date: Tue, 22 Dec 2026 10:30:42 +0000
+From: Will Deacon <will@kernel.org>
+To: Fabricio Akio <fabricioakio@gmail.com>
+Cc: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
 	Robin Murphy <robin.murphy@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 5/6] coco/tdx-host: Add skeleton to support PCI link
- encryption
-Message-ID: <aypCgX4Bk1mJ1rAY@yilunxu-OptiPlex-7050>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-6-baolu.lu@linux.intel.com>
- <SA2PR11MB4844685096F3EC7949A03EA68C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <22469b1d-7a79-4fe4-b32b-40f9931bf971@linux.intel.com>
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Val Packett <val@packett.cool>,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth
+ voting support
+Message-ID: <aypRUlGOmcN63u9-@willie-the-truck>
+References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
+ <20261222015853.1089366-1-fabricioakio@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -99,25 +71,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <22469b1d-7a79-4fe4-b32b-40f9931bf971@linux.intel.com>
+In-Reply-To: <20261222015853.1089366-1-fabricioakio@gmail.com>
 
-On Mon, Dec 21, 2026 at 03:00:57PM +0800, Baolu Lu wrote:
-> On 12/18/2026 4:09 PM, Tian, Kevin wrote:
-> > > From: Lu Baolu <baolu.lu@linux.intel.com>
-> > > Sent: Saturday, December 12, 2026 12:00 PM
-> > > 
-> > > +static bool tdx_supports_tdisp(const struct tdx_sys_info *sysinfo)
-> > > +static void tdx_tdisp_init(struct device *dev)
-> > 
-> > why 'tdisp'? it's never mentioned or explained in any patch...
+On Mon, Dec 21, 2026 at 10:58:42PM -0300, Fabricio Akio wrote:
+> On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
+> > @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
+> >  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
+> >  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
+> >  	.tlb_sync = qcom_smmu_tlb_sync,
+> > +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
+> > +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
+> >  	.context_fault_needs_threaded_irq = true,
+> >  };
 > 
-> Fair point. 'tdisp' is beyond this series. These helpers actually gate
-> and register the link TSM, so I'll rename them to
-> tdx_supports_link_tsm() and tdx_link_tsm_init().
-
-Previously Kevin suggests we call this feature Trusted I/O. I'm good to
-it. So if everyone agree, we name it tdx_supports_trusted_io()?
-
+> In fc543b428340 as applied, and in next-20261221, these two lines are in
+> qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
+> context is the same in both structs, and git apply of this mail on
+> fc543b428340^ puts it in the first one (offset 27, the other hunks 33
+> and 37).
 > 
-> Thanks,
-> baolu
+> So qcom_smmu_500_impl0_data gets the path in icc_init and
+> qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
+> to test.
+
+Thanks, this is probably due to a conflict with the identity domain stuff
+which initially broke the build :(
+
+I also can't test any of this stuff, so I'll have to rely on the Qualcomm
+folks to send a fix for this if it's broken, as it's now in Linus' tree.
+I'm also going to be away until the 4th.
+
+Will
