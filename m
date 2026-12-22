@@ -1,117 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897795;
-	b=QR8PbkjaRX2qC2vQElawNvW+CsWS+JUiTqsF2WoHpam6JtbTXdBTqyRjADb1jc+ozVrx
-	 vb7/unDS57tbv8I0RFqYGRLaJbirzIAemVwLq7Hyk6zKKrQL0xf40mlEJXSQ6gDFpjmlI
-	 d0Z/d7sQKYdqjcm6O0WLaTqqoLOFVIWPrZc8yOHsI8+U6J5e5w5Z3TxyqlGHwSypYsbx0
-	 HG98w7cXtBfuzMV/FN8v8W0JJps8RcnAKAIgSaI4YshqxnRKyrcia9Qi+CXumFGwup4Pt
-	 phTrpEfllTJBtjdYmsMH48Uohkk4gOvmm66TWiNZ2g/jGpTfBQwzGbCGL7wFX64aW/Q==
+	t=1797903676;
+	b=u4w8jmpZdT5805awiETl29ylmBsIAha/tYufShuEVSX0qvt+VeLFjkKDH6gfYRtuD0ZG
+	 e+xMl3h7kA9KhRRqljVGjN6FA4qEoFpCuHmmyt1vXOwcjT1m3T6n3fV3jUtSTHba3h2l/
+	 rLq9hc7CF/WU0jzg2mhA+3itkmkdumkxe18C2q8IvnZyh7AfiMOXmK/buixovNA08aKRZ
+	 +kPqfy+bhBm+Q2tCwEto01IYV0SMJjM1Mh0x+hpGHbPsjdpQ7eohtdLNkOd79OWPNA4/8
+	 2U/tQQ67rVy4FszD7Oa9oAXbv6HZdDQDz/sCsUvQsjPGWMlfLT/5+DPkf78S+fFFK3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-	b=4GB27lauLD9n5sZQgnM5XNNJN3pQD8C0R6JMg6li8tI14zW/2uGie38OYchTXiFh1n31
-	 ATtyT0T8UQES2il4ZxmA+/iO0JZ5I4+zs6EiJfgPymgfKFvuBpNvjGQ0tb/oeLXHv3rRN
-	 DBAMWcMTl3QKajU7/tWB0taHQTcA9kfA0IsHK+QUdGMqGZi/r4rFGn9tEVKknD31sWff4
-	 3l+MalmJaXfRbqzkHdTHuhYriaysXgOC5yNl6kFehhJeLnDCX73yUEKKICBPzf7hEtbzd
-	 ywQkLDiO5F35GllGxOjXaFqhzqy/uHYeScyFpk9S2IxIh1l88TtynHpXLzwXBlU8lKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903676;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=sVi520QV3aIoU169hi+B1+7p5OHS0ayRlHSLD3/U1Ao=;
+	b=CiopihN55IyEdC0Ir4pLyX4+2zwEkOkTBm5x7ncVY1EIHVCfjBLGvDNzMNVrox3qXrRl
+	 piObp4MKdkhOh+c8+OscGMgO/xE8V2gXq2D3XSZsbh4RiFZjO4pN29M3owNA4cbL1kXFK
+	 rKUAW6pnwQ0FxBDhKn2qnkuWxcxbAc4d7n5OmsoCX6zZTvvdCEbCDw4Jw1yjuZPlYMUBB
+	 O68F9SCnsAIVwUgWkMaDYNC4SjUa78tn4+72eJLYS4d71zAQIUlVmsta/f00M5yQZ0LpZ
+	 MtKBJbWZq76RIJmNciL43uSI4ZyRkTMsCDI1Skd6lqk+sVgw4LaHTcnW+6mAYxd2whQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=VF6Yhc3E;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MP24vKZj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F7F606A31A
-	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 00:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4F9606A31A;
+	Tue, 22 Dec 2026 01:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=VF6Yhc3E
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9528b562a48so17168685a.1
-        for <iommu@lists.linux.dev>; Mon, 21 Dec 2026 16:03:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797897794; x=1798502594; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-        b=VF6Yhc3EEd8tvx66i2MpX3yxwCi3w/39qjGRCUolzJMlriBz48OC31Y/yvq5o0HOIB
-         jLRk2hqS9hHTGdtDXRktB6xJ7wMOW4mFdf7SeXGgGmDKeOCHerYEF0AnLO/9r/cNakzQ
-         JKaBvEzqZYWVLTvUfRTCFeL5W8zYRkW+qW/hPUHKyIRfKXyEx+F8X1q2maQZ4x0p8jZw
-         bYRBYHxpTsxvuSdRnAEAtr+x376I0xPz/hJ9FT5XLema3o0Y+866A6Sai60fgOlHytUy
-         e7WF6uMnBHUEDUoehyHNPt1sznvTq98KG0sBkxVNjjOPfzf9vvFz+N+5fo2eL/lbepGw
-         9pPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897794; x=1798502594;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-        b=cXMVa6Z1Myd2Vc6smo3pfbTa433+2G7WNKDfYyjYz/Ilpoj3Ea6Cnwmd44CBbwAExZ
-         J/LRYM6HhwzW9mGaYUUUHID6zLikP7UjGD9cMR6BVogznL0tD+Di9a5ucT1YYhkX3/c4
-         ZIhhKhgugbXbNtO78BG1I1yxSaEmxrq5IOmJqTtBWCC8XzNGoXrzR9CRbZ6+ochuXJ3i
-         4nATr0umKUemgIFqvtxiiqmfVRSXHNqLjUNyNcHARvDG1k/CdFCdBFcRM/NJi9oCtWc3
-         71t35XjUh+0wJTLn/+uRDtq7IlE59BheurZ1nSn5+Rbx/k0WWcohSdeAizuNLJkLf5ry
-         NYeA==
-X-Forwarded-Encrypted: i=1; AL+hErElLP/a8gqt1oI30rE1yVH2HXrXUkzyGEgUJrNjXLiXR9AA0SmjZS9I4GVsCtSkKHSPbdjI7Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHPh5xEslC+7Hc5AUDm1w+Ssvsx/3o80l9aGUh6gASolNZbJNae
-	JSEfRpbA5DkNG0os37JYlwdAkLJpzZS8XM+wHKBsr/YikpdYPUeyv29vftvzxSuZUyY=
-X-Gm-Gg: AZFdTZf2jcReDCFguQFm72XbX6p47vvrAKRc8z/ueVoARNJSAh3lHGMyL4mKh+b7nJ6
-	O21uoLGl7Zcj4WB9MUgYtz/e8ATHEW1T8ERDb9iSGe23vlk7UC7+eUboR1LuHdy5GRZHMfDyXJt
-	DubFQPn5CnPOEJZ7AhUf1Wjim4EV/DNQBIr195RA8CWwLJ3EInbuVJQswRmie9sXAChYpOSTzQd
-	0QimdiuvhwwIi5i9zzuI3EjPG0g9Sf3qsGjRSNnC7Tsh6uOgk0qzW/ps1AHak7XE8YVYbe9FBBb
-	6FjxosUeorzTSme6U8ZcddaFzHhNcEFJVfDPs6sGVWLQd4Ldn61LM1R7Mc8m4wnKWPE36zX/GSX
-	hHSSZZCXhzz3F3RNAE35wpzvIv6qR/JgUgsvopbIwmRUmMyQX3lxlWHsHj81P/8ndF1bmbtDWs7
-	lFr5+OzWDvq7FymtDNHRRAnUTxoPWMrngte8yDnJ86hPE972uBerqzVzVTM+LDL5OEuZIiqagT2
-	pmdOuqNlYpPeV4D2kwcZezKPlMSsUYEco0Pv38y4IvCjSJ6VdsGIjSBRzMnDo9xVMoSj2rfXbcL
-	ig81uxWwWKGM8+qJKnprPfkKBwuJNeapaNLDbtxybHNc1k4vpe5hn3D6W2+9XiDK7QacHGBKc07
-	8PS29mkWu71xUfsx0HfHVM3j2yCmOgx81OFWOJ9ZBiA9ywY7aTYCySw==
-X-Received: by 2002:a05:620a:31a2:b0:949:68b6:db42 with SMTP id af79cd13be357-9562b3666d1mr34304385a.23.1797897793548;
-        Mon, 21 Dec 2026 16:03:13 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm666795285a.25.2026.12.21.16.03.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:03:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xfnLT-00000001i2e-3hyK;
-	Mon, 21 Dec 2026 20:03:11 -0400
-Date: Mon, 21 Dec 2026 20:03:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Summers, Stuart" <stuart.summers@intel.com>
-Cc: "robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"helgaas@kernel.org" <helgaas@kernel.org>,
-	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Roper, Matthew D" <matthew.d.roper@intel.com>,
-	"Brost, Matthew" <matthew.brost@intel.com>,
-	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
-	"leonro@nvidia.com" <leonro@nvidia.com>,
-	"Tauro, Riana" <riana.tauro@intel.com>,
-	"Yang, Fei" <fei.yang@intel.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"m.szyprowski@samsung.com" <m.szyprowski@samsung.com>,
-	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
-	"lukas@wunner.de" <lukas@wunner.de>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
-	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
-	"Vijay, Anoop C" <anoop.c.vijay@intel.com>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"logang@deltatee.com" <logang@deltatee.com>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261222000311.GJ134039@ziepe.ca>
-References: <20261217184021.GA2764435@bhelgaas>
- <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
- <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MP24vKZj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64BD61F000D9;
+	Tue, 22 Dec 2026 01:41:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797903675;
+	bh=sVi520QV3aIoU169hi+B1+7p5OHS0ayRlHSLD3/U1Ao=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=MP24vKZjp8fT4KkkxucnxavyTVVw3p/4tJx6tpgA/iEKoqoS8MpIoPGwXMQBmUI7V
+	 0L7l619jtJos9mZrGYtglPS25oJ7Kv3rODaBL4Gd17mfZJeTvc8Vt6ZVJ6QsHgpG0k
+	 5myIQITDlcmAiqdNou6+AZx22euDCfwtJmJRV7dxZrjyY7ipRjCFKscV0C89/DmIl8
+	 wIoT+vM/80Glx5PBF8KHX2tsK2cO3gu/bicEWH0X9mK4n+bDTnRVcL7vgoLKCBBkW2
+	 FTiSInz+HBkkhGi/IwRdyAUrPJyOnmFd08JAK0iezQd/1Hni+iT//D49L0tO16al2b
+	 /pJHhAw0ppdAA==
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -121,48 +49,55 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v9 05/18] iommu: Implement IOMMU domain preservation
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Samiullah Khawaja <skhawaja@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ David Woodhouse <dwmw2@infradead.org>, 
+ Pranjal Shrivastava <praan@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+ Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ David Matlack <dmatlack@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Vipin Sharma <vipinsh@google.com>, Nicolin Chen <nicolinc@nvidia.com>, 
+ John Starks <dev@jstarks.net>, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261214011648.1324877-6-skhawaja@google.com>
+References: <20261214011648.1324877-1-skhawaja@google.com>
+ <20261214011648.1324877-6-skhawaja@google.com>
+Date: Mon, 21 Dec 2026 20:41:08 -0500
+Message-Id: <179790366835.2593083.5095876102253247818.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=392; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=nde7TMex9d3k/UtgfQZEDZ+402MZrd65GNJibrF5mvs=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKdU3RN+vPV9isPwvnn2MMTSZn3lwnq0IBY+lr
+ HJk9HtvLMOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynVNwAKCRC7dyhM23N6
+ 3gs1D/9c2gd9I8eYUTL6D12Yr5gX7H9TvvKiU7y5XJidC6jXHFcqk8LVn2oVCAFIpP2WbeVhDwj
+ jrFFHjNBmgylbm2ER9AJcgD3/w3hO/ZZjran2GIexpdCnT2q6VpAUMWMWOza0jP1tEBB13P5jdL
+ rZjqqTGqBMUcugeVDEB4rol6hOoUZbKv2+LOVdKt86Z4XMde4hcNYl8MfHoqEI7raKYRVv3cX/L
+ qws22QdhtUUEotKIxTPFBC2e/oiya4cYpAqGLIoGaQ+uefGSzwEQQoEIPEA1IcG3NM9CY4IxW5Z
+ kK/rVpAxSlFeNdVUCbMxCDphjGEAbl9FFaXLyqcOv0fIrn8P9BRi8gC5T9vtwyVJmcXy/RVqkQw
+ AQ3rwM6AT9ok0dXRIZgsUX22H/49FhCjX5gVmvtQlYvkorT+QgHx3D0K4nCT0f5eDOQsofIG3K8
+ KAHeqq1cP89zABqLY+Tl8OHy7zpd5YgNjvE8WrWoEr9XSc/DmIBSoVPgCoAogNruRUildF12zc3
+ 71OE0OMFrR0cDot6qQFn/JbomiQ24fTIF9W7A7C+nazBPpNFtkRBA9Ygc/w19G27OGMdl0SuoV8
+ 0AA+5HokG+rnzFyqVq/DxQBE86OVscJze8y/1p+Zi6gLZMcayNiE/7AYOT2F4UE2Azgj7uEp3c4
+ 0QUTuVvxKNYhqsg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Fri, Dec 18, 2026 at 06:11:48PM +0000, Summers, Stuart wrote:
-> On Thu, 2026-12-17 at 20:33 +0000, Robin Murphy wrote:
-> > On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
-> > > [+cc other P2PDMA and DMA mapping folks]
-> > 
-> > Thanks Bjorn.
-> > 
-> > > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
-> > > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
-> > > > directly,
-> > > > with no IOVA allocation or dma_capable() check. A client with a
-> > > > DMA mask
-> > > > narrower than the provider's BAR bus address is handed an address
-> > > > it cannot
-> > > > reach, and silently truncates it.
-> > > > 
-> > > > Return DMA_MAPPING_ERROR if the client can't support the address
-> > > > width
-> > > > requested.
-> > 
-> > The general principle seems sound, however I'm not sure what the
-> > current 
-> > expectations are WRT whether devices with significant DMA limitations
-> > are expected to be supported for P2P at all...
-> 
-> Yeah I think generally this should be true. Our device is a bit
-> unorthodox in that we have half of the device that supports 52-bit PA
-> and the other half that supports only 46-bit PA. We have deployments
-> planned to take advantage of both of these and we want to make sure
-> larger addresses aren't going to the 46-bit capable half.
+On Mon, 14 Dec 2026 01:16:35 +0000, Samiullah Khawaja <skhawaja@google.com> wrote:
+> Add IOMMU domain preserve and unpreserve APIs that can be used to
+> preserve an IOMMU domain across liveupdate. These APIs use the iommupt
+> preserve and unpreserve ops of the domain to perform the respective live
+> update operations.
 
-It is sad that people are still making narrow width PCI devices, but I
-also think erroring out in the P2P subsystem makes sense vs passing an
-unusable dma_addr_t back.
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-Also agree that PCI spec compliant switches have to forward the full
-address without limitation, and spec compliant devices have to support
-a full 64 bit address decode on their BARs. So it is only the
-initiator that needs to be checked.
+-- 
+Pasha
 
-Jason
