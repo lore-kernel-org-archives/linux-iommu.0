@@ -1,183 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797907795;
-	b=H2rLOfcVq6BTS7gsLpa7bN9HeNNiCZOr0CfJDWLmFPTeWnk1xrfwckpJtP9yDC0ZgQq9
-	 5HrJF/JmdKdc0Dhf6WoPczM0VPaSj3s3eZT8NMknurRhovuPbFXdUhU4GQXK06awjMUEz
-	 MevMnaXt4DMxo2V6OJ3/OX5EOjdGv8KGzOn2dU6paMIo5eFEwiP5/sjH9s0xUJHR13JM5
-	 jC+dBzQuBCxfkJEDVJZhY5MBX4RnbKu3UxUM0p67tuO4kgQu2xnTAGQMyie/um5FFvPwE
-	 7WMjGNqtoCKU829t4awPu1eN0FHb2iLXxJ4oQBu0ozSMWkH8R3G9gWpoXRyv8hMHWSg==
+	t=1797911940;
+	b=YaeD8nEueaoPJ1OgLF2+5BJYbtMcEV//FaVpU5fm+4c6VCsRdmnF+z00T4BvFQQd1rS5
+	 Hy/JCEiSUhGmRemuSUrZz0fkzBRi/GwZ9p45dlW3tNddeVjaOQlS24XtRR6kTMR9IC3n4
+	 fcIv8AKxGRsi3+Vq0Lb9fe8Ia/WssQYcGED0qIZYFh5LbMaKtOWcBnj8vMm2F32hfDHO5
+	 ykodSVxEkT0MNWbgHSX06mbvVTuDyyXPT0M84mBAy+Q5DY10bNrCuPxGSoUnnxSpar9X5
+	 Wl9ybN4ksgDmU0wNL7n/geJhA0FQ0JfTe4u74eB4wu6eGpBH9nPfPeXnNB5RGxw4lZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907795;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
-	b=NLfOjXErWLdm+la/U/5PCtnH1hxHl0KLWrCtXTpyyXXa4VzolksMeu+aL4iPW/cxcWiA
-	 yBerkylYMIsHOV8BGj8T6PmBiuN0mtz/R/xPLns/5CjZnv+J+YY3mOBR6y/GjRffYbCA6
-	 lDYAmPzemonqB4dgd2pq2Rh4d1HUduVhg/CnbYW9AmsWFqqiaL1/J7I1r5agEWIu8MWRH
-	 IIpz3OIPJ9yAu4PoRVVCo+144yLnGbDkEa9W5vWzA9vm6KfTuXBWg7uCVo9v/SWkBfXyE
-	 QUqvL/TH4C59bx1dzW2REWu18NnLYlAEr+uuduwjr9iHsl4Kk7wU2ccudfmO4XS8tew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911940;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=eOP5+08ujsYHqsL/3bffYk4gIB3jDlBuMN9fpBzgmwA=;
+	b=R73fisvExxVNfADu/+M3N30qKe/gPl+KDT3Y4INJ39hpKNZXD/NXVpwWvyln7YHrclvc
+	 oB4xGyQlrMNxeVBw0JHhghE9NZCQluy/GXeWQYQhD4Wq5o4RihMtvV80bdnRJCyPxwxgd
+	 /aA1Kq8JmRQvuvSYox2TSeamx8+TNKv+LBJGDADW0aMp/zcMaLBUZ/ndCfcxnUefJWZOe
+	 dWp4w1WQ9WNEzJZllZ6DWY8WkldEM57TqNGBcmmkd7eZfBYh/Nahs31Mn8bkJ5LUhTsY0
+	 geqI1wvGRfdxkaiQ8AH5WTUOZ2Ms7eMK1xQtE6E6qW2fxb7ABcssxqCLI6s13Isj7sw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0VCNVMx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=TXyfla3p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
+Received: from sender-of-o52.zoho.in (sender-of-o52.zoho.in [103.117.158.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA95B606A333;
-	Tue, 22 Dec 2026 02:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA95B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A25F606A333
+	for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 03:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A25F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0VCNVMx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797907795; x=1829443795;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
-  b=M0VCNVMxIvM9g0ywLJa1qxcyo6uQV3mUXg8t8fRk5UXXh/a4nwiRaKuC
-   HqWlb2kCZB0RrPsyLVRcLzTNMnZF1fXXmN3h27v3LgwW+FfYZf8lqJSzN
-   8Y0dVZaqCZI8bok2nCJZwaldNcuEMVPyYmvGhAMFnRvxi+ARN41P9KUNt
-   gwsMhbal3BEjMjqWFvbOIEtVKD7JKIR/fD0FIeAFsQisRwi+2bAKjYdLX
-   KXLStq68XudAh55VTEc9G9lByLYvvwTxaMv6q4CLG+X+itksdoaHZlBa8
-   aEgIQ3wCempa5lhzCrQ5gzG0mr/XW7ZAZJMLIn1VLcATmvFJVcax2UQ7K
-   Q==;
-X-CSE-ConnectionGUID: SNPd5N5ITHGFTd2R11g8cQ==
-X-CSE-MsgGUID: 6EZ+GN/7SZ+ZOceXsxXo1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6609337"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6609337"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:49:54 -0800
-X-CSE-ConnectionGUID: dzHFyAfmRsGTqMpo8a6N6A==
-X-CSE-MsgGUID: e/wsalAARheDAsLtXMvfvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18966144"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:49:54 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 18:49:53 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 18:49:52 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.23) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 18:49:52 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=h/DongT9p//DjpNbDeQSvgdv3Kys0JeIVNu4FLiBRGmzwI6U9VImu/Pby6oyjFVyKhkFJ/ZCt/Fy3wIE3/GCU18o4rWCVnXjaWZXj+74+yG2ARg4171WW1cr+zoIanlFSNWPaojcCy0j+SNe42FURYM/KDKWTFWPnxDi0rpUgF1CblmvESuTVZ8NZJh2yCpiCSPGPq810tMAHBi+yxGkK5N57Qhbi36WkhOzc1fPrd4bnJT6xETr5Vf9nq016ldE5eUaFx71rqg6v03ftNmWNr3oDz9yH5bbK2hI696wAqk7YS1JzI4rRPTWlWFa7Kl68C3Pfx1cA1g3qIbA/mvkHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QkOYhQplM0e9i/oL6JpUOurmLao8mUN7+GPuZ5gCBRM=;
- b=nGU60o5/pfFH+4apgFgLtdml7R7fnhcUl4ptdgzNc57l8EADQ7w/p79lDxA4sWV8B1A6Fmyxz0ZfmNPcXPm+F0/h3dwYw7KuKUFR6glpXtBKoD9bNQfAk24v/USPz5IavjslL4hHlnlSuw66I9+2YFVGWoov3dXHqlz94NfQ/ngCANp8Wgvl1Z89QkrUplSZfTaz3eoCVpmqYdK1+60xfl3Gygz6JGwV6r7rVV6Tkx1wyg2KMKwIgUQsXphSdgoeQe1EjVPu1YFk9S3tu6wKRJmBGljPidFbINlk/M8mvb906fgQ0fW9a7hoJpJda8kNOT0e1+PjqoLXcPQKL618eQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by LV4PR11MB9516.namprd11.prod.outlook.com (2603:10b6:408:2dd::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 02:49:49 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 02:49:49 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Lu Baolu <baolu.lu@linux.intel.com>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "x86@kernel.org" <x86@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "yilun.xu@linux.intel.com"
-	<yilun.xu@linux.intel.com>, "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao"
-	<chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Joerg Roedel
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
-	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
-	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: RE: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-Thread-Topic: [PATCH v4 0/6] coco/tdx-host: Introduce trusted DMA
- initialization support
-Thread-Index: AQHdie8fRqBwFIQXQ0O39raFmR+YpbdoZy/Q
-Date: Tue, 22 Dec 2026 02:49:49 +0000
-Message-ID: <CO1PR11MB4835F27145693782DA1458638C58A@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|LV4PR11MB9516:EE_
-x-ms-office365-filtering-correlation-id: e04bdc63-e72d-4772-6f3e-08df5fd63f01
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|6133799003|10067099003|18002099003|22082099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021135927099003|261021121427099003|5023799004|11063799006|56012099006|261102123227099003|38070700021;
-x-microsoft-antispam-message-info: qmsbQtEfTIZVssE3tlWyENoIKQzC7GxVPROkr/ceolXMy45CodU7CWlMgPLMYHgCF9Ofmj07I34FjU7OdUrPVAdWxkDSc9KJ+Ow5jTUHoJXf9B9eMgtpiS64dB7e8rr5FNEG0bYq9uXM1tDa/2BkiWTlnQ9lAp/XTaj/62cX8eKfVmgSeNceautdvQMUSpLZAxeziTC2QVvJxh8f4rCRB3qgWffYIr9WD6SVjIF77pA72NCo592ffw+fs5PqlEXkS7dkcaxup/owznWI5BWRxzLSi2O/mDf3wgFbuBpvuZj2hxIXOKFz38a7VPlXaHUSqRl0E3TSfzN/UFfevC8jzkc6IbwkLCfinvj0GxsBDqFL/n3FRZUKrsUj3Z3/+rNkNHlDfk7/bAFICTGNyhICM3c+AqO2BQCCbSclxIqyDlU7i4fZ9+WkXGTJlxsErCEInwrtvJxzqfbljd/lW2E0T/kLXAaGE2z7O2Pd0gIS+ck7SakC4NhyXlPp7w+NjnrqcTATcwLVHOMcoljJ3wLJTD2qzwEpuWBuryqBG1qFu1Mx8wbtuwK3pDpUz7Rty/hr9uiFtuAxVBOVfrAe/GPt7uBv+C72dxUP+REnGahadmKOqZYoTpl1yaJMr5/VoDSvIENVWtUDbConU+2g3w22eAQ2NtDzZUibQYjZ5gfO/u+CR4LP7VvsvwG9a90jJm2UOf5UowU83jQMRlL8MHt4uBWyFJUIhPnywPeYCv220fs=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(6133799003)(10067099003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021121427099003)(5023799004)(11063799006)(56012099006)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5ajOIwvp2BdW0Ht0VVEJKz2OWpDeVRFE+I1XNqEQsHv9Zl1RpjE+Q6lGFKPQ?=
- =?us-ascii?Q?/OEl8MTY+FL9+L7OfAjnfNbPmIUsJQJiZMyu59Crz1UAEBtmapVEY74wfawh?=
- =?us-ascii?Q?ykudZDAFpWA4hQ4WUkuVSN5RTcIF+R088wbkP/zRL/+6vvUwv7eXobgLTcda?=
- =?us-ascii?Q?k+TQ2S2GTrp+KI/MouzzYWvqd3ao3mQu6iTv/AbXke/2rOkzJhLG8ONwAGdI?=
- =?us-ascii?Q?LcebhkBFtccWZ63ALX9kwrFG+q2iFHMhkkC2gp+b8Jvb2XmOh2crb05Yqbnf?=
- =?us-ascii?Q?dEflKhy3QC9yusacg2qq+L27QjtwTg82qauaYM89jBO4m7H38pdINpD0NfqH?=
- =?us-ascii?Q?rsdjoij4v6Zc3QiWWzlFbWWFa4HkFkNb9YZDuW7M+s6wGoeoAk/tPTOrjALo?=
- =?us-ascii?Q?cqbWwGa30GAbgWbcEGlPVbS3AWwGiJcvdQxTpRh4cndGOHXvoRUijpdsd73k?=
- =?us-ascii?Q?lxNDZcq635+YNb/TQRiopSlu+IvCezylENh3P02XtAJwMQVgBvJMEs6uJzzM?=
- =?us-ascii?Q?wdRSc5pUsxSTmfPUlPIFu1Q6PMCbqXVU7qHDD7EJbzQAltlsM96Y1kGZijKw?=
- =?us-ascii?Q?0iUkM5O3H7owZnGiXWBOSZHMH6Rh4+wLzqFqVjWnLEsQ1q2kfJWC740wodjS?=
- =?us-ascii?Q?Ub0G+mfJZKu/eTAHbcdcH6TD+a0OFgMPXaUAwNtGuALo3Q8G+Wi1HKiKGrQ+?=
- =?us-ascii?Q?3QTHTnhihZ6CnjgitW3GmiyaG0SbYc9KIIUBnmt6VfzRXl/kgn2Q0I8Iur9o?=
- =?us-ascii?Q?bfRCzihboAwN15bcFCS7n6flLqrrLjpQOtUsb4mI/gbGpUagVe1dYZMe0KHq?=
- =?us-ascii?Q?FOvSKQDHiB+rJIbnEVzZUtTEZ08A5ytLMIUiq2woLw1CgbmvdFAstPil3ODL?=
- =?us-ascii?Q?duIM5rb9+tZidgFCmfCTyHuXMtz24681VTyt1vZaIs0pG6915kWILYCNfQt2?=
- =?us-ascii?Q?nutaGvDqxQ48Ksg6eICgyEdOCCSjgQRYeBRon7MYWFUBrDhFQpVHrwfTuSDz?=
- =?us-ascii?Q?z9Jl6AS7ObSveMCKQKmLvO5zydsewFl1IqZ8uVpmBfC3Kh96qDZdOFl8uBZ1?=
- =?us-ascii?Q?YO0/sdxYaJiE+ruGS0y9cZxc5lEbJb7erU6EHnkALgAzQHELot2arkc3nBBm?=
- =?us-ascii?Q?L4L2oBFlnWdybe2uEgg5e714u3hb3uS6NqZfy/QnXFwm0cDS+IYUDBK2BRKu?=
- =?us-ascii?Q?19blMWqfrvN2gyv96tAFSjkaWURwj5oaNzwp775bIn2rRQKBLBO6G8jCnFiY?=
- =?us-ascii?Q?imstOpx9tfvE9ZCrLfc4cafbQO4BziG2lDVM8vf36QOdZq3jAMVEL/hfYrBA?=
- =?us-ascii?Q?eJknNs/GQ1yWdMudjhl4fVYmgiAdC/zzFbez4Z7tIm8itmkYmRFbf7Bswq1q?=
- =?us-ascii?Q?MpJB6Lj03hQo761v7Vepm4/nGzmq/RHFlHoNfG3Lkj/rzexlJzWlufXWFZwS?=
- =?us-ascii?Q?DL5WKYDXK+FNqNHLeTrVTqX2pRnBcdwO495dfoACqcOUjUh476TUwD/ZeO96?=
- =?us-ascii?Q?dWIa+E1hHdKqWSGEXYPv/aOxqAJM1ZzuKJ+OtM7xpNSAe2rCIhyqcoZlkQfN?=
- =?us-ascii?Q?N1sQU15u8Ws3QhohAwtI9T31gkYCSX2jQkhdnew6n/u4gWt27f4zqoRwtDWA?=
- =?us-ascii?Q?/U/+DzIAcmJBkMveh4NH0UivhPmAYEqJ1t5l3KQJsIm3ICWNmlxM67uGXAd9?=
- =?us-ascii?Q?7Ots0PAR8FR/p+y2YLu59ECqwmnGjULeT9KyixrpahXUEhte02Z+BgP583Gs?=
- =?us-ascii?Q?id/UPDF/nw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=TXyfla3p
+ARC-Seal: i=1; a=rsa-sha256; t=1797911897; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=IZzD64Y+bSk02nLuYC6Ah9sNgPhjGDmqJODRZU32U4y5j6B52zzZ1hyjQdm2ASHHUFm/qv6LVdwwCubyoy9wx78PXpwu38yiLV5S8bIlLTvp+ze6pA7mdqz+bp+3+/cC5Ow6HRWnwdYEW4V2xxy6foXd+T0fRTa22cTAVDEtGkE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797911897; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=eOP5+08ujsYHqsL/3bffYk4gIB3jDlBuMN9fpBzgmwA=; 
+	b=Iv27Nk70Fmjiel7Z/uWAUqg2BAbKnRECAG5HplnEGejbWOVwfRXYMH8vzqf/Fxjn+D8Diqcga5CtJQn6gMehD9Zp4ldjIwLt2pIHu70xy0kGf/28hsKUxNv8nV1xV/XcoWddCAUzg68j2yVWlWPgzt4DITTuRiOoafcJhklWSFQ=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=TXyfla3p/P+3HBKT2wW8hb3Zu0sP9TMHxtDvmez+d8dwLIT/hsHNrgn6obFGOx98qhsya2s+ps+WRicN4LveXUSbpqWSw+2uX4tO7gqc0eJfENdDDR62EeAREGDSfxeeCoy1WzUo18i+n20JmttGspX9syay/rpkGsQkIysLLCg=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=eOP5+08ujsYHqsL/3bffYk4gIB3jDlBuMN9fpBzgmwA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797911896325852.3737224519215;
+	Tue, 22 Dec 2026 09:28:16 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH v4 00/21] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+Date: Tue, 22 Dec 2026 03:58:00 +0000
+Message-Id: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -187,100 +61,185 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Ubgwf2/O3ZSyxTJgmKQBRaZSJSNzeMfyvCoNZ8bTJYTm88d2VKsGEH5apHujNokRmYk/lSVdxE87UYmajX3wFeIlUq2k6/qU+kDM7MFQWyFDXRr5n9pLMToDxQEh4vSQFaa50OZ2K9GkppektigUXMUXjfhicp0cCWKLKI9sWtjeuGsTg18BmrpO10RVLJnU7gKpPW6oM+adZ3QWR9I+weiwvlGrNzIrVQ7xSP1NV7OKzSoytqLHnVXTSydXw6UdmAgd/Pv564R/4VDTrtaBqDyi7cFBEoX2XlTAoltjBfSmTYCQX1lM76k3fieOV90ctt4scB4XY60MtKaCF8AlYQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e04bdc63-e72d-4772-6f3e-08df5fd63f01
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 02:49:49.4265
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: xgrMW/4xzYY4yqT2EPKSghrc0KzwZnv+SqJKRMo3Pd5y89z26mawMz/opt264BnpzgLajzOxTwtgY1ajLJR23Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV4PR11MB9516
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQzU7DMBCEXyXyGSP/1kmEEO+BenDWa2ogNthpB
+ Kry7rhuuVBxHO3stzN7IgVzwELG7kQyrqGEFKtQdx2Bg40vSIOrmggmdpxzQctstGa0JKgTunI
+ Kg0enJQ58UqSufWT04ashn/cXXY7TK8Jy5lwdGT+P9dZysZHJFqSQ5jksY2eUmEBPngMXToHtd
+ w6lU9qDlMqYnkspnNPt2Iyl2BZy7B5aRiEEBTvbmCi8v9FVUkadHYSzzPpeu6cQPeaYmJDsPsT
+ Hfyhc/VICAF1FpWjWG9UbbgdQN5Rz00MoS8rf7ZerbMWusP72bS2YlIPh/myQ+g+S7Ldt+wEqP
+ 3g9nwEAAA==
+X-Change-ID: 20261112-sm7550-soc-id-v1-c9fed53e91b4
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
+ Aditya Choudhury <mail@inferno0230.in>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-> From: Lu Baolu <baolu.lu@linux.intel.com>
-> Sent: Saturday, December 12, 2026 12:00 PM
->=20
-[...]
-> TDX mode also prepares the IOMMU for trusted DMA. As described in the
-> TDX Connect architecture specification [2], VT-d provides:
->=20
->   1) A trusted DMA translation root table
->      - A second root-table address register restricted to SEAM SAI.
->      - The TDX module programs it with the root of the trusted DMA
->        translation tables.
->=20
->   2) A trusted invalidation queue
->      - A second invalidation-queue address register and dedicated
->        head/tail registers, restricted to SEAM SAI.
->=20
->   3) IOTLB / DID isolation
->      - The TDX module owns the half of the domain ID space with the
->        MSB set. The host is confined to the lower half.
+This series adds initial support for the Qualcomm Camano SoC (SM7550,
+Snapdragon 7 Gen 3) and its first board, the OnePlus Nord CE 4 (benz).
 
-No need to talk about 1) and 2) as they are not touched by any code
-in this series. and nobody knows what SEAM SAI is.
+It adds the SoC ID, the pd-mapper entry, the remaining bindings, the SoC
+dtsi and the board dts. With it the phone boots to a shell, and UFS, USB
+(peripheral), the keys, the vibrator, the flash LED, the SD card,
+battery reporting and the ADSP, CDSP, MPSS and WPSS all work.
 
-let's just focus on the content necessary to help explain this series.
+I sent the drivers as separate series. The dtsi includes the GCC and
+interconnect headers from the clock and interconnect series, so those two
+are listed below as dependencies. The pinctrl, power domain, remoteproc
+and UFS series only add the compatibles used here:
+https://patch.msgid.link/20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in
+https://patch.msgid.link/20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in
+https://patch.msgid.link/20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in
+https://patch.msgid.link/20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in
 
->=20
-> The intended TSM connect path initializes the I/O stack on the first
-> device connect behind an IOMMU. It then stays in TDX mode until TSM
-> teardown, avoiding repeated setup and clear operations on reconnect.
->=20
-> While an IOMMU is acquired for TDX, the VT-d driver confines host domain
-> IDs to the lower half and blocks writes to its global command (GCMD)
-> and enhanced command (ECMD) interfaces. TDX guest and device flows will
-> be addressed in later series.
+---
+Changes in v4:
+- Collect tags.
+- Drop the cpufreq-qcom-hw and qcom-ipcc bindings, already applied
+  (Viresh, Jassi)
+- qcom,snps-dwc3: Add a separate interrupt constraint for Camano with
+  exactly its five interrupts instead of sharing the Milos one
+  (Krzysztof)
+- dtsi:
+  - Route the TSENS uplow interrupts through the PDC so they can wake
+    the system (Konrad)
+  - Use 0x0 instead of 0 in reg (Konrad)
+  - Use the qcom,camano-tcsrcc compatible, as in the TCSR binding
+    (Krzysztof)
+- Link to v3: https://patch.msgid.link/20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in
 
-details like this can be left to the individual patches. otherwise there ar=
-e
-too many knowledge points to be digested in the cover letter. this can
-just stay as a high level description about restricting the host accessing
-to certain registers when the IOMMU is put in the TDX mode.
+Changes in v3:
+- board: Use the strong internal pull-up on the vibrator I2C pins, as the
+  stock firmware does
+- arm: qcom: Explain why the compatible uses benz rather than the
+  marketing name (Krzysztof)
+- arm-smmu: Say which SMMU the compatible is for (Krzysztof)
+- qcom,snps-dwc3: Explain why Camano goes with Milos in the interrupt
+  constraints (Krzysztof)
+- New patch documenting the Camano eUSB2 PHY, used as the specific
+  compatible in the dtsi (Sashiko)
+- qcom,scm: Add Camano to the list of SoCs allowed the wait-queue
+  interrupt, as on the other recent SoCs (Sashiko)
+- qcom,sc8280xp-qmp-ufs-phy: Keep the fallback blocks sorted (Sashiko)
+- dtsi:
+  - Use 4 interrupt cells for the GIC and describe the two PMU types with
+    PPI partitions on PPI 7 (Sashiko)
+  - Drop GIC_CPU_MASK_SIMPLE from the timer interrupts (Sashiko)
+  - Drop the CPU thermal trips that sat above the critical trip (Sashiko)
+  - Move the USB PHY reference from the board to the dtsi (Sashiko)
+  - UFS: Use the Milos fallback and drop "jedec,ufs-2.0", as in the UFS
+    binding (Krzysztof)
+  - Enable QCE and its BAM, the driver is no longer marked BROKEN
+- Collect Reviewed-by tags
+- Link to v2: https://patch.msgid.link/20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in
 
->=20
-> Known limitations
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Changes in v2:
+- Send the SoC ID together with the SoC support, as Krzysztof asked.
+- Use the Camano codename, as Konrad asked.
+- Drop the qcom,ids.h patch. New SoC IDs go in
+  include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
+  socinfo patch adds the define there.
+- Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
+  changed. Please take another look. Konrad's Reviewed-by was on the
+  qcom,ids.h patch, which is gone.
+- Add the bindings, the SoC dtsi and the board dts.
+- Link to v1: https://patch.msgid.link/20261112-sm7550-soc-id-v1-v1-0-57299906d81a@inferno0230.in
 
-it'd be good to split below into real limitations (due to architecture)
-and TODO items. Now they are mixed together.
+---
+Aditya Choudhury (21):
+      soc: qcom: socinfo: Add SoC ID for SM7550
+      soc: qcom: pd-mapper: Add support for Camano
+      dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
+      dt-bindings: phy: qcom,snps-eusb2-phy: Document the Camano eUSB2 PHY
+      dt-bindings: qcom,pdc: document the Camano Power Domain Controller
+      dt-bindings: arm-smmu: document the support on Camano
+      dt-bindings: nvmem: qfprom: Add Camano compatible
+      dt-bindings: thermal: qcom-tsens: document the Camano Temperature Sensor
+      dt-bindings: crypto: qcom,prng: document Camano
+      dt-bindings: firmware: qcom,scm: document Camano SCM Firmware Interface
+      dt-bindings: soc: qcom,aoss-qmp: document the Camano Always-On Subsystem side channel
+      dt-bindings: soc: qcom: qcom,pmic-glink: document Camano compatible
+      dt-bindings: usb: qcom,snps-dwc3: Add Camano compatible
+      dt-bindings: crypto: qcom,inline-crypto-engine: document the Camano ICE
+      dt-bindings: dma: qcom,gpi: document the Camano GPI DMA Engine
+      dt-bindings: crypto: qcom-qce: Document the Camano crypto engine
+      dt-bindings: interconnect: qcom-bwmon: Document Camano BWMONs
+      dt-bindings: mmc: sdhci-msm: document the Camano SDHCI Controller
+      dt-bindings: arm: qcom: Add Camano and the OnePlus Nord CE 4
+      arm64: dts: qcom: Add initial Camano dtsi
+      arm64: dts: qcom: Add OnePlus Nord CE 4
 
->=20
-> - TDISP connect operations are not fully implemented yet. TSM registratio=
-n
-> is
->   currently disabled.
->=20
-> - TDX TDISP is not supported when Dynamic PAMT is enabled.
->=20
-> - DMAR hotplug of TDXCS-capable IOMMUs is not supported.
->=20
-> - tdx-host now depends on CONFIG_PCI and CONFIG_INTEL_IOMMU.
-> Disabling either
->   also disables its existing version reporting and runtime update service=
-s.
->=20
-> - The VT-d syscore suspend guard does not cover hibernation-only
->   configurations (e.g., CONFIG_SUSPEND=3Dn, CONFIG_HIBERNATION=3Dy).
-> Addressing
->   this in a separate thread is planned.
->=20
-> - A failed TDH.SYS.DISABLE may leave an IOMMU in TDX mode, causing a
-> kernel
->   panic during shutdown. Refining the IOMMU shutdown path in a separate
->   thread is planned.
->=20
-> - Dropping VT-d PMU counters with inconsistent capabilities leaks their
->   capability arrays. A separate fix patch is planned.
->=20
-> - VT-d PMU overflow status may remain pending after unregistration. A
->   separate patch clears this before the PMU is re-registered.
->=20
-> - According to section 2.5 of the Intel TDX Connect Architecture Specific=
-ation,
->   certain PCIe Root Port and Root Complex registers are also locked by
->   TDH.IOMMU.SETUP. Addressing this in a separate thread is planned.
->=20
+ .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
+ .../bindings/crypto/qcom,inline-crypto-engine.yaml |    1 +
+ .../devicetree/bindings/crypto/qcom,prng.yaml      |    1 +
+ .../devicetree/bindings/crypto/qcom-qce.yaml       |    1 +
+ .../devicetree/bindings/dma/qcom,gpi.yaml          |    1 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    2 +
+ .../bindings/interconnect/qcom,msm8998-bwmon.yaml  |    2 +
+ .../bindings/interrupt-controller/qcom,pdc.yaml    |    1 +
+ .../devicetree/bindings/iommu/arm,smmu.yaml        |    2 +
+ .../devicetree/bindings/mmc/qcom,sdhci-msm.yaml    |    1 +
+ .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |    1 +
+ .../bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml    |    4 +
+ .../bindings/phy/qcom,snps-eusb2-phy.yaml          |    1 +
+ .../bindings/soc/qcom/qcom,aoss-qmp.yaml           |    1 +
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml         |    1 +
+ .../devicetree/bindings/thermal/qcom-tsens.yaml    |    1 +
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |   21 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    1 +
+ arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts   |  681 ++++
+ arch/arm64/boot/dts/qcom/camano.dtsi               | 3808 ++++++++++++++++++++
+ drivers/soc/qcom/qcom_pd_mapper.c                  |    1 +
+ drivers/soc/qcom/socinfo.c                         |    1 +
+ include/linux/soc/qcom/socinfo.h                   |    1 +
+ 24 files changed, 4542 insertions(+), 2 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261112-sm7550-soc-id-v1-c9fed53e91b4
+prerequisite-message-id: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
+prerequisite-patch-id: bda43aa649ee5769e3290759e7a24c1f0c65bff3
+prerequisite-patch-id: ebbcd42847b48dfc7b3a94269c867a6bea6b0f58
+prerequisite-patch-id: 99651a92d22fbaa9a913a30bbba04ffb05634467
+prerequisite-patch-id: e5ec8e65ea24ad699acd4908fee857694d78dfd7
+prerequisite-patch-id: cc316773e7067119eb7a602dcdfb34ff48ebcd57
+prerequisite-message-id: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
+prerequisite-patch-id: 0c120428e7a159c2ffbcf6a74752d346ee0c48fb
+prerequisite-patch-id: 14a6938a25a2cf02316be330d25cec32b69354c8
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
+
