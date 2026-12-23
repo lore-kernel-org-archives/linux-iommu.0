@@ -1,91 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011857;
-	b=3N/R6d2urvf+V0UvByly4E0+UVA3z4gd8mRKfAyQWJ3uZSyNiMX8upMPXED1GcIV1kVC
-	 Onuo5wlwLjGLSoNC9xeD601ugbaAxO/Lucigo2F+I6ox1Ipj3UFS6MKjwfdEKcRK6xdCN
-	 mg26z9Yh09pM8801ShfvJgcBnLyHvzZQBUg0Cs3kBvlMZYpJ+PvRMMwEkMWxPSOR0bUOq
-	 DmbbtVbdbbVF19BtFmiiaE6yoDR29meePcoQKv+1IdFFM3D4vAMlBWtqMYsDH380uyNeh
-	 X4z8IGypIh7jtEEjzTcP+jUc7U0pLaiGREKBfO3kKAD2GSaPUT08OSk+VyQns1D5znQ==
+	t=1798013966;
+	b=JnFFnSqpD+Msqt1mlA/sD1+6zGyxHEV/qPtYqCZg3iaDGmmDLg/uJ03w2Qikh1x1DYz9
+	 0BIjDiGbojsWdg1T6kDvalbILSZrPWIf1tUsSoyNQEj0nKo+ExJRzRZbi0kX7aK94bGgf
+	 QCsJo5rVTFHcwM+3KPwPXxcujqxV2Kp+gsWe0xPtIQipomkI9rrZLOrwKGiSPVA7OkMFX
+	 cb2Du3TVcd3Fcu97W2z0PAO6rygCROVjfaJ+JdAOGQpnMYj8+ofLZKnAXYgxdQiL9BKDI
+	 oCltoo+mPg1RcbF3XN7RpXAq0Lmc9tbKmFLujiurQoO1wWa2TcKx30gmTuEgT/aBTBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011857;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=W7CkIAwTV9BsqeNh0anBm/BT29G2nz/Kps+/cgSAWyE=;
-	b=lHZL2vLtovZkVgM6T1tyEmM665HMtyfN30GVxZLaMGBxS5bP92+d0qZKv57nW+AnoB6D
-	 aijjiYW0zvH5H45g8r9Lp23PWyNeoOUfllrTq7OdzyWbpFPjlLlJR4T4zH+cJd6q/qsmd
-	 avPLMhnm+ZycjSNDEavlKZEegrmyPDiT5S+FCNHBV31HvzeOn2MdMiYbsauLe8/MgF0CH
-	 JKimoIWNuTRmVACrQ0bnzclRPfN+fAHEgZSuoSLbrv6JGtT4GkolyVvvr2K9FujpZiA3j
-	 AhAhKBhh2AeBQLTd2WbWy/z11GLqgVRnK7RZ4HWcshoQIp9LW57aRONtLTis+ARJ9iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013966;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Fr3uDmHBZ1mpgJEDhdfAtRtp4MjByAyc4gXYxq+9HqA=;
+	b=hXKTIlzSw55k6yilPAkfWX/GoVRqq8EdMA57iE1IKHhPbuCWI+h8a8BS9KOPIKCbpYAo
+	 tJtNvoES8Bh3pAjXc6cFBq/hTDeFXx0yw6DQUDaHQewhWuecoTAiG2wjX8spSDS0ZWwv0
+	 wtMATVPixk1QsRGOFte6ux5j2quVYUPEO7bi9VgRD92GZ4PC9jowd2oQIOrrH3TO1sB44
+	 JGu+26hteO7FFGtOUCOHnoFJKk0goON8nkFm+ybfQ50Awr3D0Ue6HgHjgiKoZj3RNYuZU
+	 RjI22V5WRq9e1B5QvuvW6dfC1d4X+5cLe1JGeQlXY+l7+K7BpMYfM0g32/UB/a9ONXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="xZ/jpkuk";
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="FJWt/ziH";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Hii/wO9Q";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7EB606A339
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 07:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB7EB606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F79A606A31A
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 08:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F79A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xZ/jpkuk
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798011849; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=W7CkIAwTV9BsqeNh0anBm/BT29G2nz/Kps+/cgSAWyE=;
-	b=xZ/jpkukWISJAJiipWEcZyRM7eKS/G50jULRncMrIHQeMVU/FeYe7mzKebORdisQwQ8Q26mJcsVNlyuJ7tHm55Plia96HOmBOyL9HUdD5z1kM0r1h1xXBoQUxeLfrfPTTiF3QB0jTM4VO8Te7kR5Iy85x5T3h7jSbFc3fT0irD8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0oY_1798011845;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0oY_1798011845 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:44:07 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: linux-pci@vger.kernel.org
-Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
-	"Oliver O'Halloran" <oohall@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	Manish Honap <mhonap@nvidia.com>,
-	Matt Evans <mattev@meta.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 8/9] VFIO: PCI: Retain reset slot references
-Date: Wed, 23 Dec 2026 15:43:34 +0800
-Message-ID: <20261223074336.1022834-9-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
-References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FJWt/ziH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Hii/wO9Q
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7qToO1631299
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 08:19:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Fr3uDmHBZ1mpgJEDhdfAtR
+	tp4MjByAyc4gXYxq+9HqA=; b=FJWt/ziHMWTGotnX3O67gUweMJjwNF2IBNL1fm
+	8nutm2U2Vn1fjof3rnLpkxaR2d3TFAnKtTKUJA7Jk8VJ5XvY72V+/X6tf/Bj9tBa
+	Ie6fC71CHqjVcY78SkM2t/CI4F8xhC8jK7vQrp/b3MY65oTM7ropqYnJOnEaBMu4
+	4U4xWNeT09jOrB00G8yszqBQV855yLzZVoZakaLB/qSsR5OqpQc+k/oLRlt1wxO8
+	1C4RFTOHf6uNYplU0uNDT97QZxI1qmf2R9XbC3kPZsAm9oTPzV6w5INUKHDQFpiz
+	2ZBUQgMaTGOL9KmcZ3CB1OpniFybYOFIUZM+FPp768mBeQIQ==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb36rt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 08:19:24 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e119cacab1so1369749b3a.0
+        for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:19:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798013963; x=1798618763; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Fr3uDmHBZ1mpgJEDhdfAtRtp4MjByAyc4gXYxq+9HqA=;
+        b=Hii/wO9QiGe60fTNcnGE6vEEKNlpwq8pPWmUwYRE6q7dsELzMfBwFZqtM600Bjgp0b
+         1FxXnoF1gea+PE2LmxMptIAB/oi7/9IvVFV6XcU05RsvMnDr8qq2S7pxNDiuEW1mXWvg
+         b1peqfdcXflWnPUOXUOMgeRRsuv8fo2fRlTqf1vQkAjH+Pwl3sjxmL/Hjn0dkmukKsIJ
+         BBbRUkfl+YS3g4tVT3/ptWrHHVos/HdBEYpySw5KY4PhFiQVNZYtECTvWSjXTbbzrzD/
+         +F7QjA12xj+9dArrzGg0OsjC2y6uL39KGWVRRPhtLv8UYbLvDR4BShVodnx0XnQs4Mst
+         9a6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798013963; x=1798618763;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Fr3uDmHBZ1mpgJEDhdfAtRtp4MjByAyc4gXYxq+9HqA=;
+        b=KJfJsX2rZf1lsh2KEpphFCZXf3egh/h9+TuqgRzt99DkUGObjVa3uOz6UCHuyoCU/9
+         ILEvipJhHX3g+T0x4i0HoLk4XaSxvkZp42pNRp6V5aq397w/FF8VFYhANJKqosPTj6jm
+         CQa5mERACS4m8x4zdDRJqHOMZkCiRfKlN0rOLK2l48ThsYkEsFGObx5fgwdOilMjQc2d
+         A6ngxOvpR5U33W49wz7hcwbp/eN58mE+ylGK7EhVtpeCjWTuvZHx618xzucTHT+yU2wT
+         wdmhrowrQQrHRt3b0yM36G9R6mhpLBUkSZvMlablKGe+EpUQjHyeMKMv37AfiYUNxjuV
+         9Cng==
+X-Gm-Message-State: AB4q+uHZjl9jER+qQXIJ5I5t46CT+9kMauhv/zLL2Qmy+7G5+mKbsEHb
+	G4wucWaMbNn8gUjp+5vj6LcQKPQ5/f1AvzoloWSOs+/l5bwWzCKn2dqE9J6RehvqK2U2kSDmwJV
+	0c1t90IiaJrcEpnsP3kvVZyA6J6W9Y0yK5byL8MQrtWm6blG/fjKKqg4DQA==
+X-Gm-Gg: AZFdTZcrxABUpJ3X8V+49218i+8IwGobVKBr4fd1K3qmqDu+Yqsl1iHrTsEFEiA4At4
+	CbI8j/PO1BKo/3/mR50ePSZVpXWIAQcdLdDDhEQ8LXFwkNPSPb8Aaw5Sxp8ZjNXi7K+CKyHuwgn
+	vgD9TvElLov3faaA5rNgVzAroyapMKniywwsxymYuwkREny/+sf2bCXwsRD8tEffX2nbOgb/J95
+	zo7Au5Rerq8vUh113H/1J8zURgIDxwAJPtxqhWxMSW54e9/E86+yS47WbontFWvDqUP0xyo1wzX
+	I9AgCbnsz+S0eV5Mi8X24CxR6oh0kBM0JkmcVF/BE/iBbG72bYzF2u5+3TsVYbC9ErbvahWCjn0
+	n2OcAENVO6QdcgrbzJUXghIqmWByCm+ZNCsuLd1feFg9F920L+BjkG9vspuhOCUX8EERUgCvbsn
+	mv8io8t/7VRhUv9fg=
+X-Received: by 2002:aa7:88c1:0:b0:8e2:a121:fe2d with SMTP id d2e1a72fcca58-8f274e26541mr4259750b3a.48.1798013962799;
+        Wed, 23 Dec 2026 00:19:22 -0800 (PST)
+X-Received: by 2002:aa7:88c1:0:b0:8e2:a121:fe2d with SMTP id d2e1a72fcca58-8f274e26541mr4259731b3a.48.1798013962084;
+        Wed, 23 Dec 2026 00:19:22 -0800 (PST)
+Received: from hu-bibekkum-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626ff9dsm10090631b3a.40.2026.12.23.00.19.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:19:21 -0800 (PST)
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 13:48:42 +0530
+Subject: [PATCH] iommu/arm-smmu: Fix interconnect hooks assigned to wrong
+ impl struct
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -95,169 +113,104 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAOKDK2sC/yWMQQqDQAxFryJZN+BkVEqvIi50Gm0KxjLRUhDv3
+ tQu3+e/t4NxFja4FTtkfovJog7hUkB69Doxyt0ZqKQmEEUcKrR53lB05ZwWVU4rjvLBEMO1L6t
+ ITR3B9Vdmn8902/3ZtuHp918PjuMLCn2gb3wAAAA=
+X-Change-ID: 20261223-b4-smmu-interconnect-fix-1318a0432653
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>
+Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        Fabricio Akio <fabricioakio@gmail.com>,
+        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798013958; l=2211;
+ i=bibek.patro@oss.qualcomm.com; s=20260617; h=from:subject:message-id;
+ bh=vYLGuQyurHvPh48dQaxFHMa7uNF1RxnQke4jw7aaoEo=;
+ b=LF7dDwz/j2lnjrjtvuPrfoJMaoV3awT0rykrpLoIubIVAIAaaeA2yDRReqH5Fk6dEsKolRBOY
+ +Dr/qtTCXJADwsPAR34QQjVT125ltbw3eh0A6TnFyWW8JdSS7owYXzE
+X-Developer-Key: i=bibek.patro@oss.qualcomm.com; a=ed25519;
+ pk=DkrbE5dhskZJmBAKR5LygWRsAydEOSN+T0/YxNYxDLM=
+X-Proofpoint-GUID: dxErSGdMIBR5_uYr-wuDXvyzrriJmcdx
+X-Proofpoint-ORIG-GUID: dxErSGdMIBR5_uYr-wuDXvyzrriJmcdx
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMCBTYWx0ZWRfX9SH8szDdvd0R
+ sMUgo5q+8/Cu1qsJ9/xsgJ57vsg0MziF5f0Pp/ZeYAec3UgycL00CYHzchRDS6rWaGnSX1gQAM6
+ 2zmClcJIubvOZtC6lJVZ2W3h6UYEtrY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMCBTYWx0ZWRfXwBfnm1hkink/
+ 5qRu195DL27owuZ2u/x6D/D9uvkZMlge3HckScIxJvAbMzPMarsJgpCIcV42b+j0UhAMFge2bVf
+ DchUD/x+rE5jQlY6oYa9tI5IciwXKlRMq2a6ghOYAcauwjel5Ch92G1ynRKxrQR1aYQVGwe9KiQ
+ 982mF48rE+cBdhMNf6JwywwxO3ubIPF5uYrDpsqCmGBeM1wQVDxU3jPC6xPhkKY3vrQBl5zXN4K
+ 1C5LfdIX2xs1uJG3efAxbzCv0RQ6yGwdAq4+QhjIR/C0uDmkbL30VwU+GwgfXwBi7Eqd5YZKuvF
+ N2M8YKsRh2P3m2kbqCA72MqDZRzE7pniy3BHKIonv8AutU1SBMC++PgnXU5vhWupF1DpMhtcWnB
+ ZSAFwp4iJQqmEG3T1/aylL2oczkA1zprtZ7SR8Rpl1rGtwIYX8DeSaNbZoFGP5dYf0sJNuJYIlI
+ oFBKnCk6uR4KH5QIOdg==
+X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b840c cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=iSlDzyHLOBV_Snzl0N4A:9
+ a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 clxscore=1015 malwarescore=0 suspectscore=0
+ impostorscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230030
 
-Device-set registration and reset probing must use the same PCI slot
-object throughout the VFIO device lifetime. Switch all reset probes to
-the device-based helpers and retain the slot kobject returned by
-pci_probe_reset_dev_slot().
+Commit fc543b428340 ("iommu/arm-smmu: Add interconnect bandwidth voting
+support") accidentally placed the runtime_resume and runtime_suspend
+hooks into qcom_adreno_smmu_v2_impl instead of
+qcom_adreno_smmu_500_impl. The two structs have identical context
+lines for the hunk, causing git apply to pick the wrong one.
 
-Release that reference after the device set is torn down, while holding
-pci_slot_mutex, and keep the PCI-specific pointer in
-vfio_pci_core_device so non-PCI configurations are unaffected.
+The ICC bandwidth vote is only needed on SMMU-500 (MMU-500) platforms
+where the GPU TCU is a separate hardware block with its own AXI master
+port on GEM_NOC. SMMU-v2 platforms have an integrated TCU and do not
+need the vote. Move the hooks to the correct struct.
 
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Fixes: fc543b428340 ("iommu/arm-smmu: Add interconnect bandwidth voting support")
+Reported-by: Fabricio Akio <fabricioakio@gmail.com>
+Closes: https://lore.kernel.org/all/20261222015853.1089366-1-fabricioakio@gmail.com/
+Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
 ---
- drivers/pci/pci.c                |  1 +
- drivers/vfio/pci/vfio_pci_core.c | 41 +++++++++++++++++++++++++-------
- include/linux/vfio_pci_core.h    |  1 +
- 3 files changed, 35 insertions(+), 8 deletions(-)
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index a32623b2f78a..5738e76d7035 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -38,6 +38,7 @@
- #include "pci.h"
- 
- DEFINE_MUTEX(pci_slot_mutex);
-+EXPORT_SYMBOL_GPL(pci_slot_mutex);
- 
- const char *pci_power_names[] = {
- 	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 677d44d0b892..dc2d0c6f1614 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -961,6 +961,7 @@ struct vfio_pci_walk_info {
- 	int (*fn)(struct pci_dev *pdev, void *data);
- 	void *data;
- 	struct pci_dev *pdev;
-+	struct pci_slot *slot_obj;
- 	bool slot;
- 	int ret;
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 583bd58fc7b5..2ea0daed70d2 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -726,8 +726,6 @@ static const struct arm_smmu_impl qcom_adreno_smmu_v2_impl = {
+ 	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
+ 	.write_sctlr = qcom_adreno_smmu_write_sctlr,
+ 	.tlb_sync = qcom_smmu_tlb_sync,
+-	.runtime_resume = qcom_adreno_smmu_runtime_resume,
+-	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
+ 	.context_fault_needs_threaded_irq = true,
  };
-@@ -969,7 +970,8 @@ static int vfio_pci_walk_wrapper(struct pci_dev *pdev, void *data)
- {
- 	struct vfio_pci_walk_info *walk = data;
  
--	if (!walk->slot || vfio_pci_dev_below_slot(pdev, walk->pdev->slot))
-+	if (!walk->slot ||
-+	    (walk->slot_obj && vfio_pci_dev_below_slot(pdev, walk->slot_obj)))
- 		walk->ret = walk->fn(pdev, walk->data);
+@@ -738,6 +736,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
+ 	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
+ 	.write_sctlr = qcom_adreno_smmu_write_sctlr,
+ 	.tlb_sync = qcom_smmu_tlb_sync,
++	.runtime_resume = qcom_adreno_smmu_runtime_resume,
++	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
+ 	.context_fault_needs_threaded_irq = true,
+ };
  
- 	return walk->ret;
-@@ -984,7 +986,14 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_dev *pdev,
- 		.fn = fn, .data = data, .pdev = pdev, .slot = slot, .ret = 0,
- 	};
- 
-+	mutex_lock(&pci_slot_mutex);
-+	walk.slot_obj = pdev->slot;
-+	if (walk.slot_obj)
-+		kobject_get(&walk.slot_obj->kobj);
- 	pci_walk_bus(pdev->bus, vfio_pci_walk_wrapper, &walk);
-+	if (walk.slot_obj)
-+		kobject_put(&walk.slot_obj->kobj);
-+	mutex_unlock(&pci_slot_mutex);
- 
- 	return walk.ret;
- }
-@@ -1351,7 +1360,7 @@ static int vfio_pci_ioctl_get_pci_hot_reset_info(
- 	hdr.flags = 0;
- 
- 	/* Can we do a slot or bus reset or neither? */
--	if (!pci_probe_reset_slot(vdev->pdev->slot))
-+	if (!pci_probe_reset_dev(vdev->pdev))
- 		slot = true;
- 	else if (pci_probe_reset_bus(vdev->pdev->bus))
- 		return -ENODEV;
-@@ -1503,7 +1512,7 @@ static int vfio_pci_ioctl_pci_hot_reset(struct vfio_pci_core_device *vdev,
- 		return -EINVAL;
- 
- 	/* Can we do a slot or bus reset or neither? */
--	if (!pci_probe_reset_slot(vdev->pdev->slot))
-+	if (!pci_probe_reset_dev(vdev->pdev))
- 		slot = true;
- 	else if (pci_probe_reset_bus(vdev->pdev->bus))
- 		return -ENODEV;
-@@ -2331,6 +2340,12 @@ void vfio_pci_core_release_dev(struct vfio_device *core_vdev)
- 	struct vfio_pci_core_device *vdev =
- 		container_of(core_vdev, struct vfio_pci_core_device, vdev);
- 
-+	if (vdev->slot_kobj) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(vdev->slot_kobj);
-+		vdev->slot_kobj = NULL;
-+		mutex_unlock(&pci_slot_mutex);
-+	}
- 	vfio_pci_free_excluded_ranges(vdev);
- 	mutex_destroy(&vdev->igate);
- 	mutex_destroy(&vdev->ioeventfds_lock);
-@@ -2343,6 +2358,7 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
- {
- 	struct pci_dev *pdev = vdev->pdev;
- 	struct device *dev = &pdev->dev;
-+	struct pci_slot *reset_slot = NULL;
- 	int ret;
- 
- 	/* Drivers must set a name.  Required for sequestering SR-IOV VFs */
-@@ -2380,8 +2396,10 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
- 
- 	if (pci_is_root_bus(pdev->bus) || pdev->is_virtfn) {
- 		ret = vfio_assign_device_set(&vdev->vdev, vdev);
--	} else if (!pci_probe_reset_slot(pdev->slot)) {
--		ret = vfio_assign_device_set(&vdev->vdev, pdev->slot);
-+	} else if (!pci_probe_reset_dev_slot(pdev, &reset_slot)) {
-+		ret = vfio_assign_device_set(&vdev->vdev, reset_slot);
-+		if (reset_slot)
-+			vdev->slot_kobj = &reset_slot->kobj;
- 	} else {
- 		/*
- 		 * If there is no slot reset support for this device, the whole
-@@ -2390,8 +2408,15 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
- 		ret = vfio_assign_device_set(&vdev->vdev, pdev->bus);
- 	}
- 
--	if (ret)
-+	if (ret) {
-+		if (reset_slot) {
-+			mutex_lock(&pci_slot_mutex);
-+			kobject_put(&reset_slot->kobj);
-+			mutex_unlock(&pci_slot_mutex);
-+			vdev->slot_kobj = NULL;
-+		}
- 		return ret;
-+	}
- 	ret = vfio_pci_vf_init(vdev);
- 	if (ret)
- 		return ret;
-@@ -2586,12 +2611,12 @@ vfio_pci_dev_set_resettable(struct vfio_device_set *dev_set)
- 				vdev.dev_set_list)->pdev;
- 
- 	/* pci_reset_bus() is supported */
--	if (pci_probe_reset_slot(pdev->slot) && pci_probe_reset_bus(pdev->bus))
-+	if (pci_probe_reset_dev(pdev) && pci_probe_reset_bus(pdev->bus))
- 		return NULL;
- 
- 	if (vfio_pci_for_each_slot_or_bus(pdev, vfio_pci_is_device_in_set,
- 					  dev_set,
--					  !pci_probe_reset_slot(pdev->slot)))
-+					  !pci_probe_reset_dev(pdev)))
- 		return NULL;
- 	return pdev;
- }
-diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-index e1c5dfb8b193..4737e04cc032 100644
---- a/include/linux/vfio_pci_core.h
-+++ b/include/linux/vfio_pci_core.h
-@@ -110,6 +110,7 @@ static inline int vfio_pci_core_get_dmabuf_phys(
- struct vfio_pci_core_device {
- 	struct vfio_device	vdev;
- 	struct pci_dev		*pdev;
-+	struct kobject		*slot_kobj;
- 	const struct vfio_pci_device_ops *pci_ops;
- 	void __iomem		*barmap[PCI_STD_NUM_BARS];
- 	bool			bar_mmap_supported[PCI_STD_NUM_BARS];
--- 
-2.47.3
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261223-b4-smmu-interconnect-fix-1318a0432653
+
+Best regards,
+--  
+Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
 
