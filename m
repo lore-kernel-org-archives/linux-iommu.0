@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011842;
-	b=gA48/0Bnk1LQcD+vk21hGpBVxn6eJlLuCt8p/xaSkNgdXZRniAfJIoHdCk9TUelUh5qn
-	 LSWdLt2ieI9QMR1tXoHZUFC2pmJIS7V8UFrBsNfaP3TRXPNzsWFYXH99sK2Pe1+otDL61
-	 HiBJPpFQfCOOIh2F/J4cJKeaHMvYvhGH8BFNKwyQgqlUPrMGm1QyeyjZysjzWc+kvi2Y8
-	 9TEaAWDqkuFHG+mWEdTSw2LH58frVXy+R2ZONLHuCjH9QXg/VVAhtgqmz3F8MMsxepeTP
-	 GdPGjH43m/t09Y61N58whKj2JIJXbcd3ix3nDOnHcV0Hl9xjHkjGzm2adqn/S7iOXxg==
+	t=1798011844;
+	b=j32kyc8084FdRKS2DCvJzQbu59fbWAKME6Nv9uAJzmkUJV9KYm4PLMfO94/ZyB0MLQ3J
+	 qepWJt96zIvuY0w4deTpOmaOtazPOQ85eM7I0zSy/2kH5aoAb/9ZLOgqkdVRWf/3pHgFH
+	 pgmDKNbAN4jOBZVSAIRboknjdACIadf9VDPnUKVCP+qg2fYm4CzSPGjwggQLktlUF3fA4
+	 zlZppVeUSG8JTczoYww1YJn0ix9ypiGpvXzFIQPNU9n5aPI5QTDQa9sT2Vk56psoK1wTY
+	 CZxWqSfQeVLKDnjZ9NNd6vYEBeWA7saCmSR0cCPmaJudvaPR8zkfEmRLSa2KrCAfE1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011844;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HYGJCFDpLdkynaMeLUYayItEBOJtvmUWJMu2eE6j5Dc=;
-	b=m6pn5WAB7SdNbb8CyuHnqLOc7CoetwkMnNeJ+VdiXi47vlA8UQPPt7+vgK5i3PAho8FV
-	 dd98Vvcu4QQQ4TELO+Ho38dxtXf94rLbX6XKEGUb10N0KBlt9ixz9si6rf4p/S7ELMS9p
-	 xkFYgtTEG4BNbZfpAb9CHOAXbBhH2H5X23y8VZhPuroeIqQS6if5hdND8zEy3zZpZmbO+
-	 /Avuhi9sILhLIj7iXx0BBvkH6nqN7d76DPVF9mVQR/uSRegxvM7/CCr0FYunj8RKoATAc
-	 QdjtKfL+ldIWsi27qnGnTfJHrLUEkCX6lbt7lKc1nGJMlA8/1vr1bcfxsaly19636Bw==
+	bh=8O1KDgyBvG3VO1yL/D7hyF3+pN5hgABou9+5YDIbq2w=;
+	b=RLko9s4uyDeOZyaQCYGimWQ+GyO9kDsJThZ9DCJCSad960T3NOIeRkHxsxavYrTrVRrx
+	 56hFzYZRJqvGtbZ9ZLM1LYiMX7j6KgSjbW6ibgnKU6UWPjhNR2Mw+nO1jyTstEJb7DGdJ
+	 h7gvPXSWWf1F+kTcIIq/Uc4nsKJ9CtT6oxbeJFQakcILjnFoifUnlj7Hnc84TRCmh7JT5
+	 Zi+R9nreQaUD0OHntJSxQHHIkcoYTN/MDoQcqyi1pRAnqsgvLMv7UNQg02yRdQhl1idLy
+	 6dCR/r7CabNwVxPBLkHuRJ75p9Q0l7L2I7hcTfEGPGj3nKtRft4hicRRhXbWpamE1aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=G6Mv8x4r;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=U0qOpjUL;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CC6606A683
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 07:44:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CC6606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BB4606A339
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 07:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BB4606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=G6Mv8x4r
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=U0qOpjUL
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798011838; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=HYGJCFDpLdkynaMeLUYayItEBOJtvmUWJMu2eE6j5Dc=;
-	b=G6Mv8x4rYc6aYKi5WBvRSeEztOEwzfO3baB+1ZrlhS0Ss+Cb2iXvbkzBckp8h5fVzC9w0+8N+bzZeo7cGn0WP6LmQOFYfzT+5xw+3YhyHLZKa/cZZlAYuVXJyBgGY8DooM6JwW9DjzAyFoVaJvNfL6qvQds+jUxDfpV/QPa5K/c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0kH_1798011834;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0kH_1798011834 cluster:ay36)
+	t=1798011835; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=8O1KDgyBvG3VO1yL/D7hyF3+pN5hgABou9+5YDIbq2w=;
+	b=U0qOpjUL6CWFEwY2eO6kffSkXMEmJHl0J0yp5Qpq56zdyBTckTQg2nwaEcXjogrzkYwBTsIKRdnSJajHD5AATvV9Gi/zwHKU46q+zVEV/Hrv6vGmoMwP7Y2S/tvHfZnJ8kDff3coRsbiCP3OFZUv8L6N6s8RQy2v206dXJWRj/M=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0hq_1798011828;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0hq_1798011828 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:43:56 +0800
+          Wed, 23 Dec 2026 15:43:51 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -80,9 +80,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 3/9] PCI: Serialize hotplug resets and add locked bus wait
-Date: Wed, 23 Dec 2026 15:43:29 +0800
-Message-ID: <20261223074336.1022834-4-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 1/9] IOMMU: Add safe group handling for PCI resets
+Date: Wed, 23 Dec 2026 15:43:27 +0800
+Message-ID: <20261223074336.1022834-2-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
@@ -97,430 +97,279 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hotplug slot destruction can clear the callback and free driver state
-while a reset is probing or executing. Add a per-slot reset_lock, retain
-the module and callback under pci_slot_mutex, and hold them until the
-callback completes.
+PCI reset preparation and restoration can race with group removal and
+handle replacement. Serialize group lookup with iommu_probe_device_lock
+and hold a group reference and the group mutex through each operation.
 
-Split secondary-bus waiting into locked and public variants so reset
-paths that already hold pci_bus_sem do not recursively acquire it. Pass
-the lock context through hotplug reset callbacks and update all in-tree
-implementations atomically.
+Add predicates for devices requiring reset handling and for DMA-alias
+topologies that cannot be reset safely. This lets the PCI reset rework
+block and restore IOMMU activity without losing the group midway.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/pci/hotplug/pci_hotplug_core.c |   8 +-
- drivers/pci/hotplug/pciehp.h           |   3 +-
- drivers/pci/hotplug/pciehp_hpc.c       |   8 +-
- drivers/pci/hotplug/pnv_php.c          |  10 +-
- drivers/pci/hotplug/s390_pci_hpc.c     |   3 +-
- drivers/pci/pci.c                      | 146 ++++++++++++++++++++-----
- drivers/pci/pci.h                      |   1 +
- include/linux/pci_hotplug.h            |   5 +-
- 8 files changed, 147 insertions(+), 37 deletions(-)
+ drivers/iommu/iommu.c | 140 +++++++++++++++++++++++++++++++++++++-----
+ include/linux/iommu.h |  12 ++++
+ 2 files changed, 138 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/pci/hotplug/pci_hotplug_core.c b/drivers/pci/hotplug/pci_hotplug_core.c
-index fadcf98a8a66..5d92b4387bde 100644
---- a/drivers/pci/hotplug/pci_hotplug_core.c
-+++ b/drivers/pci/hotplug/pci_hotplug_core.c
-@@ -393,6 +393,7 @@ int __pci_hp_initialize(struct hotplug_slot *slot, struct pci_bus *bus,
- 	if (slot->ops == NULL)
- 		return -EINVAL;
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index ad84d450eb92..1c3cb3691864 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -757,6 +757,7 @@ static void __iommu_group_remove_device(struct device *dev)
+ 	struct iommu_group *group = dev->iommu_group;
+ 	struct group_device *device;
  
-+	mutex_init(&slot->reset_lock);
- 	slot->owner = owner;
- 	slot->mod_name = mod_name;
- 
-@@ -480,10 +481,15 @@ EXPORT_SYMBOL_GPL(pci_hp_del);
-  */
- void pci_hp_destroy(struct hotplug_slot *slot)
- {
--	struct pci_slot *pci_slot = slot->pci_slot;
-+	struct pci_slot *pci_slot;
- 
-+	mutex_lock(&pci_slot_mutex);
-+	mutex_lock(&slot->reset_lock);
-+	pci_slot = slot->pci_slot;
- 	slot->pci_slot = NULL;
- 	pci_slot->hotplug = NULL;
-+	mutex_unlock(&slot->reset_lock);
-+	mutex_unlock(&pci_slot_mutex);
- 	pci_destroy_slot(pci_slot);
++	guard(mutex)(&iommu_probe_device_lock);
+ 	mutex_lock(&group->mutex);
+ 	for_each_group_device(group, device) {
+ 		if (device->dev != dev)
+@@ -4124,6 +4125,9 @@ int iommu_replace_group_handle(struct iommu_group *group,
  }
- EXPORT_SYMBOL_GPL(pci_hp_destroy);
-diff --git a/drivers/pci/hotplug/pciehp.h b/drivers/pci/hotplug/pciehp.h
-index debc79b0adfb..7e0392bf650a 100644
---- a/drivers/pci/hotplug/pciehp.h
-+++ b/drivers/pci/hotplug/pciehp.h
-@@ -192,7 +192,8 @@ void pciehp_release_ctrl(struct controller *ctrl);
+ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
  
- int pciehp_sysfs_enable_slot(struct hotplug_slot *hotplug_slot);
- int pciehp_sysfs_disable_slot(struct hotplug_slot *hotplug_slot);
--int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe);
-+int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe,
-+		      bool bus_locked);
- int pciehp_get_attention_status(struct hotplug_slot *hotplug_slot, u8 *status);
- int pciehp_set_raw_indicator_status(struct hotplug_slot *h_slot, u8 status);
- int pciehp_get_raw_indicator_status(struct hotplug_slot *h_slot, u8 *status);
-diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pciehp_hpc.c
-index 4c62140a3cb4..eff219373884 100644
---- a/drivers/pci/hotplug/pciehp_hpc.c
-+++ b/drivers/pci/hotplug/pciehp_hpc.c
-@@ -936,7 +936,8 @@ int pciehp_slot_reset(struct pcie_device *dev)
-  * momentarily, if we see that they could interfere. Also, clear any spurious
-  * events after.
-  */
--int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
-+int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe,
-+		      bool bus_locked)
- {
- 	struct controller *ctrl = to_ctrl(hotplug_slot);
- 	struct pci_dev *pdev = ctrl_dev(ctrl);
-@@ -949,7 +950,10 @@ int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
- 
- 	pci_hp_ignore_link_change(pdev);
- 
--	rc = pci_bridge_secondary_bus_reset(ctrl->pcie->port);
-+	if (bus_locked)
-+		rc = pci_bridge_secondary_bus_reset_locked(ctrl->pcie->port);
-+	else
-+		rc = pci_bridge_secondary_bus_reset(ctrl->pcie->port);
- 
- 	pci_hp_unignore_link_change(pdev);
- 
-diff --git a/drivers/pci/hotplug/pnv_php.c b/drivers/pci/hotplug/pnv_php.c
-index 37299d59f906..11eddacc612b 100644
---- a/drivers/pci/hotplug/pnv_php.c
-+++ b/drivers/pci/hotplug/pnv_php.c
-@@ -15,6 +15,8 @@
- #include <linux/pci_hotplug.h>
- #include <linux/of_fdt.h>
- 
-+#include "../pci.h"
 +
- #include <asm/opal.h>
- #include <asm/pnv-pci.h>
- #include <asm/ppc-pci.h>
-@@ -619,7 +621,8 @@ static int pnv_php_enable(struct pnv_php_slot *php_slot, bool rescan)
- 	return 0;
- }
- 
--static int pnv_php_reset_slot(struct hotplug_slot *slot, bool probe)
-+static int pnv_php_reset_slot(struct hotplug_slot *slot, bool probe,
-+			      bool bus_locked)
- {
- 	struct pnv_php_slot *php_slot = to_pnv_php_slot(slot);
- 	struct pci_dev *bridge = php_slot->pdev;
-@@ -637,7 +640,10 @@ static int pnv_php_reset_slot(struct hotplug_slot *slot, bool probe)
- 	if (php_slot->irq > 0)
- 		disable_irq(php_slot->irq);
- 
--	pci_bridge_secondary_bus_reset(bridge);
-+	if (bus_locked)
-+		pci_bridge_secondary_bus_reset_locked(bridge);
-+	else
-+		pci_bridge_secondary_bus_reset(bridge);
- 
- 	/* clear any state changes that happened due to the reset */
- 	pcie_capability_read_word(php_slot->pdev, PCI_EXP_SLTSTA, &sts);
-diff --git a/drivers/pci/hotplug/s390_pci_hpc.c b/drivers/pci/hotplug/s390_pci_hpc.c
-index a55967082ef6..a41e6e7a307f 100644
---- a/drivers/pci/hotplug/s390_pci_hpc.c
-+++ b/drivers/pci/hotplug/s390_pci_hpc.c
-@@ -70,7 +70,8 @@ static int disable_slot(struct hotplug_slot *hotplug_slot)
- 	return rc;
- }
- 
--static int reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
-+static int reset_slot(struct hotplug_slot *hotplug_slot, bool probe,
-+		      bool bus_locked)
- {
- 	struct zpci_dev *zdev = container_of(hotplug_slot, struct zpci_dev,
- 					     hotplug_slot);
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 4771a863a550..ce385c9b0478 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -4788,9 +4788,10 @@ static int pci_bus_max_d3cold_delay(const struct pci_bus *bus)
- }
- 
++static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev);
++
  /**
-- * pci_bridge_wait_for_secondary_bus - Wait for secondary bus to be accessible
-+ * __pci_bridge_wait_for_secondary_bus - Wait for secondary bus to be accessible
-  * @dev: PCI bridge
-  * @reset_type: reset type in human-readable form
-+ * @bus_locked: caller holds pci_bus_sem for reading
-  *
-  * Handle necessary delays before access to the devices on the secondary
-  * side of the bridge are permitted after D3cold to D0 transition
-@@ -4803,7 +4804,9 @@ static int pci_bus_max_d3cold_delay(const struct pci_bus *bus)
-  * Return 0 on success or -ENOTTY if the first device on the secondary bus
-  * failed to become accessible.
+  * pci_dev_reset_iommu_prepare() - Block IOMMU to prepare for a PCI device reset
+  * @pdev: PCI device that is going to enter a reset routine
+@@ -4150,27 +4154,42 @@ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
   */
--int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
-+static int __pci_bridge_wait_for_secondary_bus(struct pci_dev *dev,
-+					       char *reset_type,
-+					       bool bus_locked)
+ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
  {
- 	struct pci_dev *child __free(pci_dev_put) = NULL;
- 	int delay;
-@@ -4814,7 +4817,8 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
- 	if (!pci_is_bridge(dev))
- 		return 0;
+-	struct iommu_group *group = pdev->dev.iommu_group;
++	struct iommu_group *group = NULL;
+ 	struct group_device *gdev;
+ 	unsigned long pasid;
+ 	void *entry;
+ 	int ret;
  
--	down_read(&pci_bus_sem);
-+	if (!bus_locked)
-+		down_read(&pci_bus_sem);
+-	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
+-		return 0;
  
- 	/*
- 	 * We only deal with devices that are present currently on the bus.
-@@ -4823,20 +4827,23 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
- 	 * to configure the devices before OS is notified.
- 	 */
- 	if (!dev->subordinate || list_empty(&dev->subordinate->devices)) {
--		up_read(&pci_bus_sem);
-+		if (!bus_locked)
-+			up_read(&pci_bus_sem);
+-	guard(mutex)(&group->mutex);
++	if (!pci_dev_reset_iommu_required(pdev))
++		return 0;
++	group = pci_reset_group_lock(pdev);
++	if (IS_ERR(group))
++		return PTR_ERR(group);
++	if (!group)
++		return 0;
+ 
+ 	gdev = __dev_to_gdev(&pdev->dev);
+-	if (WARN_ON(!gdev))
++	if (WARN_ON(!gdev)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return -ENODEV;
++	}
+ 
+-	if (gdev->reset_depth++)
++	if (gdev->reset_depth++) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
  		return 0;
++	}
+ 
+ 	ret = __iommu_group_alloc_blocking_domain(group);
+ 	if (ret) {
+ 		gdev->reset_depth--;
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return ret;
  	}
  
- 	/* Take d3cold_delay requirements into account */
- 	delay = pci_bus_max_d3cold_delay(dev->subordinate);
- 	if (!delay) {
--		up_read(&pci_bus_sem);
-+		if (!bus_locked)
-+			up_read(&pci_bus_sem);
- 		return 0;
+@@ -4185,6 +4204,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ 					    old_domain);
+ 		if (ret) {
+ 			gdev->reset_depth--;
++			mutex_unlock(&group->mutex);
++			iommu_group_put(group);
++			mutex_unlock(&iommu_probe_device_lock);
+ 			return ret;
+ 		}
+ 	}
+@@ -4212,6 +4234,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
  	}
  
- 	child = pci_dev_get(list_first_entry(&dev->subordinate->devices,
- 					     struct pci_dev, bus_list));
--	up_read(&pci_bus_sem);
-+	if (!bus_locked)
-+		up_read(&pci_bus_sem);
- 
- 	/*
- 	 * Conventional PCI and PCI-X we need to wait Tpvrh + Trhfa before
-@@ -4903,6 +4910,18 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
- 			    PCIE_RESET_READY_POLL_MS - delay);
+ 	group->recovery_cnt++;
++	mutex_unlock(&group->mutex);
++	iommu_group_put(group);
++	mutex_unlock(&iommu_probe_device_lock);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_prepare);
+@@ -4251,6 +4276,70 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
+ 	return false;
  }
  
-+int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
++static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev)
 +{
-+	return __pci_bridge_wait_for_secondary_bus(dev, reset_type, false);
++	struct iommu_group *group;
++
++	mutex_lock(&iommu_probe_device_lock);
++	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev)) {
++		mutex_unlock(&iommu_probe_device_lock);
++		return NULL;
++	}
++	group = pdev->dev.iommu_group;
++	if (!group) {
++		mutex_unlock(&iommu_probe_device_lock);
++		return ERR_PTR(-ENODEV);
++	}
++	iommu_group_ref_get(group);
++	mutex_lock(&group->mutex);
++	return group;
 +}
 +
-+static int pci_bridge_wait_for_secondary_bus_locked(struct pci_dev *dev,
-+						    char *reset_type)
++bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
 +{
-+	lockdep_assert_held(&pci_bus_sem);
-+	return __pci_bridge_wait_for_secondary_bus(dev, reset_type, true);
++	guard(mutex)(&iommu_probe_device_lock);
++	return pci_ats_supported(pdev) && dev_has_iommu(&pdev->dev);
 +}
++EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_required);
 +
- void pci_reset_secondary_bus(struct pci_dev *dev)
- {
- 	u16 ctrl;
-@@ -4957,6 +4976,19 @@ int pci_bridge_secondary_bus_reset(struct pci_dev *dev)
- }
- EXPORT_SYMBOL_GPL(pci_bridge_secondary_bus_reset);
- 
-+int pci_bridge_secondary_bus_reset_locked(struct pci_dev *dev)
++bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
 +{
++	struct iommu_group *group = NULL;
++	struct group_device *gdev, *sibling;
 +
-+	lockdep_assert_held(&pci_bus_sem);
-+	if (!dev->block_cfg_access)
-+		pci_warn_once(dev, "unlocked secondary bus reset via: %pS\n",
-+			      __builtin_return_address(0));
-+	pcibios_reset_secondary_bus(dev);
++	group = pci_reset_group_lock(pdev);
++	if (IS_ERR(group))
++		return true;
++	if (!group)
++		return false;
++	gdev = __dev_to_gdev(&pdev->dev);
++	if (WARN_ON(!gdev)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
++		return true;
++	}
 +
-+	return pci_bridge_wait_for_secondary_bus_locked(dev, "bus reset");
-+}
-+EXPORT_SYMBOL_GPL(pci_bridge_secondary_bus_reset_locked);
-+
- static int pci_parent_bus_reset(struct pci_dev *dev, bool probe)
- {
- 	struct pci_dev *pdev;
-@@ -4975,29 +5007,74 @@ static int pci_parent_bus_reset(struct pci_dev *dev, bool probe)
- 	return pci_bridge_secondary_bus_reset(dev->bus->self);
- }
- 
--static int pci_reset_hotplug_slot(struct hotplug_slot *hotplug, bool probe)
-+static struct hotplug_slot *pci_hotplug_reset_acquire(struct pci_slot *slot)
- {
--	int rc = -ENOTTY;
-+	struct hotplug_slot *hotplug;
- 
--	if (!hotplug || !try_module_get(hotplug->owner))
--		return rc;
--
--	if (hotplug->ops->reset_slot)
--		rc = hotplug->ops->reset_slot(hotplug, probe);
-+	mutex_lock(&pci_slot_mutex);
-+	hotplug = slot ? slot->hotplug : NULL;
-+	if (hotplug) {
-+		mutex_lock(&hotplug->reset_lock);
-+		if (!try_module_get(hotplug->owner)) {
-+			mutex_unlock(&hotplug->reset_lock);
-+			hotplug = NULL;
++	for_each_group_device(group, sibling) {
++		if (sibling == gdev || !dev_is_pci(sibling->dev) ||
++		    !pci_ats_supported(to_pci_dev(sibling->dev)) ||
++		    !dev_has_iommu(sibling->dev))
++			continue;
++		if (pci_for_each_dma_alias(pdev, group_device_cmp_dma_alias,
++					   to_pci_dev(sibling->dev))) {
++			mutex_unlock(&group->mutex);
++			iommu_group_put(group);
++			mutex_unlock(&iommu_probe_device_lock);
++			return true;
 +		}
 +	}
-+	mutex_unlock(&pci_slot_mutex);
-+	return hotplug;
++	mutex_unlock(&group->mutex);
++	iommu_group_put(group);
++	mutex_unlock(&iommu_probe_device_lock);
++	return false;
 +}
- 
-+static void pci_hotplug_reset_release(struct hotplug_slot *hotplug)
-+{
- 	module_put(hotplug->owner);
-+	mutex_unlock(&hotplug->reset_lock);
-+}
- 
-+static int pci_reset_hotplug_slot_locked(struct hotplug_slot *hotplug,
-+					 bool probe, bool bus_locked)
-+{
-+	if (!hotplug->ops->reset_slot)
-+		return -ENOTTY;
-+	return hotplug->ops->reset_slot(hotplug, probe, bus_locked);
-+}
++EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_alias_unsupported);
 +
-+static int pci_reset_hotplug_slot(struct pci_slot *slot, bool probe,
-+				  bool bus_locked)
-+{
-+	struct hotplug_slot *hotplug;
-+	int rc;
-+
-+	hotplug = pci_hotplug_reset_acquire(slot);
-+	if (!hotplug)
-+		return -ENOTTY;
-+	rc = pci_reset_hotplug_slot_locked(hotplug, probe, bus_locked);
-+	pci_hotplug_reset_release(hotplug);
- 	return rc;
- }
- 
- static int pci_dev_reset_slot_function(struct pci_dev *dev, bool probe)
- {
--	if (dev->subordinate || !dev->slot ||
--	    dev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET ||
--	    (dev->multifunction && !dev->slot->per_func_slot))
--		return -ENOTTY;
-+	struct pci_slot *slot;
-+	int rc;
- 
--	return pci_reset_hotplug_slot(dev->slot->hotplug, probe);
-+	mutex_lock(&pci_slot_mutex);
-+	slot = dev->slot;
-+	if (slot)
-+		kobject_get(&slot->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	if (dev->subordinate || !slot ||
-+	    dev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET ||
-+	    (dev->multifunction && !slot->per_func_slot)) {
-+		rc = -ENOTTY;
-+	} else {
-+		rc = pci_reset_hotplug_slot(slot, probe, false);
-+	}
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
- }
- 
- static u16 cxl_port_dvsec(struct pci_dev *dev)
-@@ -5617,21 +5694,32 @@ static void pci_slot_restore_locked(struct pci_slot *slot)
- 
- static int pci_slot_reset(struct pci_slot *slot, bool probe)
- {
-+	struct hotplug_slot *hotplug;
- 	int rc;
- 
--	if (!slot || !pci_slot_resettable(slot))
--		return -ENOTTY;
--
--	if (!probe)
-+	if (!probe) {
-+		if (!slot || !pci_slot_resettable(slot))
-+			return -ENOTTY;
- 		pci_slot_lock(slot);
--
--	might_sleep();
--
--	rc = pci_reset_hotplug_slot(slot->hotplug, probe);
--
--	if (!probe)
-+		might_sleep();
-+		rc = pci_reset_hotplug_slot(slot, false, false);
- 		pci_slot_unlock(slot);
-+		return rc;
-+	}
- 
-+	hotplug = pci_hotplug_reset_acquire(slot);
-+	if (!hotplug)
-+		return -ENOTTY;
-+	down_read(&pci_bus_sem);
-+	if (!pci_slot_resettable(slot)) {
-+		rc = -ENOTTY;
-+		goto out;
-+	}
-+	might_sleep();
-+	rc = pci_reset_hotplug_slot_locked(hotplug, true, false);
-+out:
-+	up_read(&pci_bus_sem);
-+	pci_hotplug_reset_release(hotplug);
- 	return rc;
- }
- 
-@@ -5730,7 +5818,7 @@ static int pci_try_reset_slot(struct pci_slot *slot)
- 	if (pci_slot_trylock(slot)) {
- 		pci_slot_save_and_disable_locked(slot);
- 		might_sleep();
--		rc = pci_reset_hotplug_slot(slot->hotplug, PCI_RESET_DO_RESET);
-+		rc = pci_reset_hotplug_slot(slot, PCI_RESET_DO_RESET, false);
- 		pci_slot_restore_locked(slot);
- 		pci_slot_unlock(slot);
- 	} else
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 97060012eb7f..cfb110832baf 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -243,6 +243,7 @@ int pci_mmap_fits(struct pci_dev *pdev, int resno, struct vm_area_struct *vmai,
- bool pci_reset_supported(struct pci_dev *dev);
- void pci_init_reset_methods(struct pci_dev *dev);
- int pci_bridge_secondary_bus_reset(struct pci_dev *dev);
-+int pci_bridge_secondary_bus_reset_locked(struct pci_dev *dev);
- int pci_bus_error_reset(struct pci_dev *dev);
- int pci_bus_error_reset_locked(struct pci_dev *dev);
- int pci_try_reset_bridge(struct pci_dev *bridge);
-diff --git a/include/linux/pci_hotplug.h b/include/linux/pci_hotplug.h
-index ddf79641917f..ab2301815e42 100644
---- a/include/linux/pci_hotplug.h
-+++ b/include/linux/pci_hotplug.h
-@@ -29,6 +29,7 @@
-  * @reset_slot: Optional interface to allow override of a bus reset for the
-  *	slot for cases where a secondary bus reset can result in spurious
-  *	hotplug events or where a slot can be reset independent of the bus.
-+ *	If @bus_locked is true, the caller holds pci_bus_sem for reading.
-  *
-  * The table of function pointers that is passed to the hotplug pci core by a
-  * hotplug pci driver.  These functions are called by the hotplug pci core when
-@@ -44,7 +45,8 @@ struct hotplug_slot_ops {
- 	int (*get_attention_status)	(struct hotplug_slot *slot, u8 *value);
- 	int (*get_latch_status)		(struct hotplug_slot *slot, u8 *value);
- 	int (*get_adapter_status)	(struct hotplug_slot *slot, u8 *value);
--	int (*reset_slot)		(struct hotplug_slot *slot, bool probe);
-+	int (*reset_slot)(struct hotplug_slot *slot, bool probe,
-+			  bool bus_locked);
- };
- 
  /**
-@@ -56,6 +58,7 @@ struct hotplug_slot_ops {
+  * pci_dev_reset_iommu_done() - Restore IOMMU after a PCI device reset is done
+  * @pdev: PCI device that has finished a reset routine
+@@ -4267,28 +4356,48 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
   */
- struct hotplug_slot {
- 	const struct hotplug_slot_ops	*ops;
-+	struct mutex reset_lock;
+ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ {
+-	struct iommu_group *group = pdev->dev.iommu_group;
++	struct iommu_group *group = NULL;
+ 	struct group_device *gdev;
+ 	unsigned long pasid;
+ 	void *entry;
  
- 	/* Variables below this are for use only by the hotplug pci core. */
- 	struct pci_slot			*pci_slot;
+-	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
+-		return;
+ 
+-	guard(mutex)(&group->mutex);
++	if (!pci_dev_reset_iommu_required(pdev))
++		return;
++	group = pci_reset_group_lock(pdev);
++	if (IS_ERR(group))
++		return;
++	if (!group)
++		return;
+ 
+ 	gdev = __dev_to_gdev(&pdev->dev);
+-	if (WARN_ON(!gdev))
++	if (WARN_ON(!gdev)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
++	}
+ 
+ 	/* Unbalanced done() calls would underflow the counter */
+-	if (WARN_ON(gdev->reset_depth == 0))
++	if (WARN_ON(gdev->reset_depth == 0)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
+-	if (--gdev->reset_depth)
++	}
++	if (--gdev->reset_depth) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
++	}
+ 
+-	if (WARN_ON(!group->blocking_domain))
++	if (WARN_ON(!group->blocking_domain)) {
++		mutex_unlock(&group->mutex);
++		iommu_group_put(group);
++		mutex_unlock(&iommu_probe_device_lock);
+ 		return;
++	}
+ 
+ 	if (group_device_dma_alias_is_blocked(group, gdev)) {
+ 		/*
+@@ -4341,6 +4450,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ 
+ 	if (!WARN_ON(group->recovery_cnt == 0))
+ 		group->recovery_cnt--;
++	mutex_unlock(&group->mutex);
++	iommu_group_put(group);
++	mutex_unlock(&iommu_probe_device_lock);
+ }
+ EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+ 
+diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+index ef5043752a36..7682cd7e6d9f 100644
+--- a/include/linux/iommu.h
++++ b/include/linux/iommu.h
+@@ -1225,6 +1225,8 @@ void iommu_free_global_pasid(ioasid_t pasid);
+ /* PCI device reset functions */
+ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev);
+ void pci_dev_reset_iommu_done(struct pci_dev *pdev);
++bool pci_dev_reset_iommu_required(struct pci_dev *pdev);
++bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev);
+ #else /* CONFIG_IOMMU_API */
+ 
+ struct iommu_ops {};
+@@ -1557,6 +1559,16 @@ static inline int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ static inline void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ {
+ }
++
++static inline bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
++{
++	return false;
++}
++
++static inline bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
++{
++	return false;
++}
+ #endif /* CONFIG_IOMMU_API */
+ 
+ #ifdef CONFIG_IRQ_MSI_IOMMU
 -- 
 2.47.3
 
