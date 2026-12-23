@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985085;
-	b=wwVqAnY88wbBFdIXZXb3CpWKLZYCO4CzxtkO4TSSG0Y8bOXDKUxhVsL/G9PEgCnRpx/W
-	 CUPj4sEjHp6sL97P5HfB+UNE++fQzLJ94pPZ2ls00/Uc1w3HatixUVcemlvINIPifdQ3Z
-	 8GPdI9I05Zo+t2eGvTuWfbM4P/wdtDG07fzjnw/1hRpYg/yeCIyx6bFF0suMzzV00wn+j
-	 1aZadgHUIzPRwklOfybYxSERRFb5kST7M0DsW5C/JJh5q0Eunz7TVQ++rZ3gjDWcBQwzP
-	 DRBb8SI90BtI1KlP7/uQg23jAEo6hKArun4clWSksEhRZmRoMh7xMnDk8NO7wvuwCbA==
+	t=1797985089;
+	b=ZdUE1HCH6ALeRPjlZkcnIDJkkP26wopf8OAc2OeoQQJ/1C4F7NgNa7Mqy3HhNNhwXtiU
+	 pvw8RewxW87jjtJx+5fVaR5ti3q0sA5o1IIrZLjPvHckAQGHLCcX39roUkrq+QLQHaxTz
+	 5Tr6eTPJIoKEdlR2kO8pB2fWN9Wia27Dwl+8okSXFQZfvE+c1Y40G1JKr2TI7IdYKwtc3
+	 mr6nS5SMHViuxeS3tW/7Nr4sVVDkM3I8VZwB8IoBffQx0RdkXX/q0/JE9FzWRBbWJGVrs
+	 tLLhDDDOnX6MANr4A8bWEXOHYXwKJmN/8q2rVKN8N+a8Btki+hJrxREYx36pdouPBPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985089;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dDSgkHv7ziXnWf9W3hsBUG6LiA5Wl6GDRHpOm23Xh8Q=;
-	b=GJ/Hz/cqcEEljbaXCzZl+zG7u1Y0rVpHmC8qWsv1L4gaSyGCPSLClCmk5lycv7G9feOD
-	 TxbFL8KhDTpacA3vymBKyBdCVFp5DQFsWhLDyDDTmC5+tu6TSBIPFRVYeoPUiia9BkjRT
-	 Fbwq+EPeMAx7OXDwVxuB8j6NquZSe2roe1KRTXumkXagP3fQ+aiqzflVarxKMB21yOIsf
-	 g9qQ5sx2sRHD3tu2tD44Poiij1lEP+g8VXPjw1m+qYBgZCbdzYdf/aFUdTlEhU/YfcQs6
-	 as2/UfT4FrfJJuw04WdYAxrn11P44YM8im+O5XhIzSSW5XRqqm7etzcGUlwf/pXQLUw==
+	bh=iCrMMBxBcL1P1pQSG6SJaZo8D6q+rZqqMeOQPBA1ok4=;
+	b=tqlmA9Ka8Y32Tq1haKrRGAT86vlMcnTVVOG70HD6wjPBiOE+WExrVNyQzIA8gDgQYrpP
+	 WnhydECWnUWK+agfqnVnIxsm7JR6rZr1HI2yo7YQ7G6Qiq2hsVHIJyPx9UoQq3MUbNhIn
+	 SpuvsiTlP9X90S4AGhPiw93HfgI3Xw98Jxt2TrXrq2u+if0QNBR4vMRU8uJj1UeA+3Lw3
+	 7oMiqvJKauus7XzFtMQ2suF8lsx3+5NaP+h4afLA4WsDMZwXJtKkTVfs1KEu3O4n/azLz
+	 pfuZkC/x16qqWEcmbEw83wee3n8pZs/5ju6mz1+ESBprvtyldlZNCGdiaxcSMnQlVGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lgWQ3wRk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M21gBtjS;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SXJUD+zC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FKCXRutP;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D31606A33F
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:18:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D31606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB54606A338
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:18:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB54606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lgWQ3wRk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M21gBtjS
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKZptx1548834
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:18:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SXJUD+zC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FKCXRutP
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKZuU63512993
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:18:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dDSgkHv7ziXnWf9W3hsBUG6LiA5Wl6GDRHpOm23Xh8Q=; b=lgWQ3wRkK0SDToPV
-	kHOzxjUPDuZb/HIT29g/L/TGzIdHb+XtYhpodqHz7XT3rSpsCa0WasUnJ6mChyFC
-	dYvI2Hp2qOZcLyO6y22ZHHgSW0/4+sA3Bs21c3D/w4eKB7s2IME33UhNQT1LF+7t
-	jdwvlFs8n3D3RMnAniAy5w0eLa4nhM2xmfzzHqNCwNfMwVX20bi1dVN2cF+OocAy
-	FQw6nurDQ7scKx+fg+hHM21SQg85t/yjx/3TOBDTxETu/tQv+Jd1kKbK5+kpPpHZ
-	Dtdzdv6yWeIBmgF8iKo2Gmvvn7rDSufVIBZhl5gxNC8vU+NVMD8dqqiV2g3ckXvB
-	rVNoYg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr0dtggu-1
+	iCrMMBxBcL1P1pQSG6SJaZo8D6q+rZqqMeOQPBA1ok4=; b=SXJUD+zCpUcQaW8o
+	7iAOC4AK4S6dNCmZJZ62gpSFEQeQIYadJDxxjtEaXyieyO1LvPEMku9bnxEirdp0
+	EXun5OL4BVxOYop6qLy96OZlRDoQb4dJIn3VSjzgqhkvLFFaQXTCbp/mAv6Z1fR8
+	eT+9ByxbIGMXqNCHyH6P7OQH7QxrY5L1p14CCnKkUaPPlH4yYNn3m/MldneP8WMw
+	tS9n0rIU3Nu0a/4Kh+q4nBxNJtsAaZhg8L+UbavjQ0/n5znakPXBWyq5bKezdLrG
+	l5ImkFhJo70yepNP47RSP8QUsN5GQ8JMDTGlXqjQbpTRA6BS3k5gXLi56dGEr+vH
+	FriGHA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr30af1d-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:18:04 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93909014c85so253713585a.0
-        for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 16:18:04 -0800 (PST)
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 00:18:07 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b075c37d7so290461285a.2
+        for <iommu@lists.linux.dev>; Tue, 22 Dec 2026 16:18:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797985084; x=1798589884; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797985087; x=1798589887; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dDSgkHv7ziXnWf9W3hsBUG6LiA5Wl6GDRHpOm23Xh8Q=;
-        b=M21gBtjSlm7PEkKcM/XlJ0bSRARD7eFgGPH7+OXfX1rNXDYABrsv//Vo63bbg+G47W
-         wO8sjzmyIHsPPuSeBRCNka1j9VTtSlYMblwdMMUOQUcoE9NzXX5G7yLw0bqOdx5KU4ay
-         odqaGLB0/ZdxQOFrvDlsF4K6gPQUCTF7mZ/uwBWbIRMBz4m/7y+D9MyEAvaxmTNXgOVi
-         GFuwNl5lmfSgvFZWPOcTof9O8UbemUjVR0+3vmToarQod82ljipbzQtWojxa4e6MEpl/
-         gRBkTW8Cjm+FBPzgcC7jmSn31MeBDkLD36o8gmXOH1c0JfE8529/4Y5OYcL3pHzJ6EzN
-         eczA==
+        bh=iCrMMBxBcL1P1pQSG6SJaZo8D6q+rZqqMeOQPBA1ok4=;
+        b=FKCXRutPXfgm1quFI1ExcL9AbeQc5/qwGl3PqRWsAgMaKHf6RhhkIV+xomCaURjBvo
+         TUwM0nlrmWTkzWSyxOVHev1HZvVoVvKBWX52j2i0wCnQiy8+awjzIG22P6gdXYf9qVsv
+         ed2uvvnQsk9YCsWuCXnA2H99vNVFM0iL9+YGoHm+5F0+UQTLYngCsI5HDXTvo0EdaY3L
+         XYCRsYBcy6BqWJeY7RXr3aoN7QQNi2HVqSE4zcvA86ItJhNOO8vC2uVU1JOGD+kVyH5G
+         anhnzznd837FWxApzgbXkFouQm0MFZt8Nw7O+sI2AhvXcJDagu1RaFx9MofhfQCWICoW
+         gkBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985084; x=1798589884;
+        d=1e100.net; s=20260707; t=1797985087; x=1798589887;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dDSgkHv7ziXnWf9W3hsBUG6LiA5Wl6GDRHpOm23Xh8Q=;
-        b=vrBbk6PJ8iIxxFvzIx0pon/t8onTvAJhvBCRARW7gsKoqUlZIRtplxFo0Mnu+dn9M+
-         716eKr6Ck/dgkU+XNzO943xhaRgOaYxdE3av07hPeqpD+aOi2emFiKs5PYwrXyXFOhw9
-         c5ls3NEIJk9TKOSxz5mVX4HYPHxsq0GlvoECCOAw8975jcEFhUiZbF6HbdDxzF68gknK
-         FvMxhwceRL+sLLXgUHq5BktmpRtkCeNPpQ6RB4pCwSQL1F+D/EdO20SWcChhGsYNF42S
-         L4PCppg1CpFyJuWUUly6nViE+xBvHe9UId0O0Hmrk2w6e3IB3/d1h7pJU7quKX5YOdYu
-         YPKA==
-X-Gm-Message-State: AB4q+uGlhT9rNT5C6cvD9QWeBSDbvYPPGty0gJDPtufOwTpShYX6hYjz
-	yhJL8L+ICwwkIfMNSYnG6LfLW1Q5bDhVvD7sQj3lwvci7n4VRJW7UoziYkjCbfdMDOVBLZZULs8
-	uLNf0thvRt9zqF5RYvsywpoTXYDnxjAtdMAnmMvhIuZShClWAdyD+DEG1gQ==
-X-Gm-Gg: AZFdTZewU4tIjCbpHgRi55zy5+Utrijl42oBMpuTWwrRiYUcDuLLx4s7RseWyliAPwK
-	WE87fv67kJPj8At5KI52su5VKUPPnxb7yfkCQ5C+LRVioEowQWnr/vASlcdHvdSnvMJoujQnu/j
-	mV15ioDrWCdFl9tOrXsC+YyZpqB7ZDf0Ujg2ZIX1g7+N4iCEZx7fjIeVZD6j28prLyIIbq5aR90
-	g6IFyWN9X2yagB8vENtxw62OgZYPMlqn0wQQPpTXN7DZqVsfXnOGbQ7xKTdBJtI5h8//jkecu7N
-	HoxCnPjor00BEIe9KRj3tl4RIjgur1W8RRgB1cDJuOdUt2WY5YFvC6U8gIsKRns68Yuf2Wbtoby
-	KNq9rkHb/hyvh4DNbzhFDw4iVujwm/+wshXyXtQowTNLUJ2wB/jB/R1usdG+xoO1xQ8Hr12h5am
-	zPy1/ERO25i6mQ45FULrEkmkjIcKVZC2hH9qYsb+6AUBCjEr+2leuTIjGkQHsy+DVv614Ppg0P
-X-Received: by 2002:a05:620a:1723:b0:94a:d07c:c4a with SMTP id af79cd13be357-9562c2ecbebmr758597685a.20.1797985083750;
-        Tue, 22 Dec 2026 16:18:03 -0800 (PST)
-X-Received: by 2002:a05:620a:1723:b0:94a:d07c:c4a with SMTP id af79cd13be357-9562c2ecbebmr758591185a.20.1797985083208;
-        Tue, 22 Dec 2026 16:18:03 -0800 (PST)
+        bh=iCrMMBxBcL1P1pQSG6SJaZo8D6q+rZqqMeOQPBA1ok4=;
+        b=X2rjFGPdXH4y6cytlE1y3WLAQecqP/4z4UHoLCk80Hx0tLYgqvKo8LNFropHDly96J
+         S9VEyw00jKe8wIHPZ2I9xVbBAtHWvv0jwTtMq7KYSMFHCqD/Bgh1KugqQgK0+NmHi9+2
+         xpEiIKdKG7nMVEBLLlBolowfbzJTrEdVPBe62OAQVz7dXsMtHN8dDwqpy+hhliWMLaqo
+         IS7Qqwrlq95HTxwTdbnCKiBnk426UTb8ZJho/SaveVdl4zPbQ+ezhXduGYYj02FsLtgg
+         2cpVXZeV8E5FBDPO7noT43gvQGG4YihcG/tJADKLr2PlA1o+5qjbcUwygP6g4+rhHLcW
+         EOvw==
+X-Gm-Message-State: AB4q+uGUCMGzl6tESlSRH6JPlQHiIzBOrCc8qGuUaAu9JcLdrdcA3pEv
+	uPoLdBnlJK0iqxK9UrbzmhGCao47OAbuxoLPhH+QsXl4WZO/+fK8T+Nr7sQOX21pfAg/W4o5x2X
+	zbIxXXqjP5d+UcdxQ+tUwtU/HanesMdfaY/kkR8+k3r8vQInAgyf9Jplwmg==
+X-Gm-Gg: AZFdTZcub4kPoF2l6Yj6khs7WwTXRlxLaOy9BcX5id5Zr0ipph4zAI/xSnfbSPg64mx
+	Za+oAZEoH3G/DM7gZSjhvSR5GM7Tb6oadJbrgBydCeNs0bnIAFr8pOxckC/dKSbzCb5wJfpR+zK
+	6ZepR7AM3cvuwDbmhHNSFQNoV0JKA6jNrHvduePqEMVsg4mbvFTrKzNJpCczepIj3MCdA5yxvB1
+	2khV0gZukCxIUJdKgkjlcHZ1WitlJlGFhyQ7ABgwG2TDhGcHQNXII/SVW5lPg74ZIcR1cyTP57q
+	1eSVquYxnd+P3jLcpq+i3i6+HeTDl3KHSzJ3r3hhfk3xz30QIvl3sKcoQN1yXebGeWSs7qjqxAx
+	LyZ/8hyVn2Yi7a81mvYpdtk2XjRAIN7uDC+p9ZmKs0y3C0HkkVsbw2lw2+M6xHFOU+O8p26g3ax
+	T8O+Qeks4SQ/5LQAUGYM0TrUcsfN7jqga9Jo3HLhtJKyosa5nLHhWAHB3jVcOMLGrDj6Pcm3I+
+X-Received: by 2002:a05:620a:454f:b0:953:2649:e4b2 with SMTP id af79cd13be357-9562c6c762dmr681497285a.32.1797985086484;
+        Tue, 22 Dec 2026 16:18:06 -0800 (PST)
+X-Received: by 2002:a05:620a:454f:b0:953:2649:e4b2 with SMTP id af79cd13be357-9562c6c762dmr681491085a.32.1797985085982;
+        Tue, 22 Dec 2026 16:18:05 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm28488521fa.22.2026.12.22.16.18.01
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm28488521fa.22.2026.12.22.16.18.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:18:02 -0800 (PST)
+        Tue, 22 Dec 2026 16:18:04 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 02:17:06 +0200
-Subject: [PATCH v3 12/19] iommu/qcom: restore context bank state after
- power collapse
+Date: Wed, 23 Dec 2026 02:17:07 +0200
+Subject: [PATCH v3 13/19] iommu/qcom: halt the micro-MMU while programming
+ context banks
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,8 +116,8 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-msm8974-iommu-upstream-v3-12-4a3c5e71e61f@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261223-msm8974-iommu-upstream-v3-13-4a3c5e71e61f@oss.qualcomm.com>
 References: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
 In-Reply-To: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
@@ -137,252 +137,169 @@ Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
         linux-clk@vger.kernel.org,
         =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7207;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4591;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=mzT+t29qyNxuuPINRDVQ5KvQ3eO6DKuipb7B4r7V11Q=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxMDlNORHYnAt1HcTvz7wy5JR0m6KwXHxGp2q
- ALJetmU76SJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTAwAKCRCLPIo+Aiko
- 1XnEB/9TXFQt8O0osmAoCh9i7i4ugJp3YORtuSSaQKZoCSK5f0OvDgQKhvm2iO2Iuse5z91AE8c
- Zs6DNpE1DPga1ZiVnrxWkIHGliBcKmffYauJQmAMqMG0/mLdKoyCumfJ7cdcOQ7mceM4+rr5p8o
- s6zbk92mFIBmLErq4+d5tedoeO58OGeMoZC+6tIxvJNK11iJjy8hLv3/vOuz1K7h2diwGLYCZUO
- yy4TCK7cUr8B+rErPn8iKaIppAEqc2apEpRrFSiGF+DJl8MoKMooRKGLryDkFO/NKt7AEIALBXd
- qiOL+sL/yKO1TKG/8rtzdlst40GybVhmN+LE1UhAFpDAmzKy
+ bh=Km6Nar7eM+GrB84KSGFD6AIgVfpiYz0I+adKcwhtl2A=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxMD6701BTqePlWYKxGkp7IkoqXI5Z54QdHCg
+ EKccyBBRHGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTAwAKCRCLPIo+Aiko
+ 1b2vB/4xIk8jS06VUvRi3KTHQ6WFClWIZ+YQ1pWyaJP/11nIDtkLvzpPY/GvtlZOZohu7Jt6G9O
+ 08o0uMtf/eDoQqrVACQPy4E9s4kcylBFs0ExJd7hz4uuGCeMJwGekXZSLGyMPS4OjmIJ/YHZTFi
+ BgnszByCZRqvg127LIuZIBwmtHwW0mY4UOHlB8uNzU/QlMHVISUtjiEO1qzZvMmWoSV+gYq36O0
+ UqpjnkMj177X7sUUi2rUsN7LYHjsBfqkvltA0R8+p7Se21hTS6jqEUNergZjukyVjlyCGJ7P/Z4
+ WGvQm8+OiIif/+SjQmR25kijrR1qlkp/lmKzfhoWpiFO8naT
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: 5UcySg9ddXOHo8McxvHEPN7iHiq5MAii
-X-Authority-Analysis: v=2.4 cv=Lq0HWXdc c=1 sm=1 tr=0 ts=6b2b133c cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: vC5Rn2pxXm6KA8xD1uZjIrENJV_jEfYF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX6tNVwf1LUOBf
+ 554YHK+7TZDjRrYmO/b1WJNo2v95UqiPe5/5Qr/hn4VE8FgLFu6ybGkL++apLQxNzrgdk2Ph7fs
+ rGJK84Unu4DzWqNNsn6vngxl1je6GTU=
+X-Proofpoint-GUID: vC5Rn2pxXm6KA8xD1uZjIrENJV_jEfYF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX7N3vwEkYecR/
+ gAwvaRAXGwFdIDFkE/i2ExyBb0bAf/infAqjAX6tWdF8CVq/DfjhetbH3GpdLyEJZj1JC+llklG
+ BIxPLwk/+8rha6OrZM2CKu4lnNhZP1vgZHIpmaZsOlV+BFbPYnowteNB0BpLqdkAVDSGdbIQigb
+ e2bZo/vafvLfi1RRoJcPaN7UFhtIQNbXQpq1r9M8h06Ga53OVUYPtqXieKFcbnzk+9UoM/nAgEo
+ vv7Pr0RKi7CGoi2ls/nEr/sB7ScpYQ9QIksl0zfpkIV7Pi/M5K6EOfwouFqYIuPOHAxQV1EYAZl
+ m65DJJD9ctfk7H5LLTlYkS3qatf/riL4MRM5ZSFr7NYkRPexihRD1HekC9CSEdxuPnbIOJMkZ6y
+ vdvRNoH3lmvDq6zcOBYdCNEt4nfjINkFHSJu4IcT/DWdS4WB32C/WSn2swdMhAZg9+n20mJlLS5
+ DsHofsa75BKT4IuP/1Q==
+X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2b133f cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=EEbnbuBxqeMjtFnrIkYA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: 5UcySg9ddXOHo8McxvHEPN7iHiq5MAii
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfXwpZyIbWCW1ZA
- 7xyJwI8PLfrg0fxYIQrGfjVYnnBJM94ysQyTeHgw942GfSfDkAUTA5PldO8DnGUmZ5gcR7XQuhk
- FuNBn5JvxafrudpnIACjjcYp9EeAcMY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX5+h6VDDXlN2r
- 4QzOM/VvLji1evYCgp7uXevCFFASm0Lz8xn0Iiwcq5qoNFmVs8PKawMcv8REdLz8OGYpbXQ6jqP
- mxgLaYdDp6nFarGNNWHscqROp/XzHrQA2fJIbUyQXkJ4Ml1JX5NHo2lzBwAA3u/KjqYeRhmfBz+
- gaiHmcJNE5PAUTX5yNDWjBgf4VmHmWN9iU0FnW/M/I4jGnzBCWUy0UX56cZRYbnu9eg90J1YYp5
- zwgY0SRb+BrFi+rjqfqhrdoPQBx9vWW3kzKfbE0k+EEAG0UhyDZlpASZApGWPjTbLCaOO4It7T9
- AI1Aj3kgvKSS8QUxCLB4Nr2DoDY75vHUM5Zu+vU/g8ACKPiqfzxn3QOZBZyC0S+Esjddguc+3rZ
- ZZAQ+ISxq1oarA1sjhOk+zSJ87Lfw7wBLQzTgtViDropJf+Rvk+l1IVaFrIHTwrImBorJYIQtA/
- hbNRQmlRcezl660XcOA==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=3K1L26fHcIV91VHLagoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_07,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0
+ lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230000
 
-The MSM8974 QSMMU instances sit in MMSS GDSCs: whenever the power
-domain collapses, the SMMU loses the global and context bank state the
-driver programmed, and the next master transaction faults or bypasses
-translation.
+The context bank registers are reprogrammed underneath a live translation
+front-end. This happens at attach time, again on every runtime resume
+for instances that have to replay their context bank state after power
+collapse, and SCTLR is cleared again at detach time. Rewriting SCTLR,
+TTBR0, TCR and the MAIRs while the micro-MMU keeps accepting client
+transactions races the in-flight traffic against the new configuration.
 
-Replay the cached context bank programming on runtime resume, for
-instances that opt in through the new ctx_restore configuration flag.
-The TLB contents are unknown after the collapse, so invalidate the TLB
-of the context bank before enabling translation again, as the
-downstream driver does. Attaching a domain needs no such invalidation:
-freeing the page tables of the previous domain already flushed the TLB
-of the context bank.
+The hardware provides a handshake for exactly this: setting HALT_REQ in
+MICRO_MMU_CTRL, at the start of the implementation-defined register
+space, stops new transactions from being accepted and reports IDLE once
+the outstanding ones have retired. Downstream drives it through a
+qcom,iommu-enable-halt property.
 
-Runtime resume can run concurrently with attaching and detaching a
-domain, for example when an attach races with system resume, so
-serialise the context bank programming and the domain pointer updates
-against the replay with a mutex.
+Add the handshake, under a per-instance flag as the handshake is not
+wanted on every instance, and bound the wait rather than spinning
+forever, so that an unresponsive front-end degrades to a diagnostic
+instead of a hang. MICRO_MMU_CTRL is shared by all context banks of the
+instance; the context bank programming is already serialised, so take
+the handshake under the same lock.
 
+Tested-by: Michał Szczepaniak <m.szczepaniak.000@gmail.com> # Motorola Moto X 2014 (MSM8974PRO-AC)
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/iommu/arm/arm-smmu/qcom_iommu.c | 81 +++++++++++++++++++++++++--------
- 1 file changed, 62 insertions(+), 19 deletions(-)
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 52 +++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
 diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-index 820051d6b6c7..2bcb5fb8839e 100644
+index 2bcb5fb8839e..af4159ff0d99 100644
 --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-@@ -49,6 +49,8 @@ struct qcom_iommu_cfg {
- 	enum io_pgtable_fmt		 fmt;
- 	/* the walker faults on the AF bit despite it being set */
+@@ -35,6 +35,14 @@
+ 
+ #define SMMU_INTR_SEL_NS     0x2000
+ 
++/* The implementation-defined space sits two 4K pages above GR0 */
++#define QCOM_IOMMU_IMPL_DEF		0x2000
++
++/* Micro-MMU control, at the start of the implementation-defined space */
++#define QCOM_IOMMU_MICRO_MMU_CTRL	(QCOM_IOMMU_IMPL_DEF + 0x000)
++#define MICRO_MMU_CTRL_HALT_REQ		BIT(2)
++#define MICRO_MMU_CTRL_IDLE		BIT(3)
++
+ enum qcom_iommu_clk {
+ 	CLK_IFACE,
+ 	CLK_BUS,
+@@ -51,6 +59,8 @@ struct qcom_iommu_cfg {
  	bool				 no_afe;
-+	/* context banks lose their state over GDSC power collapse */
-+	bool				 ctx_restore;
+ 	/* context banks lose their state over GDSC power collapse */
+ 	bool				 ctx_restore;
++	/* the micro-MMU must be halted while its registers are programmed */
++	bool				 halt;
  };
  
  struct qcom_iommu_dev {
-@@ -63,6 +65,8 @@ struct qcom_iommu_dev {
- 	/* protects powered against the shared fault IRQ */
- 	spinlock_t		 pm_lock;
- 	bool			 powered;
-+	/* serialises context bank programming against runtime resume */
-+	struct mutex		 cb_lock;
- 	u8			 max_asid;
- 	struct qcom_iommu_ctx	*ctxs[];   /* indexed by asid */
- };
-@@ -80,7 +84,7 @@ struct qcom_iommu_ctx {
- 	u8			 asid;      /* asid and ctx bank # are 1:1 */
- 	int			 irq;
- 	struct iommu_domain	*domain;
--	/* programmed context bank state */
-+	/* CB state replayed after power collapse on OS-managed instances */
- 	u64			 ttbr0;
- 	u32			 tcr[2];
- 	u32			 mair[2];
-@@ -136,23 +140,26 @@ iommu_readq(struct qcom_iommu_ctx *ctx, unsigned reg)
- 	return readq_relaxed(ctx->base + reg);
+@@ -261,11 +271,49 @@ static irqreturn_t qcom_iommu_fault(int irq, void *dev)
+ 	return ret;
  }
  
-+static void qcom_iommu_ctx_tlb_sync(struct qcom_iommu_ctx *ctx)
++/*
++ * Halting the micro-MMU quiesces the translation front-end: it stops new
++ * client transactions being accepted and waits for the outstanding ones to
++ * retire, so that the context bank registers can be reprogrammed without
++ * in-flight traffic racing the change.
++ */
++static void qcom_iommu_halt(struct qcom_iommu_dev *qcom_iommu)
 +{
-+	unsigned int val, ret;
++	void __iomem *reg;
++	u32 val;
 +
-+	iommu_writel(ctx, ARM_SMMU_CB_TLBSYNC, 0);
++	if (!qcom_iommu->cfg || !qcom_iommu->cfg->halt)
++		return;
 +
-+	ret = readl_poll_timeout(ctx->base + ARM_SMMU_CB_TLBSTATUS, val,
-+				 (val & 0x1) == 0, 0, 5000000);
-+	if (ret)
-+		dev_err(ctx->dev, "timeout waiting for TLB SYNC\n");
++	lockdep_assert_held(&qcom_iommu->cb_lock);
++
++	reg = qcom_iommu->global_base + QCOM_IOMMU_MICRO_MMU_CTRL;
++
++	writel_relaxed(readl_relaxed(reg) | MICRO_MMU_CTRL_HALT_REQ, reg);
++
++	if (readl_poll_timeout(reg, val, val & MICRO_MMU_CTRL_IDLE, 10, 100000))
++		dev_err(qcom_iommu->dev, "timeout waiting for micro-MMU halt\n");
 +}
 +
- static void qcom_iommu_tlb_sync(void *cookie)
- {
- 	struct qcom_iommu_domain *qcom_domain = cookie;
- 	struct iommu_fwspec *fwspec = qcom_domain->fwspec;
- 	unsigned i;
- 
--	for (i = 0; i < fwspec->num_ids; i++) {
--		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
--		unsigned int val, ret;
--
--		iommu_writel(ctx, ARM_SMMU_CB_TLBSYNC, 0);
--
--		ret = readl_poll_timeout(ctx->base + ARM_SMMU_CB_TLBSTATUS, val,
--					 (val & 0x1) == 0, 0, 5000000);
--		if (ret)
--			dev_err(ctx->dev, "timeout waiting for TLB SYNC\n");
--	}
-+	for (i = 0; i < fwspec->num_ids; i++)
-+		qcom_iommu_ctx_tlb_sync(to_ctx(qcom_domain, fwspec->ids[i]));
- }
- 
- static void qcom_iommu_tlb_inv_context(void *cookie)
-@@ -257,6 +264,8 @@ static irqreturn_t qcom_iommu_fault(int irq, void *dev)
++static void qcom_iommu_unhalt(struct qcom_iommu_dev *qcom_iommu)
++{
++	void __iomem *reg;
++
++	if (!qcom_iommu->cfg || !qcom_iommu->cfg->halt)
++		return;
++
++	reg = qcom_iommu->global_base + QCOM_IOMMU_MICRO_MMU_CTRL;
++
++	writel_relaxed(readl_relaxed(reg) & ~MICRO_MMU_CTRL_HALT_REQ, reg);
++}
++
  static void qcom_iommu_program_ctx(struct qcom_iommu_dev *qcom_iommu,
  				   struct qcom_iommu_ctx *ctx)
  {
-+	lockdep_assert_held(&qcom_iommu->cb_lock);
+ 	lockdep_assert_held(&qcom_iommu->cb_lock);
+ 
++	qcom_iommu_halt(qcom_iommu);
 +
  	/* Disable context bank before programming */
  	iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
  
-@@ -282,8 +291,19 @@ static void qcom_iommu_program_ctx(struct qcom_iommu_dev *qcom_iommu,
- 	iommu_writel(ctx, ARM_SMMU_CB_S1_MAIR0, ctx->mair[0]);
- 	iommu_writel(ctx, ARM_SMMU_CB_S1_MAIR1, ctx->mair[1]);
- 
-+	/*
-+	 * The TLB contents are unknown after a power collapse. The ASID
-+	 * registers are more than 1K away from TLBIASID, so order them
-+	 * explicitly before invalidating by ASID.
-+	 */
-+	mb();
-+	iommu_writel(ctx, ARM_SMMU_CB_S1_TLBIASID, ctx->asid);
-+	qcom_iommu_ctx_tlb_sync(ctx);
-+
- 	/* SCTLR */
+@@ -304,6 +352,8 @@ static void qcom_iommu_program_ctx(struct qcom_iommu_dev *qcom_iommu,
  	iommu_writel(ctx, ARM_SMMU_CB_SCTLR, ctx->sctlr);
-+	/* Translation has to be enabled before the master resumes */
-+	mb();
+ 	/* Translation has to be enabled before the master resumes */
+ 	mb();
++
++	qcom_iommu_unhalt(qcom_iommu);
  }
  
  static int qcom_iommu_init_domain(struct iommu_domain *domain,
-@@ -348,6 +368,8 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
- 			continue;
- 		}
- 
-+		mutex_lock(&qcom_iommu->cb_lock);
-+
- 		if (fmt == ARM_V7S) {
- 			ctx->ttbr0 = pgtbl_cfg.arm_v7s_cfg.ttbr;
- 			ctx->tcr[0] = pgtbl_cfg.arm_v7s_cfg.tcr;
-@@ -380,6 +402,8 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
- 		qcom_iommu_program_ctx(qcom_iommu, ctx);
- 
- 		WRITE_ONCE(ctx->domain, domain);
-+
-+		mutex_unlock(&qcom_iommu->cb_lock);
- 	}
- 
- 	/* Publish page table ops for map/unmap */
-@@ -485,9 +509,11 @@ static int qcom_iommu_identity_attach(struct iommu_domain *identity_domain,
- 		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
+@@ -510,7 +560,9 @@ static int qcom_iommu_identity_attach(struct iommu_domain *identity_domain,
  
  		/* Disable the context bank: */
-+		mutex_lock(&qcom_iommu->cb_lock);
+ 		mutex_lock(&qcom_iommu->cb_lock);
++		qcom_iommu_halt(qcom_iommu);
  		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
--
++		qcom_iommu_unhalt(qcom_iommu);
  		WRITE_ONCE(ctx->domain, NULL);
-+		mutex_unlock(&qcom_iommu->cb_lock);
-+
- 		synchronize_irq(ctx->irq);
- 	}
- 	pm_runtime_put_sync(qcom_iommu->dev);
-@@ -900,6 +926,10 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
- 	qcom_iommu->dev = dev;
- 	qcom_iommu->cfg = of_device_get_match_data(dev);
+ 		mutex_unlock(&qcom_iommu->cb_lock);
  
-+	ret = devm_mutex_init(dev, &qcom_iommu->cb_lock);
-+	if (ret)
-+		return ret;
-+
- 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
- 	if (res) {
- 		if (qcom_iommu->cfg) {
-@@ -1006,6 +1036,7 @@ static void qcom_iommu_device_remove(struct platform_device *pdev)
- static int __maybe_unused qcom_iommu_resume(struct device *dev)
- {
- 	struct qcom_iommu_dev *qcom_iommu = dev_get_drvdata(dev);
-+	unsigned int i;
- 	int ret;
- 
- 	ret = clk_bulk_prepare_enable(CLK_NUM, qcom_iommu->clks);
-@@ -1014,17 +1045,29 @@ static int __maybe_unused qcom_iommu_resume(struct device *dev)
- 
- 	if (dev->pm_domain) {
- 		ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, 0);
--		if (ret)
-+		if (ret) {
- 			clk_bulk_disable_unprepare(CLK_NUM, qcom_iommu->clks);
-+			return ret;
-+		}
- 	}
- 
--	if (!ret) {
--		spin_lock_irq(&qcom_iommu->pm_lock);
--		qcom_iommu->powered = true;
--		spin_unlock_irq(&qcom_iommu->pm_lock);
-+	if (qcom_iommu->cfg && qcom_iommu->cfg->ctx_restore) {
-+		/* Restore context banks lost over power collapse */
-+		mutex_lock(&qcom_iommu->cb_lock);
-+		for (i = 0; i <= qcom_iommu->max_asid; i++) {
-+			struct qcom_iommu_ctx *ctx = qcom_iommu->ctxs[i];
-+
-+			if (ctx && ctx->domain && !ctx->secured_ctx)
-+				qcom_iommu_program_ctx(qcom_iommu, ctx);
-+		}
-+		mutex_unlock(&qcom_iommu->cb_lock);
- 	}
- 
--	return ret;
-+	spin_lock_irq(&qcom_iommu->pm_lock);
-+	qcom_iommu->powered = true;
-+	spin_unlock_irq(&qcom_iommu->pm_lock);
-+
-+	return 0;
- }
- 
- static int __maybe_unused qcom_iommu_suspend(struct device *dev)
 
 -- 
 2.47.3
