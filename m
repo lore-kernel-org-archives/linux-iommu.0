@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011844;
-	b=j32kyc8084FdRKS2DCvJzQbu59fbWAKME6Nv9uAJzmkUJV9KYm4PLMfO94/ZyB0MLQ3J
-	 qepWJt96zIvuY0w4deTpOmaOtazPOQ85eM7I0zSy/2kH5aoAb/9ZLOgqkdVRWf/3pHgFH
-	 pgmDKNbAN4jOBZVSAIRboknjdACIadf9VDPnUKVCP+qg2fYm4CzSPGjwggQLktlUF3fA4
-	 zlZppVeUSG8JTczoYww1YJn0ix9ypiGpvXzFIQPNU9n5aPI5QTDQa9sT2Vk56psoK1wTY
-	 CZxWqSfQeVLKDnjZ9NNd6vYEBeWA7saCmSR0cCPmaJudvaPR8zkfEmRLSa2KrCAfE1g==
+	t=1798011845;
+	b=fOFjtV3Bu8I+/2MVDZytP8CdA7ji0wS9mQIPfFISazNxiy+N9pGdtt/H0FmkSkiqF3vf
+	 Nk4XnYun5Xyx2C6afnT1PRqza0mFlZdtOClU3IODIAsYGzMQI/9NmIbgrJM1KvXPKV9Wz
+	 RjG58y5Kp4bEaEd7eK8yPpLbO9Y9ZMrH0kqzwpjVuPLyV1ZvRqVqvxiK7E+l/9xLkgAWf
+	 I1qFF+eXHmhJhZ+yXxcJ7lZgy05Blu5Davr5sqX4LI3e+Pamw7iP59eyK5Q29svReoLhR
+	 E0kEofrW6YgOYoWgHSAa23ABERwBh2CVgan15LBnNTn/Jp5WYgeftwgZq1BZY50Kghg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011845;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8O1KDgyBvG3VO1yL/D7hyF3+pN5hgABou9+5YDIbq2w=;
-	b=RLko9s4uyDeOZyaQCYGimWQ+GyO9kDsJThZ9DCJCSad960T3NOIeRkHxsxavYrTrVRrx
-	 56hFzYZRJqvGtbZ9ZLM1LYiMX7j6KgSjbW6ibgnKU6UWPjhNR2Mw+nO1jyTstEJb7DGdJ
-	 h7gvPXSWWf1F+kTcIIq/Uc4nsKJ9CtT6oxbeJFQakcILjnFoifUnlj7Hnc84TRCmh7JT5
-	 Zi+R9nreQaUD0OHntJSxQHHIkcoYTN/MDoQcqyi1pRAnqsgvLMv7UNQg02yRdQhl1idLy
-	 6dCR/r7CabNwVxPBLkHuRJ75p9Q0l7L2I7hcTfEGPGj3nKtRft4hicRRhXbWpamE1aA==
+	bh=Fusmm4ZBwc53bEgVozgLi8jt0VxswxTuDomLYl2ZkDc=;
+	b=gJ4lRqaoxynTjiyIBtt7K/wbKtW4LXk7hDSRqUEwlnDJOwWVqz1ObWOFpJdCul/48evG
+	 6aRH5+xJMx4ujeDcyk/SHQvbx9GA3to7XxD7JH1PEqbiCtPLf7sebqrxnrjDP8RTNAdnU
+	 Hfa9BbFMIoodfenyTw2PKDHwn+SUGcJfctBsoCZojfo9M1T/rOt46aqELtQNozukRBWVI
+	 ZU3CnVOmHjfvyBC33YpIDkrmx1xy2scRgFbBxSqugUgQU9+5h9y2nuoCNWS94P/q/FSNI
+	 i8im2s9sWbIN0CdJi2GZs+LjB1IeVI3ID9Re7zMWlh1gBH++Zz61VnN3DPvwYFoz3BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=U0qOpjUL;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CQ35Itdn;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BB4606A339
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 07:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BB4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236A8606A692
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 07:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 236A8606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=U0qOpjUL
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CQ35Itdn
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798011835; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8O1KDgyBvG3VO1yL/D7hyF3+pN5hgABou9+5YDIbq2w=;
-	b=U0qOpjUL6CWFEwY2eO6kffSkXMEmJHl0J0yp5Qpq56zdyBTckTQg2nwaEcXjogrzkYwBTsIKRdnSJajHD5AATvV9Gi/zwHKU46q+zVEV/Hrv6vGmoMwP7Y2S/tvHfZnJ8kDff3coRsbiCP3OFZUv8L6N6s8RQy2v206dXJWRj/M=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0hq_1798011828;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0hq_1798011828 cluster:ay36)
+	t=1798011842; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Fusmm4ZBwc53bEgVozgLi8jt0VxswxTuDomLYl2ZkDc=;
+	b=CQ35ItdnX84kkemGkOQ+lHeIaqTQcfYjthALVxWkKSCdz2F65ghZ/HC1CRjbdcJbTo7XwhfhSfzKTtVtW/MFfGWV5AMDUphqQ8SL6E37aAY5DL7+jL2oVqVOTj1opVqyzILF3w/bsi5zBGp9YMvvUi9WHUQjrjtBqT95mN/eUiQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0lt_1798011839;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0lt_1798011839 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:43:51 +0800
+          Wed, 23 Dec 2026 15:44:00 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -80,9 +80,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 1/9] IOMMU: Add safe group handling for PCI resets
-Date: Wed, 23 Dec 2026 15:43:27 +0800
-Message-ID: <20261223074336.1022834-2-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 5/9] powerpc/EEH: Propagate rescan lock state through PE resets
+Date: Wed, 23 Dec 2026 15:43:31 +0800
+Message-ID: <20261223074336.1022834-6-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
@@ -97,279 +97,265 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PCI reset preparation and restoration can race with group removal and
-handle replacement. Serialize group lookup with iommu_probe_device_lock
-and hold a group reference and the group mutex through each operation.
+EEH normal-event recovery already holds pci_rescan_remove_lock, while
+manual recovery and VFIO reset paths enter the same platform callback
+without it. Pass the lock context explicitly through the internal full
+reset helpers and eeh_ops.reset.
 
-Add predicates for devices requiring reset handling and for DMA-alias
-topologies that cannot be reset safely. This lets the PCI reset rework
-block and restore IOMMU activity without losing the group midway.
+PowerNV uses the no-lock bus lookup and locked PCI error reset only when
+the caller already owns the lock. Existing public EEH entry points keep
+the original locking behavior, and pseries remains unchanged apart from
+the callback signature.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/iommu/iommu.c | 140 +++++++++++++++++++++++++++++++++++++-----
- include/linux/iommu.h |  12 ++++
- 2 files changed, 138 insertions(+), 14 deletions(-)
+ arch/powerpc/include/asm/eeh.h               |  2 +-
+ arch/powerpc/include/asm/ppc-pci.h           |  1 +
+ arch/powerpc/kernel/eeh.c                    | 46 +++++++++++++++-----
+ arch/powerpc/kernel/eeh_driver.c             |  2 +-
+ arch/powerpc/platforms/powernv/eeh-powernv.c | 13 ++++--
+ arch/powerpc/platforms/pseries/eeh_pseries.c |  3 +-
+ 6 files changed, 49 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index ad84d450eb92..1c3cb3691864 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -757,6 +757,7 @@ static void __iommu_group_remove_device(struct device *dev)
- 	struct iommu_group *group = dev->iommu_group;
- 	struct group_device *device;
+diff --git a/arch/powerpc/include/asm/eeh.h b/arch/powerpc/include/asm/eeh.h
+index b7ebb4ac2c71..33ded0705bc7 100644
+--- a/arch/powerpc/include/asm/eeh.h
++++ b/arch/powerpc/include/asm/eeh.h
+@@ -217,7 +217,7 @@ struct eeh_ops {
+ 	struct eeh_dev *(*probe)(struct pci_dev *pdev);
+ 	int (*set_option)(struct eeh_pe *pe, int option);
+ 	int (*get_state)(struct eeh_pe *pe, int *delay);
+-	int (*reset)(struct eeh_pe *pe, int option);
++	int (*reset)(struct eeh_pe *pe, int option, bool rescan_locked);
+ 	int (*get_log)(struct eeh_pe *pe, int severity, char *drv_log, unsigned long len);
+ 	int (*configure_bridge)(struct eeh_pe *pe);
+ 	int (*err_inject)(struct eeh_pe *pe, int type, int func,
+diff --git a/arch/powerpc/include/asm/ppc-pci.h b/arch/powerpc/include/asm/ppc-pci.h
+index a8b7e8682f5b..38f6262d2976 100644
+--- a/arch/powerpc/include/asm/ppc-pci.h
++++ b/arch/powerpc/include/asm/ppc-pci.h
+@@ -56,6 +56,7 @@ struct eeh_dev *eeh_addr_cache_get_dev(unsigned long addr);
+ void eeh_slot_error_detail(struct eeh_pe *pe, int severity);
+ int eeh_pci_enable(struct eeh_pe *pe, int function);
+ int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed);
++int eeh_pe_reset_full_locked(struct eeh_pe *pe, bool include_passed);
+ void eeh_save_bars(struct eeh_dev *edev);
+ void eeh_pe_state_mark(struct eeh_pe *pe, int state);
+ void eeh_pe_mark_isolated(struct eeh_pe *pe);
+diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
+index 2d7898ef6b8c..679f07016653 100644
+--- a/arch/powerpc/kernel/eeh.c
++++ b/arch/powerpc/kernel/eeh.c
+@@ -745,7 +745,7 @@ int pcibios_set_pcie_reset_state(struct pci_dev *dev, enum pcie_reset_state stat
  
-+	guard(mutex)(&iommu_probe_device_lock);
- 	mutex_lock(&group->mutex);
- 	for_each_group_device(group, device) {
- 		if (device->dev != dev)
-@@ -4124,6 +4125,9 @@ int iommu_replace_group_handle(struct iommu_group *group,
+ 	switch (state) {
+ 	case pcie_deassert_reset:
+-		eeh_ops->reset(pe, EEH_RESET_DEACTIVATE);
++		eeh_ops->reset(pe, EEH_RESET_DEACTIVATE, false);
+ 		eeh_unfreeze_pe(pe);
+ 		if (!(pe->type & EEH_PE_VF))
+ 			eeh_pe_state_clear(pe, EEH_PE_CFG_BLOCKED, true);
+@@ -759,7 +759,7 @@ int pcibios_set_pcie_reset_state(struct pci_dev *dev, enum pcie_reset_state stat
+ 		eeh_pe_dev_traverse(pe, eeh_disable_and_save_dev_state, dev);
+ 		if (!(pe->type & EEH_PE_VF))
+ 			eeh_pe_state_mark(pe, EEH_PE_CFG_BLOCKED);
+-		eeh_ops->reset(pe, EEH_RESET_HOT);
++		eeh_ops->reset(pe, EEH_RESET_HOT, false);
+ 		break;
+ 	case pcie_warm_reset:
+ 		eeh_pe_mark_isolated(pe);
+@@ -768,7 +768,7 @@ int pcibios_set_pcie_reset_state(struct pci_dev *dev, enum pcie_reset_state stat
+ 		eeh_pe_dev_traverse(pe, eeh_disable_and_save_dev_state, dev);
+ 		if (!(pe->type & EEH_PE_VF))
+ 			eeh_pe_state_mark(pe, EEH_PE_CFG_BLOCKED);
+-		eeh_ops->reset(pe, EEH_RESET_FUNDAMENTAL);
++		eeh_ops->reset(pe, EEH_RESET_FUNDAMENTAL, false);
+ 		break;
+ 	default:
+ 		eeh_pe_state_clear(pe, EEH_PE_ISOLATED | EEH_PE_CFG_BLOCKED, true);
+@@ -816,10 +816,14 @@ static void eeh_pe_refreeze_passed(struct eeh_pe *root)
+ 	}
  }
- EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
  
-+
-+static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev);
++static int __eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed,
++			  bool rescan_locked);
 +
  /**
-  * pci_dev_reset_iommu_prepare() - Block IOMMU to prepare for a PCI device reset
-  * @pdev: PCI device that is going to enter a reset routine
-@@ -4150,27 +4154,42 @@ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
+- * eeh_pe_reset_full - Complete a full reset process on the indicated PE
++ * __eeh_pe_reset_full - Complete a full reset process on the indicated PE
+  * @pe: EEH PE
+  * @include_passed: include passed-through devices?
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * This function executes a full reset procedure on a PE, including setting
+  * the appropriate flags, performing a fundamental or hot reset, and then
+@@ -829,7 +833,8 @@ static void eeh_pe_refreeze_passed(struct eeh_pe *root)
+  *
+  * This function will attempt to reset a PE three times before failing.
   */
- int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+-int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
++static int __eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed,
++			       bool rescan_locked)
  {
--	struct iommu_group *group = pdev->dev.iommu_group;
-+	struct iommu_group *group = NULL;
- 	struct group_device *gdev;
- 	unsigned long pasid;
- 	void *entry;
- 	int ret;
+ 	int reset_state = (EEH_PE_RESET | EEH_PE_CFG_BLOCKED);
+ 	int type = EEH_RESET_HOT;
+@@ -851,10 +856,10 @@ int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
  
--	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
--		return 0;
- 
--	guard(mutex)(&group->mutex);
-+	if (!pci_dev_reset_iommu_required(pdev))
-+		return 0;
-+	group = pci_reset_group_lock(pdev);
-+	if (IS_ERR(group))
-+		return PTR_ERR(group);
-+	if (!group)
-+		return 0;
- 
- 	gdev = __dev_to_gdev(&pdev->dev);
--	if (WARN_ON(!gdev))
-+	if (WARN_ON(!gdev)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return -ENODEV;
-+	}
- 
--	if (gdev->reset_depth++)
-+	if (gdev->reset_depth++) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return 0;
-+	}
- 
- 	ret = __iommu_group_alloc_blocking_domain(group);
- 	if (ret) {
- 		gdev->reset_depth--;
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return ret;
- 	}
- 
-@@ -4185,6 +4204,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- 					    old_domain);
+ 	/* Make three attempts at resetting the bus */
+ 	for (i = 0; i < 3; i++) {
+-		ret = eeh_pe_reset(pe, type, include_passed);
++		ret = __eeh_pe_reset(pe, type, include_passed, rescan_locked);
+ 		if (!ret)
+-			ret = eeh_pe_reset(pe, EEH_RESET_DEACTIVATE,
+-					   include_passed);
++			ret = __eeh_pe_reset(pe, EEH_RESET_DEACTIVATE,
++					     include_passed, rescan_locked);
  		if (ret) {
- 			gdev->reset_depth--;
-+			mutex_unlock(&group->mutex);
-+			iommu_group_put(group);
-+			mutex_unlock(&iommu_probe_device_lock);
- 			return ret;
- 		}
- 	}
-@@ -4212,6 +4234,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- 	}
- 
- 	group->recovery_cnt++;
-+	mutex_unlock(&group->mutex);
-+	iommu_group_put(group);
-+	mutex_unlock(&iommu_probe_device_lock);
+ 			ret = -EIO;
+ 			pr_warn("EEH: Failure %d resetting PHB#%x-PE#%x (attempt %d)\n\n",
+@@ -890,6 +895,16 @@ int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
  	return ret;
  }
- EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_prepare);
-@@ -4251,6 +4276,70 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
- 	return false;
- }
  
-+static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev)
++int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
 +{
-+	struct iommu_group *group;
-+
-+	mutex_lock(&iommu_probe_device_lock);
-+	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev)) {
-+		mutex_unlock(&iommu_probe_device_lock);
-+		return NULL;
-+	}
-+	group = pdev->dev.iommu_group;
-+	if (!group) {
-+		mutex_unlock(&iommu_probe_device_lock);
-+		return ERR_PTR(-ENODEV);
-+	}
-+	iommu_group_ref_get(group);
-+	mutex_lock(&group->mutex);
-+	return group;
++	return __eeh_pe_reset_full(pe, include_passed, false);
 +}
 +
-+bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
++int eeh_pe_reset_full_locked(struct eeh_pe *pe, bool include_passed)
 +{
-+	guard(mutex)(&iommu_probe_device_lock);
-+	return pci_ats_supported(pdev) && dev_has_iommu(&pdev->dev);
++	return __eeh_pe_reset_full(pe, include_passed, true);
 +}
-+EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_required);
-+
-+bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
-+{
-+	struct iommu_group *group = NULL;
-+	struct group_device *gdev, *sibling;
-+
-+	group = pci_reset_group_lock(pdev);
-+	if (IS_ERR(group))
-+		return true;
-+	if (!group)
-+		return false;
-+	gdev = __dev_to_gdev(&pdev->dev);
-+	if (WARN_ON(!gdev)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
-+		return true;
-+	}
-+
-+	for_each_group_device(group, sibling) {
-+		if (sibling == gdev || !dev_is_pci(sibling->dev) ||
-+		    !pci_ats_supported(to_pci_dev(sibling->dev)) ||
-+		    !dev_has_iommu(sibling->dev))
-+			continue;
-+		if (pci_for_each_dma_alias(pdev, group_device_cmp_dma_alias,
-+					   to_pci_dev(sibling->dev))) {
-+			mutex_unlock(&group->mutex);
-+			iommu_group_put(group);
-+			mutex_unlock(&iommu_probe_device_lock);
-+			return true;
-+		}
-+	}
-+	mutex_unlock(&group->mutex);
-+	iommu_group_put(group);
-+	mutex_unlock(&iommu_probe_device_lock);
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_alias_unsupported);
 +
  /**
-  * pci_dev_reset_iommu_done() - Restore IOMMU after a PCI device reset is done
-  * @pdev: PCI device that has finished a reset routine
-@@ -4267,28 +4356,48 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
+  * eeh_save_bars - Save device bars
+  * @edev: PCI device associated EEH device
+@@ -1438,16 +1453,18 @@ static int eeh_pe_reenable_devices(struct eeh_pe *pe, bool include_passed)
+ 
+ 
+ /**
+- * eeh_pe_reset - Issue PE reset according to specified type
++ * __eeh_pe_reset - Issue PE reset according to specified type
+  * @pe: EEH PE
+  * @option: reset type
+  * @include_passed: include passed-through devices?
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * The routine is called to reset the specified PE with the
+  * indicated type, either fundamental reset or hot reset.
+  * PE reset is the most important part for error recovery.
   */
- void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+-int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
++static int __eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed,
++			  bool rescan_locked)
  {
--	struct iommu_group *group = pdev->dev.iommu_group;
-+	struct iommu_group *group = NULL;
- 	struct group_device *gdev;
- 	unsigned long pasid;
- 	void *entry;
+ 	int ret = 0;
  
--	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
--		return;
+@@ -1460,7 +1477,7 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
  
--	guard(mutex)(&group->mutex);
-+	if (!pci_dev_reset_iommu_required(pdev))
-+		return;
-+	group = pci_reset_group_lock(pdev);
-+	if (IS_ERR(group))
-+		return;
-+	if (!group)
-+		return;
+ 	switch (option) {
+ 	case EEH_RESET_DEACTIVATE:
+-		ret = eeh_ops->reset(pe, option);
++		ret = eeh_ops->reset(pe, option, rescan_locked);
+ 		eeh_pe_state_clear(pe, EEH_PE_CFG_BLOCKED, include_passed);
+ 		if (ret)
+ 			break;
+@@ -1477,7 +1494,7 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
+ 		eeh_ops->set_option(pe, EEH_OPT_FREEZE_PE);
  
- 	gdev = __dev_to_gdev(&pdev->dev);
--	if (WARN_ON(!gdev))
-+	if (WARN_ON(!gdev)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
-+	}
+ 		eeh_pe_state_mark(pe, EEH_PE_CFG_BLOCKED);
+-		ret = eeh_ops->reset(pe, option);
++		ret = eeh_ops->reset(pe, option, rescan_locked);
+ 		break;
+ 	default:
+ 		pr_debug("%s: Unsupported option %d\n",
+@@ -1487,6 +1504,11 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
  
- 	/* Unbalanced done() calls would underflow the counter */
--	if (WARN_ON(gdev->reset_depth == 0))
-+	if (WARN_ON(gdev->reset_depth == 0)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
--	if (--gdev->reset_depth)
-+	}
-+	if (--gdev->reset_depth) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
-+	}
- 
--	if (WARN_ON(!group->blocking_domain))
-+	if (WARN_ON(!group->blocking_domain)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
-+	}
- 
- 	if (group_device_dma_alias_is_blocked(group, gdev)) {
- 		/*
-@@ -4341,6 +4450,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- 
- 	if (!WARN_ON(group->recovery_cnt == 0))
- 		group->recovery_cnt--;
-+	mutex_unlock(&group->mutex);
-+	iommu_group_put(group);
-+	mutex_unlock(&iommu_probe_device_lock);
- }
- EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
- 
-diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-index ef5043752a36..7682cd7e6d9f 100644
---- a/include/linux/iommu.h
-+++ b/include/linux/iommu.h
-@@ -1225,6 +1225,8 @@ void iommu_free_global_pasid(ioasid_t pasid);
- /* PCI device reset functions */
- int pci_dev_reset_iommu_prepare(struct pci_dev *pdev);
- void pci_dev_reset_iommu_done(struct pci_dev *pdev);
-+bool pci_dev_reset_iommu_required(struct pci_dev *pdev);
-+bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev);
- #else /* CONFIG_IOMMU_API */
- 
- struct iommu_ops {};
-@@ -1557,6 +1559,16 @@ static inline int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- static inline void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- {
+ 	return ret;
  }
 +
-+static inline bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
++int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
 +{
-+	return false;
++	return __eeh_pe_reset(pe, option, include_passed, false);
 +}
-+
-+static inline bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
-+{
-+	return false;
-+}
- #endif /* CONFIG_IOMMU_API */
+ EXPORT_SYMBOL_GPL(eeh_pe_reset);
  
- #ifdef CONFIG_IRQ_MSI_IOMMU
+ /**
+diff --git a/arch/powerpc/kernel/eeh_driver.c b/arch/powerpc/kernel/eeh_driver.c
+index 0e183214f1ab..354e6c654651 100644
+--- a/arch/powerpc/kernel/eeh_driver.c
++++ b/arch/powerpc/kernel/eeh_driver.c
+@@ -665,7 +665,7 @@ static int eeh_reset_device(struct eeh_pe *pe, struct pci_bus *bus,
+ 	 * config accesses. So we prefer to block them. However, controlled
+ 	 * PCI config accesses initiated from EEH itself are allowed.
+ 	 */
+-	rc = eeh_pe_reset_full(pe, false);
++	rc = eeh_pe_reset_full_locked(pe, false);
+ 	if (rc)
+ 		return rc;
+ 
+diff --git a/arch/powerpc/platforms/powernv/eeh-powernv.c b/arch/powerpc/platforms/powernv/eeh-powernv.c
+index db3370d1673c..4f71dc097e6e 100644
+--- a/arch/powerpc/platforms/powernv/eeh-powernv.c
++++ b/arch/powerpc/platforms/powernv/eeh-powernv.c
+@@ -1022,6 +1022,7 @@ static int pnv_eeh_reset_vf_pe(struct eeh_pe *pe, int option)
+  * pnv_eeh_reset - Reset the specified PE
+  * @pe: EEH PE
+  * @option: reset option
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * Do reset on the indicated PE. For PCI bus sensitive PE,
+  * we need to reset the parent p2p bridge. The PHB has to
+@@ -1030,7 +1031,7 @@ static int pnv_eeh_reset_vf_pe(struct eeh_pe *pe, int option)
+  * through FLR. For now, we don't have OPAL APIs to do HARD
+  * reset yet, so all reset would be SOFT (HOT) reset.
+  */
+-static int pnv_eeh_reset(struct eeh_pe *pe, int option)
++static int pnv_eeh_reset(struct eeh_pe *pe, int option, bool rescan_locked)
+ {
+ 	struct pci_controller *hose = pe->phb;
+ 	struct pnv_phb *phb;
+@@ -1078,7 +1079,10 @@ static int pnv_eeh_reset(struct eeh_pe *pe, int option)
+ 	if (pe->type & EEH_PE_VF)
+ 		return pnv_eeh_reset_vf_pe(pe, option);
+ 
+-	bus = eeh_pe_bus_get(pe);
++	if (rescan_locked)
++		bus = eeh_pe_bus_get_nolock(pe);
++	else
++		bus = eeh_pe_bus_get(pe);
+ 	if (!bus) {
+ 		pr_err("%s: Cannot find PCI bus for PHB#%x-PE#%x\n",
+ 			__func__, pe->phb->global_number, pe->addr);
+@@ -1108,7 +1112,10 @@ static int pnv_eeh_reset(struct eeh_pe *pe, int option)
+ 		if (option == EEH_RESET_DEACTIVATE)
+ 			return 0;
+ 
+-		rc = pci_bus_error_reset(bus->self);
++		if (rescan_locked)
++			rc = pci_bus_error_reset_locked(bus->self);
++		else
++			rc = pci_bus_error_reset(bus->self);
+ 		if (!rc)
+ 			return 0;
+ 	}
+diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c b/arch/powerpc/platforms/pseries/eeh_pseries.c
+index b12ef382fec7..19267ccb51a5 100644
+--- a/arch/powerpc/platforms/pseries/eeh_pseries.c
++++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
+@@ -616,10 +616,11 @@ static int pseries_eeh_get_state(struct eeh_pe *pe, int *delay)
+  * pseries_eeh_reset - Reset the specified PE
+  * @pe: EEH PE
+  * @option: reset option
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * Reset the specified PE
+  */
+-static int pseries_eeh_reset(struct eeh_pe *pe, int option)
++static int pseries_eeh_reset(struct eeh_pe *pe, int option, bool rescan_locked)
+ {
+ 	return pseries_eeh_phb_reset(pe->phb, pe->addr, option);
+ }
 -- 
 2.47.3
 
