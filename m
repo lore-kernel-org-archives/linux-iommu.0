@@ -1,114 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040379;
-	b=XW2Qkm+Ut8vdLJPDPIcxoopoyKOI0e9t4eYSSW3t6J4VAWMkwTyx1Uanslw3wLf/ZI9Z
-	 vXKBYn+EUZTQgFbh/5nEDt/gtcD3YpCZOOCg/RylfUMvwu4wsaz/vcrFxx/G98a4zv7xm
-	 tr6ZCNAQ87z32eLDEtS2NjU3p/gAQt2H6YQPrnOdmbq2GddaIFgSoYNK34cwHnAq8Yapv
-	 PqmMmofuSqDO7xEpD/93cR+cSH/PdcStjUgko2Tldbxsbg2sCn4kbirmBRDUsODfEtwnT
-	 OQKWssn6UuVL13QsoGUoRSSWe0laumKAMBnlsqcCuAo2VRTFnOyn/sTV9yyzzVcDL1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yDA/4nj56gBfDhCFN9uCrVNX3rL9ZOu3WK2lrsPXRyw=;
-	b=2Se34kGuckKKK3K+FnhPqusjFuNAxOoIuSrIR/2BO3f5XRdWoxHoVtqyGS2NYnPNAdAZ
-	 g4cNy+DvYZ+DEXbivI2sL8406HIxh4a2PaKnCrDz5lqyW3Hux+NshurzRryMlHx2T9bkO
-	 FsLmffXBFiiM6NhP2rl0GADKUFEITOD0GWDb/NbHpBMcN40es7gJi5ig1M57QtXu3zhf+
-	 VIJoUROzB0vBcyEykBUW5j1cBhZ/+0lAY1wPTZon3ySGAmqN4tF3cUIJ3YJIH4J88PfEA
-	 kZBFY63Etg8pUoE2h/7Qj99fpBYBKSwOkgivFSdQJd8VvJiQ+TBdGsCB6gI3NBnnOtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z41fJ3yi;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798042948;
+	b=c4cuWXUNGKQfFGf2MnKAi0sZuVNaAxzR+GSGynQuOmzHl5JxqcElWxFNk6A1Eq++Fmqm
+	 1I9eV5wi0UELyypfigS8APjRf7GceIbFM5Zse/TAoQt1mMqgFvJWenZDVMABIwebMj0KE
+	 5KkcJp3a70aUY0GrcFbjGIub1Q1mAt6j1UY/j1ZwQkyy+jviRwZ4mwbWoLbHiTtyx7dlf
+	 0/ADcFr2NPpONugtNweQs8Cdo4Ij4Dr5PK0A3ygQRURhcB+klPsb5HDPs4KBLON1dBCa7
+	 +Ul1rZSBwXaL1aUl5nWc10KzpnUrEOJlEDJDo/IaSc6YbQO8Ki0QXYCQEc7seIKW/QA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042948;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cwpJe/a42NZ3ebV7A4Ke2cOPebOAdGMnRllxlWzeRj4=;
+	b=mdaE/yMGoy+NSYMdFLWasZ3RxjUNk6jtgQgzNOi91my8n3ZdK4XuNo4e73qgZ6Dwrxll
+	 vz5Jij5jrahPNpM/S10zsBfJktYdTTQKPNtD3maBVmpzgy2TLFmnVHbB8l/Esh1+AcA/9
+	 seoxgh6dh2D3BaNCybkFZYQXTO+J7TW4yhdUa2XXa/l2OSAw1sAKijcM/LKsXPByIfzQk
+	 T8ZDCTlS+xBI/Ec9XHNpdD7alyWHEue/t3+Ul0d5ILMsfRVPWnFQFaWiYQc5qbPvpxNJ/
+	 8gMOeLCBeX0ye2C5PKfjKd+xk8hPp+ZAmuTUksLTT+U40p0ntb9YU1brmj/FARRdmKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kjzk9GXz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.27
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012027.outbound.protection.outlook.com [40.107.209.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E2A606A333
-	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 15:39:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E2A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626DC606A31F
+	for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 16:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626DC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z41fJ3yi
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bbf844da7dso184689a91.3
-        for <iommu@lists.linux.dev>; Wed, 23 Dec 2026 07:39:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798040378; x=1798645178; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yDA/4nj56gBfDhCFN9uCrVNX3rL9ZOu3WK2lrsPXRyw=;
-        b=Z41fJ3yiixHyfSrVCXnYMrPe3ZNa0DUkdTO96XRx1ADFli/yXQuOtERO60/PHRNjqo
-         RsmuYxcQqxWQEudYWuhbkzy9mKtpC8q19Nc7yzaCi+T92ymPDP7KOZdpkxv/yRfL1O8j
-         XEgbNtK4zCAgeQzlDkkV6RPR2I6cdh5MJN7RqvACM96Ucop45bRnvYUMfNOFGY4mGWeV
-         xOwI1h+GvMJq8RXHazl6G4b03RLGP4DYMFBmcT6dLcwOYFkFLDkLgV0oHtmOx0ZP0C6D
-         JA/vAfI0uRo93uSo8IB3BA50tFpFrkjutSpwDSRUs2DGF3PNq0laR0tvBfQV03dcLVVt
-         aotg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798040378; x=1798645178;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yDA/4nj56gBfDhCFN9uCrVNX3rL9ZOu3WK2lrsPXRyw=;
-        b=Z6TC6kELuPqLj8uh1PLfkaqlQ5mvmgzWGg4SU4rBQ9rMlAnl9UKWo+VXC4/zJK8yo7
-         5AP0GoLxmneAqoSMQ0ZjhVA9aF6Ug31RjqnWdtbsFTcE3qcvzMycDkOPZgKK1X4VhtVY
-         yEJ98M6tLJFcvB3+Ry5aj5KLlQ3TSv68rEG4Jcr/lQRL101MTtRmF4hwuenw3viIcCcK
-         etJ/gtAr6z3KdS2pnQHhj0cY9wZV8SJDWWPHBMy6IsL6yabBUzjOluMew0SNFfPfhfpK
-         lgJWPFb9plocgAyleam937KZz1WGSvPlaKg3t8f5c3RtWFM06Za+U0YYL7C9Pl/OoYbJ
-         5b1g==
-X-Forwarded-Encrypted: i=1; AL+hErF99ixQrtrUnplLw3d0OwWmb2VUArONuJWrMt4gbW9OTfD6gKtMOjMBUJVqnIl1g+PEg/TnQQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHrrIQsZcLPCM8Qa2ZOsBY9r2B4RMLmcS3Xv7TrR90kUQuHUiZt
-	jOTP4h2DQ4/wPQ8wJxDBMYqrTsZQYJwXfoOH+AJjoT4A4VdiNfYO98WJ
-X-Gm-Gg: AZFdTZcXKmc+0dhmyuug2TfYtK6oM342e4mnsJ/BSQVfJvxSHXGswxKuox/FeuRg32u
-	Y+ZPY1AtzRP/h4TxBE+HmLNqX4GGeJQiKktj5/hSlVK/xUK0jYrHkDqwYzfBLxcMkgqSZhHeTo8
-	p2j2+R6CRyzoTq5wE5yORu9uRdqut7ptbq2S7sZRMFnaaxF5L4F7QV9qlaIqMANLCDVJJjlFdIW
-	8qUwBqq3xy3sZj9O7/BinidgVJv7VMg1nef8J/HHc+evK76m22oKt6nQgmrx/bD09GQ9jOkknvE
-	hJVmWmu5cDarMt/ljRJRy7t8/YhkCryUWQGh0+4dmrvJH7vw7BZO/+Mtnnr0PQonYBI2lOKynxe
-	wvgKUwJ4Cwa8K0Q1rpuIPGvbXbZ7joS+MbdatfoJjyfRqJrP0zUypy+qj4AIiLntbXPHp2E931L
-	I06xkdYcDJQ9OTx6SnpAZtASOFel9XzzLDZV8QKcG+1oOf4BbuQDaVo5EDu4STZYWUXPvz9EcH1
-	Eehyp3hOw6DFbulM9tQfyZezJgi9C1e6lgmkgE31FC3lyX1OuH+eyW4FBqK1LVnJc+AWYasvZHD
-	JTz4DDJ82IxSwL84SZTGCufb7/Qm6OaA3CSTDMM788220Tgu/RU=
-X-Received: by 2002:a17:90b:5806:b0:3ac:9e5e:d195 with SMTP id 98e67ed59e1d1-3bbbb7dc441mr4568073a91.61.1798040377596;
-        Wed, 23 Dec 2026 07:39:37 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:18c8::278:49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm22978650a91.1.2026.12.23.07.39.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 07:39:37 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
-	Keenan Dong <keenanat2000@gmail.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-mm@kvack.org,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] mm/gup: check write access in memfd_pin_folios()
-Date: Wed, 23 Dec 2026 23:39:14 +0800
-Message-ID: <20261223153916.31285-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kjzk9GXz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FgkS+7AILcbXiBYoiKtf6DdcKtfENfeZ46fmWZTrOOStZKh1WvPZcki3UeT0uDwzmL8TSvuJnKNK+xICMMUFFcMp4baynGNyuMxwkLGzdNa9+P1ebev5fQ2pbjPzb6suqkXr0qYfaLLFOCAHVIh+GP9E1gd7WW4hFB+CjgHuwZYDiFFDZh/bUo4rFDp5ZTtxsrXyrkaQvbBXNiiQIIjn8wXDjazJORxsPAb5icLq3b2n8GCTnp3pkf0wAqwOB5aHRTv6fYiSgfvRsEu4zs9Yw5Ehi5cXA9GOU5xNbiAADLPAIiEF5KSAcrsvs2eyYwT+IhUeoe/Tget89eRHggmlgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cwpJe/a42NZ3ebV7A4Ke2cOPebOAdGMnRllxlWzeRj4=;
+ b=HMxi0qQgoYoReF3gUF4y7CqXJnG2Mw3/yb75pYmzRCow3aSBhECY7Kxuzp3spzHteWv/b7SMTS9qFcEf2FDogPw4h2TTdmeiGTMBt+gE2C3cyG29ZnWgp+/s+52PCNhdOdZ8BuF2XQA6MFK9RlnNP7j+oUv9BBpaEywrKKgfdZH7zupL1/vBvsnSy1rlJhYhR8HpuvdIuFDJ6LcVHnUNSgrW5sQX6FfPvQZypUAZ1pgav1hZh4JP0y6aYjWB/2JmLejuD3UL+hEu6lg8WqDQfvFJFHvc0g/ZbuEPLQBBVXmW3kHyOgM01pwi0Qt+WPvYZxxIYoqfWlidTKjVgi/SoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cwpJe/a42NZ3ebV7A4Ke2cOPebOAdGMnRllxlWzeRj4=;
+ b=kjzk9GXzdqd149jPHGw/CbCFAVFgI7Bp9N49VHLlLUy55t+URhOpf/aBahZ6QkCMTR6d7yzli3HKpB547x78Bbzd6l8QBhSA0bJEsLJOm9v6L3AONwMm9dMShdZCZ1PzCNx+GMo+ZDLtT7y6gxHf8S0zNbgb3MjhAxsJ1aCgPoM=
+Received: from MW4PR03CA0242.namprd03.prod.outlook.com (2603:10b6:303:b4::7)
+ by PH0PR12MB999090.namprd12.prod.outlook.com (2603:10b6:510:38c::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
+ 2026 16:22:23 +0000
+Received: from EA8PEPF00000008.namprd05.prod.outlook.com
+ (2603:10b6:303:b4:cafe::aa) by MW4PR03CA0242.outlook.office365.com
+ (2603:10b6:303:b4::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 16:22:23 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ EA8PEPF00000008.mail.protection.outlook.com (10.167.249.231) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 16:22:23 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
+ 2026 10:22:22 -0600
+Received: from amd.com (10.180.168.240) by Satlexmb09.amd.com (10.181.42.218)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Wed, 23 Dec 2026 10:22:19 -0600
+Date: Wed, 23 Dec 2026 16:22:17 +0000
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+CC: <joro@8bytes.org>, <vasant.hegde@amd.com>,
+	<suravee.suthikulpanit@amd.com>, <will@kernel.org>, <robin.murphy@arm.com>,
+	<iommu@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/2] iommu/amd: Clear stale GA log status when enabling
+ the GA log
+Message-ID: <mhrnh7cyat4cdc2rkouvrrcowjug2fwgu52jqt5rahzlpe24kd@cgiv6yo2tlqb>
+References: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+ <20261218145834.1269554-3-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -118,257 +110,122 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261218145834.1269554-3-guanghuifeng@linux.alibaba.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA8PEPF00000008:EE_|PH0PR12MB999090:EE_
+X-MS-Office365-Filtering-Correlation-Id: e3830395-0cb0-4b1e-bac0-08df6110ecfb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|4143699003|56012099006|11063799006|6133799003|18002099003|22082099003|261021121427099003|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|10067099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	3DK+TYTE/hzohGdMS5E2aulZiqxa3lewtvJaZAmFCjdH4Il8XUJ0EqFBUABIsBeN7XJG9GOsFDsdm6gCm6EBmDC5duhBf7fzLl55ci801CH753KzQ6mfr0v+l4lq85U1MqThX8EU8cazqF52vEKKGzzJNWKRfrvVNEytiSYKj7g7HwlpV4ZeQX91UjGZkKc3ctH9X/amXFv2eqcay8GGD3m/11+fSqwhrk5dUd2w2GgCF0huP4+4TA1ePhfB6R560RPKrCu9gKYCtg5M/W96p5uFoWbAch+j+d3NU4NnD6M08pCRjWXlRw9ecnEV7otbbUjGNLpP9Hd2fBjmT6neSGlldJ3e2x2k9fbUtioqdBvx1FU5GOA3+toyOSxGjwThN/G0y2dVGb1znqqUznQ6Td50KrlYD0OtorwyxRfQ/Lqdu7dc4NP72HLx1Wt2fTxxB1nEkkrn2NwYY+pak684S06koaMmxZohptKWKPm7XDP/K+Qq9WAQcB+tHgwAnfaEedT+NHsZPRXi5qf9R2p2GH6ai38QlL1OqdqQD3WInHyCDQ/H/6Pz7Q+dBM0bk2JZEmE4ibtbuhuUBO9CFS/vy6ljK2QFhK4LHDubPEY6RTqK9VEi0RgnzkqX9RK9fDTM1n5egLuJcmaC/24TNPJ2OIhEp5KtbBktpHA8f+EvcIr7/mEkwWzpgW6ziVzG7h/ePc2lL1cH3nDxpL0nC2QSLw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(4143699003)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	TF+PWxbqbClXjpno8+CjMrSJUrgokR2ePpwvHKufT8KxkW0s/dZEq98pmjkik89OnFsRU5PFqnKXSBpT/SM8hGUoSUqAGhX2J9LwWRqh3FhD5uKtbQDD6PZT+E5DU6SL7CRIFusgWRrLePM3XH1yfyzJUQG7m9ea2vHaBCFhLEgxtd0q7wnpEQ3VwFy23/0GRaxqttQ94HDEDiBUzBJfnHy9Om8oUL+m8h6svQEhcdcyvw2BhpJtJ3uP45+vbjmCAcmmUctS3rhjZhRKKUhjKguVByvrDwLhnZSRGVU9tEy3PfXlO7iO7eGrWltawsv2qZwWtdmWCXbOcktk/hCO75SfvrxvbuFtAILozD/uGVMcE9hMV6Grz3vNdg9P4qYgScuDZiZol+e/MeEc/Ibs0j/ynenfN9diCCnGD21KvST5WKBMahuYCWJ2twvY8NIg
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 16:22:23.1839
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e3830395-0cb0-4b1e-bac0-08df6110ecfb
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	EA8PEPF00000008.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999090
 
-memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-checking that its caller may write to them. udmabuf and a writable
-IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-checks that the file is open for writing, and iommufd ignores the write
-seals.
+On Fri, Dec 18, 2026 at 10:58:34PM +0800, Guanghui Feng wrote:
+> GAInt and GALOverflow (MMIO status bits 10 and 9) are only cleared by
+> a system reset or an explicit W1C, not by toggling GALogEn, and
+> neither iommu_ga_log_enable() nor the kdump disable path in
+> enable_iommus_vapic() clears them. A stale GAInt suppresses the 0->1
+> edge for the first entry of the new GA log. A sticky GALOverflow
+> stops log writes, and its own 0->1 transition does not raise an MSI;
+> with no interrupt in flight at enable time, the overflow restart
+> path can never run, leaving the GA log permanently silent. With
+> AVIC, interrupts targeting non-running vCPUs are then not delivered.
 
-Pin for writing unless the caller passes MEMFD_PIN_READONLY, and apply
-the checks of a new shared mapping: EACCES if the file is not open for
-reading, and for a writable pin also EACCES if it is not open for
-writing or is append-only, and EPERM if it is sealed against writing.
-For a writable pin, i_mmap_writable stays raised for the duration of
-the call, so F_SEAL_WRITE cannot be added before the folios are pinned.
-After that, memfd_add_seals() sees the pins.
+The interrupt is still posted to the vAPIC backing page; only the GA
+log wakeup notification is lost. Please reword.
 
-A caller that leaves the flag out gets the write checks, so forgetting
-it cannot skip them. udmabuf exports a dma-buf that its importers may
-write, and passes no flag. iommufd passes MEMFD_PIN_READONLY for a
-mapping without IOMMU_IOAS_MAP_WRITEABLE, so QEMU can still map a
-read-only memory backend, which it does with IOMMU_IOAS_MAP_FILE for
-every shared, fd-backed RAM block.
+> 
+> W1C both bits in iommu_ga_log_enable() after programming the ring
+> and resetting the head/tail pointers, before GAInt/GALog are
+> enabled, and in the kdump disable path once GALogRun has been
+> observed clear. The log is disabled or not running at both points,
+> so this matches the clear-before-enable step of the overflow restart
+> flow. Runtime overflow recovery still goes through the restart path.
+> 
+> This restores the first notification edge and log writing after
+> takeover or kdump. Wake notifications lost while the log was silent
+> are not replayed. The spec does not say whether GALogEn itself
+> clears GALOverflow; the explicit W1C is correct either way.
+> 
+> Fixes: 8bda0cfbdc1a ("iommu/amd: Detect and initialize guest vAPIC log")
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> ---
+>  drivers/iommu/amd/init.c | 24 ++++++++++++++++++++++++
+>  1 file changed, 24 insertions(+)
+> 
+> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+> index 69f38ca8ff87..5f4991a49253 100644
+> --- a/drivers/iommu/amd/init.c
+> +++ b/drivers/iommu/amd/init.c
+> @@ -987,6 +987,18 @@ static bool iommu_ga_log_enable(struct amd_iommu *iommu)
+>  	writel(0x00, iommu->mmio_base + MMIO_GA_HEAD_OFFSET);
+>  	writel(0x00, iommu->mmio_base + MMIO_GA_TAIL_OFFSET);
+>  
+> +	/*
+> +	 * Toggling GALogEn clears neither GAInt nor GALOverflow. A stale
+> +	 * GAInt suppresses the 0->1 edge for the first log entry; a stale
+> +	 * GALOverflow stops log writes and its own 0->1 transition does
+> +	 * not raise an MSI. No interrupt is in flight at enable time, so
+> +	 * the restart path would never run and the log would stay silent.
+> +	 * The log is disabled here, so W1C both bits, matching the
+> +	 * clear-before-enable step of the restart flow. Runtime overflow
+> +	 * recovery still goes through the restart path.
 
-memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-its own references to hand the contents to the next kernel and never
-writes through them.
+This is too much verbose, something like below would be enough,
 
-Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-there, where Jason Gunthorpe asked for the check to live in
-memfd_pin_folios(). David Hildenbrand and Christian König asked for
-every pin to count as a write.
+	/*
+	 * GAInt and GALOverflow may be left set by the previous kernel,
+	 * and toggling GALogEn may not clear them. Clear both so the
+	 * first entry raises an interrupt and logging is not blocked.
+	 */
 
-The udmabuf case was found with the AI coding assistant Claude, which
-was also used to write the patch and this text.
+-Ankit
 
-Fixes: fbb0de795078 ("Add udmabuf misc device")
-Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-Reported-by: Yiming Qian <yimingqian591@gmail.com>
-Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-Reported-by: Keenan Dong <keenanat2000@gmail.com>
-Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-Suggested-by: David Hildenbrand <david@kernel.org>
-Suggested-by: Christian König <christian.koenig@amd.com>
-Acked-by: Christian König <christian.koenig@amd.com>
-Cc: stable@vger.kernel.org # 6.11.x
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
-Resent with the lists on Cc; the first copy reached only the To:
-recipients.
-
-v4:
-- MEMFD_PIN_READONLY, a __bitwise flag. iommufd passes it for a mapping
-  without IOMMU_IOAS_MAP_WRITEABLE, so a read-only mapping of a file
-  that is not open for writing, is append-only or is write-sealed works
-  again (Jason, Sashiko). Every other pin is still checked as a write,
-  so a caller that leaves the flag out gets the checks
-- a file not open for reading is refused for both kinds of pin
-- Christian's Acked-by kept: udmabuf behaves as in v3
-- rebased on next-20261221
-- v3: https://lore.kernel.org/all/20261216181137.9736-1-dingf3ng@gmail.com/
-- v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
-- v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
-
-Based on next-20261221 and tested in QEMU. The udmabuf and iommufd
-selftests give the same results with and without the patch: udmabuf
-passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
-236 tests, every file mapping test among them, and fails 5
-(area_auto_iova in four variants and reserved_overflow).
-
-I have more tests, which I can send privately. udmabuf refuses a file
-not open for reading, a file not open for writing and an append-only
-memfd with EACCES. For a writable mapping, iommufd refuses a read-only
-file with EACCES and a file sealed with F_SEAL_FUTURE_WRITE or
-F_SEAL_WRITE with EPERM, and it maps both files readable. F_SEAL_WRITE
-fails with EBUSY while a writable mapping pins the file. All pass with
-the patch. Without it, the udmabuf cases and the iommufd file tests
-fail.
-
-QEMU 11.1.4, in a guest with an emulated Intel IOMMU, starts with
-
-  -object memory-backend-file,id=dimm,mem-path=/dev/shm/dimm,size=64M,share=on,readonly=on
-  -device pc-dimm,memdev=dimm
-  -object iommufd,id=fd0 -device vfio-pci,host=...,iommufd=fd0
-
-with and without the patch. With v3 on v7.4-rc7 it fails to start,
-because IOMMU_IOAS_MAP_FILE returns EACCES.
-
-The check runs at pin time, so on an IOAS without a domain
-IOMMU_IOAS_MAP_FILE still succeeds for a file a writable mapping
-refuses, and the error comes when a domain is attached. An error from
-the ioctl itself would need a separate check in iommufd.
-
-Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-different fix there.
-
- drivers/dma-buf/udmabuf.c     |  2 +-
- drivers/iommu/iommufd/pages.c |  6 +++++-
- include/linux/mm.h            |  8 ++++++-
- mm/gup.c                      | 40 ++++++++++++++++++++++++++++++++++-
- 4 files changed, 52 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index 500e7c7..30f4a6c 100644
---- a/drivers/dma-buf/udmabuf.c
-+++ b/drivers/dma-buf/udmabuf.c
-@@ -321,7 +321,7 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
- 
- 	pgcnt = size >> PAGE_SHIFT;
- 	end = start + (pgcnt << PAGE_SHIFT) - 1;
--	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
-+	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff, 0);
- 	if (nr_folios <= 0)
- 		return nr_folios ? nr_folios : -EINVAL;
- 
-diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-index 7187a3f..fa23fa9 100644
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
- 	struct page **upages = user->upages;
- 	unsigned long end = start + (npages << PAGE_SHIFT) - 1;
- 	long nfolios = user->ufolios_len / sizeof(*user->ufolios);
-+	memfd_pin_flags_t pin_flags = 0;
-+
-+	if (!(user->gup_flags & FOLL_WRITE))
-+		pin_flags |= MEMFD_PIN_READONLY;
- 
- 	/*
- 	 * todo: memfd_pin_folios should return the last pinned offset so
-@@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
- 	 * if upages == NULL.
- 	 */
- 	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
--				   nfolios, &offset);
-+				   nfolios, &offset, pin_flags);
- 	if (nfolios <= 0)
- 		return nfolios;
- 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index f5c9519..4a26907 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3637,9 +3637,15 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
- 		    struct page **pages, unsigned int gup_flags);
- long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
- 		    struct page **pages, unsigned int gup_flags);
-+
-+typedef unsigned int __bitwise memfd_pin_flags_t;
-+
-+/* The pinned folios are only read. */
-+#define MEMFD_PIN_READONLY	((__force memfd_pin_flags_t)(1 << 0))
-+
- long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 		      struct folio **folios, unsigned int max_folios,
--		      pgoff_t *offset);
-+		      pgoff_t *offset, memfd_pin_flags_t pin_flags);
- bool file_is_memfd_compatible(struct file *file);
- int folio_add_pins(struct folio *folio, unsigned int pins);
- 
-diff --git a/mm/gup.c b/mm/gup.c
-index ace9e68..2ec3536 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3598,6 +3598,28 @@ bool file_is_memfd_compatible(struct file *file)
- }
- EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
- 
-+/*
-+ * Applies the access and seal checks of a new shared mapping of @memfd. For a
-+ * writable one, i_mmap_writable is raised, so F_SEAL_WRITE cannot be added
-+ * until the caller lowers it with mapping_unmap_writable(). After that,
-+ * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
-+ */
-+static int memfd_pin_access(struct file *memfd, bool writable)
-+{
-+	int seals;
-+
-+	if (!(memfd->f_mode & FMODE_READ))
-+		return -EACCES;
-+	if (!writable)
-+		return 0;
-+	if (!(memfd->f_mode & FMODE_WRITE) || IS_APPEND(file_inode(memfd)))
-+		return -EACCES;
-+	seals = memfd_get_seals(memfd);
-+	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-+		return -EPERM;
-+	return mapping_map_writable(memfd->f_mapping);
-+}
-+
- /**
-  * memfd_pin_folios() - pin folios associated with a memfd
-  * @memfd:      the memfd whose folios are to be pinned
-@@ -3606,6 +3628,7 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
-  * @folios:     array that receives pointers to the folios pinned
-  * @max_folios: maximum number of entries in @folios
-  * @offset:     the offset into the first folio
-+ * @pin_flags:  MEMFD_PIN_READONLY if the folios are only read, or 0
-  *
-  * Attempt to pin folios associated with a memfd in the contiguous range
-  * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
-@@ -3620,14 +3643,21 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
-  * would be controlled by the userspace. This behavior is effectively the
-  * same as using FOLL_LONGTERM with other GUP APIs.
-  *
-+ * The rules of a new shared mapping apply, and the folios are pinned for
-+ * writing unless @pin_flags has MEMFD_PIN_READONLY. The call fails with
-+ * -EACCES if @memfd is not open for reading or, for writing, is not open for
-+ * writing or is append-only, and with -EPERM if it is to be written and is
-+ * sealed against writing.
-+ *
-  * Returns number of folios pinned, which could be less than @max_folios
-  * as it depends on the folio sizes that cover the range [start, end].
-  * If no folios were pinned, it returns -errno.
-  */
- long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 		      struct folio **folios, unsigned int max_folios,
--		      pgoff_t *offset)
-+		      pgoff_t *offset, memfd_pin_flags_t pin_flags)
- {
-+	bool writable = !(pin_flags & MEMFD_PIN_READONLY);
- 	unsigned int flags, nr_folios, nr_found;
- 	unsigned int i, pgshift = PAGE_SHIFT;
- 	pgoff_t start_idx, end_idx, retry_idx;
-@@ -3648,6 +3678,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 	if (end >= i_size_read(file_inode(memfd)))
- 		return -EINVAL;
- 
-+	ret = memfd_pin_access(memfd, writable);
-+	if (ret)
-+		return ret;
-+
- 	if (is_file_hugepages(memfd)) {
- 		h = hstate_file(memfd);
- 		pgshift = huge_page_shift(h);
-@@ -3746,10 +3780,14 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 	} while (ret == -EAGAIN);
- 
- 	memalloc_pin_restore(flags);
-+	if (writable)
-+		mapping_unmap_writable(memfd->f_mapping);
- 	return ret ? ret : nr_folios;
- err:
- 	memalloc_pin_restore(flags);
- 	unpin_folios(folios, nr_folios);
-+	if (writable)
-+		mapping_unmap_writable(memfd->f_mapping);
- 
- 	return ret;
- }
--- 
-2.56.1
-
+> +	 */
+> +	writel(MMIO_STATUS_GALOG_INT_MASK | MMIO_STATUS_GALOG_OVERFLOW_MASK,
+> +	       iommu->mmio_base + MMIO_STATUS_OFFSET);
+>  
+>  	iommu_feature_enable(iommu, CONTROL_GAINT_EN);
+>  	iommu_feature_enable(iommu, CONTROL_GALOG_EN);
+> @@ -3120,6 +3132,18 @@ static void enable_iommus_vapic(void)
+>  
+>  		if (WARN_ON(i >= MMIO_STATUS_TIMEOUT))
+>  			return;
+> +
+> +		/*
+> +		 * Clear stale GAInt and GALOverflow left by the previous
+> +		 * kernel: GALogEn transitions clear neither. A stale GAInt
+> +		 * masks the first 0->1 edge; a sticky GALOverflow stops log
+> +		 * writes without an MSI, and with the log halted no restart
+> +		 * can ever run. This W1C matches the clear-before-enable
+> +		 * step of the restart flow.
+> +		 */
+> +		writel(MMIO_STATUS_GALOG_INT_MASK |
+> +		       MMIO_STATUS_GALOG_OVERFLOW_MASK,
+> +		       iommu->mmio_base + MMIO_STATUS_OFFSET);
+>  	}
+>  
+>  	if (!AMD_IOMMU_GUEST_IR_VAPIC(amd_iommu_guest_ir))
+> -- 
+> 2.43.7
+> 
