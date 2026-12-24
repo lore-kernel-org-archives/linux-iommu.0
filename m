@@ -1,47 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120361;
-	b=n4cvDpZPg9WFE8yMEipr7gGmr3/iTQHzhrMb83iVS+YsalhS0XGLgTgS+PuVEXd0v4ct
-	 0PwPcg6OW5ZQgkA9NqHloihl04zm37rd7jEv6wfHfOmgSM4u9z7X56qddc2Pi8+nVpuXZ
-	 HeljkT86QUCazSXK5hlgYDUyHK+d90hk45lxPqvzerUtKx2QGu7Y7DH9Nd+hN3K3nUDm5
-	 QojztNDW/MDoPtYtLbv3ofPvKsbCS/y6nHg/jr7ZUbRPkYUU6+TaQctsNQRiaSsrV/4rq
-	 QANMyB+T0KBWg8vY9lJDNaGwdcv1hEHERDPb4LCGzmcM23nZ+4F5QmODV+iV5fjA6gA==
+	t=1798121339;
+	b=WWZJw/sSopOzluGZlPGA+oivE+BnUdo0HWWuJ/i5We8364bzAU0xInXLfclTx1BUQR/7
+	 c1trwL8khGLoDdzkhRM2qGxuHRc28Xq6U5KDHYGPY00YQtHlCABr16zqGJ8cwk5h/6lsd
+	 bK/+n0x3Bb9etnbZ7M8uYK1Xj+iit0XgLdM4uSwIMf5E8l1kwdXZyXme29JTRfXpTSDt+
+	 VB+LR4rfswB9zmao482/4cldypTp+ZwOuH68+5U4aG7g4meMH9qaVT6/dzLfoFIAAWTYH
+	 O3y/4r3JQp0nYYtJJSKII6oSOd8F3WSzYNQI28ol1+DZKvPizmYLt0Hbga2dJRitOsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120361;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
-	b=RJMO5b9+FTpp073NNkZyZK+cURWUzy2R0/zho1+D6fq1vw3aXgBRjSY/1TANtyPz7Twq
-	 0MvFCe83WmM+CAgMjg+q72t2Lp8Bq4/Y01kATDWWQURkKmYEH4M05SZ0MlILXdoblvKBm
-	 8Y12cuMPP1OAu7+feMen9OTWr6jXFVm7Ym4Ioi79NEe82lmQmihVl95jorTNZ/LiKWDwr
-	 cyf+zV7aE61m6X6GWZyB3aX9ahkhX7bWnCi5cuPHHCwFwIwJahO+vDBckCzHbzx6V27FJ
-	 7IGIwmjVx9thdo5J2vZqHCZRY+UvoKsElwR43OCjOpXNBEPoXNIelUdo5i59Jt0xopw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121339;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=X4Ld0eZkfGA4Mz4XcTQjqgKd9fPWsX5wk8ve1VkNVjI=;
+	b=WU34DmDUjGPylRbiv6rul9Dt128D1ayejdIm5+ei4WPKyyOGVvuvgoPUl3JwFQYeG9Rc
+	 c/cT6AY9J9IsdZ0zZPNleiR3IsCpePpXDyGSMW0ToyFEWBiTvdidy+WTg+dJRHsEXgZfi
+	 4ilvBDoO9jNEn/S1vtUft3Jk6zJta5q/vTW/Qb/G+KfXcKLxq1/PwHgc/I60HU2kz2mtF
+	 30I0X1CNNSDx7xAISEe11IzCJsJH/CL7XoUEtNC+VDaP3x4/s7lyAJ83+9z/QAxqNOhUn
+	 /EYwYSkz+/gd6FQQ6r29qgwqKAJtJgdV5oIo6x9QwA4uBxSg6xbfS4HxbEnChbkqiYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecCPOhVf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hMt6GmGQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HNqJE6tp;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A35A606A31A;
-	Thu, 24 Dec 2026 13:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D179C606A327
+	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 14:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D179C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecCPOhVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B3C1F000D9;
-	Thu, 24 Dec 2026 13:52:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798120360;
-	bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ecCPOhVf0KVRfnnKYJGCg9VTr8kl1IwEDYMfzJ2J+3U3EyE1cqgWy3eHsZzcwMHlZ
-	 Gz3Dje6H0+miYkaTttKQbdtf1IcDSvhfk1THgap7RUP9Ja0gl8vF3HbdVGv+amWDBF
-	 Xc2HhzqjIUM2zIRT2/Dot9VCIBCunidiUFxyRiRVtoHvZfVcX5DGwvIkw/DKBV2Idt
-	 6HTob4dpejwXEI8I0Grlnbl8iVyHFILHUFIuW+EzA9whb4ygqK3lrtnF3qMAblhEHK
-	 RvoPbwxPioztpD2nTBJw6438YldCPSfTxrZdOpSG1i12Hxuo1J/Uk5+FR7SMNRe93L
-	 gRhBWdFKbBNpQ==
-Message-ID: <bd22ad5c-b49c-4673-949c-d1ed1d40146f@kernel.org>
-Date: Thu, 24 Dec 2026 14:52:30 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hMt6GmGQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HNqJE6tp
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD3EVQ473771
+	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 14:08:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=X4Ld0eZkfGA4Mz4XcTQjqgKd
+	9fPWsX5wk8ve1VkNVjI=; b=hMt6GmGQItjPGHf4zHG+kzPjjwIdj8nF7x9pb47x
+	dGfHQgl7cDKli+ab05E4igXtbe5vyouVLcelGvzYkDHTWbuw+RLZ9Uof3hC/DVbE
+	H5BjrpQUzWEGBEWWgipBw2rZCrm6jysVyWB7X2ALohTgFQnRR6KrQot7LC4f6Lu0
+	U5yRWPoBjIJz0wbOB1QcZXw5pQw/FYlEYAIQ3lCas0lKd3BKCg7hFrTEwUGf8fDK
+	mhlTIKp9tADSgq4vEwlSd4JqWlwjVsrOrEYTQ1EN77VViUr/5F49goSln1ayQv3X
+	+07oTvf7+QfpGKyku5RMy3rHyAaCgkFPcYO4m+G+q6FywQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1rnghnu-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 14:08:57 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-952cd9b0194so572333185a.0
+        for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 06:08:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798121337; x=1798726137; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=X4Ld0eZkfGA4Mz4XcTQjqgKd9fPWsX5wk8ve1VkNVjI=;
+        b=HNqJE6tpE1wWapw3DDnixXwwDDxWbdHMS7nX/6/0Td9Q2mhSsukshnYtri+SdI4tAv
+         i3PkI/K3WTSTneSD4qqu2C2imEYer90vxSjGil7tICACfr6z6Y5+t7+sYML/jYQRgImq
+         QstM5vy8uicQDWNLph2fhF/XXROO3j5uz6lc0V2SaRt5qILq8dbxAOoKujxttDElVrzQ
+         ztGUBSVddKq8ia/t2+V5pOX2QxWzLsVl/K94K+y6YNSBJCMLco9LQqDXN0C0wAAb7jCN
+         LUKe2KwqATlUJemsNM3H+OWnw3Cti9yTbh9tEOUYA7hdn5fmnLAeIXCU1p6hYgaacY8b
+         PmTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798121337; x=1798726137;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X4Ld0eZkfGA4Mz4XcTQjqgKd9fPWsX5wk8ve1VkNVjI=;
+        b=IWsaSF2dfC/b1hl8ssDf+Iaqgr8RIvIx1waQxFEzo7zXUBRwiwIadF6U3mttKIlWAR
+         6UsJih4ukLVws8M9sb3NzJYstPyfX3qITaoPNWS2NQDROSPMRHDtsf3AwmhFOn1OZi5y
+         DEZ1yH59+UFBAcGg0wzb2H2fvDn1xt1c+qHyO+E06Ycb16Xwi++gMwU5ROzo67PBcS1r
+         t1Re67Vx9iEEAzBy6UMgBJ4NdSSC5rWpB50nFgoINmU52/nSweWgX4EAyF2PNkBiabeW
+         tiFly5kaYepObOSsTcjuKnEM/LUrwdSzcnffsgoPjIFzsm+c8zmysA/Q9D3CSz5uS5eX
+         sPxw==
+X-Forwarded-Encrypted: i=1; AL+hErENNLkM8tplfuTrEiLDQz8jLp70aE0mBVyPiKtL3vpilTywHgqOQ8fW/rQV+9gAOeza83vfeg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFZYHNdeaYVYSatDvQUmdrUGESieGRHFFIGQzdA5h1lNxtwidtw
+	oeabLQ9YGIMyuXM2tq2RWll7/jVj497UYCrU8sGqHAIyvofLczRLaCUrLDeD/sg8yCKTa/rzjXI
+	oyX/DEDIo6AMZaKKVoius0s4QELZRHxm0UFH1nA2tNxRtQOEkLzZwBna+2Q==
+X-Gm-Gg: AZFdTZdfExGz6Jks3Rss98she136v2/ceVOcfJ6YL7VSCtfMNQOCEyp1IGzEAWu8qb+
+	W35P9WVzDUf1ZlxFzOv/4vb5ZdWq8HNzKyEOIQbIl54Ta3x31xeSRBr08OCcN5FUibEvLy68d9J
+	3bK6t6fwlXZM2sP797ZxAnfjZb6L9Oc03CasRCu72ir0Q0lxaRrpbGAFDAP31p/iT58s0aAASjX
+	buZRJHbAz1TDBK6XWlhLLQpeXnkI8MOeu8IbcJl0+Do2uDDnytVDgkU63QUPIbUlS38sRDRZyLH
+	vzPhsEfRF07d9XJxeAuBzwzOV+T2oh45Hpou7f4Pbp3qHwzzJ0IWpt6hEJqx0nUSdBvfoZKfEPa
+	T6lC1Bmp/myapZGVTPzR4WgUr6vSqtREQxsA+uGOLAdQgq2bciZDet0GAFGEFyDnXpeBH74/yCs
+	kD
+X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id af79cd13be357-9562c004425mr1592160885a.15.1798121336845;
+        Thu, 24 Dec 2026 06:08:56 -0800 (PST)
+X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id af79cd13be357-9562c004425mr1592149685a.15.1798121336218;
+        Thu, 24 Dec 2026 06:08:56 -0800 (PST)
+Received: from oss.qualcomm.com ([86.121.162.247])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cceeb6sm35636948f8f.49.2026.12.24.06.08.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 06:08:55 -0800 (PST)
+Date: Thu, 24 Dec 2026 16:08:54 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 21/21] arm64: dts: qcom: eliza: Add GEM_NOC
+ interconnect for adreno SMMU
+Message-ID: <sqbeys24ikuyrpziukaag6yyhdybexdg6lravmm4i7kaewz2et@n5tgmmgdy3ta>
+References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
+ <20261201-smmu_interconnect_addition-v5-21-4d22c4b85e30@oss.qualcomm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -51,129 +129,47 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org
-References: <20261223153916.31285-1-dingf3ng@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261223153916.31285-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-smmu_interconnect_addition-v5-21-4d22c4b85e30@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1NiBTYWx0ZWRfX9SdQuO64Krmw
+ D+Zch8AEQAYCGPyMUiVotcm4gXQ1XRD5TlLq8Qc7mVgVHw1spiXkEGe8YHEFZHvX00ayZfX8xIj
+ gFPrCXDSR37HijconbMJKlX5BdPJHF5lx1DqesTEVGGHo8m2WS4KU74fdCVAAl6gFI7QMeGCb44
+ RYbm16f4ZLlxb1FlsoU5WR2WUdAcl4WfwPF9RQbeQfIw/2IeyRE2hocl/vbff7zqBtiF6MboBIP
+ V4zSw6yQHkeEka/WEilMaSfmHIlSvarheLpPr8HG/37UyxWqzbNJQmCYWXcqhD2X9AJsnfTvP+9
+ MvfqCKafUD+Oex5e78mzGRBhYwuYPLJTOXg9ljuWsd/QoDw0oPiJn7OPQ6Se8fSKwLu/RFIhdoz
+ hHdy5/c0KvTe7qn/qkZyjUT0hrPxe5jmccvb8ZFhHiwdzLc04qP2Tgc32bAKRfPK2BgpD46fsee
+ reimbjHgoVfMK34l+Sg==
+X-Proofpoint-GUID: Y0KVLIVEeG-T7pkr5q_wLzNELQfjsrwq
+X-Proofpoint-ORIG-GUID: Y0KVLIVEeG-T7pkr5q_wLzNELQfjsrwq
+X-Authority-Analysis: v=2.4 cv=FPiOVOos c=1 sm=1 tr=0 ts=6b2d2779 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=ZFNCnz8jk7iTrHZo+Seg/g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=jAy75CqWmSRsgNc4pWAA:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1NiBTYWx0ZWRfX0UDgsZNmFNQO
+ qwKBA6LwZsR9+fGD+DYHQViBk/RcYZ2tbFfPwiGjfD7Yt7Pp5frotsk9saQN/GKys+25x0j1Me4
+ M70kAeIswheJgMFSyP7HIbg257pkgXA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ lowpriorityscore=0 phishscore=0 suspectscore=0 impostorscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240056
 
-On 12/23/26 16:39, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-> checking that its caller may write to them. udmabuf and a writable
-> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-> checks that the file is open for writing, and iommufd ignores the write
-> seals.
+On 26-12-01 21:01:51, Bibek Kumar Patro wrote:
+> On Eliza the Adreno SMMU GPU TCU is a separate hardware block with a
+> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
+> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
+> unvoted during sleep/wakeup transitions, causing intermittent SMMU
+> register access failures.
 > 
-> Pin for writing unless the caller passes MEMFD_PIN_READONLY, and apply
-> the checks of a new shared mapping: EACCES if the file is not open for
-> reading, and for a writable pin also EACCES if it is not open for
-> writing or is append-only, and EPERM if it is sealed against writing.
-> For a writable pin, i_mmap_writable stays raised for the duration of
-> the call, so F_SEAL_WRITE cannot be added before the folios are pinned.
-> After that, memfd_add_seals() sees the pins.
+> Add the required interconnect to ensure reliable register access.
 > 
-> A caller that leaves the flag out gets the write checks, so forgetting
-> it cannot skip them. udmabuf exports a dma-buf that its importers may
-> write, and passes no flag. iommufd passes MEMFD_PIN_READONLY for a
-> mapping without IOMMU_IOAS_MAP_WRITEABLE, so QEMU can still map a
-> read-only memory backend, which it does with IOMMU_IOAS_MAP_FILE for
-> every shared, fd-backed RAM block.
-> 
-> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-> its own references to hand the contents to the next kernel and never
-> writes through them.
-> 
-> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-> there, where Jason Gunthorpe asked for the check to live in
-> memfd_pin_folios(). David Hildenbrand and Christian König asked for
-> every pin to count as a write.
-> 
-> The udmabuf case was found with the AI coding assistant Claude, which
-> was also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Suggested-by: Christian König <christian.koenig@amd.com>
-> Acked-by: Christian König <christian.koenig@amd.com>
-> Cc: stable@vger.kernel.org # 6.11.x
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> Resent with the lists on Cc; the first copy reached only the To:
-> recipients.
+> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
 
-I'll look at this after the holidays season, as I am sure it can wait a bit
-longer and is not super urgent :)
-
--- 
-Cheers,
-
-David
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
