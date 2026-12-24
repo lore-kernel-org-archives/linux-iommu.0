@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099694;
-	b=2OrYyZ8Y1Gxcz2NaLqWlInvVmbQfJtQ1KXY/bcuolHnQv7PH1q3JzBUOBYRoAXUQxD9W
-	 7jOM5NmrgR9IHzTFGLr2tk6mowyBPeowlN407AE6Xro5YL3dLCGocKzJVuw35YuCB79pA
-	 IpgB/aNXi5Rzb6rJReX+ARbQpvwA/CaeECmC4dPsP1AiUHIjsGqxKlDjVRsgt0rKrv818
-	 Y0WUZzQzlgDKKdlw5nRAR8UqVCNi0XsKank511IDJRyl/qGH+83/uuVQ0Z0tuyAWB81Xh
-	 uavKJJ93psTN5JPve5mZJLef8mAo1zmr0+8ol+Wv8zUEdHmw+gVPO2FxL+NmU433DSw==
+	t=1798100818;
+	b=Td3/QMEdiXv2mdguer6Q77Yp1aPsx0KOTCcyD6dA3LaLidI+YD1d0ukyX+1nNQsogxN1
+	 CqhZiWEW0gBKbtdW/zQIQV/L4UwpXT48KV/phceX3g9cAzD3Wome1zcEuV+42g3yedjL5
+	 Ra9B5JoUSGiCUQOiMRnQxLUs9o+9VWyUOzPu8vJKmRFUSmlPDx6UH48/LwUUq8Zm8QeV3
+	 WgepjB6gbx9WR59SDmq42b5tpCN/4B6cXZu4PLieNS2vqRX3wsy0h+pVYgQVoND+q2u0O
+	 TlmeaBvDA/ogAHJhnDAov2IVHJ0bp7cRogU1Im0jjhKMkQuwv4Ubhm2dgJFWQc2HPDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099694;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N48c+WTFKwGlFDxuzTxeGV7RnaTEKsJCEYNXPJ89vLI=;
-	b=dc3cNVcY4P9+oqd9OCnh6E0qHy0l+GALMn2TBNKhhhpI6t3PpqJuQLBVR1KOZkIYHX6l
-	 I+tXoUKxKl9FTQQkN3aqvcNrQ+8+MagzrwS4zCZHcWzn806sTpri3AQlRL3WKPGSSdK/m
-	 vBIZJmKRHDDSXOVscy/Lpu+mu1BFkjNpVBstfHgxeyffKJt0RIwurK50S8jdihy0LoPM2
-	 3BOH1K/U1UkjKz7S8Xo1tVkZK9h6tRMYRfPhAsquVZoNiu/uFVsXwNsF6wSeEkS21RvTf
-	 qCRQ4UF4Hbv517AT9wKipsXW234YcFwvywxBgfUcjwEOhNmTshJfgrWhbs+FQIoRudA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100818;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
+	b=HNpdJg8LQ1NeE5WLXxQxEWg5Q1dQc8RliWaAMTCwzJCuEwzf6+uiG0qc0w133cdBqi+W
+	 ucAu7yAVSPxyaSXAK/GavuhfgFrnT836nYtX40vbKKR+j3W5YLMT7f2Rin2odhBSF5Dk5
+	 XhTtTpOxOT6fLOJipRFYD4+qwbZHj1rzNHeneAWpb+HFsJds7kUTM8B75rfiwExtjPDH1
+	 cTNVNKvRMqCFcQ7N4F2pyDPV7RlsKoenSs7RyEYi40m4NCUVB8fup7t2wAY/wzKantEYq
+	 mn2HCEJ67s18B0ZqbIjzo7hR0m+vMB9mpxaEGtu5noB/um0m2ylekWpHbRcwUd7a3hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dabrhQm9;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4578B606A33A
-	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 08:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4578B606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B77F606A31A;
+	Thu, 24 Dec 2026 08:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dabrhQm9
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798099684; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=N48c+WTFKwGlFDxuzTxeGV7RnaTEKsJCEYNXPJ89vLI=;
-	b=dabrhQm9RRLdnKeX8SNVpSYghI/WsEziV8KKpUeyZgGCfeqjJ0swG4vi1hQUs1ITHFAARf8lAXbEDrzC/9cZnCdVa9do9Knqg1WisDW+rAkhRx67zMa9AQtAGupw+ipncijK4XmmEVTcbiphP9NI51n8tYV0+K2q4BFAhkDoP3I=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R311e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XIQNJu5_1798099682;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XIQNJu5_1798099682 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 16:08:02 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: guanghuifeng@linux.alibaba.com
-Cc: bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	iommu@lists.linux.dev,
-	joro@8bytes.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	pbonzini@redhat.com,
-	robin.murphy@arm.com,
-	seanjc@google.com,
-	suravee.suthikulpanit@amd.com,
-	tglx@kernel.org,
-	vasant.hegde@amd.com,
-	will@kernel.org,
-	x86@kernel.org
-Subject: [PATCH v2 1/2] iommu/amd: Notify KVM when the guest APIC log overflows
-Date: Thu, 24 Dec 2026 16:07:18 +0800
-Message-ID: <20261224080719.180959-2-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261224080719.180959-1-guanghuifeng@linux.alibaba.com>
-References: <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-1-guanghuifeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abVmyLdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96261F000D9;
+	Thu, 24 Dec 2026 08:26:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798100818;
+	bh=REZidI2LU9Epm3ytDC3IWSZJEfopR6bRB4rDar2Hrk0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=abVmyLdLwBKJHnNfRLuN7KemETvUf99WsPUFjke5EWD2f1pSHXPy7fg+ZYi+oOIaR
+	 vUl6z5khUu/zcHnHts9rtIGAgS5sALKhmpxAG+2tC0OUIm3sLDiecquBgbdXhZ+nM1
+	 b5Ak8IKYlRykN43kEEsXCfS6E0yPixv1+thqtv6RiG7UYH5Om0vciWRZUouPX5sKr5
+	 GXpnyvpV+rWgk0buRnjNYDwFaU7M+ScD24qcf9sbHirN+oOLSz8IEkNDEVp79BjbQD
+	 0qvXZTxvuUSLXS82Z2LDBBd8Jam4DGmOuSqhZc5tgBsI/H5WEGgiCAWfLGUNrMDhhY
+	 xCfnt4xF+tVsw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+ <yq5ao6alkazv.fsf@kernel.org> <yq5ald5pk82x.fsf@kernel.org>
+ <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
+ <yq5a1p7gjsga.fsf@kernel.org>
+ <2929e574-d04b-4cc4-b618-40f5f0aee83d@amd.com>
+Date: Thu, 24 Dec 2026 13:56:43 +0530
+Message-ID: <yq5ajykz3wzg.fsf@kernel.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -76,113 +100,46 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-When the GA log overflows, the IOMMU discards new log entries but still
-updates the vAPIC backing page IRR (IOMMU spec 48882 Rev 3.10, MMIO
-Offset 2020h[GALOverflow]), so the interrupt itself is not lost.  What
-is lost is the wakeup notification carried by the discarded entry: the
-target vCPU may be blocked and nothing tells KVM to wake it.
-Restarting the log alone never recovers those wakeups, a gap left by
-commit af47b0a24058 ("iommu/amd: Handle GALog overflows").
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-Add amd_iommu_register_ga_log_overflow_notifier() and wrap the GA
-overflow handler to notify KVM unconditionally after the restart
-attempt, so the discarded wakeups are compensated either way.  The
-notifier is RCU-protected, and synchronize_rcu() in the unregister path
-waits for in-flight GA log IRQ handlers before the callback goes away.
+> On 17/12/26 18:07, Aneesh Kumar K.V wrote:
+>> Alexey Kardashevskiy <aik@amd.com> writes:
+>> 
+>>> On 16/12/26 18:17, Aneesh Kumar K.V wrote:
+>>>> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+>>>>
+>>>>> Alexey Kardashevskiy <aik@amd.com> writes:
+>>>>>
+>>>>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>> 
+>>   [ ... 141 lines skipped ... ]
+>> 
+>>>
+>>> Back to my patch, I thought since we say "SWIOTLB is always shared",
+>>> enforcing it right away would be easier to follow.
+>>>
+>> 
+>> We currently use shared SWIOTLB memory in CoCo guests, but we track that
+>> explicitly through io_tlb_mem::cc_shared. I think DMA addressing should
+>> follow that field rather than assume that every SWIOTLB allocation is
+>> shared.
+>
+> sure but returning modified attrs from an allocator is just weird imho
+> - the caller asked one thing and got something else. thanks,
+>
 
-Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
-v2:
-- Move __rcu onto the pointer type to fix sparse address-space warnings
-  on rcu_assign_pointer()/rcu_dereference() (kernel test robot).
-- Add Reported-by/Closes trailers for the sparse report.
-- Simplify commit message.
+Another option is to reject allocations from a decrypted swiotlb pool
+when the device's allocation request requires private memory, instead of
+changing the requested attributes to match the pool.
 
- drivers/iommu/amd/iommu.c | 31 ++++++++++++++++++++++++++++++-
- include/linux/amd-iommu.h |  4 ++++
- 2 files changed, 34 insertions(+), 1 deletion(-)
+The pool's cc_shared state would then have to match the allocation
+request; otherwise, the allocation would fail. We do this already.
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 82217d28f12b..25246231ea2e 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -25,6 +25,7 @@
- #include <linux/delay.h>
- #include <linux/amd-iommu.h>
- #include <linux/notifier.h>
-+#include <linux/rcupdate.h>
- #include <linux/export.h>
- #include <linux/irq.h>
- #include <linux/irqchip/irq-msi-lib.h>
-@@ -1030,6 +1031,34 @@ int amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
- }
- EXPORT_SYMBOL(amd_iommu_register_ga_log_notifier);
- 
-+static void (__rcu *iommu_ga_log_overflow_notifier)(void);
-+
-+void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void))
-+{
-+	rcu_assign_pointer(iommu_ga_log_overflow_notifier, notifier);
-+	if (!notifier)
-+		synchronize_rcu();
-+}
-+EXPORT_SYMBOL_GPL(amd_iommu_register_ga_log_overflow_notifier);
-+
-+static void iommu_notify_ga_log_overflow(void)
-+{
-+	void (*notifier)(void);
-+
-+	rcu_read_lock();
-+	notifier = rcu_dereference(iommu_ga_log_overflow_notifier);
-+	if (notifier)
-+		notifier();
-+	rcu_read_unlock();
-+}
-+
-+static void amd_iommu_ga_log_overflow_handler(struct amd_iommu *iommu)
-+{
-+	amd_iommu_restart_ga_log(iommu);
-+	/* Dropped entries still leave their interrupts pending in vAPIC IRR. */
-+	iommu_notify_ga_log_overflow();
-+}
-+
- static void iommu_poll_ga_log(struct amd_iommu *iommu)
- {
- 	u32 head, tail;
-@@ -1160,7 +1189,7 @@ irqreturn_t amd_iommu_int_thread_galog(int irq, void *data)
- #ifdef CONFIG_IRQ_REMAP
- 	amd_iommu_handle_irq(data, "GA", MMIO_STATUS_GALOG_INT_MASK,
- 			     MMIO_STATUS_GALOG_OVERFLOW_MASK,
--			     iommu_poll_ga_log, amd_iommu_restart_ga_log);
-+			     iommu_poll_ga_log, amd_iommu_ga_log_overflow_handler);
- #endif
- 
- 	return IRQ_HANDLED;
-diff --git a/include/linux/amd-iommu.h b/include/linux/amd-iommu.h
-index 5c9dcf720f84..dd3df4bbfaea 100644
---- a/include/linux/amd-iommu.h
-+++ b/include/linux/amd-iommu.h
-@@ -29,6 +29,7 @@ static inline void amd_iommu_detect(void) { }
- 
- /* IOMMU AVIC Function */
- extern int amd_iommu_register_ga_log_notifier(int (*notifier)(u32));
-+void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void));
- 
- extern int amd_iommu_update_ga(void *data, int cpu, bool ga_log_intr);
- extern int amd_iommu_activate_guest_mode(void *data, int cpu, bool ga_log_intr);
-@@ -42,6 +43,9 @@ amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
- 	return 0;
- }
- 
-+static inline void
-+amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void)) { }
-+
- static inline int amd_iommu_update_ga(void *data, int cpu, bool ga_log_intr)
- {
- 	return 0;
--- 
-2.43.7
+struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+...
+	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
+		return NULL;
 
+-aneesh
