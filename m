@@ -1,90 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144316;
-	b=I1b0aZzq3ZymJ6Tuj0z3X4VzXbea83pxogbLP+prW4c6qo6MZf2NbOsyAkurqBcpzCvi
-	 CaxhGlcPh/3og04dUdNQ/vObkbcsCSz4s0qchBOGYNoKVb6qAYzz0y9P/OhjEZyAEpdp8
-	 o3pBwylNQfpSHGIHF7pQruxQ2teRPYqKY0yGHKVYmH0fKWr5Ud+pbr11+plo5Jm7rZ2qC
-	 8ftNHEh5CJ8bHqY/xsXkMk/jPykxFgTo+f4hUfuZDqvdnji56+ZegeHCE8dJ2xHFlQRH1
-	 lL7PbDNpXz56Cng4NBV1eGETE++ffj7EMROQUgJ0lmWTYu39BMCwu2JrDIELFbWYKRQ==
+	t=1798155084;
+	b=viD950ugJNOxY4Gjr2IVr3tHxejbzr2heJFAt+R3SH5xrRue4vMktZG3isHcsy+IqZMb
+	 B5VAS/L0UBXECN65DJ5AOwlGddCZQlPgUSbaPqiwadgsVI2iJsr38DT7obwwH2N8RJT4I
+	 /kuiogZSOaVsaYvTRKq7qzbdWSUpjA0+wZ7vlEHDNy4xdWRDeXKawHwQhkezQZdB+zAeH
+	 cHv53RRmXfKekw2GbTN5baWsLoWNfyGae6uhhl32QVte8eQdI9r5lj86iNXDtKUU0WIoB
+	 jh7t64IzaeBCFXw2UDX4JZMUKud+CRELloeir1C9HxrOHN4muAxLPP+ROkN4k+hg43w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144316;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
-	b=U2SzW+2JEb9LuMTd5Hz0yTSQF56x0Q6rK5dCzghKpH2QEufpbj9SSzfC2cA3pvjmqeOs
-	 +hv07oWJCrYC6/WLnyEdhdI65KtpMBGTHICZODOhPhM1rP+dGZeXw/WtFvk4jrSGSFUsq
-	 z5BV0K0onNLtpLHsDKc+gKlCBQ4S7xKHa50auZ1riXsiCCPlZbqOW/0NdrH3LzolGyktv
-	 4CLpgC9WQakA/h7m+jFq5xc89ESaSg6QMrMMjqSlTL7Xa/ZsIaPCD+AEKIq/Q4Qw/12Ht
-	 3V38vIzW9g/4tLpZX8XRf5s73Ftumll6HBG6DxfaAupXVFzDy5bNAcLqXVpVz4/lTtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155084;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pyIIhrvps4fe+pn5X9cLqxtkojA6eGzQLZCc4gnCyWs=;
+	b=KaJxtd2l4qIRpfus1JDx0UBkBvpNu3GogifbhsKI67dK0zrvfzazfw5Wep1rNPck4klX
+	 WFuUIBVp0JVvQoAwt5IMF5YKsxEZ/ebc1MH63zyKhk1eiY8q4tLVpEMdo+8y2dM3S5vfP
+	 3x3CoK2ar61KZIaMmvGzkcPgrdOOIRsXwsWtIZ+7NzxfryfUUyXyW/gQwZSV53xt55HDY
+	 L1Tqy8FcSuRFUQ90itAs740RliASKcdpV6X/zWnHmtKNl6qEIhILWzfOVrw3IduMnczig
+	 B7jP2z7COVP7oLZ0ncf4hi1Qq/SLsxjxK6cJmsZnZ/vAi6+uhgkGC6Utr3aEumClwcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQxUjJZh;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="P/y+J0uz";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GJzhTRUy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E95606A324
-	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 20:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E95606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4B1606A31F
+	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 23:31:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQxUjJZh
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bbfd658606so1060704a91.0
-        for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 12:31:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P/y+J0uz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GJzhTRUy
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOKlQVX1534933
+	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 23:31:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=pyIIhrvps4fe+pn5X9cLqx
+	tkojA6eGzQLZCc4gnCyWs=; b=P/y+J0uzwnfXUsltWtywC7X00BG0JnRapWkfWQ
+	aIJyivRQN//+s6j7L4WAW7+NDpLTGteeAL0x+76fB75+OBg3CHqUCk54KHUzCCUC
+	pSro/ZdFUAC5EGLZmOBDZaFkpdJFHwX1fb0BO7F3f9gvz18ilpCNMIgkRuQ+gL59
+	xwze8m1KqnvMZE1dz+HhvfgCY+xEDSTMJ7tE/k3d3Iqa3+7AMECah7A/wwmPABin
+	qZOJfRx6kpS/LQRR1B2n3bBPFCqAWCirMl6ez2MYlZr3jQg7/rf9awvtvYCRUkvt
+	XtbsvGkMmdzxDuGPH00wbMDQYoBWXPpPnMdFHk7zx3Q1iU4g==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js9g00cj6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 23:31:22 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92135a58c91so74369386d6.1
+        for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 15:31:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798144315; x=1798749115; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
-        b=yQxUjJZhZzMdQC93ONpVnfY5OO/NANjUiAClY/x1l/Uu3/o1jrtz0tL1cWA0cyfAZ4
-         F8YrbWR/96qM0r6RbhmvYkIPw33g9uU3qA+Cvt6QRqDC3tQ4F2MRvlwzm2a/bIfFs8kO
-         PwX1sf/THsDJzhqcY2TZxY0R2zu+weeStdrAL+u5bGpHMtz9QWW0EnY49NAlnE7Mg+C5
-         xfSLEWeWgdcgSf+SFdFgmdWxbP+fz4MGUl3tzzCt9ERPWPvCyJMz3Q9x2NdAEavxfmy1
-         yB36Az8NsmUTEN/2TLVX5kABzC8YGlYHVlSLwSFtp9dAilYNQuPjC4wKguD17QVREEXd
-         FJwg==
+        d=oss.qualcomm.com; s=google; t=1798155082; x=1798759882; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pyIIhrvps4fe+pn5X9cLqxtkojA6eGzQLZCc4gnCyWs=;
+        b=GJzhTRUyU6kenyfil9nmz5YbM55nS5vZB4RtHgzkLWop9Huj8lsC3a+dvfpPpxebVe
+         uU3jDhoUwQHCY5jimMupbs6OOmC/UbeCMKKp0dqIYoLoj946DiwSpOuSkj6KfQmuc07W
+         9cAMfFaq1vvdN3T9dcm4v8QePUle4XKknNiJqHa3DyHEBIlmudlGGCQF5nheclIAUKn+
+         CAufOAQAszp7kfnS727m4vR/TRAc2BP9dPo5plasmzt8lmSizUxVPI/cPwukp69Jg7ju
+         SwkGXIsFcmEyZhebtLd/LwMA5J19F3MYw8kR3sK31sS5FqPmo9uASot31ew7A9AyfXtj
+         6z+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798144315; x=1798749115;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
-        b=joImUoYYNwHkGA89ICjwfK4stqRW2CtnAT6xwjcbaDPfTw+136s1jLuszUbs/n05QL
-         O2SL5kWjARHz1BvHbCqo/gjj6xWtJu7EjIeds8jZe3JHzZ2WI2tK6zP0lJAX9nxtigpD
-         l3kjylacCaN3ut2uGkh9+NA6LgIHtgmd1CrfkUpzNHC6p07TODj1laKojylRPUfKNGAV
-         hK6rMaQ4T2gbsVaxD//4QwbtHchSTYImCk/APhEOIt6uz0027LnRValSnbd1YhMlNvpb
-         JTr/hYadFUX/qx10k8a6Kbetv4qv7aWW3V8cyF0zti8frqeyDe+xYj/lXR2vyw1/4hnC
-         c0wQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4nZJZI24OD0p5yFSYD08w3s0nopEGWn0sCgYEKGT4H1ALRfIx6qb+Udi+bnjVLXvn8RN4iw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGICgNgZunkB7vNX9axWxXVO63GEaP5qa/hn9p/YUUtAzAk/1O1
-	zByaJnTy1+lN5fqR+2hVfJPX4TdRAgZrzRYQJUlxWb4aaG2LAi2KX/1Z
-X-Gm-Gg: AZFdTZchlxMJTajBluMW/evFwz/G+Lh2DRwiO7qyFPaPKGvL5ak0Cd36jMAF1VwaO+q
-	akM5+WnldWQ+RI/NMswbbm/I66/J9vXfKxJ63iH0lcMRLnVhgq7zBU8mK/IOZFufK8cw8EforMi
-	Rq+NBFeymXwBQrdJwKMKycmfRiVSta/1+bti+GLnPE7pK8OOgmkXjDCicNjMkCWGhvGJ+7jlqLI
-	ouXKXKGOchge05G1FtKeemY2yfRLxG1QTU/gQg0ywVk9Ki2xstqAsDp9PC2GCxDJDDfe4KLBWvc
-	n9dNhwMYkL0HDF+EOWEvhyVRmm+qTzlgiQ9fwOSpVDlPLJULuVMwDURhAVJUUtoZUbVediB6MzS
-	6f97L+I2xC3loFLv2L1Rw0YsW72Jt+tk3+r5hNnwll9kYe2vcscd9ZxNpwYrhIIrUBQGwySbNw1
-	W5nbaGb77onCCvGDuxTvGCZX2zToVYFOuK5SPV0dlVBWubb78sWtcLFuBZeCc7WLzcVcfmqbxnH
-	d1bvqSYcHYj1S7/rtggO6anGO/mS9kibSHZ9RbIPtZgBhzvS/p8OGDbQ2qU7cjtTyIyhPa973tV
-	mIvrW5d/rTO4zqNbMywj1gtn9+7GFVJCPQ31L2duwr3aoQUUqhbOuBxCiyv0oT9Hr7u5aub8sPe
-	rICGObgHPACA8zMZ+NLtM6R/cCDKEBKrEuTILjGtK
-X-Received: by 2002:a17:90a:d00d:b0:3bb:96bb:d149 with SMTP id 98e67ed59e1d1-3bbbb7c653dmr8797196a91.37.1798144315312;
-        Thu, 24 Dec 2026 12:31:55 -0800 (PST)
-Received: from localhost (32.16.125.34.bc.googleusercontent.com. [34.125.16.32])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm13457009a91.13.2026.12.24.12.31.54
+        d=1e100.net; s=20260707; t=1798155082; x=1798759882;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pyIIhrvps4fe+pn5X9cLqxtkojA6eGzQLZCc4gnCyWs=;
+        b=FOAAg13IACFSlm8QTlGuTTAcmXpZTbGcaOuSqMqQPopG/19OKf1XuxOY+BEl6BVcVJ
+         hZccfH742kUzdNgPrGwkUJFyKQ+HpdtBme8+njRF5qplAHBqdL9GuIQzWNr/wr6t8qhZ
+         uS3vDAWRY+0JUei1hfqA1haanZk8gsBrgeP7jarSjbUyu9YHOQBP5lU8IL44GhhCxVcp
+         LjrY9zZx1Kh8W8IgWXY22KafJ1aGAgSMhVGtvEmu7EdpVQZ5umLWcpv23ecUEW8g3hqA
+         wfWWFLfJfuKjv3d3cTUHr6cP9wZPEdykS6rCWXuvbdWeWubmw26ZZMgKjFEGGkqq/Dq+
+         qvsA==
+X-Gm-Message-State: AB4q+uE7+d3y8U3igovQrOIKRkfRN847jgTD43tGIeu2Dlw0G9suLCAz
+	yzfoaf0mjBeXa3cuSdY+kYritCPdpnd24HB8faUJQr21rCmPGLZZhOllAS7pMoaTymn1RkKzgXN
+	lZJ1uvcf8UfE1YEUASej6zxPWoWzRVoWZtIMnbhKamPGYOXRGmRZB9mvI2A==
+X-Gm-Gg: AZFdTZexGkWxSA5j2ki6TVK9I2QsKcbwyyf6pHCkytjunN/6KVc/EAaKbuK/tcS8ddB
+	lfka7mpdjkVHG6wnZ93v0lin7L8PUpNBq7oTJIA+QOSumdOYAYrhQlrt3TYQRdcLxOQ5H4BTHOT
+	hFAz+J5UR47ctuWKhLEulUD1JtArRrYrL5YN7J3nzdbEEsrh9AStm+px0asIS+52IfE8iinEtyi
+	ET+UPNOSmZz3rVjxkMhW3UfvzyXOOMVoWlZK4j+5fWvWcLiDwwarW/p0o7IV0RhoVXzVl84Kb66
+	F8RnRZTvQ//9byBKg7McNI7j7vLy+egJn/IZLpBm0+DVsDA9XzFrTSm6Mz7gsg2R6eHWyLCnGfF
+	9ckVvC7GYSwLLYfTRb7HeUmW947pvk2cnIJvce25xAklglRBSyc/IlVP/Ty0Jd0zTPn7in5NxFS
+	HtY+x4TX2Z1ALhKMV32X/j+62Yowbu9mU6tdGHCRDt8s67gySQvie9G12epMan4sxcN6TjIL4V
+X-Received: by 2002:a05:6214:c82:b0:926:5120:a9d4 with SMTP id 6a1803df08f44-9265120ad84mr125604736d6.28.1798155081640;
+        Thu, 24 Dec 2026 15:31:21 -0800 (PST)
+X-Received: by 2002:a05:6214:c82:b0:926:5120:a9d4 with SMTP id 6a1803df08f44-9265120ad84mr125604246d6.28.1798155081135;
+        Thu, 24 Dec 2026 15:31:21 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b8663sm3256097e87.17.2026.12.24.15.31.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:31:54 -0800 (PST)
-From: Chia-I Wu <olvaffe@gmail.com>
-Date: Thu, 24 Dec 2026 12:31:43 -0800
-Subject: [PATCH 3/3] remoteproc: qcom_q6v5_pas: decouple has_iommu and
- use_tzmem
+        Thu, 24 Dec 2026 15:31:19 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v3 0/6] iommu/msm: fix multi-instance masters and the
+ attach paths
+Date: Fri, 25 Dec 2026 01:31:03 +0200
+Message-Id: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -96,81 +116,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-mica-adsp-v1-3-798e8b7f7390@gmail.com>
-References: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
-In-Reply-To: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-remoteproc@vger.kernel.org, 
- Chia-I Wu <olvaffe@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADerLWsC/33Oy07DMBAF0F+JvMaVPX62K/4DsfBjTI1I09hJB
+ Kry7zgJK4TYWLrS9Zn7IBVLxkou3YMUXHLNw60F8dSRcHW3N6Q5tkyAgWYGBE35k45h6Gnt+5l
+ 6Zc42aBW1PZP2516wFXbv5fXIdfbvGKYN+WkUHOd2aDpqxLuKtIl9ni6dkeCD8okHDlEGZ3VEE
+ aVKQQhpjOVCQIxKkk2/5joN5Wsfv/AdO3YK9mvnwimjnkNyTBvLJD4PtZ7G2X1sh0/t2cEF/kW
+ gIdwiiy5BtEL/gazr+g0rhCzVVAEAAA==
+X-Change-ID: 20260723-fix-qcom-smmu-b5798c65d689
+To: Robin Murphy <robin.murphy@arm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Joerg Roedel <jroedel@suse.de>,
+        Sricharan Ramabadhran <quic_srichara@quicinc.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Heiko Stuebner <heiko@sntech.de>
+Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+        linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1888; i=olvaffe@gmail.com;
- h=from:subject:message-id; bh=Z3Ai9yLDhJmIcfoqp8cN516QdzJUUxSDLX3Glpz9gLA=;
- b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNm6jabRDVWKWXxP0iL2VFjPTpnhMcEoU/9OiKhgZsqpr
- 6lmM706SlkYxLgYZMUUWXYqff4amFF4+Y5w4zqYOaxMIEMYuDgFYCKxXxkZNiask9JKzNt/+cq3
- PYI/ZE3/cKp88VUQ3T3Dc3/My29OkowMtzm+MYvu8Nd6k7vYd6604Zx2EZZLx7WMDBNFeM3r2hW
- 5AA==
-X-Developer-Key: i=olvaffe@gmail.com; a=openpgp;
- fpr=8C8F791802BBB330399230F27CB6CD58BE1B6831
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4657;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=BTMGrh+neUDCTxTctjJ8Lv2yLYDz/R+e2awTN8v8hzA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrLas8/SeB5LrIZOTRJjwPU38fP8F9B+7t7UOrU
+ XDDddr61z+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay2rPAAKCRCLPIo+Aiko
+ 1YfOB/4jjvXbJVkW/KHo+5cy1DZT270IpAogrKkSSmYsgklq2LGjKDmywlgJUho56xYbIILeMX2
+ Tq73NXMlxhJHai12Ix6/GDp5tSqkbi5NY3uafEmB3HnTyxfjrheTHzR9Oq9X0TGfpJ/mI7qLXrX
+ 1hK6mT3s5tFmnIpFyjGEhw9qoEasXmA0uBwrL88V8GT2TTekju+dWXsUDZecAF6BV5BZ8w1W9JW
+ 7xxc9PhjEN5cS7ok4TiAAz9sgtzBIaujPQ+F8pg/gEewIZILVFOJdRNNNelb/Cd+fJok4bf7ZZZ
+ t4bogPe46Ypfbgv0jSXH+iM6+totTYEg3x5r9Nd1ngOJQLiW
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA5MyBTYWx0ZWRfX6+RdiEwn9tVB
+ w2ib6zD+7lzHMW5fuUjWBZEbevQFSAdNMlhufF5kQD8OmEEoRD/uGG/qJAdugpEBvW/pl/v4iUk
+ ZKzMDhr7JCQdNQfHp0o5ha8yH1vFmMbE0w/XZugeLzNoNkhhSKszTSMhz2c9SOBkdixHlj/TIah
+ 1Kw/sYqepSIgiCYLdUTGqGnCDQlHZmxljsImq7l2FUueVyZuU6KLGp/emwmq4Poq5CmHw9NFgvZ
+ OSL6Hr7kd/sFpjyD6XHHxrVSfTxv7+S9sn+qCyeSqsCoz0od96AhzP2w0Y8V3qLmpoJwGCHm1z0
+ eyWY54ZSxoOewCiL98u2jzY+q/HGcb1O256LJZx/idQH8i2SumMhqoaPbPdMQj4VlHW9R+i6tlk
+ oOSEFgFK5s7CNmX/SnXeTj4l2msi9e23QynPCxFBz2w6UCS6OmF4v83BhQRNgvQ8/IsCRdz72Uf
+ LFGk5FoF4TXxdXnw77A==
+X-Proofpoint-GUID: mtxc5IgMem642nRqHK2kTjiT0hZfXIh0
+X-Proofpoint-ORIG-GUID: mtxc5IgMem642nRqHK2kTjiT0hZfXIh0
+X-Authority-Analysis: v=2.4 cv=E7ZYNqdl c=1 sm=1 tr=0 ts=6b2dab4a cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=tA7aZXjiAAAA:8 a=VwQbUJbxAAAA:8 a=7CQSdrXTAAAA:8
+ a=COk6AnOGAAAA:8 a=pGLkceISAAAA:8 a=tVI0ZWmoAAAA:8 a=e5mUnYsNAAAA:8
+ a=JfrnYn6hAAAA:8 a=ZWoMqLD1WEjetSJIrmAA:9 a=QEXdDO2ut3YA:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22 a=FO4_E8m0qiDe52t0p3_H:22 a=kIIFJ0VLUOy1gFZzwZHL:22
+ a=a-qgeE7W1pNrGK8U0ZQC:22 a=TjNXssC_j7lpFel5tvFf:22 a=-BPWgnxRz2uhmvdm1NTO:22
+ a=Vxmtnl_E_bksehYqCbjh:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA5MyBTYWx0ZWRfX/0y4oCsqZIRl
+ YQzXbnEzsDwyoslE/PAis3ZZ4ykycbf4mmkkRcVKpVAbImiZiL/uSG82rwOOrKVbVqyaLiq9y5w
+ 6UrQEJaC0eDZuZLUSNamgWH2Ej9Vwds=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_06,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240093
 
-rproc->has_iommu forces IOMMU_DOMAIN_UNMANAGED. When there is iommu but
-the domain type is IOMMU_DOMAIN_IDENTITY, we want to keep use_tzmem but
-clear rproc->has_iommu.
+On apq8064 (tested on the IFC6410 board) neither the GPU nor the display
+controller comes up on current linux-next: the kernel takes a NULL
+pointer dereference in insert_iommu_master() while the IOMMU core probes
+the display controller, and once that is papered over it crashes freeing
+the page tables from msm_iommu_identity_attach().
 
-Assisted-by: LLM
-Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
+The MSM IOMMU driver does not handle a device that is attached to several
+IOMMU instances, which is exactly how apq8064 describes both the GPU
+(&gfx3d and &gfx3d1) and the display controller (&mdp_port0 and
+&mdp_port1). It keyed the per-device bookkeeping off two mismatched
+things, a per-IOMMU list and a per-device pointer, so only one of the
+instances ever got programmed with the stream IDs. That had been merely
+wrong for years, but it turned into a NULL dereference once the IOMMU
+core started deferring probe per instance.
+
+The page tables were also allocated through the client device on every
+attach and freed on the first detach. On ARM32 the client's DMA ops may
+map them through the very IOMMU they describe, and the arch code tears
+those ops down in the opposite order from the one it set them up in, so
+the free runs with the wrong ops installed.
+
+Reviewing these turned up a handful of neighbouring defects in the same
+paths: the master lookup reads past the end of an IOMMU that has no
+client yet, a failed attach leaves the IOMMU clocks enabled, and probe
+programs the IOMMU with its clocks only prepared. They are fixed here as
+well, the lookup one ahead of the rest because the multi-instance
+support depends on it.
+
+The drm/msm half of the original series has landed as 140b13475302
+("drm/msm: detach the ARM DMA mapping before attaching our own domain"),
+and commit 9b35eaac1f08 ("iommu/msm: Use identity domain for GPU and
+display") now starts both devices in the identity domain; neither makes
+these fixes unnecessary.
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/remoteproc/qcom_q6v5_pas.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+Changes in v3:
+- rebased on next-20261221, dropped the drm/msm patch, merged as
+  140b13475302, and the msm-fix-crash prerequisite, merged as
+  78f50aaf3d28
+- new patch enabling the clocks around the probe-time register
+  setup (Sashiko bot)
+- dropped the Assisted-by trailers
+- look the context master up by walking the IOMMU's ctx_list instead of
+  taking the first entry, which read past the end of an IOMMU with no
+  master and could only ever match one device per IOMMU (Sashiko bot)
+- allocate the page tables once per domain and free them when the domain
+  is freed, instead of on every attach and on the first detach (Sashiko
+  bot)
+- disable the IOMMU clocks and leave master->num alone when attaching a
+  context bank fails (Sashiko bot)
+- Link to v2: https://patch.msgid.link/20260730-fix-qcom-smmu-v2-0-18e0daf2d836@oss.qualcomm.com
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index ff2483529d739..eda35ee2ed6dd 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -914,6 +914,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	struct device_node *node;
- 	const char *fw_name, *dtb_fw_name = NULL;
- 	const struct rproc_ops *ops = &qcom_pas_ops;
-+	bool use_tzmem;
- 	int ret;
- 
- 	desc = of_device_get_match_data(&pdev->dev);
-@@ -948,6 +949,18 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	}
- 
- 	rproc->has_iommu = of_property_present(pdev->dev.of_node, "iommus");
-+	use_tzmem = desc->needs_tzmem;
-+
-+	if (rproc->has_iommu) {
-+		const struct iommu_domain *domain =
-+			iommu_get_domain_for_dev(&pdev->dev);
-+
-+		if (domain && domain->type == IOMMU_DOMAIN_IDENTITY)
-+			rproc->has_iommu = false;
-+
-+		use_tzmem = true;
-+	}
-+
- 	rproc->auto_boot = desc->auto_boot;
- 	rproc_coredump_set_elf_info(rproc, ELFCLASS32, EM_NONE);
- 
-@@ -1022,9 +1035,9 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 
- 	qcom_add_ssr_subdev(rproc, &pas->ssr_subdev, desc->ssr_name);
- 
--	pas->pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
-+	pas->pas_ctx->use_tzmem = use_tzmem;
- 	if (pas->dtb_pas_id)
--		pas->dtb_pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
-+		pas->dtb_pas_ctx->use_tzmem = use_tzmem;
- 
- 	if (desc->early_boot)
- 		pas->rproc->state = RPROC_DETACHED;
+Changes in v2:
+- dropped dev_warn -> dev_dbg chunk (Konrad)
+- rewrote second patch to use correct device inside msm_iommu unmapping
+  (Robin)
+- Link to v1: https://patch.msgid.link/20260730-fix-qcom-smmu-v1-0-b12fa067804e@oss.qualcomm.com
 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: Will Deacon <will@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+To: Joerg Roedel <jroedel@suse.de>
+To: Sricharan Ramabadhran <quic_srichara@quicinc.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: iommu@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-rockchip@lists.infradead.org
+
+---
+Dmitry Baryshkov (6):
+      iommu/msm: look up the context master that belongs to the device
+      iommu/msm: track a context master per device and IOMMU
+      iommu/msm: use the IOMMU device for page table allocation
+      iommu/msm: tie the page table lifetime to the domain
+      iommu/msm: unwind the attach path when programming a context fails
+      iommu/msm: enable the clocks while probe programs the IOMMU
+
+ drivers/iommu/msm_iommu.c | 181 ++++++++++++++++++++++++++++++----------------
+ 1 file changed, 119 insertions(+), 62 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260723-fix-qcom-smmu-b5798c65d689
+
+Best regards,
+--  
+With best wishes
+Dmitry
 
