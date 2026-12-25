@@ -1,46 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798169922;
-	b=2VNkjdx1x63IEe1/5kldxtbrb9apbe8uaQ+Oqjx9VhIdrU7KuTI9opo8B8lvQfU/2kKO
-	 NeLhCCvQprmwbAO8l5lRt5FLX6nNLKdD7a1CHPnBq8UxetVrHFlT9Y+t7RbfjVIQ9sx4P
-	 TwlAQSz5rM0oo6JPz+Ek+09Dn8UO+jTCDyUfv8+ZTbiZrchR3aGcq6nJvG4qM+C9X61Tn
-	 6vCAUy2WRJ1lfL76IcR38zLOUTabGmRmzafPfTeKSqYUf32Cf5ujcGzmSMTkh22Wg/7in
-	 7I2wxITUQkzepO7QxQ1P+5ntsy6dYiMLCuoSsVBkffqBeOqdHPHeWzyzLOZcF69lz3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798169922;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=D4ua9KMrPG7a9ai17fMFto0x/JXYwkEMIKU0jvWxX/s=;
-	b=0kWtKIt9o+Om6l266RWyjNhzHHtI4pG5wAJ0XMOav8g1wHkQC/K22kUlC54wMJTlhFhr
-	 xQVt7ZsTrTsGzjGyXsZA6tg/W7tAqDHPk7hHZOSAUI+m5YbZa4I9Du4rkvtJLdRIm+ph1
-	 KQzYOyAovE1HwlROi24AOfmNybDhsFL17n0gibSVpfASIk/4aIylfw9gEjKZmrPHU0Hyx
-	 Y+syuQ7ynlTJMhCFxA4kmFKbF54NZV7PJGjrXmA6/Po8Xn7pfhX/sfHplU/G4hstxKwJk
-	 JuJ6SbwtzOMf2A/xbzVaq5qyQtWB2am9G04bpyj2BkChByazOtuxHFyFaCxOlY07OQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=fxBhY6r6;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id C5A67606A31A
-	for <iommu@lists.linux.dev>; Fri, 25 Dec 2026 03:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798173733;
+	b=3nVUbFapSZczDvcS5ejSOeC+AeQ4qTmTgO54P79tfvtjcJolGG5uzfnezSOlmBtgaXvg
+	 3n+hI5ePyfCwbQ9pl/HpP5oHltSgSc2Sw3VSg41OatneatxyeOo/nX4TM83UAe+gkjAwE
+	 kfA19SiDgRoH6WumplEFfM6+gCIVaMEH/kcLfBmBWfdZmdv4BLD9TsLiUHEK6yGujVxuA
+	 5C6oeJt0moJaTALwL1ko8nPoQE8FRrhmlSH1hNNvvEh2w3K6E1KGHEMkQRFKdG3asByui
+	 FDDUNw7wA4wBr0RvtrAyuccotkO6KdCm4lRasnaUilWSYNwUx2Vl611PJBacGUYRwAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173733;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:In-Reply-To:X-Original-From:From:User-Agent:References:
+	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
+	b=2LaKrgG4XrEkexqB6b7hqBnm6oLufup2HbrxqgxcBmLLIGUJ/tssyeI2gdKklPycjBJZ
+	 kYWfQidoT3peoGvcw6T8+NWw2dvcftapr3fHZtJTJhFzBW7sRN8Uzt3U5msoy3NqvYILp
+	 lRh7UMDJMAoXtcu8h7BOHJKAFcrO8TcPCk5evdrlMiA5lmQxr+8ilWKUdvDubmRc0aaiv
+	 bw84MNFNPosEIQFTtGvJnLIbTShJDtiyRa/kc57wFgNtxM1TxQjIqWQZDJIXibhy0E1pv
+	 +gxd40mbJnPBIWlQg9jTsZu5Mnh7XhUcSvhpWZvOiW2dfpikas5AKDXk32dWOlFEBQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=W7LhQm1f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDBD606A31F
+	for <iommu@lists.linux.dev>; Fri, 25 Dec 2026 04:42:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDBD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=fxBhY6r6
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH v2] dma-direct: merge the unmap sync into swiotlb_tbl_unmap_single()
-Date: Fri, 25 Dec 2026 11:38:19 +0800
-Message-ID: <20261225033819.2309-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=W7LhQm1f
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b9149a795dso29588957b3.0
+        for <iommu@lists.linux.dev>; Thu, 24 Dec 2026 20:42:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798173732; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BPnoZlaK5Ku6TUcno06u5qDRAvmuNA6jMd3yvCTfObTkWV60l1w5QLt50eACFzgsR5
+         30ly8IVSfEhk1v8l5okM/pXnJwjhXlQ3vpQBMvsGv1L6UPAzGnLKO2XR3etfxeCerDCG
+         VJfEoaHbONdibR2geWuueJRSZ1P63gAmK3B2/73rNgtJmEpia87ZJSkBoqgdPPfNSnLw
+         fefP7PWQ9zOayHxVNU4EMB1Rzd95J050HL1iuYYSOWjFV00jUJ+gt8xPygynjAXQrBSH
+         coBPn/3mlmQVLqqAk3KL0dNyDEcsCVh5SyFysVIW9RCqEx9kVJzHZyz2S4PF+UFub4qI
+         vfaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:user-agent:from
+         :in-reply-to:mime-version:dkim-signature;
+        bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
+        fh=vbWJcn1U5IAbguRMe98Ih/+ROLOJ0lAez/Z5cc91teY=;
+        b=RCpl4tD4wi3Ss01Kn5kfZ+tZ2q4LzWIRpdaxZl2Ly8ULqb6RxIMdekYFU87dSaOjGE
+         6pX9PXz1luQZlJ52DgHb9FhDbSNijUTrvUu9xGxEqfgJjmOYkL5VR3R3mqzNaJvXurVa
+         eBmKt/1hWUkrEoCwDxa1zWFl9h0UBG2zPXgFqNujLanLjsb7ZNjCkPMMy4OjxRK0iRTR
+         sXYOMRsUwhvk5So5nWYiLqBHY/UtxLkN6khxgpcEcm/YNg2fravJ60qfbbWLBtd5EZ8b
+         aqZDGOBzK1OzESf1XyXEs80L2pJcVaRLQoU6UTZjm8iq6zJyNHEdqQhGPNxzXQoGGN81
+         2QkA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1798173732; x=1798778532; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:references:user-agent
+         :from:in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
+        b=W7LhQm1f/ZENIeJWT+Oo4c2zQ5DAo8fgwJj0KRBiOhMWNW92de/694r7ZDTTgeIFzj
+         MkKOTVUJqHTLJx4ohUbiO77XrcxRMYsf+CsSiLDp7lEYSOhMMQnriAdCw5SDUN9I47iK
+         Fp8/3ii1JCiOEEPd/gVmkqEw4RxjhmIv2mItBOR5wiIdDZPyk2tlWnHIOCW+CSBBDUrn
+         +WvCdKH05GRFnCt+6frOUfK4DlZXFAyfOkJ2Q5ZtMrIcSW3BQyCi+Njg0eXBuXafvPAJ
+         1hFqTNwAcLyo7tMsVwIvdbnmenHbM3NfpV0eE+DlcYRvl1hAmAeA5dZlmW6LAlX2yUON
+         gcWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798173732; x=1798778532;
+        h=content-type:cc:to:subject:message-id:date:references:user-agent
+         :from:in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
+        b=YmZKq4YWaVlb7tsMjBI+gmaFiYF+ci5kQazoxsHCcdanPFrJtOpca6jPFEbrl/TInx
+         AN6VsvISaT8M7jFdqEMAd2OfC/xSHCyFNEZyl6wUyyFZ0u1PREZNltz+I+gJ2WhKRvEH
+         G3KHePXu4+w0jAOEfr6kVcu9VCS9dk9dOSataeTUTKa2AdSToJgPQ3Bd/NDUTwkZIfS9
+         aziAsQ/A/WDZaeBNcKjH3EWrQn9T60VxHwiHyBzSQJIQlpd6e6KLutQ/Dl0Ef1wpj108
+         EfofczR3uatwMdUBvbds+lJ0ndZUJw2HyRnGLRibPS9hMtxF8q8qkxnzijejsae8OAh7
+         cmRQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVRS4LOe72jBYadTjlm9GxnxA9nUVBPm9G5rKBJNmJ52Z5bobVKgL+4WiEHusNha+iOixQ4w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHXwM4nxnCrhMO2iAwx5geFpSc/FQKlselldK3Fixs7pcqv3Rrs
+	IWRfAjg5XQlkIce4tF+t/XX2tLi3FuV/yx8NNs3PW49hbwnPun22gJn4hWJshnU0VVsnGNWMuj0
+	INPt3jCBKV9hdavgBsuO0HWBUghUW/IcMo1o6A/voPg==
+X-Gm-Gg: AZFdTZfNkfJZfJA8E8Ez/xBKbBH6YEV+Vq73pidxQbnswMTqD4BA/K+yL6fhm2LF486
+	9pnVIZNeVTagNIMp3936R19vjHVm5SYC1pd1sW49TNLogNF+LCPxJkbjx+KFrXnmza7uCDXDCn8
+	FJgQOimFYdoh7mMSz8RDq2zfLY05zid4C42x861xpyrT7khmFBg5JpPOWUlphWznBqVEGq4v4lY
+	L7Ef7FxPZU2daywBBtkUXoYVYMlNYf5iIWY5uP5K0ASyoeT+WrPump3EszconGHfiE1ft7Rnvkz
+	VvxvEkpzThFF5w9d2LbR/7f0yDyKXXF0UoDtke7puiONvrCZ7qUKT1TZvLEeNXtcKKnAgH+oY+E
+	mOazBKkF7vUAUaI0DhBWMbWHCulrg4ppT9O/TdSnxrSzPgyDg+BkgXQEsYe4l7F7mHd7S9drPet
+	6J6w==
+X-Received: by 2002:a05:690c:6d84:b0:8b4:cd96:e2e1 with SMTP id
+ 00721157ae682-8b91913da69mr35142037b3.3.1798173732037; Thu, 24 Dec 2026
+ 20:42:12 -0800 (PST)
+Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 24 Dec 2026 23:42:11 -0500
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -49,105 +105,93 @@ List-Subscribe: <mailto:iommu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjhj-exc6.internal.baidu.com (172.31.3.16) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1798169912;
-	bh=D4ua9KMrPG7a9ai17fMFto0x/JXYwkEMIKU0jvWxX/s=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=fxBhY6r6Uro846+Yv20eJiQ7vBTtlzmI/l0ffCdiciIFPndfeuxsLxuwcYSooUJdf
-	 q5yeDhwFJRP/6xlTv8EKS4cVXs030dTIzxXuQuZvPgIMqL5wJzU/SovWPAFuKKJW6y
-	 aHNrRDhbrz55u7giKmnXq0D9U0X4M1ysnn5hDwxLfjDHGoWZorvoqL6A/NfWinwETk
-	 yxPmbdm1UvcluW0qv7orilUSOJfO3hjJgXdYCqC+lJlOMQ8S0YB4G5ZvPlKKq3ngkJ
-	 dRto4voL1j3cCWaeYwXKvH7Ex4dwA/vI9sWUGrF11UBc0+BRsCyjv+h2upVXCNrN7Z
-	 24yyRKl0Y3hQw==
+Mime-Version: 1.0
+In-Reply-To: <20261225112620890x98Udt9o-aXVkltI85Ttz@zte.com.cn>
+X-Original-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+User-Agent: Mozilla Thunderbird
+References: <20261225112620890x98Udt9o-aXVkltI85Ttz@zte.com.cn>
+Date: Thu, 24 Dec 2026 23:42:11 -0500
+X-Gm-Features: Aa3M54rZc9RDLkdB4-zqLsxOVWG4WPk7UmJ2BLqtlU-NEMEK7zzdagqYL1GCaQI
+Message-ID: <CACnXVnc+UYAzmA8BVLh0-yOv_tWiZyVXabMd=uQDBXgQcD=VTg@mail.gmail.com>
+Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
+To: zhang.cheng35@zte.com.cn
+Cc: guoren@kernel.org, robin.murphy@arm.com, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	david.laight.linux@gmail.com, wangruikang@iscas.ac.cn, zong.li@sifive.com, 
+	cuiyunhui@bytedance.com, yuanzhu@bytedance.com, iommu@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	tomasz.jeznach@linux.dev, joro@8bytes.org, will@kernel.org, 
+	zhu.chaomin@sanechips.com.cn, li.hao305@sanechips.com.cn, 
+	wu.yong11@sanechips.com.cn, tan.hu@zte.com.cn, jia.yunxiang@zte.com.cn, 
+	dai.hualiang@zte.com.cn, liu.wenhong35@zte.com.cn, xue.lei1@zte.com.cn, 
+	jin.qi@zte.com.cn, liu.qingtao2@zte.com.cn, ye.zhihao1@zte.com.cn, 
+	lv.yating@zte.com.cn, he.yilin@zte.com.cn, song.yuna@zte.com.cn
+Content-Type: text/plain; charset="UTF-8"
 
-From: Li RongQing <lirongqing@baidu.com>
+Hi Cheng,
 
-A streaming unmap looks up the IO TLB pool twice for the same physical
-address: once in the sync-single-for-cpu step and once again in
-swiotlb_tbl_unmap_single(). With CONFIG_SWIOTLB_DYNAMIC, the
-swiotlb_find_pool() lookup can be expensive: for a device that has
-bounced it takes the RCU read lock and linearly scans the pool lists,
-so an unmap pays that cost twice.
+Thanks for your feedback.
 
-Restructure dma_direct_unmap_phys() so that the sync step keeps only
-the CPU-side cache maintenance, which is factored out into
-dma_direct_sync_phys_for_cpu(), and call swiotlb_tbl_unmap_single()
-without forcing DMA_ATTR_SKIP_CPU_SYNC. Unless that attribute is set,
-__swiotlb_tbl_unmap_single() then copies the data out of the bounce
-buffer for DMA_FROM_DEVICE and DMA_BIDIRECTIONAL mappings before
-releasing the slots, which is exactly what the sync step used to do;
-the sync step no longer looks the pool up at all.
+> Why does the patch remove 64-bit access ? We suggest that adding two 32-bit
+> accesses support as an optional workaround while preserving the existing 64-bit
+> access, rather than removing them.
+>
+The ratified RISC-V IOMMU specification [1] is the authoritative source
+of architectural requirements and should take precedence over any
+subsequent interpretations.
 
-A single unmap therefore performs one pool lookup instead of two,
-whether or not the buffer was bounced, and a bounced unmap makes one
-out-of-line call instead of two. This matches the structure of
-iommu_dma_unmap_phys(), which also relies on swiotlb_tbl_unmap_single()
-for the copy-back.
+Chapter 6 explicitly states:
 
-This continues the lookup reduction started by commit 7296f2301a05
-("swiotlb: reduce swiotlb pool lookups").
+ > Whether an 8-byte access to an IOMMU register is single-copy atomic is
+ > UNSPECIFIED.
 
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
-Diff with v1: drops that lookup and lets swiotlb_tbl_unmap_single() do the pool lookup and bounce copy-back itself. 
+Section 7.1 also explicitly permits software to access 64-bit registers
+using 32-bit accesses. As Ved pointed out in [2], the choice of access
+width belongs to software.
 
- kernel/dma/direct.h | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ From a driver perspective, correctness must take precedence over potential
+performance optimizations. The generic driver should remain correct under
+the minimum guarantees provided by the ratified specification.
 
-diff --git a/kernel/dma/direct.h b/kernel/dma/direct.h
-index a7adadb..76ccfdd 100644
---- a/kernel/dma/direct.h
-+++ b/kernel/dma/direct.h
-@@ -69,19 +69,27 @@ static inline void dma_direct_sync_single_for_device(struct device *dev,
- 	}
- }
- 
--static inline void dma_direct_sync_single_for_cpu(struct device *dev,
--		dma_addr_t addr, size_t size, enum dma_data_direction dir,
--		bool flush)
-+static inline void dma_direct_sync_phys_for_cpu(struct device *dev,
-+						phys_addr_t phys, size_t size,
-+						enum dma_data_direction dir,
-+						bool flush)
- {
--	phys_addr_t paddr = dma_to_phys(dev, addr);
--
- 	if (!dev_is_dma_coherent(dev)) {
--		arch_sync_dma_for_cpu(paddr, size, dir);
-+		arch_sync_dma_for_cpu(phys, size, dir);
- 		if (flush)
- 			arch_sync_dma_flush();
- 		arch_sync_dma_for_cpu_all();
- 	}
-+}
-+
-+static inline void dma_direct_sync_single_for_cpu(struct device *dev,
-+						  dma_addr_t addr, size_t size,
-+						  enum dma_data_direction dir,
-+						  bool flush)
-+{
-+	phys_addr_t paddr = dma_to_phys(dev, addr);
- 
-+	dma_direct_sync_phys_for_cpu(dev, paddr, size, dir, flush);
- 	swiotlb_sync_single_for_cpu(dev, paddr, size, dir);
- }
- 
-@@ -97,9 +105,8 @@ static inline void dma_direct_unmap_phys(struct device *dev, dma_addr_t addr,
- 
- 	phys = dma_to_phys(dev, addr);
- 	if (!(attrs & DMA_ATTR_SKIP_CPU_SYNC))
--		dma_direct_sync_single_for_cpu(dev, addr, size, dir, flush);
-+		dma_direct_sync_phys_for_cpu(dev, phys, size, dir, flush);
- 
--	swiotlb_tbl_unmap_single(dev, phys, size, dir,
--					 attrs | DMA_ATTR_SKIP_CPU_SYNC);
-+	swiotlb_tbl_unmap_single(dev, phys, size, dir, attrs);
- }
- #endif /* _KERNEL_DMA_DIRECT_H */
--- 
-2.9.4
+ > The two 32-bit accesses should be a KCONFIG option or vendor specific
+ > switch. ARM added a workaround for two 32-bit accesses rather than
+ > removing native 64-bit access [3].
 
+The ARM example you referenced addresses a specific hardware erratum.
+
+I would also like to clarify that this patch adopts an access mechanism
+explicitly defined by the ratified specification. I therefore do not
+consider it an erratum workaround.
+
+We have already discussed this extensively in previous review rounds
+[4][5]. In fact, my v1 patch included the Kconfig option you suggested.
+It was subsequently dropped following community feedback in favor of a
+common access mechanism suitable for a generic kernel.
+
+As previously discussed, the affected registers are primarily accessed
+during initialization and configuration, outside performance-critical
+paths.
+
+Given this, what concrete benefit would justify maintaining two separate
+MMIO access paths in the generic driver?
+
+If you have observed any functional or performance regressions with v3,
+please share your comparative test results.
+
+I believe the current approach provides a reasonable compatibility
+baseline for the generic driver. You are certainly welcome to submit a
+follow-up optimization for native 64-bit accesses on top of this
+baseline if there is a measurable benefit on your hardware.
+
+[1] https://docs.riscv.org/reference/iommu/
+[2]
+https://github.com/riscv-non-isa/riscv-iommu/issues/765#issuecomment-4742941894
+[3] https://lore.kernel.org/all/20200715070649.18733-3-tn@semihalf.com/
+[4]
+https://lore.kernel.org/linux-riscv/20260615064855.90316-1-zhangzhanpeng.jasper@bytedance.com/T/
+[5]
+https://lore.kernel.org/linux-riscv/20260713122903.9458-1-zhangzhanpeng.jasper@bytedance.com/T/
+
+Regards,
+Zhanpeng
