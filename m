@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285724;
-	b=y/UxFE7C2Zz9bdkeqJvdlp2YNEMvONwXiQFXTzCkmo7JGJlvcJpA2a3TzKWKDsIZRij1
-	 kurFJU6Tervyw1JlwDauA4PvzqiEx05H9wZNQrqQMrw1GmIHmSkbItjl/6fxnvLevw4/g
-	 2R9YXbd93gA3oJF4jweFXX9e1WMChf6YDhjmcQtSev3zwIfE7B9hkPbeT0O/zOYB443Zn
-	 wHTmsrGzEL7vaHLchlV5+xjuC6bmJxl6CWRbfHJYxZcvrRjk7oHq2ccUZOtS8FW5UuiLc
-	 6UYPLUeg59roZ/TH4JyHKnv0WXz5q2/8es2OLCxuWjyIo9QOlUVYLUsJndP32Rr5N7g==
+	t=1798285725;
+	b=Jc06EjbBI9vVK/WqrwEvjMvqMOyyp0MTkY0fd3G5TSBamfbz9qHjtD2LA3W+RPoyZWFy
+	 Dk48BzBB8Wmes6m2M3SxFoKInj8HrizsJIeWmiBglbKR0/jOHCpCeHHHEnaF64/BK9dw3
+	 k0e2HDaoWL9uBJ6g+AQ2QTvgDlyIXt3fy/qZzU5UV1gAdO5ILT27zPdXxyIG0TphqtqFf
+	 gkpwMHePvvwV03V1HrnKOQ5GPT2dVdctncXiGMYctUh7lj5NivPtV9WbG2A5w3XQTG4rL
+	 wSNSgG0gLD0lOcgnTm0OFMDg/cQcF1VFqJbie5YTa0ra/kTzhjHMWaQm4Ndw0Xec6+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285725;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9bLiV6zBYj+OTARuChuAi0PfMp1Xfl65dAO5H9+Uh9I=;
-	b=S074gWpG896eBP6/voTofHu0/SKue0HLhILSQBmAkv/03a+Urwu0K9qa97ZqvuASoxux
-	 i4P7J4vq5XgHLcJpEf+cgDQjlt11Thhxg2okjWP4XUU5zlR22WhD1iBx6DnEKwKuNcJZg
-	 pFWSNs+W2WxWiVo/DxXJDFSJy76lgpZlVPJm4OWVlmBLsZCxcgPXXqj29YAxMHeqiqR+3
-	 f+61OdqfbxEIz/x6tMJ15/YVHE8X91V3G43IqwKm5ydN+YjWSDzNCeAtrpKsW+wr1uw57
-	 /DPC3Zq8yt2InEglcQekWEx+AeA1jcYcSm3ijyDtAw0Ws64vQiqnKoORc98K4fw2+5w==
+	bh=THM+2eLr7GARccneppagGvGqCRW5BeX8AETmbNpfsTs=;
+	b=EYq8MhGDGiEq2ZRf6IPpdlJtjSYTRpenfH/70fGOljNMY+7GafbtBocWxv6icvd5fiec
+	 UXfRrvSM3LLR6RNTwyKHyC4mEWO06JPsVZM1TcTl1QqjK04G9QusDL1Y3GsJjSbtrHIqJ
+	 eL8eD+eDI/643jwQIink4IdbRRZWtg9gi4yTQVTKzSwWBD0PP2HSQ0mVLjSxoYlB/kHxR
+	 eaOs1UhzoWBWP9/16G5lxvZCxg0uYnweHyH/8iYCEnSAcpyjSs+fEg6ZiFwdBinpbchp2
+	 GEy2VCUOuOzHSykTzO0Y0lHr7jpCOLbSaSxSDIz0toogtlvde+UOMYguvT1A7JZR/vA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bm7QyOFG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="if76d/Oy";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6857A606A322;
-	Sat, 26 Dec 2026 11:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B12A606A333;
+	Sat, 26 Dec 2026 11:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bm7QyOFG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=if76d/Oy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798285724;
-	b=G12ONmk/e/QMDIYEQOVkgvWrqn1XFAPANNDeoVHGQC7litAboTJZPXVKLu9jfxQ3yQ5v
-	 OKa2itilRw3axbICHTPiWkjMYf0gV573ZtPFEXAME23/X190YM9JHJ1of1iGMVr1gQydv
-	 JMwlzcFfc+gzGa6wR38i/3cVgqCfllq+UKtBEAv9Ds7UZgkfwD3Cv1krxUJEUQU3USHYE
-	 iTQ/059ZjqHyiXl7hzpXU5Bmb4WT5/dGiPiulQ52oY/z5YF/fVAmjX7r3lX5SkjMma6FI
-	 JHFmtE0yfHOWN3rQ8AvsijBDf55MTRWk0TaKHuxMiVjeWMnNHnHE7R6g4L8OWcL6K6w==
+	b=P16y0zmzhea5+AekjOybL7ooNvWEkhQxsAiTcDKSU4wrF5bOOtJPds2Buzq+n2di4sPQ
+	 l0xrQF9OSRG6erO2I58uwRXFu0XcepGOkYO85lZtjNCLIsDSkJNxotH/p8MRh87EfuYoq
+	 ueRQaeGpeCj8Wet4Tx1PziA9WPPZeQddLrQJoeUmqVVOkYpXdV9ABHFlUh1valfDCUkbP
+	 Ubj0b6+ft/3XgetWVXHg7KJNW0f2dq3ICUKaFqjW9050t6KlOAUZdOEh7DZGbv5uobJx4
+	 Y9sBg144UR5l4t/hPKxkSFaezICunuobuAOMrb0LyTB+5+NioWjRsEp0tfF3EmB8Tog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798285724;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9bLiV6zBYj+OTARuChuAi0PfMp1Xfl65dAO5H9+Uh9I=;
-	b=c6GYpdke1VVp2ykO9hRVW9dEPYetlIKnVg0KcRRzvi2msnf6go5T8RtxgnWuNL0rryKO
-	 +ImGk5/ndi9fYG4isUFEH1bI7ETAC+H9kl6jvljUOy0az1hIy0VHg4opAVTaEylbGS92f
-	 iYEjR2R+hp/oCBwm4U2AVUaU1pEgDzDR3jA9XVdVJBdPTB6+2ihQM4lDn/3++zdxqletD
-	 K6wan54Yc57tVVJ7Pf04TnjoODNlVhyQ7YjB/6Te3VivFFJjwKve70AltzLfTyLyYak4w
-	 pw0vx0bvvBTfx7TE3xHUZTFHdaVFGzcTkXEVN85ryL5jmLS90xDyoBh2L1vNf7UTfag==
+	bh=THM+2eLr7GARccneppagGvGqCRW5BeX8AETmbNpfsTs=;
+	b=ufl7PFbrYPfQPbRE5TDNKk6paTtq1covfbT6BMHIUGo8jjiDMGD/b8JIVmdcXZtz6Hs8
+	 bTZrrMvrlLrtf4pC5fvRPiEvSYiHvTjN5VJ4RICIUq0JkP+w6vAjbzDBZkti1yDddKh2d
+	 D8EzijWPsciCK+zWllJh47DWhtqvACQBi6N5VzCu4gV0uUyTn/qe9vlmt9pCzqlPte/u0
+	 s8PbRHj21hakzX1bWQJBglsqCdYuL7b78HHMo6z2u9BhxH+t3qGU002sxPYvnKkoYdOcZ
+	 W62JGxttBnOTB/wUJdT5XC1oiJaGFAsJVdjp3CJGwMW9w/wc01zp4JMvIFHqrJqa/kg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE30D1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id F01CE1F000DA;
 	Sat, 26 Dec 2026 11:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798285724;
-	bh=9bLiV6zBYj+OTARuChuAi0PfMp1Xfl65dAO5H9+Uh9I=;
+	bh=THM+2eLr7GARccneppagGvGqCRW5BeX8AETmbNpfsTs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Bm7QyOFGnQgTj2KbZxYyT9AgKXKIOTnFXdRLOkWeEvIdhoLbSKXf9+4lRgaj+gpEz
-	 9KktShk28gxIuXULKvYyJN41U3CmBKbopGLG6qMNfPqaPaU8uDYklE/QluAubaZDif
-	 4jrQFRim8ltXa0oSTduX0+hBh+73APjTiq2FCp4hOKLkuEtlQOSbIyA4eV4gLMFg2a
-	 prlJ/aEXHPMXsNLAJBOVBf0sTnHBx8KK+f49jlm02S4/x8jrs9TKMSx+sg0jEgPwLe
-	 cMYRHqiKbJ/nBbec/UplmdiyQa7GFUA1yzDpyeCSlnXGIq0hcNvHmroQEkegF5Kqym
-	 AWfdzfYw6JAtg==
+	b=if76d/OyC5huqZ7hySj53wpdituBYp5+LJgll0mndBiNxcupESYaTNRJ7dKSyVvVb
+	 0WJcdr9R7EMixl4CHydsLOOIpmKWIrLwBFgNcZ8Rgj9TzqGW71GzUXtU01zTl4vEXV
+	 Xz4CDi07bNcpn+9Dk146WLumzm3LNhQUkEcvbN1hbWqtSyO34J3M6xpvgOcNWxU3Bs
+	 S4p+irEfdj2Fx5ewCTSrqtr48II/efvfdnilfIVnknGlodOht/upjtnRajOZ3MKdsB
+	 IuRceu1mYsNR/4F3+1Wp92+jRjxGNMLd35NPySsc9de+Lz3kYIXpQF4YI/E+PiUZqh
+	 wZff9ZR6ATr9g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35BD457C4E;
+	by lkml.kernel.org (Postfix) with ESMTP id 7613557C51;
 	Sat, 26 Dec 2026 11:48:41 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:48:42 +0000
-Subject: [PATCH 4/5] iommu/exynos: Serialize data->master ownership in
- of_xlate()
+Date: Sat, 26 Dec 2026 11:48:43 +0000
+Subject: [PATCH 5/5] iommu/exynos: Release owner state and clear
+ data->master on remove
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-iommu-exynos-owner-lifetime-v1-4-d55d25fefc95@gmail.com>
+Message-Id: <20261226-iommu-exynos-owner-lifetime-v1-5-d55d25fefc95@gmail.com>
 References: <20261226-iommu-exynos-owner-lifetime-v1-0-d55d25fefc95@gmail.com>
 In-Reply-To: <20261226-iommu-exynos-owner-lifetime-v1-0-d55d25fefc95@gmail.com>
 To: robin.murphy@arm.com, joro@8bytes.org, will@kernel.org, 
@@ -92,11 +92,11 @@ To: robin.murphy@arm.com, joro@8bytes.org, will@kernel.org,
 Cc: iommu@lists.linux.dev, linux-samsung-soc@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285718; l=3434;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285718; l=2903;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=J2sjSIwSWh2V8toR9NbVKDvJbqw8ELVp9wPxUVGBo4E=;
- b=8NyKOk4PlIsMP3AT4TsBcJaN5zXaKQ4sC3sl7fcZwpACpHPS30UrbEAREIX+CzUm7eH8GRH1v
- /yIKV6ZD19pDVXCHDn5VH9NFkaZFuNuzdrbmq80vHhhM317+3DOJLxU
+ bh=7T5BWTKy3XbcOT793IHJsFPnHK31FONkHJVho1fsM3E=;
+ b=zxXRzeOt+Vm6lcbOePr2AxpB5vxfOrPeAU12biV6zPO/0TO2uf59r2XRK5hS+AWIw8AQntt7R
+ sX3Xku8LkEsDXWjIR5pV3//5bmLNXJFvjNxwJ8AX04KU1jAJSVuCSbI
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -107,93 +107,83 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-of_iommu_configure() calls exynos_iommu_of_xlate() under
-iommu_probe_device_lock, whereas iommu_release_device() holds
-group->mutex without iommu_probe_device_lock. Previously,
-exynos_iommu_of_xlate() overwrote data->master without locking or
-checking whether another device already owned the SYSMMU.
+exynos_iommu_release_device() previously called device_link_del()
+directly on data->link (which can be NULL if device_link_add() failed,
+or already freed by device_links_purge() before
+BUS_NOTIFY_REMOVED_DEVICE fires), leaked struct exynos_iommu_owner, and
+left data->master and data->owner_node dangling after dev_iommu_free().
 
-Check data->master under data->lock before allocating owner (returning
--EBUSY if owned by a different device) and re-check when assigning
-data->master and linking data->owner_node (unwinding a newly allocated
-owner on -EBUSY). Also unlink data->owner_node if it is non-empty before
-adding it to owner->controllers; on a multi-SYSMMU -EPROBE_DEFER retry
-after dev_iommu_free() leaks the prior owner without calling
-ops->release_device(), this cleanly detaches data->owner_node from the
-orphaned prior owner instead of corrupting list links.
+With rpm_lock now owned by struct sysmmu_drvdata, fault handling
+guarded against NULL data->master, and data->master updates serialized
+by data->lock:
 
-Known core boundary (not solvable in exynos-iommu.c alone): if
-of_iommu_configure_dev() succeeds for one SYSMMU and then fails for a
-subsequent SYSMMU (e.g. -EPROBE_DEFER), of_iommu_configure() and
-iommu_init_device() free fwspec/dev->iommu without calling
-ops->release_device(), leaving the first controller's owner/data->master
-state attached until a core rollback hook is added in of_iommu.c.
+- Defensively detach any unexpectedly still-attached domain (under
+  normal core ordering iommu_deinit_device() already attaches
+  release_domain before calling ops->release_device()).
+- Replace device_link_del(data->link) with a NULL-checked
+  device_link_remove(dev, data->sysmmu) and clear data->link.
+- Clear data->master and unlink data->owner_node atomically under
+  data->lock when data->master == dev (preventing a race with
+  exynos_iommu_of_xlate() for another device).
+- Clear dev->iommu->priv directly (avoiding dev_iommu_priv_set()'s
+  lockdep_assert_held(&iommu_probe_device_lock), which is not held by
+  __iommu_group_remove_device()) and kfree(owner).
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/iommu/exynos-iommu.c | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+ drivers/iommu/exynos-iommu.c | 38 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 35 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-index 43530da..ad2a959 100644
+index ad2a959..5ee3e10 100644
 --- a/drivers/iommu/exynos-iommu.c
 +++ b/drivers/iommu/exynos-iommu.c
-@@ -1493,6 +1493,8 @@ static int exynos_iommu_of_xlate(struct device *dev,
- 	struct platform_device *sysmmu = of_find_device_by_node(spec->np);
+@@ -1481,10 +1481,42 @@ static struct iommu_device *exynos_iommu_probe_device(struct device *dev)
+ static void exynos_iommu_release_device(struct device *dev)
+ {
  	struct exynos_iommu_owner *owner = dev_iommu_priv_get(dev);
- 	struct sysmmu_drvdata *data, *entry;
+-	struct sysmmu_drvdata *data;
++	struct sysmmu_drvdata *data, *next;
 +	unsigned long flags;
-+	bool new_owner = false;
  
- 	if (!sysmmu)
- 		return -ENODEV;
-@@ -1502,6 +1504,15 @@ static int exynos_iommu_of_xlate(struct device *dev,
- 	if (!data)
- 		return -ENODEV;
- 
-+	spin_lock_irqsave(&data->lock, flags);
-+	if (data->master && data->master != dev) {
-+		dev_err(dev, "SYSMMU %s already owned by %s\n",
-+			dev_name(data->sysmmu), dev_name(data->master));
-+		spin_unlock_irqrestore(&data->lock, flags);
-+		return -EBUSY;
-+	}
-+	spin_unlock_irqrestore(&data->lock, flags);
+-	list_for_each_entry(data, &owner->controllers, owner_node)
+-		device_link_del(data->link);
++	if (!owner)
++		return;
 +
- 	if (!owner) {
- 		owner = kzalloc_obj(*owner);
- 		if (!owner)
-@@ -1510,14 +1521,29 @@ static int exynos_iommu_of_xlate(struct device *dev,
- 		INIT_LIST_HEAD(&owner->controllers);
- 		owner->domain = &exynos_identity_domain;
- 		dev_iommu_priv_set(dev, owner);
-+		new_owner = true;
- 	}
- 
- 	list_for_each_entry(entry, &owner->controllers, owner_node)
- 		if (entry == data)
- 			return 0;
- 
--	list_add_tail(&data->owner_node, &owner->controllers);
-+	spin_lock_irqsave(&data->lock, flags);
-+	if (data->master && data->master != dev) {
-+		dev_err(dev, "SYSMMU %s already owned by %s\n",
-+			dev_name(data->sysmmu), dev_name(data->master));
++	list_for_each_entry_safe(data, next, &owner->controllers, owner_node) {
++		struct exynos_iommu_domain *dom;
++
++		spin_lock_irqsave(&data->lock, flags);
++		dom = data->domain;
 +		spin_unlock_irqrestore(&data->lock, flags);
-+		if (new_owner) {
-+			dev_iommu_priv_set(dev, NULL);
-+			kfree(owner);
++		if (WARN_ON_ONCE(dom))
++			__sysmmu_detach_controller(data, dom);
++
++		if (data->link) {
++			device_link_remove(dev, data->sysmmu);
++			data->link = NULL;
 +		}
-+		return -EBUSY;
++
++		spin_lock_irqsave(&data->lock, flags);
++		if (data->master == dev) {
++			data->master = NULL;
++			list_del_init(&data->owner_node);
++		} else {
++			WARN_ON_ONCE(1);
++		}
++		spin_unlock_irqrestore(&data->lock, flags);
 +	}
- 	data->master = dev;
-+	if (!list_empty(&data->owner_node))
-+		list_del_init(&data->owner_node);
-+	list_add_tail(&data->owner_node, &owner->controllers);
-+	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	return 0;
++
++	/*
++	 * Do not call dev_iommu_priv_set() here: iommu_release_device()
++	 * invokes us under group->mutex without iommu_probe_device_lock.
++	 */
++	dev->iommu->priv = NULL;
++	kfree(owner);
  }
+ 
+ static int exynos_iommu_of_xlate(struct device *dev,
 
 -- 
 2.98.0
