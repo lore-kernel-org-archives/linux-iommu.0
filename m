@@ -1,107 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374753;
-	b=GZ+6BvClGncWtIBh8sFJN91P3/seSQj5Z0PAJrgxx+NdRIecHAkmWqvQqDt/sgoXxBIU
-	 ppnfUVuxfSxtsNO4jfmr+uOEns2B9l4T1hLMDuwMs1JHks+3dm8Zf8X4/6F+cPPY3Xpwv
-	 MClMZMJRQzlLy7IrLbI7M77OyT5Elp6soMlXdww0Tywt/t4Gta5dA7TAqIm/pzQ1No6Do
-	 MivHTjJfTMpws6jg/A4p8WAGNzJkq5rxWTSEPo1Bp5FbBcyEy3vy3afFWfxT55zaM/yC2
-	 IF0jRcYFCjBZTopVd2Ppq0DyWcD5QeeNqhdwOIqu0P2K2rXr+grF+fMlV5EIbW8fdmg==
+	t=1798382586;
+	b=Rqgtj36geqY3oufvB6CtMiyzRoVuPZtMQMrvNVd1a1ARLBryW6+O6O6+ddgqDfWWRE/8
+	 CHlAaL8c3Z7/3xZjLEE9mYcv4pClLoKDaEYkkF4X18i5MoF7IBmG23SjRswE0JIWjXetD
+	 S7W/XAhvT4wvVez2Hhl3b+HMPuVcSFV/1qrA5sxa1leWRtm4HuQqqUutL8XqFzHp0WYRD
+	 12irLeTd24Mb+Z1QgZmMyozyQlpkMaWn6bl2ag3ezi55nxQOngbdyxwze1kLM6yDynsFV
+	 MssPo0PQOxiqB60+yiApHfToHoJebQDqGrUqJaguwSdD4kYr6sVYdiRu7EzNpYm97ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374753;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7AE6sRlh0TNZlPGrh/6apkU++uuRW+dWb4kcAMC/Zgo=;
-	b=GWP3ubzWxHrNxP+wWDYrx8HyHB7qGWALSI8r2WdAH+FXgXrv+WG6KIbs9GYB+hM3NGhq
-	 wNAkxQs2HZT62iahGKCERFgHSBtkyMh/RB4faeCvko2H+u9/uXo9ubwLrYSqMB4kRkRaW
-	 Cr5VW9PWvmCpPcFo7ul29WQI/MmjOUOY1JyR6yGW75i3Vqygi9OgDzz6TXqxeDdrbcRwA
-	 ckXyOs/gHzU9rqpqDBldQUl3KOEwiTTmnTpQhIyDR8blxG4Xa8qicvMo8WzP07xXr3uTA
-	 GjQOEqOpPcc3ZwmbBgmzPfm1B/PUWZDEQSGYrRbxqVNq1sNtnTW19gGiisga/LeoVcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382586;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fYwHp2g5XsixI2hJU+YymN3RVy0LhjYWcB0yiS5IneE=;
+	b=XSC4V2u8TcQF6v5rOnMRbyyI7/tVp0Tnq4RbbJ0Y/6dmvMU6Y4xaU6hnLUWFNyrC+ti5
+	 Ori20SQINvsDZ/d+t4mDz6gVd5Pw6eOhSv3x2y6KIW/S15+l/D05fEGVtDkgylIolHS4u
+	 29cyQbQfPNljDd+VBs1Mr2VM9FD7Iq2/QTmF6w3Y7bgqOocL/ADClrTQkDibET/1FhO+K
+	 Yq9B5D5Vf/jim83iJop+vxVtOIR1IzsPOxTdGDjOR8M5creaqaHn+kNhJ4XW3xg0OOZvx
+	 dExt5itFDOyszqndqRlIClF3BChSMA+9dbO5l5YKQlypWMfLGAlPB0Q9Go1GHhuV6Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRwTRAAi;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ZXMMnzY5;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="q4/Sb4Wj";
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0459C606A31A
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 12:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0459C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64C4606A31A
+	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 14:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRwTRAAi
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso2081234f8f.2
-        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 04:32:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798374751; x=1798979551; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7AE6sRlh0TNZlPGrh/6apkU++uuRW+dWb4kcAMC/Zgo=;
-        b=mRwTRAAiMAmGHIX2dA+1akDXZeK6aS5jpvoLa69XMSjGhD/5MRCJIlWIKs5W9lhrd1
-         Fx9dAM6drcusLHD/etU24PythfGFfPHKinUYKbM6uwcZdJwh46bzGLOIl5HRkYWmXVXm
-         aF8AUolf3vtptSLpHAkT+4a/GCeghJHNCsk9VWrK13/Wh6isDU6vLNM08U1zqlnPsNJI
-         fumpiLs4S8LGuAOZf1hhl63Q3888+PZ8wGj3gpTKdjWgEEboj29hWOHVm3SNeWHueCOy
-         X9k7uEjCSpzF1rms0VWluAQ61caoG9wreTAcQUO/7t2kN7fJol13nsLNM3mVG0NJRfAo
-         kyzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798374751; x=1798979551;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7AE6sRlh0TNZlPGrh/6apkU++uuRW+dWb4kcAMC/Zgo=;
-        b=qyQoLNo74jXVvLyCeSGfnwqjeVA8QfAshDr6eBbhWWYUBpTBMQ73I9SqrJ5zMJO+ES
-         BX8oZJEjdrEUmoRoaRywnmbimURCYDVvRV/PHAJHPJM5ORQXo/w8yThCh50Lkk3FRbif
-         MYbXXwXIdb2dFHqhIwRQVCk+Nwf9aBmIDaooQ4SHrdP3wPcc8B2HswrrEnNvpjRWfjJO
-         TcZeAGDLai4GQbN+VfErkBbmnHbA6gTLZMdbbm325N+dQIdSXCIdPJ2sy+Bcp7iKJ5jO
-         S3mD14tUD4drpdcp7qI9tEPHYsTBR77syJNdVzTT6YrUGDlSy57dF0fQ6GqCx/a0+NCi
-         mx7w==
-X-Forwarded-Encrypted: i=1; AL+hErFNvClZw8x4eWUw6dWevZnfk/NS8cSbxzOHsy2AjuPLqF/n8FaiEQbJS4miw8VUBcvz2BdYpw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHNASEiHp/zMmmvJ039x3aVFrpxxrdjGfX0K6mOxkEPbhG7EuFz
-	G3OYpAsFDEHf4fAjQMeAQprICPbtfuxXNEBsMRskLa5cpEZuyQZp4P2Y
-X-Gm-Gg: AZFdTZffFcxHryvQ2KIN4EPS5P6uaKod45yz9xSNUTCIsI7zdZvBqVf5BFOhCxGoCK9
-	Y/5TGVTLhMr8uZaf7UoVs5FIYASXNfVAX2ZemTeHfgeHdd7Z3VfhDi0sWFm4e5IgPFyopDGtw4D
-	UR44dUd42Dj43p8kY8QZ8YXOcQbwVXCYRFwlLtH4286ps1tTSI1BxG3ZotiZL88mNWGkDxBX7I7
-	DMtfhD6QQHDnZeKcr/3JEMG2Y2eRInPVWSFH9Hh9VJkuUvcyh/v2EEwdK8l/RcMt0hQfDEgUzyu
-	LQO8tfOCjIqYsMiF6eWtknqJ9SLosvDd+lRDgSS5Vtbo7Wd5rkltpWyJB+PktoJ5j1F26vvJ2cL
-	cvUrSH/I36zK7PXxCSFW1pnEOGW5i5s1z2MS5XmGo6mhkhkdm++sxR4jOPJ1DZXt/msGBd+bh0C
-	MKwyrc7cgQ5r3fqkvB0zoKi5ISyvuyGVcIJlOwfI7fYs9IkUrQvbDXrdHmwfAkElP8w4krt1P4c
-	X7yXvFRb7MJ/6M3fPbtPa3EfyO6NnXcKvd7HvCKMltkDw4vwI3uhXYwYGSFu3yAFj03idIWi3c5
-	kSNgkLF9CcQYiAYP8NmhfeLFqnL4HyYQLYAaLv0geTS1joM6IQ9mlJVEJFAmRL8D6iUXJRwCR+c
-	WiiABQqrKmb9nwIHEo33gsRqa4ttM9kuT
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id 5b1f17b1804b1-4bdd16d74d2mr273750055e9.1.1798374751207;
-        Sun, 27 Dec 2026 04:32:31 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm448082705e9.10.2026.12.27.04.32.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:32:30 -0800 (PST)
-Date: Sun, 27 Dec 2026 12:32:28 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: tan.hu@zte.com.cn
-Cc: guoren@kernel.org, alex@ghiti.fr, aou@eecs.berkeley.edu,
- cuiyunhui@bytedance.com, dai.hualiang@zte.com.cn, he.yilin@zte.com.cn,
- iommu@lists.linux.dev, jia.yunxiang@zte.com.cn, jin.qi@zte.com.cn,
- joro@8bytes.org, li.hao305@sanechips.com.cn, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, liu.qingtao2@zte.com.cn,
- liu.wenhong35@zte.com.cn, lv.yating@zte.com.cn, palmer@dabbelt.com,
- pjw@kernel.org, robin.murphy@arm.com, song.yuna@zte.com.cn,
- tomasz.jeznach@linux.dev, wangruikang@iscas.ac.cn, will@kernel.org,
- wu.yong11@sanechips.com.cn, xue.lei1@zte.com.cn, ye.zhihao1@zte.com.cn,
- yuanzhu@bytedance.com, zhang.cheng35@zte.com.cn,
- zhangzhanpeng.jasper@bytedance.com, zhu.chaomin@sanechips.com.cn,
- zong.li@sifive.com
-Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit
- registers
-Message-ID: <20261227123228.03335e23@pumpkin>
-In-Reply-To: <20261226083806.1182153-1-tan.hu@zte.com.cn>
-References: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
-	<20261226083806.1182153-1-tan.hu@zte.com.cn>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ZXMMnzY5;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=q4/Sb4Wj
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798382578; bh=fYwHp2g5XsixI2hJU+YymN3
+	RVy0LhjYWcB0yiS5IneE=; b=ZXMMnzY5EVWPLBrY5RHOaBmX6o+Noz3Z7IoJ7RH3n8GK5M5VqY
+	kmfOy1oLfUObTUQqBqq1z4OreqX6VOvtnbBw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798382578; bh=fYwHp2g5XsixI2hJU+YymN3
+	RVy0LhjYWcB0yiS5IneE=; b=q4/Sb4Wj76trRPknb9NpB/jxrRVobxIpDlazzfuqYGzpcxt8jo
+	2MnbrP7v75luqOprM59PTKKvbmypzHH66gpnHHpUpgi/FnFky56dQCoEyson6JhXr+ipaAB68Gp
+	xxi4QQBXTQO2MvwmhJU5Jc/n3oQw5pXgEoIeeHBMllTZLekwu/x3Y9LvDeItGn/T+jbETo8X4wN
+	Oj2UlUnjp5bsV3RKiQi3MmebaBTCM29Qfa4LjeQbnRabBtz7kjxsWICH395HWLo2X4xfjGmDtdc
+	uOD3KRrfd+1AWn23xAhrVK20qP/dTJF+GbyIghb6fCdjBMsaLyk7vbpN6xlTq9sACsQ==;
+Message-Instance: m=1; h=sha256:BzgnvX7PZF0HXLRWHtE+fVFl1M/dURppxcTG1vGq
+	viA=:WkyLtX7HcUWF6YbTYwk+PfzrX8sSwwUx3dRqmWBsMLs=;
+DKIM2-Signature: i=1; m=1; t=1798382578; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHRzYm9nZW5kQGFscGhhLmZy
+	YW5rZW4uZGU+,PGNhdGFsaW4ubWFyaW5hc0Bhcm0uY29tPg==,PG1hcmsucnV0bGFuZEBhcm0u
+	Y29tPg==,PHJvYmluLm11cnBoeUBhcm0uY29tPg==,PHBhbG1lckBkYWJiZWx0LmNvbT4=,PGFv
+	dUBlZWNzLmJlcmtlbGV5LmVkdT4=,PG1wZUBlbGxlcm1hbi5pZC5hdT4=,PGFsZXhAZ2hpdGku
+	ZnI+,PG5waWdnaW5AZ21haWwuY29tPg==,PHJpdGVzaC5saXN0QGdtYWlsLmNvbT4=,PGNobGVy
+	b3lAa2VybmVsLm9yZz4=,PGRpbmd1eWVuQGtlcm5lbC5vcmc+,PGd1b3JlbkBrZXJuZWwub3Jn
+	Pg==,PHBqd0BrZXJuZWwub3JnPg==,PHZndXB0YUBrZXJuZWwub3JnPg==,PHdpbGxAa2VybmVs
+	Lm9yZz4=,PG1hZGR5QGxpbnV4LmlibS5jb20+,PHNzaGVnZGVAbGludXguaWJtLmNvbT4=,PGxp
+	bnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=,PGxpbnV4LXJpc2N2QGxpc3Rz
+	LmluZnJhZGVhZC5vcmc+,PGxpbnV4LXNucHMtYXJjQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlv
+	bW11QGxpc3RzLmxpbnV4LmRldj4=,PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==,
+	PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PG1vbnN0ckBtb25zdHIuZXU+,PHJvYmluLmNsYXJr
+	QG9zcy5xdWFsY29tbS5jb20+,PHNjaHVzdGVyLnNpbW9uQHNpZW1lbnMtZW5lcmd5LmNvbT4=,
+	PGpyb2VkZWxAc3VzZS5kZT4=,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxp
+	bnV4LWNza3lAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
+	cmc+,PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
+	ed25519-sha256:PiavWT4a7NkQIv3qkX9R5b0qu658EtwQyfpDJV7yS0M8EjPDG6f7xtas0ORX
+	rZz3Jft8eIEbTcJR1fzpiRcIAw==|v2-mldsa44-20261206:mldsa44:5ANA30n6cx7VW8Ky
+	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|v2-rsa-20261206:rsa-sha256:
+	TlDUPv0epS34EVaW3m1zqe01lsBmN/VJgDC+VYGVTX1AizIeZPrlcVlvt/+xvoHnRl2hlWXz
+	/3W8W1YEGsUQobZrpaGc6VsSTLcdy98SqoNRRD1IvJO9vb/5DqIjPtaUkmkNeJzgNRjn8J38
+	Y9cTUi2gV20MdlRCYBHBqCkgckB2Oajd3+uyzOX5lvEFNU7VgcH7XhnHUyIYGBbd0aUej4Xv
+	4bcOwAikC+URL9PhJAxzT0tEGf7A2G9E4b0mKw6/mIG78FY2dktrbjgYFPfkb4S+PxXjQbRu
+	pbfB3OcPDFrn1dR7zO+jOskLycpS066UTJk0vwZkSdG163l6d/QphA==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Date: Sun, 27 Dec 2026 17:42:52 +0300
+Subject: [PATCH 3/3] iommu/qcom: Group devices that share context banks
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -111,44 +130,160 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-3-43b3a124f7bd@mainlining.org>
+References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+To: Vineet Gupta <vgupta@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Guo Ren <guoren@kernel.org>, 
+ Michal Simek <monstr@monstr.eu>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Dinh Nguyen <dinguyen@kernel.org>, 
+ Simon Schuster <schuster.simon@siemens-energy.com>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
+Cc: linux-snps-arc@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ Nickolay Goppen <setotau@mainlining.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=4236;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=WkyLtX7HcUWF6YbTYwk+PfzrX8sSwwUx3dRqmWBsMLs=;
+ b=uhYM+VnfgY+fS77KzSE9KRSb83LihU7dwURcChWYXn7r2xrRLvJ6bSXdgn8WzLwyeqPCkQUrv
+ H8WmybCnomnC9PwvPFfbTLJwhvMWpF9l/32nXQI+atNZ9L1ggokcbVq
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-On Sat, 26 Dec 2026 16:37:21 +0800
-tan.hu@zte.com.cn wrote:
+generic_device_group() would give every device its own group, and
+thus its own default domain.  That is wrong when two masters are
+routed through the same context bank: the page-table base register
+and ASID are per-context-bank, so the last domain attached would
+overwrite the other's, and every DMA mapping made through the
+overwritten domain would fault as a translation error.
 
-> Therefore, from a compatibility perspective, I think that on a 64-bit har=
-t, the driver should=20
-> access registers using 8-byte accesses by default to avoid relying on the=
- correctness of the=20
-> hardware=E2=80=99s semantics for two 4-byte accesses.
+This happens with IPA v2.x, where the IPA core and its BAM DMA
+controller share a stream ID (e.g. 0x18 on msm8953): the BAM
+controller fetches descriptors from memory allocated through the
+IPA device's domain, and the IPA core walks buffers mapped through
+the same domain.  They must therefore end up in one group and one
+domain, exactly like devices sharing a stream ID under arm-smmu's
+arm_smmu_device_group().
 
-I don't think there will be very much difference between the hardware split=
-ting
-a 64-bit access into two 32-bit ones and the software generating such acces=
-ses
-in the first place.
+Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 58 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 57 insertions(+), 1 deletion(-)
 
-But I don't remember anything in this thread that says that the hardware
-doesn't have to support 64-bit accesses.
-That doesn't mean there aren't broken implementations...
-So always using 64-bit accesses is probably best.
-They are likely to be considerably faster than doing two 32-bit accesses
-in software for all sorts of reasons.
-You also don't have to worry about the cpu changing the order of the two
-32-bit accesses (which the cpu may be allowed to do).
+diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+index 7ecbf659c626..ed4bdcb65c01 100644
+--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+@@ -52,6 +52,8 @@ struct qcom_iommu_dev {
+ 	void __iomem		*local_base;
+ 	u32			 sec_id;
+ 	u8			 max_asid;
++	/* Protects the per-context-bank group assignments */
++	struct mutex		 group_mutex;
+ 	struct qcom_iommu_ctx	*ctxs[];   /* indexed by asid */
+ };
+ 
+@@ -62,6 +64,11 @@ struct qcom_iommu_ctx {
+ 	bool			 secured_ctx;
+ 	u8			 asid;      /* asid and ctx bank # are 1:1 */
+ 	struct iommu_domain	*domain;
++	/*
++	 * Group of the device(s) claiming this context bank, set by
++	 * qcom_iommu_device_group(); see the comment there.
++	 */
++	struct iommu_group	*group;
+ };
+ 
+ struct qcom_iommu_domain {
+@@ -613,13 +620,61 @@ static int qcom_iommu_of_xlate(struct device *dev,
+ 	return iommu_fwspec_add_ids(dev, &asid, 1);
+ }
+ 
++/*
++ * The first device to claim a context bank creates the group and
++ * records it in ctx->group; later devices claiming the same ASID get
++ * that group back.  A device whose streams span two already-grouped
++ * context banks is rejected, as in arm-smmu.
++ */
++static struct iommu_group *qcom_iommu_device_group(struct device *dev)
++{
++	struct qcom_iommu_dev *qcom_iommu = dev_iommu_priv_get(dev);
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	struct iommu_group *group = NULL;
++	struct qcom_iommu_ctx *ctx;
++	unsigned int i;
++
++	if (!qcom_iommu || !fwspec)
++		return ERR_PTR(-ENODEV);
++
++	mutex_lock(&qcom_iommu->group_mutex);
++
++	for (i = 0; i < fwspec->num_ids; i++) {
++		ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (group && ctx->group && group != ctx->group) {
++			/* The device spans multiple existing groups */
++			mutex_unlock(&qcom_iommu->group_mutex);
++			return ERR_PTR(-EINVAL);
++		}
++
++		group = ctx->group;
++	}
++
++	if (group) {
++		mutex_unlock(&qcom_iommu->group_mutex);
++		return iommu_group_ref_get(group);
++	}
++
++	group = generic_device_group(dev);
++
++	/* Remember the group for devices claiming these context banks */
++	if (!IS_ERR(group)) {
++		for (i = 0; i < fwspec->num_ids; i++)
++			qcom_iommu->ctxs[fwspec->ids[i]]->group = group;
++	}
++
++	mutex_unlock(&qcom_iommu->group_mutex);
++	return group;
++}
++
+ static const struct iommu_ops qcom_iommu_ops = {
+ 	.identity_domain = &qcom_iommu_identity_domain,
+ 	.capable	= qcom_iommu_capable,
+ 	.domain_alloc_paging = qcom_iommu_domain_alloc_paging,
+ 	.probe_device	= qcom_iommu_probe_device,
+ 	.def_domain_type = qcom_iommu_def_domain_type,
+-	.device_group	= generic_device_group,
++	.device_group	= qcom_iommu_device_group,
+ 	.of_xlate	= qcom_iommu_of_xlate,
+ 	.default_domain_ops = &(const struct iommu_domain_ops) {
+ 		.attach_dev	= qcom_iommu_attach_dev,
+@@ -818,6 +873,7 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 	qcom_iommu->max_asid = max_asid;
+ 	qcom_iommu->dev = dev;
++	mutex_init(&qcom_iommu->group_mutex);
+ 
+ 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+ 	if (res) {
 
-I'd imagine that a most of the write accesses are actually done under a dri=
-ver
-lock and when code logic stops the value of the physical register mattering.
-
-I'd guess the main issue is reading counters where there might be a carry
-into the high 32-bits between the two reads.
-There are all sorts of schemes for getting a value for the counter that
-happened between when you started reading it and when you finish.
-If the hardware splits the 64-bit cycle you can assume that if the low
-32-bits are larger than some value (which might be 0) the value is correct.
-
-David
-
+-- 
+2.98.0
 
