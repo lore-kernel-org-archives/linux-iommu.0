@@ -1,111 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360296;
-	b=tGn4FhOM8yBo/66MtmXnwOiZDTjeLNUoo7ZbyOC55qNj5GJHQhF6g8YG+ZJmGX76HEfe
-	 gTxzJ2v/2PSjoRdOxlXExQ6nJ9+d3XProM8eMhmZ6TWjg8ICK9s2L/36WhlF0JwKOwe5N
-	 LrLBuGXXPBsfvkVJ7GHDc4LeKs9tn9QTeqRi0BZvX7lsSMEZOLjdRtglAByp1PkvkozNr
-	 vXEv9STP5+PmavzDDFDozddPvbNIrzdHJ4T6nTWDHAW4Mae331BvvP6JYg0jOzSg6VYcV
-	 ohkd6nmTJ54O5n6pzS3ngdDBkWYh3KnbpJH0tUVz4972jE0La2LjUJaxtH0ajB7o6Zw==
+	t=1798360307;
+	b=a1+FyL27B05ZbE8MjDZTaW1mzqgPyWR9i5fzdqovbDFqd4RFa5xt8Vtd4B6sQ5lyTMSs
+	 E4kRq4jNDkDP6HkBC2ZSo14T7ETFVRo6NfNy/FL8n0H6rmKtsg95R0paym8cr6J1v965m
+	 3HpDWvLrj4Gg7XZiKmLCvecLTnsN2VHuUzrAvzi+mGcqejoKZKzXrElpn6FykvwuFTFlA
+	 PA5PcOGUAlNinxCCSx32JBor1erhJZQwDxizvJZ2u1NLpgjK3USVfmbSaQ0gz8A4H72Sz
+	 Au9RJkhSslD8WfmteJno1p7K1BZSFbV2sC2eNSmzaG8rAvMf9kGEXb+ZERoHzuVYC/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798360307;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=KH1jSmKQvAZX0br9XjgZKwzUQ2TqNcGrt7xB+shV6lo=;
-	b=pyWQO4btf6KzbWiBhYxmCvubrkGeCLPXOQa2SYO1nWVWGhECdHpDskWktUe2D7GrYRtB
-	 rjtb3/ZgW2Lao/lQifyOEoeZj3uTi1hhWyGk1+iiKbKsD8sbYPkLW6DRqB0Tu4/MXEdK9
-	 2OivjfHe6bZQXRMGRlOl5gKwfMG+AuvILDM9JQhTJdUgm8W9llHPfebfOGH1bLhQii7+z
-	 A5qGULCap5rGlIVZvJBkRlTOBYT4LdSRZVkqjF6N//dDBVItz3pjEAt7GZ1GhY1Ax/Suc
-	 Qdbc986eQP5lVj0L4bp4RcL8j+WPlh5jjgSfnpiXbYorfA9i+vqweegm5dMF5c+aH9g==
+	bh=frQrnIcf5EERAEyz7OFgPyGloSTNSZ+cbKDSTlGmfY0=;
+	b=EFVlpSBB6Z7Wzg8/gkLpoanWncTSZaolyVESrlRwYLotqRvSY4/CK3HU5hs2vFFwlDXd
+	 Q43VdkHPLuctTpLSO2YzEcvEijgXJZW1EiclpbDdZEmXo7azwKx2/DbDQ2SH92L8WFIXY
+	 N6AtVPHZogPNLrsTeHLM+Cyner65K4hHsH85rxxATnFrv7wr8HrBjprZkjeg9BY0iL1x1
+	 Aqbui2I9uMzoK5Nd+cs7ZjkIcqhPx6+u1KskppIUBWLWy3ECwRLQDDJKiRoznApDAsiVj
+	 YILdiVcY2mkhtUdj+ZZCoM0jpod9yp5ZfiADZLpougrG2rLixOu4LUKIVHpPJ3XSDDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fzi02Hg9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ktMJva9g;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g3DGWQbr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iSUlxMq0;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA41606A31F
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA41606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FD8606A323
+	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21FD8606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fzi02Hg9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ktMJva9g
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR7wGEB1815096
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:34 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g3DGWQbr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iSUlxMq0
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR7vOEP219217
+	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=KH1jSmKQvAZX0br9XjgZKw
-	zUQ2TqNcGrt7xB+shV6lo=; b=Fzi02Hg9LBtkKF0XdvlYLfOSb0Y6kZo5sYskbY
-	xiDG8heprLCYBppZSfo1bjozB2zJzYi57hrkAkYiFfE1OQRk2wYEbJ8DVPI53AdG
-	7RzEsKy1NRw97U1dWdYWqMMHOh5HnTgYPFloiBSCYKn3hzVzhZSnbU4o7dYgDN5x
-	3fdabNpXP3MiSSAZh1Y3j6y428DbrxWCdWAWPsDazsTgP+59ikJ08v1fxg+c5vjQ
-	GXqnun33DJDtvjEmFyN+urjrTM/rruwcld0rPxR5UOo/1+FmoUkBgVk3iK8fACth
-	esAW4FKpyiM03UjMItScuHNxDJvhJYs56LCJAaHK2XfvZOcA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt2xp2d0r-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	frQrnIcf5EERAEyz7OFgPyGloSTNSZ+cbKDSTlGmfY0=; b=g3DGWQbrdPLxI7vH
+	Kw5MQzddTDq29NhZVWo8zQFGbXFa01XcgSS3GI/mPya8ARiYhPejcAC5iG0eA/YO
+	EnGSu3SIQJXuHbnI9+wuarGLNnJEpiaNHDLg84Hh6p77IunMIquR7Y+kdUALR6Xr
+	e/u8BkzZECPYsjzWWHl1s5tqhqTfM0ZR6rW73BwCjlbYZ62VyC2Yxf5sUW9IsxkF
+	ZGLUqiGeO3oYIfrs4dpnjRxW9FBqm4QnlvhImErBwTdYEu26y9szU8B2iA9wfMQG
+	auKXG/VMYTmRi3di5gKZGgYq7gEjWcY7UJ+UK1wbFZLYN1XXoZUiW44ow3nR3KWC
+	DYtuNQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4hrj92k-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:34 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95306fbeb58so227144085a.0
-        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 00:31:34 -0800 (PST)
+	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:46 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9531f865af0so837378585a.2
+        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 00:31:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798360294; x=1798965094; darn=lists.linux.dev;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KH1jSmKQvAZX0br9XjgZKwzUQ2TqNcGrt7xB+shV6lo=;
-        b=ktMJva9g5OO1z/aZyIr+6THj/wQyJfYsb1Z72oDn8sxnxuN4HjbNs0TAKqXOqSxecp
-         on5HPmseAZDlpHG1FdGfJYWss+8woBojSaljVELKJv2FcckVWSH5wrq2Un3YMSdCPSV6
-         6XAis5eW/O+eJ7zPdipfDuykNYwwfHwRUUtp4QsKM2WDJYEdGBOki2jxPmoiiXidVLoJ
-         +b8loBPb/KQQjNCaK+gDA0rEBwi+ELcZ+3ybPfK85OP7wxnPWsbuoDJN6l4+XVFkombn
-         84a/TKOqjhMX70AxLTR5aFug+jKOYdwjzwNfsetpilzjlcSXXaH46evpPZuaaoEhbWiZ
-         KHpA==
+        d=oss.qualcomm.com; s=google; t=1798360305; x=1798965105; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=frQrnIcf5EERAEyz7OFgPyGloSTNSZ+cbKDSTlGmfY0=;
+        b=iSUlxMq0pyFvY0cFpV9CNIt5Aimp1HOMTQxYGU3xLpZc9/b0h0Ba69W7hrdqQBxCcz
+         pm46sYabk1RqHWmvK6OMhlENfZqjxa6LELlNZV7k5ojWdn+2/w6UIAYrhtHadha7wDPv
+         s/upXsN7YH7yzcmUV7ckQqeBXxqJB0Di5A6WV26z9VICPApIcT5V9yn+uNNUGys9nT6g
+         fUsQt45nv4a6uE9TByPo9iXSFPXOq5Hv0nd240b6+jvJvdSChWml/D30SwpC1Fk5240P
+         7PyfRvtZ83ii284R6VUjTxGXy7OFNfoYknyzqzANV8ipoIxljBnT50Y4/AuohK7Vd7GW
+         kMuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798360294; x=1798965094;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KH1jSmKQvAZX0br9XjgZKwzUQ2TqNcGrt7xB+shV6lo=;
-        b=bkad3SQWYeJ23IYyHQfT3NvYL//bnF6qDH6CFL/S0g6xhGedBUD6vrKTCrvn00NUma
-         nvFVZo0ZpEitUXamWWiXyiPlIeyeiQt202nas0iaEHFaDMxT4eXtPvoVpFlhDZV7MTnI
-         xKNMHAApU5KsJsEi59vjwoZfpgaAIg1Em+jyobs6jx+emD99PGV5gffs7bOk7AW33HHa
-         01LrD0OTY5oYn1mocGE1gQsaOFQjRJ5h8IagROiZYxbFmrVHvpRO7++dOFf/KOnElly6
-         x3ftHuPXJj26H4sW5yYKKJ+JP8qj1SmA0U2rUTW8aZkDbbf5xJWRoHJzUf+CFLmNpyKz
-         3grg==
-X-Forwarded-Encrypted: i=1; AL+hErHURFGvDA65MiPpOn4dQ+AtS7C36/XSjA0LqwusccGH0RWxlqXXJ1e72Ns1N8m39B06e4s0zw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEeM/R3+K2228feugx+7WM2UJQgw0d9JKP2kBbE+ihl+gu+YvM6
-	urbbPbiQN6vxiBs/fg9u7cgCGXlZl1vbc4nn3iIYwSeZrLrZ2BgcAj92BvLS+KE+Roc74IO87Jm
-	1cd+GJl95e9iYfIRKbdEQXl8NzmBZ429pv7bDi8zu3G8FBWkGq0Rkd9USLg==
-X-Gm-Gg: AZFdTZcd3QffDfzXFib0OrQm1Xx69EPUTbx1w86YsYaJoIDsFD/F0RrEpXFOH+00n0L
-	FAR7HmL57gXxr8++0QOz+IhBaY2X9/EzCg/c6cCHiUJZ5M/NDvGR7obWiU6/GHVLxLJ8Yl+ex2J
-	3Df2Oh/mzXkPoX9Z/6VXWnOsZ4E0c9J0EbqvKUlWh8lV1LmJXQacN06AXMPCqn49+pLo9EXldpA
-	krIN8rMU88aTxnUILe/Obti/qPhquxti1pb5dYRqG2YVcL7XjF0/8ksjIsq8+5KqWjj24CeCrkc
-	M1SRbQPzxCISnPRkKACm1RfASnrrPkQHvqVkvPfhZNS2zak5M5s8NwbzcvOTviLXKk+bIPdwFpK
-	HQbTHXlHAd5WqFeEoiVWMGSQbzC4XDXnruvZmLs3BOqdrtbcUKasC2rpEQO68BM4DZ0e3HM4X6d
-	qE0dKkrPPAeCq+6Ye2R04s692GIHvfIMa/jZsrB11FAiGx6SczPKTT/zkc3eGgbXTZ0nMLA0WX
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id af79cd13be357-9562c0043f2mr3137629985a.81.1798360293790;
-        Sun, 27 Dec 2026 00:31:33 -0800 (PST)
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id af79cd13be357-9562c0043f2mr3137627485a.81.1798360293363;
-        Sun, 27 Dec 2026 00:31:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798360305; x=1798965105;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=frQrnIcf5EERAEyz7OFgPyGloSTNSZ+cbKDSTlGmfY0=;
+        b=OzjYaP4bwq9Ejm6ENAMfk0+fz+3c3oJnfuE/38XjMvzDs/s90YJCnEcNtygBX34B6Z
+         DXCu1Ikki5eLgP5VZlrx8Od4xiZyF7pgqIrcwA1G4Vf2nqUOZBqRScUUdN9F6HQ3CZnM
+         T/qNET49TFOmyqc8Qz0wyhKABoDhe35iLUrtpc/PT5rqebv7/EAxP18GotyLr+1yvxRn
+         9ZCNjGnt6HVyTC0Y9M9aQR6PG9KeDJqxx/axXVfGzJeo2Sk4uh781aEmt80azHDUwUi5
+         6GRfQfBmkMRIZa8Ws3TmSUt5xyVQavb7ho+4QOnZsbbjkcLZA+qSltEKOz5hJXVy5bLK
+         wzrQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2NNQpZySFBdi0AQCW5bLOTMMbQlodND6xrbVpr3JeRF/w+3xnxODh5ioLph8NPCvyuXsrnQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGOP3Ja4rGK8nkzDzpOwKrIYgbhYDIkKwz4EjJznWmUTxuo/ohZ
+	w8VUH1u/eh7f5SbJuSl/gIixt7VY/OnDWJGGJBpDBP22heHlslsLzxa+g8ysigeRLq/n1HO2Q/e
+	IEHBhFo4iCSrjO6VEVYz/Y8z7DCA9Ndf3cNHGEE7008qBNejZ564MgIT49A==
+X-Gm-Gg: AZFdTZfOD+BYFhC6a5oTqkjFwnWdrKVZU0YVE0M59B+Z4Xrj0MXaO74dxGq7AwT2ydL
+	lN9HEugqO1F68xSaFOxONgIlKBpfUfX4kVCYRwIGS4mgxNKfJ2ov5UDf4jCrMh2/BESsfmJR9iR
+	cz3b2ZF7+WiFW+UjK8RA2S9QeHVNqonQ2kdPB2ONFixlnSB1LPjEBpIWO9jf6flHAplpSKINY9P
+	HrhJOuZ354k7I31xc5NIlABBwQJDOxlY/jnznYF/e0PkV7edFIw4xUTfw+/CkNfZ/GDUzL8gw6y
+	AkzAOmSKa5VMMupwDLSFEDkt6oNkiMvf3KwUS9oufnNfMJ9UQKej+Ft9Evm1cDeI+domHo3CWEP
+	qzNjLRVSiMk8TonUY9SQfZeMn41fvYosd4aFfz5WMLjIkyxCWdPJfc4gO8D9gMl9rhu2WhXJwm9
+	TgOr3wVAv693bJEO+8PSdZuPx1qLuDUXGWRbS6GsfrqdKRuJV+d3okXuzFtDJ9rC+XPaOUMvEF
+X-Received: by 2002:a05:620a:7101:b0:94f:9842:1cf8 with SMTP id af79cd13be357-95627d161bdmr2767900385a.11.1798360304947;
+        Sun, 27 Dec 2026 00:31:44 -0800 (PST)
+X-Received: by 2002:a05:620a:7101:b0:94f:9842:1cf8 with SMTP id af79cd13be357-95627d161bdmr2767898285a.11.1798360304499;
+        Sun, 27 Dec 2026 00:31:44 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm10231521fa.23.2026.12.27.00.31.29
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm10231521fa.23.2026.12.27.00.31.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 00:31:30 -0800 (PST)
+        Sun, 27 Dec 2026 00:31:34 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: [PATCH v3 0/5] Fix the SLPI fastrpc sessions on SDM845 and SM8150
-Date: Sun, 27 Dec 2026 10:31:18 +0200
-Message-Id: <20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com>
+Date: Sun, 27 Dec 2026 10:31:19 +0200
+Subject: [PATCH v3 1/5] iommu/arm-smmu-qcom: Offset the SLPI IOVAs on
+ SDM845 and SM8150
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -117,12 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANbMMGsC/23Py27CMBAF0F+JvK5RPH6lrPofFQs/xsUVIeBJI
- irEv9cmm1ZiY+lK12dm7oywZCS27+6s4JopT+ca5FvHwtGdv5DnWDODHowA0XOK46A0p9Mlc+G
- UgaS9TQis/rgUTPn21D4PW6bFf2OYG9Eax0zzVH6e41bReq/lVfCee9Ob3jtv5OA+JqLddXGnM
- I3jrj6sDVjhL2H/E1CJJILEBGCtfH9BPLYlC16Xevm8bc68I+StlOd9ZxX4oH2FBEQV3GAiyqh
- 0ClIqawchJcSoVcUev1liXedOAQAA
-X-Change-ID: 20261210-sdm845-slpi-1a462f5b7fe2
+Message-Id: <20261227-sdm845-slpi-v3-1-7c8e1e575302@oss.qualcomm.com>
+References: <20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com>
+In-Reply-To: <20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
         Robin Murphy <robin.murphy@arm.com>,
         "Joerg Roedel (AMD)" <joro@8bytes.org>,
@@ -137,125 +136,287 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
 Cc: Srinivas Kandagatla <srini@kernel.org>,
         Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
         linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3798;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10230;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=alPD0FecJVSKxh06Iu5cN1eb8QNTr8pOSuKvgLFJ2Rs=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMMzZvBYeKiM5+6ixnezCbURti2HUuxQC21kKR
- fG9SR5wtc+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazDM2QAKCRCLPIo+Aiko
- 1Q+9B/96TYxXBazcRqIUckWxs8ZguI1z53HD36elZamMK/r0ttqvab1qgsItP0Hsu5k971vUKl/
- 7MqmSwCP9zVJMrgdAUnNFTZIje3ukDyiuFAVMOKtLjhYrF0ro8/gfZWn/svdzY0VM/GwYtrLWKH
- +J2pslLGwb+fLE5luuQTELcTcrwO9zYPM6hv0kfB6s19KLjSM7YFyvHlIrtfnqgw6f5prvlpRv+
- xgMt1DL1kPY99k7BEb60jnZAtBMvj/EE1BWjV7XX5Jtyj36XBTLi+HkaUbC9n9557HsZwmbWabK
- PE78RfsBH/wWWqmRtfTBd+Qt7XsM9uN+2hGdqiyPZ9P+hNtd
+ bh=eaot4tE+iChRMjLMsryfeupg9rNp9LNMVPej9F44hoY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMMzdEP3G/MmfnuYlb4rT3RgpjzgsDt0wUu2vt
+ +9vLfh+et6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazDM3QAKCRCLPIo+Aiko
+ 1biqB/wNY8lIKsfv/6iTYQKYZr2KnYlc7cc7VldleDXZN/HpZUdaIDvQdvka+2UTkxy9eyuj6XJ
+ G3UTXq2/ujo9JlAORocCm9f2ceBivjmEH0SVl4m/dWaNCfAjO0Mtha8fHCnmKAXmrNx5RVi0KCj
+ LBHON2t0YQj8yDMr1fqnMTcDmsKIDsNcarQDTHL11c726bY45PZoM7Glnni0lKbPPxkONWTWA70
+ sDcE4TRNwwJIitxuJydH7j6whPqQvBSOWEpHPwNfqMKgNvO4bYO7D7vbfWkGpjqMN8H4+zGbNO3
+ VT8u34ln1MdCEYV6DtFFrdEE8hTVqnpTYlSO+g5sQ4RW5LXH
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-ORIG-GUID: 0xwXoLgsvkmeyklqZM-OAUIYstXMasNB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfX+4W8pN3kP/mG
- nq7ktAOFKs+guCH99r4u9JU4jrVnFxV0rGyRfuhqPs/njo1hWd4wXipziQMiyfweVHaR8dbU6qW
- pW4baV4E/HF/DRVbPuoJDuI42cvwlTDvJvu+6CqK9RZkeZ+us3xFzLYdJ2RhbfVoHc5Iha0d0J+
- qoURxXjHykzHT931gjxRcP5qmoApz0mTwQUW59KUnsIEsz7zgC7HlrwX9hpLfLlEMiuj+Kg3HKM
- SDJO19jih/knn/LCRXIChC5HM+DRuTlOHbN/X9yi4UVXQhId0/kUMa8EPDfzKyq5QUsrct2OHVs
- LQebHyxx/rD3kc+9QNm83Zgk65iINPD87sqcaqJO9t9zkSpOUmoIvKrah50IroRuSaniOY29zsu
- r/bRNvW8XRqq1qWE73vhd6FcmFt1cDDxqKRUzNAUM9X/yk9bDUdDC3+TsfbZYg4TZ0RyBRtRgeH
- 7bhVTXvKX99NhzP+J5A==
-X-Proofpoint-GUID: 0xwXoLgsvkmeyklqZM-OAUIYstXMasNB
-X-Authority-Analysis: v=2.4 cv=CrEq4X4D c=1 sm=1 tr=0 ts=6b30cce6 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b30ccf2 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=bC-a23v3AAAA:8
- a=EUspDBNiAAAA:8 a=hVsSW4xiX6f57oF3qx0A:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfXwTnr6jzVTDKg
- X6vRxLWaPlJyIfg10YDtpOgK4urFkBbhpTcwkMNREr0g43/Yxn2fylob8JYKNiEeM3bTmP9naem
- w7ZXTsWSeQmK5nfGKxFMCOCVZqGF62k=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=LB4dQSuzGSOjdfggkLcA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: dhl_01UATp1PKLcdVjuOESrrVeePmbsY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfX2a5u+R2eG3wO
+ FE1GOat0IqAfj+hProkkShb4NjEb8UJdxC5A1CruS3Ck+Uz5cGgLql91Cwu7+zo0iW001rXYISe
+ KgnGuorkMDPD5uKF98sy1XArQAfOpa0=
+X-Proofpoint-ORIG-GUID: dhl_01UATp1PKLcdVjuOESrrVeePmbsY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfXyrXfq1jCIw1S
+ QKFScBekX6bjT8JxsxVawFXIiMi0zCKthU7yBZY+Vm02rUqb7sPNSdrVLC7L0tfbCta/aJme4Lx
+ aJI23uIQg81a5M7TTLAt0bfhjcGk1hoOkMfIoAQ3hFH5ylrTSTptEYtY9eeHoRkok4fUOB5a8fe
+ rpMV/OlE1N67tv1xU3AMQ0+WGyJo2ZfUrq7n01cChAFSXplVlm4BM1iiUH8b0afva+LFRZxdbT1
+ TgylEPxJDvH968QvkTq9XPXPxzGQNNP6dMpBa8h8pyLTdbV9c/WYVs05ZwsPt/Kge8kr1J6DTsZ
+ O2rrywaVeaKtPRc83hul5QmnEAu8bMFazIUwsUZYwTUoVRMRXeVCzE+KJrtb6aErTADfeeoEtID
+ 3VtRmS+MdYIvBBkIUsdL1YKV/z9qiWeOrTfF2UTkG9IhRRQL6kQ7or4zyQdJw5PLOYekAPYNvHd
+ wBcFm0lbY18OTM4X+UQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-27_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 clxscore=1015 malwarescore=0
- spamscore=0 bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 spamscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270033
 
-On SDM845 the SLPI fastrpc node describes a single session with ID 0
-and no iommus, so the SLPI reaches memory on its default stream 0x7a0.
-That stream belongs to the hypervisor and only maps memory assigned to
-SSC_Q6. Any buffer outside the fastrpc reserved pool is a fatal SMMU
-fault, and the SoC resets as soon as the sensors stack passes it an
-ordinary buffer (e.g. on RB3).
+On SDM845 and SM8150 the SLPI picks the SMMU stream of a fastrpc session
+from address bits 32-33, like the other DSPs, but unlike them it doesn't
+strip those bits from the address it emits. The fastrpc driver maps the
+session buffers below 4G and hands them to the DSP with the session ID
+in bits 32 and up, so the SMMU looks them up at an address that has no
+mapping, and every access from a translated SLPI session faults.
 
-The SLPI does have per-session streams 0x7a1-0x7a3, selected by the
-session ID in address bits 32-33, like on later SoCs. Unlike the other
-DSPs it does not strip those bits, so the SMMU sees them as part of the
-IOVA. SM8150 has the same problem. Its compute banks are already in
-the upstream DT, so every translated SLPI session faults there. Patch 1
-makes the SMMU driver offset the mappings of those streams, patch 2
-describes the SDM845 compute banks.
+Give the domains of those streams an IOVA offset matching the bits the
+SLPI leaves in place, and apply it whenever the page tables are used.
+The DMA API keeps allocating ordinary IOVAs, while the mappings land at
+the addresses the SLPI actually emits. The offset comes from a new
+implementation hook, set when the domain is initialised, and a device
+needing a different offset can't attach to the domain.
 
-SC8180X is derived from SM8150 and uses the same SLPI streams. Patches
-3-5 add the SC8180X SLPI in order to be able to validate whether SC8180X
-follows the SM8150 issue or not. It doesn't: on Primus the SLPI works
-without the offset and faults with it, so SC8180X is left out of
-patch 1.
+The offset comes from the session bits of the stream ID, so the SLPI
+firmware stream (0x7a0 on SDM845, 0x5a0 on SM8150) gets none: if it is
+ever managed by Linux rather than by the hypervisor, its domain behaves
+as before.
 
-The DT patch depends on the SMMU patch: with the new DT and an
-unpatched SMMU driver, every translated SLPI session faults. Please
-don't merge patch 2 before patch 1 has landed.
+SC8180X uses the SM8150 SLPI streams but strips the bits, so it keeps
+the plain SMMU-500 data.
 
+Fixes: 81729330a70a ("arm64: dts: qcom: sm8150: Add fastrpc nodes")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Changes in v3:
-- Rebased on next-20261221.
-- Compute the IOVA offset through a new arm-smmu implementation hook when
-  the domain is initialised, and refuse attaching a device which needs a
-  different offset (Sashiko).
-- Renamed the helper to qcom_smmu_slpi_iova_offset() (Konrad).
-- Noted that the SLPI firmware stream gets no offset (Konrad).
-- Dropped Abel's R-b from the SMMU patch, it changed.
-- Wrapped the LCX/LMX conditional of the bindings in contains (Sashiko).
-- sc8180x: QDSP6SS size 0x4040, one name per line (Konrad), fixed the
-  commit message, explained the address, dma-coherent and
-  qcom,non-secure-domain (Sashiko, Konrad).
-- Primus: kept the fixed SLPI carveout, TZ refuses dynamically allocated
-  ones; explained why in the commit message (Konrad).
-- Link to v2: https://patch.msgid.link/20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 31 +++++++++++++++++++++++++++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h |  2 ++
+ drivers/iommu/arm/arm-smmu/arm-smmu.c      | 33 ++++++++++++++++++++++--------
+ drivers/iommu/arm/arm-smmu/arm-smmu.h      |  2 ++
+ 4 files changed, 59 insertions(+), 9 deletions(-)
 
-Changes in v2:
-- Rebased on next-20261217.
-- Replaced the fastrpc IOVA window quirk with an IOVA offset in the
-  SMMU driver, which also fixes SM8150 (Sashiko).
-- Dropped the fastrpc reserved pool and VMIDs from the SDM845 SLPI
-  node (Sashiko).
-- Dropped Konrad's R-b from the SDM845 DT patch, it changed.
-- Added the SC8180X SLPI to check it for the SM8150 issue.
-- Link to v1: https://patch.msgid.link/20261210-sdm845-slpi-v1-0-b6060bab638a@oss.qualcomm.com
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 583bd58fc7b5..0d17910707b0 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -454,6 +454,23 @@ static const char * const qcom_smmu_500_tlbival_errata[] = {
+ 	NULL,
+ };
+ 
++static u64 qcom_smmu_slpi_iova_offset(struct arm_smmu_device *smmu,
++				      struct device *dev)
++{
++	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	u16 sid;
++
++	if (!qsmmu->data->slpi_sid || !fwspec || !fwspec->num_ids)
++		return 0;
++
++	sid = FIELD_GET(ARM_SMMU_SMR_ID, fwspec->ids[0]);
++	if ((sid & ~0x3) != qsmmu->data->slpi_sid)
++		return 0;
++
++	return (u64)(sid & 0x3) << 32;
++}
++
+ static int qcom_smmu_init_context(struct arm_smmu_domain *smmu_domain,
+ 		struct io_pgtable_cfg *pgtbl_cfg, struct device *dev)
+ {
+@@ -691,6 +708,7 @@ static const struct arm_smmu_impl qcom_smmu_v2_impl = {
+ 
+ static const struct arm_smmu_impl qcom_smmu_500_impl = {
+ 	.init_context = qcom_smmu_init_context,
++	.iova_offset = qcom_smmu_slpi_iova_offset,
+ 	.cfg_probe = qcom_smmu_cfg_probe,
+ 	.def_domain_type = qcom_smmu_def_domain_type,
+ 	.reset = arm_mmu500_reset,
+@@ -704,6 +722,7 @@ static const struct arm_smmu_impl qcom_smmu_500_impl = {
+ 
+ static const struct arm_smmu_impl sdm845_smmu_500_impl = {
+ 	.init_context = qcom_smmu_init_context,
++	.iova_offset = qcom_smmu_slpi_iova_offset,
+ 	.cfg_probe = qcom_smmu_cfg_probe,
+ 	.def_domain_type = qcom_smmu_def_domain_type,
+ 	.reset = qcom_sdm845_smmu500_reset,
+@@ -809,6 +828,7 @@ static const struct qcom_smmu_match_data qcom_smmu_v2_data = {
+ 
+ static const struct qcom_smmu_match_data sdm845_smmu_500_data = {
+ 	.impl = &sdm845_smmu_500_impl,
++	.slpi_sid = 0x7a0,
+ 	/*
+ 	 * No need for adreno impl here. On sdm845 the Adreno SMMU is handled
+ 	 * by the separate sdm845-smmu-v2 device.
+@@ -824,6 +844,15 @@ static const struct qcom_smmu_match_data qcom_smmu_500_impl0_data = {
+ 	.icc_init = qcom_adreno_smmu_icc_init,
+ };
+ 
++static const struct qcom_smmu_match_data sm8150_smmu_500_data = {
++	.impl = &qcom_smmu_500_impl,
++	.adreno_impl = &qcom_adreno_smmu_500_impl,
++	.cfg = &qcom_smmu_impl0_cfg,
++	.client_match = qcom_smmu_actlr_client_of_match,
++	.slpi_sid = 0x5a0,
++	.icc_init = qcom_adreno_smmu_icc_init,
++};
++
+ /*
+  * Do not add any more qcom,SOC-smmu-500 entries to this list, unless they need
+  * special handling and can not be covered by the qcom,smmu-500 entry.
+@@ -849,7 +878,7 @@ static const struct of_device_id __maybe_unused qcom_smmu_impl_of_match[] = {
+ 	{ .compatible = "qcom,sm6375-smmu-v2", .data = &qcom_smmu_v2_data },
+ 	{ .compatible = "qcom,sm6375-smmu-500", .data = &qcom_smmu_500_impl0_data },
+ 	{ .compatible = "qcom,sm7150-smmu-v2", .data = &qcom_smmu_v2_data },
+-	{ .compatible = "qcom,sm8150-smmu-500", .data = &qcom_smmu_500_impl0_data },
++	{ .compatible = "qcom,sm8150-smmu-500", .data = &sm8150_smmu_500_data },
+ 	{ .compatible = "qcom,sm8250-smmu-500", .data = &qcom_smmu_500_impl0_data },
+ 	{ .compatible = "qcom,sm8350-smmu-500", .data = &qcom_smmu_500_impl0_data },
+ 	{ .compatible = "qcom,sm8450-smmu-500", .data = &qcom_smmu_500_impl0_data },
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
+index 12c3eda780dc..880ebec7438a 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h
+@@ -32,6 +32,8 @@ struct qcom_smmu_match_data {
+ 	const struct arm_smmu_impl *impl;
+ 	const struct arm_smmu_impl *adreno_impl;
+ 	const struct of_device_id * const client_match;
++	/* SLPI SID base; the SLPI leaves the session (SID bits 0-1) in address bits 32-33 */
++	u16 slpi_sid;
+ 	int (*icc_init)(struct arm_smmu_device *smmu);
+ };
+ 
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index d233781dfa22..4164ea25de98 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -672,6 +672,14 @@ static int arm_smmu_alloc_context_bank(struct arm_smmu_domain *smmu_domain,
+ 	return __arm_smmu_alloc_bitmap(smmu->context_map, start, smmu->num_context_banks);
+ }
+ 
++static u64 arm_smmu_iova_offset(struct arm_smmu_device *smmu, struct device *dev)
++{
++	if (smmu->impl && smmu->impl->iova_offset)
++		return smmu->impl->iova_offset(smmu, dev);
++
++	return 0;
++}
++
+ static int arm_smmu_init_domain_context(struct arm_smmu_domain *smmu_domain,
+ 					struct arm_smmu_device *smmu,
+ 					struct device *dev)
+@@ -790,6 +798,7 @@ static int arm_smmu_init_domain_context(struct arm_smmu_domain *smmu_domain,
+ 	}
+ 
+ 	smmu_domain->smmu = smmu;
++	smmu_domain->iova_offset = arm_smmu_iova_offset(smmu, dev);
+ 
+ 	cfg->cbndx = ret;
+ 	if (smmu->version < ARM_SMMU_V2) {
+@@ -835,7 +844,8 @@ static int arm_smmu_init_domain_context(struct arm_smmu_domain *smmu_domain,
+ 		domain->geometry.aperture_start = ~0UL << ias;
+ 		domain->geometry.aperture_end = ~0UL;
+ 	} else {
+-		domain->geometry.aperture_end = (1UL << ias) - 1;
++		domain->geometry.aperture_end = (1UL << ias) - 1 -
++						smmu_domain->iova_offset;
+ 	}
+ 
+ 	domain->geometry.force_aperture = true;
+@@ -1197,7 +1207,8 @@ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 	 * Sanity check the domain. We don't support domains across
+ 	 * different SMMUs.
+ 	 */
+-	if (smmu_domain->smmu != smmu) {
++	if (smmu_domain->smmu != smmu ||
++	    smmu_domain->iova_offset != arm_smmu_iova_offset(smmu, dev)) {
+ 		ret = -EINVAL;
+ 		goto rpm_put;
+ 	}
+@@ -1267,15 +1278,17 @@ static int arm_smmu_map_pages(struct iommu_domain *domain, unsigned long iova,
+ 			      phys_addr_t paddr, size_t pgsize, size_t pgcount,
+ 			      int prot, gfp_t gfp, size_t *mapped)
+ {
+-	struct io_pgtable_ops *ops = to_smmu_domain(domain)->pgtbl_ops;
+-	struct arm_smmu_device *smmu = to_smmu_domain(domain)->smmu;
++	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
++	struct io_pgtable_ops *ops = smmu_domain->pgtbl_ops;
++	struct arm_smmu_device *smmu = smmu_domain->smmu;
+ 	int ret;
+ 
+ 	if (!ops)
+ 		return -ENODEV;
+ 
+ 	arm_smmu_rpm_get(smmu);
+-	ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot, gfp, mapped);
++	ret = ops->map_pages(ops, iova + smmu_domain->iova_offset, paddr, pgsize,
++			     pgcount, prot, gfp, mapped);
+ 	arm_smmu_rpm_put(smmu);
+ 
+ 	return ret;
+@@ -1285,15 +1298,17 @@ static size_t arm_smmu_unmap_pages(struct iommu_domain *domain, unsigned long io
+ 				   size_t pgsize, size_t pgcount,
+ 				   struct iommu_iotlb_gather *iotlb_gather)
+ {
+-	struct io_pgtable_ops *ops = to_smmu_domain(domain)->pgtbl_ops;
+-	struct arm_smmu_device *smmu = to_smmu_domain(domain)->smmu;
++	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
++	struct io_pgtable_ops *ops = smmu_domain->pgtbl_ops;
++	struct arm_smmu_device *smmu = smmu_domain->smmu;
+ 	size_t ret;
+ 
+ 	if (!ops)
+ 		return 0;
+ 
+ 	arm_smmu_rpm_get(smmu);
+-	ret = ops->unmap_pages(ops, iova, pgsize, pgcount, iotlb_gather);
++	ret = ops->unmap_pages(ops, iova + smmu_domain->iova_offset, pgsize,
++			       pgcount, iotlb_gather);
+ 	arm_smmu_rpm_put(smmu);
+ 
+ 	return ret;
+@@ -1390,6 +1405,8 @@ static phys_addr_t arm_smmu_iova_to_phys(struct iommu_domain *domain,
+ 	if (!ops)
+ 		return 0;
+ 
++	iova += smmu_domain->iova_offset;
++
+ 	if (smmu_domain->smmu->features & ARM_SMMU_FEAT_TRANS_OPS &&
+ 			smmu_domain->stage == ARM_SMMU_DOMAIN_S1)
+ 		return arm_smmu_iova_to_phys_hard(domain, iova);
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+index b9d0cbb94b63..e8f168dccace 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+@@ -380,6 +380,7 @@ struct arm_smmu_domain {
+ 	struct arm_smmu_device		*smmu;
+ 	struct io_pgtable_ops		*pgtbl_ops;
+ 	unsigned long			pgtbl_quirks;
++	u64				iova_offset;
+ 	const struct iommu_flush_ops	*flush_ops;
+ 	struct arm_smmu_cfg		cfg;
+ 	enum arm_smmu_domain_stage	stage;
+@@ -444,6 +445,7 @@ struct arm_smmu_impl {
+ 	int (*reset)(struct arm_smmu_device *smmu);
+ 	int (*init_context)(struct arm_smmu_domain *smmu_domain,
+ 			struct io_pgtable_cfg *cfg, struct device *dev);
++	u64 (*iova_offset)(struct arm_smmu_device *smmu, struct device *dev);
+ 	void (*tlb_sync)(struct arm_smmu_device *smmu, int page, int sync,
+ 			 int status);
+ 	int (*def_domain_type)(struct device *dev);
 
----
-Dmitry Baryshkov (5):
-      iommu/arm-smmu-qcom: Offset the SLPI IOVAs on SDM845 and SM8150
-      arm64: dts: qcom: sdm845: Describe the SLPI fastrpc compute banks
-      dt-bindings: remoteproc: qcom,sm8150-pas: Add SM8150 fallback for SC8180X SLPI
-      arm64: dts: qcom: sc8180x: Add the SLPI
-      arm64: dts: qcom: sc8180x-primus: Enable the SLPI
-
- .../bindings/remoteproc/qcom,sm8150-pas.yaml       | 16 ++---
- arch/arm64/boot/dts/qcom/sc8180x-primus.dts        | 12 ++++
- arch/arm64/boot/dts/qcom/sc8180x.dtsi              | 68 ++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sdm845.dtsi               | 28 ++++-----
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c         | 31 +++++++++-
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h         |  2 +
- drivers/iommu/arm/arm-smmu/arm-smmu.c              | 33 ++++++++---
- drivers/iommu/arm/arm-smmu/arm-smmu.h              |  2 +
- 8 files changed, 163 insertions(+), 29 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261210-sdm845-slpi-1a462f5b7fe2
-
-Best regards,
---  
-With best wishes
-Dmitry
+-- 
+2.47.3
 
