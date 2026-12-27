@@ -1,112 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360319;
-	b=KJK0qNsuXvIdaia8p2oR2Av7YK/darVv/cVT2ADGsOuVWEXnXfJWqiBdaow91EoSsJDt
-	 tRqvvGpBBeFcQ8uvNe30/DXR9PnEqjQ+n/AEHvGCBm8sArLU9KNxdTWJD7KFOBIxuRTXF
-	 Nt7wZlIhSre201iMegpwoyb+Xs0WUZPTjIQfD9IyOwtBBDSR79XhpEi2K1w4ABiw1WF+K
-	 K7mKWHSKk4M1z/r7B7wR9A4u5pi+AlilmwJn72My9mxVcRWJ9SvMneoQzwGjF9jZRc0m6
-	 gV2Yba075DRztQ1MEP900eN2g4vieXcn4te/OURvDtgf+4dVfH3XCe9YHqc49FI+2uA==
+	t=1798360426;
+	b=sxYD/RrlZ6E7jfAAi4fHUEis1ymUK/yp1yazq4yeh8vTPJfWgcTCg5OE6aqoq11t5Ltg
+	 a9KIAX3ZnLnOSzIl9+qdPH+tyjPX9lsVUtSdpmIR1JV4jwugBkbqmKxffWzEbUXx8Qouf
+	 Tjs/RUV/tSi380Zp7yx+z2kH7LyBzyv927sM7Ucdsxl6YtE46jfXBArSVhsIteivsEATO
+	 qC7m7bu1K7oHqjAm6SsbmQgrbN330s+TpA950nqa4nIw0QC/II+nIKg3FcaD5hcO/clsY
+	 F1IJI8adNzvINEYu31x4xQpmPHQG5+Zme4OC1a7JsHG1QpkhTEk6OpQ80O6X2BF6PqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360319;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=A5BGncpg+5oSlU3BOlO1j5Ab47MfoAn1vr1LbCltqRc=;
-	b=CJX9WWft/6H+rkEIbQyT9OCbw4KKfb5IV0dbjbT4QbWtFZyc028qWiue+6dsXysRP14B
-	 ro97qj6FOWKdM+Cmpbe6OmxkQzucyIMjMooYGSyK6pMfw/CcupeT7Ojs9Iu5zan3sB46a
-	 n93S1wXKB3iV+nptZ+WEmotq82KB+z2DdGxsR8Y1JqmDGLNopUqGyXyh9940adA74znYn
-	 1yQ1RRCWnB5V5DHwiSFmtw7kWSZiJyTbdubDPMw8WqToxSO5fn+1yuNFDKBNdnfrCCgaR
-	 lDdk632Vv3gqC0NY5m4zvdIn+tPx93BEH2CQXvkNTfRep4es+Z1T62dVedEb5Ct+iHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798360426;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
+	b=wQNKbFHHnxWbibXbyVNWIU0wBCZItiQZ17JElOUDTH70HZDib8R5PixN/wZYSaHDPSko
+	 WKGV5NHyE06im+f7xxAaXaPnWE+zsXXz/JtJxhPd3ZyK5dQvQTijLCj4n31608yGsuKrZ
+	 c5hx61rrjS2Od3NF1aZvIfLIILmAUNta6Fgv31ONwP+jqi6bORBy5LiHEtRVaHxRAkdpW
+	 R//HIz13nYTEdK+CJFdd0vdva+Q7Hzp7ucjNv86fxQvlzQ2pud2OJEA4rrImcbe4vR14j
+	 ktnycUhyBjzq/WjHXEVqL4I61UutKEAOJvwXHly3tcZjLiEapZxqKcdyTxFDpwlPs7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NVXIg0Xt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="PR8Q8/Dd";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CEB606A31A
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CEB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NVXIg0Xt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PR8Q8/Dd
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR7wYB63294324
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	A5BGncpg+5oSlU3BOlO1j5Ab47MfoAn1vr1LbCltqRc=; b=NVXIg0XtaI8sFV+/
-	FdHJsBGIVFWWJZU6O2Grp19EAqx9C6ZaUgaaqQJP8HdcKC3ivBw9WzVyv18c7les
-	Bl2518OgE0UlE8wgrSP1D409lVOGLcCeVnFJ1MMVWpg0HMMOIV3zrnmBlORTnoXZ
-	EXSOzrbKizfF2akFJRblZeFq+DFRjkV4KqCxcsxjlQaDoV3dq3Nr2XgNILhVoWK6
-	NspIKkDa4k21/qwugieCnJk7mQl/04VvgFNCek2BWO0s3/K6O/Vt7veLHbxJ8N1B
-	fS2PxMv05IEIKF9QC+OQyy389j+A1cm5tHUh36pEibUzxXtRPLpW3VRdAtzy30Yn
-	/rTYpw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5y7j4xq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:31:57 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9538d0fc59aso931903185a.1
-        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 00:31:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798360317; x=1798965117; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A5BGncpg+5oSlU3BOlO1j5Ab47MfoAn1vr1LbCltqRc=;
-        b=PR8Q8/DdOCdT3nkqPeGbsEMMBnYnuZxVKTJjW8hlOXtJ0FijyaMWetduroc+L7J+7P
-         ioKQwdAnTrAMiK4/jYNe9Nu1iLJ0ndS51u7XOfembavzZah3+iLI6prn/6IfnGTO6ouI
-         wtYmqZ03IKfuIH98QxVD9IkLBEo0zohngtnU6uiwCBFhn0R1Un4jhWml4uvJytidjuCE
-         yCkmXyRx1EAd4jLyOMXANQi6hdkUkXpyMQ33oJBSdkv83VKbLpmB9rR1Fz8DsD03cS5n
-         6aKAu5pVNn2QQvG/FSKTVFZQU2OLV9QKh+FV+EiFC9mYRyH2iYgbRBD9gm2r4q58StCm
-         a2Ew==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22465606A31F
+	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22465606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86667bee548so5355109a34.1
+        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 00:33:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798360317; x=1798965117;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798360425; x=1798965225;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A5BGncpg+5oSlU3BOlO1j5Ab47MfoAn1vr1LbCltqRc=;
-        b=XD0TS3wTsO+wfKjmoEGJ8eqO2PF26OJzKB6Z25exs9Si07rVl31XtfH7EUuEghylxo
-         +UJGT3Lua6Tp4zTHknf/pZUaWzviwBHcFJsPth+EoliDa0HsSQhpPAL+f13NK13gbzba
-         qeqFjuO2IHNxxBTqiSlaXMOoHKIq2T8JgqMaDCPrLDCpNExy2qDMDwevJRb9xsOqojtQ
-         wGOcVV+nRHfK+SLbM/JVKNGDDTZqtAykBJBDLP8BnBwrxl1+NGGnbDYd9+Bule64xFkk
-         S3ihQbk0HIdRYb57k9jwzAbMQjnxbCxRV8mxB8DNAQdrFUG9LtCpT0qNg3nf/s7Ro4My
-         pSSw==
-X-Forwarded-Encrypted: i=1; AL+hErG+B7DP70CV4Od4Ru+G5BwKov72P56EijL92VKcRG+R6TPG7B7olVoJcgl+hD1IWet3ljs3DQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGpFUstBb5jvGxacIGPPN7hKXPjvUHu05bz1x+rn8LqyQll9lVv
-	VaRtUXqWZMwcYtTw8SIb+hsM44MME+XgKxRKrI6+QMMoEg23E/fQAk/G0ty3XH4TDwQFzKGfKOR
-	kfFHDbWKHB8YRizekqvu+LVjOljwThe4oI2dclGuTdgb8PDF2cK4KAN1KUQ==
-X-Gm-Gg: AZFdTZfr+oFuQ0z6S2mFDbf05yPS7hvNanV/CywwxlsyTuwOwNXtne4Z1zHL+2JApoS
-	aKOaeao/xmijDvKwzzm3hRxih66Y+sUSAcuuLlyxdh6iAZkfm95mdSRbYV6wLebK6xQX0L1Gp+j
-	YqdMGAY55cx90YvaISPgGGvxWBGZTSwUFa4Im8Gz6SLkgsxyU3A5ez252gLkf0TsXicV3mVBkI4
-	8pWMwa3vE/I69VlAu+0aA7kZQIW3mS1ooY900L8NzARgPqRaoLWmLppr5bzSlva/LmnCmhq3v9o
-	PBe2weGSQGpFrTW2m5bB5/yHA71XHhU71W+/ocbsdTCwRF5slNwAIWcdhOImJWXNGb30zS2KO8F
-	izHIVlvn5rp7n5NUThRN7w5daMoBPFpWrdO8AkmughvGuxygkH7nNy5uMzhWU2pCZ+NCh50+sWO
-	YJ4vzNr9IZq8RRFqnLrK+wd9IEuAwA7khlpyz90aUaSDhIA9WyayJJiimTiTVdW00RLNY2TOyx
-X-Received: by 2002:a05:620a:c42:b0:94e:5529:5eea with SMTP id af79cd13be357-9562bf08157mr2923990685a.58.1798360316592;
-        Sun, 27 Dec 2026 00:31:56 -0800 (PST)
-X-Received: by 2002:a05:620a:c42:b0:94e:5529:5eea with SMTP id af79cd13be357-9562bf08157mr2923988385a.58.1798360316129;
-        Sun, 27 Dec 2026 00:31:56 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm10231521fa.23.2026.12.27.00.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 00:31:55 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sun, 27 Dec 2026 10:31:23 +0200
-Subject: [PATCH v3 5/5] arm64: dts: qcom: sc8180x-primus: Enable the SLPI
+        bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
+        b=UjZOuiAGoDmgeWY5WxNuatLsHn5EuGgSKzYnYIuFLHvm4DRnLnygYY3NSP1Od3lB7N
+         /qDV5b1A+BsxtbAhu0jiU4jBu6nblXmddyJbmgYmVqwwSG9FX0KIAJMQJAyhs+uIBc1E
+         wdNINdlrMUMAa7FTqrV40t//XO7BAXoO4Gr9KLctICuvu0S/3B5BAM8BFeowF4qdf+0G
+         he+6xnmfm771eLLo1J9nGp5ESOuDJ1K3NJPOXwG9j8+XzJCxZmolzLnwG4xkTr5e6Zz7
+         u6dHc14GrIMdTwt3rr7REu+6L+Cm62oLi4AHZhH9HzTsjfIKh1H9TbllNFSiNHsdW7vp
+         fkqQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9qrIusMjZnYEcLfeDMf9WMCi8iXuAdVaB7aERYQuZVdSQmfL68YRQJlDH24/WH5dkANztGQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFHTyX6e0LbstNG1Pm8VYTcIh1OTvI81qvc9eAiQCRZLjtLocb1
+	a5BIMtpu2tCr2cMFidJSOtRUNB8n0gqSdsqw57hay4KGL8VofR7ykQK1vZ59E5PtypV3gVFt+af
+	v+/od3T9RmXojhce4ZCOQZn2n+6H86bnW7JWkIlM4Bhi++niXfjbQaKrZ6d8=
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,113 +58,132 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-sdm845-slpi-v3-5-7c8e1e575302@oss.qualcomm.com>
-References: <20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com>
-In-Reply-To: <20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1499;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=J9PdNyj+3tJ8UMopPcbGersr9b0fhplgy6ll9Zq/U/0=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bBmQe6n3R3WbMeUHAsXSHWkyKUM9dvqXNQBefbinfrl
- gf8W83VyWjMwsDIxSArpsjiU9AyNWZTctiHHVPrYQaxMoFMYeDiFICJdDOy/895H9TPzzih+K/d
- FqfvARNOp/79MSs4VdTYQjpQlZvlwCWzN24KpyP7K1UjVOpTzzDPmybiXZm4rynuk0xP7/n65Kp
- bd2Tnv7z9obX+e01MULaL3t+APqVp58KKDK+WKltVNRo/WPnNOPiYXafdw8b17zco8rw5L3ytZq
- piW+Q9b/WJ7B8D1iV3sCSfNX7p5JG8PU0gXb2Y2V/j9IWEHmFW87DU1adVZP3+yL88usXnS+eqr
- 5cPq/zxW2YRul/F9UanjlG7Yv0kLakb15VuvghSWeoxXbL0WEPyqn++MopXo38taHWKY3tdvvLD
- 9Y7zncfZ89UfXTpmoPyq5Ogc3kvi+nVp0yM/+s94xswAAA==
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: 4tIe-K37kT0RirjSLl7LSiL76kE5YDN0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfX85mN0t7OqPRp
- Jxz6/e4oLFSyBLxmTM+JL/x/m50sGCrsAf0x9nOtfIVqt1RBgDZLVWtyZz47PB2aFfdesoA5VFv
- TwlGVafjylJFFt//KGOMXonBaISkuVIP6Bx3FMRD5LMXkKpaJY+0IyfQr2fnB/AW0JH3igHD9Vv
- 2soVymyama2MqGJOvuKgamikD7p92yxTJFgnGFp3UwKg1RRHbAxI4ddTsbuUuTZe0Dt6o+crt+P
- fM6j3hOSsmxhc1M7HWAvfeuAoH/qvTWQ0x7ocDeFMgLWK8g8rpH960BFIpITYF60xVBsGWyHXYS
- Gxxxy81TOQfdqYDOfPIf+s+fI57r0oIKm4KAGqOhlUUJa+ZNzqHOKiywIiRYMf86aRUERABsFdZ
- b7NuQLEv3JMIXd1TiyIKwLdAg7eaVWEWeN+7uNog7X64w0atO9/aJ7FPPAlRIgMqam1Pdq4YD4r
- f6CwLKb8e8gi+4KA9WA==
-X-Authority-Analysis: v=2.4 cv=M77YuCws c=1 sm=1 tr=0 ts=6b30ccfd cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=6Vas1cs1LZNST9M3KfcA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: 4tIe-K37kT0RirjSLl7LSiL76kE5YDN0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAzMyBTYWx0ZWRfX16ZPdHqlqYjo
- 9wSp3TCPWBcOapZJGTkbHrCJx4+vOd5GFD+00vDtgXLyNjc0S3WDYi/HFTt6pm7DiMtUl3TZkti
- NU2zIpywMa1gNzrBS4veaVVl85IRnVM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-27_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0
- impostorscore=0 spamscore=0 suspectscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270033
+X-Received: by 2002:a05:6808:164c:b0:4ab:230c:5faa with SMTP id
+ 5614622812f47-5899d7b3f6cmr14515011b6e.18.1798360425162; Sun, 27 Dec 2026
+ 00:33:45 -0800 (PST)
+Date: Sun, 27 Dec 2026 00:33:45 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b30cd69.00b9346b.be1cf.0754.GAE@google.com>
+Subject: [syzbot] [iommu?] [net?] KMSAN: uninit-value in dma_map_phys
+From: syzbot <syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com>
+To: almasrymina@google.com, dtatulea@nvidia.com, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, m.szyprowski@samsung.com, 
+	netdev@vger.kernel.org, pabeni@redhat.com, robin.murphy@arm.com, 
+	sdf@fomichev.me, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Enable the SLPI on Primus. It needs a memory carveout. The firmware is
-relocatable and the Windows packages only ask for a 20 MiB region with
-1 MiB alignment, so place it in the free space after the GPU region.
+Hello,
 
-The firmware is linked at 0x97300000, but that is inside the ADSP
-region. A dynamically allocated region doesn't work either: TZ refuses
-to relocate the image to 0x9c000000 or 0xfe600000, so the carveout has
-to stay at a fixed address it accepts.
+syzbot found the following issue on:
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=118b216b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
+dashboard link: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1144b66b580000
+
+The issue was bisected by AI to:
+
+commit c153da3993549a420d706b8dced0bc2d84335b6f
+Author: Mina Almasry <almasrymina@google.com>
+Date:   Fri Oct 30 08:35:37 2026 +0000
+
+    netdevsim: support devmem RX and TX bindings
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=12a5a1df-ce31-41d2-b67a-fdd0c6ef8ac8
+
+AI-generated root cause summary:
+`page_pool_dma_map()` pre-maps freshly allocated, uninitialized order-0 pages
+(allocated via `alloc_pages_bulk_node()` without `__GFP_ZERO`) using
+`dma_map_page_attrs()` with `DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING`
+and `pool->p.dma_dir`. Because `nsim_create_page_pool()` configures `.dma_dir =
+DMA_BIDIRECTIONAL` and enables `PP_FLAG_DMA_MAP` whenever the `netdevsim` bus
+device has a non-NULL `dma_mask`, `dma_map_phys()` unconditionally calls
+`kmsan_handle_dma(phys, size, DMA_BIDIRECTIONAL)` for non-MMIO mappings without
+accounting for `DMA_ATTR_SKIP_CPU_SYNC`. `kmsan_handle_dma_page()` then runs
+`kmsan_internal_check_memory()` across all 4096 bytes of the newly allocated
+uninitialized page and reports a KMSAN uninit-value bug.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0be490756ab5ac6cbbb2
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
+
+8021q: adding VLAN 0 to HW filter on device eth9
+=========
+=====================================================
+BUG: KMSAN: uninit-value in dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
+ dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
+ dma_map_page_attrs+0xbd/0x120 kernel/dma/mapping.c:202
+ page_pool_dma_map+0x11b/0x7e0 net/core/page_pool.c:556
+ __page_pool_alloc_netmems_slow+0x458/0xb90 net/core/page_pool.c:647
+ page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
+ page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
+ page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
+ nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
+ full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
+ vfs_write+0x45a/0x15a0 fs/read_write.c:670
+ ksys_write+0x1da/0x470 fs/read_write.c:724
+ __do_sys_write fs/read_write.c:735 [inline]
+ __se_sys_write fs/read_write.c:732 [inline]
+ __x64_sys_write+0x97/0xf0 fs/read_write.c:732
+ x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was created at:
+ alloc_pages_bulk_noprof+0x1458/0x2020 mm/page_alloc.c:5420
+ alloc_pages_bulk_node_noprof include/linux/gfp.h:231 [inline]
+ __page_pool_alloc_netmems_slow+0x2d9/0xb90 net/core/page_pool.c:637
+ page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
+ page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
+ page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
+ nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
+ full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
+ vfs_write+0x45a/0x15a0 fs/read_write.c:670
+ ksys_write+0x1da/0x470 fs/read_write.c:724
+ __do_sys_write fs/read_write.c:735 [inline]
+ __se_sys_write fs/read_write.c:732 [inline]
+ __x64_sys_write+0x97/0xf0 fs/read_write.c:732
+ x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Bytes 0-4095 of 4096 are uninitialized
+Memory access of size 4096 starts at ffff88813558f000
+
+CPU: 0 UID: 0 PID: 6149 Comm: syz-executor386 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
- arch/arm64/boot/dts/qcom/sc8180x-primus.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-index 2311c5fb44e4..d6c09e351d4a 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-+++ b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-@@ -162,6 +162,11 @@ gpu_mem: gpu-region@98a00000 {
- 			no-map;
- 		};
- 
-+		slpi_mem: slpi-region@98c00000 {
-+			reg = <0x0 0x98c00000 0x0 0x1400000>;
-+			no-map;
-+		};
-+
- 		reserved-region@9a500000 {
- 			reg = <0x0 0x9a500000 0x0 0x600000>;
- 			no-map;
-@@ -644,6 +649,13 @@ &remoteproc_mpss {
- 	status = "okay";
- };
- 
-+&remoteproc_slpi {
-+	memory-region = <&slpi_mem>;
-+	firmware-name = "qcom/sc8180x/qcslpi8180.mbn";
-+
-+	status = "okay";
-+};
-+
- &uart12 {
- 	compatible = "qcom,geni-debug-uart";
- 	status = "okay";
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
--- 
-2.47.3
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
