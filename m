@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360426;
-	b=sxYD/RrlZ6E7jfAAi4fHUEis1ymUK/yp1yazq4yeh8vTPJfWgcTCg5OE6aqoq11t5Ltg
-	 a9KIAX3ZnLnOSzIl9+qdPH+tyjPX9lsVUtSdpmIR1JV4jwugBkbqmKxffWzEbUXx8Qouf
-	 Tjs/RUV/tSi380Zp7yx+z2kH7LyBzyv927sM7Ucdsxl6YtE46jfXBArSVhsIteivsEATO
-	 qC7m7bu1K7oHqjAm6SsbmQgrbN330s+TpA950nqa4nIw0QC/II+nIKg3FcaD5hcO/clsY
-	 F1IJI8adNzvINEYu31x4xQpmPHQG5+Zme4OC1a7JsHG1QpkhTEk6OpQ80O6X2BF6PqA==
+	t=1798374753;
+	b=GZ+6BvClGncWtIBh8sFJN91P3/seSQj5Z0PAJrgxx+NdRIecHAkmWqvQqDt/sgoXxBIU
+	 ppnfUVuxfSxtsNO4jfmr+uOEns2B9l4T1hLMDuwMs1JHks+3dm8Zf8X4/6F+cPPY3Xpwv
+	 MClMZMJRQzlLy7IrLbI7M77OyT5Elp6soMlXdww0Tywt/t4Gta5dA7TAqIm/pzQ1No6Do
+	 MivHTjJfTMpws6jg/A4p8WAGNzJkq5rxWTSEPo1Bp5FbBcyEy3vy3afFWfxT55zaM/yC2
+	 IF0jRcYFCjBZTopVd2Ppq0DyWcD5QeeNqhdwOIqu0P2K2rXr+grF+fMlV5EIbW8fdmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360426;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
-	b=wQNKbFHHnxWbibXbyVNWIU0wBCZItiQZ17JElOUDTH70HZDib8R5PixN/wZYSaHDPSko
-	 WKGV5NHyE06im+f7xxAaXaPnWE+zsXXz/JtJxhPd3ZyK5dQvQTijLCj4n31608yGsuKrZ
-	 c5hx61rrjS2Od3NF1aZvIfLIILmAUNta6Fgv31ONwP+jqi6bORBy5LiHEtRVaHxRAkdpW
-	 R//HIz13nYTEdK+CJFdd0vdva+Q7Hzp7ucjNv86fxQvlzQ2pud2OJEA4rrImcbe4vR14j
-	 ktnycUhyBjzq/WjHXEVqL4I61UutKEAOJvwXHly3tcZjLiEapZxqKcdyTxFDpwlPs7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374753;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7AE6sRlh0TNZlPGrh/6apkU++uuRW+dWb4kcAMC/Zgo=;
+	b=GWP3ubzWxHrNxP+wWDYrx8HyHB7qGWALSI8r2WdAH+FXgXrv+WG6KIbs9GYB+hM3NGhq
+	 wNAkxQs2HZT62iahGKCERFgHSBtkyMh/RB4faeCvko2H+u9/uXo9ubwLrYSqMB4kRkRaW
+	 Cr5VW9PWvmCpPcFo7ul29WQI/MmjOUOY1JyR6yGW75i3Vqygi9OgDzz6TXqxeDdrbcRwA
+	 ckXyOs/gHzU9rqpqDBldQUl3KOEwiTTmnTpQhIyDR8blxG4Xa8qicvMo8WzP07xXr3uTA
+	 GjQOEqOpPcc3ZwmbBgmzPfm1B/PUWZDEQSGYrRbxqVNq1sNtnTW19gGiisga/LeoVcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRwTRAAi;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22465606A31F
-	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 08:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22465606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86667bee548so5355109a34.1
-        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 00:33:45 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0459C606A31A
+	for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 12:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0459C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRwTRAAi
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso2081234f8f.2
+        for <iommu@lists.linux.dev>; Sun, 27 Dec 2026 04:32:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798374751; x=1798979551; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7AE6sRlh0TNZlPGrh/6apkU++uuRW+dWb4kcAMC/Zgo=;
+        b=mRwTRAAiMAmGHIX2dA+1akDXZeK6aS5jpvoLa69XMSjGhD/5MRCJIlWIKs5W9lhrd1
+         Fx9dAM6drcusLHD/etU24PythfGFfPHKinUYKbM6uwcZdJwh46bzGLOIl5HRkYWmXVXm
+         aF8AUolf3vtptSLpHAkT+4a/GCeghJHNCsk9VWrK13/Wh6isDU6vLNM08U1zqlnPsNJI
+         fumpiLs4S8LGuAOZf1hhl63Q3888+PZ8wGj3gpTKdjWgEEboj29hWOHVm3SNeWHueCOy
+         X9k7uEjCSpzF1rms0VWluAQ61caoG9wreTAcQUO/7t2kN7fJol13nsLNM3mVG0NJRfAo
+         kyzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798360425; x=1798965225;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1798374751; x=1798979551;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
-        b=UjZOuiAGoDmgeWY5WxNuatLsHn5EuGgSKzYnYIuFLHvm4DRnLnygYY3NSP1Od3lB7N
-         /qDV5b1A+BsxtbAhu0jiU4jBu6nblXmddyJbmgYmVqwwSG9FX0KIAJMQJAyhs+uIBc1E
-         wdNINdlrMUMAa7FTqrV40t//XO7BAXoO4Gr9KLctICuvu0S/3B5BAM8BFeowF4qdf+0G
-         he+6xnmfm771eLLo1J9nGp5ESOuDJ1K3NJPOXwG9j8+XzJCxZmolzLnwG4xkTr5e6Zz7
-         u6dHc14GrIMdTwt3rr7REu+6L+Cm62oLi4AHZhH9HzTsjfIKh1H9TbllNFSiNHsdW7vp
-         fkqQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9qrIusMjZnYEcLfeDMf9WMCi8iXuAdVaB7aERYQuZVdSQmfL68YRQJlDH24/WH5dkANztGQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFHTyX6e0LbstNG1Pm8VYTcIh1OTvI81qvc9eAiQCRZLjtLocb1
-	a5BIMtpu2tCr2cMFidJSOtRUNB8n0gqSdsqw57hay4KGL8VofR7ykQK1vZ59E5PtypV3gVFt+af
-	v+/od3T9RmXojhce4ZCOQZn2n+6H86bnW7JWkIlM4Bhi++niXfjbQaKrZ6d8=
+        bh=7AE6sRlh0TNZlPGrh/6apkU++uuRW+dWb4kcAMC/Zgo=;
+        b=qyQoLNo74jXVvLyCeSGfnwqjeVA8QfAshDr6eBbhWWYUBpTBMQ73I9SqrJ5zMJO+ES
+         BX8oZJEjdrEUmoRoaRywnmbimURCYDVvRV/PHAJHPJM5ORQXo/w8yThCh50Lkk3FRbif
+         MYbXXwXIdb2dFHqhIwRQVCk+Nwf9aBmIDaooQ4SHrdP3wPcc8B2HswrrEnNvpjRWfjJO
+         TcZeAGDLai4GQbN+VfErkBbmnHbA6gTLZMdbbm325N+dQIdSXCIdPJ2sy+Bcp7iKJ5jO
+         S3mD14tUD4drpdcp7qI9tEPHYsTBR77syJNdVzTT6YrUGDlSy57dF0fQ6GqCx/a0+NCi
+         mx7w==
+X-Forwarded-Encrypted: i=1; AL+hErFNvClZw8x4eWUw6dWevZnfk/NS8cSbxzOHsy2AjuPLqF/n8FaiEQbJS4miw8VUBcvz2BdYpw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHNASEiHp/zMmmvJ039x3aVFrpxxrdjGfX0K6mOxkEPbhG7EuFz
+	G3OYpAsFDEHf4fAjQMeAQprICPbtfuxXNEBsMRskLa5cpEZuyQZp4P2Y
+X-Gm-Gg: AZFdTZffFcxHryvQ2KIN4EPS5P6uaKod45yz9xSNUTCIsI7zdZvBqVf5BFOhCxGoCK9
+	Y/5TGVTLhMr8uZaf7UoVs5FIYASXNfVAX2ZemTeHfgeHdd7Z3VfhDi0sWFm4e5IgPFyopDGtw4D
+	UR44dUd42Dj43p8kY8QZ8YXOcQbwVXCYRFwlLtH4286ps1tTSI1BxG3ZotiZL88mNWGkDxBX7I7
+	DMtfhD6QQHDnZeKcr/3JEMG2Y2eRInPVWSFH9Hh9VJkuUvcyh/v2EEwdK8l/RcMt0hQfDEgUzyu
+	LQO8tfOCjIqYsMiF6eWtknqJ9SLosvDd+lRDgSS5Vtbo7Wd5rkltpWyJB+PktoJ5j1F26vvJ2cL
+	cvUrSH/I36zK7PXxCSFW1pnEOGW5i5s1z2MS5XmGo6mhkhkdm++sxR4jOPJ1DZXt/msGBd+bh0C
+	MKwyrc7cgQ5r3fqkvB0zoKi5ISyvuyGVcIJlOwfI7fYs9IkUrQvbDXrdHmwfAkElP8w4krt1P4c
+	X7yXvFRb7MJ/6M3fPbtPa3EfyO6NnXcKvd7HvCKMltkDw4vwI3uhXYwYGSFu3yAFj03idIWi3c5
+	kSNgkLF9CcQYiAYP8NmhfeLFqnL4HyYQLYAaLv0geTS1joM6IQ9mlJVEJFAmRL8D6iUXJRwCR+c
+	WiiABQqrKmb9nwIHEo33gsRqa4ttM9kuT
+X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id 5b1f17b1804b1-4bdd16d74d2mr273750055e9.1.1798374751207;
+        Sun, 27 Dec 2026 04:32:31 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm448082705e9.10.2026.12.27.04.32.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:32:30 -0800 (PST)
+Date: Sun, 27 Dec 2026 12:32:28 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: tan.hu@zte.com.cn
+Cc: guoren@kernel.org, alex@ghiti.fr, aou@eecs.berkeley.edu,
+ cuiyunhui@bytedance.com, dai.hualiang@zte.com.cn, he.yilin@zte.com.cn,
+ iommu@lists.linux.dev, jia.yunxiang@zte.com.cn, jin.qi@zte.com.cn,
+ joro@8bytes.org, li.hao305@sanechips.com.cn, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, liu.qingtao2@zte.com.cn,
+ liu.wenhong35@zte.com.cn, lv.yating@zte.com.cn, palmer@dabbelt.com,
+ pjw@kernel.org, robin.murphy@arm.com, song.yuna@zte.com.cn,
+ tomasz.jeznach@linux.dev, wangruikang@iscas.ac.cn, will@kernel.org,
+ wu.yong11@sanechips.com.cn, xue.lei1@zte.com.cn, ye.zhihao1@zte.com.cn,
+ yuanzhu@bytedance.com, zhang.cheng35@zte.com.cn,
+ zhangzhanpeng.jasper@bytedance.com, zhu.chaomin@sanechips.com.cn,
+ zong.li@sifive.com
+Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit
+ registers
+Message-ID: <20261227123228.03335e23@pumpkin>
+In-Reply-To: <20261226083806.1182153-1-tan.hu@zte.com.cn>
+References: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
+	<20261226083806.1182153-1-tan.hu@zte.com.cn>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -58,132 +111,44 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:164c:b0:4ab:230c:5faa with SMTP id
- 5614622812f47-5899d7b3f6cmr14515011b6e.18.1798360425162; Sun, 27 Dec 2026
- 00:33:45 -0800 (PST)
-Date: Sun, 27 Dec 2026 00:33:45 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b30cd69.00b9346b.be1cf.0754.GAE@google.com>
-Subject: [syzbot] [iommu?] [net?] KMSAN: uninit-value in dma_map_phys
-From: syzbot <syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com>
-To: almasrymina@google.com, dtatulea@nvidia.com, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, m.szyprowski@samsung.com, 
-	netdev@vger.kernel.org, pabeni@redhat.com, robin.murphy@arm.com, 
-	sdf@fomichev.me, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Sat, 26 Dec 2026 16:37:21 +0800
+tan.hu@zte.com.cn wrote:
 
-syzbot found the following issue on:
+> Therefore, from a compatibility perspective, I think that on a 64-bit har=
+t, the driver should=20
+> access registers using 8-byte accesses by default to avoid relying on the=
+ correctness of the=20
+> hardware=E2=80=99s semantics for two 4-byte accesses.
 
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=118b216b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1144b66b580000
+I don't think there will be very much difference between the hardware split=
+ting
+a 64-bit access into two 32-bit ones and the software generating such acces=
+ses
+in the first place.
 
-The issue was bisected by AI to:
+But I don't remember anything in this thread that says that the hardware
+doesn't have to support 64-bit accesses.
+That doesn't mean there aren't broken implementations...
+So always using 64-bit accesses is probably best.
+They are likely to be considerably faster than doing two 32-bit accesses
+in software for all sorts of reasons.
+You also don't have to worry about the cpu changing the order of the two
+32-bit accesses (which the cpu may be allowed to do).
 
-commit c153da3993549a420d706b8dced0bc2d84335b6f
-Author: Mina Almasry <almasrymina@google.com>
-Date:   Fri Oct 30 08:35:37 2026 +0000
+I'd imagine that a most of the write accesses are actually done under a dri=
+ver
+lock and when code logic stops the value of the physical register mattering.
 
-    netdevsim: support devmem RX and TX bindings
+I'd guess the main issue is reading counters where there might be a carry
+into the high 32-bits between the two reads.
+There are all sorts of schemes for getting a value for the counter that
+happened between when you started reading it and when you finish.
+If the hardware splits the 64-bit cycle you can assume that if the low
+32-bits are larger than some value (which might be 0) the value is correct.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=12a5a1df-ce31-41d2-b67a-fdd0c6ef8ac8
-
-AI-generated root cause summary:
-`page_pool_dma_map()` pre-maps freshly allocated, uninitialized order-0 pages
-(allocated via `alloc_pages_bulk_node()` without `__GFP_ZERO`) using
-`dma_map_page_attrs()` with `DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING`
-and `pool->p.dma_dir`. Because `nsim_create_page_pool()` configures `.dma_dir =
-DMA_BIDIRECTIONAL` and enables `PP_FLAG_DMA_MAP` whenever the `netdevsim` bus
-device has a non-NULL `dma_mask`, `dma_map_phys()` unconditionally calls
-`kmsan_handle_dma(phys, size, DMA_BIDIRECTIONAL)` for non-MMIO mappings without
-accounting for `DMA_ATTR_SKIP_CPU_SYNC`. `kmsan_handle_dma_page()` then runs
-`kmsan_internal_check_memory()` across all 4096 bytes of the newly allocated
-uninitialized page and reports a KMSAN uninit-value bug.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0be490756ab5ac6cbbb2
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
-
-8021q: adding VLAN 0 to HW filter on device eth9
-=========
-=====================================================
-BUG: KMSAN: uninit-value in dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
- dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
- dma_map_page_attrs+0xbd/0x120 kernel/dma/mapping.c:202
- page_pool_dma_map+0x11b/0x7e0 net/core/page_pool.c:556
- __page_pool_alloc_netmems_slow+0x458/0xb90 net/core/page_pool.c:647
- page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
- page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
- page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
- nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
- full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
- vfs_write+0x45a/0x15a0 fs/read_write.c:670
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was created at:
- alloc_pages_bulk_noprof+0x1458/0x2020 mm/page_alloc.c:5420
- alloc_pages_bulk_node_noprof include/linux/gfp.h:231 [inline]
- __page_pool_alloc_netmems_slow+0x2d9/0xb90 net/core/page_pool.c:637
- page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
- page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
- page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
- nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
- full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
- vfs_write+0x45a/0x15a0 fs/read_write.c:670
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Bytes 0-4095 of 4096 are uninitialized
-Memory access of size 4096 starts at ffff88813558f000
-
-CPU: 0 UID: 0 PID: 6149 Comm: syz-executor386 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
+David
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
