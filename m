@@ -1,74 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469298;
-	b=rYg4FGiHQKpOnzwJxH0AM3G7cbs6blIzaYpyM2gaX4/9nhFwGXJEKQNwb4+3wkjhlu8+
-	 tbo6ZCzhsPal4HcoUEINEr1+/7if5O2J4RB5lIiMtIMBtFM4IReMoZmSX50GRSWKXTdeF
-	 Kx7OfZwZD+ctYwF/LcoAQb5Qf/m8u1xer0tivK9n5yBEtonYgYQv/U+kr+v9mc471VYuY
-	 aEd6fMb2jQupToD40rUP+T9DfO5z0LXAOiBVFvR//4cm3fJxOihk8JLIbzmoXNzX/+VUG
-	 zanYIHkdBebsws7FWz1eHL1otmHxO9PFS00lMYAtNVo6eoGdDDsR+8YsJjrZdngCtnQ==
+	t=1798469800;
+	b=pnJqVxuIn2vgppJSaND5grttdwrMxwrOEjEWaskefWGo8tFgKgk6C/HzganmutGBpAFA
+	 sUomGYkOqAe1SN5DC1ruyPF19ppD2I8l2CGSMW+twDJUVl8HVkUVRDAmxy5GVslTNbQeg
+	 APFM1vZyIgRXQTU7WaJBoN7hB2gJqPBoSRpmX6EWqqz4Suumq3FUjPrO5A5iKwlYn8fHg
+	 YkDqimeDW2xP6Z6yIqAeHfs6eJNrxj/HicpjARjTMCeJruAVzVciazRiUS3N4zzkSm2zU
+	 8gX1QVetuBNz6qipOv3s/KTf6p/uT8in82yrNRRUumM3qglvqHYzRKvIx5u3Tp1z5Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469298;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Q8qgfy9cKg0Uo0/k04UIUyPaVCR5FUHkeF5WJVCixjU=;
-	b=IpgCQod88hYQmfDXWTdnr7wgpHupdVrZb3OTuR6/bLgrn+erRbhnjAEdgE9L6WNHqNqJ
-	 q4dZVD/lYPh07RhhKRZFGi1vgB42AfSFwAkiCG58oCUC+rnSsy1nqZVpSfx9Kf83T212f
-	 F9+l3YPb2cSX3ABgbOsBYyHiMWW9+yQZJ6NUzYwjXej/gcckTG24Ma7rh4J+PESTXqJrm
-	 Z+CID+fsRTvsJfUh5WeG3lYX7UOTjbW1BBYBtoZWGga3bqDVlFm1MYZvzZnSW1cFt+Jb7
-	 LAY8SH2svBNHYaU+PEC8RtBiGZk7PdKc0Y5YlO1LtDHvrCp7Q04OjLvQqJ05BJBJNZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469800;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8QTLZqZSP9awwjocaCeGgUPe0XLHxhOZ3M4dfBe9R8A=;
+	b=0PFaq2/XiPvq4wcjQVflZESPBc/XgQcZjqJ25zy3m12JOG0x7RJv1hKYBWEtqNZzWvG8
+	 uSiaScNkRz9fygcrXehA1Jq+DcpriO97qUK1+HWTok6Xw4hlfOcK3U46JsrDMrpt++Daf
+	 2R7JCjLIjq45CRmYZpAa1fZzLejP/HAt13wEIP4oa+Lwo6ENoPzUgWeOobS8aCY8CXhLR
+	 XR+RXA8PaLFfiwyX40KkljVARRNHKg1Lbc9xZg3xVrm+dUcxiuBBgIqImkpd50eWmMToi
+	 +4oP3bl4izXb/1DKtzFQUJTt/MkYNRQPwYxdE0zpc9/EdOw00VhHVJ2vxQhFc0oum6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LC9J8XfT;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHwmCq9Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EC2606A685
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 14:48:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1EC2606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73062606A682;
+	Mon, 28 Dec 2026 14:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LC9J8XfT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798469297; x=1830005297;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Q8qgfy9cKg0Uo0/k04UIUyPaVCR5FUHkeF5WJVCixjU=;
-  b=LC9J8XfTYoRV8sBoAJ++KBX8TjtFhl3I7VKGIgYiCVaocljOAJVjesqj
-   mI2VVz+wD+LO0WZS1BwfWC0NBoQFJlZbFKZv0sPTy1rsK5ZBt/MWsTklB
-   h7mwS09OVFBDpEfbqu+z14nlOqzxyoj48+UsWZYsZ9b3sjIoumVTdNEj/
-   SjnbHFAdzAbPXVl6IjIqHhyg0w3JiZgAlY8/SJJ3GdYRix+lktgqVgmnK
-   v5/m495rt3rbSQtWxt1z0yDCjEN5rEl0wze297geuIaH8oTsrrIZS9MNz
-   i1CYLl2/4E4P9tzPmi9kqMChY5MFd0PMPSmkoXy6IG7spPbPdkoZ+XF0R
-   Q==;
-X-CSE-ConnectionGUID: hchsVMfnRbO6DDGwlHbewg==
-X-CSE-MsgGUID: /M94Ypo0Sti5hO+6T+6r3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7290702"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7290702"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 06:48:17 -0800
-X-CSE-ConnectionGUID: eL3GXSpVTGylaAKupzaHmQ==
-X-CSE-MsgGUID: ddCn8hdfQMyrR43vuj4sbw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="17068123"
-Received: from ubuntu.bj.intel.com ([10.238.152.72])
-  by fmviesa003.fm.intel.com with ESMTP; 28 Dec 2026 06:48:15 -0800
-From: Jun Miao <jun.miao@intel.com>
-To: m.szyprowski@samsung.com,
-	robin.murphy@arm.com,
-	jun.miao@intel.com
-Cc: iommu@lists.linux.dev
-Subject: [PATCH] dma: swiotlb: Avoid redundant store to dev->dma_uses_io_tlb
-Date: Mon, 28 Dec 2026 22:46:39 +0800
-Message-Id: <20261228144639.1142795-1-jun.miao@intel.com>
-X-Mailer: git-send-email 2.32.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHwmCq9Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC181F000D9;
+	Mon, 28 Dec 2026 14:56:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798469799;
+	bh=8QTLZqZSP9awwjocaCeGgUPe0XLHxhOZ3M4dfBe9R8A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lHwmCq9QaltrlsbDdbWCkeMoK2V41jHC115hANIq0Etk632M66kggZkYjGMDYUrcO
+	 FIcdIagcGe7dmbJsIDOXLyKdWVGMUWjKx/YcaTOKRhY6iLMhMg7qpg3r6hMPFIH0XH
+	 umLybiO1MlU6TIRiozB1qfqeuEqlRWPNsmxoJvFaqflzWCuirfDZZP28o5aVal5IQQ
+	 68dQqbvPYXK5CCOdOiwAUe1xP+OWxodlE/tayUt5FIA7vDZWrtm1wIKEI2Y/5HtgcB
+	 IHWlk9dUZWEVgD8ADz1MiKjlEx9VPa2K/n4FTwp6NqFIzw5T02xWY1/F7aBLlT73yX
+	 VtKfUZZQZQUKA==
+Date: Mon, 28 Dec 2026 08:56:38 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fabricio Akio <fabricioakio@gmail.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev,
+	Martin Botka <martin.botka@somainline.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
+	Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Dmitry Baryshkov <lumag@kernel.org>, linux-kernel@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>
+Subject: Re: [PATCH 1/4] dt-bindings: iommu: arm,smmu: Allow interconnects on
+ non-Adreno SDM630 SMMUs
+Message-ID: <179846979753.4177386.10825769130351014188.robh@kernel.org>
+References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
+ <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -78,79 +72,24 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
 
-With CONFIG_SWIOTLB_DYNAMIC, swiotlb_find_slots() sets
-dev->dma_uses_io_tlb on every successful allocation, although the flag
-is only ever cleared in swiotlb_dev_init(). At the same time,
-swiotlb_find_pool() reads the flag on every unmap and sync of a
-streaming mapping.
 
-When many CPUs map through the same device at a high rate, the
-unconditional store pulls the cache line into exclusive state on the
-mapping CPU and invalidates it on all other CPUs, so the line moves
-between CPUs on every mapping and every unmap and sync on another CPU
-misses on it. dev->dma_io_tlb_mem, which is read on every map, unmap
-and sync, sits next to the flag in struct device and is very likely in
-the same cache line, so it is slowed down as well.
+On Thu, 24 Dec 2026 14:37:56 -0300, Fabricio Akio wrote:
+> The MMSS SMMU of SDM630 and SDM660 sits behind the multimedia NoC and
+> needs that NoC's bus clock. The CPU reaches the SMMU's registers through
+> the same NoC.
+> 
+> Allow the interconnects property on SDM630's SMMUs, except on the Adreno
+> one, to describe that path.
+> 
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> ---
+>  .../devicetree/bindings/iommu/arm,smmu.yaml          | 20 +++++++++++++-------
+>  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
 
-The effect is large in confidential guests, where all streaming DMA is
-bounced through swiotlb. In a TDX guest with 208 vCPUs and a 32-queue
-virtio-net device (vhost-net backend), pktgen sending minimum-size
-packets from 32 threads reaches:
-
-  without this patch:  6.56 Mpps
-  with this patch:    21.03 Mpps
-
-A system-wide profile of the run without this patch:
-
-  59.75%  [k] default_idle_call
-  22.47%  [k] _raw_spin_unlock_irqrestore <-swiotlb_search_pool_area()
-   5.01%  [k] swiotlb_find_slots
-   2.51%  [k] __pv_queued_spin_lock_slowpath
-   2.43%  [k] dma_unmap_phys
-   1.83%  [k] __tdcall_saved_ret
-   0.97%  [k] sg_init_table
-   0.68%  [k] __local_bh_enable_ip
-   0.62%  [k] pktgen_thread_worker
-
-Only store the flag if it is not set yet. If the store is skipped, this
-CPU has already observed the earlier store, and the full barrier that
-follows is cumulative, so the ordering that the existing comment
-describes still holds.
-
-Signed-off-by: Jun Miao <jun.miao@intel.com>
----
- kernel/dma/swiotlb.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index db65e8713958..db7ebc7e4484 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -1393,7 +1393,12 @@ static int swiotlb_find_slots(struct device *dev, phys_addr_t orig_addr,
- 	inc_transient_used(mem, pool->nslabs);
- 
- found:
--	WRITE_ONCE(dev->dma_uses_io_tlb, true);
-+	/*
-+	 * The flag is never cleared once set. Avoid dirtying the cache line,
-+	 * which swiotlb_find_pool() reads on every unmap and sync.
-+	 */
-+	if (!READ_ONCE(dev->dma_uses_io_tlb))
-+		WRITE_ONCE(dev->dma_uses_io_tlb, true);
- 
- 	/*
- 	 * The general barrier orders reads and writes against a presumed store
-@@ -1403,6 +1408,8 @@ static int swiotlb_find_slots(struct device *dev, phys_addr_t orig_addr,
- 	 * First, the store to dev->dma_uses_io_tlb must be ordered before the
- 	 * presumed store. This guarantees that the returned buffer address
- 	 * cannot be passed to another CPU before updating dev->dma_uses_io_tlb.
-+	 * If the store was skipped above, the barrier is cumulative, so the
-+	 * earlier store that this CPU observed is ordered the same way.
- 	 *
- 	 * Second, the load from mem->pools must be ordered before the same
- 	 * presumed store. This guarantees that the returned buffer address
--- 
-2.43.0
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
