@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424652;
-	b=g3OFONuLvF0ObN5kR70Vk4Vio9UQO3SxFkjTzwVBBETYBj4CQNmkHwibWLX8lIpVYCGm
-	 JRKR58aRguEKIT3GthDzd59vJFMp0Cn6FlTyYF7umLAKci3WcktG4pxowxg1N/uFmCbC1
-	 D5icZyeeAk9BkILmrn9DQGJTL5ie82RptzcUVXiXBGEpL1cPtPhfaw4So6UCU/DCT9Olw
-	 53e/EhMuZs5IGKxLjfe8PjANpyHLPM415WpOzOXQJjGGc1li17FRQlB12q6iOxkQl/o+B
-	 2od67vf+P7M7Jm5PeJjI3KbKrhMYnJzGQQ8iUHxrx1D1zLgvXs1Qay1OrW8btJaT/yQ==
+	t=1798424853;
+	b=5Hz/VuX3OkCMDabRCQLLK31R45S6tz+4WSS9Co+da9gjNdtHLwqqB664P77HVXC+w5T1
+	 8+W75v5rGHeH8x27hobiIkWfQxEXpOj7mpDjpbGq0S7ELpJb2brs4E5VmxXOrmmpX6FLE
+	 CALveOvPUVqoyUoq52BVyD+JsvTNaJj+iJstrkUw4lIGJCePYlaPZlNnn3nQgMJXb8xab
+	 WZUPOIeoUhDaqTl4518nbwOkkM11BF0JQmKOftHcBREyPlBbJOfRX3cA7db4TKAG1afWO
+	 tASGnVqGRsteAVQoyXHFWK2PCKJiV00vpZB6/Q2ZgacA3XMHdKWSKNOvPcyyxBh7vAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424853;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=sKUZQxZavMd3GCDMo4jiGBNT5G5o7gvyc4a6ldRgyDU=;
-	b=BqrrEWTLAGEu0ASrj+Bvqnju2cEZta0X5SZGr5fgx8uZ0hue5DiagwSM20/WoPlrI1VG
-	 3yvoUahnH89a47vkSna6So6eH+QM5o12adk1uOlqglb0dp6C0r41auTl5YX8vSp/xagFk
-	 /pcNjwbTP/NdiFwFhTQBSsBrBKnVFye8Jzlcpfy74AsPrbl06oA7jga138YfpKNFeimtB
-	 nwjw6R7GmkKBIEuCvkuWHknhZYXeDn065wXiQIcCX5yAcSiv4iHiXfaH6jJKfUIVU5PQL
-	 hB7QDPU7116e1WNfLUuJ0wz1iWqOL7iuTTdspkneCVv2TPYnu1twnGFpnlXx2KSYLWg==
+	bh=nEVKIlQd73E7dG+NEeaHr6OsMKiLURC04Ddgfj6wJqs=;
+	b=KmqiZiemhVgbAXtKA7cFOIswZjUZmmYNmSBNPOtirINfF3BeTe+EUegfxFJhWCkSWMlF
+	 5REYr15n39aWrs06gQkFgKXv96yyyUlkP7L0VuJw0wuJDY1Qkb2cpgBQ1wMl/cTnCh202
+	 kWY2TJ8zNHsSgV5hs5SmgaPo3SBMRLeQGQcNlF49b10F3G4GwGQBXOxfOE8MAXBqCk6X4
+	 n7IbdOZyp8/SDn56li3ni6pbzBoU5B124oBMKImJ5ZeiAC6e+8yBchu2JNqXysSEf5Xa+
+	 SYmQbftIx1/+SdZULAGuGwEAXkGegkG806QiDEkNzICtwx0D7jK9mPafDutNuWLKaCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KPSdrFOi;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/Qof7KQ";
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE82606A31F
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 02:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE82606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59000606A31F
+	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 02:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59000606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KPSdrFOi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/Qof7KQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798424652; x=1829960652;
+  t=1798424852; x=1829960852;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=sKUZQxZavMd3GCDMo4jiGBNT5G5o7gvyc4a6ldRgyDU=;
-  b=KPSdrFOileRRmUqRZJ+MLPjlrTw/l05dt44xRsn6ribBsyfjfsbiTAfz
-   YkF8HjHRkVHSmgxUYVjVM9D2/zLdndz4jUCioxgRhYSY4WqLg84X+EaX5
-   t7tuaIBmkE3Kepsxq8oMETipqGWuZXQeUnXAwVrJb2ugmrS530XhPwwdN
-   K3ZdUY+sbPFQubw6JTUlxYJWGbCwcFy4XGYF1jgnlfsvc3q1hS1HR36Q5
-   SjDe1U+cRA8fYhkXyxq9NvCaw+vwf/cQfbDzhWZmV6vlNfA63hbe2U83a
-   DFqavHx3Ajn9HUaHBXYt5QFIXeGvFhmCqheGVB6krtc4JeCMGX5di9pxI
+  bh=fBpuvFDLw/FQyyXgYmZTM8MgUwoG/R+AJBTUXYWoQiI=;
+  b=W/Qof7KQMVSYEVT52IWSQrUehMZ3tQ4mK7Ss4A9MimOBALq56YAZBisz
+   g48GnVUTQhYCf+CCksf/Gv0KlZq6lW142/3E+097yAbROEm7jKo9RJbCX
+   rwfZmg6AnQFOEe5aNtc0uZo6MFsZbrTrEDZ4YaSJsl1j4aoCUWhriJ6PH
+   2XzNI9GkSPS77EjxTnzHyqw9YsS8Cm+KlB2L2xIR1eZCqiD+5wkxawDvV
+   RLwy7Dacc4Xp6LhgFK4msUWn0nuJ1Sb3EGImpPpeDJimsQmMtVRqgbuU5
+   hLythF1CW3OCkxbgMoQBkturcRMPyvu5OeglyeW0OOGZKpKrjdZwnKyMH
    g==;
-X-CSE-ConnectionGUID: ktMlgEiuQbCiGvltb7RGHQ==
-X-CSE-MsgGUID: Y/iXTgQxRNW17IY6ymaVCQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7248607"
+X-CSE-ConnectionGUID: zEykiV5vTqS4hbOhhyjBdw==
+X-CSE-MsgGUID: 3yVBYWeJTZypgiMVmTIsiA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="2117767"
 X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="7248607"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 18:24:11 -0800
-X-CSE-ConnectionGUID: L1fcNUu/TkaWnBml2CMusw==
-X-CSE-MsgGUID: IOsnE3igSXeeGM4hN7tbKQ==
+   d="scan'208";a="2117767"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 18:27:32 -0800
+X-CSE-ConnectionGUID: KM8yOsNBS8eRnItRnwlvRA==
+X-CSE-MsgGUID: ItAPdz07QKm4S4YJlRAqWA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="20214706"
+   d="scan'208";a="16775533"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by orviesa002.jf.intel.com with ESMTP; 27 Dec 2026 18:24:09 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 27 Dec 2026 18:27:30 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>,
@@ -70,9 +70,9 @@ Cc: iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Lu Baolu <baolu.lu@linux.intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/1] iommu/vt-d: Register syscore ops under CONFIG_PM_SLEEP
-Date: Mon, 28 Dec 2026 10:11:00 +0800
-Message-ID: <20261228021100.3457923-1-baolu.lu@linux.intel.com>
+Subject: [PATCH 1/1] iommu/vt-d: Fix cntr_evcap leak when dropping PMU counters
+Date: Mon, 28 Dec 2026 10:14:22 +0800
+Message-ID: <20261228021422.3458036-1-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -85,51 +85,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The syscore suspend/resume callbacks, iommu_suspend() and
-iommu_resume(), are built and registered only with CONFIG_SUSPEND.
-syscore_suspend() and syscore_resume() are built with CONFIG_PM_SLEEP,
-which is also enabled by CONFIG_HIBERNATION alone, and are called from
-hibernation and kexec jump (CONFIG_KEXEC_JUMP, which depends on
-CONFIG_HIBERNATION) as well as suspend-to-RAM.
+alloc_iommu_pmu() allocates a cntr_evcap[] array for every counter
+reported by the PMU capability register. It then checks each counter's
+capability and, if a counter has an inconsistent width or lacks
+interrupt-on-overflow support, reduces iommu_pmu->num_cntr to that
+counter's index so the remaining counters are dropped.
 
-With CONFIG_SUSPEND=n and CONFIG_HIBERNATION=y, these flows run the
-other syscore callbacks but skip the IOMMU ones. Translation is not
-quiesced before the transition, and when the image kernel resumes or
-the kexec jump returns, its root table, translation enable and fault
-event registers are not restored.
+The arrays already allocated for the dropped counters are not freed.
+free_iommu_pmu() only walks cntr_evcap[] up to the reduced num_cntr, so
+those arrays leak each time the PMU is freed.
 
-Guard the callbacks with CONFIG_PM_SLEEP to match drivers/base/syscore.c,
-and correct the stale CONFIG_PM comment on the closing #endif.
+Also, the loop keeps going for the first dropped counter: it rewrites
+that counter's cntr_evcap[] entry and ORs its per-counter events into
+the global evcap[]. perf may then accept an event that only a dropped
+counter supports, and fail it later when no counter can be assigned.
 
-Fixes: f59c7b69bcba ("Intel IOMMU Suspend/Resume Support - DMAR")
+Free the arrays for the dropped counters when num_cntr is reduced, and
+stop the capability scan there.
+
+Fixes: a6a5006dad57 ("iommu/vt-d: Retrieve IOMMU perfmon capability information")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- drivers/iommu/intel/iommu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/iommu/intel/perfmon.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index e4bfa1a4ad36..2ba088f878fe 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -1936,7 +1936,7 @@ static void __init init_no_remapping_devices(void)
- 	}
- }
+diff --git a/drivers/iommu/intel/perfmon.c b/drivers/iommu/intel/perfmon.c
+index e40ed253eaa9..949780e7218a 100644
+--- a/drivers/iommu/intel/perfmon.c
++++ b/drivers/iommu/intel/perfmon.c
+@@ -664,9 +664,14 @@ int alloc_iommu_pmu(struct intel_iommu *iommu)
+ 		 */
+ 		if ((iommu_cntrcap_cw(cap) != iommu_pmu->cntr_width) ||
+ 		    !iommu_cntrcap_ios(cap)) {
++			for (j = i; j < iommu_pmu->num_cntr; j++) {
++				kfree(iommu_pmu->cntr_evcap[j]);
++				iommu_pmu->cntr_evcap[j] = NULL;
++			}
+ 			iommu_pmu->num_cntr = i;
+ 			pr_warn("PMU counter capability inconsistent, counter number reduced to %d\n",
+ 				iommu_pmu->num_cntr);
++			break;
+ 		}
  
--#ifdef CONFIG_SUSPEND
-+#ifdef CONFIG_PM_SLEEP
- static int init_iommu_hw(void)
- {
- 	struct dmar_drhd_unit *drhd;
-@@ -2058,7 +2058,7 @@ static void __init init_iommu_pm_ops(void)
- 
- #else
- static inline void init_iommu_pm_ops(void) {}
--#endif	/* CONFIG_PM */
-+#endif	/* CONFIG_PM_SLEEP */
- 
- static int __init rmrr_sanity_check(struct acpi_dmar_reserved_memory *rmrr)
- {
+ 		/* Clear the pre-defined events group */
 -- 
 2.53.0
 
