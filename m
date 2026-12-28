@@ -1,100 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798486377;
-	b=fAJMAfOIwBYzI850J+2ffKWSHdDwXA2iR3GB3tO2EbH7paHvwIOUgSW48+iFZwMNdpLv
-	 h4AJGJNU98bBmxwygfOZLSqMFum3Peo9H4L0SixHBAOQ/CDO3PRkOYKgDyH7Uf4yqy0i7
-	 TecuLQOjb/knsbhm2aQn+u077RMpvZiiXaUdJfOQrWjctjwqw+n1GNWhcCVZ43zTEtNbu
-	 zMW+jxmVvFdrwfnKVtNv139a5NhTOQVjggn5zILsVkZPgLmg6DGZQFiVGt6wrrOkDYwtf
-	 Ngtgwa8Z8Vz2bwtndZ1bnAxD9t1WYzYdnFeadz3DRoZNEfjTqu+evRseqfTZ7cbFLsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486377;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
-	b=WN6mxmzr1U6AJ3TDGzYZhVW3QNlNQexXK/qOTn1JxJue4wQbYITAqaiaiDU4bq9omMKg
-	 9fKumkqgm37MYvfSzKkWpU2XuXY5eesfH44Uv7HOJjWcmJPYSy/YxqPTp2IFuhoGvY/+y
-	 RHUw9HW0jtcyoWJgK40pa8ahINvgJQIXuAFB+BS51ZuRNKTo6GqCP+qR6EVHcnOBfMZXn
-	 2Jyxn4+mLh+SivG0icDoyFc0LCsA3K6d16Vvn04dW/C3NNcnBnI3ev7f3+rVq2vs2auHa
-	 4+Ffv9Hz54HU0XwIIFAYOo/Bwhtn5litXaTZ3MMvIiSv5RH3wX6mHlyHawswKih7krQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AeeIfszu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798487387;
+	b=cYFHMrm7BoDf06C8lYC+iL1/ofcifzbI88r3kabdnoWvTLq/GLLxrLb2dnKr3Ph0uNYr
+	 9pNEE40uyCfGK9uvL9Oq9Z1FwWf0ByKDeyZ9+go1Dy3rq8RTpbAwS3HfJThAauKrV3qux
+	 vC1abgHzdxM0RZXuCGhG9LuW/A4t/KpkbggRfU6taSY7mjW49N9wWzNjS835pX7R0LpEh
+	 FTnaBBTUkDtblouvdmWJp2tBHWAYQhZa3JOX2Da+RomskXOUIlOqGM9PJFgHFjlvPVcbH
+	 18IQ+4XYGubGvVqie6gTuh6C76jJgLXG15OPV/+9VfFHE60JQA0w0AHh5UUF4CCuxUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487387;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=67sBK6J45wwWUWMwa38N0SrtD/goR0W6MtR2jELgOGU=;
+	b=lo4hzo65crshnVUduYCHsnPktQVid/I4G0QH23R/Sqrop1F4i/JqlyxHDzWaeZQxYB8H
+	 T50IRS/5Cqz08NnxlRlGrCv2lDm+PWTBMzXysbZKaPUrWG5vPw6qFKEU03vQbssvrtbrN
+	 n8Dl817lwneA4yAoLLLoHlF8BHfV7xEiOD4Ih8B9F5dQMbtukG0u6mexYIuf1g2pellUQ
+	 LHA0sL7SF8od7puYUT1loYz5yCozuHQSlh9X0KQ84KW/+YwsZHF0dnxACa0IgXI71Fn3/
+	 Uvpuyhu/BeFypfTaWUCRXq6xwIEg5ELsincwKm8WdJSG7hQ0ww8igNFQZmUexl867Zg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=92FLAuvq;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PgBs3WuJ;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1106A606A687
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 19:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1106A606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94614606A31F
+	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 19:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94614606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AeeIfszu
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b8fd3018cbso47538527b3.3
-        for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 11:32:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798486376; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VTX9jcJFKCyPMmZDM+f6rwueULlj9KZYXNVqgdPBtyyot7IcGXyOUqLsXbQ0cBQb7x
-         h6kuCtwqGCTe/NPtY+v8mV/2gWWnIB6QG+jWo2NLrCAcAR3ViYnjeh+iwzIP/kfAAnAN
-         RxxwTb52qxoVYoPXLcsp5HydLwQFF2QAk92GdPP5Zd94vre/oueaoomAHlh4x3FnGLa1
-         2HGP9jcilKvUIpOITlw94pclqzgmSWarPMfWbzCWxErOwxdvsSFbuJOW/H1xmq2ULzGX
-         Cy26/dTAxAJpfqQjjfYSnNu70bTyPaTEiMsvtwX599Tyo7q8m66ggblJKFCV9D/+oAA2
-         f+Fw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
-        fh=ADgU1Iu8cwyxCufXDvbYAAbYnE4sjDnANbCvzJJuT8M=;
-        b=lVvBh0Nxz+OsUPqBk20Hu64w2EgY4QRXNfBGk9eiNjWaoUUZ5O57hX5xFhPbQmOCDT
-         /KWmcyzVUfz7nWHSffzaZW6uvgg2YJqd3RWN1Npc1JRCxHe+Qh0GgZZ6vcoVibVKdoYg
-         NMd4mKp2VFV7lep+lkc4OreIIPon0riRGbtSVwNJKNqWukrQUUW3Bn8tptYd3TMyIIL2
-         GvUY9Hezh3Mj0Gp+WXkEhceErR6Edi8f+KKbQieCl2QwNrN0BY2p0WL7wir6H31mz5YE
-         7LtC0HR+ZpU5SEfgdbaoVzZiY0oVXyZDcMJlL7PBbDfmWbcO+nFspEEF7sKwLv7ZD6D+
-         qvfw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798486376; x=1799091176; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
-        b=AeeIfszuTDmW8ao3X2zqsbKrBFCBhn9xRwDp/5vTXdL+3uXrpfueXJPViJUEYJtAQQ
-         hW91yXnsaGp18gZAd2tjmoV8TD1oQYY1AeHk7q0bygCsP6a5AwtnnJ2uBOAkfpUnzVpC
-         QntAXPpRLWU9KZ2WhMXquY+c1lHMUhEJzhrG6uYFmgz4lRh3QmQlJDj1GCidQ4sVEJI1
-         cr/PTozzbMQYKyqtvWOO+4zUkfXvRWksQzVvbnYFdYm6TakY3nvej3i80px1FC7Nrv5e
-         PtzBSzAB80I4Ck9Dc5oabvFSuHiqC01bsaB47RBWlgnkOlTqz5q9xUg39NVdkfVZH8rM
-         CEbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798486376; x=1799091176;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
-        b=pAAEymQtMADCdmz/wS2Ge0g+jHfJCfTWlhmJZJZ96el9icapPR78OGZeK7ECMnHVxP
-         EMmMiI4x3MJJEx9ohH0re4Yvov4CbBExNtAt9fI8ylB2HWHdwq3+jpmu9is3X1uCOouD
-         yWBkD/RueyW+Ejyjcf2ggg32fDcuJ+WwrCv86Eu7y37bFJYwCx6SDSPW9iVkPslmLJg5
-         U0npMhOvTaVaZxHv4G11RRV3JXOeU5ncHp1CU1wlzmgd+2UJ+PTiESO3lW4KwKKwd4CB
-         sBbzfbHBrtDurXvp+PPwq4yWWXs/uBoy8ZzXMju24L+9GHTQBk1JpqXn7uK1ficpkBlD
-         b7Jw==
-X-Forwarded-Encrypted: i=1; AL+hErEkRlj+dza4+F36xy4mT+cQH+Yl+ZspjLvP3F8X3pKOn/5SSXw4r8rO3qMehafqwi+CMkDRfg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHLBfrDwVQIp4Dk/d5/OzOr33PMSk1YSDdohFO3jIMOztQPC2GM
-	ii5pkMqjRojcBAlr354xX7uauXYeoe+dBy0ka+PvUOoxSl5ApynOF6Rc9sZXVxTrphkNAPeOYou
-	04QTXFzUWdw1wZrYOhlSqb2/+o2WeKiYmj5IdsoVH6A==
-X-Gm-Gg: AZFdTZdKVyhe1uQ6OMKR01oLILvfg2fTtcxCka9ZM3fDZX3rmItbIpl4rePGEjP4sJ2
-	fbVAhicsAAZ93bCzQPGTeC6rcLhqY6WfQS0g+G6dX04U5zymXhZdHSxhD+s0LNUIqq9WAPNJE+r
-	mCDXU80LeTbBDcw3o/kU9MYdPRZJfwzajYP4R9jeRuAWMMuK7S0xY7G8Mm5af46/x8dNwWE4kw0
-	JQ1QHyBWwaYuRkphW1ZULuCCfHElsN/6qyIj4D3WWdFQgSQmkVHu/OgeyZe2+vGe2TOkSTByyz7
-	OpUnl6LD8JADp5vhLvTO5ZXbwMBmunXJOG1xrE76QLQy1grWpiRtP6rldpZ2LX/EdTrF7FpobtH
-	t7zIBwdEgLrWOBcJ1/w+64ZlWHckbG24+4iGuTpUalXpQ6+PsoX0B5T/WfZ8cH9+O22XljdOOr/
-	/VJOEfKUAc7Hs82Yc=
-X-Received: by 2002:a05:690c:e147:10b0:8b9:2e8a:dca with SMTP id
- 00721157ae682-8b92e8a12a6mr34154877b3.32.1798486376119; Mon, 28 Dec 2026
- 11:32:56 -0800 (PST)
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=92FLAuvq;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PgBs3WuJ
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1798487367; bh=67sBK6J45wwWUWMwa38N0Sr
+	tD/goR0W6MtR2jELgOGU=; b=92FLAuvq7sBEiZNuvtUzuSnol5RWXzBni6/BzqdFKH/OaIDXTJ
+	4F1MPkwIxoEJHlbVEygi1Kmx29r48/ERd/DQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1798487367; bh=67sBK6J45wwWUWMwa38N0Sr
+	tD/goR0W6MtR2jELgOGU=; b=PgBs3WuJJsVM2tOdzgbYDjZjV+hLJjIwS6ryzu+8YLiA+stFdD
+	OVl3nBqspQowiBQ4n2Fh0bbndL3dejmSNsTuGxTxIITHia/MSJB+csbXNwH+nDM3RBzV+olTH6t
+	92e7Sp8NbGRuq9vyfD8156IThFdK7dCkyGCaaIcOBLOqnknhcLIbzKwvZrrwDW3CB2odQBZKUPR
+	WU++wSMGAxf/qWgsMb1kSsJABTiRMynzJmbXwHK6VYjfwphKx6cqFg63vMCIq/4CfKh0ZulSbm5
+	HscQgYscTYqZNg4R/pDzVHJjcMPg3T/BsF0dGfPBYKxmL2ydhmgwxbSwqUWu7YEpUSg==;
+Message-Instance: m=1; h=sha256:btz1eR3HEq7rxBcv0cOp5T32BlvC1eHZCA5yL0gW
+	wLo=:+J63U2DGNmdWoPjcZXkANggRP4tJs9O7E8VejaV5Bxk=;
+DKIM2-Signature: i=1; m=1; t=1798487367; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHJvYmluLm11cnBoeUBhcm0u
+	Y29tPg==,PHdpbGxAa2VybmVsLm9yZz4=,PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFk
+	ZWFkLm9yZz4=,PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=,PHNldG90YXVAbWFpbmxpbmluZy5v
+	cmc+,PHJvYmluLmNsYXJrQG9zcy5xdWFsY29tbS5jb20+,PGpyb2VkZWxAc3VzZS5kZT4=,PGxp
+	bnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
+	ed25519-sha256:mw2J8i1C1ZdR6BppFiTKyuVEFPSZPkoo5SJh2RNpzE55jVqrX0aaM8Qeo/0P
+	dG+3gvz+XRlMQP6OMCXUO+j6DQ==|v2-mldsa44-20261206:mldsa44:fTGFtqGaJk0F5fmV
+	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|v2-rsa-20261206:rsa-sha256:
+	iGzgkQ3VMAdG20pWKVobPS/zusQ9xBuez6VH4NbQ+4dA97ChBTTc7dylPgcy7J9tnRf4h8qT
+	20+7HXuldN2DURjr3iEPqgsVLrKG3syGD36TM88fEg4qaZKbMwUmfO9U5NqGdQFg9UcFlbEI
+	W/V+SRZT1WYMz9vbcjG20hNrqQasn2zuG22B7/fntwnQlawG6QPuQvdtg9YM0t84PB2apiXG
+	8Ytvd+xEl+BJG5TxVImRVgmJHr3kdsT6ahiF9KcIynW/OkGQFgxejxszVQTNVHKLmHbbrFmF
+	d1O/dENMf3BNZj/IN+YxJ4MIl3HkzSJwDn2UOZxE3kY94UP25sXkhA==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Subject: [PATCH v2 0/2] iommu: preparations for ipa2 support
+Date: Mon, 28 Dec 2026 22:49:20 +0300
+Message-Id: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -104,33 +120,64 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797916149.git.gahing@gahingwoo.com>
-In-Reply-To: <cover.1797916149.git.gahing@gahingwoo.com>
-From: Daniel Drake <ddrake@baylibre.com>
-Date: Mon, 28 Dec 2026 15:32:20 -0400
-X-Gm-Features: Aa3M54oCvsp565dsw2Z4UqhMOSzKiN83hyKZH5YOy5c_69Vb7HO_oKLR2nPHa_4
-Message-ID: <CAPGwodo1_VH4ttKz01kQwXF1sA_NeTJu6tp2ybsd+DiJzA0mnQ@mail.gmail.com>
-Subject: Re: [PATCH v19 0/7] accel/rocket: RK3576 NPU (RKNN) enablement
-To: Jiaxing Hu <gahing@gahingwoo.com>
-Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, 
-	robin.murphy@arm.com, p.zabel@pengutronix.de, ogabbay@kernel.org, 
-	zhangqing@rock-chips.com, royalnet026@gmail.com, sidong.yang@furiosa.ai, 
-	ulf.hansson@oss.qualcomm.com, abel.vesa@oss.qualcomm.com, 
-	sebastian.reichel@collabora.com, chaoyi.chen@rock-chips.com, 
-	shawn.lin@rock-chips.com, finley.xiao@rock-chips.com, diederik@cknow-tech.com, 
-	alchark@flipper.net, leonard@lausen.nl, vlwwwwww@gmail.com, 
-	jeff.hugo@oss.qualcomm.com, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, iommu@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr2Jm7RjaEmtceQ/DopQpjLEttkA0h
+ LsLeACXL3n//RkyJaYM18MMiSbOHMMK8ngA25nQEnKzMshCnoWUGl82euTo/YiNN+hiQu6NRO1
+ ImFJrZS8K1nWfyPF7L9+rH+exfpAdttxmdJyHmD779SQ27//LJLDAUtXKCFk6XTc3bzg8OXBoT
+ zG1UC3L8gWI5v1a1QAAAA==
+X-Change-ID: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
+Cc: Nickolay Goppen <setotau@mainlining.org>, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798487366; l=1468;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=+J63U2DGNmdWoPjcZXkANggRP4tJs9O7E8VejaV5Bxk=;
+ b=38pqgLAjsniIXXoUH7UUG80uN/dmzA36xC+n9EqTMk1c13ArFo+rJscE0XJ2xH6l9uchcNL24
+ 8C/GL1sR37bDH044PBO84Q5yZIovpiMhvKM0cc/LKtNhM7Qv/NMrIkP
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-On Tue, 22 Dec 2026 at 01:30, Jiaxing Hu <gahing@gahingwoo.com> wrote:
->
-> This series adds RK3576 NPU (RKNN) support to the mainline rocket
-> driver.
+This series adds support for device grouping in qcom_iommu driver to
+support ipa2 on systems such as msm8953 and fixes probe-order bug 
+where ipa driver should be probed first, and then ipa_bam on arm-smmu 
+systems, such as sdm660. This is a prerequisite for upcoming ipa2-series
+respin.
 
-Tomeu, pending any final comments from your side, I think this series is ready.
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+Changes in v2:
+- Dropped export of internal dma function
+- Fixed early return in arm_smmu_device_group (Sashiko)
+- Fixed memory-management issues in qcom_iommu (Sashiko)
+- Link to v1: https://patch.msgid.link/20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org
 
-Thanks Jiaxing!
+To: Will Deacon <will@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Joerg Roedel <jroedel@suse.de>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: iommu@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+
+---
+Nickolay Goppen (2):
+      iommu/arm-smmu: do not clobber group with ungrouped SID
+      iommu/qcom: Group devices that share context banks
+
+ drivers/iommu/arm/arm-smmu/arm-smmu.c   |  30 ++--
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 252 ++++++++++++++++++++++++++------
+ 2 files changed, 224 insertions(+), 58 deletions(-)
+---
+base-commit: e79dd793b0596318e0edde5d622e8d6d07c58566
+change-id: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+
+Best regards,
+--  
+Nickolay Goppen <setotau@mainlining.org>
+
