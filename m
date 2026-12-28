@@ -1,112 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459792;
-	b=yugpueH8U8b1Vnkma421QyTq718YRSiYd+AXQrduU4e1IHSA5tYVprGPTCB00WnA838l
-	 bPyNSniOp2pXVSQShLjJ+CmIGbttdfCmH9s8R1EdX9EdC4noc+OrBklMF7tMExWEg3lhu
-	 pOSBICnx76N/m/h5ZdMbPfeprAdPI7i85oZuAwkeOFWWXVGZs1UoKFvkIXYqLUD+ipAt7
-	 up1lJhsHcwvmGx5PNo90GFiU6iliyobNTw/25nvd6X4WRHYrbnKbHCSWkdms6F82hYHCh
-	 GASMQMixmG3yeaCE/DW8v9qqaCEEIA8gK3/7itjxEBaq8bukV3xQn0lgz8uaqtuolGA==
+	t=1798463270;
+	b=0d4aYrqjnFpGMiYxJEJt7tOcs9H/79XNyPbRLFhcrT20Q2XGiC52Axg/LLukmNLBCGqL
+	 hSVsGka9zFv1LOEQmunZ2nkiF3yVqwpmtaSSvOQBdR7jh38n5AHu4+HHuL4l5zpkSpISH
+	 DqlOKkPIN68iWYt//oUrs6qt/Rw5xqE7huUZ87QjNcrldJb5+ldvBAT3Bs56VkWSIh1YY
+	 QpdU99QB7YI6l81phxCIE9f2pSZLYaJhfH/3H/wKW/6BojjXEhIgzRSA5Aq8DiNdrewtu
+	 ysUMYZLtzkJ1a/RoW4hTXNpSR5rfoADFqhI3qAiSddleFbZ36sYSoXA0xS6KcMs4qog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459792;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mNCD+8cSh13GnL9ijSMF0a6J3s8d0o9Y49TxoDGPgwo=;
-	b=fnUZVrJyctr3wwrHsXg+Jjvxwruhg4G4JORnF6SjSkTm/mhgNE7Tbp6a3Qf+1qWXcR3r
-	 d7mlhQpxH3Kxv9TF2hFys+W15ityHmRrcWuXBcfHhL+5VdxGGkItiiLhQ63UbHLfFVdI9
-	 //e20K+vOJbMJ/Zy8cj+vGNPC+4sY378LtSPdYFtwbuj151T/ifkI9wkeJkqF+8ERKECK
-	 058RwDMwnjhANVEh9xbsqA5ziexE6IuEhRMDeVJVawx86uuOurHsiPQ/3rhSS78qpG+/t
-	 c36nEh8KcePqgw+cVxnz39f6kt/zVVCG9Nw9s29LTqz56ipinPLXRPwtvxU0VIsgd1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463270;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xcIRwyjDxjtBFYzzNyEES5n89ODlhBCMGUo0pS8nZ1w=;
+	b=Fuu1DyMQN3Gp8a7ON3y5kLYEQOopO9ofW7HqW/3k6nID1Uh+3HKPTxUbKGXYG8QtjS4C
+	 H/zDptCXk8tuVz1O7xkWMZBAkfdYolNsn1oeRUZCxeuTVJtwY8RLqy1pxUgXjYu+XWqb8
+	 E6N2xo4ptoez0StD+bdzLRVlu2ZVi5Q/uDwLOm5lT9xhQ7e976Y3+P3WcSwExNNRZwUwn
+	 sRpogw6X0tqsadxnKlsfvP7YlB06uzmbrjLT0Ci6jtE+RVDOD2T3ZkENU18+6iC9eUyT4
+	 BHU6oLUGAA59HoQ3IPGbuqVR9EHHJKLR+ZiACzbxXJ7EZsq7dxqOAzz8H+xYq49Y+CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nBRPbmCH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TF38fbmK;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DASG2k3F;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69463606A682
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 12:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69463606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2029A606A31F
+	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 13:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2029A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nBRPbmCH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TF38fbmK
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSBqlFL684046
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 12:09:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mNCD+8cSh13GnL9ijSMF0a6J3s8d0o9Y49TxoDGPgwo=; b=nBRPbmCHVHL+z64M
-	TsFTFAc0QbDGimFf6Ik7MMLNvpqQQhjhzN5nYIjeTYPWmbVagRMN6hfn3Q456YsB
-	b3VH2a+sct7Z5CCJDRv2naiNjF0OmrhWNJCjeSC8Fier8o86zWaMIhNh6tVDE2Eu
-	deL1rP5aaw0iwhSK/KqxNjSD3Ved/EYS97ub8kUazz1jYM2GewjHND+9n9oacd/O
-	rjcQsKGQdPLXBuprwQptcmCV1vgUs2YQWs/7hrqsy+K7Ea4Qkhi7mpAhZhjwLO3W
-	Nn/tFHPPaBo0Cx2nD8kfZyrryEB/r3qlPPxs9QP82Y3feyo7yRQDkVO+ApIC4ogF
-	FHts4Q==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jum1rrn6g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 12:09:50 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so3769861a91.3
-        for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 04:09:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DASG2k3F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798459789; x=1799064589; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mNCD+8cSh13GnL9ijSMF0a6J3s8d0o9Y49TxoDGPgwo=;
-        b=TF38fbmK+SFEcn0pfg49xFNjeAWjKiPk2YY1q22QaCD5v80Lb+JIDcbnqdDR1MiW3y
-         xc9mC2jeOKeDerAlwE9Y+Juc/g0OJiMcCyzVVdyvTMP43upQZR7gUauK0tvrv8CI9DT1
-         JyDbnjqWE5oL7xyocdkH9BPe6eTiIIwgSRlsyMeI9x+N8XEIFiZoaNP5VXwCmcY83zQa
-         onrbVRGXokGHnsnnAKczRJsCaUz0VBQYp/Ab7RQUxjczUA3Xp+/Czv1irZbA/jwnv6Kl
-         uWALy0mZJFkNb2j+SgrpE5gwvtm5dRDZl9ovVKD82ZIiRYqw1o8ei9t/Gjv84e0GGdLh
-         KMmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459789; x=1799064589;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mNCD+8cSh13GnL9ijSMF0a6J3s8d0o9Y49TxoDGPgwo=;
-        b=Gb0rPCFNmEdFM2a7hxCzhVUxnb5yOHtmnRu2N8ovC1oxpjKSS+FC1vS2bxF9SOPeLD
-         NF0oTob2KOEZ6+19r5XwLV0nfNSTKqpQ32ZHezsvtrKndaaIi1NuwTjRaCjl/TSuDQm3
-         DrHaybjBGOBqNdud8HbXSZl9ql7R9cnp3DBfBmPwbJrwee3kCY2wGWAXLHqDtlBbGRAW
-         R1vvfVmoVHRcqq51DFugSoyTaSLjvtvarF8oi15nNotHZ5iBHduzDSUxchVVjX0sszzP
-         jM/oZNFvxUmngQJXooYIaAR5H+sJggdQTK6903hq7rmgljGhSeFDGhvNVxoSHFXkuw0w
-         YHyw==
-X-Forwarded-Encrypted: i=1; AL+hErH4ScJUTqlaScbjYDGKK4zf1wUQDNF99QVr35NUimrMu9o3m176EUtiYwfwqCe2JYAFzAUFdg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH+4cgTMyIOXLGlMCSAhLIUZD70JPFQ101PB/bIVRqVgQgRT0bl
-	YlUZyb+YtoLIuF5fl8+Beop0sr2El6U1GnHZNuoxN/riRtOgy/JvwwzRQBlRNmTaU8PeHL0falL
-	N4eRi5LpFTi1F8DXeXSoekYlRZKSYidivxebn1iaJY5Xcy8Dddk+BMvG7oA==
-X-Gm-Gg: AZFdTZcf4OlOWCJACzuiikdeBz/vi0FD/A6gMYdbYh4umh8CB7TmByV72+qm3Pd5Csu
-	W+KywUNKDkWQrQFOIijqgIH+KXz49ztwm6EJhxk6jNoHIYAjLedlblFkR4aiXYBq9CBoNdt3JwE
-	b2WmZK+NN6082dB5ykZmJLWknzB2geLkDaNEOwrfcMbp+6wKLzMyYm3kVSnPbP0KOKA9mAixjGV
-	vfIb5Q1U7iLjptZ7UMvdBzu6Fjqf+zjThtlfG2eYGfH0mwe+H+2nge5R0HS0qc4MrpldnYVUPhi
-	6Fl2IDJ2h/KBpjHQtACRoPpfinOaOEUxdhyclMcdkzGE+b3IOw+ji7PAtV8TM3eBy+qfEoHAOVQ
-	HDLASsiDl3bE1XaLtxDF3Ktzw6PzdxdnOe0LJxjeh8jmfxXHsg0Z2wt+SDZntwZJBdZKELwSJ35
-	9hKtIDgRzyiGo30mL7EFOAdN/kN2BS/5DOsgJ41fwA5bk+bb+QE/yYjH5sfbup5QRuGfQVnPyC
-X-Received: by 2002:a17:90a:51e3:b0:3bb:f75e:80af with SMTP id 98e67ed59e1d1-3bbf75e82a5mr8009337a91.52.1798459789100;
-        Mon, 28 Dec 2026 04:09:49 -0800 (PST)
-X-Received: by 2002:a17:90a:51e3:b0:3bb:f75e:80af with SMTP id 98e67ed59e1d1-3bbf75e82a5mr8009321a91.52.1798459788606;
-        Mon, 28 Dec 2026 04:09:48 -0800 (PST)
-Received: from [10.50.9.225] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm46880998a91.16.2026.12.28.04.09.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 04:09:48 -0800 (PST)
-Message-ID: <c7e7a6c7-69b3-4e2f-b39c-df5e091acf04@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 17:39:42 +0530
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798463269; x=1829999269;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=xcIRwyjDxjtBFYzzNyEES5n89ODlhBCMGUo0pS8nZ1w=;
+  b=DASG2k3FCzk4Ul4Vyr2X4pU37N04o+qui3wvjMjQGKdZzIuagy0Cpo9l
+   xh9JuRMGcris1y38EQxSAs7eC0FKBIqCBt4xbwQxNU1gsewxJLQ8xSWBX
+   sISR2J1mRN8pwFCPU+e8q5Su9Aneqgo2KuLD+1cBdf915MyOXh3s1hDTG
+   WdOuRPxRFwz+DMvZ/Mxwe5xLHpS7P6rUuigY6LDmtqKl0tEXUccELNG9X
+   jk2tS68/JKu0zN+YIJe/21C2YiwcJTjfHqHdl8/Xe0Y8X6ex6vKDN1Swt
+   6t9At6D5xMT5KXV4l7R71e6Ion66vsumTg0UHHPU+uDtZ4pf+LZwQcWHK
+   Q==;
+X-CSE-ConnectionGUID: GzzD3p5nTguRphXLmjqYbw==
+X-CSE-MsgGUID: zxMAQaRyQXOY2VgD289BTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7417012"
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="7417012"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 05:07:48 -0800
+X-CSE-ConnectionGUID: DH+aEN7/REabltLuU5qZKg==
+X-CSE-MsgGUID: sz+jPOxSSg+fBKZlbcmOOQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="21874257"
+Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
+  by fmviesa012.fm.intel.com with ESMTP; 28 Dec 2026 05:07:44 -0800
+From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+To: Lu Baolu <baolu.lu@linux.intel.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	baoli.zhang@intel.com,
+	paul.mei@intel.com,
+	kris.pan@intel.com,
+	periyakaruppan.kumaran.kalaiyappan@intel.com
+Cc: Michal Camacho Romero <michal.camacho.romero@intel.com>,
+	x86@kernel.org,
+	iommu@lists.linux.dev,
+	tboot-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Mateusz Mowka <mateusz.mowka@intel.com>,
+	Adam Pawlicki <adamx.pawlicki@intel.com>,
+	Pawel Randzio <pawel.randzio@intel.com>,
+	Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
+	prabu.renganathan@intel.com,
+	ranjan.dutta@intel.com,
+	lili.li@intel.com,
+	tian.teck.chong@intel.com,
+	chun.yee.kong@intel.com
+Subject: [PATCH] iommu/vt-d: Add abort-dma mode support
+Date: Mon, 28 Dec 2026 14:02:22 +0100
+Message-ID: <20261228130222.1659354-1-michal.camacho.romero@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -116,98 +95,329 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/arm-smmu: Work around Qualcomm SMMU-500 TLBIVAL
- granule issue
-To: Konrad Dybcio <konradybcio@gmail.com>, robin.clark@oss.qualcomm.com,
-        will@kernel.org, robin.murphy@arm.com
-Cc: joro@8bytes.org, kees+treewide@kernel.org, gregkh@linuxfoundation.org,
-        dakr@kernel.org, panchuang@vivo.com, prakash.gupta@oss.qualcomm.com,
-        akaieurus@gmail.com, iommu@lists.linux.dev,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261109222214.3988154-1-sibi.sankar@oss.qualcomm.com>
- <31ed6eab-d237-4233-9fb4-5d7a3f2be71c@gmail.com>
-Content-Language: en-US
-From: Sibi Sankar <sibi.sankar@oss.qualcomm.com>
-In-Reply-To: <31ed6eab-d237-4233-9fb4-5d7a3f2be71c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NyBTYWx0ZWRfX2SEvs2B+rXCd
- EuQY8YxI5dvs3PX/M8BbLzAuGg5fm9oItHGZZ0hs+IqNfjv4XnoILqyQFjPbX3i8m1/AmNUYEpZ
- llKYnMla2VNMiIAFvsCUMwdh0Kjag4+gVsDDC2Ph4CNeuHpUCClGNlTqRg9BSHjuS2lKKX/0Mq4
- 6M3+Ezq9eZL5CA+9/2UFPZ9UebeUDfu0wSHBoZinkcoEmUdOJOraOCZVKpA3220S+ns9BVU3xZA
- nnNLakXhzzowsB3ms/0D5i2DuHNNmwuLc8PmDdP6nXIKinp+yIcCABjDA+2BlYBkhmVOJTYn2e1
- OFRGFb5apM4HIU0ClORXY/gytBtMkQVWQcXkREqitrq0t3y0xoF5zZ92jhcKJ24t9K5Lmmf1Nwj
- Dkqg6VUgKfsGelBIzkRboTBIQos9h/5cazdVtvUnIkR2LYaWnsxDeG81+NWGWqM2pqhZS89i3Qi
- DYTQx+Ha/igclHKra9Q==
-X-Proofpoint-ORIG-GUID: Z6NC7OmvIR6602Yu7OJyISZe73bICDD9
-X-Proofpoint-GUID: Z6NC7OmvIR6602Yu7OJyISZe73bICDD9
-X-Authority-Analysis: v=2.4 cv=c4Q+0h9l c=1 sm=1 tr=0 ts=6b32518e cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=YoVGwBRP-YAlf7rai8gA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NyBTYWx0ZWRfX4XDognoi6/lL
- L0+O6EPlDg1RLupUxXD50N/XuFGbi7I+loUwCghHWT+WBvoY9Jn1zoj4xDEhPniR+vL6J+Hbv4I
- AhmLG+NKqjzX3/g2xPvkbW4og8LXplU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 bulkscore=0 adultscore=0 spamscore=0 malwarescore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612280047
+Content-Transfer-Encoding: 8bit
 
+Abort-dma mode
+==============
+Abort-dma mode is an optional translation table mode of the remapping
+hardware, defined in the VT-d specification (Rev. 5.20, Section 3.4.4).
+Support is reported by ECAP_REG.ADMS (bit 52) and the mode is selected
+by programming RTADDR_REG.TTM to 11b with a Set Root Table Pointer
+(SRTP) command.
 
+In this mode the hardware behaves as if no root table is present. With
+DMA remapping enabled it aborts all DMA, without a root table having to
+be set up with every entry marked not-present. No structure in memory
+is referenced, so entering the mode takes register writes only and
+needs no memory that is already protected from DMA.
 
-On 18/12/2026 17:25, Konrad Dybcio wrote:
-> On 11/9/26 11:22 PM, Sibi Sankar wrote:
->> From: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
->>
->> Qualcomm SMMU-500 has an issue with TLBIVA/TLBIVAL where only the
->> base-page-size entry at the base IOVA is invalidated, leaving stale
->> TLB entries for the rest of the range.
-> 
-> [...]
-> 
->> +static const char * const qcom_smmu_500_tlbival_errata[] = {
->> +	"qcom,eliza-smmu-500",
->> +	"qcom,glymur-smmu-500",
->> +	"qcom,hawi-smmu-500",
->> +	"qcom,ipq9650-smmu-500",
->> +	"qcom,kaanapali-smmu-500",
->> +	"qcom,maili-smmu-500",
->> +	"qcom,milos-smmu-500",
->> +	"qcom,nord-smmu-500",
->> +	"qcom,sdx75-smmu-500",
->> +	"qcom,shikra-smmu-500",
->> +	"qcom,sm8550-smmu-500",
->> +	"qcom,sm8650-smmu-500",
->> +	"qcom,sm8750-smmu-500",
->> +	"qcom,x1e80100-smmu-500",
->> +	NULL,
->> +};
-> 
-> It's not inconceivable that this list is mightily incomplete and
-> finding out whether a device is affected is difficult, or at least
-> very non-obvious..
-> 
-> Is there a chance we should simply apply this workaround to all
-> qcom platforms?
+The specification describes the mode as most useful while DMA remapping
+based protection is being enabled. The recommended sequence is to
+program abort-dma mode with SRTP, enable DMA remapping, set up the
+translation tables and then switch to legacy or scalable mode with
+another SRTP. It also tells new software not to use the Protected
+Memory Regions (PMRs), which are planned for deprecation and to protect
+memory during DMA remapping initialization with abort-dma mode instead
+(Section 11.4.8).
 
-Hey Konrad,
+Implementation
+==============
+Add intel_iommu_enable_abort_dma(), which puts all DMAR units into
+abort-dma mode with DMA remapping enabled. It can be called as soon as
+the DMAR table is parsed, long before init_dmars(). It has no caller
+yet. The intended first user is the handoff of the DMA protection from
+the Intel TXT Protection Regions (TPRs), which have to be disabled
+before queued invalidation is enabled and so long before the
+translation tables exist.
 
-We certainly don't want this to apply to all qcom platforms. This patch
-tries to cover all SoCs affected by this errata but It would be missing
-SoCs that are yet to be announced and a few IPQ SoCs which I couldn't
-identify.
+A unit switched this way is marked VTD_FLAG_ABORT_DMA and handled as
+follows:
 
--Sibi
+ - init_dmars() does not treat its enabled translation as a leftover
+   of a previous kernel and does not install its root table, so the
+   unit keeps aborting DMA while the translation structures are built.
+ - At the end of intel_iommu_init(), once DMA translation is enabled,
+   the real root table is installed, which takes the unit out of
+   abort-dma mode.
+ - If DMA remapping ends up not being used, intel_iommu_init()
+   disables translation on the unit again, so DMA is not blocked
+   forever.
 
+The iommu_disable_translation() function skips disabling translation
+on graphics dedicated units of some integrated graphics devices, which
+can fail to drain in-flight DMA after a power state transition. See
+commit b1012ca8dc4f ("iommu/vt-d: Skip TE disabling on quirky gfx
+dedicated iommu"). The quirk does not apply to a unit in abort-dma
+mode, as leaving it enabled would block all DMA of the graphics
+device. Such a unit is only disabled during boot, shortly after it was
+switched to abort-dma mode.
 
-> 
-> Konrad
+Requirements
+============
+intel_iommu_enable_abort_dma() switches either all units or none. It
+returns -EOPNOTSUPP without touching the hardware unless all of the
+following hold. The capability bits are checked on every unit of the
+DMAR table, including units the driver ignores.
+
+ - CAP_REG.ESRTPS (bit 63), Enhanced Set Root Table Pointer Support:
+   needed on entry and on exit. On entry, the hardware invalidates its
+   translation caches as part of the Set Root Table Pointer operation,
+   so the mode can be entered before queued invalidation is set up.
+   On exit, RTADDR_REG.TTM is changed, while DMA remapping is enabled,
+   which is allowed only with enhanced SRTP.
+
+ - ECAP_REG.ADMS (bit 52), Abort DMA Mode Support: the unit implements
+   abort-dma mode.
+
+ - ECAP_REG.SMTS (bit 43), Scalable Mode Translation Support: in
+   abort-dma mode 128-bit invalidation descriptors are treated as
+   invalid (Section 6.5.2) and the driver sets up the invalidation
+   queue with 256-bit descriptors only if this capability is reported.
+   The capability is checked, not whether scalable mode is in use.
+
+ - No RMRR in the DMAR table: abort-dma mode blocks all DMA through a
+   unit, including DMA to the RMRR ranges that firmware-owned devices
+   rely on. The specification rules the mode out only while such
+   devices are active (Section 3.4.4). Checking the table is simpler
+   and stricter.
+
+Limits
+======
+Abort-dma mode blocks all DMA through a unit. No device can do DMA
+between the call of intel_iommu_enable_abort_dma() and the end of
+intel_iommu_init().
+
+A unit that the driver ignores gets its translation disabled by
+init_dmars(), as before this patch and does not block DMA after that.
+
+Tool use
+========
+An AI coding assistant (GitHub Copilot) was used to analyze the Intel
+IOMMU driver, to propose abort-dma mode for this purpose and to draft
+the code and this changelog. The author reviewed the result.
+
+Link: https://lore.kernel.org/all/204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com/
+Signed-off-by: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+---
+This was split out of v11 2/2 of "x86/tboot: Add Intel TXT Protection
+Regions (TPR) support" [1], as suggested by Baolu [2], and supersedes
+the abort-dma part of it. It has no TBOOT dependency. The TPR handoff
+that uses intel_iommu_enable_abort_dma() will be sent once this is
+merged.
+
+Baolu, in your review of v8 2/2 [2] you asked for the Intel IOMMU
+abort-dma mode support to be separated from the TXT changes. This
+patch is that separate part.
+
+I am not familiar with Intel IOMMU driver development. As you maintain
+the driver, could you take over the implementation of the abort-dma
+mode support? Feel free to rework this patch or replace it with your
+own implementation. The TPR handoff only needs a way to put all DMAR
+units into abort-dma mode, with DMA remapping enabled, before the TPRs
+are disabled and before queued invalidation is enabled.
+
+Changes since v11 2/2:
+- Only the abort-dma mode support, without the TPR handoff.
+- The capability and RMRR checks and the switch to abort-dma mode moved
+  from dmar.c into intel_iommu_enable_abort_dma() in iommu.c, so
+  dmar_has_rmrr() is no longer needed.
+- Rebased onto iommu/next.
+- iommu_disable_translation() no longer skips a unit in abort-dma mode
+  because of the gfx TE-disable quirk, which would have left the
+  graphics device without DMA.
+
+[1] https://lore.kernel.org/all/20261222140533.1443424-1-michal.camacho.romero@linux.intel.com/
+[2] https://lore.kernel.org/all/204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com/
+
+ drivers/iommu/intel/iommu.c | 100 +++++++++++++++++++++++++++++++++++-
+ drivers/iommu/intel/iommu.h |   4 ++
+ 2 files changed, 102 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index e4bfa1a4ad36..21370298c8b2 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -230,7 +230,13 @@ static void init_translation_status(struct intel_iommu *iommu)
+ 	u32 gsts;
+ 
+ 	gsts = readl(iommu->reg + DMAR_GSTS_REG);
+-	if (gsts & DMA_GSTS_TES)
++
++	/*
++	 * Translation enabled by intel_iommu_enable_abort_dma() is not a
++	 * leftover of a previous kernel. There are no tables to copy and it
++	 * has to stay enabled until the real root table is installed.
++	 */
++	if ((gsts & DMA_GSTS_TES) && !(iommu->flags & VTD_FLAG_ABORT_DMA))
+ 		iommu->flags |= VTD_FLAG_TRANS_PRE_ENABLED;
+ }
+ 
+@@ -995,8 +1001,10 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
+ 	u32 sts;
+ 	unsigned long flag;
+ 
++	/* Never leave a unit in abort-dma mode, it would block all DMA. */
+ 	if (iommu_skip_te_disable && iommu->drhd->gfx_dedicated &&
+-	    (cap_read_drain(iommu->cap) || cap_write_drain(iommu->cap)))
++	    (cap_read_drain(iommu->cap) || cap_write_drain(iommu->cap)) &&
++	    !(iommu->flags & VTD_FLAG_ABORT_DMA))
+ 		return;
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flag);
+@@ -1010,6 +1018,75 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
+ 	raw_spin_unlock_irqrestore(&iommu->register_lock, flag);
+ }
+ 
++/*
++ * Program the remapping hardware into abort-dma mode and enable DMA
++ * remapping. The hardware then blocks all DMA without referencing any
++ * structure in memory, so this needs register writes only.
++ */
++static void __init iommu_enable_abort_dma(struct intel_iommu *iommu)
++{
++	unsigned long flags;
++	u32 sts;
++
++	raw_spin_lock_irqsave(&iommu->register_lock, flags);
++
++	writeq(DMA_RTADDR_ABORT_DMA, iommu->reg + DMAR_RTADDR_REG);
++	writel(iommu->gcmd | DMA_GCMD_SRTP, iommu->reg + DMAR_GCMD_REG);
++	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_RTPS), sts);
++
++	iommu->gcmd |= DMA_GCMD_TE;
++	writel(iommu->gcmd, iommu->reg + DMAR_GCMD_REG);
++	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_TES), sts);
++
++	iommu->flags |= VTD_FLAG_ABORT_DMA;
++
++	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
++}
++
++/**
++ * intel_iommu_enable_abort_dma - Put all remapping hardware into abort-dma mode
++ *
++ * Block all DMA before the translation structures exist. This can be done as
++ * soon as the DMAR table is parsed. The units leave abort-dma mode at the end
++ * of intel_iommu_init(), after DMA translation is enabled, when the real root
++ * table is installed. If DMA remapping ends up not being used,
++ * intel_iommu_init() disables it again.
++ *
++ * Return: 0 if all units are in abort-dma mode, -EOPNOTSUPP if no unit was
++ * switched because of an RMRR or a unit without the required capabilities.
++ */
++int __init intel_iommu_enable_abort_dma(void)
++{
++	struct dmar_drhd_unit *drhd;
++	struct intel_iommu *iommu;
++
++	/* Abort-dma mode would block devices using the RMRRs (VT-d spec 3.4.4). */
++	if (!list_empty(&dmar_rmrr_units)) {
++		pr_info("RMRRs present, not using abort-dma mode\n");
++		return -EOPNOTSUPP;
++	}
++
++	/*
++	 * Enhanced SRTP invalidates the translation caches in hardware and
++	 * allows changing the translation table mode with DMA remapping
++	 * enabled. Abort-dma mode needs 256-bit invalidation descriptors,
++	 * which are only set up for scalable mode capable hardware.
++	 */
++	for_each_iommu(iommu, drhd) {
++		if (ecap_adms(iommu->ecap) && cap_esrtps(iommu->cap) &&
++		    ecap_smts(iommu->ecap))
++			continue;
++
++		pr_info("%s: No abort-dma mode support\n", iommu->name);
++		return -EOPNOTSUPP;
++	}
++
++	for_each_iommu(iommu, drhd)
++		iommu_enable_abort_dma(iommu);
++
++	return 0;
++}
++
+ static void disable_dmar_iommu(struct intel_iommu *iommu)
+ {
+ 	/*
+@@ -1846,6 +1923,10 @@ static int __init init_dmars(void)
+ 	 * flush_context function will loop forever and the boot hangs.
+ 	 */
+ 	for_each_active_iommu(iommu, drhd) {
++		/* Kept in abort-dma mode until translation is enabled. */
++		if (iommu->flags & VTD_FLAG_ABORT_DMA)
++			continue;
++
+ 		iommu_flush_write_buffer(iommu);
+ 		iommu_set_root_entry(iommu);
+ 	}
+@@ -2835,6 +2916,11 @@ int __init intel_iommu_init(void)
+ 		if (!drhd->ignored && !translation_pre_enabled(iommu))
+ 			iommu_enable_translation(iommu);
+ 
++		if (!drhd->ignored && (iommu->flags & VTD_FLAG_ABORT_DMA)) {
++			iommu_set_root_entry(iommu);
++			iommu->flags &= ~VTD_FLAG_ABORT_DMA;
++		}
++
+ 		iommu_disable_protect_mem_regions(iommu);
+ 	}
+ 	up_read(&dmar_global_lock);
+@@ -2846,6 +2932,16 @@ int __init intel_iommu_init(void)
+ 	return 0;
+ 
+ out_free_dmar:
++	/*
++	 * DMA remapping is not going to be used. Do not leave the units in
++	 * abort-dma mode, which blocks all DMA.
++	 */
++	for_each_iommu(iommu, drhd) {
++		if ((iommu->flags & VTD_FLAG_ABORT_DMA) &&
++		    (iommu->gcmd & DMA_GCMD_TE))
++			iommu_disable_translation(iommu);
++	}
++
+ 	intel_iommu_free_dmars();
+ 	up_write(&dmar_global_lock);
+ 	return ret;
+diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+index 5b3d234ae265..5d38d8174138 100644
+--- a/drivers/iommu/intel/iommu.h
++++ b/drivers/iommu/intel/iommu.h
+@@ -186,6 +186,7 @@
+  * Extended Capability Register
+  */
+ 
++#define ecap_adms(e)		(((e) >> 52) & 0x1)
+ #define ecap_pms(e)		(((e) >> 51) & 0x1)
+ #define ecap_rps(e)		(((e) >> 49) & 0x1)
+ #define ecap_smpwc(e)		(((e) >> 48) & 0x1)
+@@ -290,6 +291,7 @@
+ 
+ /* DMA_RTADDR_REG */
+ #define DMA_RTADDR_SMT (((u64)1) << 10)
++#define DMA_RTADDR_ABORT_DMA (((u64)3) << 10)
+ 
+ /* CCMD_REG */
+ #define DMA_CCMD_ICC (((u64)1) << 63)
+@@ -527,6 +529,7 @@ enum {
+ #define VTD_FLAG_TRANS_PRE_ENABLED	(1 << 0)
+ #define VTD_FLAG_IRQ_REMAP_PRE_ENABLED	(1 << 1)
+ #define VTD_FLAG_SVM_CAPABLE		(1 << 2)
++#define VTD_FLAG_ABORT_DMA		(1 << 3)
+ 
+ #define sm_supported(iommu)	(intel_iommu_sm && ecap_smts((iommu)->ecap))
+ #define pasid_supported(iommu)	(sm_supported(iommu) &&			\
+@@ -1414,6 +1417,7 @@ static inline bool dmar_policy_force_on(void)
+ }
+ 
+ bool dmar_can_force_on(enum dmar_force_on force_on);
++int intel_iommu_enable_abort_dma(void);
+ 
+ extern int intel_iommu_enabled;
+ extern int intel_iommu_tboot_noforce;
+
+base-commit: 3fa8ec2639bf27bab26120a2030f4bcd6073fd28
+-- 
+2.43.0
 
