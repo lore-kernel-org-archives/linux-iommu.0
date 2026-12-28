@@ -1,68 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435110;
-	b=aXkBBiq2L+7LQv69h8sVvIYN8/sqWES1F2cUUdAgb/Jggb9c8RSKzXnmQdr3YHnmNTqB
-	 kzkZ5j5XYacvCO4uXjA3GuO2HIyWH7F8kalTfYHaCOzDwDkZcMqNJVpyqWN0/S3AR1QBw
-	 VuUaHv8XkP5qBTkmzSrsZcUwE1WVfP+gMiPPhPHLnTfcBB8LKd2yccLuIGv629P9BB8gs
-	 kxEYf0rOqI3WaDxQtYm1OoLrppyQw59u0ec/1o04/0iKyohazNH/L87O/XnCRjugqC7Ll
-	 zGg3pqZ5xxnay2L6qxzXyV1IjyqahEISNjEzMjYqJeYluVdxSHMfBsXTVD5uCu5L6ag==
+	t=1798442619;
+	b=ebfaoo7uHR7OcERbON5+C/eZyRq5sEaG6pPQE3dJKbzV6BmfGkypYITV0Qcpe8USNrj4
+	 aZDffDb0TFIbjeHevBe43+crKrS3hOHoGHwNQ2OJTNuJGWCy/AEkBtzfqaeJv7NRG3WEU
+	 CcvNkKGEAfLCIL+I4bQh/jWsOTZjjZnFCbRXnutkOe+gH09eVqDAlT3z20F5zGDZJ5A3y
+	 S1r4EgCvXTeJdY7zOSKPH/4J+rx7btBgjLhPKvIn/qYyTqBECOrr7FSr8b7wxHTTN2nRM
+	 qLvVMyyd8IWQerioHEhbo2w2m52GRwvqUqHXocujn551qbadNDJNFhb2ZvD0OTPTb2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435110;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=x/3WpzPC5K8CebjxxYabGSxixHHCw16B9IeN5gvpjHY=;
-	b=wczLAlMMj7vJLMAOEyMGsucLaRm5gzzcTartCoT1lKf17RjCpDcUPEDTGbS1NCS0Q4mX
-	 M3NMLczrN30ykWlfv4H3roG6m/Ljw1RN3M7FJzmFh+FgemSzYIg2GIN/pqxzdB4urq93b
-	 WMJQDYnngXNcfIgginPxuDyXk/YHKNZ8Ii1OjPe2CE52F2Insp3KwpvuzlUZ1NfWfoDfW
-	 lIgXW31AbD6ztbfxrUWjn2w3Nnyf01crukdZVKAjPvYu+tiiS+b34SeXhL8MDdSlz9aFh
-	 BODTWfi/j9oIBWFbXhFgKhyTGG8bXOATJd8rLeUOKG6X4h0Z4jWMJtT+gpMQu/kKYog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442619;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=4zYPCqZF+HZaHwe3sXy6TWhLYKSM4Os7HwywkOsw7Tk=;
+	b=gzKl8OiaGbf92DqM44pyENbn+VBOz6M/k29zmlPMVjPyohVtQBqCt76ASlSc2gA3Bubc
+	 IdP2BDr5UeDwpa1p9EdXiVAK3qKgiA1wBE8Z9qgxWrcSgs6W+ksZ/u3NGwnJqfiTpH33E
+	 LLTYT3OaGMeKWQcHZJegv7y4fJoQNkd0cQUkKTIGXJ9xSbfvBCrRVSniM3YGb7IMjF0Lg
+	 0ckXKcS+YvEV46/a7tfqZTD2v/FCScAd4TGJos5JQ9sQvLi6n5UhZwIoauvJY3WODEv5i
+	 wYhy+9mPtbNQblnnwm4CluBCy4JIRH8A+yjxz5cHfifrDwVXhHhEbyAJDir3d0qnguw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lbf1dtbd;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BBA606A31F
-	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 05:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BBA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b="VNyZlg/j";
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id CED39606A31F
+	for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 07:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED39606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lbf1dtbd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798435110; x=1829971110;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=x/3WpzPC5K8CebjxxYabGSxixHHCw16B9IeN5gvpjHY=;
-  b=Lbf1dtbdl3XcYhdC98bopYHk0TIcgKLT9P8IuOW+Y2Y3OMR3vcY5quA3
-   jygWxtskH8JBd6Ox5pyJjEVkEXN8006S1uMpfRE60F+aLwRVYe9f8xi9G
-   QwlNmyYfw/s19vXw1SOcwOwyFUEXqVQHgiL9b1EoQ5SsWohos+lCiCkt8
-   I23V5cvFFjXka/638FIafWys6RgFuV9uw0iKuKIg7MYxfyMmyrfGMfLM/
-   pT8ouKyO3ReS3sPqrA3XIlC0pb/vkCTWATncEL0QK87SlhPZDGexoszbd
-   /uJXfWE7DJtQFrcC9JC2NItcOAOOaiZS15L1lks/Zmu48EGTtzeEamWtm
-   g==;
-X-CSE-ConnectionGUID: 63Pon5IhTiyA1lPyRUDAtg==
-X-CSE-MsgGUID: WZbZjLp3SCKJMxe63HIr/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7231179"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7231179"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:18:29 -0800
-X-CSE-ConnectionGUID: kKEwKPepROam1/jKswf4TQ==
-X-CSE-MsgGUID: tu2BU8EsQvWpFPrM9rIOrQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="20026755"
-Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:18:27 -0800
-Message-ID: <aa3854dd-6272-4d4f-8713-7985fb04a801@linux.intel.com>
-Date: Mon, 28 Dec 2026 13:18:24 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=VNyZlg/j
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH] swiotlb: tolerate dynamic pool allocation failures quietly
+Date: Mon, 28 Dec 2026 15:23:23 +0800
+Message-ID: <20261228072323.1720-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,30 +50,64 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu: check group->default_domain under group lock in
- iommu_group_store_type()
-To: John Garry <john.garry@arm.com>, joro@8bytes.org, will@kernel.org,
- robin.murphy@arm.com
-Cc: jgg@ziepe.ca, iommu@lists.linux.dev, jacob.pan@linux.microsoft.com
-References: <20261221094736.200413-1-john.garry@arm.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261221094736.200413-1-john.garry@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-ClientProxiedBy: bjkjy-exc13.internal.baidu.com (172.31.51.13) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1798442614;
+	bh=4zYPCqZF+HZaHwe3sXy6TWhLYKSM4Os7HwywkOsw7Tk=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=VNyZlg/jKZqMJvHmqhHTOHQumDhfIQ19BWUVUXFHobtAHD6FOzjj2x9zUn1YReLVr
+	 3KsUunCrepFg9alutBavv4NHM9LeUsq1qPaUDSh8nVtnyufliCVLNwyx2Bfl2E5JL3
+	 mJQCMzlWKlPs+iDfPY+/Odb5g4yQEHwNA6BD0b1BD9Lu+lSCOa9K3oHdED/2p/Pos5
+	 1GbuMnivYlKvK9LERyE5RtnGGAr+MDSWjUmduD6G+xaxZMplkAXLdkisiY27DWPPHB
+	 bn4qEmJP/ekgQuNkOVQX5W9peZ/a+HJCnDul/izbe5n0V0PfUqZXLiwN3TbQzE12Fe
+	 QBZg+8GpDsFpA==
 
-On 12/21/26 17:47, John Garry wrote:
-> The group->default_domain != NULL is not checked under the group mutex
-> in iommu_group_store_type(). Then we later dereference the
-> group->default_domain under the lock.
-> 
-> If all the devices are removed after checking the default_domain
-> initially, then this pointer becomes NULL and we may try to dereference.
-> 
-> Move the check under the group lock.
-> 
-> Fixes: aa0958570f24 ("iommu: Add iommu_init/deinit_device() paired functions")
-> Signed-off-by: John Garry<john.garry@arm.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+Dynamic pools are allocated exactly when the system is under memory
+pressure, and both call sites handle allocation failure: the worker
+retries smaller sizes and is rescheduled on the next demand, and the
+transient path fails the mapping.  The page allocator nevertheless
+reports every failed attempt with warn_alloc(), including a full
+memory state dump.
+
+Pass __GFP_NOWARN at both call sites, and __GFP_NORETRY to the worker:
+the OOM killer is never invoked for the high-order TLB allocation, but
+it can be reached by the small pool structure and slot array
+allocations, and killing a task for bounce buffer metadata is
+disproportionate -- the whole pool is freed again if the slot array
+still cannot be allocated.
+
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+---
+ kernel/dma/swiotlb.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 5ac9a0e..ee3df33 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -1016,7 +1016,8 @@ static void swiotlb_dyn_alloc(struct work_struct *work)
+ 	struct io_tlb_pool *pool;
+ 
+ 	pool = swiotlb_alloc_pool(NULL, mem, IO_TLB_MIN_SLABS, default_nslabs,
+-				  default_nareas, mem->phys_limit, GFP_KERNEL);
++				  default_nareas, mem->phys_limit,
++				  GFP_KERNEL | __GFP_NOWARN | __GFP_NORETRY);
+ 	if (!pool) {
+ 		pr_warn_ratelimited("Failed to allocate new pool");
+ 		return;
+@@ -1511,7 +1512,7 @@ static int swiotlb_find_slots(struct device *dev, phys_addr_t orig_addr,
+ 	nslabs = nr_slots(alloc_size);
+ 	phys_limit = min_not_zero(*dev->dma_mask, dev->bus_dma_limit);
+ 	pool = swiotlb_alloc_pool(dev, mem, nslabs, nslabs, 1, phys_limit,
+-				  GFP_NOWAIT);
++				  GFP_NOWAIT | __GFP_NOWARN);
+ 	if (!pool)
+ 		return -1;
+ 
+-- 
+2.9.4
+
