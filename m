@@ -1,68 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514291;
-	b=OqEQetAtvENxJhg7owzFtjqL/WOV2zrVqdlB2Rp9YMw2eK/BuqKFMjEsqCb/f2XtYLSd
-	 C7iU7b3lr1b71MnqBvRolBxTw9AP3lW1DpkbcoHE6HGfsw5OWfLgLr741+TFk93ha77Ih
-	 I8jTQAcLM24SyWq+pb1+avfqeepEMQ35h4y7WGK2vCFkkf/1sedYuWYZKoF9Qxg7iyb7S
-	 uGVzbM7tkMH/6z9Wdtawa5SGyuZsyhuFflm+buUMxNHgBw7iMBB0NQw0DEMjssFE13UVj
-	 Rw5DTWQMprZPK+5K+Nihu1J2z3XnwIQ/sHZWXQb4vAC3d1zS/bC4Sr2LSfuw5LsdYAQ==
+	t=1798514540;
+	b=lTvJPCbSyREtbydokOQcoLqQrSv3e6YpUcDexivWemizfC7r286IEv24b+NCSEhghKT3
+	 S1P2b60BJ38QInWn6Nv/2IMiVoW66wGxIxTD3yu3DbfSxzoWOMkYUAaRQ/HsCtWXNoxqN
+	 Us3Npg996m25mJPymyGRZ5HieUh8zAz7xPbRRNTPaWLLSYGs70KpKCIhC2qHT29u+50+U
+	 wMkCB69bbzdZ9Hpc7/k1My7mXqXpYNnBwsYYwCZI6Lrr1x9H7dKVY/fdtZlRlaJzjA1Q6
+	 PrW2je+91hFOL763brfBQzMmq5AkVn+t5/jp3kbe2QkQfRy1OCmWxRDT5BCXIN+1dyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514291;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fOt3qtBDmorpTgwx0bZP+jjguftYzV4o8DEuq90PWtw=;
-	b=Ihptj/jruntfC0b0GpxZ8/5Vn2imb9YTZd2EnAlYah1VV+gpPCeAXWr5JlUHe2+NLcEh
-	 W3Imd5ZG8h4CCCyEWd0tPhyUm2knCTyEnhii+WR8Q3w6AJe9oQNHlPz3bIykJwVmalnnQ
-	 RJRVAvfuVVfKur0P/FZkR0Bv1avU5XD1LuTm4ZBSWpw4MKabBSgAhMXyLsyfq1+8A2VNY
-	 g5jBI4WTKU5wYXrmpT2Gs1A4RyIRSXZLW5mt8t5ZDj0XT66wQ//oUte5T+q1jx2vxQofp
-	 lqTMQdwViX1pg8m980M6UPbW4kfVlZ1FQJuOSbxeWJX012xsTEJ5AxmFaEYXsIwhwyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514540;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:DKIM-Signature;
+	bh=xeJlZBdo8dd7mLffCbHVpCMtuwzFOfh7CtwVTA6D2ds=;
+	b=11WCEfyY0pwD1XX4PJssFyLIaPNvC/lHaH9J4jiwJlHo0/qpd4HQaYaaQ8pK3J3tWMa9
+	 NEzyb4BnCLFNqC2bevFowaSwKQddOdx2bQQUCda9bKYCA4n5s7L541UHXNUz2L2KDHEea
+	 YwDu2SNpP6Bu7KUlGoHldvC+RE03uyFCf/6RXUWX6+P2IwLTIUvAYfQTmBthvPy5nJ8JT
+	 HyuV6aDZVBq0uJozSLQd0Yf769UCTNXi4WbTraYnyDmhIpqeHUcAbre/OD7TNIjPsZQ5j
+	 E+Veaz8+XPszMuX8skJpW37SHu/qZxR+F8uRh8B62sJVkcQRaDOdHlXvsA+WbwGPsyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMMprIZj;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44058606A335
-	for <iommu@lists.linux.dev>; Tue, 29 Dec 2026 03:18:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44058606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=oXDclwhU;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id B0549606A683
+	for <iommu@lists.linux.dev>; Tue, 29 Dec 2026 03:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0549606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMMprIZj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798514291; x=1830050291;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=fOt3qtBDmorpTgwx0bZP+jjguftYzV4o8DEuq90PWtw=;
-  b=XMMprIZjUJ3cKgRWIBUW2LkIc8vDew7PIlLW4CNAtlaV6ZOwPzlAYv8h
-   MXF7Xxi5B631kuFcSjbaWKXXUiIqlIcqPA4Ph+PkGarwd2eJJCjTKuu8v
-   NrYszCZQAweioV0BBIn+Q1mFwOWRsTd3kiCZRCCAPcN6XIHnyfW58ebYE
-   iKlCH1fGYRLdqFuQhkjhqmlMSiKCif/TwZUU5aZXl6m5By36yrbXBj70F
-   8aAmctwlhZF8rexImDxX/8qT+LPL5vG72DpoPVVZ4XA8bel0FVhYazE62
-   aWJmBn8jvXI2/lmMK2VLWbMvHgPhRC74soNZxzTBH7ucl3r7TtQ+bqVmo
-   Q==;
-X-CSE-ConnectionGUID: RHAfaRy5SY2jgzzrxCLwAg==
-X-CSE-MsgGUID: ezT0/rd8R4uYRL1BQOon+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7486424"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7486424"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:18:10 -0800
-X-CSE-ConnectionGUID: s2AmWY05T8izCD+rMyXV6g==
-X-CSE-MsgGUID: IhqRbEAMQ7aEQASzxsebEw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20527526"
-Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:18:06 -0800
-Message-ID: <2ea52f94-abaa-45e6-9349-c5bd000a9496@linux.intel.com>
-Date: Tue, 29 Dec 2026 11:18:03 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=oXDclwhU
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH 1/2] swiotlb: allocate the slot array with kvmalloc
+Date: Tue, 29 Dec 2026 11:22:02 +0800
+Message-ID: <20261229032203.2391-2-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20261229032203.2391-1-lirongqing@baidu.com>
+References: <20261229032203.2391-1-lirongqing@baidu.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -72,86 +52,124 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/18] iommu/vt-d: Implement device and iommu
- preserve/unpreserve ops
-To: Pasha Tatashin <tatashin@kernel.org>,
- Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>,
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
- Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
- John Starks <dev@jstarks.net>
-References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-8-skhawaja@google.com>
- <179790366835.2593083.9315688057886362367.b4-review@b4>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <179790366835.2593083.9315688057886362367.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-ClientProxiedBy: bjhj-exc5.internal.baidu.com (172.31.3.15) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1798514535;
+	bh=xeJlZBdo8dd7mLffCbHVpCMtuwzFOfh7CtwVTA6D2ds=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=oXDclwhURsz31rMRScyzdLrTVzRQqBZ/bQJYf8Uuk+lDMB/toc9oZZ4VTbEIvoASz
+	 ucogvJ90zGAoTYA1VqltTLT7p+LuWc7EbGqL8L4ZogetvBqZrNpkEVCzlGwjnIhgEy
+	 FVB4KGrTsBkL9gqdL4HL+HPtU/3i/06EIhyPJrBSrzEqwFXxeGUtSLQD6vBt4Fdlub
+	 hcfLaBvIr158Uve9FRo39kVUCy/thvKoVWw0qHaeQiNmr/wvLPTTA5bdJ6imO0bOHK
+	 VQwK2HX/i6iylXkCCXAUYM8QIWmh4i2cvdn7eN0Nkj8BDtj68fam3uMFa2FXxBMy/b
+	 Zpi49AVAkB3uA==
 
-On 12/22/26 09:41, Pasha Tatashin wrote:
->> Add implementation of the device and iommu preservation in a separate
->> file. Also set the device and iommu preserve/unpreserve ops in the
->> struct iommu_ops.
->>
->> Preservation is refused for devices where ATS is supported. Carrying an
->> active ATS configuration across kexec would require adopting the ATS
->> state in the PCI core and in the context entries, and handling the
->> disable-to-enable, enable-to-disable and STU mismatch cases for a live
->> device.
->>
->> Note that the preserved iommu root table, context table and device pasid
->> table will need cleanup as devices do not go through the release flow
->> during kexec. So the stale entries need to be removed during shutdown.
->> This is done in the next commit.
->>
->> Signed-off-by: Samiullah Khawaja<skhawaja@google.com>
->> Reviewed-by: Lu Baolu<baolu.lu@linux.intel.com>
->> ---
->>   MAINTAINERS                      |   8 +
->>   drivers/iommu/intel/Makefile     |   1 +
->>   drivers/iommu/intel/iommu.c      |   9 +-
->>   drivers/iommu/intel/iommu.h      |  13 ++
->>   drivers/iommu/intel/liveupdate.c | 253 +++++++++++++++++++++++++++++++
->>   include/linux/kho/abi/iommu.h    |  29 ++++
->>   6 files changed, 311 insertions(+), 2 deletions(-)
->>   create mode 100644 drivers/iommu/intel/liveupdate.c
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index f4e578c99feb..b6cdab832bd9 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -13696,6 +13696,14 @@ S:	Supported
->>   T:	gitgit://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
->>   F:	drivers/iommu/intel/
->>   
->> +INTEL IOMMU LIVEUPDATE (VT-d)
->> +M:	Samiullah Khawaja<skhawaja@google.com>
->> +M:	Lu Baolu<baolu.lu@linux.intel.com>
->> +L:	iommu@lists.linux.dev
->> +S:	Maintained
->> +T:	gitgit://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
->> +F:	drivers/iommu/intel/liveupdate.c
-> Add:
-> L:liveupdate@lists.linux.dev, and also
-> C:irc://irc.oftc.net/liveupdate
-> 
-> also, do we want changes to drivers/iommu/intel/liveupdate.c go through
-> liveupdate tree or iommu?  I would prefer for them to go through
-> liveupdate tree.
+From: Li RongQing <lirongqing@baidu.com>
 
-Please route driver-specific changes under drivers/iommu/intel/ through
-the IOMMU tree. I also don't think there is a need to add a driver-
-specific entry for IOMMU live update.
+The slot array of a dynamically allocated pool is obtained with
+__get_free_pages() and must therefore be physically contiguous even
+though it is CPU-side metadata only (24 bytes per slot on 64-bit
+systems) that is never used for DMA.  On a fragmented system the
+order-4 allocation for a 4 MiB pool's 48 KiB slot array can fail after
+the TLB buffer (order 10) has already been allocated, making the whole
+pool allocation fail even though a smaller pool would fit.  Dynamic
+pools and the late default pool are both limited to a single
+MAX_PAGE_ORDER-sized TLB buffer, so on 4 KiB-page systems the slot array
+never exceeds 48 KiB.
 
-Thanks,
-baolu
+Allocate the slot array with kvmalloc(), which falls back to vmalloc()
+when contiguous pages cannot be found, and free it with kvfree(), so
+the allocation order no longer has to be recomputed when freeing.  The
+late default pool's slot array is switched to kvzalloc() for the same
+reason; the boot-time default pool keeps its memblock allocation,
+since slab is not available when it is created, and the
+reserved-memory pool already uses kvzalloc().
+
+The transient pool path passes GFP_NOWAIT; it covers at most
+IO_TLB_SEGSIZE slots (128 * 24 = 3 KiB), which does not exceed a page,
+so kvmalloc() serves it from the kmalloc slab path and never reaches
+the vmalloc() fallback.
+
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+---
+ kernel/dma/swiotlb.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 5ac9a0e..3dab89b 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -632,7 +632,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ {
+ 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
+ 	unsigned long nslabs = ALIGN(size >> IO_TLB_SHIFT, IO_TLB_SEGSIZE);
+-	unsigned int order, area_order, slot_order;
++	unsigned int order, area_order;
+ 	bool leak_pages = false;
+ 	unsigned int nareas;
+ 	unsigned char *vstart = NULL;
+@@ -703,9 +703,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 	if (!mem->areas)
+ 		goto error_area;
+ 
+-	slot_order = get_order(array_size(sizeof(*mem->slots), nslabs));
+-	mem->slots = (void *)__get_free_pages(GFP_KERNEL | __GFP_ZERO,
+-					      slot_order);
++	mem->slots = kvzalloc_objs(*mem->slots, nslabs);
+ 	if (!mem->slots)
+ 		goto error_slots;
+ 
+@@ -726,7 +724,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 	return 0;
+ 
+ error_decrypt:
+-	free_pages((unsigned long)mem->slots, slot_order);
++	kvfree(mem->slots);
+ error_slots:
+ 	free_pages((unsigned long)mem->areas, area_order);
+ error_area:
+@@ -779,7 +777,7 @@ void __init swiotlb_exit(void)
+ 		free_pages((unsigned long)mem->areas, area_order);
+ 		if (!leak_pages)
+ 			free_pages(tbl_vaddr, get_order(tbl_size));
+-		free_pages((unsigned long)mem->slots, get_order(slots_size));
++		kvfree(mem->slots);
+ 	} else {
+ 		memblock_free(mem->areas,
+ 			array_size(sizeof(*mem->areas), mem->nareas));
+@@ -959,7 +957,6 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		gfp_t gfp)
+ {
+ 	struct io_tlb_pool *pool;
+-	unsigned int slot_order;
+ 	void *tlb_vaddr;
+ 	struct page *tlb;
+ 	size_t pool_size;
+@@ -987,9 +984,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		tlb_size = nslabs << IO_TLB_SHIFT;
+ 	}
+ 
+-	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+-	pool->slots = (struct io_tlb_slot *)
+-		__get_free_pages(gfp, slot_order);
++	pool->slots = kvmalloc_objs(*pool->slots, nslabs, gfp);
+ 	if (!pool->slots)
+ 		goto error_slots;
+ 
+@@ -1029,10 +1024,9 @@ static void swiotlb_dyn_free_work(struct work_struct *work)
+ {
+ 	struct io_tlb_pool *pool =
+ 		container_of(to_rcu_work(work), struct io_tlb_pool, dyn_free);
+-	size_t slots_size = array_size(sizeof(*pool->slots), pool->nslabs);
+ 	size_t tlb_size = pool->end - pool->start;
+ 
+-	free_pages((unsigned long)pool->slots, get_order(slots_size));
++	kvfree(pool->slots);
+ 	swiotlb_free_tlb(pool->vaddr, tlb_size, pool->cc_shared);
+ 	kfree(pool);
+ }
+-- 
+2.9.4
+
