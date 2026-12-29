@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548822;
-	b=XakE5B2EymxXYXpsrYEkeqm/MzKfoe1UAfk/BSqgLnwExBayuqEgwbOUic6nKSvA79Cq
-	 Ldp4kFeV5wDbKbWbk0VplLHhhvJly1+ROUYd/pt6K57jHAYod1AH2APjGWrDhY1uYmgpR
-	 UB03AeHk9KNkvuvkFg99qbVIbo51DCB5/epyyldr4LupZg/Ken//eYJMBywMWkPuC/Nw+
-	 9INrqAr5Gy5KArOS35XE0Xr5B07fmsN2BqL7y0oRxnUx1QO2BGnVULTcleHCoEYUPeyqq
-	 Xa42OEZprckutyxWnRiaicma9UKWg2xAQJBun9NpV+vgcdeFcka9lWhheIEGtfIHTqQ==
+	t=1798548900;
+	b=Qht6Odwf4tH7JngMHL4MvNmlvR5dmrOPOtDRpeGthtU3VqMKx0LoQgnu2nHTSISIyV4O
+	 cdgRQgjfUehJ+78i3u1ukoA8TVutOjapy28Bhr0mpZtAUi06Z6kd1Eh0YqIQgkBIG+v87
+	 3QXJDZUnbcQclF3WBjssAUUVKRzvgvJcdJP6KKJAZPXnUkQOQGvtnmn0fxi1SWa9TPW/s
+	 BiOlny2wMMcCIOPuCuRL0zVnsePziMIhLlMGw+wrMFUqoDMzfFH5S8j8x+NUliHtxpkkI
+	 O34nnOlnBwA6bHtsLQLyHb1lGbPPZMBh10E47+Ks2iV2DVcKOWWxeei0WZVwYzB/ucQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548822;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2AqPIX9kC4u174cyNGaYb8FdoboNjwlKrgGfEZEuSr0=;
-	b=YvFDnTmcEWofnho5Fi7F6fQzasulSNvZSibuIE3Nrg6P2YulkCQ1Jzbo75rYq0j6ON8e
-	 2boxxD5A85aHz4nOVzb0G7tKgq4eBLgaWgaULyGLGnJfGJP2asMNLIE0rIW/ou6ylyzHp
-	 reCMexDms8sX7yHlnwaSdkVf5v3gRpKark0c8CMZQLNm9bBpPi3Ddckh8k6wGEoITvNpX
-	 z8MTacfGC380wBrQCXDoEsVwhc6rZSXKpnCr7ZSYCTRcKDhYKccQJe4XBVQk09tb7hBeN
-	 vRmEztcjmUUoIX1SxUIc+HFsBlRliPDgMNGz0Ydad6spkYlLfU/nesDkIAZ6TbP1XsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548900;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7nv/JMLBohESzTF0LqZAbQIg9aKKIY0U/2I859XmzgQ=;
+	b=1WJioWokFjFjC5NoiAikFduJIRv6PpBEy1rpN0w/FmlFPMbVbpaikKWtFlmnY9aDhNxD
+	 a3ewbJU3XdEEQZXpwqgUUmdzK5IgQrAXtEo2e6nd0JNLrwOouwP4Tz/m0zxWVi1u5Qi67
+	 IEcIJ9gtPeS3Tt08YK5DODAh0EW5GcF5I+6OUFdB7mlpXcufkaFp48XgHQ8UI8xNkdSXX
+	 +3nWN0VHYppLLd2aWVVZNobSUSPxMj/uzZUfVwEwV0y+Txog+rMlkK3zSMqiHOrf7TmOY
+	 4cwb0V3gEGvU9T9fzAp/Y+ci3o7CxnUxOpFq/dyOaawj+sGoF0hGSE1r+jBF89NR7Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMn0JiCe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+jcDaYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB81E606A684;
-	Tue, 29 Dec 2026 12:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB80606A686;
+	Tue, 29 Dec 2026 12:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMn0JiCe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE8D1F000E7;
-	Tue, 29 Dec 2026 12:53:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+jcDaYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4452C1F000D9;
+	Tue, 29 Dec 2026 12:54:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548822;
-	bh=2AqPIX9kC4u174cyNGaYb8FdoboNjwlKrgGfEZEuSr0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mMn0JiCe5KoB0laE8sJy9ewEv14lbBsmvOmJMu6pSqojsQLBDk/vMVeXGmURGzi7Z
-	 VVvE4aby2neDAMc/SKwgaPk0pQdtc3sq25L77DL5wr5JTmPlo9VvxjgdrqekXHmcxn
-	 rAAgZ/gldDitkaarIDMPYSYq8az97DE4/b0S4E9eEpwpINHagsirE/N2e2bE3oSLJj
-	 4DOrkOtAtqrktRP/3ozgTcRK2MSw2f9H7NvVA91B+Vpms/yl68X6E7Cj9neaKmpwuP
-	 4ZLBmzqyheCIoMDCBPoY9EAheOpkUcsFsl7NfX/ik5KjKZVasmCgpGJIaCwdCx364x
-	 l9zpuIJg+zdYA==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Radu Rendec <radu@rendec.net>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mina Almasry <almasrymina@google.com>,
-	Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Ankit Soni <Ankit.Soni@amd.com>,
-	Brian Norris <briannorris@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	iommu@lists.linux.dev
-Subject: [RFC PATCH 2/2] genirq/test: Add spurious detection tests for threaded edge interrupts
-Date: Tue, 29 Dec 2026 13:53:28 +0100
-Message-ID: <20261229125328.27019-3-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261229125328.27019-1-kaloz@kernel.org>
-References: <20261229125328.27019-1-kaloz@kernel.org>
+	s=k20260515; t=1798548899;
+	bh=7nv/JMLBohESzTF0LqZAbQIg9aKKIY0U/2I859XmzgQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j+jcDaYDGM8PcvXsv7vKYAVu20+sTxKYFoiUnapjlavfxDpKsc4OyhXeguPrq3V6l
+	 X7PGioG7S8kbh+4Yeweaxh1LQmcl+OuAMlUMMhsWw5FJD59kph70Wn+yF+oliHPmmv
+	 Zm7ifPrwEnE83TBoojkGehyrehIEm88JtJBfvS3k8fif7vJSw4EeXe9j/m2UsDF/GG
+	 WXiXClY6Nc8U1xFRcr/8BpQbwtIlNUGM1ufNsMAV2eOV4bbvrztAQ5hbl2DLej6Z4m
+	 8s7MlPw2E7i69j/BQKiOi4ZTCoiDGREQDAMR3gUtOf6jsrD4CUy2WIxwKYkxhKXeHP
+	 WZBcNdAaOOCFA==
+Date: Tue, 29 Dec 2026 13:54:54 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: congcong.yao@mediatek.com
+Cc: Yong Wu <yong.wu@mediatek.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Zhengnan Chen <zhengnan.chen@mediatek.com>, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
+Message-ID: <20261229-roaring-avocet-of-assurance-c3b1a0@quoll>
+References: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -68,187 +60,46 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
 
-Check that an edge type interrupt stays enabled when each run of the thread
-function handles thousands of interrupts.
+On Tue, Dec 29, 2026 at 05:26:13PM +0800, Congcong Yao via B4 Relay wrote:
+> From: Congcong Yao <congcong.yao@mediatek.com>
+> 
+> The MT8189 memory port binding assigns IDs 0 through 12 to its
+> 13 SMI LARBs, while the OSTD table uses physical LARB numbers.
+> The driver indexes the table with the binding ID, so some LARBs
+> receive incorrect OSTD settings, while those without an entry
+> retain their default settings.
+> 
+> Prefix the MT8189 SMI LARB ID macros so mtk-smi can include the
+> header alongside other MediaTek memory port headers. Use these
+> IDs as the OSTD table indices.
+> 
+> Fixes: 771c036d72ee ("memory: mtk-smi: Add MT8189 support")
+> Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
+> ---
+> Use the MT8189 binding IDs to select the OSTD values for each LARB.
+> The per-port OSTD values and the numeric binding IDs are unchanged.
+> 
+> Based on linux-next commit 742bc5bf1c12.
+> 
+> Changes in v2:
+> - Use named MT8189 binding IDs as OSTD table indices, as suggested by Yong Wu.
+> - Prefix the binding's LARB ID macros with MT8189_ to avoid name collisions.
+> - Add the Fixes tag.
+> - Link to v1: https://patch.msgid.link/20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com
+> 
+> Changes in v1:
+> - Reindex the MT8189 OSTD entries to match the binding's LARB IDs.
+> ---
+>  drivers/memory/mtk-smi.c                           |  46 +--
+>  .../memory/mediatek,mt8189-memory-port.h           | 394 ++++++++++-----------
 
-Check also that the interrupts which arrive during a run are counted in
-irqs_unhandled, that IRQ_HANDLED takes them back, and that they stay
-counted after IRQ_NONE and with a second action.
+Bindings are always separate, along with a proper explanation/reason why
+doing that.
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- kernel/irq/irq_test.c | 144 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 144 insertions(+)
-
-diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
-index e2d31914b3c4..fd8f0b98b3f6 100644
---- a/kernel/irq/irq_test.c
-+++ b/kernel/irq/irq_test.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: LGPL-2.1+
- 
- #include <linux/cleanup.h>
-+#include <linux/completion.h>
- #include <linux/cpu.h>
- #include <linux/cpumask.h>
- #include <linux/interrupt.h>
-@@ -218,11 +219,154 @@ static void irq_cpuhotplug_test(struct kunit *test)
- 	free_irq(virq, NULL);
- }
- 
-+#define IRQ_TEST_TIMEOUT	(10 * HZ)
-+
-+struct irq_test_thread {
-+	struct kunit		*test;
-+	struct completion	entered;
-+	struct completion	leave;
-+	irqreturn_t		ret;
-+};
-+
-+static irqreturn_t blocking_thread_fn(int irq, void *data)
-+{
-+	struct irq_test_thread *thread = data;
-+
-+	complete(&thread->entered);
-+	KUNIT_EXPECT_TRUE(thread->test,
-+			  wait_for_completion_timeout(&thread->leave, IRQ_TEST_TIMEOUT));
-+
-+	return thread->ret;
-+}
-+
-+/* Without a primary handler there is one thread, forced threading or not */
-+static int irq_test_request_thread(struct kunit *test, struct irq_desc *desc,
-+				   struct irq_test_thread *thread)
-+{
-+	thread->test = test;
-+	thread->ret = IRQ_NONE;
-+	init_completion(&thread->entered);
-+	init_completion(&thread->leave);
-+
-+	return request_threaded_irq(irq_desc_get_irq(desc), NULL, blocking_thread_fn,
-+				    IRQF_SHARED | IRQF_ONESHOT, "test_irq", thread);
-+}
-+
-+static void irq_test_raise(struct irq_desc *desc, unsigned int count)
-+{
-+	while (count--) {
-+		/* A pause of more than HZ/10 would restart irqs_unhandled */
-+		desc->last_unhandled = jiffies + IRQ_TEST_TIMEOUT;
-+		generic_handle_irq_safe(irq_desc_get_irq(desc));
-+	}
-+}
-+
-+/* Returns with the thread in its handler. No KUNIT_ASSERT*() before irq_test_free_threads() */
-+static struct irq_desc *irq_test_start_thread(struct kunit *test, struct irq_test_thread *thread)
-+{
-+	struct irq_desc *desc;
-+	int virq, ret;
-+
-+	if (noirqdebug)
-+		kunit_skip(test, "requires spurious interrupt detection");
-+
-+	virq = irq_test_setup_fake_irq(test, NULL);
-+	irq_set_handler(virq, handle_edge_irq);
-+	desc = irq_to_desc(virq);
-+
-+	ret = irq_test_request_thread(test, desc, thread);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	irq_test_raise(desc, 1);
-+	KUNIT_EXPECT_TRUE(test, wait_for_completion_timeout(&thread->entered, IRQ_TEST_TIMEOUT));
-+
-+	return desc;
-+}
-+
-+/* End a run and wait for the next one, an interrupt has to be raised before */
-+static bool irq_test_end_run(struct irq_test_thread *thread, irqreturn_t ret)
-+{
-+	thread->ret = ret;
-+	complete(&thread->leave);
-+
-+	return wait_for_completion_timeout(&thread->entered, IRQ_TEST_TIMEOUT);
-+}
-+
-+/*
-+ * free_irq() waits for the threads of all actions. Release them first and wake
-+ * one which missed its wakeup.
-+ */
-+static void irq_test_free_threads(struct irq_desc *desc)
-+{
-+	struct irqaction *action;
-+
-+	for_each_action_of_desc(desc, action) {
-+		struct irq_test_thread *thread = action->dev_id;
-+
-+		complete_all(&thread->leave);
-+		wake_up_process(action->thread);
-+	}
-+
-+	while (desc->action)
-+		free_irq(irq_desc_get_irq(desc), desc->action->dev_id);
-+}
-+
-+static void irq_spurious_edge_thread_test(struct kunit *test)
-+{
-+	struct irq_test_thread thread;
-+	struct irq_desc *desc = irq_test_start_thread(test, &thread);
-+	bool entered = true;
-+
-+	/* The thread handles 8192 interrupts at a time */
-+	for (int run = 0; run < 20 && entered && !(desc->istate & IRQS_SPURIOUS_DISABLED); run++) {
-+		irq_test_raise(desc, 8192);
-+		entered = irq_test_end_run(&thread, IRQ_HANDLED);
-+	}
-+	KUNIT_EXPECT_TRUE(test, entered);
-+	KUNIT_EXPECT_FALSE(test, desc->istate & IRQS_SPURIOUS_DISABLED);
-+
-+	irq_test_free_threads(desc);
-+}
-+
-+static void irq_spurious_count_test(struct kunit *test)
-+{
-+	struct irq_test_thread thread, other;
-+	struct irq_desc *desc = irq_test_start_thread(test, &thread);
-+
-+	/* Interrupts are counted while the thread runs */
-+	irq_test_raise(desc, 4);
-+	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 4);
-+
-+	/* They stay counted after IRQ_NONE, which is seen at the next interrupt */
-+	KUNIT_EXPECT_TRUE(test, irq_test_end_run(&thread, IRQ_NONE));
-+	irq_test_raise(desc, 1);
-+	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 5);
-+
-+	/* IRQ_HANDLED takes back only those which arrived after that */
-+	irq_test_raise(desc, 4);
-+	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 9);
-+	KUNIT_EXPECT_TRUE(test, irq_test_end_run(&thread, IRQ_HANDLED));
-+	irq_test_raise(desc, 1);
-+	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 5);
-+
-+	/* A new action restarts the count, with two of them nothing is taken back */
-+	KUNIT_EXPECT_EQ(test, irq_test_request_thread(test, desc, &other), 0);
-+	irq_test_raise(desc, 4);
-+	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 4);
-+	KUNIT_EXPECT_TRUE(test, irq_test_end_run(&thread, IRQ_HANDLED));
-+	irq_test_raise(desc, 1);
-+	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 4);
-+
-+	irq_test_free_threads(desc);
-+}
-+
- static struct kunit_case irq_test_cases[] = {
- 	KUNIT_CASE(irq_disable_depth_test),
- 	KUNIT_CASE(irq_free_disabled_test),
- 	KUNIT_CASE(irq_shutdown_depth_test),
- 	KUNIT_CASE(irq_cpuhotplug_test),
-+	KUNIT_CASE(irq_spurious_edge_thread_test),
-+	KUNIT_CASE(irq_spurious_count_test),
- 	{}
- };
- 
--- 
-2.47.3
+Best regards,
+Krzysztof
 
