@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548819;
-	b=KT9437wKa3QSe/N05kesy4LQGlO7pz8nD3j0j0rVwuUno12ONLm87eld5MZ25cdNRxm+
-	 dV5Zv8DS9VuN7yxP1L/53DBvKKan3LG522Pc/INgQAySszg6Aulw5AZskhFfs+TRBmvM2
-	 2PC2bxry/GeP+6B8N6QSiGfqi+AC0AhnEUcNRDFfqwfA9poLLhW0kVRscJKDE5096b2AY
-	 3i8fQkvRmqAuHgoDTJWVJbK4MmFQpi4Ya2pqFC5ziF3wNCiQnAkNzwzFLX67aVPw4BA1p
-	 OjvKJqZqNG+lFRHCSs8mLeCqIuBGz/ZrWEZnv1Ws4+88Wbi8gia4XNQ6VXr4Ddyo1HQ==
+	t=1798548822;
+	b=XakE5B2EymxXYXpsrYEkeqm/MzKfoe1UAfk/BSqgLnwExBayuqEgwbOUic6nKSvA79Cq
+	 Ldp4kFeV5wDbKbWbk0VplLHhhvJly1+ROUYd/pt6K57jHAYod1AH2APjGWrDhY1uYmgpR
+	 UB03AeHk9KNkvuvkFg99qbVIbo51DCB5/epyyldr4LupZg/Ken//eYJMBywMWkPuC/Nw+
+	 9INrqAr5Gy5KArOS35XE0Xr5B07fmsN2BqL7y0oRxnUx1QO2BGnVULTcleHCoEYUPeyqq
+	 Xa42OEZprckutyxWnRiaicma9UKWg2xAQJBun9NpV+vgcdeFcka9lWhheIEGtfIHTqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E1XqTOkV0gIsyiJ6KeWcAAYhe3mIhnvTvrXMEqDbziA=;
-	b=m6ceE4lLuhATbzNorw4+7yh61gTaucTVeWsnssN6zTCE1S0nj/7PdgiiArIFzd77SoOD
-	 5T0L55Yh45gvW4O4liVqQK4X5qBJfHKfpsHEazpC+mBPbb2p6XMVYy8/e5dfiDKa3vcEA
-	 ungCAoTGJp3wkS/LxY9ymPs1UygemYrpT7YcbcUN5aY+kP1qGXrDUXcR86in3iqbTcIYy
-	 V7pmEXXzsrtmfIvw5vd4Oy7qNvf+OZtm90SM+XFiMBBkdQaRxiuTNwyR0Op5jX7y5Mf6e
-	 fpZ14ED2eyMMQ2cbIu/KY8uK9Fn9OM7heYjfOfkOThn0Qfp1LKPOAC5NIyButQ+bcNQ==
+	bh=2AqPIX9kC4u174cyNGaYb8FdoboNjwlKrgGfEZEuSr0=;
+	b=YvFDnTmcEWofnho5Fi7F6fQzasulSNvZSibuIE3Nrg6P2YulkCQ1Jzbo75rYq0j6ON8e
+	 2boxxD5A85aHz4nOVzb0G7tKgq4eBLgaWgaULyGLGnJfGJP2asMNLIE0rIW/ou6ylyzHp
+	 reCMexDms8sX7yHlnwaSdkVf5v3gRpKark0c8CMZQLNm9bBpPi3Ddckh8k6wGEoITvNpX
+	 z8MTacfGC380wBrQCXDoEsVwhc6rZSXKpnCr7ZSYCTRcKDhYKccQJe4XBVQk09tb7hBeN
+	 vRmEztcjmUUoIX1SxUIc+HFsBlRliPDgMNGz0Ydad6spkYlLfU/nesDkIAZ6TbP1XsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVqHABVC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMn0JiCe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCD1606A684;
-	Tue, 29 Dec 2026 12:53:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB81E606A684;
+	Tue, 29 Dec 2026 12:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVqHABVC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDBA71F000DA;
-	Tue, 29 Dec 2026 12:53:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMn0JiCe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE8D1F000E7;
+	Tue, 29 Dec 2026 12:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548819;
-	bh=E1XqTOkV0gIsyiJ6KeWcAAYhe3mIhnvTvrXMEqDbziA=;
+	s=k20260515; t=1798548822;
+	bh=2AqPIX9kC4u174cyNGaYb8FdoboNjwlKrgGfEZEuSr0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TVqHABVCcC/1DvgSHAVasOxkOAjIQkjByRIzdGeQl4hlf6qEH4fE1Go1E0vOFF3WT
-	 5FvsJbF22SVH38Eu4knMykz6qi/FM71iPatYjAAr9J24azaCMpk4JS7tB8Qd/4rZc8
-	 qMBYHakQ6WQtJIoXkaYQSHXmI0onkvnNtWJOGwPHNDCLpIrAfC5SpC87f0FRD29OWT
-	 vQiASYx8kF/WZUUhmaTPZlKm8z/1R6W0aytln/6GQpacmr/BhX36EuFsPJS2nYHt1F
-	 YOZdLY88j3enaip95T3pW9KBHTCYKIntzbiFlDLPhfkKQnOT0q1oK0Zf3j2G7kUqaw
-	 B1RFllydxd34A==
+	b=mMn0JiCe5KoB0laE8sJy9ewEv14lbBsmvOmJMu6pSqojsQLBDk/vMVeXGmURGzi7Z
+	 VVvE4aby2neDAMc/SKwgaPk0pQdtc3sq25L77DL5wr5JTmPlo9VvxjgdrqekXHmcxn
+	 rAAgZ/gldDitkaarIDMPYSYq8az97DE4/b0S4E9eEpwpINHagsirE/N2e2bE3oSLJj
+	 4DOrkOtAtqrktRP/3ozgTcRK2MSw2f9H7NvVA91B+Vpms/yl68X6E7Cj9neaKmpwuP
+	 4ZLBmzqyheCIoMDCBPoY9EAheOpkUcsFsl7NfX/ik5KjKZVasmCgpGJIaCwdCx364x
+	 l9zpuIJg+zdYA==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Gleixner <tglx@kernel.org>
 Cc: Radu Rendec <radu@rendec.net>,
@@ -53,9 +53,9 @@ Cc: Radu Rendec <radu@rendec.net>,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	iommu@lists.linux.dev
-Subject: [RFC PATCH 1/2] genirq/spurious: Credit interrupts which arrive during a thread run
-Date: Tue, 29 Dec 2026 13:53:27 +0100
-Message-ID: <20261229125328.27019-2-kaloz@kernel.org>
+Subject: [RFC PATCH 2/2] genirq/test: Add spurious detection tests for threaded edge interrupts
+Date: Tue, 29 Dec 2026 13:53:28 +0100
+Message-ID: <20261229125328.27019-3-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229125328.27019-1-kaloz@kernel.org>
 References: <20261229125328.27019-1-kaloz@kernel.org>
@@ -70,231 +70,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-note_interrupt() accounts a threaded interrupt as unhandled when
-threads_handled did not change until the next one. handle_edge_irq() does
-not mask the line while the thread runs, so all interrupts but one during a
-run are accounted as unhandled, even if it handles them. A thread returning
-fewer than 100 times in 100000 interrupts can get the line disabled. A
-16550 in QEMU triggers this on PREEMPT_RT.
+Check that an edge type interrupt stays enabled when each run of the thread
+function handles thousands of interrupts.
 
-Keep accounting these interrupts, as the thread may never return, and take
-them back when it returns IRQ_HANDLED. If only IRQ_NONE was returned, they
-stay accounted. Leave lines with several actions alone, because it is not
-known which thread handled which interrupt.
+Check also that the interrupts which arrive during a run are counted in
+irqs_unhandled, that IRQ_HANDLED takes them back, and that they stay
+counted after IRQ_NONE and with a second action.
 
-One IRQ_HANDLED from a thread can now count for many interrupts, so a
-mostly bad line can stay enabled.
-
-Fixes: 1e77d0a1ed74 ("genirq: Sanitize spurious interrupt detection of threaded irqs")
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- include/linux/irqdesc.h |  6 ++++++
- kernel/irq/irqdesc.c    |  2 ++
- kernel/irq/manage.c     | 12 ++++++++++-
- kernel/irq/spurious.c   | 47 ++++++++++++++++++++++++++++++++++++-----
- 4 files changed, 61 insertions(+), 6 deletions(-)
+ kernel/irq/irq_test.c | 144 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 144 insertions(+)
 
-diff --git a/include/linux/irqdesc.h b/include/linux/irqdesc.h
-index 779d6023c5c2..fd1895bd1b63 100644
---- a/include/linux/irqdesc.h
-+++ b/include/linux/irqdesc.h
-@@ -55,6 +55,8 @@ struct irq_redirect {
-  * @last_unhandled:	aging timer for unhandled count
-  * @irq_count:		stats field to detect stalled irqs
-  * @irqs_unhandled:	stats field for spurious unhandled interrupts
-+ * @irqs_unsettled:	part of irqs_unhandled which still waits for the result
-+ *			of a thread, 0 with more than one action
-  * @threads_handled:	stats field for deferred spurious detection of threaded handlers
-  * @threads_handled_last: comparator field for deferred spurious detection of threaded handlers
-  * @lock:		locking for SMP
-@@ -64,6 +66,8 @@ struct irq_redirect {
-  * @pending_mask:	pending rebalanced interrupts
-  * @threads_oneshot:	bitfield to handle shared oneshot threads
-  * @threads_active:	number of irqaction threads currently running
-+ * @threads_unhandled:	set when a threaded handler returned IRQ_NONE,
-+ *			consumed by note_interrupt()
-  * @wait_for_threads:	wait queue for sync_irq to wait for threaded handlers
-  * @nr_actions:		number of installed actions on this descriptor
-  * @no_suspend_depth:	number of irqactions on a irq descriptor with
-@@ -92,6 +96,7 @@ struct irq_desc {
- 	unsigned long		last_unhandled;	/* Aging timer for unhandled count */
- 	unsigned int		irq_count;	/* For detecting broken IRQs */
- 	unsigned int		irqs_unhandled;
-+	unsigned int		irqs_unsettled;
- 	atomic_t		threads_handled;
- 	int			threads_handled_last;
- 	raw_spinlock_t		lock;
-@@ -106,6 +111,7 @@ struct irq_desc {
- #endif
- 	unsigned long		threads_oneshot;
- 	atomic_t		threads_active;
-+	bool			threads_unhandled;
- 	wait_queue_head_t       wait_for_threads;
- #ifdef CONFIG_PM_SLEEP
- 	unsigned int		nr_actions;
-diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
-index 960dca673468..6d801b086e4d 100644
---- a/kernel/irq/irqdesc.c
-+++ b/kernel/irq/irqdesc.c
-@@ -142,6 +142,8 @@ static void desc_set_defaults(unsigned int irq, struct irq_desc *desc, int node,
- 	desc->depth = 1;
- 	desc->irq_count = 0;
- 	desc->irqs_unhandled = 0;
-+	desc->irqs_unsettled = 0;
-+	desc->threads_unhandled = false;
- 	desc->tot_count = 0;
- 	desc->name = NULL;
- 	desc->owner = owner;
-diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index ae7cb11c377b..ad4f4a591e45 100644
---- a/kernel/irq/manage.c
-+++ b/kernel/irq/manage.c
-@@ -1165,8 +1165,15 @@ static irqreturn_t irq_thread_fn(struct irq_desc *desc,	struct irqaction *action
- {
- 	irqreturn_t ret = action->thread_fn(action->irq, action->dev_id);
+diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
+index e2d31914b3c4..fd8f0b98b3f6 100644
+--- a/kernel/irq/irq_test.c
++++ b/kernel/irq/irq_test.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: LGPL-2.1+
  
--	if (ret == IRQ_HANDLED)
-+	if (ret == IRQ_HANDLED) {
- 		atomic_inc(&desc->threads_handled);
-+	} else if (ret == IRQ_NONE) {
-+		/*
-+		 * Pairs with smp_load_acquire() in note_interrupt(). An
-+		 * IRQ_HANDLED of an earlier run has to be visible first.
-+		 */
-+		smp_store_release(&desc->threads_unhandled, true);
-+	}
- 
- 	irq_finalize_oneshot(desc, action);
- 	return ret;
-@@ -1821,6 +1828,9 @@ __setup_irq(unsigned int irq, struct irq_desc *desc, struct irqaction *new)
- 	/* Reset broken irq detection when installing new handler */
- 	desc->irq_count = 0;
- 	desc->irqs_unhandled = 0;
-+	desc->irqs_unsettled = 0;
-+	/* A thread of another action can set it at any time */
-+	WRITE_ONCE(desc->threads_unhandled, false);
- 
- 	/*
- 	 * Check whether we disabled the irq via the spurious handler
-diff --git a/kernel/irq/spurious.c b/kernel/irq/spurious.c
-index 48d3ef35e763..6bf61681a667 100644
---- a/kernel/irq/spurious.c
-+++ b/kernel/irq/spurious.c
-@@ -221,7 +221,7 @@ static inline bool try_misrouted_irq(unsigned int irq, struct irq_desc *desc,
- 
- void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- {
--	unsigned int irq;
-+	unsigned int irq, unsettled = 0;
- 
- 	if (desc->istate & IRQS_POLL_INPROGRESS || irq_settings_is_polled(desc))
- 		return;
-@@ -246,6 +246,15 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 	 * handled an interrupt and we check whether that number
- 	 * changed versus the last invocation.
- 	 *
-+	 * Edge type interrupts are not masked while the thread runs, so
-+	 * any number of them can arrive before it returns. They are
-+	 * counted as unhandled because it may never return. The part of
-+	 * irqs_unhandled which still waits for a result is irqs_unsettled.
-+	 * It is taken back when a thread returns IRQ_HANDLED and stays
-+	 * counted for good when only IRQ_NONE was returned. With more than
-+	 * one action nothing is taken back, as it is not known which
-+	 * thread handled which interrupt.
-+	 *
- 	 * We could handle all interrupts with the delayed by one
- 	 * mechanism, but for the non forced threaded case we'd just
- 	 * add pointless overhead to the straight hardirq interrupts
-@@ -259,6 +268,8 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 		 * interrupt.
- 		 */
- 		if (action_ret == IRQ_WAKE_THREAD) {
-+			struct irqaction *action;
-+			bool settled;
- 			int handled;
- 			/*
- 			 * We use bit 31 of thread_handled_last to
-@@ -272,6 +283,16 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 				desc->threads_handled_last |= SPURIOUS_DEFERRED;
- 				return;
- 			}
-+			/* Pairs with smp_store_release() in irq_thread_fn() */
-+			settled = smp_load_acquire(&desc->threads_unhandled);
-+			if (settled)
-+				WRITE_ONCE(desc->threads_unhandled, false);
-+			/* Counted for good unless there is exactly one action */
-+			action = READ_ONCE(desc->action);
-+			if (!action || READ_ONCE(action->next)) {
-+				desc->irqs_unsettled = 0;
-+				settled = true;
-+			}
- 			/*
- 			 * Check whether one of the threaded handlers
- 			 * returned IRQ_HANDLED since the last
-@@ -297,10 +318,15 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 				 * account for it.
- 				 */
- 				desc->threads_handled_last = handled;
-+				/* Can race with the reset in __setup_irq() */
-+				desc->irqs_unhandled -= min(desc->irqs_unhandled,
-+							    desc->irqs_unsettled);
-+				desc->irqs_unsettled = 0;
- 			} else {
- 				/*
- 				 * None of the threaded handlers felt
--				 * responsible for the last interrupt
-+				 * responsible for the last interrupt, or
-+				 * they are not done with it yet.
- 				 *
- 				 * We keep the SPURIOUS_DEFERRED bit
- 				 * set in threads_handled_last as we
-@@ -308,6 +334,10 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 				 * interrupt as well.
- 				 */
- 				action_ret = IRQ_NONE;
-+				if (settled)
-+					desc->irqs_unsettled = 0;
-+				else
-+					unsettled = 1;
- 			}
- 		} else {
- 			/*
-@@ -338,18 +368,24 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 		 * otherwise the counter becomes a doomsday timer for otherwise
- 		 * working systems
- 		 */
--		if (time_after(jiffies, desc->last_unhandled + HZ/10))
-+		if (time_after(jiffies, desc->last_unhandled + HZ / 10)) {
- 			desc->irqs_unhandled = 1;
--		else
-+			desc->irqs_unsettled = unsettled;
-+		} else {
- 			desc->irqs_unhandled++;
-+			desc->irqs_unsettled += unsettled;
-+		}
- 		desc->last_unhandled = jiffies;
- 	}
- 
- 	irq = irq_desc_get_irq(desc);
- 	if (unlikely(try_misrouted_irq(irq, desc, action_ret))) {
- 		int ok = misrouted_irq(irq);
--		if (action_ret == IRQ_NONE)
-+		if (action_ret == IRQ_NONE) {
- 			desc->irqs_unhandled -= ok;
-+			if (unsettled)
-+				desc->irqs_unsettled -= ok;
-+		}
- 	}
- 
- 	if (likely(!desc->irqs_unhandled))
-@@ -377,6 +413,7 @@ void note_interrupt(struct irq_desc *desc, irqreturn_t action_ret)
- 		mod_timer(&poll_spurious_irq_timer, jiffies + POLL_SPURIOUS_IRQ_INTERVAL);
- 	}
- 	desc->irqs_unhandled = 0;
-+	desc->irqs_unsettled = 0;
+ #include <linux/cleanup.h>
++#include <linux/completion.h>
+ #include <linux/cpu.h>
+ #include <linux/cpumask.h>
+ #include <linux/interrupt.h>
+@@ -218,11 +219,154 @@ static void irq_cpuhotplug_test(struct kunit *test)
+ 	free_irq(virq, NULL);
  }
  
- bool noirqdebug __read_mostly;
++#define IRQ_TEST_TIMEOUT	(10 * HZ)
++
++struct irq_test_thread {
++	struct kunit		*test;
++	struct completion	entered;
++	struct completion	leave;
++	irqreturn_t		ret;
++};
++
++static irqreturn_t blocking_thread_fn(int irq, void *data)
++{
++	struct irq_test_thread *thread = data;
++
++	complete(&thread->entered);
++	KUNIT_EXPECT_TRUE(thread->test,
++			  wait_for_completion_timeout(&thread->leave, IRQ_TEST_TIMEOUT));
++
++	return thread->ret;
++}
++
++/* Without a primary handler there is one thread, forced threading or not */
++static int irq_test_request_thread(struct kunit *test, struct irq_desc *desc,
++				   struct irq_test_thread *thread)
++{
++	thread->test = test;
++	thread->ret = IRQ_NONE;
++	init_completion(&thread->entered);
++	init_completion(&thread->leave);
++
++	return request_threaded_irq(irq_desc_get_irq(desc), NULL, blocking_thread_fn,
++				    IRQF_SHARED | IRQF_ONESHOT, "test_irq", thread);
++}
++
++static void irq_test_raise(struct irq_desc *desc, unsigned int count)
++{
++	while (count--) {
++		/* A pause of more than HZ/10 would restart irqs_unhandled */
++		desc->last_unhandled = jiffies + IRQ_TEST_TIMEOUT;
++		generic_handle_irq_safe(irq_desc_get_irq(desc));
++	}
++}
++
++/* Returns with the thread in its handler. No KUNIT_ASSERT*() before irq_test_free_threads() */
++static struct irq_desc *irq_test_start_thread(struct kunit *test, struct irq_test_thread *thread)
++{
++	struct irq_desc *desc;
++	int virq, ret;
++
++	if (noirqdebug)
++		kunit_skip(test, "requires spurious interrupt detection");
++
++	virq = irq_test_setup_fake_irq(test, NULL);
++	irq_set_handler(virq, handle_edge_irq);
++	desc = irq_to_desc(virq);
++
++	ret = irq_test_request_thread(test, desc, thread);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	irq_test_raise(desc, 1);
++	KUNIT_EXPECT_TRUE(test, wait_for_completion_timeout(&thread->entered, IRQ_TEST_TIMEOUT));
++
++	return desc;
++}
++
++/* End a run and wait for the next one, an interrupt has to be raised before */
++static bool irq_test_end_run(struct irq_test_thread *thread, irqreturn_t ret)
++{
++	thread->ret = ret;
++	complete(&thread->leave);
++
++	return wait_for_completion_timeout(&thread->entered, IRQ_TEST_TIMEOUT);
++}
++
++/*
++ * free_irq() waits for the threads of all actions. Release them first and wake
++ * one which missed its wakeup.
++ */
++static void irq_test_free_threads(struct irq_desc *desc)
++{
++	struct irqaction *action;
++
++	for_each_action_of_desc(desc, action) {
++		struct irq_test_thread *thread = action->dev_id;
++
++		complete_all(&thread->leave);
++		wake_up_process(action->thread);
++	}
++
++	while (desc->action)
++		free_irq(irq_desc_get_irq(desc), desc->action->dev_id);
++}
++
++static void irq_spurious_edge_thread_test(struct kunit *test)
++{
++	struct irq_test_thread thread;
++	struct irq_desc *desc = irq_test_start_thread(test, &thread);
++	bool entered = true;
++
++	/* The thread handles 8192 interrupts at a time */
++	for (int run = 0; run < 20 && entered && !(desc->istate & IRQS_SPURIOUS_DISABLED); run++) {
++		irq_test_raise(desc, 8192);
++		entered = irq_test_end_run(&thread, IRQ_HANDLED);
++	}
++	KUNIT_EXPECT_TRUE(test, entered);
++	KUNIT_EXPECT_FALSE(test, desc->istate & IRQS_SPURIOUS_DISABLED);
++
++	irq_test_free_threads(desc);
++}
++
++static void irq_spurious_count_test(struct kunit *test)
++{
++	struct irq_test_thread thread, other;
++	struct irq_desc *desc = irq_test_start_thread(test, &thread);
++
++	/* Interrupts are counted while the thread runs */
++	irq_test_raise(desc, 4);
++	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 4);
++
++	/* They stay counted after IRQ_NONE, which is seen at the next interrupt */
++	KUNIT_EXPECT_TRUE(test, irq_test_end_run(&thread, IRQ_NONE));
++	irq_test_raise(desc, 1);
++	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 5);
++
++	/* IRQ_HANDLED takes back only those which arrived after that */
++	irq_test_raise(desc, 4);
++	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 9);
++	KUNIT_EXPECT_TRUE(test, irq_test_end_run(&thread, IRQ_HANDLED));
++	irq_test_raise(desc, 1);
++	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 5);
++
++	/* A new action restarts the count, with two of them nothing is taken back */
++	KUNIT_EXPECT_EQ(test, irq_test_request_thread(test, desc, &other), 0);
++	irq_test_raise(desc, 4);
++	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 4);
++	KUNIT_EXPECT_TRUE(test, irq_test_end_run(&thread, IRQ_HANDLED));
++	irq_test_raise(desc, 1);
++	KUNIT_EXPECT_EQ(test, desc->irqs_unhandled, 4);
++
++	irq_test_free_threads(desc);
++}
++
+ static struct kunit_case irq_test_cases[] = {
+ 	KUNIT_CASE(irq_disable_depth_test),
+ 	KUNIT_CASE(irq_free_disabled_test),
+ 	KUNIT_CASE(irq_shutdown_depth_test),
+ 	KUNIT_CASE(irq_cpuhotplug_test),
++	KUNIT_CASE(irq_spurious_edge_thread_test),
++	KUNIT_CASE(irq_spurious_count_test),
+ 	{}
+ };
+ 
 -- 
 2.47.3
 
