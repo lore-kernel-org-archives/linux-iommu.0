@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510353;
-	b=4dC1uQSf40bzhrTYSuU4FBspyfxLEDLZXAc7vd7Yfg6Q1D8ctZlarNK87FXq69ZGIReD
-	 rw0W5UC7WsC4O0/ARTIp6Xu/SMk18lcspSorn+vXaafrwBHQp0BrDze2MiWmVD4ZD225a
-	 KMCL3Kvd/VDihOf80vuZkgpE3+ateLzbs0tkwXpntr40XURC1FiyfElJDH+RJi+qkuQ8a
-	 PKAUTcSTAbZe4+LdEAz8LKB6QUP0Tllv2r7rl3gOOhmxrwWekUIvcJ4ycDQSKLt++T5YP
-	 qFk6i+t4Tw2/nNd9zkoLqVBsjyaqDCVO9m+seR8EFybIsdpGJrM3PJRGj6DdNFB9E8w==
+	t=1798514291;
+	b=OqEQetAtvENxJhg7owzFtjqL/WOV2zrVqdlB2Rp9YMw2eK/BuqKFMjEsqCb/f2XtYLSd
+	 C7iU7b3lr1b71MnqBvRolBxTw9AP3lW1DpkbcoHE6HGfsw5OWfLgLr741+TFk93ha77Ih
+	 I8jTQAcLM24SyWq+pb1+avfqeepEMQ35h4y7WGK2vCFkkf/1sedYuWYZKoF9Qxg7iyb7S
+	 uGVzbM7tkMH/6z9Wdtawa5SGyuZsyhuFflm+buUMxNHgBw7iMBB0NQw0DEMjssFE13UVj
+	 Rw5DTWQMprZPK+5K+Nihu1J2z3XnwIQ/sHZWXQb4vAC3d1zS/bC4Sr2LSfuw5LsdYAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510353;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514291;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1RyHkK40QUcDoaWGjNcfWAd2A8Up7pmj8J5vznwZx54=;
-	b=CvD5bD8sc2pa7oUeoqzYEe6fsppJANJFrSaYi4FW789VGUV+2PRQl+7ryX4pfLy5gJkO
-	 DfdXjG6C6taY8KvtEXajSMerfTVxDYECvlFKtCXIUOcluL6i1fkrb7d2BW5JF/N/OF9FB
-	 ZlvGXXgLq0skf4AMMRk9xRWsju4jGjx+yAlBSifySAe34svsDe6WOe9ML3aCehUY9r9ZH
-	 3WOrUPxEfLcgol2GHhOUaCjJsz+qXSArx5UwrILFLsz0CRVg+GhOSUAgGxhbQxihl6Kwx
-	 m7H3g57YeA3KdYq8kc07qv6dfGIdJnlqHoMSjcQD0fFn/lyH9wFu3kqr3uFybdzenlg==
+	bh=fOt3qtBDmorpTgwx0bZP+jjguftYzV4o8DEuq90PWtw=;
+	b=Ihptj/jruntfC0b0GpxZ8/5Vn2imb9YTZd2EnAlYah1VV+gpPCeAXWr5JlUHe2+NLcEh
+	 W3Imd5ZG8h4CCCyEWd0tPhyUm2knCTyEnhii+WR8Q3w6AJe9oQNHlPz3bIykJwVmalnnQ
+	 RJRVAvfuVVfKur0P/FZkR0Bv1avU5XD1LuTm4ZBSWpw4MKabBSgAhMXyLsyfq1+8A2VNY
+	 g5jBI4WTKU5wYXrmpT2Gs1A4RyIRSXZLW5mt8t5ZDj0XT66wQ//oUte5T+q1jx2vxQofp
+	 lqTMQdwViX1pg8m980M6UPbW4kfVlZ1FQJuOSbxeWJX012xsTEJ5AxmFaEYXsIwhwyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INI8FX1e;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMMprIZj;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B88606A335
-	for <iommu@lists.linux.dev>; Tue, 29 Dec 2026 02:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B88606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44058606A335
+	for <iommu@lists.linux.dev>; Tue, 29 Dec 2026 03:18:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44058606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INI8FX1e
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92446832f5cso48086346d6.3
-        for <iommu@lists.linux.dev>; Mon, 28 Dec 2026 18:12:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMMprIZj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798510352; x=1799115152; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1RyHkK40QUcDoaWGjNcfWAd2A8Up7pmj8J5vznwZx54=;
-        b=INI8FX1eBIq6D5st5QvV2EjyUv/KxzuJUuIrgPfb49TMQCnna93HynuEzDjxK3R75Z
-         sZ8jMz7qu5mJJsH2cqICP79pK1VhwRY2GYOwTHg0bR4qzWcEUETVWiAVBtIQhpUFNFbl
-         y7dEOQjS35ZCB+mJLQI3KodDe0CkuFZzrrY5ox5JjFm4itIrHJ94HrGKpyBSrqDELxtU
-         olL1/+iKKhmH3dHKlB0xJEyZtqdMPvcICeK/S/Nwoz8BWl+okepvWmVbG/NboIklbFo7
-         7OLVsOi/z9Snxfl45dCt7Rwlsh09FL043kIi4j6wKQjuDBDjE6Hz8InaTg9Xo3aQq5Vk
-         Wj0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798510352; x=1799115152;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1RyHkK40QUcDoaWGjNcfWAd2A8Up7pmj8J5vznwZx54=;
-        b=GkwpuqfDijp5VGEyg7Z4bmBZQ3TOBa2nepWNfIFtU3wqgXHWa05/oIgGrUY0B2pqLT
-         cur3TuP2eHIC0NIBKj963Mj/CsFz2OebAlO16zzGqlhrwsjswDQEA5jM4bZoMXutJNwh
-         QD1+2AsuHqcKtni0GbyYwVG1yChsaC7jRWCtlL1CHWKX2e3v5JO56GZAb1fYuL+QSJvT
-         0l+VWVboHtLCDnx8HHD0FuWGSxX3vQQNDh9X+oZKC/51QvxkgMPyGeanTRk6gPqX8UBB
-         0Z+dppH19dOYoSdr7OXIpHE+5YtxKQE8VbE6e4TYbMK8/uJ919uKK9Wn7+H4YppLnjo3
-         FNKg==
-X-Gm-Message-State: AB4q+uFG7yFm5JTGhg/Uc9eAEkoSC9iAr22rf9dn7/wWxRbLPj/BFUq5
-	Pl5HDmEaYSjr3aV3asi2/xUto7wetFhNBP29snY262J4IE052tffu+JC
-X-Gm-Gg: AZFdTZf1+RJ4Xv6pEJOoUmkpcrCFHIlftLs2glBgfwqyUGv2eWQDZumkXO5/+pna0HZ
-	C9R1ZVWtR0PQ+Le4IeKoR4HmsSkAto7D5npckiogw8HcSszdrc9hMsFejtsMZuxb91nj+xnbfc5
-	UhOFlIGIZsLOdAfKF2FwBWSrbPPXJL/vcRLq77HVQvypdkr4X2Q2anG7e7HxzfNOe4W+D3vnAbe
-	PyFHRlFOk27rIEPagXOaBq5p62WEZm7Go2H6UKzlqxX2zU1VoV4ava+sX3l3TzcF7ib26d7inTa
-	sZ9cSyXfj43PZTpXdGiwoivZ9f/dX7b6qx9XqRO3ToOfSWAGsnL3ZbPWCPjMSl7XgN12lJstu7r
-	Z9ywuCJYG4Lp7qd1fhRdu/4ZIRfQC6yVbI9/8Na1Te+wXNugrPCR0jV6dU94ONHvmPfps9mDJSb
-	Vo5yIZi5nWAlQRh7IZBVado7pNLHHtBeu7ejL4Nw87HIAS8wzE9Xh6TO9hos1b0HsiX0Yl5fhy8
-	UoFrFoQM+fBlpuiaBUROny6VODXhYmGURlU1gPdKDGQlQ76FEHSZ063vrc2/IoIHKhGPhdJbiAI
-	Vs7YiWYKN91VBOXWzsNxAIpgQ41y3pOSihtwFMzO3AzqmishhyeBR9v8l0KAyAbY0g7oiYtE7e7
-	B9Y1Y9iyt4ILu0fNBeCH/d/Lx+CPj6ZLbhcep/KmQmlBmYCEdNPorj3+5kYcTRoPpUHjtdUEatA
-	==
-X-Received: by 2002:a05:6214:62d:b0:924:9f27:42ed with SMTP id 6a1803df08f44-9249fe40d01mr396165566d6.31.1798510352053;
-        Mon, 28 Dec 2026 18:12:32 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f56sm249407716d6.10.2026.12.28.18.12.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 18:12:31 -0800 (PST)
-Message-ID: <15c89220-6e89-4877-bacd-621053ff8cf4@gmail.com>
-Date: Mon, 28 Dec 2026 21:12:30 -0500
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798514291; x=1830050291;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=fOt3qtBDmorpTgwx0bZP+jjguftYzV4o8DEuq90PWtw=;
+  b=XMMprIZjUJ3cKgRWIBUW2LkIc8vDew7PIlLW4CNAtlaV6ZOwPzlAYv8h
+   MXF7Xxi5B631kuFcSjbaWKXXUiIqlIcqPA4Ph+PkGarwd2eJJCjTKuu8v
+   NrYszCZQAweioV0BBIn+Q1mFwOWRsTd3kiCZRCCAPcN6XIHnyfW58ebYE
+   iKlCH1fGYRLdqFuQhkjhqmlMSiKCif/TwZUU5aZXl6m5By36yrbXBj70F
+   8aAmctwlhZF8rexImDxX/8qT+LPL5vG72DpoPVVZ4XA8bel0FVhYazE62
+   aWJmBn8jvXI2/lmMK2VLWbMvHgPhRC74soNZxzTBH7ucl3r7TtQ+bqVmo
+   Q==;
+X-CSE-ConnectionGUID: RHAfaRy5SY2jgzzrxCLwAg==
+X-CSE-MsgGUID: ezT0/rd8R4uYRL1BQOon+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7486424"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7486424"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:18:10 -0800
+X-CSE-ConnectionGUID: s2AmWY05T8izCD+rMyXV6g==
+X-CSE-MsgGUID: IhqRbEAMQ7aEQASzxsebEw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20527526"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:18:06 -0800
+Message-ID: <2ea52f94-abaa-45e6-9349-c5bd000a9496@linux.intel.com>
+Date: Tue, 29 Dec 2026 11:18:03 +0800
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -93,55 +73,85 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/mediatek: Hold a reference to the cached groups
-To: mattcabrices@gmail.com, Yong Wu <yong.wu@mediatek.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: iommu@lists.linux.dev, linux-mediatek@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261226-iommu-mediatek-group-ref-v1-1-d00195c7bf8f@gmail.com>
+Subject: Re: [PATCH v9 07/18] iommu/vt-d: Implement device and iommu
+ preserve/unpreserve ops
+To: Pasha Tatashin <tatashin@kernel.org>,
+ Samiullah Khawaja <skhawaja@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>,
+ Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+References: <20261214011648.1324877-1-skhawaja@google.com>
+ <20261214011648.1324877-8-skhawaja@google.com>
+ <179790366835.2593083.9315688057886362367.b4-review@b4>
 Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <20261226-iommu-mediatek-group-ref-v1-1-d00195c7bf8f@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <179790366835.2593083.9315688057886362367.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/26/26 11:01 PM, Matt Cabrices via B4 Relay wrote:
-> From: Matt Cabrices <mattcabrices@gmail.com>
+On 12/22/26 09:41, Pasha Tatashin wrote:
+>> Add implementation of the device and iommu preservation in a separate
+>> file. Also set the device and iommu preserve/unpreserve ops in the
+>> struct iommu_ops.
+>>
+>> Preservation is refused for devices where ATS is supported. Carrying an
+>> active ATS configuration across kexec would require adopting the ATS
+>> state in the PCI core and in the context entries, and handling the
+>> disable-to-enable, enable-to-disable and STU mismatch cases for a live
+>> device.
+>>
+>> Note that the preserved iommu root table, context table and device pasid
+>> table will need cleanup as devices do not go through the release flow
+>> during kexec. So the stale entries need to be removed during shutdown.
+>> This is done in the next commit.
+>>
+>> Signed-off-by: Samiullah Khawaja<skhawaja@google.com>
+>> Reviewed-by: Lu Baolu<baolu.lu@linux.intel.com>
+>> ---
+>>   MAINTAINERS                      |   8 +
+>>   drivers/iommu/intel/Makefile     |   1 +
+>>   drivers/iommu/intel/iommu.c      |   9 +-
+>>   drivers/iommu/intel/iommu.h      |  13 ++
+>>   drivers/iommu/intel/liveupdate.c | 253 +++++++++++++++++++++++++++++++
+>>   include/linux/kho/abi/iommu.h    |  29 ++++
+>>   6 files changed, 311 insertions(+), 2 deletions(-)
+>>   create mode 100644 drivers/iommu/intel/liveupdate.c
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index f4e578c99feb..b6cdab832bd9 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -13696,6 +13696,14 @@ S:	Supported
+>>   T:	gitgit://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
+>>   F:	drivers/iommu/intel/
+>>   
+>> +INTEL IOMMU LIVEUPDATE (VT-d)
+>> +M:	Samiullah Khawaja<skhawaja@google.com>
+>> +M:	Lu Baolu<baolu.lu@linux.intel.com>
+>> +L:	iommu@lists.linux.dev
+>> +S:	Maintained
+>> +T:	gitgit://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
+>> +F:	drivers/iommu/intel/liveupdate.c
+> Add:
+> L:liveupdate@lists.linux.dev, and also
+> C:irc://irc.oftc.net/liveupdate
+> 
+> also, do we want changes to drivers/iommu/intel/liveupdate.c go through
+> liveupdate tree or iommu?  I would prefer for them to go through
+> liveupdate tree.
 
-[...]
-> Take a reference for m4u_group[], and drop it when the IOMMU is removed.[...]
+Please route driver-specific changes under drivers/iommu/intel/ through
+the IOMMU tree. I also don't think there is a need to add a driver-
+specific entry for IOMMU live update.
 
-Can repro on a Moto Pad (2026) MT6835 using a port kernel
-(7.4 + MT6835 patches + out of tree decoder + generic KASAN). 
-
-Without the patch the decoder probe fails once and removes its port
-devices which frees their groups. The next modprobe gives the observed
-behavior, slab use after free in iommu_group_ref_get() from
-mtk_iommu_device_group(). With the patch load/unload works, resume/sus-
-pend, no KASAN report or warnings.
-
-Tested-by: Haipeng Lin <jimmie.lin@gmail.com>
-
-[...]
-> 	group = data->m4u_group[groupid];
-> 	if (!group) {
-> 		group = iommu_group_alloc();
-> +		/* m4u_group keeps a reference of its own: the devices may go and come back */
->  		if (!IS_ERR(group))
-> -			data->m4u_group[groupid] = group;
-> +			data->m4u_group[groupid] = iommu_group_ref_get(group);
-> 	} else {
-> 		iommu_group_ref_get(group);
-> 	}
-[...]
-
-nit: I think the iommu_group_ref_get() is self-explanatory here since
-its symmetrical with the else { below to increment the counter for
-the cached copy inside data->m4u_group, so the comment could be dropped.
-
-Best,
-Haipeng
+Thanks,
+baolu
