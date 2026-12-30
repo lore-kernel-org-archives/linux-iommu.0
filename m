@@ -1,60 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638805;
-	b=PeMvdTipFaaHjLxbVtdBZpsm+rBqmxBOtcHhLzVZjTKS7BQl9Mndx7gkhgXZdcvKDT+f
-	 EoqDCIN5PqBs+v7no87Y1qGRLa1rzbliGya4z81LoLPNKcJMWX5rpqh5XUiw2QBnux7Bm
-	 bKG/CJOyIIlk5xwpXpl1GsfaZpMFRwFvC9ktnzuYRUE4fadUMnKMpg+F1dfq7Q/pKUsuO
-	 LfGdS1mqgcfpdL8bDUJIDE32KvyJv6DRLukw5amPcFMQZ69ZAfSlLbf6R/ME/GjIKHk8i
-	 pAYGkjWlIN9jqGgGnV/MRJEAK6PRu0BqSPIkYctYF9bfmwZB7m5IvlQ4LwJaa5O/khQ==
+	t=1798641230;
+	b=10pE/rXBPUbF/b/w0qL3ExD0u61uk76UxNs84IlLETGZOoFtEWwo8l5jRuAGgHglcIJ1
+	 MabtAz5E9cPpDxl5FhhsoE9DnuDTcbNeq+MLKRlIj8lmcqLE95WE5elOHDmi0CU0IGQRC
+	 ZgoDdF3xr8MHgEibntjRpLVRVWSwu/jDIseUd3MaVbV2M+A0E6UgTmBEmRvpQkjUyMFfN
+	 syKwglRiKY/dg3ODh29BV93BR7Zb352W/1wTkOyp6tkdnL/zX9TeWdlJJgwZth3+C1UNx
+	 GhgDjc+jEq0485I+Gt2ESBuLgHUNrJkaIC90DXW1Tdp7f7zz/1uI05WEmFkWgp7U82Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638805;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=9bUlSZkFAylzP084nvuEJq5ZPbOtGc4Y+4hyKa9T/z0=;
-	b=VlmMKkmzXS1IyXSU0jaYUVRjJbbCLoRrH/r+Racue0GeP5/pOjsyo9v2Jy3cUomA0Jpl
-	 QvK2hzuN7LDzLCEGd/vjmF4TFBmcNiBvQkPs2Xt/DqL2VYSnH7mLjvbViye0CsMYukBk7
-	 H8+myA6UrbKsTU0G+JS9A9Ah1DMbI3UJLLlsDbgRWLp6cRo/mCgqW7CFAVKvOW/k4tKoO
-	 hRMcihR1ciAEXG2WGWh3Qw948ZmmUDbH5n1+j8uy20T6IJMzErvtuja8SMaWtUiOXjaME
-	 MqWux6pi+aEljKatQIwkIHdOHePBstULXu19XCsxWYsotcc60T2J/nSO4/t7FnZiR0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641230;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/taE/wzq3I6DRjuyfzBE8IsWd3uMaPzm5yf56D122j0=;
+	b=kJMYsj2aAKldQxeOi+NJ+q5uHZw/L1RwqVtsTPV3vKNYVhkCPIrEOb8cf3bpHNlZp0IC
+	 YiZsgMyVPTYvseK+YwcewOD48akHpjWtM+ieUuDp/USDvxBBwmCMXyWSzz+qOOqD3mW0T
+	 2JcabBZQIvVv7j4U1BeV/dkyeJ5k3UnI5oAdQL7BlH/YoAaUA6Cqr5TOlw2Fqpb6xIqTo
+	 BbVlC0PSgOV+0iAs0jQsZWcKD0CFxSAZ6n3uCePaCoWJYyu7Hz0QrcLF228EVrz2qGcq7
+	 btrbUZN/mVRoGtheATUNFXFFlZuQNgDxbDU9lpVvN5F8isovSMd4PgRubOWWg5MiIuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TTMZ7ltb;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Dt4S06kF;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9800E606A31F
-	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 13:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9800E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0C1606A683
+	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 14:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D0C1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TTMZ7ltb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9b
-	UlSZkFAylzP084nvuEJq5ZPbOtGc4Y+4hyKa9T/z0=; b=TTMZ7ltbasMZ9OqEvX
-	R49qm9vMxT8VOJZspbxebLREcVEfB/RdULnwzNX9OP78lXjpSfHxzXiYJHE9QbXJ
-	L6EwI9O6Uy2DO+csIvNGM2yvIPccmDKYXscUEv7bY+4soRY8KOx8xasFrqarJVZ1
-	kuAVTYueQvh5XzjbJIXbFD9Es=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX386ZDDVrFXWCSA--.59937S2;
-	Wed, 30 Dec 2026 21:52:26 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Dt4S06kF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798641225; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=/taE/wzq3I6DRjuyfzBE8IsWd3uMaPzm5yf56D122j0=;
+	b=Dt4S06kF/DO3AW0Cpu+JZW98ZLhe5uhjdsxulDuI5F685mgVWYsD0JEHI98RX84SzHiDg2k6ivdDLo3RU0AD6RQyR5t5acYjV95mAXkdQcXd/ulQX/jMkqpsedl7Fy/aJHs2S2BA9lcbSEEgRZg2X7LNB1CNggxX5HHEgPuQ0Iw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R221e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XJ5ecBk_1798641186;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XJ5ecBk_1798641186 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 30 Dec 2026 22:33:44 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: ankit.soni@amd.com
+Cc: guanghuifeng@linux.alibaba.com,
 	iommu@lists.linux.dev,
+	joro@8bytes.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iommu/vt-d: avoid overwriting cap in alloc_iommu_pmu()
-Date: Wed, 30 Dec 2026 21:52:23 +0800
-Message-ID: <20261230135223.2650060-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	robin.murphy@arm.com,
+	stable@vger.kernel.org,
+	suravee.suthikulpanit@amd.com,
+	vasant.hegde@amd.com,
+	will@kernel.org,
+	Ankit Soni <Ankit.Soni@amd.com>
+Subject: [PATCH v2] iommu/amd: Flush the full domain ID space in amd_iommu_flush_tlb_all()
+Date: Wed, 30 Dec 2026 22:33:02 +0800
+Message-ID: <20261230143302.201532-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <7nijfsiogq5qgyodptea4mfkjfgemehk2l7qafies2t7o74i67@xeyxwnxcqost>
+References: <7nijfsiogq5qgyodptea4mfkjfgemehk2l7qafies2t7o74i67@xeyxwnxcqost>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -65,70 +70,84 @@ List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAX386ZDDVrFXWCSA--.59937S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr1rWrWkXryfGw1DuryrXrb_yoW5JF15pF
-	1UGayY9w4fJr4fu3ZxJ3W0vFyY934kZayqgFy3K3yDXF4UGry3uasxKryrtFy7C3y8J347
-	tw15XFZrCa4DArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKdgAUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9xpR5Gs1DJrxMwAA3S
 
-alloc_iommu_pmu() bounds its inner loop with iommu_cntrcap_egcnt(cap),
-using CNTRCAP for counter i. Each iteration overwrites cap with that
-entry's CNTREVCAP register. Both iommu_cntrcap_egcnt() and
-iommu_event_group() read bits [31:28]. Later iterations compare j
-against the previous entry's event group index instead of egcnt.
+last_bdf is the largest DeviceID (BDF) of a PCI segment, but DomainIDs
+are software-assigned 16-bit tags from a global IDA. Commit a3cf6ab35751
+("iommu/amd: Flush upto last_bdf only") applied this DeviceID bound to
+the DomainID loop in amd_iommu_flush_tlb_all(), and iommufd can allocate
+device-less paging domains whose DomainIDs exceed last_bdf.
 
-Even on spec-compliant hardware with egcnt >= 2, this breaks the loop
-bound. It stops early and drops event capabilities when the group index
-is <= j, or reads past the counter's CNTREVCAP registers when the index
-exceeds egcnt.
+On IOMMUs without IASup the flush falls back to per-DomainID
+invalidation. A kdump kernel reusing the old device table never
+disables the IOMMU, so its TLB may hold entries for DomainIDs above
+last_bdf that no DTE references (e.g. left by a crash in detach_device()
+between clearing the DTE and flushing the domain). Only those IDs are
+at risk: the loop still sweeps 0..last_bdf, and INVALIDATE_DEVTAB_ENTRY
+does not invalidate translation caches, so orphaned entries survive
+until their DomainID is flushed. If the new kernel reuses such an ID
+for another domain, device DMA could hit stale translations pointing
+to stale physical pages, risking memory corruption or cross-domain
+data leakage.
 
-Read CNTREVCAP into a separate local so cap keeps CNTRCAP across the
-loop. Warn once and skip any entry with eg >= iommu_pmu->num_eg before
-indexing cntr_evcap[i] and evcap.
+Restore the full ID space scan, as before the offending commit. The
+sweep runs only on hardware without IASup, during IOMMU init and
+resume; IASup-capable hardware uses a single INVALIDATE_IOMMU_ALL,
+and IVRS tables with DEV_ALL entries already set last_bdf to 0xffff.
+The DTE and IRT flushes keep the last_bdf bound as they are indexed by
+DeviceID. Also fix the stale comment: the function is called during
+IOMMU initialization and resume.
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
-
-Fixes: a6a5006dad57 ("iommu/vt-d: Retrieve IOMMU perfmon capability information")
+Fixes: a3cf6ab35751 ("iommu/amd: Flush upto last_bdf only")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/intel/perfmon.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+v1 -> v2: commit message only, no functional/code changes.
+- Explain why only DomainIDs above last_bdf are at risk: the bounded
+  loop still sweeps 0..last_bdf and INVALIDATE_DEVTAB_ENTRY does not
+  invalidate translation caches; also describe the pre-fix risk of
+  stale translations on ID reuse (Ankit Soni)
+- Reword "once per IOMMU init or resume" to "during IOMMU init and
+  resume"; the sweep actually runs twice during init, from
+  early_enable_iommus() and amd_iommu_init_pci(), so "once" was
+  inaccurate (Ankit Soni)
+- Collect Reviewed-by from Ankit Soni
+- Tighten the message wording; git patch-id identical to v1
 
-diff --git a/drivers/iommu/intel/perfmon.c b/drivers/iommu/intel/perfmon.c
-index e40ed25..8d8c380 100644
---- a/drivers/iommu/intel/perfmon.c
-+++ b/drivers/iommu/intel/perfmon.c
-@@ -675,15 +675,23 @@ int alloc_iommu_pmu(struct intel_iommu *iommu)
+v1: https://lore.kernel.org/all/20261221113708.2727944-1-guanghuifeng@linux.alibaba.com/
+
+ drivers/iommu/amd/iommu.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 82217d28f12b..66d61e703007 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1530,14 +1530,19 @@ static void amd_iommu_flush_dte_all(struct amd_iommu *iommu)
  
- 		/* Override with per-counter event capabilities */
- 		for (j = 0; j < iommu_cntrcap_egcnt(cap); j++) {
--			cap = readl(iommu_pmu->cfg_reg + i * IOMMU_PMU_CFG_OFFSET +
--				    IOMMU_PMU_CFG_CNTREVCAP_OFFSET +
--				    (j * IOMMU_PMU_OFF_REGS_STEP));
--			iommu_pmu->cntr_evcap[i][iommu_event_group(cap)] = iommu_event_select(cap);
-+			u32 evcap, eg;
-+
-+			evcap = readl(iommu_pmu->cfg_reg + i * IOMMU_PMU_CFG_OFFSET +
-+				      IOMMU_PMU_CFG_CNTREVCAP_OFFSET +
-+				      (j * IOMMU_PMU_OFF_REGS_STEP));
-+			eg = iommu_event_group(evcap);
-+			if (eg >= iommu_pmu->num_eg) {
-+				pr_warn_once("IOMMU PMU counter %d event group %u >= num_eg %u, ignoring\n",
-+					     i, eg, iommu_pmu->num_eg);
-+				continue;
-+			}
-+			iommu_pmu->cntr_evcap[i][eg] = iommu_event_select(evcap);
- 			/*
- 			 * Some events may only be supported by a specific counter.
- 			 * Track them in the evcap as well.
- 			 */
--			iommu_pmu->evcap[iommu_event_group(cap)] |= iommu_event_select(cap);
-+			iommu_pmu->evcap[eg] |= iommu_event_select(evcap);
- 		}
- 	}
+ /*
+  * This function uses heavy locking and may disable irqs for some time. But
+- * this is no issue because it is only called during resume.
++ * this is no issue because it is only called during IOMMU initialization and
++ * resume.
+  */
+ static void amd_iommu_flush_tlb_all(struct amd_iommu *iommu)
+ {
+ 	u32 dom_id;
+-	u16 last_bdf = iommu->pci_seg->last_bdf;
  
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-	for (dom_id = 0; dom_id <= last_bdf; ++dom_id) {
++	/*
++	 * DomainIDs are allocated independently of DeviceIDs, and a kdump
++	 * kernel may inherit stale TLB entries for any DomainID, so the
++	 * entire ID space must be invalidated.
++	 */
++	for (dom_id = 0; dom_id < MAX_DOMAIN_ID; ++dom_id) {
+ 		struct iommu_cmd cmd;
+ 		build_inv_iommu_pages(&cmd, 0, U64_MAX,
+ 				      dom_id, IOMMU_NO_PASID,
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.7
 
