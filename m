@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798631848;
-	b=VUrs5CEqCwZFAwSdt7m+jLk0eZnM+PTwyMtj9kk+25YHaoPGds6bWht3HZNDGooJijRg
-	 Y8Q5wB43We7CAdSiEJNEzr7vPAax+YewpL/05EIsodVG7P5PlQSg+Z8UeRJbFSdC5oDp0
-	 K2arTVEuyIUvgmqjSYI7+8NcRTFM8E45Nl5jlGhN98/7ENBC8VuYB/eQaOnlpMat9HdmW
-	 klTIwHmjiiQ7luvkXeFHZc8bSOkgEaGghrgmKs0d+dmvcT4YE/zGG3ofJarY/nLvz3Gad
-	 zcYligVDrXGCeaVi4Mauh9MJQFVUZm/0YLu0zNRrAL8eZY7pKTb/ayJlXSaaW1UG+mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631848;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798636484;
+	b=CoJ+C+1KojCgzCb9TELiQtXI5Nv5H926cqvUr/B0Ug7+6SN7isYXpMTw9e2WrELITA8o
+	 Goy0CqzC+eS7Bpxm0hBU/mZmbeMRbdz6yF7JsRoFtYW/lTKEFwZa6Nf+7OHilM/yaR9wx
+	 wM58//YoMPTWi+Mcg2RG0S7T5BqyQHzUhlqiMCUMsSo3U8EN/QjjRB7GWQDuY9Zsreiow
+	 GsY2eiaSGKhBcAf5D6nBVn5nJ7B9cL1OzKZ3gE4Psp1H4Wd7+JUCsQjcD3QxNgu4JwIBe
+	 0eadPQIuo1YVwxM8HfNU3remiiKjSMs5GlcMivwQzQz/MxpfOI+Nc6pRHhKWA2yRCww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
-	b=FXkb6jqbXrokSKMJsI3O2ItAsVCytax9NP7MUNqEGKM0iLV116GUSyO5thBc08T5K8Y3
-	 J6Hvs5bGN704oMXqttzBuItZqwZL8GhyykgzDyf7O4HQNRwpu7AsJ5hj2wkuh2tNN41jr
-	 s6VBMf63M/p7VLlBusx2QevonsNdrUG8JBPwEbvQj+9JjzzZd8ouAEQwYaDsiZ4NAnbKR
-	 Ifv8Kb613N/6P5vLbBx6IF738XLJUerWXBH2vNsvDRzZwhOakG/VgPoWKI9Hv9bC2qkzk
-	 7km0wqf63lVPy/juGkmrO1HyKNk3VEIgIgHQ1yiHoafWSWukcPEWtsr7puscd2dNFLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXgqkTZJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iN8Ld5ZpFrqgPJasD39QIk++z+GZUAbWLglaTBoXCOs=;
+	b=zv2f4KpL6G6TmApBcomvAIeP2Lv3W2C7R731MRjvcgOewKVxcsBa6z8VfQVfSu21cCqa
+	 iFxXFDL78CbA0v/XXuPNHPFaEUHZ+jxHyD7N+o1y+6yzsZN0EOsSG+x+LKoQk0cvz+5NR
+	 zEU/PZ7sRvLPiXKgwc1JguVNK/TDdocW9BqadhMwDHdPrXExhaaHZs3vKYfLSvey2q8a0
+	 TtTuDr/1KR7dBU20IZStgRw5daLFzEaOLcyiWbH2hIwLazjpA3F/iZdGm4NqTURYcreIi
+	 Oh8/Syk1P3tsID75wTciMuSlMwKSRqBTvyjOuVy5GpY0SIw/59H8MM48bgYuwBHQ1FQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=isslab.korea.ac.kr;
+	spf=none smtp.mailfrom=isslab.korea.ac.kr;
+	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OW5lyyh+;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C97606A31F
-	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 11:57:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02C97606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68734606A685
+	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 13:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68734606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=isslab.korea.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=isslab.korea.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXgqkTZJ
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-730d908d5bdso3899726eaf.0
-        for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 03:57:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798631847; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lX4lgkuqqrS2kV1FdscqOYC3I8BvJJpxvfWfSb5HVnwVq8jb0Gaja1AijW7Ub+NXpa
-         qiqH/nSf+wQN9obz6WCDM8l2ltUAGgugpHHkbvkQmBY5pwOIlxF5/n4hC9ukTnAlXnwZ
-         v5JE7arT/roFE3XbzskzIXwiWzvXgClSJJd9lmmdltWeBiwwzKG93f8Q5QPzMbXjk5F9
-         U3WDkM1LHVxkCK3m8F6LhU+YVmh1Bi8BkMJ3xJ/5GulBWt5nuGiaI7WwM7vqRyxrHnEJ
-         /cQkmvUlehJAaeHq1mGRs5WMJZs3i4nUaY1OpzNqBlb/rOX9HNWu3zHxa0lgzxDeoMZQ
-         GgGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
-        fh=fEmQ5ZIK1/PSDp/WygAHtuwiO+w4mjGIcLRRh9aDf9M=;
-        b=qgR1MXHfLLK/NQPdufFDFX3xtLelSgSTNOPRyZLUYPBk7i6s6BGqYqE8/zTnMGhzR4
-         JQcscXPGxu1q6vMIbmWXryQ7xz5IafgkNGhQZ/l3pwMPFyqnBBMn9UassN0rbvUubEH5
-         a1yKVVPKJhAZOOkD1ErUpJmeYDTAVR2M3CIoWFAUkIvGZnVfo+av2KprxZlzFRy/1/Zr
-         +ampzd90T5wIVrPANIqFTEV4JzP/CKSs4LBtnr9TXQ2yT3ulrg2MG0kr9tL9WHvwdtTA
-         46V4rG1ZXgLMByIT7X7sgsxrW6+FsC/YSevFptQ/M2nlg4Vq0rr5UMdDIREJWxSRYD8/
-         EX6Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OW5lyyh+
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f76bb5e893so61473375ad.2
+        for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 05:14:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798631847; x=1799236647; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
-        b=IXgqkTZJrqY0vlzMkNrsbo/P+eoh7iR5uqmLH5xCqn4qw8NrVsXSVo5FVvgT9vyxPB
-         jLtjzM4zXUFCgkOp9E+hLYmZdetVYnMnjd1htaKIDqg3t8Bnk+FU14nMNn+TADHCItHd
-         cf7MhczV/ZH62uR02KW7+uH46XApDLFm++v971m/b2j+WmsOVmVv8UKdmTqR0zPGCfHH
-         uCU2t5inSXviaKBy6kkO2KC0+QExkROAwBEa3mLrlGgRUGVQQ8Pz3PkT9H48vOpeLoHB
-         mcnWCaEr770Tdf/SmyZSTBRP5S4vugxYQ7YrdD1SaWqiZn8YbwgByrRw/wEC+Q4ALHB+
-         XwpQ==
+        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1798636483; x=1799241283; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iN8Ld5ZpFrqgPJasD39QIk++z+GZUAbWLglaTBoXCOs=;
+        b=OW5lyyh+C8lBOcYhTwQKoiaQ6WyF2sSpa0D+bYfbST3Gq84vizem4ouwq2bhIVXSHk
+         GtL1DkzcrP7OnTG8DX/ervWQdzUMwIOjilWK234Y8BCcVhjMt0N0Y4bo262GGZYMWO61
+         L3thVe6JcXV2cQY74uuiZQI65N2R2YcWKBvxZEr7N/M3R2IjqSHrTLhh/ZXjZNEGMF+K
+         fMTM9iF4Fp3pxMovc/NZoCZDXTyFWhd3CCP4QL2BB2flhDsnClOKNvH4YloFDmbdXeKP
+         JFSPyS7bl+S8XNW18OnhEtR4K1vkxL7zFtvymMmh+dlsZ30RQ2OwP5vbmrsMRyeXhnMl
+         rdUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798631847; x=1799236647;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
-        b=DdPCxsk2GJhKsJPqf+X8OoqP8pmJsCNIuiaDwJVzgDecbM2lfJVt/X0MvAtgsLC0C0
-         vG271U2dfgZocsZF4X4rW5+9wKWA/GtN6/xArUS6JIb+TeYDHaxubCbyx1GOi941BPG4
-         pfTEpzVPoRefIj3jRUQOYZpKcUGl8x7iCZfdjQ5mxe6Sjdi4gM0jBaKi6ftqdXF25nfS
-         SjTtbfulzSwc4BG8QBFW8GqbJCaVTPcUsAaULjAH8Zmrw+jsutefniD5gQvkKILg6IJQ
-         OVNfDBwl3/M3Zv9ibEit5ik/GkRgnIi8YG4sZlT1/o8qLt5w4eVNT1mBixBWGddgX64k
-         yNCg==
-X-Gm-Message-State: AB4q+uEEkoGKTdtZdDsbN8i6HDxLyEvJbf/NsI3QQo6IO12Av2KHvXKF
-	Aj9U5+32KhwAFEsJCSHEUxQieGaG2Oj40iJYboH7521iOXEpEjRDXfOIrqMeSYZesr5sNAvPW8F
-	qfJQWFvpORM1KznKmqFqCvr1Zt8vCHGY=
-X-Gm-Gg: AZFdTZfFh31yb9W8Om9zVihOE4Q7J7lg5yVLlsiX9iNuIDwTU5amdWOwfZBNa2zEd3k
-	wocyVwZ4VSnDYuToR10eFfPry5AXGSsRC6/saNgovVgAxMS2CKaCZziauCaGTjkEi8GO/25gsLe
-	grJqWWn539qLIRUmh7HOao0lz0dQzH/UfrfR60F6O9ZmxNWgHTD5PQyl13Y95MZCMgjNOnQFIl7
-	Vhqwe6DRUxnNHooMcUIseOkgZEpauz00+FWaQ9yvBnLy0WgfJzjpRZKMbMnoCp7xTB4+IkeWMZi
-	XOR4kRsDUEcCPtwbTt2AZ/tSnnuTegy7Kh9UyZf9xJ8uRURDUbjZE9chJS9l3fL4pU0+NqLd2Tg
-	Zv4MIR4wf/mYAPjv92QepdHkxVSAvcvL0JOO6s/0rtMMFNbejVORHdjw=
-X-Received: by 2002:a05:6820:c44d:10b0:73a:eccd:d846 with SMTP id
- 006d021491bc7-73aeccdddf8mr14961367eaf.32.1798631846790; Wed, 30 Dec 2026
- 03:57:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798636483; x=1799241283;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iN8Ld5ZpFrqgPJasD39QIk++z+GZUAbWLglaTBoXCOs=;
+        b=q3hbSbwchYHuR8p2pQMc/j/kzu5q2QaAURqgDK3s07Z9Ppuq66q7NjxKwau249ZHle
+         eFYCb/YEJv0Y0JJ+33aEH57PSuYAM1UWPlUB794A5GwWWbHRdvmPRadH2Lway5bYr2KO
+         fVKHgc1U/UGUsGi+dboO1LAxIlQV717KhwnSnYvdHBAec09L14RPqEvRGkMXYaliT/Ec
+         z/9acQFU/CBbYC3+mjIJX99yFcQApcmY4fqVLJtXVd4SwtbBte3lzRNGAmq+ucMI8t53
+         vtY+2sjSZzc4l/JGB+86dMd8Q56Upq2MDyHbZ5A7nGyqdoEWjv0gMYeNFNA0NuvCut3Y
+         5iHA==
+X-Forwarded-Encrypted: i=1; AL+hErGKyvNfR5KMBvAnMDki42ZUv6cqEhUvSZY7vpIS2vxhwfNcfGdJZHJ5e8JOwxei+FrJGPsWmA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEVNvIivnk5Ehgr0sJTBtSunYC1B8z74N43SXFaoPiB3nrU/uLa
+	zYNDMiGSdmJaTX40H+rnCoOPM60p9hm9C+3x6ek+tLe4x7dsryAtQ2I8IThrwHV0TB0=
+X-Gm-Gg: AZFdTZfX+FxrqP8+j18Dz8ZuGzfDdkovCFi3S/mhsVYsgqZ/9YpIwRQXWH4TmOsUoHT
+	kioQ0cRXXRIFOMnlylKq2AbPtF1cTSpIClSidX881Rgex45Rfoz9KRe5+hiKRUbBY7WOV0dtvki
+	IOIC8pZ9W/InuEtmFah1PCYkfbS4mGtqBhzdzM8nNjUdzcx8X/SBWjwuNQcUOUUC0ObGyvYQ3Wo
+	BYd0KG1JuO3RWDJuuEptxLH+OLZSVCHpZlPY0uc/JT1SZOajbCXCq6EQjOIb2G0nVLztbO7CNa2
+	9LbVDRwVnqusJ8HVjmLEt43rb1EQUBRrIGBwBF+r3B7zQxdcrNAsgUEijEhqAN6Ys2YQVqZv97c
+	qhuIWxHI4oi1/r/xORM3WbmKhUumIO8yh/FA5AyJQoUXS8KroNR2iXgZMlf0QBPwkEesEa6/vLd
+	b+bJxQvqbjVxgeixRkJthHKFuAzFt3mFaDmkDlknLnvNkdmi4/n3y026bnEwr30AmjjHuyghLnW
+	bjWVKezRjDnx9ntbSoVjd/PEX62nGtPN/PiJPxO9pkduhJiKht8mOc2xbgpiZDjv2vM06TWITTH
+	kH5aSYFDTRfN3O83luGHQ1PCkbCJCSiG7oOu9OXjTHXS8XHf+1Q/FUhHh9PANahXWweCXXyIawt
+	J+fSDXSPNrsCUPvWlPSEhEbQiCMdyixyn6/b+leO/OzMzMjN1FairPXAqmik=
+X-Received: by 2002:a17:903:46c8:b0:2f7:61a8:24ef with SMTP id d9443c01a7336-2f7722fc8b7mr227442015ad.15.1798636482580;
+        Wed, 30 Dec 2026 05:14:42 -0800 (PST)
+Received: from yhlee-960QFG.Davolink ([2406:5900:1044:110c:2f77:7661:db4b:7d2b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm216154695ad.53.2026.12.30.05.14.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:14:42 -0800 (PST)
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+To: jpb@kernel.org,
+	mst@redhat.com
+Cc: joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	eric.auger@redhat.com,
+	virtualization@lists.linux.dev,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iommu/virtio: copy device-provided probe properties before reading them
+Date: Wed, 30 Dec 2026 22:14:31 +0900
+Message-ID: <20261230131431.2564190-1-yhlee@isslab.korea.ac.kr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -102,419 +101,122 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CA+JtMhHMmp7A8SriH-_GT_YduhunJTWrQotgbh0dopO2dvfDzA@mail.gmail.com>
- <0e1a31ea-fc80-4cd9-9bc7-87e0eafd780a@arm.com> <CA+JtMhERv8OT_enxWdSQQ_fmBR+t1koohw1E9vwBk80dMY2PNQ@mail.gmail.com>
-In-Reply-To: <CA+JtMhERv8OT_enxWdSQQ_fmBR+t1koohw1E9vwBk80dMY2PNQ@mail.gmail.com>
-From: Jorge Corte-Real Palma Dias <jorge.palmadias@gmail.com>
-Date: Wed, 30 Dec 2026 11:56:50 +0000
-X-Gm-Features: Aa3M54pCDNcc62IKOpZmHKEke_q4naGa0JIHQY1YPh3vpbPnQ2aTQXzit3Z5ygs
-Message-ID: <CA+JtMhEAN87DGB-sayCRovub6MS7PBN-SDwXRadrCWB3410PhA@mail.gmail.com>
-Subject: Re: [BUG] iommu/iova: millisecond IRQ latency after AMD GPU workloads
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: iommu@lists.linux.dev, joro@8bytes.org, riel@surriel.com, 
-	amd-gfx@lists.freedesktop.org, Felix.Kuehling@amd.com, Philip.Yang@amd.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Robin, hi Felix and Philip,
+viommu_probe_endpoint() walks the PROBE response in place and reads the
+property header and the RESV_MEM payload directly through pointers into
+the probe buffer. The cursor advances by a device-controlled length, so
+those pointers need not satisfy the alignment the property structures
+declare, and reading members through them is reported by
+CONFIG_UBSAN_ALIGNMENT as a misaligned access in viommu_add_resv_mem()
+and in the property walk.
 
-Following up on Robin's suggestion to look at the GPU mapping pattern,
-I collected additional traces on the updated kernel. I'm adding amd-gfx
-because the results involve both KFD SVM restoration and large IOVA
-allocations in the desktop graphics path.
+Copy each property into a correctly-aligned on-stack structure with
+memcpy() before reading its members, so no member is accessed through an
+under-aligned pointer. With CONFIG_UBSAN_ALIGNMENT=y and a probe buffer
+that places a property at an odd offset, this removes the
+misaligned-access reports; the parsed reserved regions are unchanged.
 
-The practical problem is still desktop responsiveness: during the
-tests I observed choppy desktop animations and disrupted video
-playback. The traces show IRQ delays of up to 154 ms overlapping IOVA
-allocations in KWin. Similar delays also occurred after the compute
-process had exited.
+The driver only builds on HAVE_EFFICIENT_UNALIGNED_ACCESS architectures,
+so there is no functional change there beyond the copy.
 
-For the people added to the thread, the original report and discussion
-are here:
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+---
+ drivers/iommu/virtio-iommu.c | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-https://lore-kernel.gnuweeb.org/linux-iommu/CA%2BJtMhHMmp7A8SriH-_GT_YduhunJTWrQotgbh0dopO2dvfDzA%40mail.gmail.com/T/
+diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+index 8f50aff69a28ef..4ace4dbaed5be5 100644
+--- a/drivers/iommu/virtio-iommu.c
++++ b/drivers/iommu/virtio-iommu.c
+@@ -480,30 +480,32 @@ static int viommu_replay_mappings(struct viommu_domain *vdomain)
+ }
+ 
+ static int viommu_add_resv_mem(struct viommu_endpoint *vdev,
+-			       struct virtio_iommu_probe_resv_mem *mem,
++			       const void *buf,
+ 			       size_t len)
+ {
++	struct virtio_iommu_probe_resv_mem mem;
+ 	size_t size;
+ 	u64 start64, end64;
+ 	phys_addr_t start, end;
+ 	struct iommu_resv_region *region = NULL, *next;
+ 	unsigned long prot = IOMMU_WRITE | IOMMU_NOEXEC | IOMMU_MMIO;
+ 
+-	if (len < sizeof(*mem))
++	if (len < sizeof(mem))
+ 		return -EINVAL;
+ 
+-	start = start64 = le64_to_cpu(mem->start);
+-	end = end64 = le64_to_cpu(mem->end);
++	memcpy(&mem, buf, sizeof(mem));
++	start = start64 = le64_to_cpu(mem.start);
++	end = end64 = le64_to_cpu(mem.end);
+ 	size = end64 - start64 + 1;
+ 
+ 	/* Catch any overflow, including the unlikely end64 - start64 + 1 = 0 */
+ 	if (start != start64 || end != end64 || size < end64 - start64)
+ 		return -EOVERFLOW;
+ 
+-	switch (mem->subtype) {
++	switch (mem.subtype) {
+ 	default:
+ 		dev_warn(vdev->dev, "unknown resv mem subtype 0x%x\n",
+-			 mem->subtype);
++			 mem.subtype);
+ 		fallthrough;
+ 	case VIRTIO_IOMMU_RESV_MEM_T_RESERVED:
+ 		region = iommu_alloc_resv_region(start, size, 0,
+@@ -536,7 +538,8 @@ static int viommu_probe_endpoint(struct viommu_dev *viommu, struct device *dev)
+ 	size_t cur = 0;
+ 	size_t probe_len;
+ 	struct virtio_iommu_req_probe *probe;
+-	struct virtio_iommu_probe_property *prop;
++	struct virtio_iommu_probe_property hdr;
++	const void *prop;
+ 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
+ 	struct viommu_endpoint *vdev = dev_iommu_priv_get(dev);
+ 
+@@ -560,18 +563,19 @@ static int viommu_probe_endpoint(struct viommu_dev *viommu, struct device *dev)
+ 	if (ret)
+ 		goto out_free;
+ 
+-	prop = (void *)probe->properties;
+-	type = le16_to_cpu(prop->type) & VIRTIO_IOMMU_PROBE_T_MASK;
++	prop = probe->properties;
++	memcpy(&hdr, prop, sizeof(hdr));
++	type = le16_to_cpu(hdr.type) & VIRTIO_IOMMU_PROBE_T_MASK;
+ 
+ 	while (type != VIRTIO_IOMMU_PROBE_T_NONE &&
+-	       cur + sizeof(*prop) <= viommu->probe_size) {
+-		len = le16_to_cpu(prop->length) + sizeof(*prop);
++	       cur + sizeof(hdr) <= viommu->probe_size) {
++		len = le16_to_cpu(hdr.length) + sizeof(hdr);
+ 		if (len > viommu->probe_size - cur)
+ 			break;
+ 
+ 		switch (type) {
+ 		case VIRTIO_IOMMU_PROBE_T_RESV_MEM:
+-			ret = viommu_add_resv_mem(vdev, (void *)prop, len);
++			ret = viommu_add_resv_mem(vdev, prop, len);
+ 			break;
+ 		default:
+ 			dev_err(dev, "unknown viommu prop 0x%x\n", type);
+@@ -584,8 +588,9 @@ static int viommu_probe_endpoint(struct viommu_dev *viommu, struct device *dev)
+ 		if (cur >= viommu->probe_size)
+ 			break;
+ 
+-		prop = (void *)probe->properties + cur;
+-		type = le16_to_cpu(prop->type) & VIRTIO_IOMMU_PROBE_T_MASK;
++		prop = probe->properties + cur;
++		memcpy(&hdr, prop, sizeof(hdr));
++		type = le16_to_cpu(hdr.type) & VIRTIO_IOMMU_PROBE_T_MASK;
+ 	}
+ 
+ out_free:
 
-System and workload
--------------------
+base-commit: f3d33255bcf9160bf76d7e319efed01da63133de
+-- 
+2.43.0
 
-- Ryzen 7 5800X, 32 GiB RAM, RX 7900 XTX (gfx1100, 24 GiB VRAM).
-- Manjaro kernel 7.4.0-1-MANJARO, AMD IOMMU in translated DMA-FQ mode,
-  4 KiB IOVA granule. The GPU is alone in its IOMMU group; desktop
-  graphics and compute share its domain.
-- ROCm 10.2, with libamdhip64 7.17.0 and libhsa-runtime64 1.21.0
-  actually loaded. rocminfo reported XNACK disabled.
-- KDE Plasma/Wayland, with KWin using the same GPU.
-
-The main workload was Strata running Qwen3.8-Flash-Next IQ3_XXS. It
-allocated a 512k-cell KV capacity, including 4.78 GiB of pinned host
-memory. The three test prompts were 27, 1,948 and 8,491 tokens: the
-512k capacity was not filled by these requests.
-
-I tested my locally built engine 0.1.75.2, from a checkout at
-209be8e61 with local changes, and a separately extracted 0.1.98 engine
-from the v0.2.46 release. Both used the same system ROCm libraries.
-The newer engine still showed the problem; this was not a test of the
-complete distributed application and bundled runtime.
-
-For these 512k runs, HSA_USERPTR_FOR_PAGED_MEM=0 and
-GPU_PINNED_MIN_XFER_SIZE=1000000 were set. In the table below, "default"
-means HSA_SVM_FOR_PAGED_MEM was unset; the other runs set it to 0.
-
-Depending on the run, minimum MemAvailable was 2.26-3.59 GiB and
-minimum free VRAM was 0.13-0.22 GiB. Swap I/O was observed.
-
-Desktop impact and individual latency events
---------------------------------------------
-
-During the 0.1.98 run with HSA_SVM_FOR_PAGED_MEM=0, a KWin compositor
-thread made an IOVA allocation for 7,710 pages. The alloc_iova()
-entry-to-return time was 160.187 ms. A timerlat sample on the CPU where
-the call entered recorded a 154.130 ms IRQ delay overlapping the call.
-The caller stack included amdgpu_bo_move, dma_buf_map_attachment and
-dma_map_sgtable.
-
-In the 0.1.98 run with the SVM setting unset, a 7,710-page allocation
-on the same compositor path took 103.601 ms. It overlapped a 102.278 ms
-timer IRQ delay, 11.467 seconds after the engine had exited.
-
-My observations of video and animation stutter were recorded only to
-the nearest minute, so I cannot match an individual visible stutter to
-a particular timerlat event.
-
-Results across the 512k runs
-----------------------------
-
-The first count below is the total number of one-page
-alloc_iova_fast() calls in the GPU domain during each capture, including
-other tasks and the post-exit period. It is not a count of distinct
-live mappings. IRQ values are maxima in milliseconds.
-
-                                      IRQ max       IRQ max
-Engine    SVM       1-page calls      while alive   after exit
-0.1.75.2  default   31,300,940        77.963        59.295
-0.1.75.2  0          5,850,537       122.908         0.970
-0.1.98    default   27,697,417        93.574       102.278
-0.1.98    0          6,078,323       154.130        91.472
-
-Setting HSA_SVM_FOR_PAGED_MEM=0 was associated with fewer one-page
-calls, but did not eliminate SVM restoration or the large latencies.
-These are sequential single runs with different initial cache states,
-so the table is not a controlled performance ranking.
-
-Origin of the one-page calls
-----------------------------
-
-I made one additional instrumented run of the installed engine with
-HSA_SVM_FOR_PAGED_MEM unset. Of 27,587,866 one-page
-alloc_iova_fast() calls in the GPU domain:
-
-- 25,277,188 were nested in SVM validation during
-  svm_range_restore_work(). Only 4,547 of those entered alloc_iova(),
-  consistent with most being served from the cache.
-- Validation under hipHostMalloc accounted for 1,685,781 fast calls,
-  including 150,765 entries into alloc_iova().
-- Validation under hipHostRegister accounted for 527,394 fast calls,
-  including 392,479 entries into alloc_iova(). The observed host
-  registration was for 2,160,204,800 bytes.
-
-Thus, in this run, restoration dominated the number of one-page fast
-calls, while initial host registration accounted for a much larger
-share of the calls reaching alloc_iova(). The trace does not establish
-how many pages actually needed revalidation or identify every page's
-owner.
-
-Retention and smaller controls
-------------------------------
-
-In the 0.1.98 run with the SVM setting unset, a post-exit walk found
-2,668,230 IOVA tree nodes, including 2,631,504 single-page ranges.
-About 80 seconds later, 2,502,154 addresses read from the depot were
-found in the subsequent tree walk. These readings were not atomic.
-They indicate retained IOVA reservations, not necessarily active DMA
-mappings or retained physical pages; I am not claiming a leak.
-
-A separate 1-GiB HIP-only test made 262,144 one-page fast calls during
-hipHostMalloc(). A 5.604 ms IRQ delay overlapped a 1,024-page allocation
-in KWin about 68 seconds after the HIP process exited. The depot then
-returned close to its initial size in about 215 seconds.
-
-In a different 4.25-GiB HIP test, the resident walk found 1,118,462
-single-page ranges, while the maximum recorded IRQ delay stayed below
-1 ms. The tree population alone did not predict the observed maximum.
-
-For another reference, the installed engine with a 128k capacity and
-no HSA environment overrides at launch produced 2,424,396 one-page
-fast calls and a 17.875 ms maximum IRQ delay. That was a different
-workload, not a controlled comparison with the 512k runs.
-
-Measurement and limits
-----------------------
-
-Timerlat sampled 16 CPUs at a 10 ms period. The new captures did not
-stop at the old 2 ms threshold. The IOVA counts use domain-filtered
-ftrace histograms; the path attribution uses nested eBPF probes and
-sampled stacks. No buffer overruns or fprobe misses were reported.
-
-For the targeted attribution run, the one-page eBPF totals matched
-ftrace. Some other runs had small discrepancies whose exact cause
-remains unknown.
-
-The alloc_iova() durations are entry-to-return wall times, not
-measurements of lock hold time. The IRQ overlap does not by itself
-separate lock wait from time spent searching under the lock.
-Instrumentation and desktop activity can affect the measurements.
-Only the Manjaro kernel was tested; no alternative allocator or driver
-patch was tested.
-
-I hope these additional observations are useful for understanding the
-interaction between the SVM workload and the IOVA allocator. I can
-provide the HIP test and selected trace excerpts if useful.
-
-I would also be happy to test an IOVA allocator revision on this
-workstation if that would help the ongoing work.
-
-As in my original report, OpenAI Codex and ChatGPT assisted with the
-instrumentation, analysis and drafting. All measurements were collected
-on my workstation.
-
-Thanks,
-Jorge
-
-
-On Tue, 8 Dec 2026 at 17:48, Jorge Corte-Real Palma Dias
-<jorge.palmadias@gmail.com> wrote:
->
-> Hi Robin,
->
-> Sorry, I wasn't clear about what those numbers represented.
->
-> Each run makes one 1-GiB hipHostMalloc(), but many IOVA allocation calls.
-> The quoted figures describe the individual alloc_iova() call overlapping
-> the timerlat IRQ event that tripped the 2 ms guard in each run:
->
->   A: 7,963 pages, 8.629 ms entry-to-return, 6.018 ms timer IRQ delay.
->      KWin, 4.678 s after normal HIP process exit.
->
->   B: 128 pages, 6.179 ms entry-to-return, 5.933 ms timer IRQ delay.
->      The HIP process, during the initial hipMemset(), before cleanup.
->
-> These are individual events, not accumulated times or a comparison of
-> identical operations. Separate counters recorded about 265,000 one-page
-> alloc_iova_fast() calls in the HIP main thread in each run, including
-> runtime allocations.
->
-> It is the latter IRQ scenario you describe. The mapping calls are in
-> process context, through ioctl. The captured stack shows the timer
-> interrupt being taken at _raw_spin_unlock_irqrestore() in alloc_iova().
-> I meant delayed handling of that CPU's timer interrupt, not mapping
-> from an IRQ handler. The entry-to-return measurements do not separate
-> lock-wait time from lock-hold time.
->
-> I should also clarify the tree/depot comparison: the 277,078-node walk
-> was taken while the host buffer was still allocated, with the 4-KiB
-> depot reading zero. The depot peak came after cleanup. Their numerical
-> match does not establish that cached reservations caused the initial
-> tree growth, or that there is a separate depot defect. The drainage
-> fits the reclaim policy you describe.
->
-> The retained kernel log already contains, for this GPU on the same boot:
->
->   amdgpu 0000:0d:00.0: Using 44-bit DMA addresses
->
-> Both selected calls also used limit_pfn=0xffffffff with a 4-KiB granule,
-> consistent with that 44-bit limit. I have not tested iommu=forcedac.
->
-> I agree that the GPU mapping pattern needs consideration too. The
-> measurements support your observation about page-sized mappings, but
-> do not establish whether changing the driver, the allocator, or both
-> would best address the latency.
->
-> Thanks,
->
-> Jorge Corte-Real Palma Dias
->
-> On Tue, 8 Dec 2026 at 17:18, Robin Murphy <robin.murphy@arm.com> wrote:
-> >
-> > On 2026-12-08 3:19 am, Jorge Corte-Real Palma Dias wrote:
-> > > Hello,
-> > >
-> > > I have experienced persistent desktop and audio stalls after local GPU
-> > > inference workloads using Strata and llama.cpp on an RX 7900 XTX.
-> > >
-> > > During the investigation, a timerlat capture recorded 82.957 ms IRQ
-> > > latency returning through alloc_iova() in the AMDGPU DMA mapping path.
-> > >
-> > > A smaller HIP workload subsequently reproduced approximately 6 ms IRQ
-> > > latency, including after the triggering process had exited, without
-> > > significant RAM or VRAM pressure.
-> > >
-> > > System configuration:
-> > >
-> > > AMD Ryzen 7 5800X
-> > >
-> > > 32 GiB RAM
-> > >
-> > > AMD Radeon RX 7900 XTX (24 GiB VRAM)
-> > >
-> > > AMD IOMMU, DMA-FQ mode
-> > >
-> > > 44-bit DMA mask, 4-KiB IOVA granule
-> > >
-> > > Manjaro Testing, KDE Plasma/Wayland
-> > >
-> > > Kernel: 7.4.0-rc5-1-MANJARO
-> > >
-> > > Upstream base: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> > >
-> > > HIP package: 10.2-1
-> > >
-> > > Loaded runtime: libamdhip64.so.7.17.0-0000000
-> > >
-> > > The Manjaro kernel patches do not appear to modify iova.c or
-> > > dma-iommu.c directly.
-> > >
-> > > The HIP workload allocates 1 GiB of mapped, portable host memory,
-> > > touches it on the CPU, and allocates and clears a 256-MiB device
-> > > buffer. The full workload also includes four bounded copy rounds and
-> > > cleanup. HSA_USERPTR_FOR_PAGED_MEM=0.
-> > >
-> > > Two runs at this configuration recorded:
-> > >
-> > > Run A:
-> > >
-> > > IRQ latency: 6.018 ms in KWin, 4.678 s after normal HIP process exit.
-> > >
-> > > IOVA allocation request: 7,963 pages.
-> > >
-> > > alloc_iova() wall time: 8.629 ms.
-> > >
-> > > Run B:
-> > >
-> > > IRQ latency: 5.933 ms in the HIP process during the initial hipMemset().
-> > >
-> > > IOVA allocation request: 128 pages.
-> > >
-> > > alloc_iova() wall time: 6.179 ms.
-> >
-> > Sorry, I don't follow what you mean here. Do these numbers represent
-> > each workload only making this one allocation call, accumulated totals
-> > over multiple calls, or just two arbitrary single data points out of many?
-> >
-> > And what's the significance of IRQ latency? Do you mean this massive
-> > amount of DMA mappings is all happening _in_ an IRQ handler? Or just
-> > that the lock being help is preventing some other IRQ from being handled
-> > by the given CPU?
-> >
-> > > Selected stack frames from Run B:
-> > >
-> > > _raw_spin_unlock_irqrestore
-> > > alloc_iova
-> > > alloc_iova_fast
-> > > iommu_dma_alloc_iova
-> > > __iommu_dma_map
-> > > iommu_dma_map_phys
-> > > dma_map_phys
-> > > __ttm_pool_alloc
-> > > ttm_pool_alloc
-> > > amdgpu_ttm_tt_populate
-> > > ...
-> > > amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu
-> > >
-> > > Available RAM remained above 14.7 GiB and free VRAM above 21.2 GiB
-> > > throughout both runs.
-> > >
-> > > In Run A, the IOVA tree grew from 14,469 to 277,078 nodes. The 4-KiB
-> > > rcache depot peaked at 2,078 magazines in Run A and 2,081 in Run B.
-> > >
-> > > The increase of 262,609 tree nodes in Run A closely matches the
-> > > 263,906 IOVA ranges represented by 2,078 full magazines. Although the
-> > > snapshots were not simultaneous, this suggests that cached IOVA
-> > > reservations account for much of the observed tree growth.
-> >
-> > Those numbers sound consistent with ~1GB of memory being DMA-mapped
-> > mostly as individual page-sized mappings, which frankly is as about as
-> > pathological as it sounds. Indeed that is going to create significant
-> > fragmentation in the tree which will impact any allocations for larger
-> > mappings, especially above dma_opt_mapping_size(). If you're not already
-> > seeing the "Using %d-bit DMA addresses" message then I'd also suggest
-> > tying "iommu=forcedac" for comparison, as the pci_32bit_workaround
-> > definitely doesn't do any favours once the lower IOVA space starts to
-> > get full (however, beware that you might have other devices that do go
-> > wrong without it).
-> >
-> > The fact that the IOVAs end up in the rcache depot doesn't necessarily
-> > mean anything other than that they were all unmapped within a short
-> > period of time, which for instance at the end of a workload would be
-> > entirely expected.
-> >
-> > > Both depots returned near their initial occupancy approximately 216
-> > > seconds after cleanup, without reboot or GPU reset.
-> >
-> > Nice to hear that my 100ms delay does indeed lead to a rate of about 10
-> > per second :)
-> >
-> > Yes, the depot reclaim runs pretty gradually, as the main aim is to
-> > minimise additional allocator contention, and to help smooth out
-> > "bursty" workloads by still optimising for shorter-term reuse. It's more
-> > just to ensure that resources don't stay "leaked" forever if the system
-> > does switch to entirely differently-shaped workloads.
-> >
-> > However if a driver itself is switching between mapping/unmapping
-> > thousands of small buffers at once, and then trying to map larger ones
-> > such that it trips over its own fragmentation _during_ a job, then it's
-> > almost going out of its way to create the worst possible scenario. If
-> > that is the situation then it might be even better off using the
-> > IOMMU-aware dma_iova API to control the mapping of individual pages
-> > within one large persistent IOVA region.
-> >
-> > In summary, sure the IOVA tree has room to be better, but the evidence
-> > so far doesn't rule out the GPU driver also being able to do better to
-> > avoid contending on it so much in the first place.
-> >
-> > Thanks,
-> > Robin.
-> >
-> > > A passive 30-second capture after recovery recorded a maximum IRQ
-> > > latency of 18.519 us. One 7,963-page allocation took 171 us, compared
-> > > with 8.629 ms for the same-sized allocation associated with the
-> > > latency event in Run A.
-> > >
-> > > During the original, more severe Strata incident, the IOVA tree
-> > > contained approximately 1.1 million nodes, and a subsequent depot
-> > > snapshot counted 7,345 magazines. The depot declined at approximately
-> > > 9.6 magazines per second, and desktop and audio responsiveness
-> > > gradually recovered without a reset.
-> > >
-> > > The existing IOVA allocator work, including Rik van Riel's Maple Tree
-> > > v5 series and the October 9 hardware validation results, appears
-> > > particularly relevant:
-> > >
-> > > https://lore.kernel.org/all/20260818152505.1057922-1-riel@surriel.com/
-> > >
-> > > https://lists.openwall.net/linux-kernel/2026/10/09/755
-> > >
-> > > Does this behaviour correspond to the known IOVA allocator latency problem?
-> > >
-> > > Would the prolonged retention of IOVA ranges in the rcache depot
-> > > warrant separate consideration, or is the allocator replacement
-> > > expected to address its latency consequences sufficiently?
-> > >
-> > > The attached technical appendix provides further experimental results,
-> > > methodology and measurement limitations. The tested HIP source, traces
-> > > and complete experimental records are available on request.
-> > >
-> > > I have not tested an alternative IOVA allocator, but I would be
-> > > interested in contributing hardware validation on this workstation if
-> > > useful.
-> > >
-> > > OpenAI Codex and ChatGPT assisted with source analysis,
-> > > instrumentation, experimental design, interpretation of measurements
-> > > and preparation of this report. The investigation was initiated in
-> > > response to a problem I personally experienced, and all reported
-> > > hardware measurements were obtained on my workstation.
-> > >
-> > > Thank you for your time and for your work on the IOMMU subsystem.
-> > >
-> > > Best regards,
-> > >
-> > > Jorge Corte-Real Palma Dias
-> >
