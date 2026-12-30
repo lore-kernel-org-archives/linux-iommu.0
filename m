@@ -1,64 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624885;
-	b=gUp2tfUEj6csdg0Ls+Zd7H5/UzOt8rdn/K7sxZXW4M62t48Xvp6lxRS58UeDnO+wnCP3
-	 VZ3dbKBbkL+uXsmLf+oRjIaAMmYnoY259pYxRhd75GSnyEaZ05O9EiaPPAdBDukP5GyU8
-	 Y0UTKZ4UCD9U/UNR7R9OfaCqc1l07z0jsVS0iED1LD3evhx+2W1sG8TYyEAxbPw6ds/6x
-	 2sKCs2NtAyLN40gSxQMIDAOkykOEIEJUu1lRD+hBHDNLEQTrteOrchzFh65y/No8ACBEd
-	 xYyazBqPu+YHGudnSYKAULZLAp08EM+iApUO1A2/LoOmU2b4GV9f8B18tzbbJvmA/cg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624885;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PUmxPwYUAPD1QH2cE5qBvVakTafBFZHpsZwD1I1COgI=;
-	b=Y+S5cikXUF+9Y/PD026y53yinzlfRRFBMApLzKaVF6rp/Q5g8wg72cst/gbewoD8nDHu
-	 Cm7FswKfSoR6VrUj+pzOAkTZkagknfJQJkfP1RQB39CrjOHKbhr+wGKumOR9ZvD/9UXJ9
-	 rqhstkuzOyJRzlew3H8lBqXiDosS5uG47dDk0Rcpal+kzM05gNw5FDegG73Igck35LuBM
-	 jQ68wb97iQXdRrXdgKYlAR3pqCDxJqtgtd/uRRqpWQ92mYZCgtzg4YzQqD4ho69m1jF7s
-	 ZnS0BPUCHgo8eBNY1DrFDMJokeL/3W76IPwC3idPuU18kUMZ6YWTtwf2oAmwpwVUO0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OgypjPck;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798631848;
+	b=VUrs5CEqCwZFAwSdt7m+jLk0eZnM+PTwyMtj9kk+25YHaoPGds6bWht3HZNDGooJijRg
+	 Y8Q5wB43We7CAdSiEJNEzr7vPAax+YewpL/05EIsodVG7P5PlQSg+Z8UeRJbFSdC5oDp0
+	 K2arTVEuyIUvgmqjSYI7+8NcRTFM8E45Nl5jlGhN98/7ENBC8VuYB/eQaOnlpMat9HdmW
+	 klTIwHmjiiQ7luvkXeFHZc8bSOkgEaGghrgmKs0d+dmvcT4YE/zGG3ofJarY/nLvz3Gad
+	 zcYligVDrXGCeaVi4Mauh9MJQFVUZm/0YLu0zNRrAL8eZY7pKTb/ayJlXSaaW1UG+mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631848;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
+	b=FXkb6jqbXrokSKMJsI3O2ItAsVCytax9NP7MUNqEGKM0iLV116GUSyO5thBc08T5K8Y3
+	 J6Hvs5bGN704oMXqttzBuItZqwZL8GhyykgzDyf7O4HQNRwpu7AsJ5hj2wkuh2tNN41jr
+	 s6VBMf63M/p7VLlBusx2QevonsNdrUG8JBPwEbvQj+9JjzzZd8ouAEQwYaDsiZ4NAnbKR
+	 Ifv8Kb613N/6P5vLbBx6IF738XLJUerWXBH2vNsvDRzZwhOakG/VgPoWKI9Hv9bC2qkzk
+	 7km0wqf63lVPy/juGkmrO1HyKNk3VEIgIgHQ1yiHoafWSWukcPEWtsr7puscd2dNFLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXgqkTZJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BF6606A68D
-	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 10:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52BF6606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C97606A31F
+	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 11:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02C97606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OgypjPck
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798624881; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=PUmxPwYUAPD1QH2cE5qBvVakTafBFZHpsZwD1I1COgI=;
-	b=OgypjPckFyIvo47nBc6vOl2gxHc781Q2S53elBN0NvCxYDvK1n5b8XC1XShs2y8E1vEq5Jl/6iTnoHxtFfXkrRukf9/skwV5z2Q2egyr5zuxOgZgLVVkTTb7jUwL/F4uPiPLvIgSZcgTpfsX91mg7JYaIwooAD864o/V566xmAo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R351e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XJ5Aqn5_1798624880;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XJ5Aqn5_1798624880 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 18:01:20 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: ankit.soni@amd.com
-Cc: guanghuifeng@linux.alibaba.com,
-	iommu@lists.linux.dev,
-	joro@8bytes.org,
-	linux-kernel@vger.kernel.org,
-	robin.murphy@arm.com,
-	suravee.suthikulpanit@amd.com,
-	vasant.hegde@amd.com,
-	will@kernel.org
-Subject: [PATCH v2 2/2] iommu/amd: Clear stale GA log status when enabling the GA log
-Date: Wed, 30 Dec 2026 18:00:49 +0800
-Message-ID: <20261230100049.48356-3-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261230100049.48356-1-guanghuifeng@linux.alibaba.com>
-References: <mhrnh7cyat4cdc2rkouvrrcowjug2fwgu52jqt5rahzlpe24kd@cgiv6yo2tlqb>
- <20261230100049.48356-1-guanghuifeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXgqkTZJ
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-730d908d5bdso3899726eaf.0
+        for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 03:57:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798631847; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lX4lgkuqqrS2kV1FdscqOYC3I8BvJJpxvfWfSb5HVnwVq8jb0Gaja1AijW7Ub+NXpa
+         qiqH/nSf+wQN9obz6WCDM8l2ltUAGgugpHHkbvkQmBY5pwOIlxF5/n4hC9ukTnAlXnwZ
+         v5JE7arT/roFE3XbzskzIXwiWzvXgClSJJd9lmmdltWeBiwwzKG93f8Q5QPzMbXjk5F9
+         U3WDkM1LHVxkCK3m8F6LhU+YVmh1Bi8BkMJ3xJ/5GulBWt5nuGiaI7WwM7vqRyxrHnEJ
+         /cQkmvUlehJAaeHq1mGRs5WMJZs3i4nUaY1OpzNqBlb/rOX9HNWu3zHxa0lgzxDeoMZQ
+         GgGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
+        fh=fEmQ5ZIK1/PSDp/WygAHtuwiO+w4mjGIcLRRh9aDf9M=;
+        b=qgR1MXHfLLK/NQPdufFDFX3xtLelSgSTNOPRyZLUYPBk7i6s6BGqYqE8/zTnMGhzR4
+         JQcscXPGxu1q6vMIbmWXryQ7xz5IafgkNGhQZ/l3pwMPFyqnBBMn9UassN0rbvUubEH5
+         a1yKVVPKJhAZOOkD1ErUpJmeYDTAVR2M3CIoWFAUkIvGZnVfo+av2KprxZlzFRy/1/Zr
+         +ampzd90T5wIVrPANIqFTEV4JzP/CKSs4LBtnr9TXQ2yT3ulrg2MG0kr9tL9WHvwdtTA
+         46V4rG1ZXgLMByIT7X7sgsxrW6+FsC/YSevFptQ/M2nlg4Vq0rr5UMdDIREJWxSRYD8/
+         EX6Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798631847; x=1799236647; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
+        b=IXgqkTZJrqY0vlzMkNrsbo/P+eoh7iR5uqmLH5xCqn4qw8NrVsXSVo5FVvgT9vyxPB
+         jLtjzM4zXUFCgkOp9E+hLYmZdetVYnMnjd1htaKIDqg3t8Bnk+FU14nMNn+TADHCItHd
+         cf7MhczV/ZH62uR02KW7+uH46XApDLFm++v971m/b2j+WmsOVmVv8UKdmTqR0zPGCfHH
+         uCU2t5inSXviaKBy6kkO2KC0+QExkROAwBEa3mLrlGgRUGVQQ8Pz3PkT9H48vOpeLoHB
+         mcnWCaEr770Tdf/SmyZSTBRP5S4vugxYQ7YrdD1SaWqiZn8YbwgByrRw/wEC+Q4ALHB+
+         XwpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798631847; x=1799236647;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2Uz17WEiXpmaYDZH+dZ6J8IbAYUl9PN+9kNLbBAgme8=;
+        b=DdPCxsk2GJhKsJPqf+X8OoqP8pmJsCNIuiaDwJVzgDecbM2lfJVt/X0MvAtgsLC0C0
+         vG271U2dfgZocsZF4X4rW5+9wKWA/GtN6/xArUS6JIb+TeYDHaxubCbyx1GOi941BPG4
+         pfTEpzVPoRefIj3jRUQOYZpKcUGl8x7iCZfdjQ5mxe6Sjdi4gM0jBaKi6ftqdXF25nfS
+         SjTtbfulzSwc4BG8QBFW8GqbJCaVTPcUsAaULjAH8Zmrw+jsutefniD5gQvkKILg6IJQ
+         OVNfDBwl3/M3Zv9ibEit5ik/GkRgnIi8YG4sZlT1/o8qLt5w4eVNT1mBixBWGddgX64k
+         yNCg==
+X-Gm-Message-State: AB4q+uEEkoGKTdtZdDsbN8i6HDxLyEvJbf/NsI3QQo6IO12Av2KHvXKF
+	Aj9U5+32KhwAFEsJCSHEUxQieGaG2Oj40iJYboH7521iOXEpEjRDXfOIrqMeSYZesr5sNAvPW8F
+	qfJQWFvpORM1KznKmqFqCvr1Zt8vCHGY=
+X-Gm-Gg: AZFdTZfFh31yb9W8Om9zVihOE4Q7J7lg5yVLlsiX9iNuIDwTU5amdWOwfZBNa2zEd3k
+	wocyVwZ4VSnDYuToR10eFfPry5AXGSsRC6/saNgovVgAxMS2CKaCZziauCaGTjkEi8GO/25gsLe
+	grJqWWn539qLIRUmh7HOao0lz0dQzH/UfrfR60F6O9ZmxNWgHTD5PQyl13Y95MZCMgjNOnQFIl7
+	Vhqwe6DRUxnNHooMcUIseOkgZEpauz00+FWaQ9yvBnLy0WgfJzjpRZKMbMnoCp7xTB4+IkeWMZi
+	XOR4kRsDUEcCPtwbTt2AZ/tSnnuTegy7Kh9UyZf9xJ8uRURDUbjZE9chJS9l3fL4pU0+NqLd2Tg
+	Zv4MIR4wf/mYAPjv92QepdHkxVSAvcvL0JOO6s/0rtMMFNbejVORHdjw=
+X-Received: by 2002:a05:6820:c44d:10b0:73a:eccd:d846 with SMTP id
+ 006d021491bc7-73aeccdddf8mr14961367eaf.32.1798631846790; Wed, 30 Dec 2026
+ 03:57:26 -0800 (PST)
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -68,67 +102,419 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CA+JtMhHMmp7A8SriH-_GT_YduhunJTWrQotgbh0dopO2dvfDzA@mail.gmail.com>
+ <0e1a31ea-fc80-4cd9-9bc7-87e0eafd780a@arm.com> <CA+JtMhERv8OT_enxWdSQQ_fmBR+t1koohw1E9vwBk80dMY2PNQ@mail.gmail.com>
+In-Reply-To: <CA+JtMhERv8OT_enxWdSQQ_fmBR+t1koohw1E9vwBk80dMY2PNQ@mail.gmail.com>
+From: Jorge Corte-Real Palma Dias <jorge.palmadias@gmail.com>
+Date: Wed, 30 Dec 2026 11:56:50 +0000
+X-Gm-Features: Aa3M54pCDNcc62IKOpZmHKEke_q4naGa0JIHQY1YPh3vpbPnQ2aTQXzit3Z5ygs
+Message-ID: <CA+JtMhEAN87DGB-sayCRovub6MS7PBN-SDwXRadrCWB3410PhA@mail.gmail.com>
+Subject: Re: [BUG] iommu/iova: millisecond IRQ latency after AMD GPU workloads
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: iommu@lists.linux.dev, joro@8bytes.org, riel@surriel.com, 
+	amd-gfx@lists.freedesktop.org, Felix.Kuehling@amd.com, Philip.Yang@amd.com
+Content-Type: text/plain; charset="UTF-8"
 
-GAInt and GALOverflow (MMIO status bits 10 and 9) are not guaranteed to
-clear when GALogEn is toggled, and neither iommu_ga_log_enable() nor the
-kdump disable path in enable_iommus_vapic() clears them. A stale GAInt
-suppresses the 0->1 edge for the first entry of the new GA log; a sticky
-GALOverflow stops log writes and raises no MSI of its own, so with no
-interrupt in flight at enable time the overflow restart never runs and
-the GA log stays permanently silent.
+Hi Robin, hi Felix and Philip,
 
-W1C both bits at two points. In iommu_ga_log_enable(), clear them after
-programming the ring and before enabling GAInt/GALog, resetting the
-notification state for the new ring. In enable_iommus_vapic(), once a
-running GA log is stopped and GALogRun observed clear, discard the stale
-status left by the previous kernel; this is not gated by is_kdump_kernel()
-and runs whenever the log was running on entry. The log is disabled or
-not running at both points, matching the clear-before-enable step of the
-overflow restart flow, and neither uses Run=0 to prove no IRQ thread is
-in flight. This restores the first notification edge and log writing
-after takeover or kdump, but wake notifications lost while the log was
-silent are not replayed.
+Following up on Robin's suggestion to look at the GPU mapping pattern,
+I collected additional traces on the updated kernel. I'm adding amd-gfx
+because the results involve both KFD SVM restoration and large IOVA
+allocations in the desktop graphics path.
 
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
- drivers/iommu/amd/init.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+The practical problem is still desktop responsiveness: during the
+tests I observed choppy desktop animations and disrupted video
+playback. The traces show IRQ delays of up to 154 ms overlapping IOVA
+allocations in KWin. Similar delays also occurred after the compute
+process had exited.
 
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index f2b5e8f5e181..e32e1fae585b 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -992,6 +992,13 @@ static bool iommu_ga_log_enable(struct amd_iommu *iommu)
- 	writel(0x00, iommu->mmio_base + MMIO_GA_HEAD_OFFSET);
- 	writel(0x00, iommu->mmio_base + MMIO_GA_TAIL_OFFSET);
- 
-+	/*
-+	 * GAInt and GALOverflow may be left set by the previous kernel,
-+	 * and toggling GALogEn may not clear them. Clear both so the
-+	 * first entry raises an interrupt and logging is not blocked.
-+	 */
-+	writel(MMIO_STATUS_GALOG_INT_MASK | MMIO_STATUS_GALOG_OVERFLOW_MASK,
-+	       iommu->mmio_base + MMIO_STATUS_OFFSET);
- 
- 	iommu_feature_enable(iommu, CONTROL_GAINT_EN);
- 	iommu_feature_enable(iommu, CONTROL_GALOG_EN);
-@@ -3214,6 +3221,15 @@ static void enable_iommus_vapic(void)
- 
- 		if (WARN_ON(i >= MMIO_STATUS_TIMEOUT))
- 			return;
-+
-+		/*
-+		 * GAInt and GALOverflow may be left set by the previous kernel,
-+		 * and toggling GALogEn may not clear them. Clear both so the
-+		 * first entry raises an interrupt and logging is not blocked.
-+		 */
-+		writel(MMIO_STATUS_GALOG_INT_MASK |
-+		       MMIO_STATUS_GALOG_OVERFLOW_MASK,
-+		       iommu->mmio_base + MMIO_STATUS_OFFSET);
- 	}
- 
- 	if (!AMD_IOMMU_GUEST_IR_VAPIC(amd_iommu_guest_ir))
--- 
-2.43.7
+For the people added to the thread, the original report and discussion
+are here:
 
+https://lore-kernel.gnuweeb.org/linux-iommu/CA%2BJtMhHMmp7A8SriH-_GT_YduhunJTWrQotgbh0dopO2dvfDzA%40mail.gmail.com/T/
+
+System and workload
+-------------------
+
+- Ryzen 7 5800X, 32 GiB RAM, RX 7900 XTX (gfx1100, 24 GiB VRAM).
+- Manjaro kernel 7.4.0-1-MANJARO, AMD IOMMU in translated DMA-FQ mode,
+  4 KiB IOVA granule. The GPU is alone in its IOMMU group; desktop
+  graphics and compute share its domain.
+- ROCm 10.2, with libamdhip64 7.17.0 and libhsa-runtime64 1.21.0
+  actually loaded. rocminfo reported XNACK disabled.
+- KDE Plasma/Wayland, with KWin using the same GPU.
+
+The main workload was Strata running Qwen3.8-Flash-Next IQ3_XXS. It
+allocated a 512k-cell KV capacity, including 4.78 GiB of pinned host
+memory. The three test prompts were 27, 1,948 and 8,491 tokens: the
+512k capacity was not filled by these requests.
+
+I tested my locally built engine 0.1.75.2, from a checkout at
+209be8e61 with local changes, and a separately extracted 0.1.98 engine
+from the v0.2.46 release. Both used the same system ROCm libraries.
+The newer engine still showed the problem; this was not a test of the
+complete distributed application and bundled runtime.
+
+For these 512k runs, HSA_USERPTR_FOR_PAGED_MEM=0 and
+GPU_PINNED_MIN_XFER_SIZE=1000000 were set. In the table below, "default"
+means HSA_SVM_FOR_PAGED_MEM was unset; the other runs set it to 0.
+
+Depending on the run, minimum MemAvailable was 2.26-3.59 GiB and
+minimum free VRAM was 0.13-0.22 GiB. Swap I/O was observed.
+
+Desktop impact and individual latency events
+--------------------------------------------
+
+During the 0.1.98 run with HSA_SVM_FOR_PAGED_MEM=0, a KWin compositor
+thread made an IOVA allocation for 7,710 pages. The alloc_iova()
+entry-to-return time was 160.187 ms. A timerlat sample on the CPU where
+the call entered recorded a 154.130 ms IRQ delay overlapping the call.
+The caller stack included amdgpu_bo_move, dma_buf_map_attachment and
+dma_map_sgtable.
+
+In the 0.1.98 run with the SVM setting unset, a 7,710-page allocation
+on the same compositor path took 103.601 ms. It overlapped a 102.278 ms
+timer IRQ delay, 11.467 seconds after the engine had exited.
+
+My observations of video and animation stutter were recorded only to
+the nearest minute, so I cannot match an individual visible stutter to
+a particular timerlat event.
+
+Results across the 512k runs
+----------------------------
+
+The first count below is the total number of one-page
+alloc_iova_fast() calls in the GPU domain during each capture, including
+other tasks and the post-exit period. It is not a count of distinct
+live mappings. IRQ values are maxima in milliseconds.
+
+                                      IRQ max       IRQ max
+Engine    SVM       1-page calls      while alive   after exit
+0.1.75.2  default   31,300,940        77.963        59.295
+0.1.75.2  0          5,850,537       122.908         0.970
+0.1.98    default   27,697,417        93.574       102.278
+0.1.98    0          6,078,323       154.130        91.472
+
+Setting HSA_SVM_FOR_PAGED_MEM=0 was associated with fewer one-page
+calls, but did not eliminate SVM restoration or the large latencies.
+These are sequential single runs with different initial cache states,
+so the table is not a controlled performance ranking.
+
+Origin of the one-page calls
+----------------------------
+
+I made one additional instrumented run of the installed engine with
+HSA_SVM_FOR_PAGED_MEM unset. Of 27,587,866 one-page
+alloc_iova_fast() calls in the GPU domain:
+
+- 25,277,188 were nested in SVM validation during
+  svm_range_restore_work(). Only 4,547 of those entered alloc_iova(),
+  consistent with most being served from the cache.
+- Validation under hipHostMalloc accounted for 1,685,781 fast calls,
+  including 150,765 entries into alloc_iova().
+- Validation under hipHostRegister accounted for 527,394 fast calls,
+  including 392,479 entries into alloc_iova(). The observed host
+  registration was for 2,160,204,800 bytes.
+
+Thus, in this run, restoration dominated the number of one-page fast
+calls, while initial host registration accounted for a much larger
+share of the calls reaching alloc_iova(). The trace does not establish
+how many pages actually needed revalidation or identify every page's
+owner.
+
+Retention and smaller controls
+------------------------------
+
+In the 0.1.98 run with the SVM setting unset, a post-exit walk found
+2,668,230 IOVA tree nodes, including 2,631,504 single-page ranges.
+About 80 seconds later, 2,502,154 addresses read from the depot were
+found in the subsequent tree walk. These readings were not atomic.
+They indicate retained IOVA reservations, not necessarily active DMA
+mappings or retained physical pages; I am not claiming a leak.
+
+A separate 1-GiB HIP-only test made 262,144 one-page fast calls during
+hipHostMalloc(). A 5.604 ms IRQ delay overlapped a 1,024-page allocation
+in KWin about 68 seconds after the HIP process exited. The depot then
+returned close to its initial size in about 215 seconds.
+
+In a different 4.25-GiB HIP test, the resident walk found 1,118,462
+single-page ranges, while the maximum recorded IRQ delay stayed below
+1 ms. The tree population alone did not predict the observed maximum.
+
+For another reference, the installed engine with a 128k capacity and
+no HSA environment overrides at launch produced 2,424,396 one-page
+fast calls and a 17.875 ms maximum IRQ delay. That was a different
+workload, not a controlled comparison with the 512k runs.
+
+Measurement and limits
+----------------------
+
+Timerlat sampled 16 CPUs at a 10 ms period. The new captures did not
+stop at the old 2 ms threshold. The IOVA counts use domain-filtered
+ftrace histograms; the path attribution uses nested eBPF probes and
+sampled stacks. No buffer overruns or fprobe misses were reported.
+
+For the targeted attribution run, the one-page eBPF totals matched
+ftrace. Some other runs had small discrepancies whose exact cause
+remains unknown.
+
+The alloc_iova() durations are entry-to-return wall times, not
+measurements of lock hold time. The IRQ overlap does not by itself
+separate lock wait from time spent searching under the lock.
+Instrumentation and desktop activity can affect the measurements.
+Only the Manjaro kernel was tested; no alternative allocator or driver
+patch was tested.
+
+I hope these additional observations are useful for understanding the
+interaction between the SVM workload and the IOVA allocator. I can
+provide the HIP test and selected trace excerpts if useful.
+
+I would also be happy to test an IOVA allocator revision on this
+workstation if that would help the ongoing work.
+
+As in my original report, OpenAI Codex and ChatGPT assisted with the
+instrumentation, analysis and drafting. All measurements were collected
+on my workstation.
+
+Thanks,
+Jorge
+
+
+On Tue, 8 Dec 2026 at 17:48, Jorge Corte-Real Palma Dias
+<jorge.palmadias@gmail.com> wrote:
+>
+> Hi Robin,
+>
+> Sorry, I wasn't clear about what those numbers represented.
+>
+> Each run makes one 1-GiB hipHostMalloc(), but many IOVA allocation calls.
+> The quoted figures describe the individual alloc_iova() call overlapping
+> the timerlat IRQ event that tripped the 2 ms guard in each run:
+>
+>   A: 7,963 pages, 8.629 ms entry-to-return, 6.018 ms timer IRQ delay.
+>      KWin, 4.678 s after normal HIP process exit.
+>
+>   B: 128 pages, 6.179 ms entry-to-return, 5.933 ms timer IRQ delay.
+>      The HIP process, during the initial hipMemset(), before cleanup.
+>
+> These are individual events, not accumulated times or a comparison of
+> identical operations. Separate counters recorded about 265,000 one-page
+> alloc_iova_fast() calls in the HIP main thread in each run, including
+> runtime allocations.
+>
+> It is the latter IRQ scenario you describe. The mapping calls are in
+> process context, through ioctl. The captured stack shows the timer
+> interrupt being taken at _raw_spin_unlock_irqrestore() in alloc_iova().
+> I meant delayed handling of that CPU's timer interrupt, not mapping
+> from an IRQ handler. The entry-to-return measurements do not separate
+> lock-wait time from lock-hold time.
+>
+> I should also clarify the tree/depot comparison: the 277,078-node walk
+> was taken while the host buffer was still allocated, with the 4-KiB
+> depot reading zero. The depot peak came after cleanup. Their numerical
+> match does not establish that cached reservations caused the initial
+> tree growth, or that there is a separate depot defect. The drainage
+> fits the reclaim policy you describe.
+>
+> The retained kernel log already contains, for this GPU on the same boot:
+>
+>   amdgpu 0000:0d:00.0: Using 44-bit DMA addresses
+>
+> Both selected calls also used limit_pfn=0xffffffff with a 4-KiB granule,
+> consistent with that 44-bit limit. I have not tested iommu=forcedac.
+>
+> I agree that the GPU mapping pattern needs consideration too. The
+> measurements support your observation about page-sized mappings, but
+> do not establish whether changing the driver, the allocator, or both
+> would best address the latency.
+>
+> Thanks,
+>
+> Jorge Corte-Real Palma Dias
+>
+> On Tue, 8 Dec 2026 at 17:18, Robin Murphy <robin.murphy@arm.com> wrote:
+> >
+> > On 2026-12-08 3:19 am, Jorge Corte-Real Palma Dias wrote:
+> > > Hello,
+> > >
+> > > I have experienced persistent desktop and audio stalls after local GPU
+> > > inference workloads using Strata and llama.cpp on an RX 7900 XTX.
+> > >
+> > > During the investigation, a timerlat capture recorded 82.957 ms IRQ
+> > > latency returning through alloc_iova() in the AMDGPU DMA mapping path.
+> > >
+> > > A smaller HIP workload subsequently reproduced approximately 6 ms IRQ
+> > > latency, including after the triggering process had exited, without
+> > > significant RAM or VRAM pressure.
+> > >
+> > > System configuration:
+> > >
+> > > AMD Ryzen 7 5800X
+> > >
+> > > 32 GiB RAM
+> > >
+> > > AMD Radeon RX 7900 XTX (24 GiB VRAM)
+> > >
+> > > AMD IOMMU, DMA-FQ mode
+> > >
+> > > 44-bit DMA mask, 4-KiB IOVA granule
+> > >
+> > > Manjaro Testing, KDE Plasma/Wayland
+> > >
+> > > Kernel: 7.4.0-rc5-1-MANJARO
+> > >
+> > > Upstream base: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> > >
+> > > HIP package: 10.2-1
+> > >
+> > > Loaded runtime: libamdhip64.so.7.17.0-0000000
+> > >
+> > > The Manjaro kernel patches do not appear to modify iova.c or
+> > > dma-iommu.c directly.
+> > >
+> > > The HIP workload allocates 1 GiB of mapped, portable host memory,
+> > > touches it on the CPU, and allocates and clears a 256-MiB device
+> > > buffer. The full workload also includes four bounded copy rounds and
+> > > cleanup. HSA_USERPTR_FOR_PAGED_MEM=0.
+> > >
+> > > Two runs at this configuration recorded:
+> > >
+> > > Run A:
+> > >
+> > > IRQ latency: 6.018 ms in KWin, 4.678 s after normal HIP process exit.
+> > >
+> > > IOVA allocation request: 7,963 pages.
+> > >
+> > > alloc_iova() wall time: 8.629 ms.
+> > >
+> > > Run B:
+> > >
+> > > IRQ latency: 5.933 ms in the HIP process during the initial hipMemset().
+> > >
+> > > IOVA allocation request: 128 pages.
+> > >
+> > > alloc_iova() wall time: 6.179 ms.
+> >
+> > Sorry, I don't follow what you mean here. Do these numbers represent
+> > each workload only making this one allocation call, accumulated totals
+> > over multiple calls, or just two arbitrary single data points out of many?
+> >
+> > And what's the significance of IRQ latency? Do you mean this massive
+> > amount of DMA mappings is all happening _in_ an IRQ handler? Or just
+> > that the lock being help is preventing some other IRQ from being handled
+> > by the given CPU?
+> >
+> > > Selected stack frames from Run B:
+> > >
+> > > _raw_spin_unlock_irqrestore
+> > > alloc_iova
+> > > alloc_iova_fast
+> > > iommu_dma_alloc_iova
+> > > __iommu_dma_map
+> > > iommu_dma_map_phys
+> > > dma_map_phys
+> > > __ttm_pool_alloc
+> > > ttm_pool_alloc
+> > > amdgpu_ttm_tt_populate
+> > > ...
+> > > amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu
+> > >
+> > > Available RAM remained above 14.7 GiB and free VRAM above 21.2 GiB
+> > > throughout both runs.
+> > >
+> > > In Run A, the IOVA tree grew from 14,469 to 277,078 nodes. The 4-KiB
+> > > rcache depot peaked at 2,078 magazines in Run A and 2,081 in Run B.
+> > >
+> > > The increase of 262,609 tree nodes in Run A closely matches the
+> > > 263,906 IOVA ranges represented by 2,078 full magazines. Although the
+> > > snapshots were not simultaneous, this suggests that cached IOVA
+> > > reservations account for much of the observed tree growth.
+> >
+> > Those numbers sound consistent with ~1GB of memory being DMA-mapped
+> > mostly as individual page-sized mappings, which frankly is as about as
+> > pathological as it sounds. Indeed that is going to create significant
+> > fragmentation in the tree which will impact any allocations for larger
+> > mappings, especially above dma_opt_mapping_size(). If you're not already
+> > seeing the "Using %d-bit DMA addresses" message then I'd also suggest
+> > tying "iommu=forcedac" for comparison, as the pci_32bit_workaround
+> > definitely doesn't do any favours once the lower IOVA space starts to
+> > get full (however, beware that you might have other devices that do go
+> > wrong without it).
+> >
+> > The fact that the IOVAs end up in the rcache depot doesn't necessarily
+> > mean anything other than that they were all unmapped within a short
+> > period of time, which for instance at the end of a workload would be
+> > entirely expected.
+> >
+> > > Both depots returned near their initial occupancy approximately 216
+> > > seconds after cleanup, without reboot or GPU reset.
+> >
+> > Nice to hear that my 100ms delay does indeed lead to a rate of about 10
+> > per second :)
+> >
+> > Yes, the depot reclaim runs pretty gradually, as the main aim is to
+> > minimise additional allocator contention, and to help smooth out
+> > "bursty" workloads by still optimising for shorter-term reuse. It's more
+> > just to ensure that resources don't stay "leaked" forever if the system
+> > does switch to entirely differently-shaped workloads.
+> >
+> > However if a driver itself is switching between mapping/unmapping
+> > thousands of small buffers at once, and then trying to map larger ones
+> > such that it trips over its own fragmentation _during_ a job, then it's
+> > almost going out of its way to create the worst possible scenario. If
+> > that is the situation then it might be even better off using the
+> > IOMMU-aware dma_iova API to control the mapping of individual pages
+> > within one large persistent IOVA region.
+> >
+> > In summary, sure the IOVA tree has room to be better, but the evidence
+> > so far doesn't rule out the GPU driver also being able to do better to
+> > avoid contending on it so much in the first place.
+> >
+> > Thanks,
+> > Robin.
+> >
+> > > A passive 30-second capture after recovery recorded a maximum IRQ
+> > > latency of 18.519 us. One 7,963-page allocation took 171 us, compared
+> > > with 8.629 ms for the same-sized allocation associated with the
+> > > latency event in Run A.
+> > >
+> > > During the original, more severe Strata incident, the IOVA tree
+> > > contained approximately 1.1 million nodes, and a subsequent depot
+> > > snapshot counted 7,345 magazines. The depot declined at approximately
+> > > 9.6 magazines per second, and desktop and audio responsiveness
+> > > gradually recovered without a reset.
+> > >
+> > > The existing IOVA allocator work, including Rik van Riel's Maple Tree
+> > > v5 series and the October 9 hardware validation results, appears
+> > > particularly relevant:
+> > >
+> > > https://lore.kernel.org/all/20260818152505.1057922-1-riel@surriel.com/
+> > >
+> > > https://lists.openwall.net/linux-kernel/2026/10/09/755
+> > >
+> > > Does this behaviour correspond to the known IOVA allocator latency problem?
+> > >
+> > > Would the prolonged retention of IOVA ranges in the rcache depot
+> > > warrant separate consideration, or is the allocator replacement
+> > > expected to address its latency consequences sufficiently?
+> > >
+> > > The attached technical appendix provides further experimental results,
+> > > methodology and measurement limitations. The tested HIP source, traces
+> > > and complete experimental records are available on request.
+> > >
+> > > I have not tested an alternative IOVA allocator, but I would be
+> > > interested in contributing hardware validation on this workstation if
+> > > useful.
+> > >
+> > > OpenAI Codex and ChatGPT assisted with source analysis,
+> > > instrumentation, experimental design, interpretation of measurements
+> > > and preparation of this report. The investigation was initiated in
+> > > response to a problem I personally experienced, and all reported
+> > > hardware measurements were obtained on my workstation.
+> > >
+> > > Thank you for your time and for your work on the IOMMU subsystem.
+> > >
+> > > Best regards,
+> > >
+> > > Jorge Corte-Real Palma Dias
+> >
