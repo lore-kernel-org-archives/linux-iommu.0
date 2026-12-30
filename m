@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595656;
-	b=Xu9dNzU6E39m0GOdGze8jZ9ksRsqRADTp6MA7akwqt1oYO1EM2eC5pEmPlH5MPn7yPRS
-	 7JQBQKPt+dliiuI0NASGo/Jz4Qn8qUC8O1q0z1QUP8WlQ4OgFT43zCBpVDinO0ECdOpZW
-	 JtlaP0NHWGenMJPU9biXZ/NANLo0BvO7cs1HKOQx3s4MD0zES3QUZ5z1ZTRFGmIiJ2N5E
-	 gZKU5GyD4opjND9MtMwYerc+y1zSaSKcFDORyWABUUQN3Chq/mlq60wbgjaUMZNWlSzdO
-	 ny+ZrScYpICR90tXWGO4fPEODUv8B/nuI7Hlp8GMsKnQl5FVqz2jA9zQbufFlmCPtbA==
+	t=1798595661;
+	b=pdJEg+4HOjaXBvIIZmk5I5ZmqebagI+0mdKTt8VYkGOYnuUp0lzEoECQf6n1b77Hkw2f
+	 aDyTG4p7klv5i3mZAjvLIC/UI5HtDcbAiHDgnk+ubLzH8vBRC9Nlc6rV0mHCIEAZzz/rE
+	 FL9wQNKTxR782xfqPBnXopYQSlvTsG8qn613OGWsuIk/Y9fVWgjvov3ANDfqKxBAE/3B6
+	 EntuijpAHpvAbRpYUeb583Q1t0WYecd+RBCmbyeOtVE/Ha7Qm0OAJiJHD6mEex86PD8Pr
+	 9WA6GeNzgRwnmbnAazoA3yY+UXd5T9/aMZMGPenAsdeG0EYdaaoP4/SBJljo14g/cbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595661;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=NyQPBQ5IM8KYOkOhfynsrljCaZFjN5HT0bJvFCqr5F0=;
-	b=D/z81M2NsM9aZB9mf+yTFuOyZCjac8hPpbjH+t+yDTPxbRb2pOsqeouF6Z2IFkQS9nYP
-	 uEOEzKt/pKV0amt+ERq5f1s+BGo7DI7pL/YPCojq+fAA+SH3XWbd8CAWhkK1aQ0Fll2RX
-	 /MiAKJByVmNKbWk8noQNfIwq9k3ocOZvzW9UzyRm9pZWgAqHkG2pQlCTI36z8p6dDEPR/
-	 eipYpxq5t9/peCL089Nf/CSbZnUPGaU2Cas9M4aQ4gdugSMUTe+omuPpM2ZYaOrrMkByu
-	 D+4rkBKnb/Cxx8kRHVSGYoi1o5EyFE823aQY+edKXZ0zY6UI6OoBILh/Er0h4JffeKg==
+	bh=8y9h5MvtX/DBL5iIHB1CUBl9DAHUVVBR4Abi8KSmIxM=;
+	b=dYUH1N316+vhymceCN6nLYDGxIxdR0t+itkJEqTnJKxJ5ngtzHTt+SBSzQgFymv1E/XH
+	 FQBbHYAuCKVSFKUaCpa+N8w4U5k7gcoeHZXnTcE59tXdq9YtkcchY0kgvsTLW8J/XRpEH
+	 kiJ8vrrDRcOFOt/bSzmdyESh37s7V9W/fcfqtbFl5mTIUQKChzPJqJFyXAUoEYtU+PRGh
+	 XMspfmCFvHov2w/J96E1FFTtOkTYC0E/wBqsJfGkQ5apN6rFnMOjOV6dh04vaDnY7OJcS
+	 us9EYO8ewzSFFEMiLUu+PH50o39f0wScZAc8UQV0Ze9z+weUVhKjqfzFAlY4D9e7fWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucidmail.xyz;
 	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=cKJmiFWY;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=UWn8h4iD;
 	arc=none smtp.remote-ip=78.46.175.68
 Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DC2606A683;
-	Wed, 30 Dec 2026 01:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28DC2606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2185606A684;
+	Wed, 30 Dec 2026 01:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2185606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=cKJmiFWY
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D405B1780A7;
-	Wed, 30 Dec 2026 02:54:12 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=UWn8h4iD
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5579A1780A7;
+	Wed, 30 Dec 2026 02:54:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798595653; h=from:subject:date:message-id:to:cc:mime-version:
+	s=dkim; t=1798595658; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=NyQPBQ5IM8KYOkOhfynsrljCaZFjN5HT0bJvFCqr5F0=;
-	b=cKJmiFWY3oeWK/wZcZ4ieTCrq87qN9KeXAUxTYVc9clhp5+F860CrejYAxH2fvuD+4pS75
-	+vD6wW0COuD+4L4Gk/dtF277MzjJpCh6RVTU8CoR5TWzhlAVnuI0POfOnQccaneLlTKXwg
-	c4SUjwg1rkmU6RVbiePBV1cYoY3PFbBkl5kJ5olOZZ7otxKJYuMr2+/snoeSS4Or6Iq80O
-	U+173grR6dIDqH/PSvGSzX1JgGEtRJhZiwWPFA99ik6qvhBc5vE3hv0keG2xJPM/jP+eby
-	NDuqMtz6CTEeiOxRfpcpWUWqJGxLwKFuGc67CPGU2V1AkxoIEiI1A8bLzzIm/w==
+	bh=8y9h5MvtX/DBL5iIHB1CUBl9DAHUVVBR4Abi8KSmIxM=;
+	b=UWn8h4iDR8npIGv2s9e/NbdNxEpZJaWaW4WaLsSgWt9Q2ecSlVKe2s+H3XzbPdJ2b5CbZU
+	ngVxcXXjeqRpX3T/R24ULO6HHkJerTT9sSKAk0Ors18qNa91uu85DDJ8lmhHVRncOxGCms
+	1Fs5uQQBrfoq719d2WMCrNU8ZsfiLFSdQUWmPoTtE0JXZt2bwmNVoGcJuWL/faYE7SLrne
+	yvAXvlKZNOunY1PGUyWlTWfZxCcyhL4MWmt4ugqBKF652knbEYmuwyq8K+p5Rpp+od6jV7
+	KMnVoo9J5JvzMRpw35wF6V3mAtIhhJQbcjQt+p+qEg4xXHFoDDJrDi2Q5hi0qw==
 From: Leonard Widler <leow149@lucidmail.xyz>
 To: Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>
@@ -55,9 +55,9 @@ Cc: Robin Murphy <robin.murphy@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] iommu/sun50i: Fix write protection of read-only mappings
-Date: Wed, 30 Dec 2026 02:54:02 +0100
-Message-ID: <20261230015403.2105669-2-leow149@lucidmail.xyz>
+Subject: [PATCH 2/2] iommu/sun50i: Restore the registers after system suspend
+Date: Wed, 30 Dec 2026 02:54:03 +0100
+Message-ID: <20261230015403.2105669-3-leow149@lucidmail.xyz>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230015403.2105669-1-leow149@lucidmail.xyz>
 References: <20261230015403.2105669-1-leow149@lucidmail.xyz>
@@ -73,41 +73,71 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-The permissions of the read-only and the write-only domain are in the same
-register. The driver writes it once for each of them, so the second write
-clears the bits of the first one. Masters can then write to memory that is
-mapped read-only.
+On the A133, some IOMMU registers are cleared in system suspend, among
+them the interrupt enable and the domain permissions. The driver only
+writes them when a domain is attached, so they stay cleared after resume.
 
-Set the bits of both domains in one write.
+A page fault then raises no interrupt, and the master that caused it is
+stuck. If that is the display engine, the screen freezes until the next
+suspend.
 
-Fixes: 4100b8c229b3 ("iommu: Add Allwinner H6 IOMMU driver")
+Turn the IOMMU off in suspend and set it up again in resume.
+
 Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
 ---
- drivers/iommu/sun50i-iommu.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/iommu/sun50i-iommu.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
 diff --git a/drivers/iommu/sun50i-iommu.c b/drivers/iommu/sun50i-iommu.c
-index 1e157e6b3..14579ae6f 100644
+index 14579ae6f..2d0ace757 100644
 --- a/drivers/iommu/sun50i-iommu.c
 +++ b/drivers/iommu/sun50i-iommu.c
-@@ -478,15 +478,14 @@ static int sun50i_iommu_enable(struct sun50i_iommu *iommu)
- 		    IOMMU_DM_AUT_CTRL_RD_UNAVAIL(SUN50I_IOMMU_ACI_NONE, 5) |
- 		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_NONE, 5));
+@@ -1086,10 +1086,45 @@ static const struct of_device_id sun50i_iommu_dt[] = {
+ };
+ MODULE_DEVICE_TABLE(of, sun50i_iommu_dt);
  
-+	/* The read-only and write-only domains share a register */
- 	iommu_write(iommu, IOMMU_DM_AUT_CTRL_REG(SUN50I_IOMMU_ACI_RD),
- 		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 0) |
- 		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 1) |
- 		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 2) |
- 		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 3) |
- 		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 4) |
--		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 5));
--
--	iommu_write(iommu, IOMMU_DM_AUT_CTRL_REG(SUN50I_IOMMU_ACI_WR),
-+		    IOMMU_DM_AUT_CTRL_WR_UNAVAIL(SUN50I_IOMMU_ACI_RD, 5) |
- 		    IOMMU_DM_AUT_CTRL_RD_UNAVAIL(SUN50I_IOMMU_ACI_WR, 0) |
- 		    IOMMU_DM_AUT_CTRL_RD_UNAVAIL(SUN50I_IOMMU_ACI_WR, 1) |
- 		    IOMMU_DM_AUT_CTRL_RD_UNAVAIL(SUN50I_IOMMU_ACI_WR, 2) |
++static bool sun50i_iommu_is_enabled(struct sun50i_iommu *iommu)
++{
++	return iommu->domain && iommu->domain != &sun50i_iommu_identity_domain;
++}
++
++/*
++ * The registers may be lost in system suspend. The masters are suspended in the
++ * normal phase, so use the late and early ones.
++ */
++static int sun50i_iommu_suspend_late(struct device *dev)
++{
++	struct sun50i_iommu *iommu = dev_get_drvdata(dev);
++
++	if (sun50i_iommu_is_enabled(iommu))
++		sun50i_iommu_disable(iommu);
++
++	return 0;
++}
++
++static int sun50i_iommu_resume_early(struct device *dev)
++{
++	struct sun50i_iommu *iommu = dev_get_drvdata(dev);
++
++	if (!sun50i_iommu_is_enabled(iommu))
++		return 0;
++
++	return sun50i_iommu_enable(iommu);
++}
++
++static const struct dev_pm_ops sun50i_iommu_pm_ops = {
++	LATE_SYSTEM_SLEEP_PM_OPS(sun50i_iommu_suspend_late,
++				 sun50i_iommu_resume_early)
++};
++
+ static struct platform_driver sun50i_iommu_driver = {
+ 	.driver		= {
+ 		.name			= "sun50i-iommu",
+ 		.of_match_table 	= sun50i_iommu_dt,
++		.pm			= pm_sleep_ptr(&sun50i_iommu_pm_ops),
+ 		.suppress_bind_attrs	= true,
+ 	}
+ };
 -- 
 2.98.0
 
