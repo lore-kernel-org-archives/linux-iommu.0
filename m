@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618161;
-	b=0X0Wki+0I05lfHSqw/+GAJ0Xn4r87Qg1UUUCSI+D/agzBBHATi/4cuCDByBdb1DNV5ry
-	 AMjocrfF/GS3RjBjH9mgSyYmLTrm/D00efXvXRS5l8v04pfpk1e3lftXYiutf4vTSG70z
-	 /JTdVmdJcVElkZMZZ7pKehPKgwSXOKa8FBxtkHS9rJhbJxburFxSwyQWzFQcoFjhnztea
-	 a/W3jxpYDebTzUm3nv/AGtUsyDz5ybq6Vlm/Q+Eu6eZXZWYFyWSeXXkPNGa14JvlnazO8
-	 H+w+cImpaUXTV9x/a9qEX0PI7vYZ9ld5ma/Bfd2IXsCR9B/l6k4TSTMrEx6L6hO0WTg==
+	t=1798618176;
+	b=Y2ZfmI1Bj76IxOID9iKVO0HQSAyoyRAsQbQIuPTJkA8jrTIPYw1haxsRn6MRSyhH5sNI
+	 HzT5hX/D+andtBEPE8RRemczRcJtcJyVfwU2L8/gkAwt4g9jzTjL/qfMvw7JLYt500u9s
+	 RyamVAElqQm20vpCjTikTLcBC7CGYAut2qGg7L0w8hjAqjMv/Ppe5PAqGUUkpFd141r0S
+	 C8grwe99QLd2ynfh1mugGA6jCgDBHM7r0u175Tj0O5oJCS1eDEyzNkPVmEjtfAiwe0Wz0
+	 YjZaYeTJzmkBKJku+AClBQWaCS/ZX8AjQtfDm1piNA7ZbedlpPU/R9RS8D+lE/3XT3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
-	b=Ef6IJ8PWPWQtFBgV0ATtYho47btpm54ZOhWX+pdmdRzIE8+C7PJiJ/EoVfcBJg3fSSD6
-	 2+tw4rVHoNAM4jWEZVHp/njSx+e6kCfVrAm/lSQrImWiJr4u0yAUdOoM3aeLEKv7Rdhdd
-	 /2Kly+Wl366AgeeDR8FkKDbJXqNgD1KO4JqEJLEOa4pSXGCgmbb96L0ivqNqeAhe8sJ8c
-	 PgXHy2t7OSVPqd3VweENgRXD3/lMtAUbt4pK8Gci/SdTBbOtTXhkkiagQ/xFJ1SeCt9wl
-	 xm9BJDNXGWx5DRKZkPs/Nqbea1naDX+A/sJMxLjyp+9m825W88x57udA0dpllb490pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618176;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=KY3pVBZH+RhnKbLSipX99WyXGWVEcghaleDRPavEyNg=;
+	b=smNOphkdg3nc+rX2iCya91qlhdLeJtnPVeh6kXiIAGq65Bs/dogUu3XV2+iQi5kQENPW
+	 tJ7IIPiV6Ew5Buf7Xgau7/JLP4d2ib75+BIXTN7pNTr+yXBej6pkhyUqn4tU4ITQHn4Q3
+	 15FeSWaWJ2E8CY4RXHIiY3r7cZGcJjwxoLgadQT2KTUXjWFhgKZGx8noQUjU6YXONmili
+	 WZ+qJ/N/PYqtJPEQ0U/8mGxaRUtaKsRywvczK73q45P53dXZM0W1L7DkDB5pvRoONnf8L
+	 EWO+s9VVbe5RqCiQKwYClqkA8rxLL6aLkw0x1WB4+DxUtBx90rCtGpmzkJAesa9Ibdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=104.207.68.11
+Received: from out-93wp-a11.jellyfish.systems (out-93wp-a11.jellyfish.systems [104.207.68.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6372B606A31F;
-	Wed, 30 Dec 2026 08:09:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292171F000D9;
-	Wed, 30 Dec 2026 08:09:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798618161;
-	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CGo7hiIJr38rXxfkCf14a0BUGGaidxuzImfaAfNekfZd2Uzb80FR8+eW/5amZRiLs
-	 bFpJqwK6E/EhmyL/26Xr4PPKv2jA1GgK2ExYdIqHyccEMji92aqLrLjXxOcwJTsM2e
-	 TAh3t3dV7s3hv46Q2F7CNxBFhW3ahdczgYx3IeDlHibmmyUJrJQ5E9HC/B/LR4Qwil
-	 F0rpgm57u8PbomeGDXY4H8km3kSFoq9UdV1Dh+Ezunpg3LLuONqTgJqmbpjeoIwCcy
-	 nXLZF7dfi38MpRGd8U1PnuBb7X6pGyzslymzNQJgAiwjZCkCr0l6RU7YEs9iXdzYzL
-	 yq46/LNg37b2Q==
-Date: Wed, 30 Dec 2026 09:09:16 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
-	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
-Subject: Re: [PATCH v5 03/25] dt-bindings: display: msm: Add Qualcomm DCP
-Message-ID: <20261230-thick-aardwolf-of-attraction-fde4c3@quoll>
-References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
- <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9B7606A31F
+	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 08:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [185.220.236.198])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjQn0L23z2x9B;
+	Wed, 30 Dec 2026 08:09:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1798618167;
+	bh=KY3pVBZH+RhnKbLSipX99WyXGWVEcghaleDRPavEyNg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=X2R573UY3Gf3ixWk2sxW49VPSAKj0isl8sBZC/lYNdslGhUnbDhW5PkRlx/CgEiHV
+	 4WB+ct/4beDm09zMbX9vpovlchTwBHpSYy3KTnw2MQnkrxn/hkWjv3CNBjowEmdw78
+	 ZK9WrC5dXKdxXuOryQCfYd1PkmgcfPVG4NZF+zw0sZQHxVmpTvGrfCDZQo+03R7Zrq
+	 1TCRQOZ9r8H8DvWAJYYiUsbD6sjQamfq28Fedcr99Y9sP6zcQ7SYbIrsRDYsR1KU44
+	 rGfqYRf+6uLo0BlX2osP1QScRcy9EoH0Q5bPkJvdt0dC3KpCKCw1niv6IGPH4eL/t5
+	 pZSp+qyhCllcQ==
+From: eltavine <me@eltavine.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	Yi Liu <yi.l.liu@intel.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iommufd: Validate per-area alignment in iopt_insert_area()
+Date: Wed, 30 Dec 2026 16:08:27 +0800
+Message-ID: <179861789050.49394.12561425512647990223@eltavine.com>
+In-Reply-To: <20261213150656.13514-1-me@eltavine.com>
+References: <20261213150656.13514-1-me@eltavine.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -73,53 +72,14 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+X-Envelope-From: me@eltavine.com
 
-On Wed, Dec 30, 2026 at 11:42:37AM +0530, Jayant Shekhar wrote:
-> Add a binding for the Qualcomm DCP VirtIO display function.
-> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
-> indices, and connections to the external display chain. Firmware-owned
-> display resources and internal paths are discovered at runtime.
-> 
-> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-> ---
->  .../bindings/display/msm/qcom,dcp-power.yaml       |  96 +++++++++++
->  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 177 +++++++++++++++++++++
->  2 files changed, 273 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
-> new file mode 100644
-> index 000000000000..4d827d39c711
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
-> @@ -0,0 +1,96 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-power.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm Display Co-Processor (DCP) host interface
-> +
-> +maintainers:
-> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-> +
-> +description: |
+Hi Jason and Kevin,
 
-Do not need '|' unless you need to preserve formatting.
+When you have a chance, could you review this alignment fix? I'd
+appreciate your thoughts on checking each area individually when a
+copy spans several areas.
 
-> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
-> +  subsystem. Its host interface comprises a VirtIO-MMIO register window and an
-> +  IPCC mailbox channel with an interrupt for notification signaling.
-> +
-> +properties:
-> +  compatible:
-> +    const: qcom,dcp-power
-
-As discussed some time ago, you need SoC specific compatibles. Only.
-
-Best regards,
-Krzysztof
-
+Thanks,
+eltavine
