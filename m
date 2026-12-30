@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618205;
-	b=X5VdrqcqFD46nF45r9PmkfvIi4l/G8Osgz5yQz80xU9+xbyDm2Ub6dokpIXbB2U0mxxc
-	 kfn3sE8Ir+lF/RSUE8KvV6BiIr9SDp0GmwzXU4YTq0jUlTB9faMT/UNS55mscHqxrMS/V
-	 aeDVJBT0lgaLhYE0UI6KEUSNo4irsZoGhWFFxBUXTotn5/6uijCzUxEINgmFBE0zvp/WG
-	 ZpdBPgCkkjD+7PDiZePPj8X8V88CGTQdH1eMC6bIBvYzGxoyy0IHG3Sk/6sKNhTNVsG5d
-	 ZQAr916RvPHimzaJcn3kCRYNqLwHaVvyaIHr7o3b7a22GQ1mxUoBvkmEezP/mmsS6Jg==
+	t=1798618217;
+	b=CNwBNkqIaTpybB6KOkWvQqOBLjfgfsy3b/EF9snZ4jGMKXjAWu5z5FUOwOHduYxoKb33
+	 HNorjEp3VHRFEmlxtTuMFLnpIH4lT7aPHpU1Z8r28maesQcFY4TL/ac8U2BMuilAiTtSH
+	 GtbhbJVT27wGi3am2ke3KlzLrT0XtE3NM0glqD+XAYPsfy3TaHjZ3M103s6+poBssNyg1
+	 JGTtuHhQbpg5v749qA6ORFfA5xLqoReB9hFkeLzZXst9FwDoD8aFfqtq9Hbt6wWjMFM73
+	 nsraJcCH4gnC4DGa774JEcnaLVbiw56lxT0/wm0MpxpcWir9tcx1zcEQCHbcZGCPr9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618217;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=8PyxsHwC8zBvSuPDHi6CrXiglRHxSrCGwznxGs6kyEY=;
-	b=xBwI+ftmIZVBRLu+3/+GlLBcGmuMgyN48c9Jlhw2adz17t+jDm/LlikElHsabzSNLkp8
-	 yVV2wBbSA33BzHxOZdZy7t46j0fwOAFoIE6XzzCKHp94RWUY6oXZcEfCmeVfeZgkSO3YJ
-	 MX1MSzyCIbfRtXZNfRpqBUsft01r+PxPZyvQOBEze2pY3/eJXWA0nb6x+2R95leu0cICh
-	 EbM++Si5Z+YjjJ2kgZMWvvd/vX79jZdRfoFgHXroZu89pcHdPPDOgaytRJ0/I+SV/D9jh
-	 M/V1ccG7VkMhmJyxtCCzwIBMWebxLNZHBngSbQjRKnRDo1ma9faQd98uIVTv7v0NuRQ==
+	bh=iSdNZKVGpEXA3wy2jGdObmi1ThNXdfsPqp3YV+WxXXA=;
+	b=h6DkR8NSfHE2YssK6gFPtHjApW/czXSjd7D29FjiAeW5/5YwbRtc8vrt03PiXU5I8w5q
+	 PygDRmkEKdnH4KkaLFYM3Eo2OSUDExLixF8INSh6DJt7r+Y0ENGbGmpGOqA2vPwNtiT5M
+	 9vaEK+0+k0+c8RzOJM4Z3uct8I8dIO7U2BwKd4o5hG8HR5XidmbdYuovh0L+B7TVu8wYL
+	 2tr60FyAqfBN4Htg0TRL/EwfWDobWQp0gKwjxcKoJvEmHdHQyHGDAfpq1q8VQdbtzar9h
+	 300yIGBYlTH8Y05gJWY2X6eEIPktruBPny0k5mEzqqz8Y5Oy3ln0bPYjoNSHwt370CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=eltavine.com;
 	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.177.127.194
-Received: from out-utut-a194.jellyfish.systems (out-utut-a194.jellyfish.systems [198.177.127.194])
+	arc=none smtp.remote-ip=104.207.68.12
+Received: from out-93wp-a12.jellyfish.systems (out-93wp-a12.jellyfish.systems [104.207.68.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE643606A31F
-	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 08:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE643606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EECC606A68D
+	for <iommu@lists.linux.dev>; Wed, 30 Dec 2026 08:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EECC606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
 Received: from localhost.localdomain (unknown [185.220.236.198])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjR93s3Yz8sWP;
-	Wed, 30 Dec 2026 08:09:40 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjRR4LDtz8sWP;
+	Wed, 30 Dec 2026 08:09:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798618188;
-	bh=8PyxsHwC8zBvSuPDHi6CrXiglRHxSrCGwznxGs6kyEY=;
+	s=spacemail; t=1798618200;
+	bh=iSdNZKVGpEXA3wy2jGdObmi1ThNXdfsPqp3YV+WxXXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=j9I0YMjVAaPufW3Cldx8kMVKJUoKuP6kEl/YEuK4qvqfbMrvzYxiSM3HlGrgiBmD+
-	 hVSKAjVULmjwnkR8m2LpazSZOABtkZV5Y6gvibBDR135pM0xjCBMQ5qVg/MnGiJH4u
-	 xOQlfa4QbPUBBXr3X8rcnzBrQylajSXGEYFCz606CcclUF876Jgooo5Am+1zD4CUvD
-	 8axw38WECtUFxaBqUFeC45d2l/OFWJ8VZON0seGt4qb18irhfxkpQ1cSQxtFC4SV6p
-	 CHqmiwpz9FkoV/FuCpTmTBTXJ04yWxcIfAAVXMbkk2GWoGVKeDaXrKp1P/BHMZYzNX
-	 4XrsoibQfik2Q==
+	b=vIP8pUYjiMp1LMNgDy5d7fleqOxusXRT7KCTmPUo3xAIxKKNA9fi7o7hpdin+U1dk
+	 ZPXS3NmrQUAiGHvxxtizmqh/21OwxIIS6F7+yfiLr/nxZELvi3SkxE4NQRO4A+ydwd
+	 aTPaDaYhjaoe3oYDPDpbVIoZlxkniEdpHnq8z3ZaaxsyYsJ7ERoSy/3+a4B74mrGjs
+	 zT+OfkzNjZTBNUCkx3BUfggNPouUT8AJXhjz8xOzMukBkrZC0pjzZuRacVlXbFgZZv
+	 PCQUZzf0yMs4dqyObN74/bDDb/X1IKzgaEaPi+ZYxiEDApl/Rf3A4Uv/7HrbixZ5d6
+	 g3MUsbnYyt+3g==
 From: eltavine <me@eltavine.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Kevin Tian <kevin.tian@intel.com>,
 	Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>
 Cc: Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] iommufd: Drop viommu refcount after unlocking in veventq destroy
-Date: Wed, 30 Dec 2026 16:09:28 +0800
-Message-ID: <179861789055.49394.17397341154910956691@eltavine.com>
-In-Reply-To: <20261213150706.13536-1-me@eltavine.com>
-References: <20261213150706.13536-1-me@eltavine.com>
+Subject: Re: [PATCH] iommufd: Use wake_up_all() for destroy_wait in iommufd_put_object()
+Date: Wed, 30 Dec 2026 16:09:49 +0800
+Message-ID: <179861789060.49394.18408061424480460261@eltavine.com>
+In-Reply-To: <20261214031547.26538-1-me@eltavine.com>
+References: <20261214031547.26538-1-me@eltavine.com>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
@@ -77,9 +75,9 @@ X-Envelope-From: me@eltavine.com
 
 Hi Jason and Kevin,
 
-Could you take a look at this vEVENTQ teardown change when you have
-a moment? I'd appreciate your feedback on keeping the vIOMMU
-reference until after the lock is released.
+I'm following up on the destroy_wait wakeup fix. Does using
+wake_up_all() here look right to you? Please let me know if any
+additional testing would help.
 
 Thanks,
 eltavine
