@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798716785;
-	b=dIB5j8h4EGv80FoUhmJvYoKfYo85Gt6zoZJZVjWdo9eKS3Hfs0LiXztisPZiuG/Cf9ca
-	 9c8GI4vdVB0gVcT/b4atIYspXHgIXWuWpSs1wQsD8zsoRX6Lx0ykW1Upy03f/IISvn+Rn
-	 iZ8ZJOv6uh23WBouEumMNS0PbEXkLSTOo/nkSmGPTkZSBJj9n7BujUIZ4Dlu7mYTrN0Br
-	 f2xqeQPdsXBqFWIZhUNvlW7646tDSc5TDws7FUJOf5Bip/TBW9dr5aAI7dMDoV7zuMmww
-	 bJBvmwuopqd7YzOfelSKsCLvmY8fd3sN3KTVJdxjFSdvK+R2FtzYfLRBBPNh4cN1A4w==
+	t=1798742841;
+	b=45QT7KKZvO7WheXudWBj/+dUwcV0jppI8XnyPFtPaxGn3uOTwq9QljMFH27OZL/jczuQ
+	 MNjOXmcCB/bDqONgn51BcRltFdnBDyfjSG54TIFMWy7nbLdkdAtQp4o1MnRz2zprHiJNY
+	 /j2ZH7ZPp1FpXbdKaztqWcPf9XApiiSw8KEQYqjTFcABJCrOOpirEGlUjcRD/lkobly5O
+	 v09G3/l1lLNwOl+XsgiwIdn9bFlAouAZ9XePP5l0cDPRcIM0+PkHMuM/dSKyVfduzS1Wh
+	 LnUxC9jNee4rkbg7oz3jjG7jsMDgo2CVKNtDKE5dDSKl8V1fVx3cnLKo3W3dQjBGxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798716785;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
-	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
-	 References;
-	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
-	b=Xq3SLuzl87jIBP1ivyK1GbEOLjFblJlT3RDNA7wGw8uiYYS7c3sPfhPnNX8CU1z6rinI
-	 MKMPlzc57nVv4UvFhHfbjoj4m5aXPuYJJu4z0LDKiaDa42Gng+3GC3DAUpfLl4hw8i/il
-	 R3f+eG3LSM3/XbyfHSQkbfwT0jBvjrlo2OAHpbkApDj6HVuh8VbZbPJzIorApDR2rJhFq
-	 hr7IK+E3cMm/SEc2/Okd8zH3f6aHkx6VNRPCiQVPnFFqCfVtwuGhkY9RB52gSWnlfKp6K
-	 BVLr2mBAW5tXFyIqQIx+iKOv9qRqkaL0+WP9J4sTVLEMzYc/HkUMGbdnrlCDjq/A2+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742841;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CzleqQ1ht1g3mKKqV8wT4Q7az8NbJBG73gAfLF7FeLY=;
+	b=Hpd5duZniPsA5aQ3SqvWBJp/hxMgPB6vwDaXrLMFL6vuzFFOFI0yH5VEg0tqnqJxXQY+
+	 Tqpc8d9b9ue8P3qMuFfJRXgNAuKl+6l8nHX8EpLLKYL6jHTDkQqRvfrwKHF6QbndvVAAU
+	 tZoGzlAMPURQ2MjU5kBzuTirAWyvIwxZjCdYVLrPx1qIE0LXsOy2GAuxxdSDsFsDD6jCu
+	 ZdjuzR3ZKh2d7umlp3LWQPRoZf9tRYSj9V9ToIoxdvYCwzAL78GQHc6kCaP/KryfRFiLt
+	 MPwPfrRhSOWgRONKQr6/Zt60wAKh/47JehZQ6PT99uo86ZVJeld9owaqNCOPzP+yYfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WUo9rHhM;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90595606A31F
-	for <iommu@lists.linux.dev>; Thu, 31 Dec 2026 11:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90595606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA78606A687;
+	Thu, 31 Dec 2026 18:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA78606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261231113256euoutp01c9a65e9a8db24fe0b18da7cf7107d6bc~2U2DNBDI00499204992euoutp015
-	for <iommu@lists.linux.dev>; Thu, 31 Dec 2026 11:32:56 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261231113256euoutp01c9a65e9a8db24fe0b18da7cf7107d6bc~2U2DNBDI00499204992euoutp015
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798716776;
-	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
-	h=Date:Subject:To:From:In-Reply-To:References:From;
-	b=O9KvUbl2H3tWNEng6cwuWyMNLoI67JTY2EFUHXpeb00iQyv9fksQNsXjC7338fioI
-	 VRVnsRjJ3xG07RIegM8s8l0Q9JnA49xgrTFp5xRa0W8DHFEtwQBrCxA9d6/oGqIxHP
-	 Ixi+MfHOqd+ctMGWYiYNlMbfEJ5mfyVPYvTas6E8=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c~2U2CzpxGw0343503435eucas1p2c;
-	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261231113255eusmtip24193804d9049888548898ddb979641dc~2U2CgsvZF1290812908eusmtip2y;
-	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
-Message-ID: <7410eb5f-2cf5-48c5-9fdf-06cb8a2dbdd3@samsung.com>
-Date: Thu, 31 Dec 2026 12:32:55 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WUo9rHhM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798742842; x=1830278842;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CzleqQ1ht1g3mKKqV8wT4Q7az8NbJBG73gAfLF7FeLY=;
+  b=WUo9rHhMO9Al4oJw7A8sI4VbgaBXHRqlsItvXLOeJyPb93t0oHK3sYU3
+   lqK6jsmJcqOEbdzGg+/HpFMaNckxDFTdcyTnC3bZKfViHu18iBFjV8uyS
+   4PAStmi3884Kf679jL65bXsa6UYZLOViUJk+Q3hSmMLWAfHSZ4e+NhzAa
+   LzQNsoBppvJa3+ua2Fy/dtAah3XbutmTKPkEXr3H+E4qQKLjQe9nVusGx
+   AApVL4gKg0AnpszaNF1eJFA7U03fgPFJmWkeah3V24zTfq7Gb6yvr72R5
+   7R5MaIobLxn1mTmDwhg4Ra8/pI8aZEwPcbMQsHHnDe1UV0BznaEk5pfnF
+   A==;
+X-CSE-ConnectionGUID: Imxq+SkbRKGOC3rkIBFnJQ==
+X-CSE-MsgGUID: fSZxRzXsTtWa0FuzI1tWtg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7557031"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7557031"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:47:21 -0800
+X-CSE-ConnectionGUID: 7Xxf8FNXSlGJveUXB/hGVA==
+X-CSE-MsgGUID: 55qgGTbHTEK4TvO+Y7sRmA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="17737860"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 10:47:18 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjLBD-000000000YR-2OyS;
+	Thu, 31 Dec 2026 18:47:15 +0000
+Date: Thu, 31 Dec 2026 19:46:56 +0100
+From: kernel test robot <lkp@intel.com>
+To: eltavine <me@eltavine.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Robin Murphy <robin.murphy@arm.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iommufd: Drop viommu refcount after unlocking in
+ veventq destroy
+Message-ID: <20261231194604.DOlHaw5o-lkp@intel.com>
+References: <20261231044508.58439-1-me@eltavine.com>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -64,91 +87,51 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] swiotlb: handle an unset high_memory in
- swiotlb_init_remap()
-To: lirongqing <lirongqing@baidu.com>, Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261224111455.1715-1-lirongqing@baidu.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
-X-EPHeader: CA
-X-CMS-RootMailID: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
-References: <CGME20261224111507eucas1p2b69d181388418bf9e051e49d26a46670@eucas1p2.samsung.com>
-	<20261224111455.1715-1-lirongqing@baidu.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231044508.58439-1-me@eltavine.com>
 
-On 24.12.2026 12:14, lirongqing wrote:
-> From: Li RongQing <lirongqing@baidu.com>
->
-> swiotlb_init_remap() computes phys_limit for the SWIOTLB_ANY case from
-> high_memory, but high_memory is a derived value that is only valid after
-> free_area_init() has run; set_high_memory() is the generic place that
-> initializes it.  The function must not dereference high_memory
-> unconditionally.
->
-> If swiotlb_init_remap() is reached before high_memory has been set,
-> high_memory - 1 underflows and virt_to_phys() stores a bogus phys_limit.
-> That limit is used by alloc_dma_pages() to reject memory which cannot be
-> addressed and by default_swiotlb_limit(), which Xen uses to implement
-> dma_supported(); a corrupted value defeats the first check and makes the
-> latter reject otherwise supported DMA masks.
->
-> Fall back to the end of DRAM from memblock when high_memory is not
-> available yet.  memblock is populated as soon as memory is registered,
-> well before any swiotlb initialization, and on the 64-bit systems that
-> request SWIOTLB_ANY the two limits are identical.
->
-> Fixes: ad96ce3252db ("swiotlb: determine potential physical address limit")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: Li RongQing <lirongqing@baidu.com>
-I've already saw that sashiko report, but it looks that it is purely
-theoretical. All current SWIOTLB_ANY users (x86, powerpc, s390, riscv) call
-this from arch_mm_preinit(). That runs after mm_core_init_early() ->
-free_area_init() -> set_high_memory(). The XEN case is also not real,
-because XEN passes remap callback, so can_grow is false, thus phys_limit
-is not used.
+Hi eltavine,
 
-I would reword the description to point that this is only the hardening
-change, fix the braces formatting so checkpatch doesn't complain and add
-sashiko link:
+kernel test robot noticed the following build warnings:
 
-https://sashiko.dev/#/bug/linux-ce7f0be6-cb47-4f1d-b662-bac790b2d6be
+[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
 
+url:    https://github.com/intel-lab-lkp/linux/commits/eltavine/iommufd-Drop-viommu-refcount-after-unlocking-in-veventq-destroy/20261231-124508
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261231044508.58439-1-me%40eltavine.com
+patch subject: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
+config: i386-randconfig-r2111-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231194604.DOlHaw5o-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 
-> ---
->  kernel/dma/swiotlb.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
->
-> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index dbf2abd..338816b 100644
-> --- a/kernel/dma/swiotlb.c
-> +++ b/kernel/dma/swiotlb.c
-> @@ -560,9 +560,14 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->  #ifdef CONFIG_SWIOTLB_DYNAMIC
->  	if (!remap)
->  		io_tlb_default_mem.can_grow = true;
-> -	if (flags & SWIOTLB_ANY)
-> -		io_tlb_default_mem.phys_limit = virt_to_phys(high_memory - 1);
-> -	else
-> +	if (flags & SWIOTLB_ANY) {
-> +		if (high_memory)
-> +			io_tlb_default_mem.phys_limit =
-> +				virt_to_phys(high_memory - 1);
-> +		else
-> +			io_tlb_default_mem.phys_limit =
-> +				memblock_end_of_DRAM() - 1;
-> +	} else
->  		io_tlb_default_mem.phys_limit = ARCH_LOW_ADDRESS_LIMIT;
->  #endif
->  
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231194604.DOlHaw5o-lkp@intel.com/
 
-Best regards
+cocci warnings: (new ones prefixed by >>)
+>> drivers/iommu/iommufd/eventq.c:233:1-26: __iommufd_veventq_abort() asserts &veventq->viommu->veventqs_rwsem is held but lacks __must_hold(&veventq->viommu->veventqs_rwsem)
+
+vim +233 drivers/iommu/iommufd/eventq.c
+
+   227	
+   228	static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
+   229	{
+   230		struct iommufd_eventq *eventq = &veventq->common;
+   231		struct iommufd_vevent *cur, *next;
+   232	
+ > 233		lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
+   234	
+   235		list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
+   236			list_del(&cur->node);
+   237			if (cur != &veventq->lost_events_header)
+   238				kfree(cur);
+   239		}
+   240	
+   241		list_del(&veventq->node);
+   242	}
+   243	
+
 -- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
