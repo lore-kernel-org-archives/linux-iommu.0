@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713278;
-	b=5lpHskMhV79Mlu6DWT2kK4nDEYR9ytsUcEYnAh/e+hZ3e8RClRlawVORNMUH5/8iHKxO
-	 xhJ9uNOVwhjhHSm5q2AzvAjf9KrSfR+szFgKolz0TYo7X098cqpfS9YRwXYZm6/rPNkfz
-	 tu8Uwnv0SubCyWu9KXqzZEwMqVK3s0a9fxwT11nTWImk/FmXxXwQGmuVBd8gIb6SdQ6pT
-	 Yc/YrQLjxBmt+8qfarggQX71zzppucWC5YKbqCy3FOjt96XOzW6AaVSXFNLMthsjImb7F
-	 MzgvDJONLVsbT3+5gU6e1oOz2JJzKargwwE+502J6hhJbTjOtrOt/MombPF91pjCSQA==
+	t=1798716785;
+	b=dIB5j8h4EGv80FoUhmJvYoKfYo85Gt6zoZJZVjWdo9eKS3Hfs0LiXztisPZiuG/Cf9ca
+	 9c8GI4vdVB0gVcT/b4atIYspXHgIXWuWpSs1wQsD8zsoRX6Lx0ykW1Upy03f/IISvn+Rn
+	 iZ8ZJOv6uh23WBouEumMNS0PbEXkLSTOo/nkSmGPTkZSBJj9n7BujUIZ4Dlu7mYTrN0Br
+	 f2xqeQPdsXBqFWIZhUNvlW7646tDSc5TDws7FUJOf5Bip/TBW9dr5aAI7dMDoV7zuMmww
+	 bJBvmwuopqd7YzOfelSKsCLvmY8fd3sN3KTVJdxjFSdvK+R2FtzYfLRBBPNh4cN1A4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713278;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
-	b=ZS6VAwGJpcsauaFVz+2U3aChVTjq/50zu4rtKHHUKROo/3zMGXheY7jEaDXYthX/24nG
-	 w5ylRtXFYv6djsPuZyVtBskYFFBOHt9SQorCdtO6l64MChtxgriFpbBeIR/rNCK+5mcL3
-	 Nm5GvjYj+oz6MeTfqJUkgWbuJzLnxQ8HgE8nQ63NsuUNTTJEdfk+tY6QjSpewnIba/uyY
-	 2/71/45psS0ReiPY1uqOfPqoTf5yZNOSkMzikpza3EGsG4WedVzhEMVkbKTffZmwWtg4G
-	 bIjXmwjh33NkGHii0wiGSHmWUYzRL8Bc/yjzFKHwWXN6tb87g/isfGgqdGuLoTlDhKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716785;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
+	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
+	 References;
+	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
+	b=Xq3SLuzl87jIBP1ivyK1GbEOLjFblJlT3RDNA7wGw8uiYYS7c3sPfhPnNX8CU1z6rinI
+	 MKMPlzc57nVv4UvFhHfbjoj4m5aXPuYJJu4z0LDKiaDa42Gng+3GC3DAUpfLl4hw8i/il
+	 R3f+eG3LSM3/XbyfHSQkbfwT0jBvjrlo2OAHpbkApDj6HVuh8VbZbPJzIorApDR2rJhFq
+	 hr7IK+E3cMm/SEc2/Okd8zH3f6aHkx6VNRPCiQVPnFFqCfVtwuGhkY9RB52gSWnlfKp6K
+	 BVLr2mBAW5tXFyIqQIx+iKOv9qRqkaL0+WP9J4sTVLEMzYc/HkUMGbdnrlCDjq/A2+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWYuNZ/z";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1757B606A31F;
-	Thu, 31 Dec 2026 10:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90595606A31F
+	for <iommu@lists.linux.dev>; Thu, 31 Dec 2026 11:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90595606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWYuNZ/z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10961F000DB;
-	Thu, 31 Dec 2026 10:34:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798713277;
-	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WWYuNZ/zq/9LVFG0m/k3id6BUMa/ckYkdSx6b03btRnOQPR0NFPFZzOCo7Dvc2JeI
-	 heIlp0bPwJASiYkfE6GNSdkZyot83Ctr62tzy6CDGCE3b01d/srE4skd1S5o2OMqC5
-	 OlOBgd8o6kORT6opiaDY4mpYAmeJhTX2GyLuqmBv9MBJ2utdcaye/Sx27DC6Wd3wt/
-	 95CbiyEHTcgmUJolVPtm/jchBEpFm4TGOKiq88FGYmn+rmXLdvIUMf1kOD+U/jXu0P
-	 c5nIkEEtps6wHqjuo6oOsUEcnSNaRSDRpAuUD7HOce+f8i0hqTFZsOs+nCSa+vFR3X
-	 cHNzvdWOXT0iw==
-Date: Thu, 31 Dec 2026 11:34:34 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jiaxing Hu <gahing@gahingwoo.com>
-Cc: devicetree@vger.kernel.org, iommu@lists.linux.dev, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, Will Deacon <will@kernel.org>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, linux-arm-kernel@lists.infradead.org, Igor Velkov <iav@iav.lv>, 
-	linux-rockchip@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Detlev Casanova <detlev.casanova@collabora.com>, 
-	Robin Murphy <robin.murphy@arm.com>, linux-media@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: iommu: rockchip: allow a third clock on
- the RK3576
-Message-ID: <20261231-great-steel-kangaroo-bf05b2@quoll>
-References: <20261230043030.3150867-1-gahing@gahingwoo.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261231113256euoutp01c9a65e9a8db24fe0b18da7cf7107d6bc~2U2DNBDI00499204992euoutp015
+	for <iommu@lists.linux.dev>; Thu, 31 Dec 2026 11:32:56 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261231113256euoutp01c9a65e9a8db24fe0b18da7cf7107d6bc~2U2DNBDI00499204992euoutp015
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798716776;
+	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
+	h=Date:Subject:To:From:In-Reply-To:References:From;
+	b=O9KvUbl2H3tWNEng6cwuWyMNLoI67JTY2EFUHXpeb00iQyv9fksQNsXjC7338fioI
+	 VRVnsRjJ3xG07RIegM8s8l0Q9JnA49xgrTFp5xRa0W8DHFEtwQBrCxA9d6/oGqIxHP
+	 Ixi+MfHOqd+ctMGWYiYNlMbfEJ5mfyVPYvTas6E8=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c~2U2CzpxGw0343503435eucas1p2c;
+	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261231113255eusmtip24193804d9049888548898ddb979641dc~2U2CgsvZF1290812908eusmtip2y;
+	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
+Message-ID: <7410eb5f-2cf5-48c5-9fdf-06cb8a2dbdd3@samsung.com>
+Date: Thu, 31 Dec 2026 12:32:55 +0100
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -62,32 +64,91 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230043030.3150867-1-gahing@gahingwoo.com>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] swiotlb: handle an unset high_memory in
+ swiotlb_init_remap()
+To: lirongqing <lirongqing@baidu.com>, Robin Murphy <robin.murphy@arm.com>,
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261224111455.1715-1-lirongqing@baidu.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
+X-EPHeader: CA
+X-CMS-RootMailID: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
+References: <CGME20261224111507eucas1p2b69d181388418bf9e051e49d26a46670@eucas1p2.samsung.com>
+	<20261224111455.1715-1-lirongqing@baidu.com>
+
+On 24.12.2026 12:14, lirongqing wrote:
+> From: Li RongQing <lirongqing@baidu.com>
+>
+> swiotlb_init_remap() computes phys_limit for the SWIOTLB_ANY case from
+> high_memory, but high_memory is a derived value that is only valid after
+> free_area_init() has run; set_high_memory() is the generic place that
+> initializes it.  The function must not dereference high_memory
+> unconditionally.
+>
+> If swiotlb_init_remap() is reached before high_memory has been set,
+> high_memory - 1 underflows and virt_to_phys() stores a bogus phys_limit.
+> That limit is used by alloc_dma_pages() to reject memory which cannot be
+> addressed and by default_swiotlb_limit(), which Xen uses to implement
+> dma_supported(); a corrupted value defeats the first check and makes the
+> latter reject otherwise supported DMA masks.
+>
+> Fall back to the end of DRAM from memblock when high_memory is not
+> available yet.  memblock is populated as soon as memory is registered,
+> well before any swiotlb initialization, and on the 64-bit systems that
+> request SWIOTLB_ANY the two limits are identical.
+>
+> Fixes: ad96ce3252db ("swiotlb: determine potential physical address limit")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: Li RongQing <lirongqing@baidu.com>
+I've already saw that sashiko report, but it looks that it is purely
+theoretical. All current SWIOTLB_ANY users (x86, powerpc, s390, riscv) call
+this from arch_mm_preinit(). That runs after mm_core_init_early() ->
+free_area_init() -> set_high_memory(). The XEN case is also not real,
+because XEN passes remap callback, so can_grow is false, thus phys_limit
+is not used.
+
+I would reword the description to point that this is only the hardening
+change, fix the braces formatting so checkpatch doesn't complain and add
+sashiko link:
+
+https://sashiko.dev/#/bug/linux-ce7f0be6-cb47-4f1d-b662-bac790b2d6be
 
 
-On Wed, 30 Dec 2026 17:30:29 +1300, Jiaxing Hu wrote:
-> The IOMMU of the RK3576 video decoder needs a second bus clock,
-> ACLK_RKVDEC_ROOT_BAK. The other IOMMUs with this compatible have two
-> clocks, so make the third one optional.
-> 
-> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 > ---
-> The binding patch for the RK3576 NPU MMU, reviewed but not applied yet,
-> touches the same lines:
-> https://lore.kernel.org/all/20261222041731.2543354-1-gahing@gahingwoo.com/
-> I will rebase whichever of the two is applied later.
-> 
->  .../bindings/iommu/rockchip,iommu.yaml         | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
-> 
+>  kernel/dma/swiotlb.c | 11 ++++++++---
+>  1 file changed, 8 insertions(+), 3 deletions(-)
+>
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index dbf2abd..338816b 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
+> @@ -560,9 +560,14 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>  #ifdef CONFIG_SWIOTLB_DYNAMIC
+>  	if (!remap)
+>  		io_tlb_default_mem.can_grow = true;
+> -	if (flags & SWIOTLB_ANY)
+> -		io_tlb_default_mem.phys_limit = virt_to_phys(high_memory - 1);
+> -	else
+> +	if (flags & SWIOTLB_ANY) {
+> +		if (high_memory)
+> +			io_tlb_default_mem.phys_limit =
+> +				virt_to_phys(high_memory - 1);
+> +		else
+> +			io_tlb_default_mem.phys_limit =
+> +				memblock_end_of_DRAM() - 1;
+> +	} else
+>  		io_tlb_default_mem.phys_limit = ARCH_LOW_ADDRESS_LIMIT;
+>  #endif
+>  
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
