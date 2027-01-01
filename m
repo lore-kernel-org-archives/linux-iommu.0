@@ -1,70 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798769724;
-	b=ssl1ACL8rSIlxvBP6MNgtlIJVPNhu2mxnSL3+Mig3B2tWJh5IqjZ3NDFo+oZLD9a8pel
-	 X5PdIznFNs5iegKh/MO8Pys11WWj3XJD+MjeB/nI+u9QMjmf5j/pQKlUDEvmxynrTkRHQ
-	 GulkxIBPrRjkCUkpHrTAj5Lsin8JgJ7E+AXnG9MHNJeEKpp4W3C/1+uu+nWUWpnToZ9nj
-	 9OvA6QX2atOHApVAgzLW2RIpbGhTlKespqbv+Sy7AuVdTtSI5tFZ2fswsEgX4Biu/xYIx
-	 Yb00mdqErUNoeAZ++q6nCmEJfSnRLC2RXaKweipwU/YNs6BOlz7n3Dp0D8SR3gXiufA==
+	t=1798830646;
+	b=F/HzxRUjFllI3h0OGkXogV0aDkxnh9w7JTq9zNPJJGEOBC08w/pHK2CUJ7dSj0rq4uXB
+	 zpHB+GbAF9on+Z12AWMWAKKcByDQXyDFeCOOTHRBpU9DdarXpRH9tqcxAcUFwHoCOUy4r
+	 UPEGf+oRnN+rhxZaCDyrL4EqLp0R9pMB5DiP1WQUtU1Ffl6wDm5+tfUvpcRCY8sj8mnBq
+	 A+tQ7ToeI5ZNWD5PPWcsaZyiKWEUjN8GbW9LKOQPGIGsy0C0gnE4TXCoDt1l92s7x0AO0
+	 MwgvCnLcFsZX4+24f9JtUm3ezexS4rpY6Ymn0w8ntqFEYIgyl3t09jUfshk6XSSRJfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769724;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=OdjzK7Tftx9UP1EmLLrEYqWh5j1Vrhl9cwBn9IWEQ2Y=;
-	b=Y2hWVYkxYJj58y/G0SlS6TNZCg/0r+VDW98cwwslraDWW33iGNaPZV8x9HKxY46H3aJ3
-	 nYCXk+6w3xoR0pASxgdG4eiXJW/OOArtsYQQS+Jl64pTPs6P/an8hxwsXHEr8Vl4xhNRf
-	 tbJlCEjwIQM1oKFs2btzpHK2PakRgnicMdYnnuejoB7yexvsheL8r996+pZ1jQuh5/Hgz
-	 byzuNfJTq/UsWlVBLoGnYnxPu1vhd44D9cIuCmL3RvHlWOCR4FKb8rXCE4dCV4uiW/G+u
-	 +5E58P6lTM1k+ndAI5keNe0TpW4WE8R2SK2fcQvm5Gj3r+PSNfeEEHk+hdisTDw2IOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830646;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
+	b=Mjt+nYbbpkLzMKAAcIm/Nm2H6SImFPoUiKgu30n3JI9kKOPZqpVy7Q4kglu1DPTm/5mS
+	 KH7Gws0i0wUCvOuUMv23RgPE+VrSMoScbTHV3xDgkUieSFw25zhe4q96qOa0Q6qHk7VLx
+	 QirKp01iOiBMEM0W+2YVgq4PR3pe92I0jg3Ck5KUZ5RsI3kgEscEVXUJKmzirG1ohmVeJ
+	 dnmr2yBk9FSWBXi0Iz6VtzbZN/0fHqY/lvbuoRx18cqGyKX3jr8BKpIAqWto7+t/T4xsm
+	 X60aoRAmawnGJheCAcn4Fr9U0vMaEE9QgkqEn81j3Jf55myyGJav/DY/gl7NaUB2Ezw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.177.127.206
-Received: from out-utut-a206.jellyfish.systems (out-utut-a206.jellyfish.systems [198.177.127.206])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h;
+	arc=none smtp.remote-ip=23.251.234.53
+Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19817606A31F
-	for <iommu@lists.linux.dev>; Fri,  1 Jan 2027 02:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19817606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [64.118.140.61])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k0nTC4h26z8sWP;
-	Fri, 01 Jan 2027 02:15:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798769715;
-	bh=OdjzK7Tftx9UP1EmLLrEYqWh5j1Vrhl9cwBn9IWEQ2Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GZTy/ORwl+2rMDy3LcuMxxs3l32aTOv3R0Crd9G2zEh4WcxH+MfTEHL2fAibB0BU5
-	 fgy0OVCA7EEO+WPyLzB7sVVTiNlSaJLVl87zaUyqDkdqxb/ZaXO99PKoBQJybmZ5GN
-	 xHtO96iAZueB3dWz7ehVQTMh1dJeeKpkcaNDJWyHyLQCVBbmIrvQNNMrcwiJDOtprh
-	 r/tLNQ7+DE2f6Sdi4UDYfSXqPcy13t2dFY59Oenlflch2k8AJ1kpieGFqyj7CHw8Jr
-	 ywD1pVbc1MjBo3HDl++vNe5ar8nvsgOoiutZOAt+DopA71Li4l57p4mCCKqoZdExr6
-	 RB6YcIbJJ7tdw==
-From: eltavine <me@eltavine.com>
-To: kernel test robot <lkp@intel.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
-Date: Fri,  1 Jan 2027 10:15:08 +0800
-Message-ID: <20270101021508.13020-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261231194604.DOlHaw5o-lkp@intel.com>
-References: <20261231044508.58439-1-me@eltavine.com> <20261231194604.DOlHaw5o-lkp@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C00F606A683
+	for <iommu@lists.linux.dev>; Fri,  1 Jan 2027 19:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C00F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798830639;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
+	b=MPDlQqc6MD0dntF5lvFAd4hxzUNniyoIbgSCBZqxTZ2FTj51b3SAI0clxI0uo8nk
+	1sv1uvGvmEjl/UR/0gNTOgpoa3YFvphm4TVbvhqi8omGjdu8zmwy3W8NYwt2QNo5IAl
+	kpH/nkFI90y1zd0SfY6BlyxgfdWFqKFa2V05xW/k=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798830639;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
+	b=NtEjQ06hxOffJYJ1Re+kNYDNyEqN1TnzgeivODmB9nflLy9LUiYI3Qz+tRMOLkl3
+	e8S8Wh7ZbdzqBcEmsRW48lPBwqfjx8bovtNI5eTtEUMRga6uNqldOHZdxyDXT0VH6h+
+	Rr8B60NEwh7bzvaP5ugp+f9A0ERFzV1Im3z+Y46o=
+In-Reply-To: <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
+References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
+ <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: Chia-I Wu <olvaffe@gmail.com>
+Cc: sumit.garg@oss.qualcomm.com, andersson@kernel.org, 
+	konradybcio@kernel.org, abelvesa@kernel.org, 
+	robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com, 
+	joro@8bytes.org, srini@kernel.org, ekansh.gupta@oss.qualcomm.com, 
+	arnd@arndb.de, gregkh@linuxfoundation.org, 
+	mathieu.poirier@linaro.org, linux-arm-msm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, linux-remoteproc@vger.kernel.org
+Subject: Re: [PATCH v2 3/5] misc: fastrpc: skip remote heap with iommu
+ passthrough
+Message-ID: <010601a2d2a94960-0b77614e-59c6-45ce-957e-40a804347e1b-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Fri, 1 Jan 2027 19:10:39 +0000
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -74,37 +77,29 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2027.01.01-23.251.234.53
 
-On Thu, Dec 31, 2026 at 07:46:56PM +0100, kernel test robot wrote:
-> cocci warnings: (new ones prefixed by >>)
-> >> drivers/iommu/iommufd/eventq.c:233:1-26: __iommufd_veventq_abort() asserts &veventq->viommu->veventqs_rwsem is held but lacks __must_hold(&veventq->viommu->veventqs_rwsem)
+Hi Chia-I,
 
-This warning appears because the existing lockdep_assert_held_write()
-was moved from iommufd_veventq_abort() (where the lock was accessed via
-a local variable) into the static helper __iommufd_veventq_abort(),
-making the lock expression visible to
-scripts/coccinelle/locks/must_hold.cocci.
+I ran into a related case on a Surface Laptop 7 (Snapdragon X Plus).
+I boot at EL2 with slbounce, and my local 7.4-based kernel attaches
+to the DSPs started by qebspil. As in the X1 WoA overlay after
+8ba94ea5c001, the ADSP remoteproc node has no iommus property.
 
-I don't think we should add __must_hold(&veventq->viommu->veventqs_rwsem)
-in this fix:
+qcom_scm_assign_mem() returned -EINVAL and the ADSP FastRPC channel
+kept reopening. I counted 7,308 failures in five seconds. Removing
+just the memory-region reference from the ADSP FastRPC node stopped
+the loop. Both FastRPC channels bound and the built-in speakers
+worked, but this leaves the static Audio PD without a heap.
 
-- drivers/iommu/iommufd/ does not enable CONTEXT_ANALYSIS and currently
-  has no __must_hold*() annotations (other lockdep_assert_held*()
-  helpers in iommufd, such as iommufd_viommu_find_veventq(), trigger
-  the same cocci check).
-- Adding __must_hold(&veventq->viommu->veventqs_rwsem) on
-  __iommufd_veventq_abort() alone would actually trigger Clang
-  -Wthread-safety warnings at both call sites: iommufd_veventq_abort()
-  is an iommufd_object_ops.abort callback where veventqs_rwsem is held
-  by iommufd_veventq_alloc() across iommufd_object_abort_and_destroy(),
-  and iommufd_veventq_destroy() locks through the cached viommu pointer.
+With qcom,vmids present and no iommus, fastrpc_init_reserved_mem()
+still takes the SCM path and never reaches the identity-domain
+check in 3/5. Do you know how Linux can tell whether the ADSP can
+safely access this heap after the firmware handoff?
 
-So I plan to leave v2 as-is and keep this minimal for stable; adding
-__must_hold*() annotations across iommufd would be better done as a
-separate effort if/when the subsystem opts into CONTEXT_ANALYSIS.
-Please let me know if you'd prefer a v3 instead.
+I can test on the Surface.
 
-Thanks,
-eltavine
+Best regards,
+Jizhou Tong
