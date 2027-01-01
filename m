@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.126.100.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798830646;
-	b=F/HzxRUjFllI3h0OGkXogV0aDkxnh9w7JTq9zNPJJGEOBC08w/pHK2CUJ7dSj0rq4uXB
-	 zpHB+GbAF9on+Z12AWMWAKKcByDQXyDFeCOOTHRBpU9DdarXpRH9tqcxAcUFwHoCOUy4r
-	 UPEGf+oRnN+rhxZaCDyrL4EqLp0R9pMB5DiP1WQUtU1Ffl6wDm5+tfUvpcRCY8sj8mnBq
-	 A+tQ7ToeI5ZNWD5PPWcsaZyiKWEUjN8GbW9LKOQPGIGsy0C0gnE4TXCoDt1l92s7x0AO0
-	 MwgvCnLcFsZX4+24f9JtUm3ezexS4rpY6Ymn0w8ntqFEYIgyl3t09jUfshk6XSSRJfA==
+	t=1798834806;
+	b=Ayn55rwsY5J7LoXwEahNgSkgHY79Uc6FpfCA3Ug4zucZlwp5Jr2z9YSaLdProYi+lkVA
+	 fU3fboVAOlaGkzmbz7dzhEVpEyRzyuij0ZW1Y5/v8iBkXxLciWtWERX2DW07d6LNB6/zt
+	 R2Uyv77urm6wd43Fs3odCpQFDzAMR1ZUHbNIj4rbSYZsceixwvMzwWRTTikyb7NggP8S7
+	 oVaYbF5nJgNfr7OusahPaPg3SCSBuMoAP3AP6tyK0Hn26ADOcijlV7BneAU4hoPXIRmp/
+	 IFeZ4A1gxPMfTCHQfoNc+1QcDPP5WmezuHyDhy2dPYD8ybmVwiAwI59u8e39HIvJAQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798830646;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
-	b=Mjt+nYbbpkLzMKAAcIm/Nm2H6SImFPoUiKgu30n3JI9kKOPZqpVy7Q4kglu1DPTm/5mS
-	 KH7Gws0i0wUCvOuUMv23RgPE+VrSMoScbTHV3xDgkUieSFw25zhe4q96qOa0Q6qHk7VLx
-	 QirKp01iOiBMEM0W+2YVgq4PR3pe92I0jg3Ck5KUZ5RsI3kgEscEVXUJKmzirG1ohmVeJ
-	 dnmr2yBk9FSWBXi0Iz6VtzbZN/0fHqY/lvbuoRx18cqGyKX3jr8BKpIAqWto7+t/T4xsm
-	 X60aoRAmawnGJheCAcn4Fr9U0vMaEE9QgkqEn81j3Jf55myyGJav/DY/gl7NaUB2Ezw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798834806;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:User-Agent:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=rirR+NqkAiLX+Xj0wRLNJuZwUOT63bDRazqKHZLGuqw=;
+	b=eBNJ9+KD5/P7wkkSmMdH8wQ4AsPeVZkAphNRNc+oGNwnMwzTCadlnNxr1s/3aWnSuHRy
+	 BlpfTnMltIEvGaH0rHkusXEatxdXclqXujgoRwIhxG70ITr9JDparQROhFA+cvJqtLUs7
+	 b0o6gal22vECAFJ8QV6FwQFjtTlClvUxzBepxriWQmKyx+D1Ur+rseuiPhCw9vhHLRs1o
+	 +qN2hbKTbsAgxx5oFKsQrxzuleq8Qy0nfwhsHcbOm0iusyBhkU2qsLzNCKydaROa8/7UJ
+	 E8ZkqxPHnmfEpKabx7V8Huv/M2npWgu4PxKPBZgwIlmoYmXAM28sh19lje4t8joIMow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h;
-	arc=none smtp.remote-ip=23.251.234.53
-Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dancol.org;
+	spf=pass smtp.mailfrom=dancol.org;
+	dkim=pass header.d=dancol.org header.i=@dancol.org header.a=rsa-sha256 header.s=x header.b=VBFsigu6;
+	arc=none smtp.remote-ip=96.126.100.184
+Received: from dancol.org (dancol.org [96.126.100.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C00F606A683
-	for <iommu@lists.linux.dev>; Fri,  1 Jan 2027 19:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C00F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1A1606A683
+	for <iommu@lists.linux.dev>; Fri,  1 Jan 2027 20:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE1A1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dancol.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dancol.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=MPDlQqc6;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NtEjQ06h
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798830639;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
-	b=MPDlQqc6MD0dntF5lvFAd4hxzUNniyoIbgSCBZqxTZ2FTj51b3SAI0clxI0uo8nk
-	1sv1uvGvmEjl/UR/0gNTOgpoa3YFvphm4TVbvhqi8omGjdu8zmwy3W8NYwt2QNo5IAl
-	kpH/nkFI90y1zd0SfY6BlyxgfdWFqKFa2V05xW/k=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798830639;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=MVl+DUsPWe02//m3qprPtnRPchAS7lkE4I+W9MIQM/c=;
-	b=NtEjQ06hxOffJYJ1Re+kNYDNyEqN1TnzgeivODmB9nflLy9LUiYI3Qz+tRMOLkl3
-	e8S8Wh7ZbdzqBcEmsRW48lPBwqfjx8bovtNI5eTtEUMRga6uNqldOHZdxyDXT0VH6h+
-	Rr8B60NEwh7bzvaP5ugp+f9A0ERFzV1Im3z+Y46o=
-In-Reply-To: <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
-References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
- <20261228-mica-adsp-v2-3-4605bb83dce9@gmail.com>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: Chia-I Wu <olvaffe@gmail.com>
-Cc: sumit.garg@oss.qualcomm.com, andersson@kernel.org, 
-	konradybcio@kernel.org, abelvesa@kernel.org, 
-	robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com, 
-	joro@8bytes.org, srini@kernel.org, ekansh.gupta@oss.qualcomm.com, 
-	arnd@arndb.de, gregkh@linuxfoundation.org, 
-	mathieu.poirier@linaro.org, linux-arm-msm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, linux-remoteproc@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] misc: fastrpc: skip remote heap with iommu
- passthrough
-Message-ID: <010601a2d2a94960-0b77614e-59c6-45ce-957e-40a804347e1b-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Fri, 1 Jan 2027 19:10:39 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=dancol.org header.i=@dancol.org header.a=rsa-sha256 header.s=x header.b=VBFsigu6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=dancol.org;
+	s=x; h=Content-Type:MIME-Version:Message-ID:Date:Subject:To:From;
+	bh=rirR+NqkAiLX+Xj0wRLNJuZwUOT63bDRazqKHZLGuqw=; b=VBFsigu6O0UyuvOg/s9h4MXyVh
+	CvB+nAY/65Pp2uOGwymyJn8BOmKupy8JFZrxkvhIzYesdspRu1DcxLjHf7p0d1V1XtLtfTopHeFRn
+	HZ+pR91iCh1jHp67hwDQE01RRBxh5+zi26UoJn8rHw5YXLM0oLY8frHQSsB0S0oFEPtmgvOdb0XDL
+	GGGY/Iuz0gPrZzdhbhIhNtXlOs8YKQ6iVQ1CxnpuHW88XSf9uiv7O3mqtvAG51iwvWHz0RJ8SBp+s
+	tASZ3yvN/wAGQhbw1OGiAtnhY48u+WkoHnh8E5rU3HI78bEzqoeASr3YwY5xFXxdnekctbNFsntRc
+	j+a1sDug==;
+Received: from [2603:900b:c400:2d50:fb90:16d:7c2e:15e4] (port=44410 helo=localhost)
+	by dancol.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <dancol@dancol.org>)
+	id 1xjj6T-00000000G9x-38rp;
+	Fri, 01 Jan 2027 15:19:58 -0500
+From: Daniel Colascione <dancol@dancol.org>
+To: linux-nvme@lists.infradead.org, iommu@lists.linux.dev
+Subject: nvme-pci: why are maximum external NVMe transfers so small?
+User-Agent: mu4e 1.14.1; emacs 32.0.50
+Date: Fri, 01 Jan 2027 15:19:55 -0500
+Message-ID: <87jykn3mvo.fsf@dancol.org>
 X-Mailing-List: iommu@lists.linux.dev
 List-Id: <iommu.lists.linux.dev>
 List-Post: <mailto:iommu@lists.linux.dev>
@@ -77,29 +61,12 @@ List-Unsubscribe: <mailto:iommu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:iommu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2027.01.01-23.251.234.53
+Content-Type: text/plain
 
-Hi Chia-I,
+Why do we limit external NVMe request sizes to worst-case SWIOTLB limits
+(something like 256KB) when 1) lots of transfers are page-aligned and so
+don't need bounce buffers (we could just bounce head and tail in the
+unaligned case?), and 2) we can scatter-gather anyway, in theory
+decoupling the maximum segment size from maximum overall transfer size?
 
-I ran into a related case on a Surface Laptop 7 (Snapdragon X Plus).
-I boot at EL2 with slbounce, and my local 7.4-based kernel attaches
-to the DSPs started by qebspil. As in the X1 WoA overlay after
-8ba94ea5c001, the ADSP remoteproc node has no iommus property.
-
-qcom_scm_assign_mem() returned -EINVAL and the ADSP FastRPC channel
-kept reopening. I counted 7,308 failures in five seconds. Removing
-just the memory-region reference from the ADSP FastRPC node stopped
-the loop. Both FastRPC channels bound and the built-in speakers
-worked, but this leaves the static Audio PD without a heap.
-
-With qcom,vmids present and no iommus, fastrpc_init_reserved_mem()
-still takes the SCM path and never reaches the identity-domain
-check in 3/5. Do you know how Linux can tell whether the ADSP can
-safely access this heap after the firmware handoff?
-
-I can test on the Surface.
-
-Best regards,
-Jizhou Tong
+I checked nvme-next.
